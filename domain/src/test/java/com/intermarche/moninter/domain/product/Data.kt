@@ -13,7 +13,7 @@ class Data {
     val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 30.0, 2.5, 3, 3, ZonedDateTime.now())
     val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, 3, ZonedDateTime.now())
     val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 3, ZonedDateTime.now())
-    val prospectusBenefit = ProspectusBenefit(4, ZonedDateTime.now())
+    val prospectusBenefit = CurrentlyBenefit(4, ZonedDateTime.now())
     val benefitList1 = listOf(amountLoyaltyCardBenefit)
 
     val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")

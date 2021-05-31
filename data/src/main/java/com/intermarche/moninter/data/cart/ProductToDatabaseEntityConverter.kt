@@ -22,24 +22,22 @@ import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.ProductMarketPlace
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
     fun toJson(product: Product): String = gson.toJson(product.asEntity())
 
-    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain(FeatureFlippingConfig.isEnCeMomentEnabled())
+    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain()
 }
 
-private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = Product(
+private fun ProductEntity.asDomain() = Product(
         idProduit = ean13,
         idProduitNtf = idProductNtf,
         privateData = privateData,
         type = type,
-        benefits = benefits.map { it.fromBenefitEntity(isCurrentBenefitEnabled) },
+        benefits = benefits.map { it.fromBenefitEntity() },
         benefitsJson = benefitsJson,
         brand = brand,
         collector = collector?.fromCollectorEntity(),
@@ -184,7 +182,7 @@ private fun CollectorEntity.fromCollectorEntity() = Collector(
 
 private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
 
-    is ProspectusBenefit, is CurrentlyBenefit -> BenefitEntity(
+    is CurrentlyBenefit -> BenefitEntity(
             category = PROSPECTUS_BENEFIT,
             maxAllowedProductCount = this.maxAllowedProductCount,
             expirationDate = expirationDate,
@@ -238,8 +236,8 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
     else -> throw IllegalStateException("Unmapped benefit class")
 }
 
-private fun BenefitEntity.fromBenefitEntity(isCurrentBenefitEnabled: Boolean = false): Benefit = when (this.category) {
-    PROSPECTUS_BENEFIT -> if (isCurrentBenefitEnabled) CurrentlyBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate) else ProspectusBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
+private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
+    PROSPECTUS_BENEFIT -> CurrentlyBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
     LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
     IMMEDIATE_REDUCTION -> ImmediateReduction(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
     BUNDLE_DISCOUNT -> BundleDiscount(type.toBundleDomain(), value, amount, bundleSize, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)

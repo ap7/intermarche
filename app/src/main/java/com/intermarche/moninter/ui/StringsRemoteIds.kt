@@ -6,7 +6,6 @@ const val BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION = "benefit_immediat
 const val BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE = "benefit_immediate_reduction_percentage_description_without_end_date"
 const val BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION = "benefit_immediate_reduction_amount_description"
 const val BENEFIT_LOYALTY_CARD_DESCRIPTION = "benefit_loyalty_card_description"
-const val BENEFIT_PROSPECTUS_DESCRIPTION = "benefit_prospectus_description"
 const val CURRENTLY_BENEFIT_DESCRIPTION = "currently_benefit_description"
 const val GOOD_DEAL_BENEFIT_DESCRIPTION = "good_deal_benefit_description"
 const val BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION = "benefit_bundle_discount_percentage_description"

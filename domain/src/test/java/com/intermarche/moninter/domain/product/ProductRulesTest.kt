@@ -132,7 +132,7 @@ class ProductRulesTest {
                                 expirationDate = ZonedDateTime.now().plusDays(1),
                                 maxAllowedCount = 99
                         ),
-                        ProspectusBenefit(
+                        CurrentlyBenefit(
                                 maxAllowedCount = null,
                                 expirationDate = ZonedDateTime.now().plusDays(1)
                         )

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
@@ -21,7 +21,7 @@ class Data {
 
         val prospectusProducts = ProspectusProducts(
                 products = listOf(
-                        ProspectusProduct(1, "idProduit", "label", "brand", null, 10.0, 2, "Universe", "Description",null, "origin", "conditioning", "thumbnailUrl", "zoomImageUrl", "mentions" ,ProspectusBenefit(null, ZonedDateTime.now().plusYears(1)))
+                        ProspectusProduct(1, "idProduit", "label", "brand", null, 10.0, 2, "Universe", "Description", "origin", "conditioning", "thumbnailUrl", "zoomImageUrl", "mentions", "", CurrentlyBenefit(null, ZonedDateTime.now().plusYears(1)))
                 ),
                 filters = ProspectusFilters(
                         brands = listOf("brand"),

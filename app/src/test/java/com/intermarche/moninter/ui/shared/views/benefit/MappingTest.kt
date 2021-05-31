@@ -206,12 +206,10 @@ class MappingTest {
     fun should_propectus_benefit_mapped_for_ui() {
         // Given
         val benefit = data.domain.prospectusBenefit
-        val expectedLeftText = "VU"
-        val expectedRightText = "EN\nPROSPECTUS"
+        val expectedRightText = "En ce moment !"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
-        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 }

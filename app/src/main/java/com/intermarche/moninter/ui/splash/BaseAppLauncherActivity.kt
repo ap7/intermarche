@@ -7,14 +7,17 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import com.batch.android.Batch
-import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.batch.android.Batch.Messaging
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowInstallOnBoarding
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -106,11 +109,17 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             finish()
 
         } ?: let {
-            if (viewModel.shouldShowOnBoarding() || viewModel.shouldShowUpdateOnBoarding()) {
-                goTo(OnboardingActivity.createIntent(this, viewModel.shouldShowUpdateOnBoarding()), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
-            } else {
-                manageRedirectionWhenNoOnboarding()
-            }
+            viewModel.getAppOnboarding()
+                    .subscribe({
+                                   when (it) {
+                                       is NoOnBoardingToShow -> manageRedirectionWhenNoOnboarding()
+                                       is ShowInstallOnBoarding -> goTo(OnboardingActivity.createIntent(this, false, it.templatesList), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+                                       is ShowUpdateOnBoarding -> goTo(OnboardingActivity.createIntent(this, true, it.templatesList), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+                                   }
+                               }, {
+                                   Timber.e(it)
+                                   manageRedirectionWhenNoOnboarding()
+                               })
         }
     }
 
@@ -124,7 +133,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
         OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
-            viewModel.dontShowOnBoardingNextTime()
+            viewModel.dontShowInstallOnBoardingNextTime()
             data?.getStringExtra(OnboardingActivity.ONBOARDING_REDIRECTION_KEY)?.let {
                 if (viewModel.isFreshVisitor) {
                     // User is without any store or account.
@@ -142,7 +151,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         else -> super.onActivityResult(requestCode, resultCode, data)
     }
 
-    fun manageRedirectionWhenNoOnboarding() {
+    private fun manageRedirectionWhenNoOnboarding() {
         if (viewModel.isFreshVisitor) {
             goTo(WelcomeActivity.createIntent(this))
         } else {

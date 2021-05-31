@@ -97,11 +97,28 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
-        val resetOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_onboarding)
-        resetOnboardingButton.apply {
+        val resetInstallOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_install_onboarding)
+        resetInstallOnboardingButton.apply {
             setOnMenuItemClickListener {
                 profile.shouldShowOnboarding(true)
-                profile.shouldShowUpdateOnboarding(true)
+                true
+            }
+            this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
+        }
+
+        val resetUpdateOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_update_onboarding)
+        resetUpdateOnboardingButton.apply {
+            setOnMenuItemClickListener {
+                profile.deleteVersionCode()
+                true
+            }
+            this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
+        }
+
+        val resetBagManagementNewBannerFeatureButton = debugNavigationView.menu.findItem(R.id.reset_bag_management_new_feature_banner_onboarding)
+        resetBagManagementNewBannerFeatureButton.apply {
+            setOnMenuItemClickListener {
+                profile.resetNewFeatureBanner()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.onboarding
 
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.onboarding.Highlights.*
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class IsHighlightShownUseCase(
         private val onboardingRepository: OnboardingRepository,
@@ -14,7 +13,6 @@ class IsHighlightShownUseCase(
         val ff = when (key) {
             STICKERS_MANUAL,
             STICKERS_HIGHLIGHT_ONBOARDING -> true
-            ACCOUNT_CONSOMIEUX_NEW -> FeatureFlippingConfig.isOnboardingUpdateEnabled()
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
@@ -41,6 +39,5 @@ class IsHighlightShownUseCase(
 
 enum class Highlights(val maxNumberDisplay: Int = 1) {
     STICKERS_MANUAL,
-    STICKERS_HIGHLIGHT_ONBOARDING,
-    ACCOUNT_CONSOMIEUX_NEW(3);
+    STICKERS_HIGHLIGHT_ONBOARDING;
 }

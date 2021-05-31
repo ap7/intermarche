@@ -10,7 +10,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
-        private const val ONBOARDING_UPDATE_KEY = "should_display_update_onboarding"
+        private const val LAST_APP_CODE_VERSION = "LAST_APP_CODE_VERSION"
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
@@ -18,6 +18,8 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val VERSION_HOME_CUSTOMISATION = 1
         private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
         private const val DELIVERY_MESSAGE_ACCEPTED = "delivery_message_accepted"
+        private const val HIDE_BAG_MANAGEMENT_BANNER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_KEY"
+        private const val HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
     }
 
@@ -33,15 +35,21 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun shouldShowUpdateOnboarding(): Boolean {
+    override fun getLastVersionCode(): String? {
         synchronized(this) {
-            return preferencesStorage.get(ONBOARDING_UPDATE_KEY)?.toBoolean() ?: true
+            return preferencesStorage.get(LAST_APP_CODE_VERSION)
         }
     }
 
-    override fun shouldShowUpdateOnboarding(shouldShow: Boolean) {
+    override fun saveLastVersionCode(version : String) {
         synchronized(this) {
-            preferencesStorage.save(ONBOARDING_UPDATE_KEY, shouldShow.toString())
+            preferencesStorage.save(LAST_APP_CODE_VERSION, version)
+        }
+    }
+
+    override fun deleteVersionCode() {
+        synchronized(this) {
+            preferencesStorage.remove(LAST_APP_CODE_VERSION)
         }
     }
 
@@ -170,6 +178,36 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun setDeliveryMessageAccepted() {
         synchronized(this) {
             preferencesStorage.save(DELIVERY_MESSAGE_ACCEPTED, true)
+        }
+    }
+
+    override fun isNewFeatureBannerHidden(): Boolean {
+        synchronized(this) {
+            val isBannerHidden = preferencesStorage.getBoolean(HIDE_BAG_MANAGEMENT_BANNER_KEY)
+            return if (isBannerHidden) true else {
+                val currentViewCounter = preferencesStorage.getLong(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY)
+                if (currentViewCounter >= 3) {
+                    preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_KEY, true)
+                    true
+                } else {
+                    val newCounter = currentViewCounter + 1
+                    preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY, newCounter)
+                    false
+                }
+            }
+        }
+    }
+
+    override fun hideBagManagementNewFeatureBanner(doHideBanner : Boolean) {
+        synchronized(this) {
+            preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_KEY, doHideBanner)
+        }
+    }
+
+    override fun resetNewFeatureBanner() {
+        synchronized(this) {
+            preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_KEY)
+            preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY)
         }
     }
 

@@ -103,6 +103,7 @@ import com.intermarche.moninter.data.network.product.search.ProductsSearchRespon
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteBannersRepositoryImpl
+import com.intermarche.moninter.data.network.remoteconfig.RemoteOnboardingTemplatesImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteOrderStatusRepositoryImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemotePilotPdvRepoImpl
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
@@ -111,8 +112,8 @@ import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusITMApi
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
@@ -167,6 +168,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
@@ -224,13 +226,15 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideItmConnectService(onlinePreferences: OnlinePreferences,
-                                 gson: Gson,
-                                 cartSyncer: ShoppingCartSyncer,
-                                 accountService: AccountService,
-                                 authStateManager: AuthStateManager,
-                                 userCacheService: UserCacheService,
-                                 userSession: UserSession): SyncAccountService {
+    fun provideItmConnectService(
+            onlinePreferences: OnlinePreferences,
+            gson: Gson,
+            cartSyncer: ShoppingCartSyncer,
+            accountService: AccountService,
+            authStateManager: AuthStateManager,
+            userCacheService: UserCacheService,
+            userSession: UserSession
+    ): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
                                          onlinePreferences = onlinePreferences,
@@ -561,11 +565,13 @@ class DataModule {
     }
 
     @Provides
-    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
-                                 gson: Gson,
-                                 accountService: AccountService,
-                                 cache: Cache<LoyaltyState>,
-                                 localPreferences: LocalPreferences): LoyaltyRepository {
+    fun provideLoyaltyRepository(
+            loyaltyApi: LoyaltyApi,
+            gson: Gson,
+            accountService: AccountService,
+            cache: Cache<LoyaltyState>,
+            localPreferences: LocalPreferences
+    ): LoyaltyRepository {
         return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, localPreferences)
     }
 
@@ -602,11 +608,13 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideVoucherRepository(voucherApi: VoucherApi,
-                                 voucherCache: Cache<Array<DownloadableVoucher>>,
-                                 voucherStatusCache: Cache<UserVouchersStatus>,
-                                 voucherBrandsCache: Cache<Array<VoucherFilter>>,
-                                 catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
+    fun provideVoucherRepository(
+            voucherApi: VoucherApi,
+            voucherCache: Cache<Array<DownloadableVoucher>>,
+            voucherStatusCache: Cache<UserVouchersStatus>,
+            voucherBrandsCache: Cache<Array<VoucherFilter>>,
+            catalinaEncrypter: CatalinaEncrypter
+    ): VoucherRepository {
         return NetworkVoucherRepository(voucherApi = voucherApi,
                                         voucherCache = voucherCache,
                                         voucherStatusCache = voucherStatusCache,
@@ -836,14 +844,14 @@ class DataModule {
     fun provideOnboardingRepository(context: Context): OnboardingRepository = SharedPreferenceOnboardingRepository(context)
 
     @Provides
-    fun provideStickersOperationsCache(): Cache<List<StickersOperation>>
-        = InMemoryCache(TTL.expiringOnNextHour())
+    fun provideStickersOperationsCache(): Cache<List<StickersOperation>> = InMemoryCache(TTL.expiringOnNextHour())
 
     @Provides
     @Singleton
     fun provideStickersOperationsRepository(
             loyaltyApi: LoyaltyApi,
-            cache: Cache<List<StickersOperation>>): StickersOperationsRepository {
+            cache: Cache<List<StickersOperation>>
+    ): StickersOperationsRepository {
         return NetworkStickersOperationsRepository(loyaltyApi = loyaltyApi, cache = cache)
     }
 
@@ -878,7 +886,8 @@ class DataModule {
     @Singleton
     fun provideGasStationRepository(
             gasStationApi: GasStationApi,
-            cache: Cache<List<GasPrice>>): GasStationRepository {
+            cache: Cache<List<GasPrice>>
+    ): GasStationRepository {
         return GasStationRepositoryImp(gasStationApi, cache)
     }
 
@@ -918,7 +927,8 @@ class DataModule {
     @Singleton
     fun provideAuthRepository(
             urlEnvConfig: UrlEnvConfig,
-            cache: Cache<AuthServiceConfiguration>): AuthRepository {
+            cache: Cache<AuthServiceConfiguration>
+    ): AuthRepository {
         return AuthRepositoryImpl(
                 urlEnvConfig.itmConnectDiscoveryUrl,
                 urlEnvConfig.itmConnectDiscoveryUrlLegacy,
@@ -929,5 +939,11 @@ class DataModule {
     @Provides
     fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
         return AuthStateManager(preferencesStorage)
+    }
+
+    @Provides
+    @Singleton
+    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract): RemoteOnboardingTemplatesRepo {
+        return RemoteOnboardingTemplatesImpl(remoteConfigContract)
     }
 }

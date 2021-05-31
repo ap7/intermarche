@@ -1765,7 +1765,9 @@
     <!-- Navigation Drawer -->
     <string name="drawer_reset_all_button_text">Reset all features</string>
     <string name="drawer_reset_highlight_button_text">Reset highlights and bottom views</string>
-    <string name="drawer_reset_onboarding">Reset onboarding display</string>
+    <string name="drawer_reset_install_onboarding">Reset install onboarding display</string>
+    <string name="drawer_reset_update_onboarding">Reset update onboarding display</string>
+    <string name="drawer_reset_bag_management_new_feature_banner">Reset bag management new feature banner display</string>
     <string name="drawer_batch_debugger">Batch debugger</string>
     <string name="drawer_analytics_button_text">Analytics</string>
     <string name="drawer_graphic_charter_button_text">Graphic charter</string>
@@ -1872,7 +1874,8 @@
     <string name="delivery_service_provider_title">Prestataire de livraison</string>
 
 	<!--Delivery - Moving for the planet-->
-	<string name="delivery_slot_moving_for_the_planet">Faites un geste pour la planète en récupérant votre commande avec vos propres sacs.</string>
+	<string name="delivery_slot_moving_for_the_planet_title">Faites un geste pour la planète</string>
+	<string name="delivery_slot_moving_for_the_planet_desc">Récupérez votre commande avec vos propres sacs.</string>
 
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">Fidélité</string>

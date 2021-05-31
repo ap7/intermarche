@@ -37,6 +37,7 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
+import com.intermarche.moninter.domain.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -52,14 +53,13 @@ import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -90,9 +90,11 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
@@ -131,7 +133,10 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
-import com.intermarche.moninter.ui.account.consomieux.*
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
@@ -515,14 +520,22 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideSplashViewModel(appVersionManager: AppVersionManager,
-                               localStoreRepository: UserLocalStoreRepository,
-                               userSession: UserSession,
-                               userProfile: UserProfile): SplashViewModel {
+    fun provideSplashViewModel(
+            appVersionManager: AppVersionManager,
+            localStoreRepository: UserLocalStoreRepository,
+            userSession: UserSession,
+            userProfile: UserProfile,
+            remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
+            remotePilotPdvUseCase: GetRemotePilotPdvUseCase,
+            bagManagementManager: BagManagementManager
+    ): SplashViewModel {
         return SplashViewModel(userLocalStoreRepository = localStoreRepository,
                                userSession = userSession,
                                appVersionManager = appVersionManager,
-                               userProfile = userProfile)
+                               userProfile = userProfile,
+                               remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase,
+                               remotePilotPdvUseCase = remotePilotPdvUseCase,
+                               bagManagementManager = bagManagementManager)
     }
 
     @Provides

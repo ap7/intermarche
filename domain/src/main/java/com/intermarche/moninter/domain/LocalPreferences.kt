@@ -4,10 +4,6 @@ import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.domain.home.KeyHomeItems
 
 interface LocalPreferences {
-    fun shouldShowOnboarding(): Boolean
-    fun shouldShowOnboarding(shouldShow: Boolean)
-    fun shouldShowUpdateOnboarding(): Boolean
-    fun shouldShowUpdateOnboarding(shouldShow: Boolean)
     fun hasAccessToStore(storeId: String): Boolean
     fun grantAccessToStore(storeId: String)
     fun answeredBetaQuestion(feedbackType: FeedbackType)
@@ -28,4 +24,18 @@ interface LocalPreferences {
 
     fun isDeliveryMessageAccepted() : Boolean
     fun setDeliveryMessageAccepted()
+
+    //Onboarding
+    fun shouldShowOnboarding(): Boolean
+    fun shouldShowOnboarding(shouldShow: Boolean)
+    fun getLastVersionCode() : String?
+    fun saveLastVersionCode(version : String)
+
+    //BagMangement Feature visibility
+    fun isNewFeatureBannerHidden() : Boolean
+    fun hideBagManagementNewFeatureBanner(doHideBanner : Boolean)
+
+    //used for debug Testing
+    fun deleteVersionCode()
+    fun resetNewFeatureBanner()
 }

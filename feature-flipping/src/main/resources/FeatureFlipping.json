@@ -206,6 +206,11 @@
       "isEnabled": true
     },
     {
+      "id": "bag_management_pilot",
+      "name": "Consigne Sac pdv pilot",
+      "isEnabled": true
+    },
+    {
       "id": "scan_extended",
       "name": "scan étendu",
       "isEnabled": true
@@ -254,11 +259,6 @@
       "id": "wip_consomieux_spendable_money",
       "name": "Euros à dépenser",
       "isEnabled": false
-    },
-    {
-      "id": "onboarding_update",
-      "name": "Onboarding Update",
-      "isEnabled": true
     },
     {
       "id": "tech_consomieux_products_details",

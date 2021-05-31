@@ -36,7 +36,6 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
         return when(key) {
             Highlights.STICKERS_MANUAL -> "stickers_manual"
             Highlights.STICKERS_HIGHLIGHT_ONBOARDING -> "stickers_highlight_onboarding"
-            Highlights.ACCOUNT_CONSOMIEUX_NEW -> "account_consomieux_highlight_new"
         }
     }
 }

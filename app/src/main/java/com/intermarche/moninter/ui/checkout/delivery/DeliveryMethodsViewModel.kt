@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -10,7 +11,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
+import com.intermarche.moninter.domain.BagManagementManager
 import com.intermarche.moninter.domain.UnauthorizedException
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -18,6 +21,8 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
+import com.intermarche.moninter.domain.remoteconfig.PilotPdv
+import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -26,6 +31,7 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.toLiveData
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
@@ -43,6 +49,9 @@ class DeliveryMethodsMainViewModel(
         private val totalCommandUseCase: TotalCommandUseCase,
         private val getDeliveriesUseCase: GetDeliveriesUseCase,
         private val tagManager: TagManager,
+        private val userProfile: UserProfile,
+        private val bagManagementManager: BagManagementManager,
+        private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
         private val tagContext: TagContext): ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
@@ -211,6 +220,18 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
+    fun hideNewFeatureBanner() {
+        userProfile.hideBagManagementNewFeatureBanner(true)
+    }
+
+    fun isBagManagementEnabled(): Boolean {
+        return bagManagementManager.isBagManagementActive(pilotPdvUseCase.getPilotPdv())
+    }
+
+    fun isNewFeatureBannerHidden(): Boolean {
+        return userProfile.isNewFeatureBannerHidden()
+    }
+
     fun refreshItmDeliveries() {
         compositeDisposable += chooseDeliveryUseCase.refreshItmDeliveries()
                 .subscribeOn(ItmSchedulers.io())
@@ -304,6 +325,9 @@ class DeliveryMethodsMainViewModelFactory(
         private val totalCommandUseCase: TotalCommandUseCase,
         private val getDeliveriesUseCase: GetDeliveriesUseCase,
         private val tagManager: TagManager,
+        private val userProfile: UserProfile,
+        private val bagManagementManager: BagManagementManager,
+        private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
         private val tagContext: TagContext): ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
             chooseDeliveryUseCase,
@@ -311,5 +335,8 @@ class DeliveryMethodsMainViewModelFactory(
             totalCommandUseCase,
             getDeliveriesUseCase,
             tagManager,
+            userProfile,
+            bagManagementManager,
+            pilotPdvUseCase,
             tagContext) as T
 }

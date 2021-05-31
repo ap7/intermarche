@@ -73,7 +73,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                       ?: 0.0)
 
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
-
+            val isBagManagementActive = activityViewModel.isBagManagementEnabled() && deliveryMethod.accessMode == AccessMode.DRIVE && deliveryMethod.isMovingForThePlanet
+            val hideNewBanner = if (isBagManagementActive) activityViewModel.isNewFeatureBannerHidden() else false
             viewManager = DeliverySlotsViewManager(view = view,
                                                    timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
                                                                                 accessMode = deliveryMethod.accessMode,
@@ -85,10 +86,14 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
                                                                                 price = activityViewModel?.getCartPrice()
                                                                                         ?: 0.0,
-                                                                                onNeedBagUpdate = { newValue ->
-                                                                                    activityViewModel.updateNeedBag(newValue)
+                                                                                onNeedBagUpdate = { (isUpdate, hideBanner) ->
+                                                                                    if (hideBanner) {
+                                                                                        activityViewModel.hideNewFeatureBanner()
+                                                                                    }
+                                                                                    activityViewModel.updateNeedBag(isUpdate)
                                                                                 },
-                                                                                isMovingForThePlanet = deliveryMethod.isMovingForThePlanet,
+                                                                                isBagManagementActive = isBagManagementActive,
+                                                                                hideNewBanner = hideNewBanner,
                                                                                 tagManager = tagManager),
                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
                                                                                  deliveryMethod.toImage(),

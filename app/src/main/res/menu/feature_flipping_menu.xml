@@ -38,9 +38,17 @@
 			android:title="@string/drawer_reset_highlight_button_text" />
 	</group>
 	<group>
-		<item android:id="@+id/reset_onboarding"
-			android:title="@string/drawer_reset_onboarding" />
+		<item android:id="@+id/reset_install_onboarding"
+			android:title="@string/drawer_reset_install_onboarding" />
 	</group>
+    <group>
+		<item android:id="@+id/reset_update_onboarding"
+			android:title="@string/drawer_reset_update_onboarding" />
+	</group>
+    <group>
+        <item android:id="@+id/reset_bag_management_new_feature_banner_onboarding"
+            android:title="@string/drawer_reset_bag_management_new_feature_banner" />
+    </group>
     <group>
         <item android:id="@+id/analytics"
             android:title="@string/drawer_analytics_button_text" />

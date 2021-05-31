@@ -40,8 +40,9 @@ class TimeSlotsView(private val view: RecyclerView,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
                     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                     private val price: Double? = null,
-                    private val onNeedBagUpdate: ((Boolean) -> Unit)? = null,
-                    private val isMovingForThePlanet: Boolean = false,
+                    private val onNeedBagUpdate: ((Pair<Boolean, Boolean>) -> Unit)? = null,
+                    private val isBagManagementActive: Boolean = false,
+                    private val hideNewBanner : Boolean = false,
                     val tagManager: TagManager) {
 
     private val adapter by unsafeLazy {
@@ -51,7 +52,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 ) { view -> DeliverySlotDescView(view) },
                 Binder(R.id.type_delivery_slot_bag_management,
                        R.layout.delivery_slot_bag_management
-                ) { view -> BagManagementView(view, onNeedBagUpdate, tagManager) },
+                ) { view -> BagManagementView(view, onNeedBagUpdate, tagManager, hideNewBanner) },
                 Binder(R.id.type_delivery_slot_item,
                        R.layout.delivery_slot_list_item
                 ) { view -> TimeSlotItemView(view, onDeliverySlotSelected) },
@@ -100,11 +101,9 @@ class TimeSlotsView(private val view: RecyclerView,
         }
         listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
 
-        if (accessMode == AccessMode.DRIVE && FeatureFlippingConfig.isBagManagementEnabled()) {
-            onNeedBagUpdate?.let { it(true) } // init needBag to true if FF is true
-            if (isMovingForThePlanet) {
-                listItems.add(1, BagManagementItem())
-            }
+        if (isBagManagementActive) {
+            onNeedBagUpdate?.let { it(Pair(first = true, second = false)) }
+            listItems.add(1, BagManagementItem())
         }
 
         adapter.setItems(listItems, notifyChanges = false)
@@ -186,12 +185,16 @@ class TimeSlotsView(private val view: RecyclerView,
         override val viewType = R.id.type_delivery_slot_bag_management
     }
 
-    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Boolean) -> Unit)?, private val tagManager: TagManager) : ViewHolderDelegate<BagManagementItem> {
+    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Pair<Boolean, Boolean>) -> Unit)?, private val tagManager: TagManager, private val isNewFeatureBannerHidden : Boolean) : ViewHolderDelegate<BagManagementItem> {
         override fun bindItem(item: BagManagementItem) {
             val switchView = view.findViewById<SwitchCompat>(R.id.delivery_slot_moving_for_the_planet_switch)
+            val newFeatureBanner = view.findViewById<TextView>(R.id.new_feature_banner)
+            if (isNewFeatureBannerHidden) {
+                newFeatureBanner.go()
+            }
             onNeedBagUpdate?.let {
                 switchView.setOnCheckedChangeListener { _, newValue ->
-                    it(!newValue)
+                    it(Pair(!newValue, true))
                     val context = view.context
                     if (newValue) {
                         tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_drive_move_for_planet_yes), eventLabel = null)

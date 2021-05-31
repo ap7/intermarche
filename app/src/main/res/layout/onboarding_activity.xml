@@ -60,7 +60,7 @@
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:onClick="@{() -> model.onClickSkipButton()}"
-			android:text="@string/onboarding_cta_skip"
+			android:text="@{model.skipButtonWording}"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toEndOf="@id/guideline_right"
 			app:layout_constraintStart_toStartOf="@id/guideline_left"

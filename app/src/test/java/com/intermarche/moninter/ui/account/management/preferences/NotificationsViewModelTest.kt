@@ -52,7 +52,7 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = false, sms = false, mail = true, groupement = true, emailItm = true, emailPartner = false, smsItm = true, smsPartner = false, shareDetails = true),
                 newsletterOptions = options,
@@ -82,7 +82,7 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
                 newsletterOptions = options,
@@ -106,7 +106,7 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
                 newsletterOptions = options,
@@ -131,7 +131,7 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null),
+                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
                         accountOptOuts = OptOuts()
                 )
         ))
@@ -153,7 +153,7 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null),
+                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
                         accountOptOuts = OptOuts()
                 )
         ))
@@ -173,7 +173,7 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null),
+                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
                         accountOptOuts = OptOuts()
                 )
         ))

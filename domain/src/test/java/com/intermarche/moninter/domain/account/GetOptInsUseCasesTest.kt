@@ -33,7 +33,7 @@ class GetOptInsUseCasesTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -58,7 +58,7 @@ class GetOptInsUseCasesTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
         given(userPreferences.getAccount()).willReturn(account)
 
@@ -85,7 +85,7 @@ class GetOptInsUseCasesTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(newsletterService.getNewsletterOptions(eq(true))).willReturn(Single.just(newsletterOptions))
         given(accountService.fetchAccount(eq("accountId"))).willReturn(Single.just(account))
@@ -119,7 +119,7 @@ class GetOptInsUseCasesTest {
                 .check(0) {
                     assertThat(it).isNotNull()
                     assertThat(it.accountOptins).isEqualTo(account.optins)
-                    assertThat(it.newsletterOptions).isEqualTo(NewsletterOptions(null, null, null))
+                    assertThat(it.newsletterOptions).isEqualTo(NewsletterOptions(null, null, null, null))
                 }
     }
 

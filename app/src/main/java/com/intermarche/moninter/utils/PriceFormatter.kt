@@ -17,7 +17,11 @@ object PriceFormatter {
 
     val dfCache: MutableMap<Locale, NumberFormat> = ConcurrentHashMap()
 
-    fun itmPriceFormat(locale: Locale = Locale.getDefault(), currency: Currency?, price: Double, fractionDigits: Int = 2): String {
+    fun itmPriceFormat(
+        locale: Locale = Locale.getDefault(),
+        currency: Currency? = com.intermarche.moninter.core.currency,
+        price: Double,
+        fractionDigits: Int = 2): String {
         return currency?.let {
             val currencyNumberFormat = NumberFormat.getCurrencyInstance(locale)
             // Currency instance is NOT thread safe, AND instance is shared and can't be helped...

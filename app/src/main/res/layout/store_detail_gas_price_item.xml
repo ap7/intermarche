@@ -39,7 +39,7 @@
         android:textColor="@color/black"
         android:textSize="13sp"
         android:fontFamily="@font/opensans_semibold"
-        android:text="@{@string/store_detail_gas_price_label(model.price)}"
+        android:text="@{model.price}"
         tools:text="1,535 €/L"
         />
 </LinearLayout>

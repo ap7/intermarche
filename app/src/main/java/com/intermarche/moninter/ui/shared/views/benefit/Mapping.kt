@@ -3,13 +3,11 @@ package com.intermarche.moninter.ui.shared.views.benefit
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.domain.store.prospectus.BenefitUiFlutter
@@ -43,9 +41,6 @@ fun Benefit.toFlutter(resources: AndroidResources,
                                               leftText = toLeftText(resources, locale, currency).toString(),
                                               rightText = toRightText(resources).toString())
 
-        is ProspectusBenefit -> BenefitUiFlutter(background = resources.getString(R.color.benefit_prospectus),
-                                                 leftText = resources.getString(R.string.benefit_prospectus_text_left),
-                                                 rightText = resources.getString(R.string.benefit_prospectus_text_right))
         is CurrentlyBenefit, is GoodDealBenefit -> BenefitUiFlutter(background = null,
                                                                     leftText = null,
                                                                     rightText = resources.getString(R.string.benefit_currently_text_right_no_html))
@@ -74,10 +69,6 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                                    endIcon = R.drawable.ic_bundle_end,
                                    leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount))
 
-    is ProspectusBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_prospectus),
-                                      leftText = resources.getString(R.string.benefit_prospectus_text_left).toHtmlSpanned(),
-                                      rightText = resources.getString(R.string.benefit_prospectus_text_right).toHtmlSpanned(),
-                                      leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_prospectus))
     is CurrentlyBenefit, is GoodDealBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_currently),
                                                          leftText = null,
                                                          rightText = resources.getString(R.string.benefit_currently_text_right).toHtmlSpanned(),

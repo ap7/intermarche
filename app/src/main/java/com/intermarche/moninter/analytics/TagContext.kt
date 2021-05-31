@@ -48,10 +48,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -656,7 +656,7 @@ fun getBenefitTag(product: Product): String {
         product.isMarketPlace -> "marketplace"
         product.benefit is BundleDiscount -> "lot virtuel"
         product.benefit is LoyaltyCardBenefit -> "avantage carte"
-        product.benefit is ProspectusBenefit -> "prospectus"
+        product.benefit is CurrentlyBenefit -> "prospectus"
         product.benefit is ImmediateReduction -> "remise immediate"
         else -> "no benefit"
     }

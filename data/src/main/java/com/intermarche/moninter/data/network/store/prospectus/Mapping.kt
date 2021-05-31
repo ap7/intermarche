@@ -70,8 +70,6 @@ private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
 
 private fun makeDescription(desc1: String?, desc2: String?, desc3: String?): String = listOf(desc1, desc2, desc3).filter { !it.isNullOrBlank() }.joinToString("\n")
 
-private val benefitDateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
-
 fun String?.toDoubleSafe(): Double {
     return if (this.isNullOrEmpty()) {
         0.0

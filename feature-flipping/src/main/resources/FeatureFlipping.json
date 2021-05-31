@@ -71,11 +71,6 @@
       "isEnabled": true
     },
     {
-      "id": "en_ce_moment",
-      "name": "Avantage En ce moment",
-      "isEnabled": true
-    },
-    {
       "id": "bon_plan",
       "name": "Avantage Bon Plan",
       "isEnabled": true

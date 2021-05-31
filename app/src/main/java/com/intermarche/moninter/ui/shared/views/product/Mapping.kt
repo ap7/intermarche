@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
@@ -91,10 +90,6 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
         }
     } ?: ""
 
-    is ProspectusBenefit -> expirationDate?.let {
-        WordingServiceImp.getStringByName(BENEFIT_PROSPECTUS_DESCRIPTION)
-                .format(DateFormatter.format(it))
-    } ?: ""
     is CurrentlyBenefit -> {
         expirationDate?.let {
             WordingServiceImp.getStringByName(CURRENTLY_BENEFIT_DESCRIPTION)

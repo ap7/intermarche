@@ -21,13 +21,11 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.ProductMarketPlace
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.filterOut
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.isFree
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
@@ -183,7 +181,7 @@ internal fun ProductJson.BenefitJson.toBenefit(dataFormatter: DateTimeFormatter 
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(dataFormatter)
     BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(dataFormatter)
     BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(dataFormatter)
-    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) toCurrentlyBenefit(dataFormatter) else toProspectusBenefit(dataFormatter)
+    BENEFIT_CATEGORY_PROSPECTUS -> toCurrentlyBenefit(dataFormatter)
     BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
@@ -215,11 +213,6 @@ private fun ProductJson.BenefitJson.toBundleDiscount(dataFormatter: DateTimeForm
                                                                                                                                                  flashSale = flashSaleJson?.toDomain(),
                                                                                                                                                  startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                                                                                                  notOutOfDate = notOutOfDate)
-
-private fun ProductJson.BenefitJson.toProspectusBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
-                                                                                                                                                       expirationDate = endDate?.toZonedDateTime(dataFormatter),
-                                                                                                                                                       startDate = startDate?.toZonedDateTime(dataFormatter),
-                                                                                                                                                       notOutOfDate = notOutOfDate)
 
 private fun ProductJson.BenefitJson.toCurrentlyBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(dataFormatter),
                                                                                                                                                      startDate = startDate?.toZonedDateTime(dataFormatter),
@@ -264,7 +257,5 @@ const val BENEFIT_CATEGORY_GOOD_DEAL = "BON_PLAN"
 const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 const val BENEFIT_TYPE_UNIT = "UNITE"
-
-const val PICTOGRAM_CATEGORY_QUALITY = 6
 
 

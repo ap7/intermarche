@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.ProductMarketPlace
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.Ratings
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
@@ -85,7 +84,6 @@ class Data {
         val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 4, expirationDate)
         val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)
         val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
-        val prospectusBenefit = ProspectusBenefit(4, expirationDate)
         val currentlyBenefit = CurrentlyBenefit(4, expirationDate)
         val goodDealBenefit = GoodDealBenefit(4, expirationDate)
 

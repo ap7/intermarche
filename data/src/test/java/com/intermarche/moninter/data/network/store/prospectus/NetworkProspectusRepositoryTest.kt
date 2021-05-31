@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.store.prospectus.Data.Json
 import com.intermarche.moninter.data.network.store.prospectus.HomeProspectusResponseJson.HomeProspectusJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -54,7 +53,6 @@ class NetworkProspectusRepositoryTest {
     fun before() {
 
         repository = NetworkProspectusRepository(api, apiItm, homeProspectusCache, prospectusCache, prospectusListCache)
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
         FeatureFlippingLocal.init(mockPrefs)
 
@@ -361,7 +359,6 @@ class NetworkProspectusRepositoryTest {
     fun should_get_prospectus_products_from_API_when_cache_is_empty_legacy() {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { false }
         given(prospectusListCache.get(any())).willReturn(null)
         val p1 = Data.Json().prospectusProduct1
         val response = listOf(p1).toResponse()
@@ -379,7 +376,7 @@ class NetworkProspectusRepositoryTest {
                     assertThat(it.products[0].oldPrice).isEqualTo(13.5)
                     assertThat(it.products[0].ean13).isEqualTo(p1.ean13)
                     assertThat(it.products[0].advantage).isNotNull()
-                    assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
+                    assertThat(it.products[0].advantage).isInstanceOf(CurrentlyBenefit::class.java)
                 }
         verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
     }
@@ -438,7 +435,6 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
 
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { false }
         given(FeatureFlippingConfig.isBonPlanEnabled()).willAnswer { false }
         val p1 = Json().prospectusProduct1
 
@@ -455,7 +451,7 @@ class NetworkProspectusRepositoryTest {
                     assertThat(it.products[0].id).isEqualTo(p1.productId)
                     assertThat(it.products[0].ean13).isEqualTo(p1.ean13)
                     assertThat(it.products[0].advantage).isNotNull()
-                    assertThat(it.products[0].advantage).isInstanceOf(ProspectusBenefit::class.java)
+                    assertThat(it.products[0].advantage).isInstanceOf(CurrentlyBenefit::class.java)
                 }
 
         verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
@@ -468,7 +464,6 @@ class NetworkProspectusRepositoryTest {
     fun should_get_prospectus_products_from_API_when_cache_is_not_empty_but_force() {
         // Given
         val p1 = Json().prospectusProduct1FFON
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { true }
 
         val response = listOf(p1).toResponse()
@@ -496,7 +491,6 @@ class NetworkProspectusRepositoryTest {
     fun should_get_prospectus_products_from_API_when_cache_is_not_empty_but_force_legacy() {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { true }
 
         val p1 = Json().prospectusProduct1
         val response = listOf(p1).toResponse()
@@ -523,11 +517,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_use_different_keys_for_cache_when_queries_change() {
         // Given
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { true }
-
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { true }
-
         given(apiItm.getProspectusProducts(any(), any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
 
         // When
@@ -547,8 +537,6 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_use_different_keys_for_cache_when_queries_change_legacy() {
         // Given
-        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { false }
-
         given(api.getCatalog(any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
 
         // When

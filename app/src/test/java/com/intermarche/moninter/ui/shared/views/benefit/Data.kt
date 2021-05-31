@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui.shared.views.benefit
 
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import org.threeten.bp.ZonedDateTime
 
 class Data {
@@ -28,8 +28,8 @@ class Data {
                                             bundleSize = 3,
                                             expirationDate = ZonedDateTime.now(),
                                             maxAllowedCount = 3)
-        val prospectusBenefit = ProspectusBenefit(maxAllowedCount = 4,
-                                                  expirationDate = ZonedDateTime.now())
+        val prospectusBenefit = CurrentlyBenefit(maxAllowedCount = 4,
+                                                      expirationDate = ZonedDateTime.now())
 
     }
 }

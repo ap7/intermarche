@@ -41,7 +41,7 @@ class GetOptInsUseCase(private val accountService: AccountService,
                     getNewsletter.onErrorResumeNext {
                         Timber.w(it)
                         when {
-                            accountOptinsOptouts.first.email != true -> Single.just(NewsletterOptions(null, null, null))
+                            accountOptinsOptouts.first.email != true -> Single.just(NewsletterOptions(null, null, null, null))
                             else -> Single.error(it)
                         }
                     }.map { OptinStatus(accountOptins = accountOptinsOptouts.first, accountOptOuts = accountOptinsOptouts.second, newsletterOptions = it) }

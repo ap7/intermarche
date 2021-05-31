@@ -138,6 +138,9 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
             optinDriveInfoTitle = optinStatus.newsletterOptions.driveInfo?.title ?: ""
             optinPromoTitle = optinStatus.newsletterOptions.promo?.title ?: ""
             optinFidTitle = optinStatus.newsletterOptions.fid?.title ?: ""
+
+            optinStoreNewsTitle = optinStatus.newsletterOptions.storeNews?.title ?: ""
+            optinStoreNews = optinStatus.newsletterOptions.storeNews?.isActive
         }
     }
 
@@ -168,7 +171,9 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                                 promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo
                                         ?: false),
                                 fid = NewsletterOption(form.optinFidTitle ?: "", form.optinFid
-                                        ?: false)
+                                        ?: false),
+                                storeNews = NewsletterOption(form.optinStoreNewsTitle ?: "", form.optinStoreNews
+                                    ?: false)
                         )
                 ))
                 .doOnSubscribe { isLoading.set(true) }
@@ -268,6 +273,12 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
 
     @get:Bindable
     var optinDriveInfoTitle: String by bindable("", BR.optinDriveInfoTitle)
+
+    @get:Bindable
+    var optinStoreNewsTitle: String by bindable("", BR.optinStoreNewsTitle)
+
+    @get:Bindable
+    var optinStoreNews: Boolean? by bindable(null, BR.optinStoreNews, ::onChange)
 
     private val isWriting = AtomicBoolean(false)
 

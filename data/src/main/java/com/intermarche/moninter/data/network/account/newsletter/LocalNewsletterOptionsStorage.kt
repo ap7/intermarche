@@ -13,6 +13,7 @@ class LocalNewsletterOptionsStorage(context: Context) {
         private const val DRIVE_INFO = "DRIVE_INFO"
         private const val PROMO_INFO = "PROMO_INFO"
         private const val FID_INFO = "FID_INFO"
+        private const val STORE_NEWS = "STORE_NEWS"
     }
 
     private val prefs = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE)
@@ -24,7 +25,8 @@ class LocalNewsletterOptionsStorage(context: Context) {
             return NewsletterOptions(
                     driveInfo = opt(DRIVE_INFO),
                     promo = opt(PROMO_INFO),
-                    fid = opt(FID_INFO)
+                    fid = opt(FID_INFO),
+                    storeNews = opt(STORE_NEWS)
             )
         }
         set(value) {
@@ -36,6 +38,7 @@ class LocalNewsletterOptionsStorage(context: Context) {
                 value.fid?.let { putString(FID_INFO, buildGson().toJson(it)) }
                 value.promo?.let { putString(PROMO_INFO, buildGson().toJson(it)) }
                 value.driveInfo?.let { putString(DRIVE_INFO, buildGson().toJson(it)) }
+                value.storeNews?.let { putString(STORE_NEWS, buildGson().toJson(it)) }
 
                 putBoolean(HAS_DATA, true)
                 apply()

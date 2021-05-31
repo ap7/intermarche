@@ -51,6 +51,7 @@ class AccountRequestBuilder private constructor() {
         var emailPartner: Boolean? = null
         var smsPartner: Boolean? = null
         var smartConso: Boolean? = null
+        var storeNews: Boolean? = null
     }
 
     class OptoutBuilder {

@@ -8,6 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnClickListener
 import android.view.ViewGroup
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import android.widget.LinearLayout
 import androidx.annotation.ColorRes
 import androidx.annotation.LayoutRes
@@ -27,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.store.details.GasPriceViewModel
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -52,7 +55,8 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
 }
 
 
-@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager", "onItemClick" ,requireAll = false)
+@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager",
+  "onItemClick", "itemsAnimationRes", requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -63,7 +67,8 @@ fun autobind(recycler: RecyclerView,
              lastPositionReachedEvent: InverseBindingListener?,
              adaptPagingUpdate: Boolean?,
              forceLayoutManager: Boolean? = false,
-             onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null) {
+             onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null,
+             itemsAnimationRes: Int? = null) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
@@ -74,6 +79,8 @@ fun autobind(recycler: RecyclerView,
 
     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
         onItemClickListener?.let { setOnItemClickListener(it) }
+        setItemsAnimation(if (itemsAnimationRes != null && itemsAnimationRes > 0)
+            AnimationUtils.loadAnimation(recycler.context, itemsAnimationRes) else null)
         replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
 
@@ -213,10 +220,17 @@ fun captureLastPosition(view: RecyclerView): Int {
 
 
 @BindingAdapter("onScrollListener")
-fun addSOnScrollListener(view: RecyclerView,onScrollListener: OnScrollListener?){
+fun addSOnScrollListener(view: RecyclerView, onScrollListener: OnScrollListener?){
     onScrollListener?.let {
         view.addOnScrollListener(it)
 
+    }
+}
+
+@BindingAdapter("itemTouchHelper", "attachItemTouchHelper")
+fun setItemTouchHelper(view: RecyclerView, itemTouchHelper: ItemTouchHelper?, attach: Boolean = true) {
+    itemTouchHelper?.let {
+        itemTouchHelper.attachToRecyclerView(if (attach) view else null)
     }
 }
 
@@ -264,6 +278,7 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
     private val inflater = LayoutInflater.from(context)
 
     private var itemClickListener: OnItemClickListener<AutobindedViewModel>? = null
+    private var itemsAnimation: Animation? = null
     val viewModels: MutableList<AutobindedViewModel> = ArrayList()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GenericAutobindedViewHolder {
@@ -285,6 +300,19 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
                 itemClickListener.onItemClick(viewModel)
             }
         }
+
+    }
+
+    override fun onViewAttachedToWindow(holder: GenericAutobindedViewHolder) {
+        super.onViewAttachedToWindow(holder)
+        if (itemsAnimation != null) {
+            holder.itemView.startAnimation(itemsAnimation)
+        }
+    }
+
+    override fun onViewDetachedFromWindow(holder: GenericAutobindedViewHolder) {
+        super.onViewDetachedFromWindow(holder)
+        holder.itemView.clearAnimation()
     }
 
     fun replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?) {
@@ -315,6 +343,13 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
 
     fun setOnItemClickListener(listener: OnItemClickListener<AutobindedViewModel>) {
         itemClickListener = listener
+    }
+
+    fun setItemsAnimation(animation: Animation?) {
+        if (itemsAnimation != animation) {
+            itemsAnimation = animation
+            notifyDataSetChanged()
+        }
     }
 }
 

@@ -2,14 +2,17 @@ package com.intermarche.moninter.ui.home.view
 
 import android.content.Context
 import android.graphics.Color
+import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
+import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.SnapHelper
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -20,13 +23,22 @@ import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E85
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GPL
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.UNKNOWN
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
+import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
+import com.intermarche.moninter.ui.store.details.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
+import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -50,6 +62,10 @@ class HomeGasPricesViewModel(
 
     val defaultImageRes = R.drawable.bg_home_gas_prices
 
+    val isDragNDropActive = ObservableBoolean(false)
+    val itemsAnimation = ObservableInt(0)
+    val editOrderRes = ObservableInt(R.drawable.ic_edit)
+
     fun getLayoutManager(context: Context, recyclerView: RecyclerView): LayoutManager {
         if (recyclerView.onFlingListener == null) {
             val snapHelper: SnapHelper = LinearSnapHelper()
@@ -59,13 +75,42 @@ class HomeGasPricesViewModel(
         return LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
     }
 
+    val dragNDropHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0) {
+            override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder): Boolean {
+                onSwipeItem(viewHolder.adapterPosition, target.adapterPosition)
+                return true
+            }
+
+            override fun onSwiped(viewHolder: ViewHolder, direction: Int) {}
+        })
+
+    fun onClickEditOrder(view: View) {
+        val context = view.context
+        if (isDragNDropActive.get()) {
+            gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasTypeViewModel)?.type })
+            isDragNDropActive.set(false)
+            editOrderRes.set(R.drawable.ic_edit)
+            itemsAnimation.set(0)
+            refreshGasPrices()
+        } else {
+            gasPrices.clear()
+            gasPrices.addAll(
+                gasStationUseCase.getPersonalizedOrder().map { GasTypeViewModel(it, context) })
+            isDragNDropActive.set(true)
+            editOrderRes.set(R.drawable.ic_close)
+            itemsAnimation.set(R.anim.wobble)
+        }
+    }
+
+    // Private
 
     private val compositeDisposable = CompositeDisposable()
     private fun refreshGasPrices() {
         isOpen247.set(gasStationUseCase.getHours())
         gasPrices.clear()
-        gasPrices.add(LoaderAutobindedViewModel())
-        compositeDisposable += gasStationUseCase.getPrices()
+        gasPrices.add(LoaderAutobindedViewModel(backgroundRes = R.color.transparent))
+        compositeDisposable += gasStationUseCase.getSortedPrices()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ prices ->
@@ -82,6 +127,15 @@ class HomeGasPricesViewModel(
                                isShown.set(false)
                            })
     }
+
+    private fun onSwipeItem(from: Int, to: Int) {
+        val toItem = gasPrices[to]
+        val fromItem = gasPrices[from]
+        gasPrices[from] = toItem
+        gasPrices[to] = fromItem
+    }
+
+    // Lifecycle
 
     init {
         compositeDisposable += getDynamicUiUseCase.getCategoryDynamicUi(DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)

@@ -1,8 +1,12 @@
 package com.intermarche.moninter.data.local
 
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.gasstation.GasPrice
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems
 
@@ -21,6 +25,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val HIDE_BAG_MANAGEMENT_BANNER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_KEY"
         private const val HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
+        private const val GAS_PRICES_ORDER = "gas_prices_order"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -208,6 +213,24 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         synchronized(this) {
             preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_KEY)
             preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY)
+
+        }
+    }
+
+    override fun getGasPricesOrder(): List<GasPrice.Type> {
+        synchronized(this) {
+            val json = preferencesStorage.get(GAS_PRICES_ORDER)
+            return try {
+                Gson().fromJson(json, object : TypeToken<List<Type>>() {}.type)
+            } catch (e: Exception) {
+                emptyList()
+            }
+        }
+    }
+
+    override fun setGasPricesOrder(order: List<GasPrice.Type>) {
+        synchronized(this) {
+            preferencesStorage.save(GAS_PRICES_ORDER, Gson().toJson(order))
         }
     }
 

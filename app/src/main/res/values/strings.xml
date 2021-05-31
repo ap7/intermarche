@@ -414,6 +414,12 @@
     <string name="home_gas_prices_update">Mis à jour le %s</string>
     <string name="home_gas_prices_source">Source www.prix-carburants.gouv.fr</string>
     <string name="home_gas_price_label">%s €/L</string>
+    <string name="home_gas_price_name_E10">E10</string>
+    <string name="home_gas_price_name_SP98">SP98</string>
+    <string name="home_gas_price_name_SP95">SP95</string>
+    <string name="home_gas_price_name_E85">E85</string>
+    <string name="home_gas_price_name_GAZOLE">Gazole</string>
+    <string name="home_gas_price_name_GPL">GPLc</string>
 
     <!-- Home ShopAnimations -->
     <string name="home_shop_animations_text_tension_end"> pour participer à notre anniversaire.</string>
@@ -905,7 +911,6 @@
     <string name="store_detail_exceptional_closing"><![CDATA[<font color="#f48a3a">Fermé <b>%s</b> %s</font>]]></string>
     <string name="store_detail_gas_station">Station service</string>
     <string name="store_detail_gas_title">Carburants</string>
-    <string name="store_detail_gas_price_label">%s €/L</string>
     <string name="store_detail_gas_update_date">Mis à jour le %s</string>
     <string name="store_detail_gas_source">Source www.prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>

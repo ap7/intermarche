@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.home.KeyHomeItems
 
 interface LocalPreferences {
@@ -38,4 +39,7 @@ interface LocalPreferences {
     //used for debug Testing
     fun deleteVersionCode()
     fun resetNewFeatureBanner()
+
+    fun getGasPricesOrder(): List<GasPrice.Type>
+    fun setGasPricesOrder(order: List<GasPrice.Type>)
 }

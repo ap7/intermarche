@@ -12,6 +12,7 @@ import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
 import com.intermarche.moninter.domain.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataManager
 import com.intermarche.moninter.domain.ResetAppDataUseCase
@@ -457,8 +458,11 @@ class DomainModule {
     @Singleton
     fun provideGasStationUseCase(
             gasStationRepository: GasStationRepository,
-            storeLocalRepository: UserLocalStoreRepository
-    ) = GasStationUseCase(gasStationRepository, storeLocalRepository)
+            storeLocalRepository: UserLocalStoreRepository,
+            localPreferences: LocalPreferences
+    ): GasStationUseCase {
+        return GasStationUseCase(gasStationRepository, storeLocalRepository, localPreferences)
+    }
 
     @Provides
     @Singleton

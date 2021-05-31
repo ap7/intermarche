@@ -33,7 +33,7 @@ class LocalNewsletterOptionsStorageTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", false)
-        val toInsert = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val toInsert = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         storage.localOptions = toInsert
 
         // When

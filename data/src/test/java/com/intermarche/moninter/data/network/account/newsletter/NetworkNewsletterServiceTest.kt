@@ -66,7 +66,7 @@ class NetworkNewsletterServiceTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val fid = NewsletterOption("fid", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = fid)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = fid, storeNews = null)
         given(localStorage.localOptions).willReturn(options)
 
         // When
@@ -103,7 +103,8 @@ class NetworkNewsletterServiceTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", false)
         val voucher = NewsletterOption("fid", false)
-        val expected = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val storeNews = NewsletterOption("code 9", true)
+        val expected = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = storeNews)
 
         test.assertValueCount(1)
                 .assertNoErrors()
@@ -127,7 +128,7 @@ class NetworkNewsletterServiceTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("fid", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
 
         // When
         val test = service.updateNewsletterIfNecessary(options).test()
@@ -151,7 +152,7 @@ class NetworkNewsletterServiceTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("fid", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         // When
         val test = service.updateNewsletterIfNecessary(options).test()
 
@@ -166,7 +167,7 @@ class NetworkNewsletterServiceTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("fid", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(localStorage.localOptions).willReturn(options)
 
         // When

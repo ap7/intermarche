@@ -43,7 +43,7 @@ class UpdateOptInsUseCaseTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
 
         given(onlinePreferences.getAccount()).willReturn(account)
 
@@ -66,7 +66,7 @@ class UpdateOptInsUseCaseTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         val optOuts = OptOuts()
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
@@ -94,7 +94,7 @@ class UpdateOptInsUseCaseTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         val optOuts = OptOuts()
         given(onlinePreferences.getAccount()).willReturn(account)
         given(newsletterService.updateNewsletterIfNecessary(any())).willReturn(Completable.complete())
@@ -116,7 +116,7 @@ class UpdateOptInsUseCaseTest {
         val optOuts = OptOuts()
         val account = Data.partAccount.copy(optins = optins.copy(sms = false))
         given(onlinePreferences.getAccount()).willReturn(account)
-        val newsletterOptions = NewsletterOptions(null, null, null)
+        val newsletterOptions = NewsletterOptions(null, null, null, null)
 
         // When
         val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()

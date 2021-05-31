@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.home.view
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Build
+import android.view.View
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import androidx.test.core.app.ApplicationProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.NoDataAvailableException
@@ -13,6 +16,7 @@ import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E85
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
@@ -21,7 +25,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
+import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,9 +38,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Calendar
 
@@ -109,7 +119,7 @@ import java.util.Calendar
         given(getDynamicUiUseCase.getCategoryDynamicUi(
                 DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
 
         // When
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
@@ -127,7 +137,7 @@ import java.util.Calendar
         given(getDynamicUiUseCase.getCategoryDynamicUi(
                 DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getPrices()).willReturn(Single.error(NoDataAvailableException()))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Single.error(NoDataAvailableException()))
 
         // When
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
@@ -145,7 +155,7 @@ import java.util.Calendar
         given(getDynamicUiUseCase.getCategoryDynamicUi(
                 DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
 
         // When
@@ -155,5 +165,62 @@ import java.util.Calendar
 
         // Then
         assertTrue(viewModel.isOpen247.get())
+    }
+
+    @Test
+    fun should_show_all_gas_type_in_edit_mode() {
+        // Given
+        given(getDynamicUiUseCase.getCategoryDynamicUi(
+            DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+     //   given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        val order = listOf(GAZOLE, SP95, E85)
+        given(gasStationUseCase.getPersonalizedOrder()).willReturn(order)
+        val view: View = mock(View::class.java)
+        given(view.context).willReturn(ApplicationProvider.getApplicationContext<Context>())
+
+        // When
+        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+//        viewModel.onResume()
+        viewModel.onClickEditOrder(view)
+
+        // Then
+        assertTrue(viewModel.isDragNDropActive.get())
+        assertEquals(viewModel.itemsAnimation.get(), R.anim.wobble)
+        assertEquals(viewModel.editOrderRes.get(), R.drawable.ic_close)
+
+        assertEquals(order, viewModel.gasPrices.mapNotNull { (it as? GasTypeViewModel)?.type })
+    }
+
+    @Test
+    fun should_save_gas_order_on_quit_edit() {
+        // Given
+        given(getDynamicUiUseCase.getCategoryDynamicUi(
+            DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getHours()).willReturn(true)
+
+
+        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        val order = listOf(GAZOLE, SP95, E85)
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        viewModel.gasPrices.addAll(order.map { GasTypeViewModel(it, context) })
+        viewModel.isDragNDropActive.set(true)
+
+        val view: View = mock(View::class.java)
+        given(view.context).willReturn(context)
+
+        // When
+//        viewModel.onResume()
+        viewModel.onClickEditOrder(view)
+
+        // Then
+        verify(gasStationUseCase).savePersonalizedOrder(eq(order))
+
+        assertFalse(viewModel.isDragNDropActive.get())
+        assertEquals(viewModel.itemsAnimation.get(), 0)
+        assertEquals(viewModel.editOrderRes.get(), R.drawable.ic_edit)
+
+        assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
+
     }
 }

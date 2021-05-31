@@ -2,14 +2,15 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.store.details.GasPriceViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.store.details.GasItemViewModel"/>
     </data>
     <LinearLayout
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/value_96dp"
         android:layout_width="@dimen/value_88dp"
         android:background="@drawable/bg_3_dp_rounded"
         android:orientation="vertical"
-        clipToOutline="@{true}">
+        clipToOutline="@{true}"
+        >
         <View android:layout_width="match_parent"
             android:layout_height="@dimen/value_8dp"
             backgroundColorRes="@{model.colorRes}"
@@ -32,7 +33,7 @@
             android:background="@color/grey_header"
             android:textSize="13sp"
             android:fontFamily="@font/intermarche_regular"
-            android:text="@{@string/store_detail_gas_price_label(model.price)}"
+            android:text="@{model.price}"
             tools:text="1,535 €/L"
             />
     </LinearLayout>

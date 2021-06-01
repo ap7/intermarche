@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.UNKNOWN
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-abstract class GasItemViewModel(type: GasPrice.Type): AutobindedViewModel {
+abstract class GasItemViewModel(val type: GasPrice.Type): AutobindedViewModel {
     abstract val name: String
     abstract val price: String
     override val variable = BR.model
@@ -36,7 +36,7 @@ class GasPriceViewModel(
     override val price: String = "${PriceFormatter.itmPriceFormat(price = gasPrice.price, fractionDigits = 3)}/L"
 }
 
-class GasTypeViewModel(val type: GasPrice.Type, context: Context): GasItemViewModel(type) {
+class GasTypeViewModel(type: GasPrice.Type, context: Context): GasItemViewModel(type) {
     override val layout: Int = R.layout.home_gas_prices_item
     override val name = context.getString(when(type) {
                                               E10 -> R.string.home_gas_price_name_E10

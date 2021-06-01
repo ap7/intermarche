@@ -413,7 +413,6 @@
     <string name="home_gas_prices_open_247">24h/24 - 7j/7</string>
     <string name="home_gas_prices_update">Mis à jour le %s</string>
     <string name="home_gas_prices_source">Source www.prix-carburants.gouv.fr</string>
-    <string name="home_gas_price_label">%s €/L</string>
     <string name="home_gas_price_name_E10">E10</string>
     <string name="home_gas_price_name_SP98">SP98</string>
     <string name="home_gas_price_name_SP95">SP95</string>

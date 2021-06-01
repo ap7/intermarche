@@ -5,7 +5,6 @@ import android.graphics.Color
 import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -17,20 +16,9 @@ import androidx.recyclerview.widget.SnapHelper
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_GAS_PRICES_ID
-import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
-import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E85
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GPL
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.UNKNOWN
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
-import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
@@ -38,16 +26,13 @@ import com.intermarche.moninter.ui.store.details.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
 import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.text.SimpleDateFormat
-import java.util.Date
 
 class HomeGasPricesViewModel(
         private val gasStationUseCase: GasStationUseCase,
-        private val getDynamicUiUseCase: GetDynamicUiUseCase) {
+        getDynamicUiUseCase: GetDynamicUiUseCase) {
     val isShown = ObservableBoolean(false)
     val gasPrices = ObservableArrayList<AutobindedViewModel>()
     val updateDate = ObservableString("")
@@ -88,17 +73,18 @@ class HomeGasPricesViewModel(
     fun onClickEditOrder(view: View) {
         val context = view.context
         if (isDragNDropActive.get()) {
-            gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasTypeViewModel)?.type })
-            isDragNDropActive.set(false)
-            editOrderRes.set(R.drawable.ic_edit)
-            itemsAnimation.set(0)
+            gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasItemViewModel)?.type })
             refreshGasPrices()
         } else {
+            val currentGasPrices = gasPrices.toList()
             gasPrices.clear()
             gasPrices.addAll(
-                gasStationUseCase.getPersonalizedOrder().map { GasTypeViewModel(it, context) })
+                gasStationUseCase.getPersonalizedOrder().map { type ->
+                    currentGasPrices.find { (it as? GasPriceViewModel)?.type == type }
+                        ?: GasTypeViewModel(type, context)
+                })
             isDragNDropActive.set(true)
-            editOrderRes.set(R.drawable.ic_close)
+            editOrderRes.set(R.drawable.ic_check_checked)
             itemsAnimation.set(R.anim.wobble)
         }
     }
@@ -107,6 +93,12 @@ class HomeGasPricesViewModel(
 
     private val compositeDisposable = CompositeDisposable()
     private fun refreshGasPrices() {
+        // Reset edit mode
+        isDragNDropActive.set(false)
+        editOrderRes.set(R.drawable.ic_edit)
+        itemsAnimation.set(0)
+
+        // Reset prices
         isOpen247.set(gasStationUseCase.getHours())
         gasPrices.clear()
         gasPrices.add(LoaderAutobindedViewModel(backgroundRes = R.color.transparent))

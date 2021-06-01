@@ -7,6 +7,8 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
+import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.Family
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.SearchSuggestions
@@ -46,6 +48,7 @@ class ProductSearchAutocompleteViewModelTest {
 
     @Mock private lateinit var productSearchRepository: ProductSearchRepository
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ProductSearchAutocompleteViewModel
     @Mock lateinit var mockPrefs: SharedPreferences
     @Mock lateinit var suggestionsConfigRepository: SuggestionsConfigRepository
@@ -56,10 +59,13 @@ class ProductSearchAutocompleteViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), localProductCategoryRepository, suggestionsConfigRepository, mock(), mock(), mock())
+        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), localProductCategoryRepository, suggestionsConfigRepository, mock(), shoppingCart, mock())
         given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(Observable.just(listOf()))
         given(localProductCategoryRepository.observeCategoryEntities()).willReturn(Observable.just(listOf()))
         FeatureFlippingLocal.init(mockPrefs)
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
+        given(suggestionsConfigRepository.getSuggestionConfig())
+            .willReturn(Observable.just(listOf(SuggestionConfig(PRODUCT, 2))))
     }
 
     @Test
@@ -78,10 +84,16 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_get_suggestion_list_when_more_than_2_chars() {
         // Given
-        val terms = "poi"
+        val terms = "sau"
         FeatureFlippingLocal.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
-        given(productSearchRepository.autocomplete(eq("storeId"), eq("poi"))).willReturn(Single.just(listOf("poisson", "pois", "point")))
+        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("sau"))).willReturn(Single.just(SearchSuggestions(
+            families = null,
+            products = listOf(
+                Data().domain.product.copy(idProduit ="1"),
+                Data().domain.product.copy(idProduit ="2")),
+            propositions = null)))
+
         viewModel.init()
 
         // When
@@ -89,13 +101,7 @@ class ProductSearchAutocompleteViewModelTest {
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(3)
-        assertThat(viewModel.suggestions[0]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
-        assertThat((viewModel.suggestions[0] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("poisson")
-        assertThat(viewModel.suggestions[1]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
-        assertThat((viewModel.suggestions[1] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("pois")
-        assertThat(viewModel.suggestions[2]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
-        assertThat((viewModel.suggestions[2] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("point")
+        assertThat(viewModel.suggestions).hasSize(4)
     }
 
 
@@ -104,7 +110,12 @@ class ProductSearchAutocompleteViewModelTest {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
-        given(productSearchRepository.autocomplete(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(listOf("poisson frais", "sushi")))
+        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(SearchSuggestions(
+            families = null,
+            products = listOf(
+                Data().domain.product.copy(idProduit ="1"),
+                Data().domain.product.copy(idProduit ="2")),
+            propositions = null)))
         viewModel.init()
 
         // When
@@ -124,8 +135,8 @@ class ProductSearchAutocompleteViewModelTest {
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(2)
-        verify(productSearchRepository, once()).autocomplete(eq("storeId"), any())
+        assertThat(viewModel.suggestions).hasSize(4)
+        verify(productSearchRepository, once()).autocompleteV3(eq("storeId"), any())
     }
 
     @Test
@@ -151,12 +162,16 @@ class ProductSearchAutocompleteViewModelTest {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
-        given(productSearchRepository.autocomplete(any(), eq("Oups"))).willReturn(
+        given(productSearchRepository.autocompleteV3(any(), eq("Oups"))).willReturn(
                 Single.error(NetworkErrorException("Test error"))
         )
-        given(productSearchRepository.autocomplete(any(), eq("poisson frais"))).willReturn(
-                Single.just(listOf("poisson frais"))
-        )
+
+        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("saumon"))).willReturn(Single.just(SearchSuggestions(
+            families = null,
+            products = listOf(
+                Data().domain.product.copy(idProduit ="1"),
+                Data().domain.product.copy(idProduit ="2")),
+            propositions = null)))
         viewModel.init()
 
         // When error
@@ -166,11 +181,11 @@ class ProductSearchAutocompleteViewModelTest {
         assertThat(viewModel.suggestions).hasSize(0)
 
         // When success
-        viewModel.terms = "poisson frais"
+        viewModel.terms = "saumon"
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(1)
+        assertThat(viewModel.suggestions).hasSize(4)
     }
 
     /**

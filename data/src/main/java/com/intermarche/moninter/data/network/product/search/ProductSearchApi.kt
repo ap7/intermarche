@@ -46,11 +46,6 @@ interface ProductSearchApi {
                        @Query("extensions") extension: List<String>,
                        @Query("catalog") catalog: String?): Single<ProductDetailsJson>
 
-    @GET("produits/v2/pdvs/{pdvId}/produits/suggestions")
-    fun autocomplete(@Path("pdvId") storeId: String,
-                     @Query("mot-cle") keyword: String): Single<SearchSuggestionJson>
-
-
     @GET("produits/v2/pdvs/{pdvId}/galeries/{type}?scope=BOUTIQUES")
     fun shopGallery(@Path("pdvId") storeId: String,
                     @Path("type") galleryType: String): Single<ShopGalleryJson>

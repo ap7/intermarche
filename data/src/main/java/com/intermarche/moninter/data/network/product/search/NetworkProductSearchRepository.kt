@@ -128,10 +128,6 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     }
 
 
-    override fun autocomplete(storeId: String, keyword: String): Single<List<String>> {
-        return productSearchApi.autocomplete(storeId, keyword).map { it.suggestions }
-    }
-
     override fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions> {
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }

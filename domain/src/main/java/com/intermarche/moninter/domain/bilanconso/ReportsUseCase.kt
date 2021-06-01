@@ -58,9 +58,9 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
                     Observable.fromIterable(it.reversed())
                 }
                 .filter { score ->
-                    score.max != null && score.color != null && score.labelHeader != null && currentReports.score.any { it.id == score.key }
+                    score.max != null && score.color != null && score.labelHeader != null && currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.any { it.id == score.key }
                 }.map { score ->
-                    Pair(score, currentReports.score.first { it.id == score.key }.totalQuantity)
+                    Pair(score, currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }.totalQuantity)
                 }.toList()
                 .map { list ->
                     list.sortWith(qualityComparator)

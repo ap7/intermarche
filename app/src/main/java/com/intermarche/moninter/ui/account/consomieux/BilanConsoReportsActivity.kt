@@ -9,6 +9,7 @@ import androidx.lifecycle.Observer
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_INNIT
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
@@ -17,9 +18,7 @@ import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.mobileLanding.LANDING_KEY
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -36,6 +35,20 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
     lateinit var factory: BilanConsoReportsViewModelFactory
     private val viewModel by viewModels<BilanConsoReportsViewModel> { factory }
 
+    private val listenerTabsNavigation = object : TabLayout.OnTabSelectedListener {
+        override fun onTabSelected(tab: TabLayout.Tab?) {
+            (tab?.tag as? ReportsNavigationTabs)?.let {
+                viewModel.tabChanged(it)
+            }
+        }
+
+        override fun onTabUnselected(tab: TabLayout.Tab?) {
+        }
+
+        override fun onTabReselected(tab: TabLayout.Tab?) {
+
+        }
+    }
 
     private val bindings by bind<BilanReportsActivityBinding>(R.id.bilan_reports_layout)
 
@@ -75,6 +88,18 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         })
         viewModel.trackingInteraction.observe(this, Observer {
             tagManager.tagEvent(this, getString(it.first), null)
+        })
+        viewModel.tabsToDisplay.observe(this, Observer {
+            bindings.navBarSectionsReports.removeAllTabs()
+            bindings.navBarSectionsReports.addOnTabSelectedListener(listenerTabsNavigation)
+            it.forEachIndexed { index, reportsNavigationTabs ->
+                bindings.navBarSectionsReports.addTab(bindings.navBarSectionsReports.newTab())
+                bindings.navBarSectionsReports.getTabAt(index)?.apply {
+                    text = getString(reportsNavigationTabs.readableNameID)
+                    tag = reportsNavigationTabs
+                }
+
+            }
         })
         initChart()
     }

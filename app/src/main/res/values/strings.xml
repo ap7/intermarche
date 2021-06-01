@@ -2191,7 +2191,7 @@
 	<!--ConsoMieux Account Entries -->
 	<string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
 	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
-	<string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne (hors régularisations).</string>
+	<string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne (hors régularisations).</string>
 	<string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
 	<string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
 	<string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne, ou en magasin avec votre carte de fidélité.</string>
@@ -2227,6 +2227,30 @@
 	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
 	<string name="conso_mieux_reports_section_title">Mes produits</string>
 	<string name="conso_mieux_reports_section_score">avec score Innit</string>
+	<string name="conso_mieux_reports_tab_score">Score Innit</string>
+	<string name="conso_mieux_reports_tab_france">Origine France</string>
+	<string name="conso_mieux_reports_tab_france_desc">Produits français</string>
+	<string name="conso_mieux_reports_tab_bio">Bio</string>
+	<string name="conso_mieux_reports_tab_bio_desc">Produits bio</string>
+	<string name="conso_mieux_reports_tab_environment">Environnement</string>
+	<string name="conso_mieux_reports_tab_environment_desc">Produits bons pour la planète</string>
+	<string name="conso_mieux_reports_tab_animal">Bien être animal</string>
+	<string name="conso_mieux_reports_tab_animal_desc">Produits bons pour les animaux</string>
+	<string name="conso_mieux_reports_tab_fair_trade">Commerce Equitable</string>
+	<string name="conso_mieux_reports_tab_fair_trade_desc">Produits équitables</string>
+	<string name="conso_mieux_reports_tab_additives">Sans additifs</string>
+	<string name="conso_mieux_reports_tab_additives_desc">Produits sans additifs</string>
+	<string name="conso_mieux_reports_tab_other_desc">Autre</string>
+
+	<string name="conso_mieux_reports_tab_france_subtext">%1$s %% de vos produits avec score Innit sont français</string>
+	<string name="conso_mieux_reports_tab_bio_subtext">%1$s %% de vos produits avec score Innit sont bio</string>
+	<string name="conso_mieux_reports_tab_environment_subtext">%1$s %% de vos produits avec score Innit sont bons pour l\'environnement</string>
+	<string name="conso_mieux_reports_tab_animal_subtext">%1$s %% de vos produits avec score Innit sont soucieux du bien être animal</string>
+	<string name="conso_mieux_reports_tab_fair_trade_subtext">%1$s %% de vos produits avec score Innit sont issus du commerce équitable</string>
+	<string name="conso_mieux_reports_tab_additives_subtext">%1$s %% de vos produits avec score Innit sont sans additifs</string>
+	<string name="conso_mieux_reports_detail_2">... Et c\'est sans compter tous nos fruits et légumes qui le sont également !</string>
+	<string name="conso_mieux_reports_gauge_percent">%1$s %%</string>
+	<string name="conso_mieux_reportsproducts">%1$s produits</string>
 	<string name="conso_mieux_date_since">Depuis le %1$s</string>
 	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 

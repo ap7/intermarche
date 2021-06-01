@@ -42,6 +42,23 @@
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content">
 
+					<com.google.android.material.tabs.TabLayout
+						android:id="@+id/nav_bar_sections_reports"
+						style="@style/AppTheme.TabLayout"
+						visible="@{model.tabsVisible}"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:background="@color/white"
+						app:cardElevation="0dp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toTopOf="parent"
+						app:tabGravity="fill"
+						app:tabIndicatorHeight="1dp"
+						app:tabMode="scrollable"
+						app:tabPaddingEnd="@dimen/value_16dp"
+						app:tabPaddingStart="@dimen/value_16dp" />
+
 					<View
 						android:id="@+id/divider_pie"
 						android:layout_width="@dimen/value_0dp"
@@ -49,19 +66,30 @@
 						app:layout_constraintBottom_toBottomOf="@id/spinner"
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
-						app:layout_constraintTop_toTopOf="@id/spinner" />
+						app:layout_constraintTop_toBottomOf="@id/nav_bar_sections_reports" />
+
+					<ImageView
+						android:id="@+id/picto_gauge"
+						android:layout_width="wrap_content"
+						android:layout_height="0dp"
+						android:layout_marginHorizontal="@dimen/value_16dp"
+						android:layout_marginVertical="@dimen/value_16dp"
+						app:imageResource="@{model.pictoGauge}"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/nav_bar_sections_reports"
+						tools:src="@drawable/ic_find_product" />
 
 					<androidx.appcompat.widget.AppCompatSpinner
 						android:id="@+id/spinner"
 						style="@style/bilanConsoSpinner"
 						android:layout_width="wrap_content"
-						android:layout_height="50dp"
+						android:layout_height="@dimen/value_48dp"
+						android:layout_marginTop="@dimen/value_20dp"
 						android:entries="@{model.getDateSpinnerEntries(context, false)}"
 						android:gravity="end"
 						android:spinnerMode="dropdown"
-						android:layout_marginTop="@dimen/value_20dp"
 						app:layout_constraintEnd_toEndOf="parent"
-						app:layout_constraintTop_toTopOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/nav_bar_sections_reports"
 						tools:setOnItemSelectedListener="@{model.clicksListener}" />
 
 					<com.github.mikephil.charting.charts.PieChart
@@ -89,9 +117,9 @@
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"
 						android:layout_marginTop="@dimen/value_12dp"
-						android:gravity="center"
 						android:drawablePadding="@dimen/value_8dp"
 						android:fontFamily="@font/opensans_bold"
+						android:gravity="center"
 						android:onClick="@{()->model.onClickCenterPie()}"
 						android:text="@string/conso_mieux_reports_section_score"
 						android:textSize="@dimen/value_16sp"
@@ -101,6 +129,7 @@
 						app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
 					<ImageView
+						android:id="@+id/pie_question"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
 						android:layout_marginStart="@dimen/value_2dp"
@@ -112,6 +141,7 @@
 						app:layout_constraintTop_toTopOf="@id/text_type_selected" />
 
 					<View
+						android:id="@+id/clickable_pie_view"
 						android:layout_width="150dp"
 						android:layout_height="150dp"
 						android:onClick="@{()->model.onClickCenterPie()}"
@@ -120,13 +150,32 @@
 						app:layout_constraintStart_toStartOf="@id/pie_chart"
 						app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
+					<include
+						android:id="@+id/gauge"
+						layout="@layout/bilan_gauge_view"
+						android:layout_width="wrap_content"
+						android:layout_height="@dimen/value_200dp"
+						android:background="@color/red_init_explanation"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/pie_chart"
+						tools:model="@{model}" />
+
+					<androidx.constraintlayout.widget.Group
+						visible="@{model.pieChartVisible}"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						app:constraint_referenced_ids="clickable_pie_view, pie_question, text_type_selected,
+						text_type_title, pie_chart, text_prefs, cta_redirection"
+						tools:visibility="gone" />
+
 					<View
 						android:id="@+id/divider"
 						android:layout_width="@dimen/value_0dp"
 						android:layout_height="@dimen/value_24dp"
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
-						app:layout_constraintTop_toBottomOf="@id/pie_chart" />
+						app:layout_constraintTop_toBottomOf="@id/gauge" />
 
 					<androidx.recyclerview.widget.RecyclerView
 						android:id="@id/recycler_view"
@@ -164,10 +213,10 @@
 
 					<Button
 						android:id="@+id/cta_redirection"
-						android:layout_width="wrap_content"
-						android:layout_height="wrap_content"
 						visible="@{!model.emptyStateVisibility}"
 						whenNotVisible='@{"invisible"}'
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
 						android:layout_marginHorizontal="@dimen/value_32dp"
 						android:layout_marginTop="@dimen/value_32dp"
 						android:onClick="@{()->model.onClickQuestionnaire()}"
@@ -176,6 +225,36 @@
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
 						app:layout_constraintTop_toBottomOf="@id/text_prefs" />
+
+					<TextView
+						android:id="@+id/text_gauge_1"
+						format_dynamic_string="@{model.matchingGaugePercent}"
+						load_dynamic_string="@{model.subTextID}"
+						visible="@{!model.pieChartVisible}"
+						android:layout_width="@dimen/value_0dp"
+						android:layout_height="wrap_content"
+						android:layout_marginHorizontal="@dimen/value_20dp"
+						android:layout_marginTop="@dimen/value_32dp"
+						android:fontFamily="@font/opensans_bold"
+						android:textSize="@dimen/value_13sp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/recycler_view" />
+
+					<TextView
+						android:id="@+id/text_gauge_2"
+						visible="@{!model.pieChartVisible}"
+						android:layout_width="@dimen/value_0dp"
+						android:layout_height="wrap_content"
+						android:layout_marginHorizontal="@dimen/value_20dp"
+						android:layout_marginTop="@dimen/value_32dp"
+						android:fontFamily="@font/opensans_regular"
+						android:paddingBottom="@dimen/value_32dp"
+						android:text="@string/conso_mieux_reports_detail_2"
+						android:textSize="@dimen/value_13sp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/text_gauge_1" />
 
 					<View
 						android:id="@+id/anchor_bottom"
@@ -190,11 +269,11 @@
 						visible="@{model.emptyStateVisibility}"
 						android:layout_width="match_parent"
 						android:layout_height="0dp"
-						tools:visibility="gone"
 						android:background="@color/white"
 						android:orientation="vertical"
 						app:layout_constraintBottom_toBottomOf="@id/anchor_bottom"
-						app:layout_constraintTop_toTopOf="@id/pie_chart">
+						app:layout_constraintTop_toTopOf="@id/pie_chart"
+						tools:visibility="gone">
 
 						<ImageView
 							android:layout_width="match_parent"
@@ -223,16 +302,16 @@
 
 						<Button
 							android:id="@+id/cta_empty_shop"
+							visible="@{model.isEcommerce()}"
 							android:layout_width="match_parent"
 							android:layout_height="wrap_content"
 							android:layout_marginHorizontal="@dimen/value_64dp"
 							android:layout_marginTop="@dimen/value_32dp"
-							visible="@{model.isEcommerce()}"
 							android:background="@color/accent"
 							android:onClick="@{()->model.onClickShopping()}"
-							app:eventName="@string/interaction_details_conso_shop"
 							android:paddingHorizontal="@dimen/value_24dp"
-							android:text="@string/conso_mieux_reports_shopping" />
+							android:text="@string/conso_mieux_reports_shopping"
+							app:eventName="@string/interaction_details_conso_shop" />
 					</LinearLayout>
 
 				</androidx.constraintlayout.widget.ConstraintLayout>

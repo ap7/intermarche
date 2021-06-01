@@ -11,11 +11,13 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.MenuRes
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.databinding.BindingAdapter
@@ -163,7 +165,7 @@ fun setSolid(view: View, color: Int?) {
 fun setStroke(view: View, color: Int?) {
     if (color != null) {
         (view.background as? GradientDrawable)?.setStroke(view.context?.convertDpToPixel(1)
-                                                                  ?: 1, color)
+                ?: 1, color)
     }
 }
 
@@ -309,5 +311,20 @@ fun setOnLongClick(view: View, action: () -> Unit) {
         action()
         return@setOnLongClickListener true
 
+    }
+}
+
+@BindingAdapter("layout_constraintGuide_begin")
+fun setLayoutConstraintGuideBegin(guideline: Guideline, percent: Float) {
+    val params = guideline.layoutParams as ConstraintLayout.LayoutParams
+    params.guidePercent = percent
+    guideline.layoutParams = params
+}
+
+
+@BindingAdapter("load_dynamic_string", "format_dynamic_string")
+fun setLoadFormatDynamicString(textview: TextView, stringId: Int, formatValue: String) {
+    if (stringId != 0 && formatValue.isNotEmpty()) {
+        textview.text = textview.context.getString(stringId, formatValue)
     }
 }

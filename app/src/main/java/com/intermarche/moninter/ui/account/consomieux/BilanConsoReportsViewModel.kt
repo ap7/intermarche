@@ -1,8 +1,7 @@
 package com.intermarche.moninter.ui.account.consomieux
 
 import android.content.Context
-import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
+import androidx.databinding.*
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -13,8 +12,11 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_EMPT
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_STANDART
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
+import com.intermarche.moninter.domain.bilanconso.getReportType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import timber.log.Timber
 
 class BilanConsoReportsViewModelFactory(private val reportsUseCase: ReportsUseCase,
@@ -28,13 +30,26 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                                  storesManager: UserStoresManager) : BilanConsoBaseViewModel(reportsUseCase = reportsUseCase, storesManager = storesManager) {
 
 
+    val tabsToDisplay = MutableLiveData<List<ReportsNavigationTabs>>()
     val centerPieClicked = MutableLiveData<Boolean>()
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, Int>>>()
-    val scoreSelectedList = ObservableArrayList<BilanConsoProductsScoreViewHolder>()
+    val scoreSelectedList = ObservableArrayList<AutobindedViewModel>()
+
     var currentReports: BilanConsoReports? = null
+    var ordersByScore = listOf<Pair<ScoreLevel, Int>>()
+
 
     val scorePerso = ObservableBoolean(false)
     val emptyStateVisibility = ObservableBoolean(false)
+
+    private val tabsAvailable = arrayListOf<ReportsNavigationTabs>()
+    val tabsVisible = ObservableBoolean(false)
+    var currentTab = ReportsNavigationTabs.SCORE
+    val pieChartVisible = ObservableBoolean(true)
+    val gaugePercentGuideline = ObservableFloat(0f)
+    val matchingGaugePercent = ObservableString("")
+    val pictoGauge = ObservableInt(0)
+    val subTextID = ObservableInt(0)
 
     fun onClickQuestionnaire() {
         trackingInteraction.value = Pair(if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill, "")
@@ -60,6 +75,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     }
                     .subscribe({ report ->
                         currentReports = report
+                        prepareTabs()
                         getScoreByType()
 
                     }, {
@@ -67,6 +83,25 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     }))
         }
         isEcommerce()
+    }
+
+    private fun prepareTabs() {
+        currentReports?.let { report ->
+            tabsAvailable.clear()
+            ReportsNavigationTabs.values().forEach { tabToCheck ->
+                if (report.reports.any { it.type == tabToCheck.linkedTab }) {
+                    tabsAvailable.add(tabToCheck)
+                }
+            }
+            tabsToDisplay.value = tabsAvailable
+            tabsVisible.set(tabsAvailable.isNotEmpty())
+        }
+    }
+
+    fun tabChanged(newTab: ReportsNavigationTabs) {
+        currentTab = newTab
+        pieChartVisible.set(newTab == ReportsNavigationTabs.SCORE)
+        prepareDetailList()
     }
 
     private fun computeScoreStatus() {
@@ -85,8 +120,9 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     trackingScreen.value = SCREEN_REPORTS_EMPTY
                 } else {
                     emptyStateVisibility.set(false)
-                    ordersSorted.postValue(mapOrdersScore)
-                    prepareDetailList(mapOrdersScore)
+                    ordersByScore = mapOrdersScore
+                    ordersSorted.postValue(ordersByScore)
+                    prepareDetailList()
                     if (scorePerso.get()) {
                         trackingScreen.value = SCREEN_REPORTS_CUSTOM
                     } else {
@@ -100,11 +136,39 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         }
     }
 
-    private fun prepareDetailList(mapOrdersScore: List<Pair<ScoreLevel, Int>>) {
-        mapOrdersScore.forEach {
-            scoreSelectedList.add(BilanConsoProductsScoreViewHolder(it.second, it.first, false))
+    private fun prepareDetailList() {
+        scoreSelectedList.clear()
+        pictoGauge.set(currentTab.pictoResid)
+        if (currentTab == ReportsNavigationTabs.SCORE) {
+            ordersByScore.forEach {
+                scoreSelectedList.add(BilanConsoProductsScoreViewHolder(it.second, it.first, false))
+            }
+        } else {
+            subTextID.set(currentTab.subTextID)
+            currentReports?.getReportType(currentTab.linkedTab)?.reports?.apply {
+                sortedBy {
+                    it.id != MATCH_KEY
+                }.forEach {
+                    scoreSelectedList.add(BilanConsoProductsGaugeViewHolder(it, currentTab))
+                    if (it.id == MATCH_KEY) {
+                        gaugePercentGuideline.set(1f - (it.value / 100).toFloat())
+                        matchingGaugePercent.set(it.value.toInt().toString())
+                    }
+                }
+            }
+
         }
     }
 
     fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+}
+
+enum class ReportsNavigationTabs(val linkedTab: BilanConsoReports.ReportType, val readableNameID: Int, val readableListNameID: Int, val pictoResid: Int, val subTextID: Int) {
+    SCORE(BilanConsoReports.ReportType.SCORE, R.string.conso_mieux_reports_tab_score, R.string.conso_mieux_reports_tab_bio_desc, 0, 0),
+    FRANCE(BilanConsoReports.ReportType.FRANCE, R.string.conso_mieux_reports_tab_france, R.string.conso_mieux_reports_tab_france_desc, R.drawable.ic_gauge_france, R.string.conso_mieux_reports_tab_france_subtext),
+    BIO(BilanConsoReports.ReportType.BIO, R.string.conso_mieux_reports_tab_bio, R.string.conso_mieux_reports_tab_bio_desc, R.drawable.ic_gauge_bio, R.string.conso_mieux_reports_tab_bio_subtext),
+    ENVIRONMENT(BilanConsoReports.ReportType.ENVIRONMENT, R.string.conso_mieux_reports_tab_environment, R.string.conso_mieux_reports_tab_environment_desc, 0, R.string.conso_mieux_reports_tab_environment_subtext),
+    ANIMAL(BilanConsoReports.ReportType.ANIMAL, R.string.conso_mieux_reports_tab_animal, R.string.conso_mieux_reports_tab_animal_desc, 0, R.string.conso_mieux_reports_tab_animal_subtext),
+    FAIR(BilanConsoReports.ReportType.FAIR, R.string.conso_mieux_reports_tab_fair_trade, R.string.conso_mieux_reports_tab_fair_trade_desc, 0, R.string.conso_mieux_reports_tab_fair_trade_subtext),
+    ADDITIVES(BilanConsoReports.ReportType.ADDITIVES, R.string.conso_mieux_reports_tab_additives, R.string.conso_mieux_reports_tab_additives_desc, 0, R.string.conso_mieux_reports_tab_additives_subtext),
 }

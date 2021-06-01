@@ -96,23 +96,25 @@
 						android:layout_width="24dp"
 						android:layout_height="24dp"
 						android:layout_marginStart="@dimen/value_12dp"
-						android:layout_marginTop="@dimen/value_16dp"
 						android:src="@drawable/ic_savings_card"
+						app:layout_constraintBottom_toBottomOf="@id/text_ac"
 						app:layout_constraintStart_toStartOf="parent"
-						app:layout_constraintTop_toBottomOf="@id/separator_card_top" />
+						app:layout_constraintTop_toTopOf="@id/text_ac" />
 
 					<TextView
 						android:id="@+id/text_ac"
-						android:layout_width="wrap_content"
-						android:layout_height="0dp"
-						android:layout_marginStart="@dimen/value_24dp"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_marginHorizontal="@dimen/value_24dp"
+						android:layout_marginTop="@dimen/value_16dp"
 						android:fontFamily="@font/opensans_bold"
-						android:gravity="center"
+						android:gravity="left"
 						android:text="@string/conso_mieux_savings_part_card"
 						android:textSize="@dimen/value_14sp"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+						app:layout_constraintEnd_toStartOf="@id/text_ac_amount"
 						app:layout_constraintStart_toEndOf="@id/image_savings_card"
-						app:layout_constraintTop_toTopOf="@id/image_savings_card" />
+						app:layout_constraintTop_toBottomOf="@id/separator_card_top"
+						tools:text="test test test test test test test test test test" />
 
 					<ImageView
 						android:id="@+id/ic_arrow_card"
@@ -121,11 +123,12 @@
 						android:layout_marginEnd="20dp"
 						android:rotation="@{model.loyaltyExpanded ? 180 : 0}"
 						android:src="@drawable/ic_expandable_arrow"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+						app:layout_constraintBottom_toBottomOf="@id/text_ac"
 						app:layout_constraintEnd_toEndOf="parent"
-						app:layout_constraintTop_toTopOf="@id/image_savings_card" />
+						app:layout_constraintTop_toTopOf="@id/text_ac" />
 
 					<TextView
+						android:id="@+id/text_ac_amount"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
 						android:layout_marginStart="@dimen/value_24dp"
@@ -134,9 +137,9 @@
 						android:gravity="center"
 						android:text="@{model.loyaltySaved}"
 						android:textSize="@dimen/value_14sp"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+						app:layout_constraintBottom_toBottomOf="@id/text_ac"
 						app:layout_constraintEnd_toStartOf="@id/ic_arrow_card"
-						app:layout_constraintTop_toTopOf="@id/image_savings_card"
+						app:layout_constraintTop_toTopOf="@id/text_ac"
 						tools:text="13$" />
 
 					<View
@@ -148,7 +151,7 @@
 						android:background="@color/grey_border"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintLeft_toLeftOf="parent"
-						app:layout_constraintTop_toBottomOf="@id/image_savings_card" />
+						app:layout_constraintTop_toBottomOf="@id/text_ac" />
 
 					<TextView
 						android:id="@+id/text_card_desc"
@@ -191,23 +194,26 @@
 						android:layout_width="24dp"
 						android:layout_height="24dp"
 						android:layout_marginStart="@dimen/value_12dp"
-						android:layout_marginTop="@dimen/value_16dp"
 						android:src="@drawable/ic_savings_immediate"
 						android:tint="@color/red_innit"
+						app:layout_constraintBottom_toBottomOf="@id/text_ri"
 						app:layout_constraintStart_toStartOf="parent"
-						app:layout_constraintTop_toBottomOf="@id/separator_card_desc" />
+						app:layout_constraintTop_toTopOf="@id/text_ri" />
 
 					<TextView
-						android:layout_width="wrap_content"
-						android:layout_height="0dp"
-						android:layout_marginStart="@dimen/value_24dp"
+						android:id="@+id/text_ri"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_marginHorizontal="@dimen/value_24dp"
+						android:layout_marginTop="@dimen/value_16dp"
 						android:fontFamily="@font/opensans_bold"
-						android:gravity="center"
+						android:gravity="left"
 						android:text="@string/conso_mieux_savings_part_ri"
 						android:textSize="@dimen/value_14sp"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+						app:layout_constraintEnd_toStartOf="@id/text_ri_amount"
 						app:layout_constraintStart_toEndOf="@id/image_savings_immediate"
-						app:layout_constraintTop_toTopOf="@id/image_savings_immediate" />
+						app:layout_constraintTop_toBottomOf="@id/separator_card_desc"
+						tools:text="test test testtest test testtest test testtest test test" />
 
 					<ImageView
 						android:id="@+id/ic_arrow_immediate"
@@ -216,11 +222,12 @@
 						android:layout_marginEnd="20dp"
 						android:rotation="@{model.immediateDiscountExpanded ? 180 : 0}"
 						android:src="@drawable/ic_expandable_arrow"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+						app:layout_constraintBottom_toBottomOf="@id/text_ri"
 						app:layout_constraintEnd_toEndOf="parent"
-						app:layout_constraintTop_toTopOf="@id/image_savings_immediate" />
+						app:layout_constraintTop_toTopOf="@id/text_ri" />
 
 					<TextView
+						android:id="@+id/text_ri_amount"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
 						android:layout_marginStart="@dimen/value_24dp"
@@ -229,9 +236,9 @@
 						android:gravity="center"
 						android:text="@{model.immediateDiscountSaved}"
 						android:textSize="@dimen/value_14sp"
-						app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+						app:layout_constraintBottom_toBottomOf="@id/text_ri"
 						app:layout_constraintEnd_toStartOf="@id/ic_arrow_immediate"
-						app:layout_constraintTop_toTopOf="@id/image_savings_immediate"
+						app:layout_constraintTop_toTopOf="@id/text_ri"
 						tools:text="26$" />
 
 					<View
@@ -243,7 +250,7 @@
 						android:background="@color/grey_border"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintLeft_toLeftOf="parent"
-						app:layout_constraintTop_toBottomOf="@id/image_savings_immediate" />
+						app:layout_constraintTop_toBottomOf="@id/text_ri" />
 
 					<TextView
 						android:id="@+id/text_immediate_desc"

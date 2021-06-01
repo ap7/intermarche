@@ -28,8 +28,6 @@ class BilanConsoProductsScoreViewHolder(val quantity: Int,
 
     val avoidablePictoVisibility = ObservableBoolean(scoreLevel.key == AVOIDABLE_KEY)
 
-    val productQuantity = "$quantity produits"
-
     fun onClick() {
         onClick?.invoke(scoreLevel)
 

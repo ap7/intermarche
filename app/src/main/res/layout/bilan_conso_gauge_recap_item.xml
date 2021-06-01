@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<import type="androidx.core.content.ContextCompat" />
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoProductsGaugeViewHolder" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_40dp"
+		android:background="@color/white"
+		android:clipChildren="false"
+		android:clipToPadding="false"
+		android:paddingEnd="@dimen/value_8dp"
+		tools:ignore="RtlSymmetry">
+
+		<View
+			android:layout_width="@dimen/value_0dp"
+			android:layout_height="@dimen/value_1dp"
+			android:background="@color/grey_init_background"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<androidx.appcompat.widget.AppCompatImageView
+			android:id="@+id/image_circle"
+			android:layout_width="@dimen/value_24dp"
+			android:layout_height="@dimen/value_24dp"
+			android:layout_marginVertical="@dimen/value_16sp"
+			android:layout_marginStart="@dimen/value_20dp"
+			android:src="@drawable/bg_score_innit"
+			android:tint="@{model.getColor(context)}"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="@dimen/value_16sp"
+			android:fontFamily="@font/opensans_bold"
+			android:text="@{model.wording}"
+			app:layout_constraintBottom_toBottomOf="@id/image_circle"
+			app:layout_constraintLeft_toRightOf="@id/image_circle"
+			app:layout_constraintTop_toTopOf="@id/image_circle"
+			tools:text="Très bon" />
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="@dimen/value_16sp"
+			android:fontFamily="@font/opensans_bold"
+			android:text="@{@string/conso_mieux_reportsproducts(model.entry.totalQuantity)}"
+			app:layout_constraintBottom_toBottomOf="@id/image_circle"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="@id/image_circle"
+			tools:text="15 produits" />
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

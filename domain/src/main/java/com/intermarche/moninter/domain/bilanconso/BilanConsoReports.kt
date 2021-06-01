@@ -4,8 +4,23 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class BilanConsoReports(
-        val score: List<BilanConsoReportEntry>) : Parcelable
+data class BilanConsoReports(val reports: List<BilanConsoReportType>) : Parcelable {
+    enum class ReportType {
+        SCORE,
+        FRANCE,
+        BIO,
+        ENVIRONMENT,
+        ANIMAL,
+        FAIR,
+        ADDITIVES
+    }
+}
+
+@Parcelize
+data class BilanConsoReportType(
+        val type: BilanConsoReports.ReportType,
+        val reports: List<BilanConsoReportEntry>
+) : Parcelable
 
 @Parcelize
 data class BilanConsoReportEntry(
@@ -13,11 +28,15 @@ data class BilanConsoReportEntry(
         val value: Double,
         val totalQuantity: Int,
         val products: List<BilanConsoReportProduct>
-) : Parcelable
+) : Parcelable {
+
+}
 
 @Parcelize
 data class BilanConsoReportProduct(
         val productId: String,
         val quantity: Int
 ) : Parcelable
+
+fun BilanConsoReports.getReportType(type: BilanConsoReports.ReportType) = reports.first { it.type == type }
 

@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.Data
+import com.intermarche.moninter.ui.store.details.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
 import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.utils.Optional
@@ -186,9 +187,9 @@ import java.util.Calendar
         // Then
         assertTrue(viewModel.isDragNDropActive.get())
         assertEquals(viewModel.itemsAnimation.get(), R.anim.wobble)
-        assertEquals(viewModel.editOrderRes.get(), R.drawable.ic_close)
+        assertEquals(viewModel.editOrderRes.get(), R.drawable.ic_check_checked)
 
-        assertEquals(order, viewModel.gasPrices.mapNotNull { (it as? GasTypeViewModel)?.type })
+        assertEquals(order, viewModel.gasPrices.mapNotNull { (it as? GasItemViewModel)?.type })
     }
 
     @Test

@@ -98,15 +98,6 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
             currentTermsBehavior.onNext(value)
         }
     val onClickLastQueryBehaviorSubject: MutableLiveData<String> = MutableLiveData<String>()
-    fun getDecorations(context: Context): Collection<ItemDecoration> = if (!FeatureFlippingConfig.isSearchSuggestionsEnabled()) {
-        listOf(
-                DividerItemDecoration(context, VERTICAL).apply {
-                    ContextCompat.getDrawable(context, R.drawable.recyclerview_horizontal_divider)?.let {
-                        setDrawable(it)
-                    }
-                }
-        )
-    } else listOf()
 
     /* *********************************************
      * Internal
@@ -138,14 +129,9 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     }
 
     private fun setupSearchSuggestions() {
-        if (FeatureFlippingConfig.isSearchSuggestionsEnabled()) {
-
-            loadCategories()
-
-            loadConfig()
-
-            observeProductQuantity()
-        }
+        loadCategories()
+        loadConfig()
+        observeProductQuantity()
     }
 
     private fun observeProductQuantity() {
@@ -285,18 +271,9 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                             Single.just(emptyList())
                         }
 
-                        else -> if (FeatureFlippingConfig.isSearchSuggestionsEnabled()) {
-                            getSearchObserver(store, searchTerms)
+                        else -> getSearchObserver(store, searchTerms)
                                     .doOnError(Timber::w)
                                     .onErrorReturn { emptyList() }
-                        } else {
-                            productSearchRepository.autocomplete(store.id, searchTerms)
-                                    .map { results ->
-                                        results.map { SearchSuggestionPropositionsViewHolder(suggestion = it, searchTerm = searchTerms, onChoose = ::onChooseProposition) }
-                                    }
-                                    .doOnError(Timber::w)
-                                    .onErrorReturn { emptyList() }
-                        }
                     }
                 }
                 .doOnNext { isLoading.set(false) }
@@ -310,11 +287,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     }
 
     private fun fillSuggestionList(models: List<AutobindedViewModel>) {
-        val suggestionModels = if (FeatureFlippingConfig.isSearchSuggestionsEnabled()) {
-            addDividers(models)
-        } else models
         suggestions.clear()
-        suggestions.addAll(suggestionModels)
+        suggestions.addAll(addDividers(models))
         updateProductQuantity()
     }
 

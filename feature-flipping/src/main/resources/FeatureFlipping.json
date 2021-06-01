@@ -171,11 +171,6 @@
       "isEnabled": true
     },
     {
-      "id": "search_suggestions",
-      "name": "Suggestions de recherche",
-      "isEnabled": true
-    },
-    {
       "id": "smartconso_questionnaire_warning_exit",
       "name": "Sortie Questionnaire",
       "isEnabled": true

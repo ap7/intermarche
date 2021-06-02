@@ -10,15 +10,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.PDMData
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_FOUR
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_UPDATE_STEP_ONE
 import com.intermarche.moninter.databinding.OnboardingActivityBinding
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates.PageTemplate
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
@@ -30,10 +22,10 @@ import java.util.ArrayList
 
 class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     override var id: Int? = R.id.onboarding_pager
-    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_STEP_ONE, SCREEN_EVENT_STEP_TWO, SCREEN_EVENT_STEP_THREE, SCREEN_EVENT_STEP_FOUR)
+    override var screenNamesList: List<String>? = emptyList()
 
     companion object {
-        fun createIntent(source: Activity, isUpdate : Boolean, templatesList : List<PageTemplate>) = source.intentFor<OnboardingActivity>().apply {
+        fun createIntent(source: Activity, isUpdate: Boolean, templatesList: List<PageTemplate>) = source.intentFor<OnboardingActivity>().apply {
             putParcelableArrayListExtra(ONBOARDING_TEMPLATES, templatesList.toJavaArrayList())
             putExtra(ONBOARDING_UPDATE, isUpdate)
         }
@@ -58,9 +50,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
         pagerView?.apply {
             val templates = intent.extras?.getParcelableArrayList<PageTemplate>(ONBOARDING_TEMPLATES)!!
             val isUpdate = intent.extras?.getBoolean(ONBOARDING_UPDATE, false) ?: false
-            if (isUpdate) {
-                screenNamesList = listOf(SCREEN_EVENT_UPDATE_STEP_ONE)
-            }
+            screenNamesList = templates.mapNotNull { it.gaScreenName }
             val dataset = getDatasetFromState(templates, isUpdate)
             viewModel.dataset.addAll(dataset)
             adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager, dataset)

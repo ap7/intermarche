@@ -67,16 +67,12 @@ class PaymentValidationActivity : BaseActivity(R.layout.splash_screen_layout) {
             val token = intent.getStringExtra(EXTRA_TOKEN)
             CrashlyticsExceptionReporter.reportNotFatalException(Exception("injection error, not in scope validation token: $token", e), "${this::class.java.simpleName}.onCreate()")
             if (!reCreateCheckoutScope()) {
+                super.onCreate(savedInstanceState)
                 handleRedirection(ERROR_ACTION_DROP)
                 return
             }
         }
         super.onCreate(savedInstanceState)
-
-        if (!(application as MonInterApplication).isActivityOpen(PaymentActivity::class.java.name)) {
-            handleRedirection(ERROR_ACTION_DROP)
-            return
-        }
 
         viewModel.resultObserver.observe(this, Observer { redirectionKey ->
             handleRedirection(redirectionKey)

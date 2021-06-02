@@ -9,7 +9,7 @@ import org.json.JSONObject
 class DmpTagUseCase(private val dmpRepository: DmpRepository, private val uniqueIdGenerator: UniqueIdGenerator) {
 
     fun sendTag(conset: String?, grpd: Boolean, bundle: Bundle, userIdSha256: String?, userIdRcuSha256: String?, eventType: String): Completable {
-        val bundleToSend: Bundle = bundle
+        val bundleToSend = Bundle(bundle)
         if (userIdRcuSha256 != null) {
             bundleToSend.putString("user_id_rcu_sha256", userIdRcuSha256)
         }

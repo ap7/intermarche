@@ -1127,11 +1127,6 @@ class TagManager(private val tagLooper: TagLooper,
         val orderBundle = orderPurchaseTag.toBundlePurchase()
         val purchaseTag = eComTagList.firstOrNull { it.technicalName == if (isMkpOrder) "ecommerce_mkp_confirmation_commande" else "purchase" }
         val bundleToSend = Bundle()
-        val productsBundle = java.util.ArrayList<Bundle>()
-        orderPurchaseTag.shoppingCartItems.forEach {
-            productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution, isInDetails = false, productNutrition = null))
-        }
-        bundleToSend.putParcelableArrayList("items", productsBundle)
         if (purchaseTag != null) {
             purchaseTag.value.params.forEach {
                 if (it.key == ECOM_BUNDLE_KEY) {

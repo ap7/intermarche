@@ -677,6 +677,11 @@ fun OrderTag.toBundle(pageName: String): Bundle {
     if (orderCoupon != null) {
         bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
     }
+    val productsBundle = java.util.ArrayList<Bundle>()
+    shoppingCartItems.forEach {
+        productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution, isInDetails = false, productNutrition = null))
+    }
+    bundle.putParcelableArrayList("items", productsBundle)
     return bundle
 }
 

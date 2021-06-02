@@ -66,11 +66,6 @@
       "isEnabled": true
     },
     {
-      "id": "notification_center",
-      "name": "centre de notification",
-      "isEnabled": true
-    },
-    {
       "id": "bon_plan",
       "name": "Avantage Bon Plan",
       "isEnabled": true

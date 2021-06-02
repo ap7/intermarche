@@ -14,9 +14,15 @@ import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.findById
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.tint
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
@@ -54,16 +60,17 @@ abstract class NavigableActivity(private val layoutId: Int,
     }
 
     private fun notificationStatus() {
-        if (FeatureFlippingConfig.isNotificationCenterEnabled()) {
-            notifDisposable += notificationRepository.fetchNotifications().subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread()).subscribe({
-                                                                                                                                                               checkAvailableNotificaitons()
-                                                                                                                                                           }, {
-                                                                                                                                                               checkAvailableNotificaitons()
-                                                                                                                                                           })
-        }
+        notifDisposable += notificationRepository.fetchNotifications()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               checkAvailableNotifications()
+                           }, {
+                               checkAvailableNotifications()
+                           })
     }
 
-    private fun checkAvailableNotificaitons() {
+    private fun checkAvailableNotifications() {
         val availableNotifications = notificationRepository.getAvailableNotifications()
         bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let {tab ->
 
@@ -87,7 +94,7 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     override fun onResume() {
         super.onResume()
-        checkAvailableNotificaitons()
+        checkAvailableNotifications()
         notificationStatus()
         bottomNavigationTab.selectTabView(type)
     }

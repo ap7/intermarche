@@ -31,6 +31,7 @@ data class OnboardingTemplates(
             @SerializedName("title") val title: String,
             @SerializedName("image") val image: String,
             @SerializedName("description") val description: String,
+            @SerializedName("ga_key_android") val gaScreenName : String? = null,
             @SerializedName("isDelayedDisplay") val isDelayedDisplay: Boolean,
             @SerializedName("rank") val rank: Int,
             @SerializedName("cta") val firstCta: PageButton? = null,

@@ -1312,11 +1312,6 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
         const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot" // not on new tag.json
         const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP = "screen_payment_livraison_domicile_timeslot" // not on tag.json (new and old)
-        const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
-        const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
-        const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
-        const val SCREEN_EVENT_STEP_FOUR = "onboarding_smart_conso"
-        const val SCREEN_EVENT_UPDATE_STEP_ONE = "onboarding_update_smart_conso"
         const val ALERT_CARD_CANCELED = "card_canceled" // not on tag.json (new and old)
         const val INTERACTION_ALERT = "interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"

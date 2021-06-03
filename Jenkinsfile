@@ -6,7 +6,7 @@ String UPLOAD_COMMAND = ""
 String APK_PATH = ""
 String LATEST_RELEASE_BRANCH = "release/1.0.0"
 JobTypes JOB_TYPE = JobTypes.AUTO
-String CAUSE_DESCRIPTION_BRANCH_EVENT = "Branch event"
+String CAUSE_DESCRIPTION_BRANCH_EVENT = "Push event to branch"
 String CAUSE_DESCRIPTION_CRON = "Started by timer"
 
 pipeline {
@@ -89,7 +89,7 @@ pipeline {
                             currentBuild.result = 'ABORTED'
                             error("CRON was triggered on a branch that is not develop or the latest release with new commits")
                         }
-                    } else if (causeDescription == CAUSE_DESCRIPTION_BRANCH_EVENT) {
+                    } else if (causeDescription.contains(CAUSE_DESCRIPTION_BRANCH_EVENT)) {
                         if (env.BRANCH_NAME == "develop") {
                             JOB_TYPE = JobTypes.AUTO
                         } else if (env.BRANCH_NAME.contains("release")) {

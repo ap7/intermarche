@@ -164,42 +164,43 @@ class PaymentActivity : CheckoutFlowActivity(
                 tagManager.sendPlaceOrder()
                 paymentViewModel.eventPlaceOrder.value = false
             }
-
         })
 
+        intent.action?.let {
+            manageRedirection(it)
+        }
         manageTags()
     }
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         intent?.let {
+            manageRedirection(it.action)
+        }
+    }
 
-            when (it.action) {
-                PAYLINE_ORDER_SUCCESS_ACTION -> {
-                    if (paymentViewModel.isOnlinePaymentRequested) {
-                        paymentViewModel.onlinePaymentDone()
-                    } else {
-                        displaySnackbar(string.payment_validation_error_drop)
-                    }
-                }
-
-                PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
-                                    bodyRes = string.payment_validation_error_invalid_snapshot_desc)
-                }
-
-                PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
-                                    bodyRes = string.payment_validation_error_mean_of_payment_desc)
-                }
-
-                PAYLINE_ERROR_SESSION_EXPIRED_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_session_expired_title,
-                                    bodyRes = string.payment_validation_error_session_expired_desc)
-                }
-
-                else -> displaySnackbar(string.payment_validation_error_drop)
+    private fun manageRedirection(redirection : String?) {
+        when (redirection) {
+            PAYLINE_ORDER_SUCCESS_ACTION -> {
+                    paymentViewModel.onlinePaymentDone()
             }
+
+            PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
+                showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
+                                bodyRes = string.payment_validation_error_invalid_snapshot_desc)
+            }
+
+            PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION -> {
+                showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
+                                bodyRes = string.payment_validation_error_mean_of_payment_desc)
+            }
+
+            PAYLINE_ERROR_SESSION_EXPIRED_ACTION -> {
+                showErrorDialog(titleRes = string.payment_validation_error_session_expired_title,
+                                bodyRes = string.payment_validation_error_session_expired_desc)
+            }
+
+            else -> displaySnackbar(string.payment_validation_error_drop)
         }
     }
 

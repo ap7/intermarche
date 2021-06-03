@@ -4,13 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_DROP
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_PAYMENT_REFUSED
@@ -24,7 +20,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject

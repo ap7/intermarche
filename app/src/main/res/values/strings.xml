@@ -52,7 +52,7 @@
     <string name="account_deletion_action">Supprimer mon compte</string>
     <string name="account_deletion_title">Suppression de votre compte</string>
     <string name="account_item_info_subtitle">Identifiants et adresses</string>
-    <string name="account_item_info_title">Mes infos</string>
+    <string name="account_item_info_title">Mes informations</string>
     <string name="account_item_help_subtitle">Questions et remarques</string>
     <string name="account_item_help_title">Aide et contact</string>
     <string name="account_item_param_subtitle">Contact et notifications</string>
@@ -169,11 +169,11 @@
     <string name="preferences_form_communication_title">Nous vous informons que vos communications seront susceptibles d’être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte.</string>
     <string name="preferences_form_get_local_offers">Je souhaite recevoir les offres et conseils de la part d’Intermarché :</string>
     <string name="preferences_form_communication_optout_checkbox_text">Je ne souhaite pas que mes communications soient personnalisées.</string>
-    <string name="preferences_form_communication_optout_description">En cochant cette case, vous refusez que vos communications par courrier, email et sms de la part d\'Intermarché soient personnalisées en fonction de vos achats et des préférences renseignées dans votre compte.</string>
+    <string name="preferences_form_communication_optout_description">En cochant cette case, vous refusez que vos communications par courrier, email et sms de la part d’Intermarché soient personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous avez choisi d’utiliser le service ConsoMieux, vous ne bénéficierez plus de la personnalisation inhérente à celui-ci dans vos communications.</string>
     <string name="preferences_form_navigation_optout_checkbox_text">Je ne souhaite pas que ma navigation digitale soit personnalisée.</string>
-    <string name="preferences_form_navigation_optout_description">En cochant cette case, vous refusez que votre navigation sur le site internet Intermarché ou l\'application mobile Intermarché soit personnalisée en fonction de vos achats et des préférences renseignées dans votre compte.</string>
+    <string name="preferences_form_navigation_optout_description">En cochant cette case, vous refusez que votre navigation sur le site internet Intermarché ou l’application mobile Intermarché soit personnalisée en fonction de vos achats et des préférences renseignées dans votre compte. Toutefois, si vous avez choisi d’utiliser le service ConsoMieux, vous continuerez à bénéficier de la personnalisation inhérente à celui-ci sur le site internet et l’application mobile Intermarché.</string>
     <string name="preferences_form_pub_optout_checkbox_text">Je ne souhaite pas que mes données déclaratives soient utilisées à des fins de ciblage publicitaire sur internet.</string>
-    <string name="preferences_form_pub_optout_description">En cochant cette case, vous refusez que vos données déclaratives (nom, prénom, adresse, etc.) soient rapprochées d\'autres données comportementales issues de votre navigation sur internet (cookies, etc.) pour vous adresser des contenus et des publicités personnalisées de la part d\'Intermarché sur internet.</string>
+    <string name="preferences_form_pub_optout_description">En cochant cette case, vous refusez que vos données déclaratives (nom, prénom, adresse, etc.) soient rapprochées d’autres données comportementales issues de votre navigation sur internet (cookies, etc.) pour que Intermarché ou ses partenaires vous adressent des contenus et des publicités personnalisées sur internet.</string>
     <string name="preferences_form_optout_description_content_desc">afficher la description</string>
     <!-- Cashback -->
     <string name="cashback_activate">Utiliser mon solde fidélité</string>
@@ -213,7 +213,7 @@
     <string name="checkout_recap_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_recap_title">Récapitulatif</string>
     <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
-    <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
+    <string name="checkout_recap_phone_notification">M’envoyer un message quand ma commande est prête</string>
     <string name="checkout_recap_seller">Livraison %s</string>
     <string name="checkout_sign_up_success_action">Me connecter</string>
     <string name="checkout_sign_up_success_message">Une fois que vous aurez activé votre compte, cliquez sur le bouton ci-dessous.</string>
@@ -378,7 +378,7 @@
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
-    <string name="home_prospectus_title">Les prospectus de votre magasin</string>
+    <string name="home_prospectus_title">Vos prospectus</string>
     <string name="home_univers_title">Nos rayons</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
@@ -485,14 +485,14 @@
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_ls_attach_success_button">Continuer</string>
     <string name="loyalty_ls_activation_success_button">Voir ma fidélité</string>
-    <string name="loyalty_success_account_creation_card_attach_message">Votre carte de fidélité a bien été activée !\nTerminez vite votre inscription pour profiter de tous vos avantages en ligne !\nRendez-vous dans votre boîte mail %s pour confirmer la création de compte.\nL’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.\nRendez-vous dans votre espace fidélité pour plus d’informations.</string>
+    <string name="loyalty_success_account_creation_card_attach_message">Votre carte de fidélité a bien été activée !<br/><br/>Terminez vite votre inscription pour profiter de tous vos avantages en ligne ! Rendez-vous dans votre boîte mail <b>%s</b> pour confirmer la création de compte. L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d’informations.</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
     <string name="loyalty_success_card_activation_title">C’est tout bon !</string>
-    <string name="loyalty_success_card_attach_message">Votre carte de fidélité a bien été activée.\nL\'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.</string>
+    <string name="loyalty_success_card_attach_message">Votre carte de fidélité a bien été activée.\nL’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.</string>
     <string name="loyalty_success_card_activation_message">Votre carte de fidélité a bien été activée.\nProfitez-en dès maintenant en magasin.\nVous pouvez à tout moment associer votre carte de fidélité à votre compte pour profiter de tous ses avantages en ligne.</string>
     <string name="loyalty_title">Ma carte de fidélité</string>
     <string name="loyalty_success_card_activation_page_title">Ma carte de fidélité</string>
@@ -1304,10 +1304,10 @@
     <string name="benefit_percentage_format">"%s%%"</string>
     <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
     <string name="benefit_immediate_reduction_text">DE REMISE\nIMMÉDIATE</string>
-    <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
-    <string name="benefit_immediate_reduction_percentage_description_without_end_date">"Soit %s de remise immédiate. Le prix affiché tient compte de la réduction."</string>
-    <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
-    <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
+    <string name="benefit_immediate_reduction_percentage_description">Soit %1$s de remise immédiate jusqu’au %2$s. Le prix affiché tient compte de la réduction.</string>
+    <string name="benefit_immediate_reduction_percentage_description_without_end_date">Soit %s de remise immédiate. Le prix affiché tient compte de la réduction.</string>
+    <string name="benefit_immediate_reduction_amount_description">Pour l’achat de ce produit jusqu’au %1$s. Le prix affiché tient compte de la réduction.</string>
+    <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour l’achat de ce produit jusqu’au %2$s.</string>
     <plurals name="benefit_loyalty_card_text">
         <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
         <item quantity="one">EN AVANTAGE CARTE</item>
@@ -1318,12 +1318,12 @@
         <item quantity="one">OFFERT</item>
         <item quantity="other">OFFERTS</item>
     </plurals>
-    <string name="benefit_bundle_discount_percentage_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
-    <string name="benefit_bundle_discount_amount_description">"Pour l'achat de %1$d produits jusqu'au %2$s."</string>
-    <string name="benefit_bundle_discount_unit_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
+    <string name="benefit_bundle_discount_percentage_description">Soit %1$s de remise pour l’achat de %2$d produits jusqu’au %3$s.</string>
+    <string name="benefit_bundle_discount_amount_description">Pour l’achat de %1$d produits jusqu’au %2$s.</string>
+    <string name="benefit_bundle_discount_unit_description">Soit %1$s de remise pour l’achat de %2$d produits jusqu’au %3$s.</string>
     <string name="benefit_currently_text_right"><![CDATA[<font color="#d0021b"><b>En ce moment !</b></font>]]></string>
+    <string name="benefit_prospectus_description">Offre valable jusqu’au %s.</string>
     <string name="benefit_currently_text_right_no_html">En ce moment !</string>
-    <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
     <string name="home_shop_title_legacy">Offres du moment</string>
     <string name="home_shop_title">Nos offres du moment</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
@@ -1380,7 +1380,7 @@
 
 	<string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
 	<string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
-	<string name="onboarding_update_step1_cta">Accéder à la page</string>
+	<string name="onboarding_update_step1_cta">Je découvre</string>
 	<string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
@@ -1421,7 +1421,7 @@
     <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>
     <string name="product_details_section_alternate">Produits alternatifs</string>
-    <string name="product_details_section_labels">Valeurs</string>
+    <string name="product_details_section_labels">Labels</string>
     <string name="product_details_alcohol_image_content_desc">produit contenant de l\'alcool</string>
 
 	<string name="product_details_nutrition_facts">Nutrition</string>
@@ -1671,7 +1671,7 @@
     <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
     <string name="btn_show_one_pdv_filtred_part2">magasin</string>
     <string name="btn_show_pdv_no_result">Pas de magasin</string>
-    <string name="scan_title_search">Scanner de code-barre</string>
+    <string name="scan_title_search">Scan de code-barres</string>
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 
     <!--marketPlace-->
@@ -1700,7 +1700,7 @@
     <string name="from_price">À partir de</string>
     <string name="count_reviews">(%s avis)</string>
 
-    <string name="txt_label_commandes_home">Toutes vos courses commencent ici</string>
+    <string name="txt_label_commandes_home">Toutes vos courses commencent ici !</string>
 
 
     <string name="bonjour_home_screen">Bonjour</string>
@@ -1804,7 +1804,7 @@
     <string name="rating_sav_dialog_negative_button">Non</string>
 
     <!--score-->
-    <string name="score_title">Mon score personnalisé</string>
+    <string name="score_title">ConsoMieux</string>
     <string name="score_custom_button">Personnalisez votre score</string>
     <string name="score_filter">Filtrer</string>
     <string name="score_filter_title">Filtres</string>
@@ -1902,7 +1902,7 @@
 
 	<string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
 	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
-	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché. ​</string>
+	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.​</string>
 	<string name="score_innit_explanation_bilan_2_title">Bon à savoir :</string>
 	<string name="score_innit_explanation_bilan_2_message">Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
@@ -1959,7 +1959,7 @@
     <string name="smart_progession_text">%1s/%2s questions </string>
     <string name="smart_questionnaire_quitting_title">Êtes-vous sûr de vouloir quitter ?</string>
     <string name="smart_questionnaire_quitting_message">Les 3 premières questions sont nécessaires pour profiter d’un score personnalisé sur les produits.</string>
-    <string name="smart_conso_recap_top_text">Avec ConsoMieux, choisissez les produits qui correspondent le plus à vos attentes​\nPour ça, on vous propose de répondre à quelques questions. Elles permettront à Innit, spécialiste indépendant de la nutrition, d’adapter les scores des produits à vos préférences alimentaires.\n\nEt ce n’est pas tout ! En renseignant vos préférences, vous profiterez aussi de recommandations et d\'informations personnalisées sur les produits.\n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.\n\n</string>
+    <string name="smart_conso_recap_top_text">Avec ConsoMieux, choisissez les produits qui correspondent le plus à vos attentes. \n\nPour ça, on vous propose de répondre à quelques questions. Elles permettront à Innit, spécialiste indépendant de la nutrition, d’adapter les scores des produits à vos préférences alimentaires.\n\nEt ce n’est pas tout ! En renseignant vos préférences, vous profiterez aussi de recommandations et d’informations personnalisées sur les produits. \n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="conset_smart_conso_text_html"><![CDATA[Consultez <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">la Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
@@ -2004,16 +2004,16 @@
     <string name="smart_conso_continu_questionnaire">Continuer</string>
     <string name="smart_conso_modify_questionnaire">Modifier mes réponses</string>
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
-    <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
-    <string name="smart_conso_review_positive_button">Signaler un problème​</string>
+    <string name="smart_conso_review_dialog_title">Une remarque ou un problème à signaler ?</string>
+    <string name="smart_conso_review_positive_button">Envoyer un commentaire​</string>
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
 	<string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
     <string name="questionnaire_completed_title">Toutes vos préférences alimentaires sont prises en compte !​</string>
-    <string name="questionnaire_start_title">Renseignez vos préférences alimentaires​</string>
-    <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires!</string>
-    <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires!</string>
-    <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires!</string>
+    <string name="questionnaire_start_title">Renseignez vos préférences alimentaires !​</string>
+    <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
+    <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
+    <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires !</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -2037,7 +2037,7 @@
     <string name="usabilla_button_title">Votre avis ?</string>
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
-    <string name="product_qualification_details_header">Valeurs</string>
+    <string name="product_qualification_details_header">Labels</string>
 
     <string name="product_alternatives_details_header">Ces produits peuvent vous intéresser</string>
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
@@ -2067,10 +2067,10 @@
 	<string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
 	<string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
 	<string name="highlight_new">Nouveau !</string>
-	<string name="highlight_scan_home_not_ecommerce">Y a du nouveau</string>
-	<string name="highlight_scan_home_ecommerce">Du nouveau !</string>
+	<string name="highlight_scan_home_not_ecommerce">Nouveau !</string>
+	<string name="highlight_scan_home_ecommerce">Nouveau !</string>
 	<string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
-	<string name="highlight_scan_details_not_ecommerce">Encore plus pratique à utiliser et encore  plus de produits à scanner !​</string>
+	<string name="highlight_scan_details_not_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
     <string name="recap_delivery_title">Récapitulatif</string>

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.home.view
 
 import android.content.Context
 import android.graphics.Color
+import android.view.MotionEvent
 import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -51,6 +52,10 @@ class HomeGasPricesViewModel(
     val itemsAnimation = ObservableInt(0)
     val editOrderRes = ObservableInt(R.drawable.ic_edit)
 
+    // When not null, View should call onTouchOutside when user touch outside of the given view id.
+    val touchOutsideViewId: Int?
+        get() = if (isDragNDropActive.get()) R.id.gas_prices_container else null
+
     fun getLayoutManager(context: Context, recyclerView: RecyclerView): LayoutManager {
         if (recyclerView.onFlingListener == null) {
             val snapHelper: SnapHelper = LinearSnapHelper()
@@ -73,8 +78,7 @@ class HomeGasPricesViewModel(
     fun onClickEditOrder(view: View) {
         val context = view.context
         if (isDragNDropActive.get()) {
-            gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasItemViewModel)?.type })
-            refreshGasPrices()
+            quitEditMode()
         } else {
             val currentGasPrices = gasPrices.toList()
             gasPrices.clear()
@@ -87,6 +91,14 @@ class HomeGasPricesViewModel(
             editOrderRes.set(R.drawable.ic_check_checked)
             itemsAnimation.set(R.anim.wobble)
         }
+    }
+
+    fun onTouchOutside(event: MotionEvent): Boolean {
+        if (isDragNDropActive.get()) {
+            quitEditMode()
+            return true
+        }
+        return false
     }
 
     // Private
@@ -125,6 +137,11 @@ class HomeGasPricesViewModel(
         val fromItem = gasPrices[from]
         gasPrices[from] = toItem
         gasPrices[to] = fromItem
+    }
+
+    private fun quitEditMode() {
+        gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasItemViewModel)?.type })
+        refreshGasPrices()
     }
 
     // Lifecycle

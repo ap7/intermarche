@@ -247,7 +247,7 @@ class AccountConnectedFragment : BaseFragment() {
         preferencesView.setOnClickListener { startActivity(NotificationsActivity.createIntent(requireActivity())) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled() && !FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
+        if (!FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
             scoreView.setOnClickListener {
                 startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context))
             }

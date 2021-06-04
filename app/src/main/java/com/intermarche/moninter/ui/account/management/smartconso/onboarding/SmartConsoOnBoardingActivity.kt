@@ -117,7 +117,7 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
 }
 
 sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String?,val enabled : Boolean=true)
-object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO,enabled = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled())
+object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO)
 object SHAKE : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
 object SCROLL : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_scroll_layout, screenName = SCREEN_TUTO_SCROLL_SMART_CONSO)
 object THEMES : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_themes_layout, screenName = SCREEN_TUTO_THEMES_SMART_CONSO)

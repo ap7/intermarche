@@ -32,20 +32,11 @@
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
 				android:layout_marginTop="@dimen/value_16dp"
-				android:src="@{model.isFilterEnable?@drawable/ic_smart_conso_scroll:@drawable/ic_scroll_horizantal}"
+				android:src="@drawable/ic_smart_conso_scroll"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toBottomOf="@+id/text_scroll_1"
 				tools:src="@drawable/ic_scroll_horizantal" />
-
-			<ImageView
-				android:id="@+id/filter"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="16dp"
-				android:src="@drawable/ic_filter"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@+id/textView5" />
 
             <TextView android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -67,19 +58,6 @@
 				app:layout_constraintTop_toBottomOf="@+id/scroll_image"
                 />
 
-			<TextView
-				android:id="@+id/filter_text"
-				style="@style/text_onborading_smart_conso"
-				android:layout_width="0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginStart="@dimen/value_16dp"
-				android:text="@string/scroll_smart_conso_filter"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toEndOf="@+id/filter"
-				app:layout_constraintTop_toBottomOf="@+id/scroll_image"
-				app:layout_constraintTop_toTopOf="@+id/filter" />
-
-
 			<Button
 				android:id="@+id/next"
 				style="@style/AppTheme.Button"
@@ -92,16 +70,8 @@
 				app:layout_constraintBottom_toBottomOf="parent"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@+id/filter_text"
+				app:layout_constraintTop_toBottomOf="@+id/textView5"
 				app:layout_constraintVertical_bias="1" />
-
-			<androidx.constraintlayout.widget.Group
-				android:id="@+id/group"
-				visible="@{model.isFilterEnable}"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				app:constraint_referenced_ids="filter,filter_text" />
-
 
 		</androidx.constraintlayout.widget.ConstraintLayout>
 

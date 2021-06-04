@@ -616,12 +616,10 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
         }
     }
 
-    if (FeatureFlippingConfig.isAlternativesProductsEnabled()) {
         bundle.putInt(PRODUCT_IS_RECOMMENDED, if (this.isRecommended) 1 else 0)
         this.provider?.let {
             bundle.putString(PRODUCT_RECOMMENDATION_PROVIDER, it.toSlugify())
         }
-    }
 
     if (keyword != null) {
         bundle.putString(PRODUCT_SEARCH_KEYWORD, keyword)

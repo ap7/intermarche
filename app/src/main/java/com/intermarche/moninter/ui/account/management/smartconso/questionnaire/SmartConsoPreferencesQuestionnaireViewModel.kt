@@ -238,7 +238,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun milestoneDisplay() {
-        if (hasReachedFourthQuestions() && FeatureFlippingConfig.isSmartconsoFourthQuestionEnabled()) {
+        if (hasReachedFourthQuestions()) {
             fourth.seen = true
             milestoneLiveData.value = Pair(fourth, smartConsoPreferencesQuestionnaire)
         }
@@ -266,7 +266,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     fun shouldDisplayAlertExit(): Boolean {
-        val enoughAnswers = !FeatureFlippingConfig.isSmartconsoQuestionnaireWarningExitEnabled() || answersFilled.size >= 3 || smartConsoPreferences?.answers?.size ?: 0 >= 3
+        val enoughAnswers = answersFilled.size >= 3 || smartConsoPreferences?.answers?.size ?: 0 >= 3
         return !enoughAnswers
     }
 

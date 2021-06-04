@@ -22,7 +22,6 @@ import io.reactivex.disposables.CompositeDisposable
 
 
 abstract class BaseBetaSmartConsoViewModel : ViewModel() {
-    val shouldDisplayBeta = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()
 }
 
 abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, val userProfile: UserProfile, val onlinePreferences: OnlinePreferences) : BaseBetaSmartConsoViewModel() {

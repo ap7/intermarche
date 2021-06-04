@@ -208,11 +208,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
 
     private fun manageSmartConso(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) {
                 emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
-            } else {
-                emitter.onError(Throwable("Smart conso disabled"))
-            }
         } else {
             emitter.onError(UserNoAuthenticated(SmartConsoPrefencesRecapActivity.createIntent(activity)))
         }

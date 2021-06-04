@@ -15,9 +15,8 @@ class AccountConsoMieuxViewModelFactory(val userProfile: UserProfile) : ViewMode
 class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewModel() {
 
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
-    val isPreferencesAllowed = FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()
     val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
-    val isSpendableAllowed = FeatureFlippingConfig.isWipConsomieuxSpendableMoneyEnabled()
+    val isSpendableAllowed = FeatureFlippingConfig.isConsomieuxSpendableMoneyEnabled()
     val isProductsAllowed = FeatureFlippingConfig.isConsomieuxProductsDetailsEnabled()
 
     fun savingsClicked() {

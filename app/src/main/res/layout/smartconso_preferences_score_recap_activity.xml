@@ -334,15 +334,6 @@
 		</LinearLayout>
 
 
-		<ImageView
-			visible="@{model.shouldDisplayBeta}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_gravity="top|end"
-			android:layout_marginTop="?actionBarSize"
-			android:onClick="@{()->model.clearSharedPreferencesDebug()}"
-			android:src="@drawable/ic_beta" />
-
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>
 

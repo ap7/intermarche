@@ -20,7 +20,6 @@ class SmartConsoOnBoardingViewModel(onlinePreferences: OnlinePreferences, smartC
     val themesTexts: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val themesImages: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val skipVisible = ObservableBoolean(true)
-    val isFilterEnable = ObservableBoolean(FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled())
     val compositeDisposable = CompositeDisposable().apply {
         this.add(
                 smartConsoPreferencesQuestionnaireRepository.getQuestionnaire()

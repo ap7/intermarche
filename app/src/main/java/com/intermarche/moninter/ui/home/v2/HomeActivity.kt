@@ -914,17 +914,25 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        // if the viewId is not null, "click" event outside of this view will call onTouchOutside
         viewModel.gasPricesViewModel.touchOutsideViewId?.let { viewId ->
-            if (ev.getAction() === MotionEvent.ACTION_UP) {
-                // Notify touch outside listener if user tapped outside a given view
-                val viewRect = Rect()
-                findViewById<View>(viewId)?.getGlobalVisibleRect(viewRect)
-                if (!viewRect.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
-                    if (viewModel.gasPricesViewModel.onTouchOutside(ev)) {
-                        // If listener consumed the event, quit (else call super)
-                        return true
-                    }
+
+            // Prevent global actions, that could be triggered through the view.
+            bindings.swipeRefreshHome.isEnabled = false
+
+            val viewRect = Rect()
+            findViewById<View>(viewId)?.getGlobalVisibleRect(viewRect)
+            if (!viewRect.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
+                if (ev.action == MotionEvent.ACTION_UP) {
+                    // User finalise a touch action, outside of the view -->
+                    viewModel.gasPricesViewModel.onTouchOutside(ev)
                 }
+                return true
+            }
+        } ?: run {
+            // Restore global actions.
+            if (!bindings.swipeRefreshHome.isEnabled) {
+                bindings.swipeRefreshHome.isEnabled = true
             }
         }
         return super.dispatchTouchEvent(ev)

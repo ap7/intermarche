@@ -151,7 +151,6 @@
 				</LinearLayout>
 
 				<LinearLayout
-					visible="@{model.preferencesAllowed}"
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_48dp"
 					android:background="?android:attr/selectableItemBackground"

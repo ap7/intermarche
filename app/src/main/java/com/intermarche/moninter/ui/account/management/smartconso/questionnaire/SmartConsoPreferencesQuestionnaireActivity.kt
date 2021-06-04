@@ -143,12 +143,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        return if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
-            menuInflater.inflate(R.menu.smartconso_preferences_questionnaire, menu)
-            true
-        } else {
-            super.onCreateOptionsMenu(menu)
-        }
+           return super.onCreateOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

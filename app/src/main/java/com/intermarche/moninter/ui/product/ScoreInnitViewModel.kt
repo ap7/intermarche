@@ -66,8 +66,6 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
         })
     }
 
-    fun isAdditivesExplanationsEnabled() = FeatureFlippingConfig.isAdditivesExplanationsEnabled()
-
     fun isAvoidableScore() = productScoreInnit.isAvoidableScore()
 
     fun onScoreExplanationClicked() {

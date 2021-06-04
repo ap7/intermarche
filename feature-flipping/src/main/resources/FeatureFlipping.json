@@ -86,36 +86,6 @@
       "isEnabled": false
     },
     {
-      "id": "feature_discovery_smart_conso",
-      "name": "feature discovery smart conso",
-      "isEnabled": true
-    },
-    {
-      "id": "smartconso_qestionnaire",
-      "name": "Smart Conso Questionnaire",
-      "isEnabled": true
-    },
-    {
-      "id": "smartconso_qestionnaire_filter",
-      "name": "Smart Conso Filtres",
-      "isEnabled": false
-    },
-    {
-      "id": "smartconso_qestionnaire_beta",
-      "name": "Smart Conso Beta",
-      "isEnabled": false
-    },
-    {
-      "id": "smartconso_fourth_question",
-      "name": "Feedback 4ème question",
-      "isEnabled": true
-    },
-    {
-      "id": "score_innit_perso",
-      "name": "score innit personnalisee",
-      "isEnabled": true
-    },
-    {
       "id": "PEL_Wallet",
       "name": "PEL moyen de payment",
       "isEnabled": false
@@ -151,31 +121,6 @@
       "isEnabled": false
     },
     {
-      "id": "additives_explanations",
-      "name": "Expl. Additifs",
-      "isEnabled": true
-    },
-    {
-      "id": "product_qualification",
-      "name": "Mentions valorisantes",
-      "isEnabled": true
-    },
-    {
-      "id": "alternatives_products",
-      "name": "Produits alternatifs",
-      "isEnabled": true
-    },
-    {
-      "id": "smartconso_questionnaire_warning_exit",
-      "name": "Sortie Questionnaire",
-      "isEnabled": true
-    },
-    {
-      "id": "highlight_feature_score_perso",
-      "name": "Highlight Feature Score Perso",
-      "isEnabled": true
-    },
-    {
       "id": "bag_management",
       "name": "Consigne Sac",
       "isEnabled": true
@@ -186,19 +131,9 @@
       "isEnabled": true
     },
     {
-      "id": "scan_extended",
-      "name": "scan étendu",
-      "isEnabled": true
-    },
-    {
       "id": "show_recap_packages",
       "name": "récap-colis visible",
       "isEnabled": false
-    },
-    {
-      "id": "scan_extended_v_2",
-      "name": "scan étendu v2",
-      "isEnabled": true
     },
     {
       "id": "ML_alcool",
@@ -208,36 +143,6 @@
     {
       "id": "full_investi",
       "name": "Full Investi",
-      "isEnabled": true
-    },
-    {
-      "id": "scan_extended_unavailable_cta",
-      "name": "scan étendu CTA",
-      "isEnabled": false
-    },
-    {
-      "id": "highlight_scan",
-      "name": "Highlight Scan",
-      "isEnabled": false
-    },
-    {
-      "id": "consomieux_account",
-      "name": "Conso Mieux v2",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_saved_money",
-      "name": "Euros économisés",
-      "isEnabled": true
-    },
-    {
-      "id": "wip_consomieux_spendable_money",
-      "name": "Euros à dépenser",
-      "isEnabled": false
-    },
-    {
-      "id": "tech_consomieux_products_details",
-      "name": "Consommation détaillée",
       "isEnabled": true
     },
     {
@@ -259,6 +164,41 @@
       "name": "prospectus lot2",
       "description": "Utilise l'API services ITM pour récupérer les infos prospectus",
       "isEnabled": false
+    },
+    {
+      "id": "scan_extended",
+      "name": "scan étendu",
+      "isEnabled": true
+    },
+    {
+      "id": "scan_extended_v_2",
+      "name": "scan étendu v2",
+      "isEnabled": true
+    },
+    {
+      "id": "scan_extended_unavailable_cta",
+      "name": "scan étendu CTA",
+      "isEnabled": false
+    },
+    {
+      "id": "consomieux_account",
+      "name": "Conso Mieux v2",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_saved_money",
+      "name": "Euros économisés",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_spendable_money",
+      "name": "Euros à dépenser",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_consomieux_products_details",
+      "name": "Consommation détaillée",
+      "isEnabled": true
     },
     {
       "id": "savings_last_year",

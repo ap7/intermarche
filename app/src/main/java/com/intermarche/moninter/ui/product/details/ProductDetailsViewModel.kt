@@ -521,7 +521,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun setAlternativeProducts(productDetails: ProductDetails) {
         Timber.e(productDetails.alternativesProducts.joinToString("::") { "${it.idProduit},${it.getScoreInnit()?.scoreLevel?.labelHeader ?: "pas de score"}" })
-        if (FeatureFlippingConfig.isAlternativesProductsEnabled() && productDetails.getScoreInnit() != null) {
+        if (productDetails.getScoreInnit() != null) {
             if (productDetails.getScoreInnitType() == STANDARD || productDetails.alternativesProducts.isNotEmpty()) {
                 productAlternativesSectionVisibility.set(true)
                 productAlternativesContentVisibility.set(true)
@@ -603,7 +603,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         setAlternativeProducts(productDetails)
         detailsLoadedObservable.postValue(productDetails)
         productDetails.getScoreInnit()?.let { productScoreInnit ->
-            if (FeatureFlippingConfig.isProductQualificationEnabled()) {
                 val productInnitLabelsKeys = mutableListOf<Int>()
                 if (productDetails.getScoreInnitType() == STANDARD) {
                     if (productScoreInnit.isBio) {
@@ -621,7 +620,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 }, onLabelClicked = { oldValue: Int, newValue: Int ->
                     onLabelClicked.value = Pair(newValue, oldValue)
                 }))
-            }
 
             scoreInnitViewModel.set(Optional(value =
                                              ScoreInnitViewModel(productScoreInnit = productScoreInnit,

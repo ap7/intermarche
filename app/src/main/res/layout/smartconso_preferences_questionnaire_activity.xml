@@ -101,15 +101,6 @@
 				app:layout_constraintTop_toTopOf="@id/guidelineRecyclerTop" />
 
 			<ImageView
-				visible="@{model.shouldDisplayBeta}"
-				android:layout_width="42dp"
-				android:layout_height="wrap_content"
-				android:src="@drawable/ic_beta"
-                android:id="@+id/beta_debug"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-
-			<ImageView
 				android:id="@+id/picto_theme"
 				drawableRes="@{model.themePicto}"
 				visible="@{model.pictoVisibility}"

@@ -16,7 +16,6 @@ class SmartConsoRefreshStrategy(private val smartConsoPreferencesRepository: Sma
 
 
     override fun work() {
-        if (!FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) return
         val accountId = userProfile.getAuthProfile()?.accountId
         compositeDisposable.add(
                 if (accountId == null) {

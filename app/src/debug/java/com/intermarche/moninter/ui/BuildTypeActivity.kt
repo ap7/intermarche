@@ -6,10 +6,14 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.iterator
+import androidx.core.widget.addTextChangedListener
 import androidx.drawerlayout.widget.DrawerLayout
 import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
@@ -34,8 +38,10 @@ import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
+import timber.log.Timber
 import javax.inject.Inject
 
+const val FF_DEBUG_STARTING_POSITION = 200
 
 abstract class BuildTypeActivity : AppCompatActivity() {
 
@@ -166,6 +172,36 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                 // Display selected environment
                 menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
+            } else if (menuItem.order == FF_DEBUG_STARTING_POSITION) {
+                val editSearch = EditText(this)
+                if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
+                    menuItem?.isVisible = false
+                } else {
+                    editSearch.width = 300
+                    editSearch.setSingleLine()
+                    editSearch.setOnEditorActionListener { view, actionId, _ ->
+                        if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                            debugNavigationView.menu.iterator().forEach {
+                                if (view.text.toString().isNotEmpty()) {
+                                    if (it.groupId == R.id.features_flipping_group && it.order != FF_DEBUG_STARTING_POSITION) {
+                                        it.isVisible = it.title.contains(view.text.toString(), true)
+                                    }
+                                } else {
+                                    if (it.groupId == R.id.features_flipping_group && it.order != FF_DEBUG_STARTING_POSITION) {
+                                        it.isVisible = true
+                                    }
+                                }
+                            }
+                            view.hideKeyboard()
+                            true
+                        } else {
+                            false
+                        }
+                    }
+                    editSearch.imeOptions = EditorInfo.IME_ACTION_SEARCH
+                    menuItem.actionView = editSearch
+
+                }
             } else if (menuItem.groupId == R.id.features_flipping_group) {
                 val menuItemSwitchView = Switch(this)
                 if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
@@ -188,7 +224,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun populateFeatureFlippingSubMenu(debugContainerView: View) {
         val groupId = R.id.features_flipping_group
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
-        var i = 200
+        var i = FF_DEBUG_STARTING_POSITION
+        debugNavigationView.menu.add(groupId, Menu.NONE, i++, "Recherche")
         appFeatures.map {
             debugNavigationView.menu.add(groupId, Menu.NONE, i++, it.name)
         }

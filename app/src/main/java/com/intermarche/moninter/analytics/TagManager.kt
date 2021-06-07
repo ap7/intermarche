@@ -744,10 +744,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendProductListOfFamilyInAllProduct() {
-
-    }
-
     fun sendProductDetailsFromProductsListInPromotion() {
 
     }

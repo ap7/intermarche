@@ -1,0 +1,18 @@
+package com.intermarche.moninter.domain.advertisement
+
+import io.reactivex.Single
+
+class LuckyCartUseCase(private val luckyCartRepository: LuckyCartRepository) {
+
+    fun getShopBanner(pdvId: String, shopId: String): Single<LuckyCartAd> {
+        return luckyCartRepository.getEmplacements(pdvId = pdvId, optIn = true)
+                .flatMap { adsEmplacements ->
+                    val bannerId = "banner_$shopId"
+                    if (adsEmplacements.boutiques?.firstOrNull { it == bannerId }.isNullOrBlank()) {
+                        Single.error(Throwable("not a lucky cart banner"))
+                    } else {
+                        luckyCartRepository.getAd(AdsEmplacements.PAGE_BOUTIQUES, bannerId)
+                    }
+                }
+    }
+}

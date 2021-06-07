@@ -6,6 +6,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ServiceNotFoundException
@@ -93,8 +94,6 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     }
     private var isEcomAvailable: Boolean = true
 
-    private val shopImageView by bindView<ImageView>(R.id.shop_image)
-
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
@@ -135,23 +134,12 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         bindings.notEcommerceView.model = NoEcommerceViewHolder {
             goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
         }
-        when {
-            isPromotionsById(shopId) -> {
-                shopImageView.setImageResource(R.drawable.bg_shop_promotion)
-                shopImageView.show()
-                tagManager.sendProductListOfFamilyInAllProduct()
-            }
-            !shopImageUrl.isNullOrBlank() -> {
-                shopImageView.loadUrl(shopImageUrl)
-                shopImageView.show()
-            }
-            else -> {
-                shopImageView.go()
-            }
-        }
         noEcommerceView.go()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         observeShop()
+        viewModel.bannerImageRedirectionUrlObserver.observe(this, Observer {
+            openCustomTab(it)
+        })
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -204,23 +192,15 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                                        tagContext.updatePageShopName(shop.title)
                                        bindings.isGlobalLoading = false
                                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                                           shopImageView.go()
-                                           bindings.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                                                              titleRes = R.string.shop_no_product)
+                                           bindings.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product, titleRes = R.string.shop_no_product)
                                        } else {
                                            viewManager.setShop(shop)
                                            bindings.emptyStateViewModel = null
                                        }
-
-                                       shop.images.headerImageUrl?.let {
-                                           shopImageView.loadUrl(it)
-                                           shopImageView.show()
-                                       } ?: shopImageView.go()
-
+                                       viewModel.getBannerImage(shopId = shopId, imageUrl = shop.images.headerImageUrl ?: shopImageUrl)
                                    }
                                    state.error -> {
                                        val error = state.asError()
-                                       shopImageView.go()
                                        if (!isEcomAvailable) {
                                            bindings.noEcommerceViewHolder?.visible?.set(false)
                                        } else {

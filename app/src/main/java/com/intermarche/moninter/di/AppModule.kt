@@ -58,6 +58,7 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
@@ -693,8 +694,9 @@ class AppModule(private val application: Application) {
                              shoppingCart: ShoppingCart,
                              storesManager: UserStoresManager,
                              userSession: UserSession,
+                             luckyCartUseCase: LuckyCartUseCase,
                              tagContext: TagContext): ShopViewModel {
-        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager, tagContext)
+        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager, luckyCartUseCase, tagContext)
     }
 
     @Provides
@@ -937,8 +939,8 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
         return AdsFactory().apply {
-            addPartner(LUCKY_CART, luckyCartRepository)
-            if (FeatureFlippingConfig.isLuckyCartGameEnabled()) {
+            if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
+                addPartner(LUCKY_CART, luckyCartRepository)
                 addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }

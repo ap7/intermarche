@@ -1,15 +1,22 @@
 package com.intermarche.moninter.ui.store.shop
 
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableInt
+import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
@@ -23,19 +30,31 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class ShopViewModel(private val getShopUseCase: GetShopUseCase,
-                    override val shoppingCart: ShoppingCart,
-                    userSession: UserSession,
-                    private val storesManager: UserStoresManager,
-                    tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+class ShopViewModel(
+        private val getShopUseCase: GetShopUseCase,
+        override val shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        private val storesManager: UserStoresManager,
+        private val luckyCartUseCase: LuckyCartUseCase,
+        tagContext: TagContext
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
     val isSearchAvailable = ObservableBoolean(false)
     var listener: ShopViewModelListener? = null
     private val compositeDisposable = CompositeDisposable()
-    fun observeShop(shopId: String,
-                    imageUrl: String?,
-                    scheduler: Scheduler = ItmSchedulers.io()): Observable<State<Shop>> {
+    val bannerImageUrl = ObservableString("")
+    val bannerImageSrc = ObservableInt()
+    val bannerImageVisibility = ObservableBoolean(false)
+    private var bannerImageRedirectionUrl: String? = null
+    val bannerImageRedirectionUrlObserver = MutableLiveData<String>()
+
+
+    fun observeShop(
+            shopId: String,
+            imageUrl: String?,
+            scheduler: Scheduler = ItmSchedulers.io()
+    ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
                 .toObservable()
                 .subscribeOn(scheduler)
@@ -62,6 +81,46 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
+    }
+
+    fun getBannerImage(shopId: String, imageUrl: String?) {
+        if (isPromotionsById(shopId)) {
+            bannerImageSrc.set(R.drawable.bg_shop_promotion)
+            bannerImageVisibility.set(true)
+        } else {
+            if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
+                compositeDisposable += storesManager.getStoreOrError()
+                        .flatMap {
+                            luckyCartUseCase.getShopBanner(pdvId = it.id, shopId = shopId)
+                        }
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe({
+                                       it.image_url?.let { url ->
+                                           bannerImageUrl.set(url)
+                                           bannerImageVisibility.set(true)
+                                           it.redirect_url?.let { redirectionUrl ->
+                                               bannerImageRedirectionUrl = redirectionUrl
+                                           }
+                                       } ?: manageBannerImageFallback(imageUrl)
+                                   }, {
+                                       manageBannerImageFallback(imageUrl)
+                                   })
+            } else manageBannerImageFallback(imageUrl)
+        }
+    }
+
+    fun onBannerImageClick() {
+        bannerImageRedirectionUrl?.let {
+            bannerImageRedirectionUrlObserver.postValue(it)
+        }
+    }
+
+    private fun manageBannerImageFallback(imageUrl: String?) {
+        imageUrl?.let {
+            bannerImageUrl.set(it)
+            bannerImageVisibility.set(true)
+        } ?: bannerImageVisibility.set(false)
     }
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)

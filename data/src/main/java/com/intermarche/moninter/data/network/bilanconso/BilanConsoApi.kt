@@ -20,5 +20,5 @@ interface BilanConsoApi {
     fun getReports(
             @Path("accountId") accountId: String,
             @Query("previousMonths") previousMonths: Int?,
-            @Query("year") year: Int?): Single<HashMap<String, List<BilanConsoReportEntryJson>>>
+            @Query("year") year: Int?): Single<BilanConsoReportsJson>
 }

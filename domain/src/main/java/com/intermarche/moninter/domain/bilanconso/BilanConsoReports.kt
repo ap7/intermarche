@@ -4,7 +4,7 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class BilanConsoReports(val reports: List<BilanConsoReportType>) : Parcelable {
+data class BilanConsoReports(val customScore: Boolean, val reports: List<BilanConsoReportType>) : Parcelable {
     enum class ReportType {
         SCORE,
         FRANCE,

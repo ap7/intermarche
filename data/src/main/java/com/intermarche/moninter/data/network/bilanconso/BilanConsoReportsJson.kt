@@ -6,6 +6,17 @@ import com.intermarche.moninter.domain.bilanconso.BilanConsoReportProduct
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportType
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 
+data class BilanConsoReportsJson(
+        @SerializedName("score") val score: List<BilanConsoReportEntryJson>,
+        @SerializedName("originFrance") val originFrance: List<BilanConsoReportEntryJson>?,
+        @SerializedName("organic") val organic: List<BilanConsoReportEntryJson>?,
+        @SerializedName("environment") val environment: List<BilanConsoReportEntryJson>?,
+        @SerializedName("animalWelfare") val animalWelfare: List<BilanConsoReportEntryJson>?,
+        @SerializedName("fairTrade") val fairTrade: List<BilanConsoReportEntryJson>?,
+        @SerializedName("withoutAdditives") val withoutAdditives: List<BilanConsoReportEntryJson>?,
+        @SerializedName("customScore") val customScore: Boolean?
+)
+
 data class BilanConsoReportEntryJson(
         @SerializedName("id") val id: String,
         @SerializedName("value") val value: Double,
@@ -13,32 +24,36 @@ data class BilanConsoReportEntryJson(
         @SerializedName("products") val products: List<BilanConsoReportProductJson>?
 )
 
-fun HashMap<String, List<BilanConsoReportEntryJson>>.toDomain(): ArrayList<BilanConsoReportType> {
-    return arrayListOf<BilanConsoReportType>().apply {
-        addAll(entries.map {
-            BilanConsoReportType(getReportTypeFromId(it.key), it.value.toDomain())
-        })
+fun BilanConsoReportsJson.toDomain(): BilanConsoReports {
+    val listReports = arrayListOf<BilanConsoReportType>()
+    listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.SCORE, score.toDomain()))
+    originFrance?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.FRANCE, it.toDomain()))
     }
-}
-
-fun getReportTypeFromId(id: String): BilanConsoReports.ReportType {
-    return when (id) {
-        "withoutAdditives" -> BilanConsoReports.ReportType.ADDITIVES
-        "originFrance" -> BilanConsoReports.ReportType.FRANCE
-        "organic" -> BilanConsoReports.ReportType.BIO
-        "environment" -> BilanConsoReports.ReportType.ENVIRONMENT
-        "animalWelfare" -> BilanConsoReports.ReportType.ANIMAL
-        "fairTrade" -> BilanConsoReports.ReportType.FAIR
-        else -> BilanConsoReports.ReportType.SCORE
+    organic?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.BIO, it.toDomain()))
     }
+    environment?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.ENVIRONMENT, it.toDomain()))
+    }
+    animalWelfare?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.ANIMAL, it.toDomain()))
+    }
+    fairTrade?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.FAIR, it.toDomain()))
+    }
+    withoutAdditives?.let {
+        listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.ADDITIVES, it.toDomain()))
+    }
+    return BilanConsoReports(customScore ?: false, listReports)
 }
 
 fun BilanConsoReportEntryJson.toDomain() = BilanConsoReportEntry(id, value, totalQuantity,
         products?.map { productJson -> productJson.toDomain() } ?: arrayListOf())
 
-fun List<BilanConsoReportEntryJson>?.toDomain() : List<BilanConsoReportEntry> {
+fun List<BilanConsoReportEntryJson>?.toDomain(): List<BilanConsoReportEntry> {
     return this?.let {
-       it.map { it.toDomain() }
+        it.map { it.toDomain() }
     } ?: kotlin.run {
         listOf<BilanConsoReportEntry>()
     }

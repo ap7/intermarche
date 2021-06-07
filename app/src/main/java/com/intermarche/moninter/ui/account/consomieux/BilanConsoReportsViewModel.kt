@@ -67,7 +67,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
 
     override fun loadInfos() {
         detailsLoaded.set(false)
-        computeScoreStatus()
         getReportsRequestForDate(dateSelected)?.let { request ->
             disposable.add(request
                     .doOnSubscribe {
@@ -75,6 +74,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     }
                     .subscribe({ report ->
                         currentReports = report
+                        scorePerso.set(report.customScore)
                         prepareTabs()
                         getScoreByType()
 
@@ -102,14 +102,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         currentTab = newTab
         pieChartVisible.set(newTab == ReportsNavigationTabs.SCORE)
         prepareDetailList()
-    }
-
-    private fun computeScoreStatus() {
-        disposable.add(reportsUseCase.getScoreStatus().subscribe({
-            scorePerso.set(it)
-        }, {
-            Timber.e(it.toString())
-        }))
     }
 
     private fun getScoreByType() {

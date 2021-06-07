@@ -32,6 +32,8 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
@@ -504,4 +506,8 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideBagManagementManager(userLocalStoreRepository: UserLocalStoreRepository) : BagManagementManager = BagManagementManager(userLocalStoreRepository)
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository) = LuckyCartUseCase(luckyCartRepository)
 }

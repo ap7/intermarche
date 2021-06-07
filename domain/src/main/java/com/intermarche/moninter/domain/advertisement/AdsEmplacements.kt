@@ -18,10 +18,8 @@ data class LuckyCartAd(
         val action: Action?,
         val campaign: String?,
         val image_url: String?,
-        val space: String?
-) {
-    fun isValid(): Boolean = !image_url.isNullOrEmpty() && !action?.type.isNullOrEmpty() && !action?.ref.isNullOrEmpty()
-}
+        val redirect_url: String?,
+        val space: String?)
 
 data class Action(
         val ref: String?,

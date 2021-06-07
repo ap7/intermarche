@@ -23,8 +23,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
+import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.databinding.HomeRemoteConfigCardLayoutBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor

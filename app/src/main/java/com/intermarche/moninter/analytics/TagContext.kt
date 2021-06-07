@@ -38,7 +38,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_ACTION_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_CATEGORY_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
@@ -72,7 +72,6 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -83,7 +82,8 @@ import kotlin.math.roundToInt
 class TagContext(private val productCategoryRepository: ProductCategoryRepository,
                  private val shoppingCartRepository: ShoppingCartRepository,
                  private val dataLayerRepository: DataLayerRepository,
-                 private val onlinePreferences: OnlinePreferences) {
+                 private val onlinePreferences: OnlinePreferences,
+                 private val batchTagSender: BatchTagSender) {
 
 
     init {
@@ -136,7 +136,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                                dataLayer = it
                                updateProperties(it)
                                it.rucId?.let { rcuId ->
-                                   BatchTagSender.saveAttribute(BatchTagSender.BATCH_RCU_ID, rcuId)
+                                   batchTagSender.sendRcuId(rcuId)
                                }
 
                            }, {

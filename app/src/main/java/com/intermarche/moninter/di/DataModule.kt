@@ -14,7 +14,7 @@ import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
@@ -233,16 +233,19 @@ class DataModule {
             accountService: AccountService,
             authStateManager: AuthStateManager,
             userCacheService: UserCacheService,
-            userSession: UserSession
+            userSession: UserSession,
+            batchTagSender: BatchTagSender
     ): SyncAccountService {
 
-        return NetworkSyncAccountService(accountService = accountService,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson,
-                                         authStateManager = authStateManager,
-                                         cartSyncer = cartSyncer,
-                                         userCacheService = userCacheService,
-                                         userSession = userSession)
+        return NetworkSyncAccountService(
+            accountService = accountService,
+            onlinePreferences = onlinePreferences,
+            gson = gson,
+            authStateManager = authStateManager,
+            cartSyncer = cartSyncer,
+            userCacheService = userCacheService,
+            userSession = userSession,
+            batchTagSender = batchTagSender)
     }
 
     @Provides
@@ -671,8 +674,18 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(productCategoryRepository: ProductCategoryRepository, shoppingCartRepository: ShoppingCartRepository, dataLayerRepository: DataLayerRepository, onlinePreferences: OnlinePreferences) =
-            TagContext(productCategoryRepository, shoppingCartRepository, dataLayerRepository = dataLayerRepository, onlinePreferences = onlinePreferences)
+    fun provideTagContext(
+        productCategoryRepository: ProductCategoryRepository,
+        shoppingCartRepository: ShoppingCartRepository,
+        dataLayerRepository: DataLayerRepository,
+        onlinePreferences: OnlinePreferences,
+        batchTagSender: BatchTagSender) =
+            TagContext(
+                productCategoryRepository = productCategoryRepository,
+                shoppingCartRepository = shoppingCartRepository,
+                dataLayerRepository = dataLayerRepository,
+                onlinePreferences = onlinePreferences,
+                batchTagSender = batchTagSender)
 
     @Singleton
     @Provides
@@ -686,8 +699,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(locationSource: LocationSource, mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
-        return BatchTagSender(locationSource, mobileNotificationsManager.isSystemNotificationEnabled())
+    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+        return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
     }
 
     @Provides

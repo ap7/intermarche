@@ -8,7 +8,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.batch.android.Batch
 import com.dynatrace.android.agent.Dynatrace
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.advertisement.AdPartner
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.LocalPreferences
@@ -32,7 +32,7 @@ open class SignOutViewModel(private val manageAuthUseCase: ManageAuthUseCase, pr
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
             Batch.User.editor().setIdentifier(null).save()
-            Batch.User.editor().removeAttribute(BatchTagSender.BATCH_RCU_ID).save()
+            Batch.User.editor().removeAttribute(BatchTagSender.BATCH_RC_ID).save()
             adsFactory.clear(AdPartner.LUCKY_CART)
             localPreferences.removeLsUpdateRequest()
         }

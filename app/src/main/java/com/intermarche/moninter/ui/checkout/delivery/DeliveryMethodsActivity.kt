@@ -126,6 +126,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                         deliveryMethodsViewModel.onPageSelected(position)
                         mainViewModel.deselectTimeSlot()
                         mainViewModel.clearData()
+                        viewModel.onDeliveryMethodSelection()
                     }
                 })
     }

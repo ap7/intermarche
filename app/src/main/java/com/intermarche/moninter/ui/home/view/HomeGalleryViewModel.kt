@@ -63,7 +63,6 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) :
         //Set list Home
         galleries.homeGallery?.let {
             displayHomeGallery.set(true)
-            homeGalleryList.isNotEmpty()
             homeGalleryList.addAll(it.shops.map {
                 HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
             })

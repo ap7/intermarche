@@ -11,7 +11,8 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
-class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.Deliveries, private val shoppingCartSummary: ShoppingCartSummary, private val onlinePreferences: OnlinePreferences) : CheckoutInfosRepository {
+class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.Deliveries, private val shoppingCartSummary: ShoppingCartSummary, private val onlinePreferences: OnlinePreferences
+) : CheckoutInfosRepository {
     private val data = BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
 
     override val checkoutDataObservable: Observable<CheckoutData> = data

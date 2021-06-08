@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -222,14 +223,14 @@ class PaymentViewModel(
             return
         }
         eventPlaceOrder.value = true
-        doOrderRequest()
+        doOrderRequest(chooseDeliveryUseCase.getSelectedDeliveryServiceProvider())
     }
 
-    private fun doOrderRequest() {
+    private fun doOrderRequest(serviceProvider: ServiceProvider?) {
         val observable = if (isOnlinePayment()) {
-            paymentUseCase.placeOrderOnline() // -> val paymentType: String, val url: String)
+            paymentUseCase.placeOrderOnline(serviceProvider) // -> val paymentType: String, val url: String)
         } else {
-            paymentUseCase.placeOrderOffline()
+            paymentUseCase.placeOrderOffline(serviceProvider)
         }
 
         compositeDisposable += observable

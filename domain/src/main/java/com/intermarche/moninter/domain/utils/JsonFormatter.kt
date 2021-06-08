@@ -43,6 +43,7 @@ fun buildGson(): Gson {
     val dateTime8601 = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
     val time8601 = DateTimeFormatter.ofPattern("HH:mm:ss")
     return GsonBuilder()
+            .enableComplexMapKeySerialization()
             .registerTypeAdapter(ZonedDateTime::class.java, TemporalSerializer<ZonedDateTime>(offset8601, ZonedDateTime::parse))
             .registerTypeAdapter(OffsetDateTime::class.java, TemporalSerializer<OffsetDateTime>(offset8601, OffsetDateTime::parse))
             .registerTypeAdapter(LocalDateTime::class.java, TemporalSerializer<LocalDateTime>(dateTime8601, LocalDateTime::parse))

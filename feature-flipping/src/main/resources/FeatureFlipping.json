@@ -183,12 +183,12 @@
     {
       "id": "consomieux_account",
       "name": "Conso Mieux v2",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "consomieux_saved_money",
       "name": "Euros économisés",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "consomieux_spendable_money",

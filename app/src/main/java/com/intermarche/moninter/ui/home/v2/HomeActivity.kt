@@ -97,6 +97,7 @@ import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable

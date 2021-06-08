@@ -241,6 +241,11 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                 .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.min()
     }.min()//TODO Test unitaire CF PR 694
 
+    fun onDeliveryMethodSelection(){
+        form.pickedDeliveryMethod = null
+        deliveryServiceProviderPicked = null
+    }
+
     fun closedRayonsItemList(listEan: List<String>): List<Item> {
         return if (listEan.isEmpty()) {
             emptyList()

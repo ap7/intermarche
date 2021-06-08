@@ -7,8 +7,8 @@ apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.appdistribution'
 
 
-ext.versionMajor = 7
-ext.versionMinor = 0
+ext.versionMajor = 6
+ext.versionMinor = 9
 ext.versionPatch = 0
 ext.versionClassifier = ""
 

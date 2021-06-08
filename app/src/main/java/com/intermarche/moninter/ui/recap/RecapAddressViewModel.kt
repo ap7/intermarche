@@ -134,8 +134,8 @@ class RecapAddressViewModel(
 
     fun manageDeliveryInstructions(userAddress: UserAddress) {
         val instructions = userAddress.addressInfo.adviceForDeliveryMan
-        isDeliveryInstructionsOn.set(!instructions.isNullOrBlank())
-        deliveryInstructions.set(instructions ?: "")
+        isDeliveryInstructionsOn.set(!instructions.isNullOrBlank() || !recapUseCase.deliveryInstructions.isNullOrBlank())
+        deliveryInstructions.set(recapUseCase.deliveryInstructions ?: instructions ?: "")
     }
 
     fun setupShippingAddress(userAddress: UserAddress) {

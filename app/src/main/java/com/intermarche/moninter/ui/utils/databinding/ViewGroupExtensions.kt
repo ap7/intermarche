@@ -12,6 +12,7 @@ import java.util.Collections
 /**
  * Autobind a list of views inside a ViewGroup (like a LinearLayout, a GridView, ...)
  */
+@Synchronized
 @BindingAdapter("autobind", "onItemClick", requireAll = false)
 fun autobindViewModels(viewGroup: ViewGroup, contentModels: List<AutobindedViewModel>?, itemClickListener: OnItemClickListener<AutobindedViewModel>?) {
     viewGroup.apply {
@@ -34,6 +35,18 @@ fun autobindViewModels(viewGroup: ViewGroup, contentModels: List<AutobindedViewM
                 }
             }
             addView(bindings.root)
+            removeAllViews()
+            contentModels?.forEach { model ->
+                val bindings = DataBindingUtil.inflate<ViewDataBinding>(
+                        LayoutInflater.from(context), model.layout, this, false)
+                bindings.setVariable(model.variable, model)
+                itemClickListener?.let { itemClickListener ->
+                    bindings.root.setOnClickListener {
+                        itemClickListener.onItemClick(model)
+                    }
+                }
+                addView(bindings.root)
+            }
         }
     }
 }

@@ -27,6 +27,7 @@ import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.databinding.OrderRecapActivityLegacyBinding
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -44,6 +45,7 @@ import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.checkout.toUiPaymentOption
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -92,6 +94,8 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
     private val addReminderButton by bindView<Button>(R.id.order_recap_add_reminder_button)
     private val remainingOrderSection by bindView<LinearLayout>(R.id.order_recap_remaining_cart)
     private val goToCartView by bindView<TextView>(R.id.remaining_cart_go_to_cart)
+    private val deliveryPartnerMessage by bindView<TextView>(R.id.order_recap_access_mode_delivery_partner_message)
+    private val deliveryPartnerLogo by bindView<ImageView>(R.id.order_recap_access_mode_delivery_partner_logo)
 
     private val luckyCartContainer by bindView<FrameLayout>(R.id.recap_lucky_cart_container)
 
@@ -147,8 +151,36 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
                                    luckyCartContainer.go()
                                    Timber.e(it)
                                })
+
+            setupPartnerInfos()
         }
         tagOrderRecap()
+    }
+
+    private fun setupPartnerInfos() {
+        recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.let { data ->
+            if (data.partnerType != null && data.partnerType != INTERNE) {
+                showPartner(data.image)
+            } else {
+                hidePartner()
+            }
+
+        } ?: run {
+            hidePartner()
+        }
+    }
+
+    private fun showPartner(logoUrl: String?) {
+        logoUrl?.let {
+            deliveryPartnerLogo.loadUrl(it)
+            deliveryPartnerLogo.show()
+            deliveryPartnerMessage.show()
+        } ?: hidePartner()
+    }
+
+    private fun hidePartner() {
+        deliveryPartnerLogo.go()
+        deliveryPartnerMessage.go()
     }
 
     override fun onSupportNavigateUp(): Boolean {

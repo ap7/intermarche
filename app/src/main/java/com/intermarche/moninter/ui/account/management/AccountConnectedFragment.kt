@@ -151,7 +151,9 @@ class AccountConnectedFragment : BaseFragment() {
         setHasOptionsMenu(true)
 
         initViews()
-        initCustomTabsForLogout()
+        if (isAdded) {
+            initCustomTabsForLogout()
+        }
 
     }
 
@@ -374,8 +376,12 @@ class CustomTabsLogoutHelper(val activity: Activity,
                     }
                     NAVIGATION_FINISHED -> {
                         Timber.d("Navigation Finished")
-                        if (!navigationFailed) onSuccessCallback()
-                        else onErrorCallback()
+                        try {
+                            if (!navigationFailed) onSuccessCallback()
+                            else onErrorCallback()
+                        } catch (e: Exception){
+                            CrashlyticsExceptionReporter.reportNotFatalException(e, "${this::class.java.simpleName}.startCustomTabsForLogout()")
+                        }
                     }
                     NAVIGATION_FAILED -> {
                         Timber.d("Navigation Failed")

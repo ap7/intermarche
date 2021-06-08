@@ -108,6 +108,12 @@ class ChooseDeliveryUseCase(
         return getSelectedSlot()?.serviceProviders ?: emptyList()
     }
 
+    fun getSelectedDeliveryServiceProvider(): DeliveryMethod.ServiceProvider? {
+        return data.chosenDeliveryProviderId?.let { id ->
+            getDeliveryServiceProviders().firstOrNull { it.id == id }
+        }
+    }
+
     fun getDeliveryServiceMetadatasById(providerId: String?): DeliveryMethod.ServiceProviderMetaData? {
         return data.deliveries.itmDeliveryMethods?.deliveryMethods?.get(Store.AccessMode.SHIPPING)
                 ?.serviceProvidersMetaData?.find { it.idServiceProvider == providerId }

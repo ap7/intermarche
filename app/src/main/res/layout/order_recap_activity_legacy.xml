@@ -181,6 +181,23 @@
                     app:layout_constraintTop_toBottomOf="@+id/order_recap_slot"
                     tools:text="Drive piéton"/>
 
+                <ImageView android:id="@+id/order_recap_access_mode_delivery_partner_logo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_4dp"
+                    app:layout_constraintStart_toStartOf="@id/order_recap_access_mode"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_access_mode"
+                    tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
+
+                <TextView android:id="@+id/order_recap_access_mode_delivery_partner_message"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_4dp"
+                    android:gravity="end"
+                    android:text="@string/recap_delivery_partner_description"
+                    app:layout_constraintStart_toStartOf="@id/order_recap_access_mode_delivery_partner_logo"
+                    app:layout_constraintTop_toBottomOf="@id/order_recap_access_mode_delivery_partner_logo" />
+
                 <TextView
                     android:id="@+id/order_recap_payment"
                     style="@style/AppTheme.TextAppearance.Title.H4"
@@ -192,7 +209,7 @@
                     android:drawableStart="@drawable/ic_wallet"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/order_recap_slot_ic"
-                    app:layout_constraintTop_toBottomOf="@+id/order_recap_access_mode"
+                    app:layout_constraintTop_toBottomOf="@+id/order_recap_access_mode_delivery_partner_message"
                     tools:text="Paiement à la réception"/>
 
                 <ImageView

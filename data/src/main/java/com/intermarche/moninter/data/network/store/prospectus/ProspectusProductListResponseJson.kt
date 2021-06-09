@@ -12,8 +12,8 @@ data class ProspectusProductListResponseJson(@SerializedName("products") val pro
 
 
 data class ProspectusProductJson(
-        @SerializedName( "idProduit") val productId: Long? = null,
-        @SerializedName("itemId") val itemId: String? = null,
+        @SerializedName("idProduit") val productId: Long? = null,
+        @SerializedName("itemId") val itemId: Int? = null,
         @SerializedName("itemParentId") val itemParentId: String? = null,
         @SerializedName("productEAN", alternate = ["produitEan13"]) val ean13: String?,
         @SerializedName("brand", alternate = ["marque"]) val brand: String?,
@@ -51,7 +51,9 @@ data class ProspectusProductJson(
         @SerializedName("youtubeVideoLink") val youtubeVideoLink: String? = null,
         @SerializedName("legalNotice") val legalNotice: String? = null,
         @SerializedName("addToCartRules") val addToCartRules: AddToCartRulesJson? = null,
-        @SerializedName("metadata") val metadata: MetaDataProductJson? = null)
+        @SerializedName("metadata") val metadata: MetaDataProductJson? = null,
+        @SerializedName("unitPrice") val unitPrice: Double? = null
+)
 
 
 data class ProspectusUniverseJson(@SerializedName("id") val id: Int?,

@@ -13,7 +13,7 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class Product(
         val idProduit: String,
-        val idProduitNtf: String?,
+        val idProduitNtf: String? = null,
         val itemId: String? = null,
         val itemParentId: String? = null,
         val brand: String?,
@@ -55,7 +55,7 @@ data class Product(
         val weightUnit: Int? = null,
         @Transient val provider: String? = null,
         @Transient val isRecommended: Boolean = false,
-        val category: String?=null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
+        val category: String? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,

@@ -15,7 +15,7 @@ data class ProspectusProduct(val id: Long,
                              val itemId: String? = null,
                              val oldPrice: Double?,
                              val price: Double?,
-                             val unitPrice: Double?,
+                             val unitPrice: Double? = null,
                              val universeId: Int?,
                              val universe: String?,
                              val fullDescription: String,
@@ -35,34 +35,39 @@ data class ProspectusProduct(val id: Long,
                              val pictograms: List<String>? = emptyList(),
                              val pricePerUnitLabel: String?,
                              val type: ProductType?,
-                             val quantityIncrement: Int):Parcelable
+                             val quantityIncrement: Int) : Parcelable
 
-fun ProspectusProduct.toProduct(): Product =
-        Product(
-                idProduit = this.ean13 ?: id.toString(),
-                firstQuantityIncrement = firstQuantityIncrement,
-                quantityIncrement = quantityIncrement,
-                maxQuantityIncrementCount = maxQuantityIncrementCount,
-                type = type,
-                pricePerUnit = unitPrice,
-                benefits = advantage?.let { listOf(advantage) } ?: emptyList(),
-                volume = 0,
-                isAvailableInStore = addToCartRules?.isAvailableInStore ?: false,
-                conditioning = conditioning,
-                label = label,
-                familyId = null,
-                collector = null,
-                initialPrice = oldPrice ?: 0.0,
-                brand = brand,
-                itemId = itemId,
-                stock = stock ?: 0,
-                imageUrl = thumbnailUrl,
-                pictograms = emptyList(),
-                priceUnitLabel = pricePerUnitLabel,
-                privateData = null,
-                universeId = universeId,
-                shelveId = null
-        )
+fun ProspectusProduct.toProduct(): Product {
+    val images = (zoomImageUrl ?: thumbnailUrl)?.let {
+        listOf(it)
+    } ?: emptyList()
+    return Product(
+            idProduit = this.ean13 ?: id.toString(),
+            firstQuantityIncrement = firstQuantityIncrement,
+            quantityIncrement = quantityIncrement,
+            maxQuantityIncrementCount = maxQuantityIncrementCount,
+            type = type,
+            pricePerUnit = unitPrice,
+            benefits = advantage?.let { listOf(advantage) } ?: emptyList(),
+            volume = 0,
+            isAvailableInStore = addToCartRules?.isAvailableInStore ?: false,
+            conditioning = conditioning,
+            label = label,
+            familyId = null,
+            collector = null,
+            initialPrice = oldPrice ?: 0.0,
+            brand = brand,
+            itemId = itemId,
+            stock = stock ?: 0,
+            imageUrl = thumbnailUrl,
+            imageUrls = images,
+            pictograms = emptyList(),
+            priceUnitLabel = pricePerUnitLabel,
+            privateData = null,
+            universeId = universeId,
+            shelveId = null
+    )
+}
 
 @Parcelize
 data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>) : Parcelable

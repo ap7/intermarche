@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
@@ -16,12 +17,12 @@ class Data {
 
     class Domain {
         val prospectus by lazy {
-            Prospectus((1..100).map { ProspectusPage(pageImageUrl = "page$it.jpg", position = it,zooms = emptyList()) })
+            Prospectus((1..100).map { ProspectusPage(pageImageUrl = "page$it.jpg", position = it, zooms = emptyList()) })
         }
 
         val prospectusProducts = ProspectusProducts(
                 products = listOf(
-                        ProspectusProduct(1, "idProduit", "label", "brand", null, 10.0, 2, "Universe", "Description", "origin", "conditioning", "thumbnailUrl", "zoomImageUrl", "mentions", "", CurrentlyBenefit(null, ZonedDateTime.now().plusYears(1)))
+                        ProspectusProduct(2, ean13 = "idProduit", label = "label", brand = "brand", itemId = null, oldPrice = 10.0, price = 2.0, universe = "Universe", description = "Description", origin = "origin", conditioning = "conditioning", thumbnailUrl = "thumbnailUrl", zoomImageUrl = "zoomImageUrl", mentions = "mentions", firstQuantityIncrement = 0, maxQuantityIncrementCount = 10, stock = 99, advantage = CurrentlyBenefit(null, ZonedDateTime.now().plusYears(1)), type = PU, fullDescription = "fullDescription", pricePerUnitLabel = "Kg", universeId = 2, quantityIncrement = 0)
                 ),
                 filters = ProspectusFilters(
                         brands = listOf("brand"),
@@ -32,9 +33,10 @@ class Data {
         fun prospectusProduct(
                 id: Long,
                 ean13: String? = "ean13_$id",
-                label: String? = "label_$id",
+                label: String = "label_$id",
                 brand: String? = "brand_$id",
                 price: Double? = 10.0,
+                oldPrice: Double? = null,
                 universeId: Int = 1,
                 universe: String = "universe_$universeId",
                 description: String = "Description_$id",
@@ -44,11 +46,13 @@ class Data {
                 zoomImageUrl: String? = "zoom_$id",
                 mentions: String? = "mentions_$id",
                 prospectusBenefit: Benefit? = null
-        ) = ProspectusProduct(id, ean13, label, brand, null, price, universeId, universe, description,"", origin, conditioning, thumbnailUrl, zoomImageUrl, mentions, prospectusBenefit)
+        ) = ProspectusProduct(id, ean13, label = label, brand = brand, itemId = null, price = price, universeId = universeId, universe = universe, description = description, fullDescription = "", origin = origin, conditioning = conditioning, thumbnailUrl = thumbnailUrl, zoomImageUrl = zoomImageUrl, mentions = mentions, advantage = prospectusBenefit, maxQuantityIncrementCount = 100, firstQuantityIncrement = 0, pricePerUnitLabel = "Kg", type = PU, quantityIncrement = 0, oldPrice = oldPrice)
     }
 }
 
 fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(
         brands = this.mapNotNull { it.brand }.distinct(),
-        universes = this.map { ProspectusUniverse(it.universeId?:0, it.universe ?: "") }.distinct()
+        universes = this.map {
+            ProspectusUniverse(it.universeId ?: 0, it.universe ?: "")
+        }.distinct()
 ))

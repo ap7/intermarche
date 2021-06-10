@@ -139,7 +139,8 @@ class ProspectusViewModel(val title: String,
         disposables += shoppingCart.observeItems(ALL)
                 .map {
                     it.filter { it.product.itemId != null && it.quantityIncrementCount > 0 }.map { FlutterCartItem(itemId = it.product.itemId!!, quantityLabel = it.getQuantityLabel(), quantity = it.quantityIncrementCount, lastQuantity = it.quantityIncrementCount) }
-                }.observeOn(AndroidSchedulers.mainThread())
+                }
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                _onCartChanged.value = Gson().toJson(it)
                            }, {

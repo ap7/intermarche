@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -66,5 +67,11 @@ private fun prosp(id: Long, ean13: String = "product_$id", label: String = "labe
         origin = origin,
         conditioning = conditioning,
         advantage = benefit,
-        mentions = mentions
+        mentions = mentions,
+        quantityIncrement = 1,
+        type = PU,
+        pricePerUnitLabel = "Kg",
+        firstQuantityIncrement = 0,
+        maxQuantityIncrementCount = 10
+
 )

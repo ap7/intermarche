@@ -123,9 +123,9 @@ class PaymentActivity : CheckoutFlowActivity(
                     }
                     goTo(OrderRecapActivity.createIntent(this))
                 }
-                PaymentViewModel.ActivityType.PAYLINE_WEBVIEW -> {
-                    paymentViewModel.saveLastCheckoutData()
-                    openCustomTab(Uri.parse(paymentViewModel.paymentRedirectionUrl))
+                PaymentViewModel.ActivityType.PAYLINE_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
+                    goTo(PELWebViewActivity.createIntent(this, it),
+                         ONLINE_PAYMENT_REQUEST_CODE)
                 }
 
                 PaymentViewModel.ActivityType.PAYMENT_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {

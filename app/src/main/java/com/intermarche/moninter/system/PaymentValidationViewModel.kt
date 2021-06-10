@@ -10,14 +10,12 @@ import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardExceptio
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
 import com.intermarche.moninter.data.network.checkout.SessionExpiredException
 import com.intermarche.moninter.domain.UnavailableServiceException
-import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.domain.checkout.SaveCheckoutDataUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
-class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase, private val saveCheckoutDataUseCase: SaveCheckoutDataUseCase) : ViewModel() {
+class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
 
     companion object {
         const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refused"
@@ -33,10 +31,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
 
 
     val resultObserver: MutableLiveData<String> = MutableLiveData()
-    fun resetCheckoutData(checkoutData: CheckoutData) {
-        saveCheckoutDataUseCase.resetCheckoutData(checkoutData)
-        saveCheckoutDataUseCase.clearLastCheckoutData()
-    }
+
 
     fun validatePayment(token: String) {
         disposable += getOrderValidationUseCase.validateOrder(token)
@@ -84,8 +79,8 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
     }
 }
 
-class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase, private val saveCheckoutDataUseCase: SaveCheckoutDataUseCase) : Factory {
+class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return PaymentValidationViewModel(getOrderValidationUseCase, saveCheckoutDataUseCase) as T
+        return PaymentValidationViewModel(getOrderValidationUseCase) as T
     }
 }

@@ -2,7 +2,6 @@ package com.intermarche.moninter.system
 
 import android.content.Context
 import androidx.core.app.NotificationManagerCompat
-import com.batch.android.Batch
 import com.batch.android.Batch.Push.setNotificationsType
 import com.batch.android.PushNotificationType
 import com.batch.android.PushNotificationType.ALERT
@@ -10,9 +9,8 @@ import com.batch.android.PushNotificationType.LIGHTS
 import com.batch.android.PushNotificationType.NONE
 import com.batch.android.PushNotificationType.SOUND
 import com.batch.android.PushNotificationType.VIBRATE
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_PUSH_OPTIN
+import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_PUSH_OPTIN
 import java.util.EnumSet
 
 /**

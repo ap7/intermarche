@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
 import com.intermarche.moninter.analytics.TagDebug
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime

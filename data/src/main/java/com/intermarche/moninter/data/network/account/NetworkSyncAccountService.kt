@@ -5,6 +5,7 @@ import com.batch.android.Batch
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.UserCacheService
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
@@ -23,15 +24,17 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                                 private val gson: Gson,
                                 private val authStateManager: AuthStateManager,
                                 private val userCacheService: UserCacheService,
-                                private val userSession: UserSession) : SyncAccountService {
+                                private val userSession: UserSession,
+                                private val batchTagSender: BatchTagSender
+    ) : SyncAccountService {
 
     @VisibleForTesting
     fun reloadUponTokenChanges(): Observable<Unit> =
             authStateManager.observeState()
-                    .flatMapMaybe {
-                        val authTokenJson = it.accessToken?.toToken()
-                        Batch.User.editor().setIdentifier(authTokenJson?.accountId).save()
-                        it.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
+                    .flatMapMaybe { authState ->
+                        val authTokenJson = authState.accessToken?.toToken()
+                        authTokenJson?.accountId?.let { batchTagSender.sendRcuId(it) }
+                        authState.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
                     }
                     .distinctUntilChanged()
                     .flatMap { (accountId, storeId) ->

@@ -94,7 +94,7 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
 
     private fun handleRedirection(redirectionKey: String) {
         when (redirectionKey) {
-            PaymentValidationViewModel.ORDER_SUCCESS -> goTo(PaymentActivity.createIntent(this, PaymentActivity.PAYLINE_ORDER_SUCCESS_ACTION).apply {
+            PaymentValidationViewModel.ORDER_SUCCESS -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ORDER_SUCCESS_ACTION
             })
 
@@ -106,15 +106,15 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
                 })
             }
 
-            PaymentValidationViewModel.ERROR_INVALID_SNAPSHOT -> goTo(PaymentActivity.createIntent(this, PaymentActivity.PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION).apply {
+            PaymentValidationViewModel.ERROR_INVALID_SNAPSHOT -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION
             })
 
-            PaymentValidationViewModel.ERROR_MEAN_OF_PAYMENT -> goTo(PaymentActivity.createIntent(this, PaymentActivity.PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION).apply {
+            PaymentValidationViewModel.ERROR_MEAN_OF_PAYMENT -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION
             })
 
-            PaymentValidationViewModel.ERROR_SESSION_EXPIRED -> goTo(PaymentActivity.createIntent(this, PaymentActivity.PAYLINE_ERROR_SESSION_EXPIRED_ACTION).apply {
+            PaymentValidationViewModel.ERROR_SESSION_EXPIRED -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ERROR_SESSION_EXPIRED_ACTION
             })
 

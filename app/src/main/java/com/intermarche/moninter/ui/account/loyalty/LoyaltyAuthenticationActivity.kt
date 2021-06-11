@@ -18,7 +18,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 
 
 class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY), SignInDialog.Callbacks {
@@ -70,7 +69,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
         signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
         signUpDescText.wording = getString(R.string.loyalty_signup_desc)
         singInButton.setOnClickListener {
-            launchSignInFragment()
+            checkLocalCartAndSignIn()
         }
 
         registerButton.setOnClickListener {

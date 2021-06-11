@@ -8,7 +8,6 @@ import android.widget.Button
 import android.widget.TextView
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -17,14 +16,12 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -96,7 +93,7 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
     private fun initViews() {
         signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
         signInButton.setOnClickListener {
-            launchSignInFragment()
+            checkLocalCartAndSignIn()
         }
         signUpButton.setOnClickListener {
             goTo(CheckoutSignUpCredentialsActivity.createIntent(this))

@@ -40,6 +40,7 @@ import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -510,4 +511,8 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository) = LuckyCartUseCase(luckyCartRepository)
+
+    @Provides
+    @Singleton
+    fun provideCheckCartBeforeAuthUseCase(shoppingCartRepository: ShoppingCartRepository) = CheckCartBeforeAuthUseCase(shoppingCartRepository)
 }

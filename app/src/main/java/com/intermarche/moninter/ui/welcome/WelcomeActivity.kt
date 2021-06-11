@@ -18,7 +18,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -56,7 +55,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         }
 
         signInButton.setOnClickListener {
-            launchSignInFragment()
+            checkLocalCartAndSignIn()
         }
         startShoppingButton.setOnClickListener { startShopping() }
 

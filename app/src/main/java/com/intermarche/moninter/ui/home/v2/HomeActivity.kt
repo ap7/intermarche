@@ -376,7 +376,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             setMessage(R.string.home_logout_popup_message)
             setPositiveButton(R.string.home_logout_popup_positve_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()
-                launchSignInFragment()
+                checkLocalCartAndSignIn()
             }
             setNegativeButton(R.string.home_logout_popup_negative_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()

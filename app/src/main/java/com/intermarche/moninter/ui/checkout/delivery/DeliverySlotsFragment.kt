@@ -19,6 +19,8 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
+import io.reactivex.Single
+import timber.log.Timber
 import javax.inject.Inject
 
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
@@ -71,51 +73,58 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
             val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.getCartPrice()
                                                                                       ?: 0.0)
-
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
-            val isBagManagementActive = activityViewModel.isBagManagementEnabled() && deliveryMethod.accessMode == AccessMode.DRIVE && deliveryMethod.isMovingForThePlanet
-            val hideNewBanner = if (isBagManagementActive) activityViewModel.isNewFeatureBannerHidden() else false
-            viewManager = DeliverySlotsViewManager(view = view,
-                                                   timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
-                                                                                accessMode = deliveryMethod.accessMode,
-                                                                                days = deliveryMethod.daysList,
-                                                                                onDeliverySlotSelected = { timeSlot ->
-                                                                                    activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
-                                                                                },
-                                                                                isInSingleMode = isInSingleMode,
-                                                                                shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
-                                                                                price = activityViewModel?.getCartPrice()
-                                                                                        ?: 0.0,
-                                                                                onNeedBagUpdate = { (isUpdate, hideBanner) ->
-                                                                                    if (hideBanner) {
-                                                                                        activityViewModel.hideNewFeatureBanner()
-                                                                                    }
-                                                                                    activityViewModel.updateNeedBag(isUpdate)
-                                                                                },
-                                                                                isBagManagementActive = isBagManagementActive,
-                                                                                hideNewBanner = hideNewBanner,
-                                                                                tagManager = tagManager),
-                                                   emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                                 deliveryMethod.toImage(),
-                                                                                 deliveryMethodAvailabilityStatus))
+            activityViewModel.isBagManagementEnabled()
+                    .flatMap {
+                        val isBagManagementActive = it && deliveryMethod.accessMode == AccessMode.DRIVE && deliveryMethod.isMovingForThePlanet
+                        Single.just(isBagManagementActive)
+                    }
+                    .onErrorReturn { false }
+                    .subscribe({ isBagManagementActive ->
+                                   val hideNewBanner = if (isBagManagementActive) activityViewModel.isNewFeatureBannerHidden() else false
+                                   viewManager = DeliverySlotsViewManager(view = view,
+                                                                          timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+                                                                                                       accessMode = deliveryMethod.accessMode,
+                                                                                                       days = deliveryMethod.daysList,
+                                                                                                       onDeliverySlotSelected = { timeSlot ->
+                                                                                                           activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
+                                                                                                       },
+                                                                                                       isInSingleMode = isInSingleMode,
+                                                                                                       shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
+                                                                                                       price = activityViewModel?.getCartPrice()
+                                                                                                               ?: 0.0,
+                                                                                                       onNeedBagUpdate = { (isUpdate, hideBanner) ->
+                                                                                                           if (hideBanner) {
+                                                                                                               activityViewModel.hideNewFeatureBanner()
+                                                                                                           }
+                                                                                                           activityViewModel.updateNeedBag(isUpdate)
+                                                                                                       },
+                                                                                                       isBagManagementActive = isBagManagementActive,
+                                                                                                       hideNewBanner = hideNewBanner,
+                                                                                                       tagManager = tagManager),
+                                                                          emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                                                        deliveryMethod.toImage(),
+                                                                                                        deliveryMethodAvailabilityStatus))
+                                   if (isInEmptyState) {
+                                       viewManager.showEmptyView()
+                                       deliveryMethod.let {
+                                           tagManager.sendMinimumOrderDeliveryMethodMessageView(it,
+                                                                                                requireContext().getString(R.string.delivery_empty_state_title,
+                                                                                                                           it.minAmountLabel()))
+                                       }
+                                   }
 
-            if (isInEmptyState) {
-                viewManager.showEmptyView()
-                deliveryMethod.let {
-                    tagManager.sendMinimumOrderDeliveryMethodMessageView(it,
-                                                                         requireContext().getString(R.string.delivery_empty_state_title,
-                                                                                                    it.minAmountLabel()))
-                }
-            }
+                                   activityViewModel.selectedTimeSlot.observe(viewLifecycleOwner,
+                                                                              Observer { selected: Pair<AccessMode, Int>? ->
+                                                                                  val slotId = if (selected?.first == deliveryMethod.accessMode)
+                                                                                      selected.second else null
+                                                                                  viewManager.updateSelected(slotId)
+                                                                              })
+                               }, {
+                                   Timber.e(it)
+                               })
+
         }
-
-        activityViewModel?.selectedTimeSlot?.observe(viewLifecycleOwner,
-                                                     Observer { selected: Pair<AccessMode, Int>? ->
-                                                         val slotId = if (selected?.first == deliveryMethod.accessMode)
-                                                             selected.second else null
-                                                         viewManager.updateSelected(slotId)
-                                                     })
-
     }
 
     override fun onResume() {

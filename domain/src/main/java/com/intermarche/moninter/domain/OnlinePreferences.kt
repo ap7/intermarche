@@ -46,12 +46,7 @@ interface OnlinePreferences {
     fun hideHomeRemoteRow(id: Int)
 
     fun clearSmartConsoPrefences()
-
-    fun saveCheckoutData(checkoutData: CheckoutData)
-    fun clearCheckoutData()
-    fun getCheckoutData():CheckoutData?
     fun reset()
-
 
 
 }

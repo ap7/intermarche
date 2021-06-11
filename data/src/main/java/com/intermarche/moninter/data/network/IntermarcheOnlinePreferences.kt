@@ -32,8 +32,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val SMART_CONSO_ON_BOARDING_KEY = "smart_conso_on_boarding_key"
         private const val SMART_CONSO_CONSET_SHOWED_KEY = "smart_conso_conset_showed_key"
         private const val HOME_REMOTE_ROW_KEY = "home_remote_row_key"
-        private const val CHECKOUT_DATA_KEY = "checkout_data_key"
-
     }
 
     private var loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
@@ -266,20 +264,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun clearSmartConsoPrefences() {
         preferencesStorage.remove(SMART_CONSO_ON_BOARDING_KEY)
         preferencesStorage.remove(SMART_CONSO_CONSET_SHOWED_KEY)
-    }
-
-    override fun saveCheckoutData(checkoutData: CheckoutData) {
-        preferencesStorage.save(CHECKOUT_DATA_KEY, gson.toJson(checkoutData))
-    }
-
-    override fun clearCheckoutData() {
-        preferencesStorage.remove(CHECKOUT_DATA_KEY)
-    }
-
-    override fun getCheckoutData(): CheckoutData? {
-        return preferencesStorage.get(CHECKOUT_DATA_KEY)?.let {
-            gson.fromJson(it, CheckoutData::class.java)
-        }
     }
 
     override fun reset() {

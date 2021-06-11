@@ -176,7 +176,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                     productsNumber = order.itemsNumber ?: 0,
                     price = PriceFormatter.format(Locale.getDefault(), currency, order.amount
                             ?: 0.0, true),
-                    isOrderSuccessful = order.status == SENT_BO
+                    isOrderSuccessful = order.status in listOf(SENT_BO, SENT_BO_TIMEOUT)
             ))
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())
         }

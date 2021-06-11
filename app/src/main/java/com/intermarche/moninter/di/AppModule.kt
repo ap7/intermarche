@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -398,8 +399,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, manageAuthUseCase: ManageAuthUseCase, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, manageAuthUseCase: ManageAuthUseCase, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService, checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService, checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase)
     }
 
     @Provides

@@ -36,6 +36,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
@@ -98,6 +99,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
     @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
     @Inject lateinit var pilotPdvUseCase: GetRemotePilotPdvUseCase
+    @Inject lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 
 
     lateinit var signOutViewModel: SignOutViewModel
@@ -256,6 +258,28 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             setMessage(message)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
+    }
+
+    fun checkLocalCartAndSignIn() {
+        if (!checkCartBeforeAuthUseCase.isLocalCartEmpty()) {
+            dialog = showAlertDialog {
+                setTitle(R.string.delete_local_cart_before_auth_dialog_title)
+                setMessage(R.string.delete_local_cart_before_auth_dialog_msg)
+                setPositiveButton(R.string.yes) { dialog, _ ->
+                    dialog.dismiss()
+                    launchSignInFragment()
+                }
+                setNegativeButton(R.string.no) { dialog, _ ->
+                    dialog.dismiss()
+                    baseCompositeDisposable += checkCartBeforeAuthUseCase.deleteLocalCartAndEvents()
+                            .doOnComplete { launchSignInFragment() }
+                            .subscribe({
+                                       }, {
+                                           Timber.e(it)
+                                       })
+                }
+            }
+        } else launchSignInFragment()
     }
 
     private fun showRatingDialog() {

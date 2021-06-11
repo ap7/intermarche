@@ -282,7 +282,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setMessage(R.string.signup_email_error_dialog_already_exist_message)
                     setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
                         dialog.dismiss()
-                        launchSignInFragment()
+                        checkLocalCartAndSignIn()
                     }
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }

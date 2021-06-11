@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -43,7 +42,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
@@ -168,7 +166,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         }
 
         override fun onSignInClick() {
-            launchSignInFragment()
+            checkLocalCartAndSignIn()
         }
 
         override fun onSignUpClick() {

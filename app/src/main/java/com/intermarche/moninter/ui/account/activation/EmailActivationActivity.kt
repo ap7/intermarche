@@ -26,7 +26,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -163,7 +162,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     }
 
     private val connectAction = OnClickListener {
-        launchSignInFragment()
+        checkLocalCartAndSignIn()
     }
     private val showEmailClients = OnClickListener {
         val intent = Intent(Intent.ACTION_MAIN)

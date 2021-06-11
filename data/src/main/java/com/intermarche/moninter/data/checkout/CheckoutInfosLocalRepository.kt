@@ -33,7 +33,10 @@ class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.
         checkoutData.cartItems?.let { list ->
             val items = mutableListOf<Item>()
             list.forEach {
-                val marketPlaceFormated = it.product.marketPlace?.copy(benefits = emptyList())
+                val marketPlaceFormated = it.product.marketPlace?.copy(benefits = emptyList(),
+                                                                       offers = it.product.marketPlace?.offers?.map { similarOffer ->
+                                                                           similarOffer.copy(benefits = emptyList())
+                                                                       })
                 items.add(it.copy(product = it.product.copy(benefits = emptyList(), marketPlace = marketPlaceFormated)))
             }
             checkoutData.cartItems = items

@@ -121,6 +121,17 @@ class TimeSlotsView(private val view: RecyclerView,
         }
     }
 
+    fun onResume() {
+        val noBagSwitch: SwitchCompat? = try {
+            view.findViewById(R.id.delivery_slot_moving_for_the_planet_switch)
+        } catch (e: Exception) {
+            null
+        }
+
+        val noNeedBag = noBagSwitch?.isChecked?: false
+        onNeedBagUpdate?.let { it(Pair(first = !noNeedBag, second = false)) }
+    }
+
     /* ***************** */
     /*       VIEWS      */
     /* ***************** */

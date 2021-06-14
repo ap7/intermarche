@@ -35,4 +35,8 @@ open class DeliverySlotsViewManager(private val view: View,
     fun updateSelected(slotId: Int?) {
         timeSlotView.updateSelected(slotId)
     }
+
+    fun onResume() {
+        timeSlotView.onResume()
+    }
 }

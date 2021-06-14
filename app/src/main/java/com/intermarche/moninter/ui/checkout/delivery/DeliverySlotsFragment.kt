@@ -31,7 +31,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     protected val activityViewModel: DeliveryMethodsMainViewModel by activityViewModels() { viewModelFactory }
 
-    protected lateinit var viewManager: DeliverySlotsViewManager
+    protected var viewManager: DeliverySlotsViewManager? = null
     protected lateinit var deliveryMethod: DeliveryMethod
 
     protected var isInEmptyState: Boolean = false
@@ -106,7 +106,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                                         deliveryMethod.toImage(),
                                                                                                         deliveryMethodAvailabilityStatus))
                                    if (isInEmptyState) {
-                                       viewManager.showEmptyView()
+                                       viewManager?.showEmptyView()
                                        deliveryMethod.let {
                                            tagManager.sendMinimumOrderDeliveryMethodMessageView(it,
                                                                                                 requireContext().getString(R.string.delivery_empty_state_title,
@@ -118,7 +118,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                               Observer { selected: Pair<AccessMode, Int>? ->
                                                                                   val slotId = if (selected?.first == deliveryMethod.accessMode)
                                                                                       selected.second else null
-                                                                                  viewManager.updateSelected(slotId)
+                                                                                  viewManager?.updateSelected(slotId)
                                                                               })
                                }, {
                                    Timber.e(it)
@@ -134,6 +134,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                 context.getString(R.string.interaction_checkout_shipping_tab),
                                 deliveryMethod.toTitle(context))
         }
+        viewManager?.onResume()
     }
 
     override fun inject() {

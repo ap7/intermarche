@@ -506,7 +506,7 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideBagManagementManager(userLocalStoreRepository: UserLocalStoreRepository) : BagManagementManager = BagManagementManager(userLocalStoreRepository)
+    fun provideBagManagementManager(userStoresManager: UserStoresManager) : BagManagementManager = BagManagementManager(userStoresManager)
 
     @Provides
     @Singleton

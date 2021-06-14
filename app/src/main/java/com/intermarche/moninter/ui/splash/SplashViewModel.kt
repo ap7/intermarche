@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.BagManagementManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
+import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates
 import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
@@ -40,7 +41,8 @@ class SplashViewModel(
 
     fun getUserCardNumber() = userProfile.getAccount()?.loyaltyCard?.cardNumber
 
-    fun getAppOnboarding() = remoteOnboardingTemplatesUseCase.getAppOnboarding(BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION, bagManagementManager.isBagManagementActive(remotePilotPdvUseCase.getPilotPdv()))
+    fun getAppOnboarding(): Single<OnBoardingResultType> = bagManagementManager.isBagManagementActive(remotePilotPdvUseCase.getPilotPdv())
+            .flatMap { remoteOnboardingTemplatesUseCase.getAppOnboarding(BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION, it) }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
 }

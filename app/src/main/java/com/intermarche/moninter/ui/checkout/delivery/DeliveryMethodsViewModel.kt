@@ -224,8 +224,10 @@ class DeliveryMethodsMainViewModel(
         userProfile.hideBagManagementNewFeatureBanner(true)
     }
 
-    fun isBagManagementEnabled(): Boolean {
+    fun isBagManagementEnabled(): Single<Boolean> {
         return bagManagementManager.isBagManagementActive(pilotPdvUseCase.getPilotPdv())
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
     }
 
     fun isNewFeatureBannerHidden(): Boolean {

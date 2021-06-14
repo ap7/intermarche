@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="@+id/order_number"
-                android:text="@{model.orderSuccessful ? @string/order_recap_status_success : @string/order_recap_status_fail}"
+                textRes="@{model.orderStatusTextRes}"
                 tools:text="validée"
                 tools:textColor="@color/green_preorder"/>
 

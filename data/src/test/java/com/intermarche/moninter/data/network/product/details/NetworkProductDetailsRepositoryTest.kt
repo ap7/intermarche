@@ -13,6 +13,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -33,7 +34,7 @@ class NetworkProductDetailsRepositoryTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
-        repository = NetworkProductDetailsRepository(api)
+        repository = NetworkProductDetailsRepository(api, mock())
     }
 
     @Test

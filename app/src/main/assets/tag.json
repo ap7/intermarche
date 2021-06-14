@@ -11763,6 +11763,54 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_details_conso_piechart",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "bilan conso"
+          },
+          {
+            "key": "event_action",
+            "value": "clic camembert "
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_details_conso_date",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "bilan conso"
+          },
+          {
+            "key": "event_action",
+            "value": "clic filtre date"
+          },
+          {
+            "key": "event_label",
+            "value": "%valeur_date%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

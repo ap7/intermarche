@@ -62,6 +62,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     }
 
     fun onClickCenterPie() {
+        trackingInteraction.value = Pair(R.string.interaction_details_conso_piechart, "")
         centerPieClicked.value = scorePerso.get()
     }
 

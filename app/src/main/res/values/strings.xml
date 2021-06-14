@@ -2230,7 +2230,7 @@
 	<string name="conso_mieux_reports_section_title">Mes produits</string>
 	<string name="conso_mieux_reports_section_score">avec score Innit</string>
 	<string name="conso_mieux_reports_tab_score">Score Innit</string>
-	<string name="conso_mieux_reports_tab_france">Origine France</string>
+	<string name="conso_mieux_reports_tab_france">Français</string>
 	<string name="conso_mieux_reports_tab_france_desc">Produits français</string>
 	<string name="conso_mieux_reports_tab_bio">Bio</string>
 	<string name="conso_mieux_reports_tab_bio_desc">Produits bio</string>

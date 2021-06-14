@@ -25,12 +25,14 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val SESSION_ID_HEADER = "X-ITM-SESSION-ID"
         const val DEVICE_ID_HEADER = "X-ITM-DEVICE-FP"
         const val TRACE_ID = "X-Red-TraceId"
+        const val TRACKING_CODE = "X-ITM-TRACKING-CODE"
         const val ERROR = "X-Red-Error"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
 
     }
 
+    var trackingCodeHeader : String? = null
     var shouldReturnResponse = false
 
     init {
@@ -121,6 +123,10 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                         }
                         uniqueIdGenerator.deviceIdentifier?.let {
                             addHeader(DEVICE_ID_HEADER, it)
+                        }
+                        trackingCodeHeader?.let {
+                            addHeader(TRACKING_CODE, it)
+                            trackingCodeHeader = null
                         }
                         accessToken?.let {
                             addHeader("Authorization", "Bearer $it")

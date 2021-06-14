@@ -100,7 +100,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    libelleGrammage = libelleGrammage,
                    isRecommended = isRecommended,
                    provider = provider,
-                   category = category)
+                   category = category,
+                   trackingCode = trackingCode)
 }
 
 fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<ScoreLevel>): List<Product> {

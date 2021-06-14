@@ -42,16 +42,16 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
     private fun initCumbersomeView(cumbersomeProducts: List<ShoppingCart.Item>, totalProductCount: Int, view: View) {
         if (cumbersomeProducts.isNotEmpty()) {
-            viewManager.cumbersomeViewManager = CumbersomeViewManager(rootView = view,
+            viewManager?.cumbersomeViewManager = CumbersomeViewManager(rootView = view,
                                                                       products = cumbersomeProducts,
                                                                       productCount = totalProductCount,
                                                                       onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
 
-            viewManager.showCumbersomeView()
+            viewManager?.showCumbersomeView()
             tagManager.sendCumbersomeNotAvailableForDrive24()
 
         } else {
-            viewManager.hideCumbersomeView()
+            viewManager?.hideCumbersomeView()
         }
     }
 

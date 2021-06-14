@@ -460,8 +460,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideProductDetailsRepository(productSearchApi: ProductSearchApi): ProductDetailsRepository {
-        return NetworkProductDetailsRepository(productSearchApi)
+    fun provideProductDetailsRepository(productSearchApi: ProductSearchApi, itmInterceptor: ItmInterceptor): ProductDetailsRepository {
+        return NetworkProductDetailsRepository(productSearchApi, itmInterceptor)
     }
 
     @Provides

@@ -564,7 +564,8 @@
     <string name="order_recap_status_desc_partial_fail">Il y eu un problème sur un ou plusieurs de vos paniers. Certaines commandes n\'ont malheureusement pas pu aboutir. Vous ne serez pas débité pour ces paniers. Mais bonne nouvelle, vos autres paniers ont bien été enregistrés. Vous recevrez un email de confirmation pour ceux-ci.</string>
     <string name="order_recap_status_desc_all_ko"> Il y a eu un souci sur votre panier, la commande n\'a malheureusement pas pu être validée. Vous ne serez pas débité pour ce panier. Nous vous invitons à renouveler votre commande.</string>
     <string name="order_recap_status_desc_time_out">Afin de le vérifier, rendez-vous dans votre historique de commande. Si un ou plusieurs paniers n’apparaissent pas, vous ne serez pas débité pour ces paniers. Dans ce cas, nous vous invitons à renouveler votre commande pour les produits qui manquent à l’appel.</string>
-    <string name="order_recap_status_success">Enregistrée</string>
+    <string name="order_recap_status_success">Validée</string>
+    <string name="order_recap_status_time_out">Enregistrée</string>
     <string name="order_recap_status_fail">Non validée</string>
 
     <string name="order_recap_page_title_success">Félicitations !</string>

@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.BANNER_REMOTE_KEY
@@ -16,19 +17,21 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDate
 
 
 @RunWith(MockitoJUnitRunner::class)
 class RemoteBannersRepositoryImplTest {
 
     @Mock lateinit var remoteConfigContract: RemoteConfigContract
+    val gson = buildGson()
 
     lateinit var repository: RemoteBannersRepository
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
 
-        repository = RemoteBannersRepositoryImpl(remoteConfigContract)
+        repository = RemoteBannersRepositoryImpl(remoteConfigContract, gson)
     }
 
     @Test
@@ -41,7 +44,9 @@ class RemoteBannersRepositoryImplTest {
                           "id":"fid_stickers",
                           "screen":"fid",    
                           "url": "fullinvesti_stickers_digital_album.png",
-                          "target": "PYR"
+                          "target": "PYR",
+                          "startDate": "2021-04-01",
+                          "endDate": "2021-09-12"
                         }
                      ]
                 """.trimIndent()))
@@ -52,10 +57,12 @@ class RemoteBannersRepositoryImplTest {
         // Then
         res.assertComplete()
         res.assertValue(listOf(Banner(
-                id = FID_STICKERS,
-                screen = "fid",
-                url = "fullinvesti_stickers_digital_album.png",
-                target = "PYR")))
+            id = FID_STICKERS,
+            screen = "fid",
+            url = "fullinvesti_stickers_digital_album.png",
+            target = "PYR",
+            startDate = LocalDate.of(2021, 4, 1),
+            endDate = LocalDate.of(2021, 9, 12))))
     }
 
     @Test
@@ -83,12 +90,14 @@ class RemoteBannersRepositoryImplTest {
                 id = FID_STICKERS,
                 screen = "fid",
                 url = "fullinvesti_stickers_digital_album.png",
-                target = "PYR"))
+                target = "PYR",
+                startDate = null,
+                endDate = null))
 
     }
 
     @Test
-    fun should_error__when_banner_with_id_unavailable() {
+    fun should_error_when_banner_with_id_unavailable() {
         // Given
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
                 Observable.just("[]"))
@@ -98,5 +107,48 @@ class RemoteBannersRepositoryImplTest {
 
         // Then
         res.assertError(NoDataAvailableException::class.java)
+    }
+
+    @Test
+    fun should_skip_malformed_banners() {
+        given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
+            Observable.just("""
+                    [
+                        {
+                          "screen":"fid",    
+                          "url": "fullinvesti_stickers_digital_album.png",
+                          "target": "PYR",
+                          "startDate": "2021-04-01",
+                          "endDate": "2021-09-12"
+                        },
+                        {
+                          "id":"fid_stickers2",
+                          "screen":"fid",    
+                          "startDate": "2021-04-01",
+                          "endDate": "2021-09-12"
+                        },
+                        {
+                          "id":"fid_stickers",
+                          "screen":"fid",    
+                          "url": "fullinvesti_stickers_digital_album.png",
+                          "target": "PYR",
+                          "endDate": "2021-09-12"
+                        }
+                        
+                     ]
+                """.trimIndent()))
+
+        // When
+        val res = repository.getBanners().test()
+
+        // Then
+        res.assertComplete()
+        res.assertValue(listOf(Banner(
+            id = FID_STICKERS,
+            screen = "fid",
+            url = "fullinvesti_stickers_digital_album.png",
+            target = "PYR",
+            startDate = null,
+            endDate = LocalDate.of(2021, 9, 12))))
     }
 }

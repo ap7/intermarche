@@ -876,8 +876,10 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteBannersRepository(remoteConfigContract: RemoteConfigContract): RemoteBannersRepository {
-        return RemoteBannersRepositoryImpl(remoteConfigContract)
+    fun provideRemoteBannersRepository(
+        remoteConfigContract: RemoteConfigContract,
+        gson: Gson): RemoteBannersRepository {
+        return RemoteBannersRepositoryImpl(remoteConfigContract, gson)
     }
 
     @Provides

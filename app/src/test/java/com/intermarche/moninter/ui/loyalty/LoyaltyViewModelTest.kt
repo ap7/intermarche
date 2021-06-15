@@ -573,7 +573,9 @@ class LoyaltyViewModelTest {
                     id = FID_STICKERS,
                     screen = "fid",
                     url = "banner.png",
-                    target = "PYR")))
+                    target = "PYR",
+                    startDate = null,
+                    endDate = null)))
 
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
@@ -596,7 +598,9 @@ class LoyaltyViewModelTest {
                         id = FID_STICKERS,
                         screen = "fid",
                         url = "banner.png",
-                        target = "PYR")))
+                        target = "PYR",
+                        startDate = null,
+                        endDate = null)))
 
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)

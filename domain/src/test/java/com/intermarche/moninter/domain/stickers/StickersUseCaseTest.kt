@@ -30,6 +30,7 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDate
 
 @RunWith(MockitoJUnitRunner::class)
 class StickersUseCaseTest {
@@ -310,7 +311,9 @@ class StickersUseCaseTest {
                         id = FID_STICKERS,
                         screen = "fid",
                         url = "banner.jpg",
-                        target = "PYR"
+                        target = "PYR",
+                        startDate = null,
+                        endDate = null
                 )))
 
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
@@ -381,5 +384,81 @@ class StickersUseCaseTest {
 
         // Then
         res.assertError(NoDataAvailableException::class.java)
+    }
+
+    @Test
+    fun should_not_get_banner_when_dates_mismatch() {
+        // Given
+        val today = LocalDate.now()
+
+        val bannerBuilder = { startDate: LocalDate?, endDate: LocalDate? ->
+            Banner(
+                id = FID_STICKERS,
+                screen = "fid",
+                url = "banner.jpg",
+                target = "PYR",
+                startDate = startDate,
+                endDate = endDate)
+        }
+
+        val bannerOutDated = bannerBuilder(
+            LocalDate.ofYearDay(today.year - 2, today.dayOfYear),
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+        val bannerOutDated2 = bannerBuilder(
+            null,
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+        val bannerNotReady = bannerBuilder(
+            LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
+            LocalDate.ofYearDay(today.year + 2, today.dayOfYear))
+        val bannerNotReady2 = bannerBuilder(
+            LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
+            null)
+
+        val bannerMisformated = bannerBuilder(
+        LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
+        LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+            cacomPilotPdvList = emptyList(),
+            fullInvestiPilotPdvList = emptyList(),
+            bagManagementPilotPdvList = emptyList())))
+
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+            Single.just(bannerOutDated))
+
+        // When -> Then
+        useCase.getOperationBanner().test()
+            .assertError(NoDataAvailableException::class.java)
+
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+            Single.just(bannerOutDated2))
+        // When -> Then
+        useCase.getOperationBanner().test()
+            .assertError(NoDataAvailableException::class.java)
+
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+            Single.just(bannerNotReady))
+        // When -> Then
+        useCase.getOperationBanner().test()
+            .assertError(NoDataAvailableException::class.java)
+
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+            Single.just(bannerNotReady2))
+        // When -> Then
+        useCase.getOperationBanner().test()
+            .assertError(NoDataAvailableException::class.java)
+
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+            Single.just(bannerMisformated))
+        // When -> Then
+        useCase.getOperationBanner().test()
+            .assertError(NoDataAvailableException::class.java)
     }
 }

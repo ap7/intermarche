@@ -23,6 +23,8 @@ import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.app.BaseContextWrappingDelegate
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
@@ -66,14 +68,12 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.utils.*
-import com.jcminarro.philology.Philology
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import com.usabilla.sdk.ubform.sdk.form.FormClient
 import io.didomi.sdk.Didomi
-import io.github.inflationx.viewpump.ViewPumpContextWrapper
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -211,8 +211,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     private var usabillaFrame: FrameLayout? = null
     private var usabillaFragment: Fragment? = null
 
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(if (needReWording) ViewPumpContextWrapper.wrap(Philology.wrap(newBase)) else newBase)
+    private val baseContextWrappingDelegate by lazy<AppCompatDelegate> {
+        BaseContextWrappingDelegate(super.getDelegate())
+    }
+
+    override fun getDelegate() = if (needReWording) {
+        baseContextWrappingDelegate
+    } else {
+        super.getDelegate()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

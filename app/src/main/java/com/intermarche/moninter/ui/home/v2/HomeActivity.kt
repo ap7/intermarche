@@ -397,7 +397,10 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
-            REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
+            REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) {
+                tagManager.sendUserChoseAStore()
+                viewModel.onStoreChanged()
+            }
         }
     }
 

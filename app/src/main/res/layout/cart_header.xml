@@ -10,7 +10,8 @@
         android:layout_height="wrap_content"
         android:background="@color/off_white"
         android:orientation="vertical"
-        android:paddingBottom="@dimen/value_8dp">
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_8dp">
 
         <ImageView android:id="@+id/cart_header_option_menu"
             visible="@{viewModel.deleteCartVisible}"
@@ -32,25 +33,26 @@
             layoutMarginTopDp="@{viewModel.deleteCartVisible?0:8}"
             android:layout_height="wrap_content"
             android:src="@drawable/semi_circle_red"
-            app:layout_constraintTop_toBottomOf="@id/cart_header_option_menu"
+            app:layout_constraintTop_toTopOf="parent"
              app:layout_constraintStart_toStartOf="parent" />
 
-        <TextView android:id="@+id/cart_header_title"
-            style="@style/AppTheme.TextAppearance.Title.H3"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/value_12dp"
-            android:layout_toEndOf="@id/cart_header_indicator"
+        <TextView style="@style/AppTheme.TextAppearance.Title.H3"
+            android:ellipsize="end"
             android:gravity="center_vertical"
-            android:text="@{@string/op_cart_header_title(viewModel.sellerName)}"
+            android:id="@+id/cart_header_title"
+            android:layout_height="0dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_12dp"
+            android:layout_width="0dp"
+            android:lines="1"
+            android:text="@{viewModel.getHeaderSellerName(context)}"
             android:textColor="@color/black"
             app:layout_constraintBottom_toBottomOf="@+id/cart_header_indicator"
+            app:layout_constraintEnd_toStartOf="@+id/cart_header_cart_number"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@id/cart_header_indicator"
             app:layout_constraintTop_toTopOf="@+id/cart_header_indicator"
-            tools:text="Mon panier Intermarche" />
-        <!--			android:text="@{@string/op_cart_header_title_prefix(viewModel.sellerName)}"-->
-
+            app:layout_constraintVertical_bias="0.0" tools:text="Mon panier Intermarche" />
 
         <TextView android:id="@+id/cart_header_price"
             style="@style/AppTheme.TextAppearance.Title.H3"
@@ -68,20 +70,14 @@
             visible="@{viewModel.cartNumberVisible}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:gravity="end"
             android:lines="1"
             app:layout_constraintHorizontal_bias="1"
             android:paddingBottom="@dimen/value_4dp"
-            android:paddingEnd="@dimen/value_16dp"
-            android:paddingStart="@dimen/value_16dp"
             android:paddingTop="@dimen/value_4dp"
             android:text="@{@string/op_cart_header_cart_number(viewModel.cartNumber, viewModel.cartsCount)}"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@+id/cart_header_title"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/cart_header_title"
+            app:layout_constraintEnd_toStartOf="@+id/cart_header_option_menu"
             app:layout_constraintTop_toTopOf="@+id/cart_header_title"
             tools:text="1/3" />
 

@@ -27,7 +27,7 @@
 ## Running the tests
 In order to run only "latest" flavor test, you can use this command to run tests
 ```
-./gradlew jenkinsTest
+./gradlew clean testDebugUnitTest
 ```
 
 ### Project Structure

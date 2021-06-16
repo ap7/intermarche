@@ -134,6 +134,7 @@ import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -954,6 +955,12 @@ class DataModule {
     @Provides
     fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
         return AuthStateManager(preferencesStorage)
+    }
+
+    @Singleton
+    @Provides
+    fun provideAuthStateRepository(authStateManager: AuthStateManager): AuthStateRepository {
+        return authStateManager
     }
 
     @Provides

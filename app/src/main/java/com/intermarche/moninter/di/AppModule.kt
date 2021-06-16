@@ -51,6 +51,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
@@ -399,8 +400,32 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, manageAuthUseCase: ManageAuthUseCase, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService, checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService, checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase)
+    fun provideAccountViewModel(
+        userSession: UserSession,
+        userProfile: UserProfile,
+        storesManager: UserStoresManager,
+        syncAccountInteractor: SyncAccountInteractor,
+        appAuthConfiguration: AppAuthConfiguration,
+        adsFactory: AdsFactory,
+        onlinePreferences: OnlinePreferences,
+        accountService: AccountService,
+        signOutUseCase: SignOutUseCase,
+        checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
+        tagManager: TagManager,
+        tagContext: TagContext): AccountViewModel {
+        return AccountViewModel(
+            userSession = userSession,
+            userProfile = userProfile,
+            storesManager = storesManager,
+            syncAccountInteractor = syncAccountInteractor,
+            appAuthConfiguration = appAuthConfiguration,
+            adsFactory = adsFactory,
+            onlinePreferences = onlinePreferences,
+            accountService = accountService,
+            signOutUseCase = signOutUseCase,
+            checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase,
+            tagManager = tagManager,
+            tagContext = tagContext)
     }
 
     @Provides
@@ -953,8 +978,18 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(manageAuthUseCase: ManageAuthUseCase, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): SignOutViewModelFactory {
-        return SignOutViewModelFactory(manageAuthUseCase, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
+    fun provideSignOutViewModelFactory(
+        signOutUseCase: SignOutUseCase,
+        appAuthConfiguration: AppAuthConfiguration,
+        adsFactory: AdsFactory,
+        tagManager: TagManager,
+        tagContext: TagContext): SignOutViewModelFactory {
+        return SignOutViewModelFactory(
+            signOutUseCase = signOutUseCase,
+            authConfig = appAuthConfiguration,
+            adsFactory = adsFactory,
+            tagManager = tagManager,
+            tagContext = tagContext)
     }
 
     @Provides

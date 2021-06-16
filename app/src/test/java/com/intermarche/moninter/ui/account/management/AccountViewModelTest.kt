@@ -38,19 +38,10 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, mock(), mock(), adsFactory, mock(), mock(), mock(), mock())
+        viewModel = AccountViewModel(userSession, userProfile, storesManager,
+                                     syncAccountInteractor, mock(), adsFactory, mock(), mock(),
+                                     mock(), mock(), mock(), mock())
     }
-
-    @Test
-    fun should_sign_out_transmit_signout_to_session() {
-        //given
-
-        //when
-        viewModel.signOutObsevable().test()
-        //then
-        verify(userSession, once()).signOut()
-    }
-
 
     @Test
     fun should_simply_map_store_status_for_UI() {

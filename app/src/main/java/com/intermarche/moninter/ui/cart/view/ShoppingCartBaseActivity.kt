@@ -109,11 +109,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         viewModel.clearLiveData.observe(this, Observer {
             tagManager.sendClearCartECOM(this, it)
         })
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply {
-                logoutSessionEnded()
-            }
-        }
         initToolbar()
         displayUpAsBack(true)
         toolbar?.setNavigationOnClickListener { handleBack() }

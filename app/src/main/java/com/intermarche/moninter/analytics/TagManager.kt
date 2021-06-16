@@ -349,6 +349,12 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+    fun removeStickersBalances(stickersBalances: List<StickersBalance>?) {
+        stickersBalances?.forEach {
+            withBatch { removeStickersBalance(it) }
+        }
+    }
+
     fun sendShoppingCartDisplay(cartType: CartType) {
     }
 

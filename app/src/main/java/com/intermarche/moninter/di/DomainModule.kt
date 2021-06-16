@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -35,6 +36,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthRepository
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
@@ -130,8 +132,8 @@ class DomainModule {
 
     @Provides
     fun provideVerifyLoyaltyCardUseCase(
-            repository: LoyaltyRepository,
-            now: Now
+        repository: LoyaltyRepository,
+        now: Now
     ): VerifyLoyaltyCardUseCase {
         return VerifyLoyaltyCardUseCase(repository, now)
     }
@@ -142,27 +144,41 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, storesManager: UserStoresManager, cartSyncer: ShoppingCartSyncer, storeRepository: StoreRepository)
+    fun provideSaveUserDriveStoreInteractor(
+        userProfile: UserProfile,
+        storesManager: UserStoresManager,
+        cartSyncer: ShoppingCartSyncer,
+        storeRepository: StoreRepository
+    )
             : SaveUserDriveStoreInteractor {
         return SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
     }
 
     @Provides
     @Singleton
-    fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile, storeRepository: StoreRepository)
+    fun provideSaveLoyaltyDriveStoreInteractor(
+        userProfile: UserProfile,
+        storeRepository: StoreRepository
+    )
             : SaveUserLoyaltyStoreInteractor {
         return SaveUserLoyaltyStoreInteractor(userProfile, storeRepository)
     }
 
     @Provides
     @Singleton
-    fun provideUpdateProfileInteractor(accountService: AccountService, userProfile: UserProfile): UpdateProfileInteractor {
+    fun provideUpdateProfileInteractor(
+        accountService: AccountService,
+        userProfile: UserProfile
+    ): UpdateProfileInteractor {
         return UpdateProfileInteractor(accountService, userProfile)
     }
 
     @Provides
     @Singleton
-    fun provideStoreNextTimeSlotInteractor(storesManager: UserStoresManager, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
+    fun provideStoreNextTimeSlotInteractor(
+        storesManager: UserStoresManager,
+        storeRepository: StoreRepository
+    ): StoreNextTimeSlotInteractor {
         return StoreNextTimeSlotInteractor(storeRepository, storesManager)
     }
 
@@ -179,9 +195,9 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideShoppingCart(
-            localShoppingCartRepository: ShoppingCartRepository,
-            shoppingCartSyncer: ShoppingCartSyncer,
-            userSession: UserSession
+        localShoppingCartRepository: ShoppingCartRepository,
+        shoppingCartSyncer: ShoppingCartSyncer,
+        userSession: UserSession
     ): ShoppingCart {
         return ShoppingCart(localShoppingCartRepository, shoppingCartSyncer, userSession)
     }
@@ -199,28 +215,37 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSubmitSmsInteractor(accountService: AccountService, onlinePreferences: OnlinePreferences): SubmitSmsOptinAndPhoneInteractor {
+    fun provideSubmitSmsInteractor(
+        accountService: AccountService,
+        onlinePreferences: OnlinePreferences
+    ): SubmitSmsOptinAndPhoneInteractor {
         return SubmitSmsOptinAndPhoneInteractor(onlinePreferences, accountService)
     }
 
     @Provides
     @Singleton
-    fun provideUpdateUserBillingAddressInteractor(onlinePreferences: OnlinePreferences, accountService: AccountService): UpdateUserBillingAddressInteractor {
+    fun provideUpdateUserBillingAddressInteractor(
+        onlinePreferences: OnlinePreferences,
+        accountService: AccountService
+    ): UpdateUserBillingAddressInteractor {
         return UpdateUserBillingAddressInteractor(onlinePreferences, accountService)
     }
 
     @Provides
     @Singleton
-    fun provideUpsertShippingAddressInteractor(userAddressesRepository: UserAddressesRepository, onlinePreferences: OnlinePreferences): UpsertShippingAddressInteractor {
+    fun provideUpsertShippingAddressInteractor(
+        userAddressesRepository: UserAddressesRepository,
+        onlinePreferences: OnlinePreferences
+    ): UpsertShippingAddressInteractor {
         return UpsertShippingAddressInteractor(userAddressesRepository, onlinePreferences)
     }
 
     @Provides
     @Singleton
     fun provideGetOptInsUseCase(
-            accountService: AccountService,
-            newsletterService: NewsletterService,
-            onlinePreferences: OnlinePreferences
+        accountService: AccountService,
+        newsletterService: NewsletterService,
+        onlinePreferences: OnlinePreferences
     ): GetOptInsUseCase {
         return GetOptInsUseCase(accountService, newsletterService, onlinePreferences)
     }
@@ -228,29 +253,35 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideUpdateOptInsUseCase(
-            accountService: AccountService,
-            newsletterService: NewsletterService,
-            onlinePreferences: OnlinePreferences
+        accountService: AccountService,
+        newsletterService: NewsletterService,
+        onlinePreferences: OnlinePreferences
     ): UpdateOptInsUseCase {
         return UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
     }
 
     @Provides
-    fun provideGetHomeShopsUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetHomeShopsUseCase {
+    fun provideGetHomeShopsUseCase(
+        shopRepository: ShopRepository,
+        storesManager: UserStoresManager
+    ): GetHomeShopsUseCase {
         return GetHomeShopsUseCase(shopRepository, storesManager)
     }
 
     @Provides
-    fun provideGetShopUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetShopUseCase {
+    fun provideGetShopUseCase(
+        shopRepository: ShopRepository,
+        storesManager: UserStoresManager
+    ): GetShopUseCase {
         return GetShopUseCase(shopRepository, storesManager)
     }
 
 
     @Provides
     fun provideGetUniversesUseCase(
-            categoryRepository: ProductCategoryRepository,
-            shopRepository: ShopRepository,
-            storesManager: UserStoresManager
+        categoryRepository: ProductCategoryRepository,
+        shopRepository: ShopRepository,
+        storesManager: UserStoresManager
     ): GetUniversesUseCase {
         return GetUniversesUseCase(categoryRepository, shopRepository, storesManager)
     }
@@ -263,25 +294,51 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager, scoreLevelsRepository: ScoreLevelsRepository): GetProductDetailsInteractor {
-        return GetProductDetailsInteractor(productDetailsRepository, storesManager, scoreLevelsRepository)
+    fun provideGetProductDetailsInteractor(
+        productDetailsRepository: ProductDetailsRepository,
+        storesManager: UserStoresManager,
+        scoreLevelsRepository: ScoreLevelsRepository
+    ): GetProductDetailsInteractor {
+        return GetProductDetailsInteractor(
+            productDetailsRepository,
+            storesManager,
+            scoreLevelsRepository
+        )
     }
 
     @Provides
     @Singleton
-    fun provideStoresManager(userLocalStoreRepository: UserLocalStoreRepository, storeRepository: StoreRepository, onlinePreferences: OnlinePreferences, accountService: AccountService, loyaltyRepository: LoyaltyRepository): UserStoresManager {
-        return UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, loyaltyRepository, accountService)
+    fun provideStoresManager(
+        userLocalStoreRepository: UserLocalStoreRepository,
+        storeRepository: StoreRepository,
+        onlinePreferences: OnlinePreferences,
+        accountService: AccountService,
+        loyaltyRepository: LoyaltyRepository
+    ): UserStoresManager {
+        return UserStoresManager(
+            userLocalStoreRepository,
+            storeRepository,
+            onlinePreferences,
+            loyaltyRepository,
+            accountService
+        )
     }
 
     @Provides
     @Singleton
-    fun provideGetUserVouchersInteractor(voucherRepository: VoucherRepository, userProfile: UserProfile): GetUserVouchersInteractor {
+    fun provideGetUserVouchersInteractor(
+        voucherRepository: VoucherRepository,
+        userProfile: UserProfile
+    ): GetUserVouchersInteractor {
         return GetUserVouchersInteractor(voucherRepository, userProfile)
     }
 
     @Provides
     @Singleton
-    fun provideSubmitUserVouchersInteractor(voucherRepository: VoucherRepository, userProfile: UserProfile): SubmitUserVouchersInteractor {
+    fun provideSubmitUserVouchersInteractor(
+        voucherRepository: VoucherRepository,
+        userProfile: UserProfile
+    ): SubmitUserVouchersInteractor {
         return SubmitUserVouchersInteractor(voucherRepository, userProfile)
     }
 
@@ -300,21 +357,27 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetUserCouponsInteractor(couponRepository: CouponRepository, userProfile: UserProfile): GetUserCouponsInteractor {
+    fun provideGetUserCouponsInteractor(
+        couponRepository: CouponRepository,
+        userProfile: UserProfile
+    ): GetUserCouponsInteractor {
         return GetUserCouponsInteractor(couponRepository, userProfile)
     }
 
     @Provides
     @Singleton
-    fun provideGetUserDiscountCodesInteractor(userProfile: UserProfile, discountCodeRepository: DiscountCodeRepository): GetUserDiscountCodesInteractor {
+    fun provideGetUserDiscountCodesInteractor(
+        userProfile: UserProfile,
+        discountCodeRepository: DiscountCodeRepository
+    ): GetUserDiscountCodesInteractor {
         return GetUserDiscountCodesInteractor(userProfile, discountCodeRepository)
     }
 
     @Provides
     @Singleton
     fun provideGetGalleriesUseCase(
-            shopRepository: ShopRepository,
-            storesManager: UserStoresManager
+        shopRepository: ShopRepository,
+        storesManager: UserStoresManager
     ): GetGalleryInteractor {
         return GetGalleryInteractor(shopRepository, storesManager)
     }
@@ -323,8 +386,8 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideGetHomeGalleriesInteractor(
-            shopRepository: ShopRepository,
-            storesManager: UserStoresManager
+        shopRepository: ShopRepository,
+        storesManager: UserStoresManager
     ): GetHomeGalleriesInteractor {
         return GetHomeGalleriesInteractor(shopRepository, storesManager)
     }
@@ -360,78 +423,105 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideDynamicPositionRepository(remoteConfigContract: RemoteConfigContract, gson: Gson): DynamicPositionsRepository {
+    fun provideDynamicPositionRepository(
+        remoteConfigContract: RemoteConfigContract,
+        gson: Gson
+    ): DynamicPositionsRepository {
         return DynamicPositionsRepositoryImp(remoteConfigContract, gson)
     }
 
     @Provides
     @Singleton
     fun provideGetDeliveriesUseCase(
-            deliveryMethodsRepository: DeliveryMethodsRepository,
-            deliveriesRepository: DeliveriesRepository,
-            shoppingCart: ShoppingCart
-    ): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
+        deliveryMethodsRepository: DeliveryMethodsRepository,
+        deliveriesRepository: DeliveriesRepository,
+        shoppingCart: ShoppingCart
+    ): GetDeliveriesUseCase =
+        GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
 
 
     @Provides
     @Singleton
     fun provideProspectusUseCase(
-            prospectusRepository: ProspectusRepository,
-            remotePilotPdvRepo: RemotePilotPdvRepo
+        prospectusRepository: ProspectusRepository,
+        remotePilotPdvRepo: RemotePilotPdvRepo
     ): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository)
 
     @Provides
     @Singleton
     fun provideInvalidateCacheAfterOrderUseCase(
-            onlinePreferences: OnlinePreferences,
-            userStoresManager: UserStoresManager,
-            productSearchRepository: ProductSearchRepository
-    ): InvalidateCacheAfterOrderUseCase = InvalidateCacheAfterOrderUseCase(onlinePreferences, userStoresManager, productSearchRepository)
+        onlinePreferences: OnlinePreferences,
+        userStoresManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository
+    ): InvalidateCacheAfterOrderUseCase = InvalidateCacheAfterOrderUseCase(
+        onlinePreferences,
+        userStoresManager,
+        productSearchRepository
+    )
 
     @Provides
     @Singleton
     fun provideIsHighlightShownUseCase(
-            onboardingRepository: OnboardingRepository,
-            userSession: UserSession
+        onboardingRepository: OnboardingRepository,
+        userSession: UserSession
     ) = IsHighlightShownUseCase(onboardingRepository, userSession)
 
     @Provides
     @Singleton
     fun provideStickersUseCase(
-            pdvPiloteRepo: RemotePilotPdvRepo,
-            onlinePreferences: OnlinePreferences,
-            mobileLandingRepository: MobileLandingRepository,
-            stickersOperationsRepository: StickersOperationsRepository,
-            loyaltyRepository: LoyaltyRepository,
-            remoteBannersRepository: RemoteBannersRepository
-    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository)
+        pdvPiloteRepo: RemotePilotPdvRepo,
+        onlinePreferences: OnlinePreferences,
+        mobileLandingRepository: MobileLandingRepository,
+        stickersOperationsRepository: StickersOperationsRepository,
+        loyaltyRepository: LoyaltyRepository,
+        remoteBannersRepository: RemoteBannersRepository
+    ) = StickersUseCase(
+        pdvPiloteRepo,
+        onlinePreferences,
+        mobileLandingRepository,
+        stickersOperationsRepository,
+        loyaltyRepository,
+        remoteBannersRepository
+    )
 
     @Provides
     @Singleton
-    fun provideOrderPlacedPageUseCase(userProfile: UserProfile, pagedOrderPlacedRepository: PagedOrderPlacedRepository): OrderPlacedPageUseCase {
+    fun provideOrderPlacedPageUseCase(
+        userProfile: UserProfile,
+        pagedOrderPlacedRepository: PagedOrderPlacedRepository
+    ): OrderPlacedPageUseCase {
         return OrderPlacedPageUseCase(pagedOrderPlacedRepository, userProfile)
     }
 
     @Provides
     @Singleton
-    fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository) = GetDynamicUiUseCase(dynamicUiRepository)
+    fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository) =
+        GetDynamicUiUseCase(dynamicUiRepository)
 
     @Provides
     @Singleton
-    fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) = SavingsUseCase(repository, userProfile)
+    fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) =
+        SavingsUseCase(repository, userProfile)
 
     @Provides
     @Singleton
     fun provideReportsUseCase(
-            repository: BilanConsoReportsRepository, userProfile: UserProfile,
-            smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-            scoreLevelsRepository: ScoreLevelsRepository,
-            questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository
-    ) = ReportsUseCase(repository, userProfile, scoreLevelsRepository, smartConsoPreferencesRepository, questionnairePreferencesRepository)
+        repository: BilanConsoReportsRepository, userProfile: UserProfile,
+        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+        scoreLevelsRepository: ScoreLevelsRepository,
+        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository
+    ) = ReportsUseCase(
+        repository,
+        userProfile,
+        scoreLevelsRepository,
+        smartConsoPreferencesRepository,
+        questionnairePreferencesRepository
+    )
 
     @Provides
     @Singleton
-    fun provideAutoCompleteUseCase(productSearchRepository: ProductSearchRepository) = AutoCompleteUseCase(productSearchRepository)
+    fun provideAutoCompleteUseCase(productSearchRepository: ProductSearchRepository) =
+        AutoCompleteUseCase(productSearchRepository)
 
     @Provides
     @Singleton
@@ -460,9 +550,9 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideGasStationUseCase(
-            gasStationRepository: GasStationRepository,
-            storeLocalRepository: UserLocalStoreRepository,
-            localPreferences: LocalPreferences
+        gasStationRepository: GasStationRepository,
+        storeLocalRepository: UserLocalStoreRepository,
+        localPreferences: LocalPreferences
     ): GasStationUseCase {
         return GasStationUseCase(gasStationRepository, storeLocalRepository, localPreferences)
     }
@@ -475,25 +565,34 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideDmpUseCase(uniqueIdGenerator: UniqueIdGenerator, dmpRepository: DmpRepository): DmpTagUseCase = DmpTagUseCase(dmpRepository, uniqueIdGenerator)
+    fun provideDmpUseCase(
+        uniqueIdGenerator: UniqueIdGenerator,
+        dmpRepository: DmpRepository
+    ): DmpTagUseCase = DmpTagUseCase(dmpRepository, uniqueIdGenerator)
 
     @Provides
     @Singleton
     fun provideManageAuthUseCase(
-            authRepository: AuthRepository,
-            authStateManager: AuthStateManager,
-            syncAccountService: SyncAccountService,
-            cartSyncer: ShoppingCartSyncer,
-            onlinePreferences: OnlinePreferences
+        authRepository: AuthRepository,
+        authStateManager: AuthStateManager,
+        syncAccountService: SyncAccountService,
+        cartSyncer: ShoppingCartSyncer,
+        onlinePreferences: OnlinePreferences
     ): ManageAuthUseCase {
-        return ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, onlinePreferences)
+        return ManageAuthUseCase(
+            authRepository,
+            authStateManager,
+            syncAccountService,
+            cartSyncer,
+            onlinePreferences
+        )
     }
 
     @Provides
     @Singleton
     fun provideRemoteOnboardingUseCase(
-            remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
-            userProfile: UserProfile
+        remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
+        userProfile: UserProfile
     ): GetRemoteOnboardingTemplatesUseCase {
         return GetRemoteOnboardingTemplatesUseCase(remoteOnboardingTemplatesRepo, userProfile)
     }
@@ -506,13 +605,34 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideBagManagementManager(userStoresManager: UserStoresManager) : BagManagementManager = BagManagementManager(userStoresManager)
+    fun provideBagManagementManager(userStoresManager: UserStoresManager): BagManagementManager =
+        BagManagementManager(userStoresManager)
 
     @Provides
     @Singleton
-    fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository) = LuckyCartUseCase(luckyCartRepository)
+    fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository) =
+        LuckyCartUseCase(luckyCartRepository)
 
     @Provides
     @Singleton
-    fun provideCheckCartBeforeAuthUseCase(shoppingCartRepository: ShoppingCartRepository) = CheckCartBeforeAuthUseCase(shoppingCartRepository)
+    fun provideCheckCartBeforeAuthUseCase(shoppingCartRepository: ShoppingCartRepository) =
+        CheckCartBeforeAuthUseCase(shoppingCartRepository)
+
+    @Provides
+    @Singleton
+    fun provideSignOutUseCase(
+        authStateManager: AuthStateRepository,
+        onlinePreferences: OnlinePreferences,
+        localPreferences: LocalPreferences,
+        userSession: UserSession,
+        syncAccountInteractor: SyncAccountInteractor,
+        loyaltyRepository: LoyaltyRepository
+    ) = SignOutUseCase(
+        authStateManager,
+        onlinePreferences,
+        localPreferences,
+        userSession,
+        syncAccountInteractor,
+        loyaltyRepository
+    )
 }

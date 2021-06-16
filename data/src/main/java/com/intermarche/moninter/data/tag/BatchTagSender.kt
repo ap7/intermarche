@@ -40,7 +40,13 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             }
 
         }
+
+        fun removeAttribute(attributeId: String) {
+            Batch.User.editor().removeAttribute(attributeId).save()
+        }
     }
+
+
 
     fun resetAppData() {
         Batch.User.editor().clearAttributes()

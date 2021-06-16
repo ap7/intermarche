@@ -78,6 +78,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.account_not_connected_fragment.*
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -379,11 +380,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     override fun onStart() {
         super.onStart()
         if (!::signOutViewModel.isInitialized) {
-            signOutViewModel = getViewModel {
-                signOutViewModelFactory.supply {
-                    logoutSessionEnded()
-                }
-            }
+            signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+            signOutViewModel.actionShowLogoutTab.observe(this) { logoutSessionEnded(false) }
         }
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverClosePassive, closerFilter)
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverCloseCampaign, closerCampaignFilter)
@@ -910,9 +908,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                                true)
     }
 
-    open fun onSignOut() {
-        tagManager.resetUsabillaCustomVariables()
-    }
+    open fun onSignOut() {}
 
     fun goToScanActivity(ecommerce: Boolean = true) {
         if (FeatureFlippingConfig.isScanExtendedEnabled()) {

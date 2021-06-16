@@ -10,20 +10,6 @@
     <!-- TOOLBAR -->
     <include layout="@layout/toolbar" />
 
-    <!-- EMPTY VIEW -->
-    <include layout="@layout/shopping_cart_empty"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
-
-    <!-- NO E-COMMERCE VIEW -->
-    <include layout="@layout/shopping_cart_no_ecommerce"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
-
     <com.intermarche.moninter.ui.CustomSwipeToRefresh android:id="@+id/swipe_refresh_cart"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -44,6 +30,24 @@
 
     </com.intermarche.moninter.ui.CustomSwipeToRefresh>
 
+    <!-- EMPTY VIEW -->
+    <include layout="@layout/shopping_cart_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:visibility="gone"/>
+
+    <!-- NO E-COMMERCE VIEW -->
+    <include
+        android:id="@+id/no_ecommerce_layout"
+        layout="@layout/shopping_cart_no_ecommerce"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:visibility="gone"/>
+
     <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/shopping_cart_v2_snackbar_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -59,7 +63,7 @@
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"
+        android:visibility="invisible"
 		/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

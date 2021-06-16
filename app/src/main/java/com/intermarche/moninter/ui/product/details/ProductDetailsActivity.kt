@@ -150,7 +150,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
 
         viewModel = getViewModel {
             productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext, intent.getStringExtra(QUANTITY_IN_CART_NAME)
-                    ?: "", stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat)
+                    ?: "", stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat,openedFrom = openedFrom)
         }
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
@@ -258,5 +258,5 @@ enum class OpenedFrom(val hasTransition: Boolean) {
     FROM_SCAN_DEEPLINK(false),
     FROM_CART(false),
     FROM_FLAGSHIP(false),
-    FROM_SCAN(false)
-}
+    FROM_PROSPECTUS(false),
+ }

@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
@@ -97,7 +98,7 @@ class FlutterProspectusActivity : BaseFlutterActivity(), OnDialogInteractionList
                 CLICK_PRODUCT_METHOD -> {
                     call.argument<Int>("id")?.let {
                         viewModel.getProductById(it.toLong())?.let {
-                            goTo(ProductDetailsActivity.createIntent(this, product = it, from = null))
+                            goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_PROSPECTUS))
                         }
                     }
                 }

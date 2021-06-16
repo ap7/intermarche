@@ -88,7 +88,7 @@ val Product.price: Double
     get() = initialPrice - (discount?.unitAmount ?: 0.0)
 
 val Product.hasUnitDiscount: Boolean
-    get() = price != initialPrice
+    get() = (price != initialPrice) || strikethroughPrice != null
 
 fun Product.getQuantity(incrementCount: Int) = resolveQuantity(firstQuantityIncrement, quantityIncrement, incrementCount)
 

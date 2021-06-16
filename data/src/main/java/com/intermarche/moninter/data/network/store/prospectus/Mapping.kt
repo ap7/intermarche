@@ -35,7 +35,7 @@ internal fun ProspectusJson.toProspectus() = Prospectus(pages.flatMap { it.doubl
                                                                 .distinctBy { it.prospectusPageUrl }
                                                                 .mapIndexed { index: Int, prospectusPageJson: ProspectusPageJson -> ProspectusPage(prospectusPageJson.prospectusPageUrl, index, prospectusPageJson.zooms.map { it.toZoom() }) })
 
-internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUrl, srcMiddleUrl, id, info, mecaResult, productEAN = productEan, weightIncrement = weightIncrement, maxCartQuantity = maxCartQuantity, stock = stock, minimumWeight = minimumWeight, order = order, addToCartRules = addToCartRulesJson?.toDomain(), price = price, unitPrice = unitPrice, itemId = itemId.toString())
+internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUrl?:"", srcMiddleUrl?:"", id, info, mecaResult, productEAN = productEan, weightIncrement = weightIncrement, maxCartQuantity = maxCartQuantity, stock = stock, minimumWeight = minimumWeight, order = order, addToCartRules = addToCartRulesJson?.toDomain(), price = price, unitPrice = unitPrice, itemId = itemId.toString())
 
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {

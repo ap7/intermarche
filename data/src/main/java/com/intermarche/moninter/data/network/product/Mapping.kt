@@ -100,6 +100,7 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    libelleGrammage = libelleGrammage,
                    isRecommended = isRecommended,
                    provider = provider,
+                   strikethroughPrice = null,
                    category = category,
                    trackingCode = trackingCode)
 }

@@ -21,56 +21,84 @@
         android:transitionGroup="false">
 
         <!-- Shopping Cart Button -->
-        <LinearLayout bind_benefits="@{model.benefitUi}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:transitionName="@string/shared_elt_benefit"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
 
+
+
+
+        <LinearLayout android:layout_width="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/textView16"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:orientation="vertical"
+            android:layout_height="wrap_content">
+
+            <LinearLayout android:id="@+id/linearLayout"
+                bind_benefits="@{model.benefitUi}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:transitionName="@string/shared_elt_benefit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </LinearLayout>
+
+            <TextView android:id="@+id/mention_prospectus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mention_prospectus_product"
+                android:textStyle="italic"
+                visible="@{model.mentionProspectusVisibility}"
+                android:textColor="@color/text_color_prospctus_mention" />
         </LinearLayout>
 
-
-        <ImageButton android:id="@+id/product_details_shopping_cart"
-            visible="@{!model.isInCart}"
-            whenNotVisible='@{"invisible"}'
-            android:layout_width="44dp"
-            android:layout_height="40dp"
-            android:background="@drawable/cart_button_shape"
-            android:contentDescription="@string/product_list_add_to_cart_content_desc"
-            android:foreground="?attr/selectableItemBackground"
-            android:onClick="@{() -> model.addToCart()}"
-            android:transitionName="@string/shared_elt_cart_button"
-			app:layout_constraintBottom_toBottomOf="parent"
+        <FrameLayout
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_cart_add"
-            tools:visibility="invisible" />
+            visible="@{model.addToCartVisibility}"
+            android:id="@+id/product_details_shopping_cart"
+            tools:visibility="visible"
+            android:layout_width="44dp" android:layout_height="@dimen/value_40dp">
+            <!-- Shopping Cart Quantity -->
 
-        <!-- Shopping Cart Quantity -->
-        <Button android:id="@+id/product_details_quantity"
-            style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-            visible="@{model.isInCart}"
-            android:layout_width="44dp"
-            android:layout_height="40dp"
-            android:background="@drawable/cart_textview_shape"
-            android:clickable="true"
-            android:drawableEnd="@drawable/ic_up_down"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:onClick="@{() -> model.openQuantityPicker()}"
-            android:padding="@dimen/value_4dp"
-            android:text="@{model.currentQuantity}"
-            android:transitionName="@string/shared_elt_picker_button"
-			whenNotVisible='@{"invisible"}'
-			app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="10"
-            tools:visibility="visible" />
+            <Button android:id="@+id/product_details_quantity"
+                style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
+                visible="@{model.isInCart}"
+                whenNotVisible='@{"gone"}'
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:background="@drawable/cart_textview_shape"
+                android:clickable="true"
+                android:drawableEnd="@drawable/ic_up_down"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                app:layout_constraintHorizontal_bias="1"
+                android:onClick="@{() -> model.openQuantityPicker()}"
+                android:padding="@dimen/value_4dp"
+                android:text="@{model.currentQuantity}"
+                android:transitionName="@string/shared_elt_picker_button"
+                tools:text="10"
+                tools:visibility="visible" />
+            <!-- Shopping Cart Button -->
+
+            <ImageButton
+                visible="@{!model.isInCart}"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:background="@drawable/cart_button_shape"
+                android:contentDescription="@string/product_list_add_to_cart_content_desc"
+                android:foreground="?attr/selectableItemBackground"
+                android:onClick="@{() -> model.addToCart()}"
+                android:transitionName="@string/shared_elt_cart_button"
+                app:srcCompat="@drawable/ic_cart_add"
+                tools:visibility="gone" />
+        </FrameLayout>
+
 
         <!-- Price -->
         <TextView android:id="@+id/product_details_price"
@@ -79,6 +107,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_8dp"
             android:text="@{model.price}"
+            visible="@{model.priceVisibility}"
             android:transitionName="@string/shared_elt_price"
             app:layout_constraintEnd_toStartOf="@+id/product_details_shopping_cart"
             app:layout_constraintTop_toBottomOf="@+id/product_details_originPrice"
@@ -87,7 +116,7 @@
         <!-- Prices -->
         <TextView android:id="@+id/product_details_originPrice"
             style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
-            visible="@{model.originPrice != null}"
+            visible="@{model.priceVisibility &amp;&amp; model.originPrice != null}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.originPrice}"
@@ -99,7 +128,7 @@
         <!-- Price / Unit -->
         <TextView android:id="@+id/product_details_quantity_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
-            visible="@{model.pricePerUnit != null}"
+            visible="@{model.priceVisibility &amp;&amp; model.pricePerUnit != null}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="end"
@@ -110,8 +139,9 @@
             tools:text="36,00 €/Kg" />
 
         <!-- EcoTaxe Price -->
-        <TextView style="@style/AppTheme.TextAppearance.EcoPartStyle"
-            visible="@{model.ecoTaxPrice != null &amp;&amp; model.ecoTaxPrice != 0}"
+        <TextView android:id="@+id/textView16"
+            style="@style/AppTheme.TextAppearance.EcoPartStyle"
+            visible="@{model.priceVisibility &amp;&amp; model.ecoTaxPrice != null &amp;&amp; model.ecoTaxPrice != 0}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.openEcoTaxInfoPopup()}"

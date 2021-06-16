@@ -146,10 +146,9 @@ class ShoppingCartViewModel(
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus(),
-                shoppingCart.alcoholPresentObservable().distinctUntilChanged()
-        ) { sellerToItems, universes, eCommerceStatus, isPresentAlcoholProduct ->
-            FourUple(eCommerceStatus, isPresentAlcoholProduct, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
+                observeStoreEcommerceStatus()
+        ) { sellerToItems, universes, eCommerceStatus ->
+            FourUple(eCommerceStatus, shoppingCart.isPresentAlcoholProduct(), mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
         }
     }
 

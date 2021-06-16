@@ -42,7 +42,7 @@ fun ProspectusProduct.toProduct(): Product {
         listOf(it)
     } ?: emptyList()
     return Product(
-            idProduit = this.ean13 ?: id.toString(),
+            idProduit = this.ean13 ?: "",
             firstQuantityIncrement = firstQuantityIncrement,
             quantityIncrement = quantityIncrement,
             maxQuantityIncrementCount = maxQuantityIncrementCount,
@@ -55,7 +55,7 @@ fun ProspectusProduct.toProduct(): Product {
             label = label,
             familyId = null,
             collector = null,
-            initialPrice = oldPrice ?: 0.0,
+            initialPrice = if (advantage?.isDiscount == true) oldPrice ?: 0.0 else price ?: 0.0,
             brand = brand,
             itemId = itemId,
             stock = stock ?: 0,
@@ -65,7 +65,10 @@ fun ProspectusProduct.toProduct(): Product {
             priceUnitLabel = pricePerUnitLabel,
             privateData = null,
             universeId = universeId,
-            shelveId = null
+            shelveId = null,
+            addToCartRules = addToCartRules,
+            description = this.fullDescription,
+            strikethroughPrice = if (advantage?.isDiscount == true) null else oldPrice
     )
 }
 

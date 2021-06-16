@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -35,6 +36,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -70,7 +72,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails: ProductDetails? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock())
+    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = openedFrom)
 
 
     /* ****************************************
@@ -219,7 +221,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null)
         viewModel.initViewModel()
 
         //Then
@@ -230,7 +232,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(),stoFormat = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null)
         viewModel.initViewModel()
 
         //Then
@@ -266,6 +268,19 @@ class ProductDetailsViewModelTest {
         //then
         assertThat(viewModelTest1.productInfoUnavailableType).isNull()
     }
+
+    @Test
+    fun should_not_update_price_when_opened_form_prospectus() {
+        //given
+        val viewModelTest =viewModel(productDetails = null, openedFrom = FROM_PROSPECTUS)
+
+        given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0,stock = 10))))
+        viewModelTest.initViewModel()
+        //then
+         Truth.assertThat(viewModelTest.price.get()).isEqualTo("EUR7.43")
+    }
+
+
 
     /* ****************************************
      * Helpers

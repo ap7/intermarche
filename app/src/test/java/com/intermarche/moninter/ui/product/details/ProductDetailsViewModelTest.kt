@@ -36,7 +36,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -272,15 +271,13 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_not_update_price_when_opened_form_prospectus() {
         //given
-        val viewModelTest =viewModel(productDetails = null, openedFrom = FROM_PROSPECTUS)
+        val viewModelTest = viewModel(productDetails = null, openedFrom = FROM_PROSPECTUS)
 
-        given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0,stock = 10))))
+        given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0, stock = 10))))
         viewModelTest.initViewModel()
         //then
-         Truth.assertThat(viewModelTest.price.get()).isEqualTo("EUR7.43")
+        Truth.assertThat(viewModelTest.price.get().toString()).isEqualTo("EUR7.43")
     }
-
-
 
     /* ****************************************
      * Helpers

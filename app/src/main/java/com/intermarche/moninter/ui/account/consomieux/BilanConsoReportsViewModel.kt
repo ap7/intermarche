@@ -119,11 +119,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     ordersByScore = mapOrdersScore
                     ordersSorted.postValue(ordersByScore)
                     prepareDetailList()
-                    if (scorePerso.get()) {
-                        trackingScreen.value = SCREEN_REPORTS_CUSTOM
-                    } else {
-                        trackingScreen.value = SCREEN_REPORTS_STANDART
-                    }
                     backgroundColorID.set(R.color.grey_init_background)
                 }
                 detailsLoaded.set(true)
@@ -153,7 +148,11 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     }
                 }
             }
-
+        }
+        if (scorePerso.get()) {
+            trackingScreen.value = SCREEN_REPORTS_CUSTOM
+        } else {
+            trackingScreen.value = SCREEN_REPORTS_STANDART
         }
     }
 

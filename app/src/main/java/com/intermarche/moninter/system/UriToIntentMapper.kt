@@ -197,7 +197,6 @@ class UriToIntentMapper(private val activity: BaseActivity,
                     it.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
                     it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
                     it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
-                    it.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
                     it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
                     it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso(emitter)
                     else -> emitter.onSuccess(splashScreenIntent)
@@ -230,10 +229,6 @@ class UriToIntentMapper(private val activity: BaseActivity,
             3 -> emitter.onSuccess(if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(activity, goToInnitFaq = pathSegment[2] == INNIT) else AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
             else -> emitter.onSuccess(AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
         }
-    }
-
-    private fun paymentValidation(uri: Uri, emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(PaymentValidationActivity.createIntent(activity, uri.getQueryParameter("token"),storedCheckoutData = onlinePreferences.getCheckoutData()))
     }
 
     private fun manageNotificationCenter(emitter: SingleEmitter<Intent>) {

@@ -85,7 +85,6 @@ class ProductInnitQualificationDetailsViewModel(labelsKeys: IntArray, private va
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .map {
-
                         innitLabels.clear()
                         innitLabels.addAll(it.filterNot { label -> label.description.isNullOrBlank() })
                     }

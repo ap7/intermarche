@@ -6,6 +6,7 @@ import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -13,7 +14,6 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import io.reactivex.Single
@@ -104,15 +104,15 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         override fun onNothingSelected(parent: AdapterView<*>?) {}
 
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, "")
-            dateChanged(position)
+            val newDate = BilanConsoDateSelected.values()[position]
+            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, parent?.context?.getString(newDate.wording)?.toSlugify() ?: "")
+            dateChanged(newDate)
         }
     }
 
-    private fun dateChanged(position: Int) {
-        val newDate = BilanConsoDateSelected.values()[position]
-        if (dateSelected != newDate) {
-            dateSelected = newDate
+    private fun dateChanged(date: BilanConsoDateSelected) {
+        if (dateSelected != date) {
+            dateSelected = date
             loadInfos()
         }
     }

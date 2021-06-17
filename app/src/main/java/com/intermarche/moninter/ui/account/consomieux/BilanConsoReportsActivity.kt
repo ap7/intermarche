@@ -87,7 +87,7 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             tagManager.tagScreenView(this, it)
         })
         viewModel.trackingInteraction.observe(this, Observer {
-            tagManager.tagEvent(this, getString(it.first), null)
+            tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
         })
         viewModel.tabsToDisplay.observe(this, Observer {
             bindings.navBarSectionsReports.removeAllTabs()

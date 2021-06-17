@@ -50,6 +50,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     val matchingGaugePercent = ObservableString("")
     val pictoGauge = ObservableInt(0)
     val subTextID = ObservableInt(0)
+    var backgroundColorID = ObservableInt(R.color.grey_init_background)
 
     fun onClickQuestionnaire() {
         trackingInteraction.value = Pair(if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill, "")
@@ -95,7 +96,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                 }
             }
             tabsToDisplay.value = tabsAvailable
-            tabsVisible.set(tabsAvailable.isNotEmpty())
+            tabsVisible.set(tabsAvailable.size > 1)
         }
     }
 
@@ -109,8 +110,10 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         currentReports?.let { safeReport ->
             disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
                 if (mapOrdersScore.isEmpty()) {
+                    tabChanged(ReportsNavigationTabs.SCORE)
                     emptyStateVisibility.set(true)
                     trackingScreen.value = SCREEN_REPORTS_EMPTY
+                    backgroundColorID.set(R.color.white)
                 } else {
                     emptyStateVisibility.set(false)
                     ordersByScore = mapOrdersScore
@@ -121,6 +124,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     } else {
                         trackingScreen.value = SCREEN_REPORTS_STANDART
                     }
+                    backgroundColorID.set(R.color.grey_init_background)
                 }
                 detailsLoaded.set(true)
             }, {

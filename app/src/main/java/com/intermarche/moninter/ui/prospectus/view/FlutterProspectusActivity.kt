@@ -8,6 +8,7 @@ import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
@@ -31,6 +32,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -88,6 +90,13 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         viewModel.onCartChanged.observe(this, Observer { listJson ->
             cartChannel.invokeMethod(CART_CHANGED_METHOD, listJson)
         })
+
+        viewModel.alertUserToConnect.observe(this, Observer {
+            if (it == true) {
+                displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
+
         val flutterFragment = supportFragmentManager
                 .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
 

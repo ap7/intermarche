@@ -47,7 +47,7 @@ class ProspectusViewModelTest {
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = shoppingCart, getProductDetailsInteractor = mock())
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = shoppingCart, getProductDetailsInteractor = mock(),remoteParamsUseCase = mock())
     }
 
     @Test

@@ -149,7 +149,8 @@ class HomeViewModelTest {
                                   remoteActionUseCase = mock(),
                                   remoteOrderStatusConfigUseCase = mock(),
                                   gasStationUseCase = mock(),
-                                  getDynamicUiUseCase = getDynamicUiUseCase)
+                                  getDynamicUiUseCase = getDynamicUiUseCase,
+                                  remoteParamsUseCase = mock())
     }
 
     @Test

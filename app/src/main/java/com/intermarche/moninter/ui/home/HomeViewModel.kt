@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
@@ -71,30 +72,31 @@ import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 
 class HomeViewModel(shoppingCart: ShoppingCart,
-        private val userProfile: UserProfile,
-        private val storesManager: UserStoresManager,
-        private val prospectusProviderUseCase: ProspectusProviderUseCase,
-        private val shopAnimationsRepository: ShopAnimationsRepository,
-        private val orderPlacedRepository: OrdersPlacedRepository,
-        private val loyaltyRepository: LoyaltyRepository,
-        private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-        private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-        private val getUserVoucherInteractor: GetUserVouchersInteractor,
-        userSession: UserSession,
-        private val syncAccountInteractor: SyncAccountInteractor,
-        private val androidResources: AndroidResources,
-        private val userLocalStoreRepository: UserLocalStoreRepository,
-        private val tgtgRepository: TGTGRepository,
-        val adsFactory: AdsFactory,
-        tagContext: TagContext,
-        val onlinePreferences: OnlinePreferences,
-        val remoteHomeRowRepo: RemoteHomeRowRepo,
-        val remoteAssetsRepo: RemoteAssetsRepo,
-        val remoteActionUseCase: RemoteActionUseCase,
-        val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
-        gasStationUseCase: GasStationUseCase,
-        getDynamicUiUseCase: GetDynamicUiUseCase
-    ): QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+                    private val userProfile: UserProfile,
+                    private val storesManager: UserStoresManager,
+                    private val prospectusProviderUseCase: ProspectusProviderUseCase,
+                    private val shopAnimationsRepository: ShopAnimationsRepository,
+                    private val orderPlacedRepository: OrdersPlacedRepository,
+                    private val loyaltyRepository: LoyaltyRepository,
+                    private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                    private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                    private val getUserVoucherInteractor: GetUserVouchersInteractor,
+                    userSession: UserSession,
+                    private val syncAccountInteractor: SyncAccountInteractor,
+                    private val androidResources: AndroidResources,
+                    private val userLocalStoreRepository: UserLocalStoreRepository,
+                    private val tgtgRepository: TGTGRepository,
+                    val adsFactory: AdsFactory,
+                    tagContext: TagContext,
+                    val onlinePreferences: OnlinePreferences,
+                    val remoteHomeRowRepo: RemoteHomeRowRepo,
+                    val remoteAssetsRepo: RemoteAssetsRepo,
+                    val remoteActionUseCase: RemoteActionUseCase,
+                    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
+                    gasStationUseCase: GasStationUseCase,
+                    getDynamicUiUseCase: GetDynamicUiUseCase,
+                    override val remoteParamsUseCase: RemoteParamsUseCase
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()

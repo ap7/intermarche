@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -28,20 +29,22 @@ import java.util.Locale
 import kotlin.math.max
 
 
-class SearchViewModelFactory (private val networkInfoStream: NetworkInfoStream,
-                              private val productSearchRepository: ProductSearchRepository,
-                              private val shoppingCart: ShoppingCart,
-                              private val storesManager: UserStoresManager,
-                              private val locale: Locale,
-                              private val  resources: AndroidResources,
-                              private val exceptionReporter: ExceptionReporter,
-                              private val  userSession: UserSession,
-                              private val  tagContext: TagContext,
-                              private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor){
-    fun supply():SearchViewModel{
-        return SearchViewModel(networkInfoStream,productSearchRepository,shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor,modeFilter = SEARCH)
+class SearchViewModelFactory(private val networkInfoStream: NetworkInfoStream,
+                             private val productSearchRepository: ProductSearchRepository,
+                             private val shoppingCart: ShoppingCart,
+                             private val storesManager: UserStoresManager,
+                             private val locale: Locale,
+                             private val resources: AndroidResources,
+                             private val exceptionReporter: ExceptionReporter,
+                             private val userSession: UserSession,
+                             private val tagContext: TagContext,
+                             private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+                             private val remoteParamsUseCase: RemoteParamsUseCase) {
+    fun supply(): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase)
     }
 }
+
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productSearchRepository: ProductSearchRepository,
                       override val shoppingCart: ShoppingCart,
@@ -52,20 +55,22 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       userSession: UserSession,
                       tagContext: TagContext,
                       private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                      modeFilter : Mode) : BaseViewModelProductList(productListRepository=productSearchRepository,
-                                                                    shoppingCart=shoppingCart,
-                                                                    storesManager=storesManager,
-                                                                    userSession=userSession,
-                                                                    tagContext= tagContext,
-                                                                    resources = resources,
-                                                                    adsFactory = null,
-                                                                    exceptionReporter = exceptionReporter,
-                                                                    locale = locale,
-                                                                    modeFilter = modeFilter) {
+                      override val remoteParamsUseCase: RemoteParamsUseCase,
+                      modeFilter: Mode) : BaseViewModelProductList(productListRepository = productSearchRepository,
+                                                                   shoppingCart = shoppingCart,
+                                                                   storesManager = storesManager,
+                                                                   userSession = userSession,
+                                                                   tagContext = tagContext,
+                                                                   resources = resources,
+                                                                   adsFactory = null,
+                                                                   exceptionReporter = exceptionReporter,
+                                                                   locale = locale,
+                                                                   modeFilter = modeFilter,
+                                                                   remoteParamsUseCase = remoteParamsUseCase) {
 
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
-        return  if (productList.lastPageIndex <= productList.totalPageCount) {
+        return if (productList.lastPageIndex <= productList.totalPageCount) {
             lastProductList.addPage(productList, exceptionReporter)
         } else {
             ProductList.EMPTY_PRODUCT_LIST
@@ -106,12 +111,9 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     }
 
 
-
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
     fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? = shoppingCart[idPdrouct, offerId]
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
-
-
 
 
     fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)

@@ -101,6 +101,7 @@ import com.intermarche.moninter.data.network.product.search.NetworkProductSearch
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
+import com.intermarche.moninter.data.network.remoteParams.RemoteParamsRepositoryImp
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteBannersRepositoryImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteOnboardingTemplatesImpl
@@ -169,6 +170,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
@@ -239,14 +241,14 @@ class DataModule {
     ): SyncAccountService {
 
         return NetworkSyncAccountService(
-            accountService = accountService,
-            onlinePreferences = onlinePreferences,
-            gson = gson,
-            authStateManager = authStateManager,
-            cartSyncer = cartSyncer,
-            userCacheService = userCacheService,
-            userSession = userSession,
-            batchTagSender = batchTagSender)
+                accountService = accountService,
+                onlinePreferences = onlinePreferences,
+                gson = gson,
+                authStateManager = authStateManager,
+                cartSyncer = cartSyncer,
+                userCacheService = userCacheService,
+                userSession = userSession,
+                batchTagSender = batchTagSender)
     }
 
     @Provides
@@ -676,17 +678,17 @@ class DataModule {
     @Singleton
     @Provides
     fun provideTagContext(
-        productCategoryRepository: ProductCategoryRepository,
-        shoppingCartRepository: ShoppingCartRepository,
-        dataLayerRepository: DataLayerRepository,
-        onlinePreferences: OnlinePreferences,
-        batchTagSender: BatchTagSender) =
+            productCategoryRepository: ProductCategoryRepository,
+            shoppingCartRepository: ShoppingCartRepository,
+            dataLayerRepository: DataLayerRepository,
+            onlinePreferences: OnlinePreferences,
+            batchTagSender: BatchTagSender) =
             TagContext(
-                productCategoryRepository = productCategoryRepository,
-                shoppingCartRepository = shoppingCartRepository,
-                dataLayerRepository = dataLayerRepository,
-                onlinePreferences = onlinePreferences,
-                batchTagSender = batchTagSender)
+                    productCategoryRepository = productCategoryRepository,
+                    shoppingCartRepository = shoppingCartRepository,
+                    dataLayerRepository = dataLayerRepository,
+                    onlinePreferences = onlinePreferences,
+                    batchTagSender = batchTagSender)
 
     @Singleton
     @Provides
@@ -878,8 +880,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideRemoteBannersRepository(
-        remoteConfigContract: RemoteConfigContract,
-        gson: Gson): RemoteBannersRepository {
+            remoteConfigContract: RemoteConfigContract,
+            gson: Gson): RemoteBannersRepository {
         return RemoteBannersRepositoryImpl(remoteConfigContract, gson)
     }
 
@@ -967,5 +969,11 @@ class DataModule {
     @Singleton
     fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract): RemoteOnboardingTemplatesRepo {
         return RemoteOnboardingTemplatesImpl(remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
+        return RemoteParamsRepositoryImp(remoteConfigContract)
     }
 }

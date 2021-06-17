@@ -71,7 +71,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = openedFrom)
+    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = openedFrom, remoteParamsUseCase = mock())
 
 
     /* ****************************************
@@ -220,7 +220,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null, remoteParamsUseCase = mock())
         viewModel.initViewModel()
 
         //Then
@@ -231,7 +231,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = null, remoteParamsUseCase = mock())
         viewModel.initViewModel()
 
         //Then

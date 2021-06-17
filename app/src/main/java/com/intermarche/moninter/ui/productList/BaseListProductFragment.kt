@@ -8,9 +8,11 @@ import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -33,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
@@ -101,6 +104,14 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     }
 
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        viewModel.alertUserToConnect.observe(viewLifecycleOwner, Observer {
+            if (it == true) {
+                activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
+    }
 
     private fun setupBanner() {
         disposables += viewModel.loadLuckyCartBanner(getIdLuckyCart())

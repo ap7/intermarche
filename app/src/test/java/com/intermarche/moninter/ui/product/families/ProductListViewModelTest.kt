@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
@@ -56,6 +57,7 @@ class ProductListViewModelTest {
     private val exceptionReporter: ExceptionReporter = mock()
     private val storesManager: UserStoresManager = mock()
     private val adsFactory: AdsFactory = mock()
+    private val remoteParamsUseCase: RemoteParamsUseCase = mock()
 
     @Before
     fun before() {
@@ -66,7 +68,7 @@ class ProductListViewModelTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter,tagContext = mock(), adsFactory = adsFactory,modeFilter = CATEGORY)
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter, tagContext = mock(), adsFactory = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 
     @Test
@@ -178,7 +180,7 @@ class ProductListViewModelTest {
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
-
+        given(remoteParamsUseCase.getRemoteAddToCartCountToAlert()).willReturn(Single.just(2) )
         // When
         viewModel.updateItemQuantity(product, 2)
 

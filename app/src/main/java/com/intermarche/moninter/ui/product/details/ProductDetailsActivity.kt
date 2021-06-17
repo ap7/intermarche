@@ -10,9 +10,11 @@ import android.view.View
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -31,6 +33,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -169,6 +172,11 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
+        viewModel.alertUserToConnect.observe(this, Observer {
+            if (it == true) {
+                displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
     }
 
 

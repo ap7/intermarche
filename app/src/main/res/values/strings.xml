@@ -2276,5 +2276,7 @@
     <string name="packages_message_text">Nos vendeurs partenaires gèrent directement la livraison de leurs produits. Sélectionnez votre mode de livraison pour chaque panier partenaire pour terminer votre commande.</string>
     <string name="mention_prospectus_product">Retrouvez cette offre en magasin</string>
 
+    <string name="alert_to_connect_add_to_cart">Vous êtes actuellement déconnecté, pensez à vous connecter pour bénéficier de la sauvegarde de votre panier.</string>
+
 </resources>
 

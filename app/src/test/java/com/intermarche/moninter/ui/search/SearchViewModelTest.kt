@@ -89,7 +89,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(),modeFilter = SEARCH)
+                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(),modeFilter = SEARCH,remoteParamsUseCase = mock())
         FeatureFlippingLocal.init(mockPreferences)
     }
 

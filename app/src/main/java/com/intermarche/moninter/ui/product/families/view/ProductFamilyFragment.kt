@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -11,6 +12,7 @@ import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import javax.inject.Inject
@@ -57,21 +59,18 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
     }
 
 
-
-
-    override fun getIdLuckyCart(): String =shelf.id.toString()
+    override fun getIdLuckyCart(): String = shelf.id.toString()
 
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+
         try {
             activity?.let {
                 val sharedViewModel = ViewModelProviders.of(it).get(ButterflyViewModel::class.java)
                 sharedViewModel.stoFormat.observe(it, Observer { butterFlyModel ->
                     productListViewManager.addCriteoButterFly(butterFlyModel)
                 })
-
-
             }
 
         } catch (e: Exception) {
@@ -87,7 +86,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         injector.appComponent().inject(this)
     }
 
-    override fun shouldAddLuckyCart()=true
+    override fun shouldAddLuckyCart() = true
 
     override fun setCategory() {
         viewModel.setCategory(family.id)

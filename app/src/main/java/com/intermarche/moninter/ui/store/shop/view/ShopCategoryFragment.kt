@@ -58,7 +58,6 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         requiredArguments {
             parentShopId = getString(ARG_SHOP)!!
             parentCategoryId = getString(ARG_CATEGORY)!!

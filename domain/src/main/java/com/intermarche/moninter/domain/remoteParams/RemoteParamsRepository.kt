@@ -1,0 +1,8 @@
+package com.intermarche.moninter.domain.remoteParams
+
+ import io.reactivex.Single
+ import org.json.JSONObject
+
+interface RemoteParamsRepository {
+    fun getRemoteParams(): Single<JSONObject>
+}

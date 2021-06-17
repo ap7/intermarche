@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
@@ -57,7 +58,8 @@ class ProspectusViewModel(val title: String,
                           val productsViewModel: ProspectusProductListViewModel,
                           shoppingCart: ShoppingCart,
                           userSession: UserSession,
-                          tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+                          tagContext: TagContext,
+                          override val remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
 
     /* *********************************************
      * Exposed pagination
@@ -372,7 +374,8 @@ class ProspectusViewModelFactory(private val prospectusProviderUseCase: Prospect
                                  val getProductDetailsInteractor: GetProductDetailsInteractor,
                                  private val shoppingCart: ShoppingCart,
                                  private val userSession: UserSession,
-                                 private val tagContext: TagContext) {
+                                 private val tagContext: TagContext,
+                                 private val remoteParamsUseCase: RemoteParamsUseCase) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
                                                                                  title = prospectusTitle,
                                                                                  prospectusProviderUseCase = prospectusProviderUseCase,
@@ -381,7 +384,8 @@ class ProspectusViewModelFactory(private val prospectusProviderUseCase: Prospect
                                                                                  productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager),
                                                                                  shoppingCart = shoppingCart,
                                                                                  userSession = userSession,
-                                                                                 tagContext = tagContext)
+                                                                                 tagContext = tagContext,
+                                                                                 remoteParamsUseCase = remoteParamsUseCase)
 }
 
 

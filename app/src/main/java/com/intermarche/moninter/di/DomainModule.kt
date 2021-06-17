@@ -84,6 +84,8 @@ import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
@@ -635,4 +637,10 @@ class DomainModule {
         syncAccountInteractor,
         loyaltyRepository
     )
+
+    @Provides
+    @Singleton
+    fun provideRemoteParamsUseCase(remoteParamsRepository: RemoteParamsRepository):RemoteParamsUseCase{
+        return RemoteParamsUseCase(remoteParamsRepository)
+    }
 }

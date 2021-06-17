@@ -52,19 +52,31 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
-        app:layout_constraintBottom_toTopOf="@+id/search_result_product_origin"
-        app:layout_constraintStart_toStartOf="@+id/order_product_image"
+        app:layout_constraintBottom_toBottomOf="@id/order_product_image"
+        app:layout_constraintStart_toStartOf="@id/order_product_image"
         tools:text="6x50cl"/>
 
-    <!-- Product origin -->
-    <TextView
-        android:id="@+id/search_result_product_origin"
-        style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin.cartCellOriginStyle"
-        app:layout_constraintBottom_toBottomOf="@id/order_product_image"
+    <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductCategory"
+        android:id="@+id/search_result_product_category"
+        android:layout_height="wrap_content"
+        android:layout_width="@dimen/value_0dp"
+        android:text="@{model.getProductCategory(context)}"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@id/order_product_image"
         app:layout_constraintStart_toStartOf="@id/order_product_image"
-        app:layout_constraintTop_toBottomOf="@id/space"
-        tools:text="Origine : UNION EUROPEENNE"/>
+        app:layout_constraintTop_toBottomOf="@+id/order_product_image"
+        tools:text="Cat. 2" />
+
+    <!-- Product origin -->
+    <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+        android:id="@+id/search_result_product_origin"
+        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:text="@{model.origin}"
+        app:layout_constraintStart_toStartOf="@+id/order_product_conditioning"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/order_product_conditioning"
+        tools:text="FRANCE" />
 
     <!-- Description -->
     <TextView
@@ -92,7 +104,7 @@
     <include android:id="@+id/order_product_benefit"
              style="@style/AppTheme.Benefit"
              layout="@layout/benefit_view"
-             app:layout_constraintBottom_toBottomOf="@+id/search_result_product_origin"
+             app:layout_constraintBottom_toBottomOf="@+id/order_product_quantity"
              app:layout_constraintStart_toStartOf="@+id/order_product_description"/>
 
     <!-- Price -->
@@ -130,8 +142,10 @@
     <TextView
         android:id="@+id/order_product_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
-        app:layout_constraintBottom_toBottomOf="@+id/search_result_product_origin"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="1"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_product_origin"
         tools:text="10"/>
 
     <TextView

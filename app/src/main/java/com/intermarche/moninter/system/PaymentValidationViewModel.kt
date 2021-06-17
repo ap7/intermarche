@@ -1,5 +1,6 @@
 package com.intermarche.moninter.system
 
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
@@ -20,6 +21,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
     companion object {
         const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refused"
         const val ERROR_ACTION_DROP = "error-action-drop"
+        const val PAYLINE_DEEPLINK_ERROR_ACTION = "PAYLINE_DEEPLINK_ERROR_ACTION"
         const val ERROR_TIMEOUT = "ERROR_TIMEOUT"
         const val ERROR_INVALID_SNAPSHOT = "ERROR_INVALID_SNAPSHOT"
         const val ERROR_MEAN_OF_PAYMENT = "ERROR_MEAN_OF_PAYMENT"
@@ -32,13 +34,16 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
 
     val resultObserver: MutableLiveData<String> = MutableLiveData()
 
+    val isLoading = ObservableBoolean(false)
 
     fun validatePayment(token: String) {
+        isLoading.set(true)
         disposable += getOrderValidationUseCase.validateOrder(token)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                resultObserver.postValue(ORDER_SUCCESS)
+                               isLoading.set(false)
                            }, {
                                when (it) {
 
@@ -66,6 +71,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
                                        resultObserver.postValue(ERROR_ACTION_DROP)
                                    }
                                }
+                               isLoading.set(false)
                            })
     }
 

@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+
 import android.app.Activity
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -11,23 +11,24 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
+import com.intermarche.moninter.system.CART_PATH
+import com.intermarche.moninter.databinding.PelWebviewActivityBinding
 import com.intermarche.moninter.system.PAYMENT_VALIDATION
 import com.intermarche.moninter.system.PaymentValidationViewModel
 import com.intermarche.moninter.system.PaymentValidationViewModelFactory
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity, needReWording = false) {
+class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, needReWording = false) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
@@ -38,7 +39,7 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
         }
     }
 
-    private val webView by bindView<WebView>(R.id.payment_webview)
+    private val bindings by bind<PelWebviewActivityBinding>(R.id.pel_webview_activity)
     @Inject lateinit var paymentValidationViewModelFactory: PaymentValidationViewModelFactory
     val paymentValidationViewModel: PaymentValidationViewModel by viewModels { paymentValidationViewModelFactory }
 
@@ -55,6 +56,9 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
             handleRedirection(redirectionKey)
         })
 
+        bindings.model = paymentValidationViewModel
+        bindings.lifecycleOwner = this
+        val webView = bindings.paymentWebview
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
 
@@ -72,20 +76,27 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
 
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 if (url.scheme == BuildConfig.APP_SCHEME
-                    && url.host == BuildConfig.APP_HOST
-                    && url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true) {
-                    val token = url.getQueryParameter("token")
-                    token?.let {
-                        paymentValidationViewModel.validatePayment(it)
-                    }?: run {
-                        handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
-                        return false
+                    && url.host == BuildConfig.APP_HOST) {
+                    when {
+                        url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true -> {
+                            val token = url.getQueryParameter("token")
+                            token?.let {
+                                paymentValidationViewModel.validatePayment(it)
+                            }?: run {
+                                handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
+                            }
+                        }
+                        url.encodedPath?.matches(CART_PATH.toRegex()) == true -> {
+                            handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
+                        }
+                        else -> {
+                            handleRedirection(PaymentValidationViewModel.PAYLINE_DEEPLINK_ERROR_ACTION)
+                        }
                     }
-
+                    return true
                 } else {
                     return false
                 }
-                return true
             }
         }
         webView.loadUrl(url)
@@ -99,8 +110,8 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
             })
 
             PaymentValidationViewModel.ERROR_TIMEOUT -> {
-                tagManager.tagEvent(this, getString(string.interaction_mkp_payment_state), getString(
-                    string.interaction_timeout))
+                tagManager.tagEvent(this, getString(R.string.interaction_mkp_payment_state), getString(
+                    R.string.interaction_timeout))
                 goTo(HomeActivity.createIntent(this).apply {
                     action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
                 })
@@ -108,6 +119,10 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activit
 
             PaymentValidationViewModel.ERROR_INVALID_SNAPSHOT -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION
+            })
+
+            PaymentValidationViewModel.PAYLINE_DEEPLINK_ERROR_ACTION -> goTo(PaymentActivity.createIntent(this).apply {
+                action = PaymentActivity.PAYLINE_DEEPLINK_ERROR_ACTION
             })
 
             PaymentValidationViewModel.ERROR_MEAN_OF_PAYMENT -> goTo(PaymentActivity.createIntent(this).apply {

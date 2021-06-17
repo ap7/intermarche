@@ -11703,7 +11703,7 @@
           },
           {
             "key": "event_action",
-            "value": "clic renseigner mes preferences"
+            "value": "clic completer mes preferences"
           },
           {
             "key": "event_label",
@@ -11727,7 +11727,7 @@
           },
           {
             "key": "event_action",
-            "value": "clic completer mes preferences"
+            "value": "clic modifier mes preferences"
           },
           {
             "key": "event_label",

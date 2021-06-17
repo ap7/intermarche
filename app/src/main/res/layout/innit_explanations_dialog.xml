@@ -44,33 +44,7 @@
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
 					app:layout_constraintTop_toBottomOf="@+id/innit_bilan_title"
-					tools:text="@string/score_innit_standard_know_more_desc_3"
-					tools:visibility="visible" />
-
-				<TextView
-					android:id="@+id/innit_bilan_2_title"
-					style="@style/AppTheme.TextAppearance.Title.H3"
-					visible="@{model.bilanConso}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginTop="@dimen/value_24dp"
-					android:text="@string/score_innit_explanation_bilan_2_title"
-					app:layout_constraintLeft_toLeftOf="parent"
-					app:layout_constraintRight_toRightOf="parent"
-					app:layout_constraintTop_toBottomOf="@id/innit_bilan_desc"
-					tools:visibility="visible" />
-
-				<TextView
-					android:id="@+id/innit_bilan_2_desc"
-					style="@style/AppTheme.TextAppearance"
-					visible="@{model.bilanConso}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:text="@string/score_innit_explanation_bilan_2_message"
-					app:layout_constraintLeft_toLeftOf="parent"
-					app:layout_constraintRight_toRightOf="parent"
-					app:layout_constraintTop_toBottomOf="@+id/innit_bilan_2_title"
+					tools:text="@string/score_innit_explanation_bilan_message"
 					tools:visibility="visible" />
 
 				<LinearLayout android:id="@+id/containerInnitScores"
@@ -160,7 +134,7 @@
                     android:text="@string/score_innit_know_more_title_1"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/innit_bilan_2_desc" />
+                    app:layout_constraintTop_toBottomOf="@id/innit_bilan_desc" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

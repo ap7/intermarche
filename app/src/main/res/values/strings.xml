@@ -1906,9 +1906,7 @@
 
 	<string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
 	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
-	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.​</string>
-	<string name="score_innit_explanation_bilan_2_title">Bon à savoir :</string>
-	<string name="score_innit_explanation_bilan_2_message">Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
+	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.\n\nBon à savoir : Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
 	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
 	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>

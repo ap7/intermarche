@@ -80,7 +80,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
-            account == null -> manageNoAccount(forceLoad)
+            account == null -> manageNoAccount(forceLoad = forceLoad || updateStoreInfo)
             accountStoreId == null -> {
                 manageNoStoreAccount()
             }

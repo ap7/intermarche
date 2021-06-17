@@ -204,6 +204,11 @@
       "id": "savings_last_year",
       "name": "Economies Année - 1",
       "isEnabled": false
+    },
+    {
+      "id": "bilan_conso_details_sections",
+      "name": "Bilan Conso - Détails conso Sections",
+      "isEnabled": true
     }
   ]
 }

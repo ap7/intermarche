@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.getReportType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import timber.log.Timber
@@ -96,7 +97,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                 }
             }
             tabsToDisplay.value = tabsAvailable
-            tabsVisible.set(tabsAvailable.size > 1)
+            tabsVisible.set(tabsAvailable.size > 1 && FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled())
         }
     }
 

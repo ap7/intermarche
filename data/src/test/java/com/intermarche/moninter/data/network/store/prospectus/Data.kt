@@ -1,7 +1,10 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
+import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
+import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -154,7 +157,11 @@ class Data {
                     mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
                     prosperctusPageId = 200,
                     publicId = 39,
-                    slug = "39-saumon-frais-bio-sous-emballage-plastique"
+                    slug = "39-saumon-frais-bio-sous-emballage-plastique",
+                    type = ProductTypeJson(code = "PU", value = "PU"),
+                    maxAmount = 10,
+                    minWeight = 0,
+                    pviIncrement = 1
             )
         }
         val prospectusProduct1FFON by lazy {
@@ -163,6 +170,7 @@ class Data {
                     label = "Saumon Labeyrie",
                     brand = "Labeyrie",
                     price = 12.5,
+                    maxAmount = 10,
                     priceLegacy = null,
                     strikethroughPrice = 13.5,
                     strikethroughPriceLegacy = null,
@@ -179,7 +187,11 @@ class Data {
                     mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
                     prosperctusPageId = 200,
                     publicId = 39,
-                    slug = "39-saumon-frais-bio-sous-emballage-plastique"
+                    slug = "39-saumon-frais-bio-sous-emballage-plastique",
+                    type = ProductTypeJson(code = "PU", value = "PU"),
+                    minWeight = 1,
+                    pviIncrement=1,
+                    unitSalesPriceType = UnitSalesPriceTypeJson(value = "Kg")
             )
         }
     }
@@ -236,7 +248,12 @@ class Data {
                 thumbnailUrl = "http://thumb.url",
                 zoomImageUrl = "http://zoom.url",
                 advantage = CurrentlyBenefit(4, startDate = null, expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime()),
-                mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."
+                mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
+                type = PU,
+                pricePerUnitLabel = "Kg",
+                firstQuantityIncrement = 1,
+                maxQuantityIncrementCount = 10,
+                quantityIncrement = 1
         )
 
 

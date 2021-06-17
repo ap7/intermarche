@@ -62,18 +62,6 @@ class ManageAuthUseCaseTest {
         res.assertComplete()
     }
 
-    @Test
-    fun should_getEndSession_from_stateManager() {
-        // Given
-        val endSessionUrl = "https://endsession.url"
-        given(authStateManager.getEndSessionUrl()).willReturn(endSessionUrl)
-
-        // When
-        val res = useCase.getEndSessionUrl()
-
-        // Then
-        assertEquals(endSessionUrl, res)
-    }
 
     @Test
     fun should_update_config_fetch_and_save() {
@@ -88,44 +76,5 @@ class ManageAuthUseCaseTest {
         // Then
         verify(authStateManager).updateServiceConfig(eq(config))
         res.assertComplete()
-    }
-
-    @Test
-    fun should_ask_for_signout_when_not_authorized_and_have_account() {
-        // Given
-        given(authStateManager.isAuthorized()).willReturn(Observable.just(false))
-        given(onlinePreferences.containsAccount()).willReturn(true)
-
-        // When
-        val res = useCase.shouldSignout().test()
-
-        // Then
-        res.assertValueCount(1)
-        res.assertValue(Unit)
-    }
-
-    @Test
-    fun should_dispatch_once_ask_for_signout() {
-        // Given
-        val isAuthorizedObservable = BehaviorSubject.createDefault(true)
-        given(authStateManager.isAuthorized()).willReturn(isAuthorizedObservable)
-        given(onlinePreferences.containsAccount()).willReturn(true)
-
-        // When
-        val res = useCase.shouldSignout().test()
-
-        isAuthorizedObservable.onNext(true)
-
-        // Then
-        res.assertValueCount(0)
-
-
-        // When
-        isAuthorizedObservable.onNext(false)
-        isAuthorizedObservable.onNext(false)
-
-        // Then
-        res.assertValueCount(1)
-        res.assertValue(Unit)
     }
 }

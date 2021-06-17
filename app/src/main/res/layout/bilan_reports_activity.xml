@@ -28,6 +28,7 @@
 
 		<androidx.core.widget.NestedScrollView
 			visible="@{model.detailsLoaded}"
+			android:fillViewport="true"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -154,7 +155,7 @@
 						android:id="@+id/gauge"
 						layout="@layout/bilan_gauge_view"
 						android:layout_width="wrap_content"
-						android:layout_height="@dimen/value_200dp"
+						android:layout_height="@dimen/value_240dp"
 						android:background="@color/red_init_explanation"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintStart_toStartOf="parent"

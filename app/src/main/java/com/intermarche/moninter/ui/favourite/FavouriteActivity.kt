@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.favourite
 import android.app.Activity
 import android.os.Bundle
 import androidx.lifecycle.Observer
-import androidx.recyclerview.widget.ItemTouchHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
@@ -19,12 +18,10 @@ import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -57,7 +54,9 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
                 LaunchFavouriteListsActivity -> goTo(FavouriteShoppingListsActivity.createIntent(this))
                 LaunchFavouriteProductsActivity -> goTo(FavouriteProductsActivity.createIntent(this))
                 OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
-                OnSignInClick -> launchSignInFragment()
+                OnSignInClick -> {
+                    checkLocalCartAndSignIn()
+                }
                 OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
                 LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
             }

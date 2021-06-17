@@ -28,6 +28,7 @@ import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
+import java.util.concurrent.TimeUnit
 
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInteractionListener {
     val disposables: CompositeDisposable = CompositeDisposable()
@@ -79,6 +80,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
                     // We disable the scan while the bottomsheet is fully expanded
                     allowScanning
                 }
+                .debounce(500, TimeUnit.MILLISECONDS)
                 .flatMapSingle { barCode ->
                     runOnUiThread {
                         notifyDetection()

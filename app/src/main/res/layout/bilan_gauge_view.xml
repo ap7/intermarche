@@ -15,7 +15,7 @@
 		android:id="@+id/container_gauge"
 		visible="@{!model.pieChartVisible}"
 		android:layout_width="match_parent"
-		android:layout_height="@dimen/value_200dp">
+		android:layout_height="@dimen/value_240dp">
 
 		<androidx.cardview.widget.CardView
 			android:id="@+id/gauge_other"
@@ -83,6 +83,7 @@
 			android:layout_width="30dp"
 			android:layout_height="30dp"
 			android:layout_marginHorizontal="@dimen/value_16dp"
+			android:visibility="gone"
 			android:layout_marginVertical="@dimen/value_4dp"
 			android:onClick="@{()->model.onClickCenterPie()}"
 			android:src="@drawable/ic_question"

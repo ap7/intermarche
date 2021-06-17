@@ -8,46 +8,38 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.batch.android.Batch
 import com.dynatrace.android.agent.Dynatrace
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdPartner
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
-import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.account.SignOutInfos
+import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.Completable
+import com.intermarche.moninter.system.event.EmptyLiveEvent
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val manageAuthUseCase: ManageAuthUseCase, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, val localPreferences: LocalPreferences, private var showLogoutTabListener: (() -> Unit)? = null) : ViewModel(), LifecycleObserver {
-    val endSessionUrl
-        get() = manageAuthUseCase.getEndSessionUrl()
+open class SignOutViewModel(
+    private val signOutUseCase: SignOutUseCase,
+    val authConfig: AppAuthConfiguration,
+    private val adsFactory: AdsFactory,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext
+    ): ViewModel(), LifecycleObserver {
+    protected val compositeDisposable = CompositeDisposable()
 
-    fun signOutObsevable(): Completable {
-        return Completable.fromCallable { userSession.signOut() }.doFinally {
-            syncAccountInteractor.reinitCache()
-            Batch.User.editor().setIdentifier(null).save()
-            Batch.User.editor().removeAttribute(BatchTagSender.BATCH_RCU_ID).save()
-            adsFactory.clear(AdPartner.LUCKY_CART)
-            localPreferences.removeLsUpdateRequest()
-        }
-    }
+    val endSessionUrl get() = signOutUseCase.getEndSessionUrl()
 
-    val compositeDisposable = CompositeDisposable()
+    val actionShowLogoutTab = EmptyLiveEvent()
 
     @OnLifecycleEvent(ON_RESUME)
     fun setNeedReloggingObservable() {
-        compositeDisposable += manageAuthUseCase.shouldSignout()
+        compositeDisposable += signOutUseCase.shouldSignOut()
             .subscribe({
-                val rcId = onlinePreferences.getAuthProfile()?.accountId
                 doSignOut()
-                //Set Dynatrace user id
-                Dynatrace.identifyUser(rcId)
             }, {
                 Timber.e(it)
             })
@@ -55,15 +47,18 @@ open class SignOutViewModel(private val manageAuthUseCase: ManageAuthUseCase, pr
 
 
     @SuppressLint("CheckResult")
-    private fun doSignOut() {
-        signOutObsevable().subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               showLogoutTabListener?.invoke()
-                           }, { error ->
-                               showLogoutTabListener?.invoke()
-                               Timber.w(error)
-                           })
+    fun doSignOut() {
+        compositeDisposable += signOutUseCase.doSignOut()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                signOutTagsAndAds(it)
+                actionShowLogoutTab.pushEvent()
+            }, { error ->
+                signOutTagsAndAds(SignOutInfos())
+                actionShowLogoutTab.pushEvent()
+                Timber.w(error)
+            })
     }
 
     @OnLifecycleEvent(ON_PAUSE)
@@ -71,15 +66,26 @@ open class SignOutViewModel(private val manageAuthUseCase: ManageAuthUseCase, pr
         compositeDisposable.clear()
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        showLogoutTabListener = null
+    // Private
+    private fun  signOutTagsAndAds(signOutInfos: SignOutInfos) {
+        Dynatrace.identifyUser(signOutInfos.rcId)
+        adsFactory.clear(AdPartner.LUCKY_CART)
+        tagManager.resetUsabillaCustomVariables()
+        tagManager.removeStickersBalances(signOutInfos.stickersBalances)
+        Batch.User.editor()
+            .setIdentifier(null)
+            .removeAttribute(BatchTagSender.BATCH_RC_ID)
+            .save()
+        tagContext.getDataLayer()
     }
-
-
 }
 
-class SignOutViewModelFactory(private val manageAuthUseCase: ManageAuthUseCase, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, val localPreferences: LocalPreferences) {
-    fun supply(showLogoutTabListener: (() -> Unit)?): SignOutViewModel = SignOutViewModel(manageAuthUseCase, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, showLogoutTabListener = showLogoutTabListener)
+class SignOutViewModelFactory(
+    private val signOutUseCase: SignOutUseCase,
+    private val authConfig: AppAuthConfiguration,
+    private val adsFactory: AdsFactory,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext) {
+    fun supply(): SignOutViewModel = SignOutViewModel(signOutUseCase = signOutUseCase, authConfig = authConfig, adsFactory = adsFactory, tagManager = tagManager, tagContext = tagContext)
 }
 

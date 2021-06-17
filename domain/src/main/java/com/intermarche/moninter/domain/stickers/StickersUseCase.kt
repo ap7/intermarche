@@ -16,6 +16,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
+import org.threeten.bp.LocalDate
 
 private const val MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE = "fullinvesti_instructions_pilote"
 
@@ -117,6 +118,15 @@ class StickersUseCase(
         return isPilotPdv().flatMap {
             if (it) {
                 remoteBannersRepository.getBannerById(FID_STICKERS)
+                .map { banner ->
+                    val today = LocalDate.now()
+                    if ((banner.startDate == null || banner.startDate <= today)
+                      && (banner.endDate == null || banner.endDate >= today)) {
+                        banner
+                    } else {
+                        throw NoDataAvailableException()
+                    }
+                }
             } else {
                 throw NoDataAvailableException()
             }

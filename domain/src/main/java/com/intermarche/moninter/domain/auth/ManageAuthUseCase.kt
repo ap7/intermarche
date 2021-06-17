@@ -37,14 +37,4 @@ class ManageAuthUseCase(
         return syncAccountService.syncUserInfo()
             .doOnComplete { cartSyncer.notifyChange() }
     }
-
-    fun getEndSessionUrl(): String? {
-        return authStateManager.getEndSessionUrl()
-    }
-
-    fun shouldSignout(): Observable<Unit> {
-        return authStateManager.isAuthorized()
-                .distinctUntilChanged()
-                .filter { !it && onlinePreferences.containsAccount() }.map { Unit }
-    }
 }

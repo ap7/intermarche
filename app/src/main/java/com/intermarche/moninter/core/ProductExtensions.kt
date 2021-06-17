@@ -57,12 +57,14 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCur
     }
 }
 
-fun decoratePriceMkp(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources, hasDiscount:Boolean): Spannable {
+fun decoratePriceMkp(price: Double, locale: Locale, currency: Currency = defaultCurrency, resources: AndroidResources, hasDiscount: Boolean): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
             setSpan(RelativeSizeSpan(resources.getFloat(R.dimen.price_proportion)), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-            if (hasDiscount) { withColor(resources.getColor(R.color.intermarche_red)) }
+            if (hasDiscount) {
+                withColor(resources.getColor(R.color.intermarche_red))
+            }
         }
     }
 }
@@ -93,7 +95,7 @@ fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = 
 fun Product.toPricePerUnitLabel(locale: Locale): String? {
     return pricePerUnit?.let { price ->
         priceUnitLabel?.let { label ->
-            "${PriceFormatter.format(locale=locale,price=price,currency = null)} $label"
+            "${PriceFormatter.format(locale = locale, price = price, currency = null)} $label"
         }
     }
 }
@@ -110,12 +112,19 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
     }
 }
 
-fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int,inCart:Boolean=false): Spannable? = discount?.let {
-    val initialPrice = computeInitialPrice(quantity,inCart)
-    if (initialPrice == 0.0) {
-        return@let null
+
+fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int, inCart: Boolean = false): Spannable? {
+    if (discount != null) {
+        val initialPrice = computeInitialPrice(quantity, inCart)
+        if (initialPrice == 0.0) {
+            return null
+        }
+        return PriceFormatter.format(locale, currency, initialPrice).toSpannable().withStrikethrough()
+    } else {
+        return strikethroughPrice?.let {
+            PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
+        }
     }
-    PriceFormatter.format(locale, currency, initialPrice).toSpannable().withStrikethrough()
 }
 
 fun Product.importantPictos(): List<Product.Pictogram> =

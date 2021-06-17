@@ -142,5 +142,7 @@
 	<string name="interaction_details_conso_pref_fill">interaction_details_conso_pref_fill</string>
 	<string name="interaction_details_conso_pref_modify">interaction_details_conso_pref_modify</string>
 	<string name="interaction_details_conso_shop">interaction_details_conso_shop</string>
+	<string name="interaction_details_conso_piechart">interaction_details_conso_piechart</string>
+	<string name="interaction_details_conso_date">interaction_details_conso_date</string>
 
 </resources>

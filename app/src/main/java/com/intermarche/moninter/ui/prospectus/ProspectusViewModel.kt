@@ -14,14 +14,20 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
+import com.intermarche.moninter.domain.store.prospectus.toProduct
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -36,6 +42,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -86,6 +93,9 @@ class ProspectusViewModel(val title: String,
 
     private val _onProspectus: MutableLiveData<Prospectus> = MutableLiveData()
     val onProspectus: LiveData<Prospectus> = _onProspectus
+    var prospectusProducts: List<ProspectusProduct> = emptyList()
+    private val _onCartChanged: MutableLiveData<String> = MutableLiveData()
+    val onCartChanged: LiveData<String> = _onCartChanged
     /* *********************************************
      * Listener
      * *********************************************/
@@ -120,11 +130,22 @@ class ProspectusViewModel(val title: String,
                 listener?.onShowUniverseFilters()
             }
         }
+
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun refreshData() {
         isLoading.set(true)
+        disposables += shoppingCart.observeItems(ALL)
+                .map {
+                    it.filter { it.product.itemId != null && it.quantityIncrementCount > 0 }.map { FlutterCartItem(itemId = it.product.itemId!!, quantityLabel = it.getQuantityLabel(), quantity = it.quantityIncrementCount, lastQuantity = it.quantityIncrementCount) }
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               _onCartChanged.value = Gson().toJson(it)
+                           }, {
+
+                           })
         disposables += userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus ->
                     when (storeStatus) {
@@ -158,6 +179,23 @@ class ProspectusViewModel(val title: String,
         productsViewModel.tearDown()
     }
 
+    fun getProductByItemId(itemId: String): Product? {
+        return prospectusProducts.firstOrNull { it.itemId == itemId }?.toProduct()
+    }
+
+    fun getProductById(id: Long): Product? {
+        return prospectusProducts.firstOrNull { it.id == id }?.toProduct()
+    }
+
+    fun getProductByEan(ean: String): Product? {
+        return prospectusProducts.firstOrNull { it.ean13 == ean }?.toProduct()
+    }
+
+
+    fun isUserSignIn(): Boolean {
+        return userSession.isSignedIn()
+    }
+
     /* *********************************************
      * Internal
      * *********************************************/
@@ -173,6 +211,7 @@ class ProspectusViewModel(val title: String,
 
     private fun showProspectus(prospectus: Prospectus) {
         Timber.d("FLUTTER showProspectus")
+        prospectusProducts = prospectus.prospectusProducts?.products ?: emptyList()
         prospectus.prospectusProducts?.let {
             Timber.d("ProspectusProducts $it")
             Timber.d(Gson().toJson(it))
@@ -284,9 +323,13 @@ class ProspectusViewModel(val title: String,
         }
     }
 
-    fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
+    fun getProductDetailsByEan(ean: String): Single<Optional<ProductDetails>> {
         return getProductDetailsInteractor.getProductById(ean)
                 .subscribeOn(ItmSchedulers.io())
+                .onErrorReturn {
+                    Timber.e(it)
+                    Optional(null)
+                }
     }
 }
 
@@ -327,3 +370,4 @@ class ProspectusViewModelFactory(private val prospectusProviderUseCase: Prospect
 }
 
 
+data class FlutterCartItem(val itemId: String, val quantityLabel: String, val quantity: Int, val lastQuantity: Int)

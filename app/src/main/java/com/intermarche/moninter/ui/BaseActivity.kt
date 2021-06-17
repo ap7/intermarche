@@ -23,6 +23,8 @@ import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.app.BaseContextWrappingDelegate
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
@@ -36,6 +38,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
@@ -65,18 +68,17 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.utils.*
-import com.jcminarro.philology.Philology
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import com.usabilla.sdk.ubform.sdk.form.FormClient
 import io.didomi.sdk.Didomi
-import io.github.inflationx.viewpump.ViewPumpContextWrapper
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.account_not_connected_fragment.*
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -98,6 +100,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
     @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
     @Inject lateinit var pilotPdvUseCase: GetRemotePilotPdvUseCase
+    @Inject lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 
 
     lateinit var signOutViewModel: SignOutViewModel
@@ -209,8 +212,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     private var usabillaFrame: FrameLayout? = null
     private var usabillaFragment: Fragment? = null
 
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(if (needReWording) ViewPumpContextWrapper.wrap(Philology.wrap(newBase)) else newBase)
+    private val baseContextWrappingDelegate by lazy<AppCompatDelegate> {
+        BaseContextWrappingDelegate(super.getDelegate())
+    }
+
+    override fun getDelegate() = if (needReWording) {
+        baseContextWrappingDelegate
+    } else {
+        super.getDelegate()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -256,6 +265,28 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             setMessage(message)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
+    }
+
+    fun checkLocalCartAndSignIn() {
+        if (!checkCartBeforeAuthUseCase.isLocalCartEmpty()) {
+            dialog = showAlertDialog {
+                setTitle(R.string.delete_local_cart_before_auth_dialog_title)
+                setMessage(R.string.delete_local_cart_before_auth_dialog_msg)
+                setPositiveButton(R.string.yes) { dialog, _ ->
+                    dialog.dismiss()
+                    launchSignInFragment()
+                }
+                setNegativeButton(R.string.no) { dialog, _ ->
+                    dialog.dismiss()
+                    baseCompositeDisposable += checkCartBeforeAuthUseCase.deleteLocalCartAndEvents()
+                            .doOnComplete { launchSignInFragment() }
+                            .subscribe({
+                                       }, {
+                                           Timber.e(it)
+                                       })
+                }
+            }
+        } else launchSignInFragment()
     }
 
     private fun showRatingDialog() {
@@ -349,11 +380,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     override fun onStart() {
         super.onStart()
         if (!::signOutViewModel.isInitialized) {
-            signOutViewModel = getViewModel {
-                signOutViewModelFactory.supply {
-                    logoutSessionEnded()
-                }
-            }
+            signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+            signOutViewModel.actionShowLogoutTab.observe(this) { logoutSessionEnded(false) }
         }
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverClosePassive, closerFilter)
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverCloseCampaign, closerCampaignFilter)
@@ -880,9 +908,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                                true)
     }
 
-    open fun onSignOut() {
-        tagManager.resetUsabillaCustomVariables()
-    }
+    open fun onSignOut() {}
 
     fun goToScanActivity(ecommerce: Boolean = true) {
         if (FeatureFlippingConfig.isScanExtendedEnabled()) {

@@ -1,12 +1,14 @@
 package com.intermarche.moninter.analytics.trackers.batch
 
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.saveAttribute
+import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender.Companion.saveAttribute
+import com.intermarche.moninter.domain.utils.LocationSource
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber
 
-class BatchTagManagerOld(private val sender: BatchTagSender, private val tagContext: TagContext) {
+class BatchTagManagerOld(private val sender: BatchTagSender, private val tagContext: TagContext, private val locationSource: LocationSource) {
 
     /* *********************************************
      * Common events (used on multiple tags)
@@ -16,7 +18,12 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
 
     fun appLaunch() {
-        sender.tagGeolocation()
+        locationSource
+            .observeRawLocation()
+            .subscribe(
+                { sender.tagGeolocation(it) },
+                Timber::w
+            )
         sender.logEvent(id = "app_launched")
     }
 

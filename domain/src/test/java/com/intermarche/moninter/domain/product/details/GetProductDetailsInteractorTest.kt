@@ -88,7 +88,7 @@ class GetProductDetailsInteractorTest {
         val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(scoreLevelsRepository.getScoreLevels()).willAnswer{Single.just(emptyList<ScoreLevel>())}
-        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false), eq(emptyList()), any()))
+        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false), eq(emptyList()), any(), any()))
                 .willReturn(Single.just(Optional(productDetails)))
 
         // When

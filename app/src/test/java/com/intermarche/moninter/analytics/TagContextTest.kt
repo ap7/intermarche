@@ -66,7 +66,7 @@ class TagContextTest {
         given(onlinePreferences.observeLoyaltyStore()).willReturn(Observable.just(StorePresent(store)))
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
 
-        tagContext = TagContext(productCategoryRepository, mock(), mock(), onlinePreferences)
+        tagContext = TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock())
     }
 
     @Test

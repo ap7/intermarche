@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
@@ -13,7 +14,7 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class Product(
         val idProduit: String,
-        val idProduitNtf: String?,
+        val idProduitNtf: String? = null,
         val itemId: String? = null,
         val itemParentId: String? = null,
         val brand: String?,
@@ -21,6 +22,7 @@ data class Product(
         val conditioning: String?,
         val volume: Int,
         val initialPrice: Double,
+        @Transient val strikethroughPrice: Double? = null,
         var pricePerUnit: Double?,
         val priceUnitLabel: String?,
         val firstQuantityIncrement: Int,
@@ -55,7 +57,10 @@ data class Product(
         val weightUnit: Int? = null,
         @Transient val provider: String? = null,
         @Transient val isRecommended: Boolean = false,
-        val category: String?=null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
+        val category: String? = null,
+        @Transient val addToCartRules: AddToCartRules? = null,
+        @Transient val description: String? = null,
+        val trackingCode : String? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,

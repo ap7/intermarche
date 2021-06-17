@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -85,7 +86,7 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     private fun initViews() {
         signInButton.setOnClickListener {
             tagManager.sendAccountAuthenticationTouchTag()
-            launchSignInFragment()
+            (activity as? BaseActivity)?.checkLocalCartAndSignIn() ?: launchSignInFragment()
         }
         signUpButton.setOnClickListener { context?.run { goTo(SignUpCredentialsActivity.createIntent(this)) } }
         goToHelpButton.setOnClickListener { context?.run { goTo(AccountHelpActivity.createIntent(this, true)) } }

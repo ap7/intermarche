@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.lifecycle.Observer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.getViewModel
@@ -32,21 +33,14 @@ class SignOutActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply(null)
-        }
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
+        signOutViewModel.actionShowLogoutTab.observe(this, ::showCustomTabSignOut)
+
         isResetData = intent.getBooleanExtra(RESET_DATA_KEY, false)
-        signOutViewModel.signOutObsevable()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    showCustomTabSignOut()
-                }, {
-                    Timber.e(it.toString())
-                })
+
+        signOutViewModel.doSignOut()
     }
 
-    @SuppressLint("CheckResult")
     override fun onSignOut() {
         super.onSignOut()
         if (isResetData) {

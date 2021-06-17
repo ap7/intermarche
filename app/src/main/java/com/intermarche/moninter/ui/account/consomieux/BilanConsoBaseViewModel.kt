@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.*
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -103,6 +104,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         override fun onNothingSelected(parent: AdapterView<*>?) {}
 
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, "")
             dateChanged(position)
         }
     }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
 import com.intermarche.moninter.analytics.TagDebug
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -133,10 +134,18 @@ class BatchTagManager(private val sender: BatchTagSender) {
     }
 
     fun sendStickersBalance(stickersBalance: StickersBalance) {
-        val id = "fid_stickers_nb_${stickersBalance.code.toLowerCase()}"
+        val id = buildStickersId(stickersBalance)
         val value = stickersBalance.balance.toString()
         BatchTagSender.saveAttribute(id, value)
     }
+
+    fun removeStickersBalance(stickersBalance: StickersBalance) {
+        val id = buildStickersId(stickersBalance)
+        BatchTagSender.removeAttribute(id)
+    }
+
+    private fun buildStickersId(stickersBalance: StickersBalance)
+        = "fid_stickers_nb_${stickersBalance.code.toLowerCase()}"
 
     /* *********************************************
      * Store

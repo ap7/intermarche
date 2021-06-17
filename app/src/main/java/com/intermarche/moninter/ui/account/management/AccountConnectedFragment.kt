@@ -131,6 +131,9 @@ class AccountConnectedFragment : BaseFragment() {
 
         connectedViewModel.nextActivity.observe(viewLifecycleOwner,
                                                 EventObserver { goToNextActivity(it) })
+        viewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
+            context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
+        }
     }
 
 
@@ -297,27 +300,12 @@ class AccountConnectedFragment : BaseFragment() {
                     tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_signin_logout))
 
                 }
-                signOut()
+                viewModel.doSignOut()
                 dialog.dismiss()
 
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
-    }
-
-
-    private fun signOut() {
-        disposable += viewModel.signOutObsevable()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               tagManager.resetUsabillaCustomVariables()
-                               tagContext.getDataLayer()
-                               context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
-                           },
-                           { error ->
-                               Timber.w(error)
-                           })
     }
 }
 

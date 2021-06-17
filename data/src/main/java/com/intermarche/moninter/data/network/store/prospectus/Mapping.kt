@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.network.product.toBenefit
+import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson.ProspectusZoomJson
 import com.intermarche.moninter.data.network.toDomain
+import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -33,7 +35,7 @@ internal fun ProspectusJson.toProspectus() = Prospectus(pages.flatMap { it.doubl
                                                                 .distinctBy { it.prospectusPageUrl }
                                                                 .mapIndexed { index: Int, prospectusPageJson: ProspectusPageJson -> ProspectusPage(prospectusPageJson.prospectusPageUrl, index, prospectusPageJson.zooms.map { it.toZoom() }) })
 
-internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUrl, srcMiddleUrl, id, info, mecaResult, productEAN = productEan, weightIncrement = weightIncrement, maxCartQuantity = maxCartQuantity, stock = stock, minimumWeight = minimumWeight, order = order, addToCartRules = addToCartRulesJson?.toDomain(), price = price, unitPrice = unitPrice, itemId = itemId.toString())
+internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUrl?:"", srcMiddleUrl?:"", id, info, mecaResult, productEAN = productEan, weightIncrement = weightIncrement, maxCartQuantity = maxCartQuantity, stock = stock, minimumWeight = minimumWeight, order = order, addToCartRules = addToCartRulesJson?.toDomain(), price = price, unitPrice = unitPrice, itemId = itemId.toString())
 
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {
@@ -44,28 +46,41 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
     return ProspectusProducts(products, filters)
 }
 
-private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
-        id = metadata?.technicalId ?: productId ?: System.currentTimeMillis(),
-        ean13 = ean13,
-        price = price ?: priceLegacy?.toDoubleSafe(),
-        mentions = mentions.nullIfEmpty(),
-        advantage = benefits?.first()?.toBenefit(if (FeatureFlippingConfig.isProspectusItmEnabled()) DateTimeFormatter.ISO_OFFSET_DATE_TIME else DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")),
-        conditioning = packaging.nullIfEmpty(),
-        origin = origin.nullIfEmpty(),
-        universeId = universeId,
-        universe = universe,
-        oldPrice = strikethroughPrice ?: strikethroughPriceLegacy?.toDoubleSafe(),
-        brand = brand,
-        label = label,
-        fullDescription = makeDescription(description, description2, description3),
-        description = description,
-        thumbnailUrl = images?.firstOrNull { it.thumb?.isNotBlank() ?: false }?.thumb,
-        zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom,
-        addToCartRules = addToCartRules.toDomain(),
-        stock = stock,
-        legalMention = legalNotice,
-        pictograms = pictograms?.mapNotNull { it.thumb }
-)
+
+private fun ProspectusProductJson.toProspectusProduct(): ProspectusProduct {
+    val productType = type?.toType()
+    val quantityIncrement = pviIncrement ?: 0
+    return ProspectusProduct(
+            id = metadata?.technicalId ?: productId ?: System.currentTimeMillis(),
+            ean13 = ean13,
+            itemId = itemId?.toString(),
+            price = price ?: priceLegacy?.toDoubleSafe(),
+            mentions = mentions.nullIfEmpty(),
+            advantage = benefits?.first()?.toBenefit(if (FeatureFlippingConfig.isProspectusItmEnabled()) DateTimeFormatter.ISO_OFFSET_DATE_TIME else DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")),
+            conditioning = packaging.nullIfEmpty(),
+            origin = origin.nullIfEmpty(),
+            universeId = universeId,
+            universe = universe,
+            oldPrice = strikethroughPrice ?: strikethroughPriceLegacy?.toDoubleSafe(),
+            brand = brand,
+            label = label ?: "",
+            type = productType,
+            maxQuantityIncrementCount = maxAmount ?: 0,
+            quantityIncrement = quantityIncrement,
+            firstQuantityIncrement = (minWeight
+                    ?: 0).let { if (it == 0 || productType != PVI) quantityIncrement else it },
+            fullDescription = makeDescription(description, description2, description3),
+            description = description,
+            thumbnailUrl = images?.firstOrNull { it.thumb?.isNotBlank() ?: false }?.thumb,
+            zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom,
+            addToCartRules = addToCartRules.toDomain(),
+            stock = stock,
+            legalMention = legalNotice,
+            pictograms = pictograms?.mapNotNull { it.middle },
+            unitPrice = unitPrice,
+            pricePerUnitLabel = unitSalesPriceType?.value
+    )
+}
 
 
 private fun makeDescription(desc1: String?, desc2: String?, desc3: String?): String = listOf(desc1, desc2, desc3).filter { !it.isNullOrBlank() }.joinToString("\n")

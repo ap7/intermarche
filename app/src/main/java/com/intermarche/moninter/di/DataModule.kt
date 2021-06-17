@@ -14,7 +14,7 @@ import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
@@ -134,6 +134,7 @@ import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -233,16 +234,19 @@ class DataModule {
             accountService: AccountService,
             authStateManager: AuthStateManager,
             userCacheService: UserCacheService,
-            userSession: UserSession
+            userSession: UserSession,
+            batchTagSender: BatchTagSender
     ): SyncAccountService {
 
-        return NetworkSyncAccountService(accountService = accountService,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson,
-                                         authStateManager = authStateManager,
-                                         cartSyncer = cartSyncer,
-                                         userCacheService = userCacheService,
-                                         userSession = userSession)
+        return NetworkSyncAccountService(
+            accountService = accountService,
+            onlinePreferences = onlinePreferences,
+            gson = gson,
+            authStateManager = authStateManager,
+            cartSyncer = cartSyncer,
+            userCacheService = userCacheService,
+            userSession = userSession,
+            batchTagSender = batchTagSender)
     }
 
     @Provides
@@ -457,8 +461,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideProductDetailsRepository(productSearchApi: ProductSearchApi): ProductDetailsRepository {
-        return NetworkProductDetailsRepository(productSearchApi)
+    fun provideProductDetailsRepository(productSearchApi: ProductSearchApi, itmInterceptor: ItmInterceptor): ProductDetailsRepository {
+        return NetworkProductDetailsRepository(productSearchApi, itmInterceptor)
     }
 
     @Provides
@@ -671,8 +675,18 @@ class DataModule {
      * ****************************************/
     @Singleton
     @Provides
-    fun provideTagContext(productCategoryRepository: ProductCategoryRepository, shoppingCartRepository: ShoppingCartRepository, dataLayerRepository: DataLayerRepository, onlinePreferences: OnlinePreferences) =
-            TagContext(productCategoryRepository, shoppingCartRepository, dataLayerRepository = dataLayerRepository, onlinePreferences = onlinePreferences)
+    fun provideTagContext(
+        productCategoryRepository: ProductCategoryRepository,
+        shoppingCartRepository: ShoppingCartRepository,
+        dataLayerRepository: DataLayerRepository,
+        onlinePreferences: OnlinePreferences,
+        batchTagSender: BatchTagSender) =
+            TagContext(
+                productCategoryRepository = productCategoryRepository,
+                shoppingCartRepository = shoppingCartRepository,
+                dataLayerRepository = dataLayerRepository,
+                onlinePreferences = onlinePreferences,
+                batchTagSender = batchTagSender)
 
     @Singleton
     @Provides
@@ -686,8 +700,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(locationSource: LocationSource, mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
-        return BatchTagSender(locationSource, mobileNotificationsManager.isSystemNotificationEnabled())
+    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+        return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
     }
 
     @Provides
@@ -863,8 +877,10 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteBannersRepository(remoteConfigContract: RemoteConfigContract): RemoteBannersRepository {
-        return RemoteBannersRepositoryImpl(remoteConfigContract)
+    fun provideRemoteBannersRepository(
+        remoteConfigContract: RemoteConfigContract,
+        gson: Gson): RemoteBannersRepository {
+        return RemoteBannersRepositoryImpl(remoteConfigContract, gson)
     }
 
     @Provides
@@ -939,6 +955,12 @@ class DataModule {
     @Provides
     fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
         return AuthStateManager(preferencesStorage)
+    }
+
+    @Singleton
+    @Provides
+    fun provideAuthStateRepository(authStateManager: AuthStateManager): AuthStateRepository {
+        return authStateManager
     }
 
     @Provides

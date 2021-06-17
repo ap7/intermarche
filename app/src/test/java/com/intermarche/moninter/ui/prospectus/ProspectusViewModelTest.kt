@@ -3,6 +3,9 @@ package com.intermarche.moninter.ui.prospectus
 import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -33,15 +36,18 @@ class ProspectusViewModelTest {
     @Mock private lateinit var userStoresManager: UserStoresManager
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
+    @Mock private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
     @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
+        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = mock(), getProductDetailsInteractor = mock())
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = shoppingCart, getProductDetailsInteractor = mock())
     }
 
     @Test

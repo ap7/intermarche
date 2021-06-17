@@ -158,5 +158,6 @@
     <color name="gas_GPL">#FF000000</color>
     <!--memo-->
     <color name="bg_memo">#F1F1F1</color>
+    <color name="text_color_prospctus_mention">#6D7278</color>
 
 </resources>

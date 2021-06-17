@@ -312,8 +312,10 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                                         ?: false)
                             }
                 }
+    }
 
-
+    fun onStoreChanged() {
+        updateStoreDetails = true
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)

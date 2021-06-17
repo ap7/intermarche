@@ -8,6 +8,8 @@ import android.view.View
 import android.view.View.OnFocusChangeListener
 import android.view.View.OnLayoutChangeListener
 import android.view.ViewGroup.MarginLayoutParams
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.PopupMenu
@@ -61,6 +63,31 @@ fun setAnimatedVisible(view: View, visible: Boolean?) {
             view.go(true)
         }
     }
+}
+
+@BindingAdapter("bottomUpAnimation")
+fun setBottomUpAnimation(view: View, appear: Boolean?) {
+    val anim = if (appear != null && appear) {
+        AnimationUtils.loadAnimation(view.context, R.anim.appear_from_bottom)
+    } else {
+        AnimationUtils.loadAnimation(view.context, R.anim.disappear_from_bottom)
+    }
+    anim.setAnimationListener(object : Animation.AnimationListener {
+        override fun onAnimationRepeat(animation: Animation?) {
+        }
+
+        override fun onAnimationEnd(animation: Animation?) {
+            if (appear != null && !appear) {
+                view.go()
+            }
+        }
+
+        override fun onAnimationStart(animation: Animation?) {
+            view.show()
+        }
+
+    })
+    view.startAnimation(anim)
 }
 
 /**

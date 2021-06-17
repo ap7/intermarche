@@ -69,6 +69,7 @@ class PaymentActivity : CheckoutFlowActivity(
 
         const val PAYLINE_ORDER_SUCCESS_ACTION = "PAYLINE_ORDER_SUCCESS_ACTION"
         const val PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION = "PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION"
+        const val PAYLINE_DEEPLINK_ERROR_ACTION = "PAYLINE_DEEPLINK_ERROR_ACTION"
         const val PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION = "PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION"
         const val PAYLINE_ERROR_SESSION_EXPIRED_ACTION = "PAYLINE_ERROR_SESSION_EXPIRED_ACTION"
         const val PAYLINE_TOKEN_PARAMETER_NAME = "token"
@@ -185,7 +186,7 @@ class PaymentActivity : CheckoutFlowActivity(
                     paymentViewModel.onlinePaymentDone()
             }
 
-            PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
+            PAYLINE_DEEPLINK_ERROR_ACTION, PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
                 showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
                                 bodyRes = string.payment_validation_error_invalid_snapshot_desc)
             }

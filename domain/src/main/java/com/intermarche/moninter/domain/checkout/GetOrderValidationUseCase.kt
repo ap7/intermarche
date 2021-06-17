@@ -20,6 +20,11 @@ class GetOrderValidationUseCase(
         private val errorMapper: ErrorMapper) {
 
     fun validateOrder(token: String): Completable {
+        // If we already call validateOrder and received the validation, continue.
+        if (checkoutInfosRepository.hasOrderRecap()) {
+            return Completable.complete()
+        }
+
         return if (FeatureFlippingConfig.isMkpV2Enabled()) {
             val rcId = onlinePreferences.getAuthProfile()?.accountId
             rcId?.let {

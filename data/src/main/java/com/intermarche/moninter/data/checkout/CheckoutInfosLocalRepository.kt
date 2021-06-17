@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
@@ -22,6 +23,11 @@ class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.
         checkoutData.orderRecap = orderData
         checkoutData.orderId = orderId
         updateData(checkoutData)
+    }
+
+    override fun hasOrderRecap(): Boolean {
+        return (FeatureFlippingConfig.isMkpV2Enabled() && checkoutData.orderRecap != null)
+                || checkoutData.orderId != null
     }
 
 

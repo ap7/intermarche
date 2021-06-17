@@ -12,7 +12,7 @@
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:id="@+id/container_bottom_view"
-		animatedVisible="@{viewModel.animatedViewVisibility}"
+		bottomUpAnimation="@{viewModel.animatedViewVisibility}"
 		visible="@{viewModel.initialViewVisibility}"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

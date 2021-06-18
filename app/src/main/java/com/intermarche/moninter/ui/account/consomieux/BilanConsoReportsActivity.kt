@@ -112,7 +112,6 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             description.isEnabled = false
             legend.isEnabled = false
             isRotationEnabled = false
-            rotationAngle = 0f
             holeRadius = 65f
         }
     }

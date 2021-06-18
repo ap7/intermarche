@@ -500,8 +500,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) =
-        SavingsUseCase(repository, userProfile)
+    fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile, pdvPiloteRepo: RemotePilotPdvRepo, onlinePreferences: OnlinePreferences) =
+        SavingsUseCase(repository, userProfile, pdvPiloteRepo, onlinePreferences)
 
     @Provides
     @Singleton

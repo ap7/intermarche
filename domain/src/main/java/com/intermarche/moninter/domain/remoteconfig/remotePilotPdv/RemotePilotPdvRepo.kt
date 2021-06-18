@@ -12,5 +12,6 @@ interface RemotePilotPdvRepo {
 data class PilotPdv(
         val cacomPilotPdvList: List<String>,
         val fullInvestiPilotPdvList: List<String>,
-        val bagManagementPilotPdvList: List<String>
+        val bagManagementPilotPdvList: List<String>,
+        val bilanConsoPdvList: List<String>
 ) : Parcelable

@@ -209,6 +209,11 @@
       "id": "bilan_conso_details_sections",
       "name": "Bilan Conso - Détails conso Sections",
       "isEnabled": true
+    },
+    {
+     "id": "popup_pdv_sans_tickets",
+      "name": "Popup pdv sans tickets",
+      "isEnabled": true
     }
   ]
 }

@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
@@ -24,7 +25,7 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
     }
 }
 
-class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
+class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     val totalSaved = ObservableString("")
     val loyaltySaved = ObservableString("-")
@@ -34,6 +35,8 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
 
     val immediateDiscountSaved = ObservableString("")
     val immediateDiscountExpanded = ObservableBoolean(false)
+
+    val shouldAlertUserAboutSavings = MutableLiveData<Boolean>(false)
 
     override fun loadInfos() {
         getSavingsRequestForDate(dateSelected)?.let { request ->
@@ -62,6 +65,14 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                     }, {
                         Timber.e(it)
                     })
+        }
+
+        if (FeatureFlippingConfig.isPopupPdvSansTicketsEnabled()) {
+            disposable += savingsUseCase.isUserInPdvWithoutUpdatedSavings().subscribe({
+                shouldAlertUserAboutSavings.value = it
+            }, {
+                Timber.e(it)
+            })
         }
     }
 

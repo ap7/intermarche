@@ -43,6 +43,8 @@ import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.databinding.BOTTOM_ANIMATION_APPEAR
+import com.intermarche.moninter.ui.utils.databinding.BOTTOM_ANIMATION_DISAPPEAR
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.*
@@ -266,7 +268,7 @@ open class ProductDetailsFragment : BaseFragment() {
 
         viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { trackingInfos ->
             if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
-                viewModel.unavailableBottomViewModel.animatedViewVisibility.set(true)
+                viewModel.unavailableBottomViewModel.showView()
                 (activity as? BaseActivity)?.let { safeActivity ->
                     tagManager.tagEvent(safeActivity, appellant = getString(trackingInfos.first), eventLabel = trackingInfos.second, eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
                 }
@@ -409,8 +411,8 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     private fun dismissUnavaibleBottomViewIfPossible() {
-        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.animatedViewVisibility.get() && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
-            viewModel.unavailableBottomViewModel.animatedViewVisibility.set(false)
+        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.animatedViewVisibility.get() == BOTTOM_ANIMATION_APPEAR && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
+            viewModel.unavailableBottomViewModel.hideView()
         }
     }
 }

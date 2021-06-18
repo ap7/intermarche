@@ -38,6 +38,7 @@
         <item name="android:datePickerDialogTheme">@style/AppTheme.Dialog</item>
         <item name="android:spinnerStyle">@style/AppTheme.Spinner.Underlined</item>
         <item name="android:windowActivityTransitions">true</item>
+		<item name="bottomSheetDialogTheme">@style/RoundedBottomSheetDialog</item>
     </style>
 
 

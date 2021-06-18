@@ -41,7 +41,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
         }
     }
 
-    override fun getTheme(): Int = R.style.BaseBottomSheetDialog
+    override fun getTheme(): Int = R.style.RoundedBottomSheetDialog
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         context?.let {
@@ -66,7 +66,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
         }
         return binding.root
     }
-    
+
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         (activity as? SearchBarCodeScannerActivity)?.apply {

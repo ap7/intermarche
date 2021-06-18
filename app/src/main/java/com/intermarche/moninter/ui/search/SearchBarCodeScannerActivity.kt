@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
@@ -162,7 +161,8 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     private fun dismissBottomSheet() {
         supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG)?.let { fragment ->
             if (fragment is BottomSheetDialogFragment) {
-                fragment.dismiss()
+                fragment.dismissAllowingStateLoss()
+                supportFragmentManager.beginTransaction().remove(fragment).commitNowAllowingStateLoss()
             }
         }
     }

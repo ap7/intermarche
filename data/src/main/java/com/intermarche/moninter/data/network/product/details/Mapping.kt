@@ -5,7 +5,6 @@ import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.*
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 
@@ -109,7 +108,7 @@ fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(reference
                                                                        label = label,
                                                                        percentage = percentage)
 
-fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(id = id.toIdType(),
+fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(id = id,
                                                             type = type,
                                                             label = label,
                                                             value = value
@@ -140,17 +139,6 @@ private fun String.checkVal(): String {
     return if (this.isEmpty()) {
         "-"
     } else this
-}
-
-private fun String.toIdType() = when (this) {
-    "informations_pratiques" -> INFORMATIONS_PRATIQUES
-    "allergenes" -> ALLERGENES
-    "informations_fabricant", "informations" -> INFORMATION_FABRICANT
-    "informations_ingredients" -> INFORMATIONS_INGREDIENTS
-    "informations_legales" -> INFORMATIONS_LEGALES
-    "informations_avantages" -> INFORAMTIONS_AVANTAGES
-    "taux_alcool", "degre_alcool" -> INFORAMTIONS_ALCOOL
-    else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
 fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()): ProductScoreInnit? {

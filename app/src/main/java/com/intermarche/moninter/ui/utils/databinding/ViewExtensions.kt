@@ -65,29 +65,41 @@ fun setAnimatedVisible(view: View, visible: Boolean?) {
     }
 }
 
-@BindingAdapter("bottomUpAnimation")
-fun setBottomUpAnimation(view: View, appear: Boolean?) {
-    val anim = if (appear != null && appear) {
-        AnimationUtils.loadAnimation(view.context, R.anim.appear_from_bottom)
-    } else {
-        AnimationUtils.loadAnimation(view.context, R.anim.disappear_from_bottom)
-    }
-    anim.setAnimationListener(object : Animation.AnimationListener {
-        override fun onAnimationRepeat(animation: Animation?) {
-        }
+const val BOTTOM_ANIMATION_APPEAR = 1
+const val BOTTOM_ANIMATION_DISAPPEAR = 0
 
-        override fun onAnimationEnd(animation: Animation?) {
-            if (appear != null && !appear) {
-                view.go()
+@BindingAdapter("bottomUpAnimation")
+fun setBottomUpAnimation(view: View, animCode: Int?) {
+    animCode?.let { animationNeeded ->
+        val anim = when (animationNeeded) {
+            BOTTOM_ANIMATION_APPEAR -> {
+                AnimationUtils.loadAnimation(view.context, R.anim.appear_from_bottom)
+            }
+            BOTTOM_ANIMATION_DISAPPEAR -> {
+                AnimationUtils.loadAnimation(view.context, R.anim.disappear_from_bottom)
+            }
+            else -> {
+                null
             }
         }
+        anim?.let {
+            it.setAnimationListener(object : Animation.AnimationListener {
+                override fun onAnimationRepeat(animation: Animation?) {
+                }
 
-        override fun onAnimationStart(animation: Animation?) {
-            view.show()
+                override fun onAnimationEnd(animation: Animation?) {
+                    if (animationNeeded == BOTTOM_ANIMATION_DISAPPEAR) {
+                        view.go()
+                    }
+                }
+
+                override fun onAnimationStart(animation: Animation?) {
+                    view.show()
+                }
+            })
+            view.startAnimation(it)
         }
-
-    })
-    view.startAnimation(anim)
+    }
 }
 
 /**

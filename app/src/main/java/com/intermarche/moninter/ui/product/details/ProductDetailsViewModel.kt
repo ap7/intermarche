@@ -729,6 +729,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
+        unavailableBottomViewModel.displayIfNeeded()
     }
 
     // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean

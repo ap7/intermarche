@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools">
     <data>
         <variable name="model"
-            type="com.intermarche.moninter.ui.search.scanResult.ScanResultViewModel" />
+            type="com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModel" />
         <variable name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>

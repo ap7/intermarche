@@ -365,10 +365,13 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         } else {
             updateQuantity(null)
         }
-        if (productDetails != null) {
-            setDetails(productDetails)
-        } else {
+
+        val rules = productDetails?.product?.addToCartRules
+
+        if ((rules != null && rules.addToCart) || productDetails == null) {
             loadDetails()
+        } else {
+            setDetails(productDetails)
         }
     }
 

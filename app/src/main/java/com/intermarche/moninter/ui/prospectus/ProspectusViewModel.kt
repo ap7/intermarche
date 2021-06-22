@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.prospectus.toProduct
+import com.intermarche.moninter.domain.store.prospectus.toProductDetails
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -189,6 +190,20 @@ class ProspectusViewModel(val title: String,
 
     fun getProductByEan(ean: String): Product? {
         return prospectusProducts.firstOrNull { it.ean13 == ean }?.toProduct()
+    }
+
+    fun getProductByZoomId(zoomId: Int): ProductDetails? {
+        val zoom = onProspectus.value?.pages?.flatMap { it.zooms }?.firstOrNull { it.id == zoomId }
+        val ean = zoom?.productEAN
+        var productDetails: ProductDetails? = null
+        if (ean != null && ean.isNotBlank()) {
+            productDetails = prospectusProducts.firstOrNull { it.ean13 == ean }?.toProductDetails()
+        }
+        if (productDetails == null) {
+            productDetails = zoom?.toProductDetails()
+        }
+
+        return productDetails
     }
 
 

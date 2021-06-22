@@ -5,6 +5,8 @@ import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductInformations
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -70,6 +72,26 @@ fun ProspectusProduct.toProduct(): Product {
             description = this.fullDescription,
             strikethroughPrice = if (advantage?.isDiscount == true) null else oldPrice
     )
+}
+
+fun ProspectusProduct.toProductDetails(): ProductDetails {
+    val images = (zoomImageUrl ?: thumbnailUrl)?.let {
+        listOf(it)
+    } ?: emptyList()
+    return ProductDetails(
+            productInfo = null,
+            nutritionFacts = null,
+            informations = ProductInformations(label = label, pictoUrl = images.getOrNull(0), sections = null),
+            nutrition = null,
+            nutriscore = null,
+            origin = null,
+            product = this.toProduct(),
+            ecoparticipationDeee = null,
+            productBrandImage = null,
+            idTypeStockage = null,
+            standardProductScoreInnit = null
+    )
+
 }
 
 @Parcelize

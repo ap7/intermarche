@@ -178,27 +178,27 @@
     {
       "id": "scan_extended_unavailable_cta",
       "name": "scan étendu CTA",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "consomieux_account",
       "name": "Conso Mieux v2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "consomieux_saved_money",
       "name": "Euros économisés",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "consomieux_spendable_money",
       "name": "Euros à dépenser",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
-      "id": "tech_consomieux_products_details",
+      "id": "consomieux_products_details",
       "name": "Consommation détaillée",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "savings_last_year",
@@ -206,9 +206,9 @@
       "isEnabled": false
     },
     {
-      "id": "bilan_conso_details_sections",
+      "id": "tech_bilan_conso_details_sections",
       "name": "Bilan Conso - Détails conso Sections",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
      "id": "popup_pdv_sans_tickets",

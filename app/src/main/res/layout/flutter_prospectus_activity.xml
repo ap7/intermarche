@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+
+        <variable name="model" type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/flutter_prospectus_activty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.fragment.app.FragmentContainerView android:layout_width="@dimen/value_0dp"
+            android:layout_height="0dp"
+            android:id="@+id/flutter_fragment_container_view"
+            app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/appBarLayout"
+            app:layout_constraintTop_toTopOf="parent"
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                app:title="@{model.title}"
+                android:layout_height="?attr/actionBarSize">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical|end"
+                    android:orientation="horizontal">
+
+                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
+                    <androidx.legacy.widget.Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.0"/>
+                    <!--Search View -->
+                    <include
+                        layout="@layout/toolbar_search"
+                        bind:model="@{shoppingCartToolbarViewModel}"
+                        />
+                    <!-- Shopping Cart -->
+                    <include
+                        layout="@layout/toolbar_shopping_cart_summary"
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
+                </LinearLayout>
+
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

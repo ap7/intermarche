@@ -751,7 +751,11 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
                                  val isMatchParent: Boolean = false,
                                  override val layout: Int = R.layout.product_list_item,
                                  override val variable: Int = BR.model,
-                                 val stoFormat: StoFormat? = null) : AutobindedViewModel, BaseObservable() {
+                                 val stoFormat: StoFormat? = null,
+                                 val mentionProspectusVisibility: Boolean = false,
+                                 val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
+                                 val priceVisibility: ObservableBoolean = ObservableBoolean(true),
+                                 val isFromZoom: Boolean = false) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data

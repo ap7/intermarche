@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.search.scanResult
 
-import android.app.Activity
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.*
@@ -19,7 +18,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.databinding.ScanResultLayoutBinding
+import com.intermarche.moninter.databinding.ProductQuickViewLayoutBinding
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
@@ -27,23 +26,20 @@ import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.usabilla.sdk.ubform.telemetry.TelemetryData
 import javax.inject.Inject
 
-class ScanResultFragment : BottomSheetDialogFragment() {
-    lateinit var binding: ScanResultLayoutBinding
+class ProductQuickViewFragment : BottomSheetDialogFragment() {
+    lateinit var binding: ProductQuickViewLayoutBinding
 
     @Inject
-    lateinit var scanResultViewModelFactory: ScanResultViewModelFactory
+    lateinit var productQuickViewViewModelFactory: ProductQuickViewViewModelFactory
 
     @Inject
     lateinit var tagManager: TagManager
@@ -56,8 +52,8 @@ class ScanResultFragment : BottomSheetDialogFragment() {
 
     companion object {
         const val PRODUCT_DETAILS_KEY = "product_details"
-        fun newInstance(productDetails: ProductDetails): ScanResultFragment {
-            return ScanResultFragment().apply {
+        fun newInstance(productDetails: ProductDetails): ProductQuickViewFragment {
+            return ProductQuickViewFragment().apply {
                 val bundle = Bundle()
                 bundle.putParcelable(PRODUCT_DETAILS_KEY, productDetails)
                 this.arguments = bundle
@@ -65,7 +61,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
         }
     }
 
-    lateinit var viewModel: ScanResultViewModel
+    lateinit var viewModel: ProductQuickViewViewModel
     lateinit var shoppingCartToolbarViewModel: ShoppingCartToolbarViewModel
     override fun getTheme(): Int = R.style.BaseBottomSheetDialog
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,7 +69,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
         super.onCreate(savedInstanceState)
         arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_KEY)?.let { productDetails ->
             viewModel = getViewModel {
-                scanResultViewModelFactory.supply(productDetails)
+                productQuickViewViewModelFactory.supply(productDetails)
             }
             shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
             shoppingCartToolbarViewModel.searchClicked.observe(this, Observer { searchType ->
@@ -94,7 +90,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
 
     var initialProductCellHeight: Int? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.scan_result_layout, container, false)
+        binding = DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
         binding.model = viewModel
         binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
         viewModel.productDetails.let {

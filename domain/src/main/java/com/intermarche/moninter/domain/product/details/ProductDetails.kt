@@ -41,7 +41,8 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val alternativesProducts: List<Product> = emptyList(),
                           override val standardProductScoreInnit: ProductScoreInnit?,
                           override val customProductScoreInnit: ProductScoreInnit? = null,
-                          val isPresentAlcoholProduct: Boolean? = false) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
+                          val isPresentAlcoholProduct: Boolean? = false,
+                          var isFromZoom: Boolean = false) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 
 @Parcelize

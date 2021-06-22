@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
-import com.intermarche.moninter.ui.search.scanResult.ScanResultFragment
+import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.goTo
@@ -113,7 +113,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
             if (productDetails != null) {
                 lastEanScanned = ""
                 if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                    showScanResult(ScanResultFragment.newInstance(productDetails))
+                    showScanResult(ProductQuickViewFragment.newInstance(productDetails))
                 } else {
                     goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
                     if (!FeatureFlippingConfig.isScanExtendedEnabled()) {

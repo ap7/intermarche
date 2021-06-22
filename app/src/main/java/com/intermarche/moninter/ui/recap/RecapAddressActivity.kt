@@ -15,9 +15,13 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_REQUEST_UPDATE
+import com.intermarche.moninter.ui.recap.RecapAddressRedirections.FinishLaunchStepOne
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -80,6 +84,17 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
             if (it != null)
                 editBillingAddress(it)
         })
+
+        recapAddressViewModel.actionRedirection.observe(this, ::onRedirect)
+    }
+
+    private fun onRedirect(redirection: RecapAddressRedirections) {
+        when (redirection) {
+            FinishLaunchStepOne -> {
+                setResult(SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+                finish()
+            }
+        }
     }
 
     private fun onNext() {
@@ -108,31 +123,15 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == CODE_SHIPPING_ADDRESS) {
-                updateShippingAddress(data)
+                recapAddressViewModel.updateShippingAddress(
+                    data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
+                    data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS))
             } else if (requestCode == CODE_BILLING_ADDRESS){
-                updateBillingAddress()
-            }
-
-        }
-
-    }
-
-    private fun updateBillingAddress() {
-        recapAddressViewModel.updateBillingData()
-    }
-
-    private fun updateShippingAddress(data: Intent?) {
-        if (data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false) == true
-            ||data == null) {
-            recapAddressViewModel.initAddresses(true)
-        } else {
-            data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
-                recapAddressViewModel.setupShippingAddress(it)
-                recapAddressViewModel.manageDeliveryInstructions(it)
+                recapAddressViewModel.updateBillingData()
             }
         }
+        super.onActivityResult(requestCode, resultCode, data)
     }
 }

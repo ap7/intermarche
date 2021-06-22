@@ -13,6 +13,9 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion
+import com.intermarche.moninter.ui.recap.RecapAddressActivity
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -47,7 +50,8 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 is NextSellerRedirection -> {
                     navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
                 }
-                ContinueCheckout -> goTo(RecapDeliveryDetailsActivity.createIntent(this), 1)
+                RecapDelivery -> goTo(RecapDeliveryDetailsActivity.createIntent(this), 1)
+                RecapAddress -> goTo(RecapAddressActivity.createIntent(this), 1)
                 Finish -> finish()
             }
         })
@@ -57,6 +61,15 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
     override fun onResume() {
         tagContext.updateCheckoutStep(MKP_PACKAGE_CHOICE)
         super.onResume()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (resultCode == CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
+            setResult(CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+            finish()
+        } else {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
     }
 
     override fun onBackPressed() {
@@ -86,7 +99,8 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 }
 
 sealed class NextPackagesSellerRedirection
-object ContinueCheckout : NextPackagesSellerRedirection()
+object RecapDelivery : NextPackagesSellerRedirection()
+object RecapAddress : NextPackagesSellerRedirection()
 data class NextSellerRedirection(val seller: CartSeller, val isFirst: Boolean) : NextPackagesSellerRedirection()
 object Finish : NextPackagesSellerRedirection()
 

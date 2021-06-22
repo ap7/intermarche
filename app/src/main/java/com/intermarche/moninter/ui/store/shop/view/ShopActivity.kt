@@ -4,13 +4,11 @@ import android.app.Activity
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.Button
-import android.widget.ImageView
 import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
@@ -31,7 +29,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
@@ -85,13 +82,10 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
             setOnClickListener { goTo(SearchActivity.createIntent(this@ShopActivity)) }
         }
     }
-    private val noEcommerceView by unsafeLazy {
-        findViewById<View>(R.id.not_ecommerce_view).apply {
-            findViewById<Button>(R.id.change_store_action).setOnClickListener {
-                goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
-            }
-        }
+    private val noEcommerceViewHolder = NoEcommerceViewHolder {
+        goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
     }
+
     private var isEcomAvailable: Boolean = true
 
     private val filterDrawerManager by unsafeLazy {
@@ -131,12 +125,8 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         viewModel.listener = this
         bindings.model = viewModel
-        bindings.notEcommerceView.model = NoEcommerceViewHolder {
-            goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
-        }
-        noEcommerceView.go()
+        bindings.noEcommerceViewHolder = noEcommerceViewHolder
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        observeShop()
         viewModel.bannerImageRedirectionUrlObserver.observe(this, Observer {
             openCustomTab(it)
         })
@@ -152,12 +142,12 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
 
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
-                               if (isEcomAvailable == false && it) {
+                               isEcomAvailable = it
+                               if (!isEcomAvailable) {
                                    bindings.noEcommerceViewHolder?.visible?.set(true)
-                                   isEcomAvailable = it
-                                   observeShop()
                                } else {
-                                   isEcomAvailable = it
+                                   bindings.noEcommerceViewHolder?.visible?.set(false)
+                                   observeShop()
                                }
                            }, {
                                Timber.e(it)
@@ -170,18 +160,9 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                 .subscribe(
                         { shoppingCartInfo -> shoppingCartView.update(shoppingCartInfo) },
                         { error -> Timber.w(error) })
-
-        disposables += viewModel.observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
-                        { error -> Timber.w(error) })
-
-        viewModel.observeSearchAvability()
     }
 
-    fun observeShop() {
+    private fun observeShop() {
         disposables += viewModel.observeShop(shopId, shopImageUrl)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -202,7 +183,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                                    state.error -> {
                                        val error = state.asError()
                                        if (!isEcomAvailable) {
-                                           bindings.noEcommerceViewHolder?.visible?.set(false)
+                                           bindings.noEcommerceViewHolder?.visible?.set(true)
                                        } else {
                                            val emptyStateViewModel =
                                                    if (error.throwable is ServiceNotFoundException) {
@@ -225,7 +206,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                                    }
                                    else -> {
                                        if (!isEcomAvailable) {
-                                           bindings.noEcommerceViewHolder?.visible?.set(false)
+                                           bindings.noEcommerceViewHolder?.visible?.set(true)
                                        } else {
                                            bindings.emptyStateViewModel = null
                                            bindings.isGlobalLoading = true

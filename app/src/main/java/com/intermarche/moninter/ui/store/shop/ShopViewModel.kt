@@ -69,7 +69,7 @@ class ShopViewModel(
     }
 
     fun getBannerImage(shopId: String, imageUrl: String?) {
-        if (isPromotionsById(shopId)) {
+        if (isPromotionsById(shopId) && imageUrl.isNullOrBlank()) {
             bannerImageSrc.set(R.drawable.bg_shop_promotion)
             bannerImageVisibility.set(true)
         } else {

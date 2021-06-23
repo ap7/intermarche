@@ -48,7 +48,7 @@
     {
       "id": "new_itm_connect",
       "name": "ITM Connect V2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "chatbot",

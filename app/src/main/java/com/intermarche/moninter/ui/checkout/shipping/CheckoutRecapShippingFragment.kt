@@ -39,6 +39,7 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         bindings = DataBindingUtil.inflate(inflater, R.layout.checkout_recap_fragment, container, false)
+        lifecycle.addObserver(shippingViewModel)
         return bindings.root
     }
 
@@ -64,7 +65,6 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
         if (requestCode == ADDRESS_PICKER_REQUEST_CODE) {
             requireActivity().apply {
                 setResult(SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
-                shippingViewModel.onMainAddressUpdated()
                 finish()
             }
             return

@@ -29,6 +29,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     var disposable = CompositeDisposable()
 
     val detailsLoaded = ObservableBoolean(false)
+    val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
@@ -86,7 +87,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.values()
                     .filter {
                         if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            previousYearEnabled
+                            previousYearEnabled && FeatureFlippingConfig.isSavingsLastYearEnabled()
                         } else {
                             true
                         }

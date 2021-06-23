@@ -198,11 +198,16 @@
     {
       "id": "tech_consomieux_products_details",
       "name": "Consommation détaillée",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "savings_last_year",
       "name": "Economies Année - 1",
+      "isEnabled": false
+    },
+    {
+      "id": "consomieux_temporality",
+      "name": "Bilan Conso Temporalité",
       "isEnabled": false
     }
   ]

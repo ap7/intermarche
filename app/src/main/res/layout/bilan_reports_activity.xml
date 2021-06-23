@@ -87,6 +87,8 @@
 						android:layout_marginTop="@dimen/value_20dp"
 						android:entries="@{model.getDateSpinnerEntries(context, false)}"
 						android:gravity="end"
+						android:clickable="@{model.histoEnabled}"
+						android:enabled="@{model.histoEnabled}"
 						android:spinnerMode="dropdown"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toBottomOf="@id/nav_bar_sections_reports"

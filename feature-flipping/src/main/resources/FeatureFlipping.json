@@ -154,7 +154,8 @@
       "id": "fiche_carburant",
       "name": "Fiche carburant",
       "isEnabled": true
-    },{
+    },
+    {
       "id": "WIP_Weborama",
       "name": "dmp",
       "isEnabled": true
@@ -211,8 +212,13 @@
       "isEnabled": false
     },
     {
-     "id": "popup_pdv_sans_tickets",
+      "id": "popup_pdv_sans_tickets",
       "name": "Popup pdv sans tickets",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_temporality",
+      "name": "Bilan Conso Temporalité",
       "isEnabled": true
     }
   ]

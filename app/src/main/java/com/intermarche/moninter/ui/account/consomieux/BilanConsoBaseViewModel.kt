@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import io.reactivex.Single
@@ -29,6 +30,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     var disposable = CompositeDisposable()
 
     val detailsLoaded = ObservableBoolean(false)
+    val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
@@ -86,7 +88,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.values()
                     .filter {
                         if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            previousYearEnabled
+                            previousYearEnabled && FeatureFlippingConfig.isSavingsLastYearEnabled()
                         } else {
                             true
                         }

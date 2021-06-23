@@ -42,6 +42,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
     private val compositeDisposable = CompositeDisposable()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        lifecycle.addObserver(viewModel)
         bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
         return bindings.root
     }
@@ -50,11 +51,6 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         super.onStart()
         bindings.viewModel = viewModel
         viewModel.addListener(this)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.refreshData()
     }
 
     override fun onStop() {

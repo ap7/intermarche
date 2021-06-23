@@ -219,7 +219,7 @@
     {
       "id": "consomieux_temporality",
       "name": "Bilan Conso Temporalité",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

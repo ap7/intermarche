@@ -11,6 +11,7 @@ import com.batch.android.Batch.Messaging
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -32,6 +33,8 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -48,6 +51,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var notificationsManager: MobileNotificationsManager
     @Inject lateinit var uniqueIdGenerator: UniqueIdGenerator
+    @Inject lateinit var manageAuthUseCase: ManageAuthUseCase
 
     companion object {
         private const val batchAlreadyResetPrefKey = "batch_already_reset"
@@ -55,6 +59,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
 
     private lateinit var batchSharedPefs: SharedPreferences
     var couldLaunchNextActivity: Boolean = true
+    val disposable = CompositeDisposable()
 
 
     @SuppressLint("CheckResult")
@@ -158,6 +163,15 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             goTo(HomeActivity.createIntent(this))
         }
         finish()
+    }
+
+    override fun onFeatureFlippingLoaded() {
+         disposable += manageAuthUseCase.updateAuthConfig().subscribe({}, {})
+    }
+
+    override fun onDestroy() {
+        disposable.clear()
+        super.onDestroy()
     }
 
 }

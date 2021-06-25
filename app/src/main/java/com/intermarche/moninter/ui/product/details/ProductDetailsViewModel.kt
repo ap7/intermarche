@@ -53,6 +53,7 @@ import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -113,7 +114,8 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val productDetailsInteractor: GetProductDetailsInteractor,
                                      private val scoreLevelsRepository: ScoreLevelsRepository,
                                      private val dynamicPositionsRepository: DynamicPositionsRepository,
-                                     private val unavailableRepository: SharedPreferencesUnavailableRepository) {
+                                     private val unavailableRepository: SharedPreferencesUnavailableRepository,
+                                     private val remoteParamsUseCase: RemoteParamsUseCase) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, cartInitialQuantityLabel: String = "", stoFormat: StoFormat?, openedFrom: OpenedFrom? = null): ProductDetailsViewModel {
 
         if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -121,7 +123,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, cartInitialQuantityLabel = cartInitialQuantityLabel, unavailableRepository = unavailableRepository, stoFormat = stoFormat, openedFrom = openedFrom)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, cartInitialQuantityLabel = cartInitialQuantityLabel, unavailableRepository = unavailableRepository, stoFormat = stoFormat, openedFrom = openedFrom, remoteParamsUseCase = remoteParamsUseCase)
     }
 }
 
@@ -139,7 +141,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    private val cartInitialQuantityLabel: String = "",
                                    private val unavailableRepository: SharedPreferencesUnavailableRepository,
                                    val stoFormat: StoFormat?,
-                                   private val openedFrom: OpenedFrom?) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
+                                   private val openedFrom: OpenedFrom?,
+                                   remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver, TransitionListener {
 
     private val searchTextVisibility: ObservableBoolean = ObservableBoolean(false)
     val productUnavailable = ((((productDetails?.product)

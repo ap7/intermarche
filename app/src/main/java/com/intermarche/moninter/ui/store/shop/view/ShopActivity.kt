@@ -7,6 +7,7 @@ import android.view.View
 import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
@@ -40,12 +41,11 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -130,6 +130,11 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         viewModel.bannerImageRedirectionUrlObserver.observe(this, Observer {
             openCustomTab(it)
         })
+        viewModel.alertUserToConnect.observe(this, Observer {
+            if (it == true) {
+                displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -178,7 +183,8 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                                            viewManager.setShop(shop)
                                            bindings.emptyStateViewModel = null
                                        }
-                                       viewModel.getBannerImage(shopId = shopId, imageUrl = shop.images.headerImageUrl ?: shopImageUrl)
+                                       viewModel.getBannerImage(shopId = shopId, imageUrl = shop.images.headerImageUrl
+                                               ?: shopImageUrl)
                                    }
                                    state.error -> {
                                        val error = state.asError()
@@ -244,7 +250,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
 
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?,stoFormat: StoFormat?) {
+    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat)
     }
 

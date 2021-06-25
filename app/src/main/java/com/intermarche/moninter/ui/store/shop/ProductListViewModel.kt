@@ -4,6 +4,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
@@ -12,9 +13,10 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import java.util.Locale
 
-abstract class ProductListViewModelFactory(){
+abstract class ProductListViewModelFactory() {
     abstract fun supply(): BaseViewModelProductList
 }
+
 class ProductListViewModelShopFactory(private val shopRepository: ShopRepository,
                                       val shoppingCart: ShoppingCart,
                                       private val locale: Locale,
@@ -23,8 +25,9 @@ class ProductListViewModelShopFactory(private val shopRepository: ShopRepository
                                       private val userSession: UserSession,
                                       private val tagContext: TagContext,
                                       private val storesManager: UserStoresManager,
-                                      val adsFactory: AdsFactory): ProductListViewModelFactory() {
+                                      val adsFactory: AdsFactory,
+                                      val remoteParamsUseCase: RemoteParamsUseCase) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList {
-        return BaseViewModelProductList(shopRepository,shoppingCart,locale,resources,exceptionReporter,userSession,tagContext,storesManager,adsFactory,modeFilter = CATEGORY)
+        return BaseViewModelProductList(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 }

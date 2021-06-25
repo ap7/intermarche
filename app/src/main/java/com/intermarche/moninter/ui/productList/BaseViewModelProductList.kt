@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -48,13 +49,15 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                     tagContext: TagContext,
                                     private val storesManager: UserStoresManager,
                                     val adsFactory: AdsFactory?,
-                                    val modeFilter : Mode) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext){
+                                    val modeFilter: Mode,
+                                    override val remoteParamsUseCase: RemoteParamsUseCase? = null) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase) {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
      */
 
     private val withSearchCache = ObservableBoolean(true)
+
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
     val productList: Observable<State<ProductListResult>> = productListSubject
@@ -64,8 +67,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     /** True if this is a product list in a shop, false if it is in a regular category */
     protected var isShop = false
 
-    open fun onProductListUpdated(productList: ProductList):ProductList{
-       return lastProductList.addPage(productList, exceptionReporter)
+    open fun onProductListUpdated(productList: ProductList): ProductList {
+        return lastProductList.addPage(productList, exceptionReporter)
     }
 
 
@@ -73,14 +76,14 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         queryRelay.filter { it.isValid }
                 .map { it.toQuery() }
                 .switchMap { query ->
-                    storesManager.getStoreOrError().
-                    flatMap {
-                        productListRepository.getProductByQuery(it.id,query,withCache = withSearchCache.get())}
+                    storesManager.getStoreOrError().flatMap {
+                        productListRepository.getProductByQuery(it.id, query, withCache = withSearchCache.get())
+                    }
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map {
                                 onProductListUpdated(it)
-                                }
+                            }
                             .doOnNext { productList -> lastProductList = productList }
                             .switchMap { productList ->
                                 productList.products
@@ -117,34 +120,34 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         queryParams.accept(currentQueryParams)
     }
 
-    fun setCategory(categoryId: Int){
+    fun setCategory(categoryId: Int) {
         isShop = false
         var currentQueryParams = queryParams.value
-        if (currentQueryParams is InValidQueryParams){
-            currentQueryParams = QueryParamsProducts(categoryId=categoryId)
+        if (currentQueryParams is InValidQueryParams) {
+            currentQueryParams = QueryParamsProducts(categoryId = categoryId)
             queryParams.accept(currentQueryParams)
-        }else{
+        } else {
             if (currentQueryParams is QueryParamsProducts && categoryId != currentQueryParams.categoryId) {
-                currentQueryParams.categoryId=categoryId
+                currentQueryParams.categoryId = categoryId
                 queryParams.accept(currentQueryParams)
-            }else{
+            } else {
                 return
             }
         }
 
     }
 
-    fun setSearchQuery(query:String){
+    fun setSearchQuery(query: String) {
         isShop = false
         var currentQueryParams = queryParams.value
-        if (currentQueryParams is InValidQueryParams){
-            currentQueryParams = QueryParamsSearch(searchText= query)
+        if (currentQueryParams is InValidQueryParams) {
+            currentQueryParams = QueryParamsSearch(searchText = query)
             queryParams.accept(currentQueryParams)
-        }else{
+        } else {
             if (currentQueryParams is QueryParamsSearch && query != currentQueryParams.searchText) {
-                currentQueryParams.searchText=query
+                currentQueryParams.searchText = query
                 queryParams.accept(currentQueryParams)
-            }else{
+            } else {
                 return
             }
         }
@@ -153,9 +156,9 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     fun setSort(sort: Sort) {
         withSearchCache.set(false)
-        val currentQueryParams  = queryParams.value
-        currentQueryParams.sort=sort
-        currentQueryParams.page=1
+        val currentQueryParams = queryParams.value
+        currentQueryParams.sort = sort
+        currentQueryParams.page = 1
 
         queryParams.accept(currentQueryParams)
     }
@@ -163,8 +166,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     fun setFilters(filters: List<UiFilterGroup>): Unit {
         withSearchCache.set(false)
 
-        val currentQueryParams  = queryParams.value
-        currentQueryParams.page=1
+        val currentQueryParams = queryParams.value
+        currentQueryParams.page = 1
         currentQueryParams.filters = filters.toSelectedFilters()
 
         queryParams.accept(currentQueryParams)
@@ -173,20 +176,22 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     fun retry(): Unit = retry.accept(Unit)
 
     fun nextPage() {
-        val currentQueryParams  = queryParams.value
-        currentQueryParams.page=lastProductList.lastPageIndex + 1
+        val currentQueryParams = queryParams.value
+        currentQueryParams.page = lastProductList.lastPageIndex + 1
         queryParams.accept(currentQueryParams)
     }
 
     fun removeFilter(filter: Query.Filter) {
         withSearchCache.set(false)
-        val currentQueryParams  = queryParams.value
-        currentQueryParams.filters=queryParams.value.filters.removeFilter(filter)
+        val currentQueryParams = queryParams.value
+        currentQueryParams.filters = queryParams.value.filters.removeFilter(filter)
         currentQueryParams.page = 1
         queryParams.accept(currentQueryParams)
     }
+
     fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
-        val oldProductQuantity = shoppingCart[oldProduct.getIdProduct()]?.quantityIncrementCount ?: 0
+        val oldProductQuantity = shoppingCart[oldProduct.getIdProduct()]?.quantityIncrementCount
+                ?: 0
         shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
             shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
         })
@@ -196,7 +201,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)
         putString(AdsFactory.KEY_PAGE,
-          if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
+                  if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
     })?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
-            ?:Single.error(Throwable("Lucky not need here"))
+            ?: Single.error(Throwable("Lucky not need here"))
 }

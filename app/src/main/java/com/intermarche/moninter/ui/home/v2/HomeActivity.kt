@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
@@ -21,6 +22,7 @@ import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
@@ -111,23 +113,23 @@ import java.util.*
 import javax.inject.Inject
 
 class HomeActivity : NavigableShoppingCartToolbarActivity(
-    R.layout.home_activity,
-    Type.STORE,
-    true,
-    remoteConfigFetchEnabled = true
+        R.layout.home_activity,
+        Type.STORE,
+        true,
+        remoteConfigFetchEnabled = true
 ), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
     override fun onFlagShipBannerClick(
-        optionValue: String,
-        stoFormatOptionType: StoFormatOptionType
+            optionValue: String,
+            stoFormatOptionType: StoFormatOptionType
     ) {
         openRedirectCriteo(optionValue, stoFormatOptionType)
     }
 
     override fun onQuantityItemPicked(
-        product: Product,
-        newQuantity: Int,
-        oldQuantity: Int,
-        offerId: String?
+            product: Product,
+            newQuantity: Int,
+            oldQuantity: Int,
+            offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
@@ -231,74 +233,78 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         bindings.flagshipViewModel = if (FeatureFlippingConfig.isCriteoFlagshipEnabled()) {
             getViewModel {
                 stoFormatViewModelFactory.supplyFlagship(
-                    flagShipProductListener = object : ProductRegularListener {
-                        override fun onShoppingCartClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            addToShoppingCart(
-                                model.product,
-                                tagManager = tagManager,
-                                action = { quantity ->
-                                    viewModel.updateItemQuantity(model.product, quantity)
-                                    tagManager.sendProductAddBasketCriteo(
+                        flagShipProductListener = object : ProductRegularListener {
+                            override fun onShoppingCartClick(
+                                    model: CellProductModel,
+                                    stoFormat: StoFormat?
+                            ) {
+                                addToShoppingCart(
                                         model.product,
-                                        stoFormat,
-                                        quantity
-                                    )
-                                },
-                                isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                                    listOf(
-                                        model.product
-                                    )
+                                        tagManager = tagManager,
+                                        action = { quantity ->
+                                            viewModel.updateItemQuantity(model.product, quantity)
+                                            tagManager.sendProductAddBasketCriteo(
+                                                    model.product,
+                                                    stoFormat,
+                                                    quantity
+                                            )
+                                        },
+                                        isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                                                listOf(
+                                                        model.product
+                                                )
+                                        )
+                                )?.show()
+
+                            }
+
+                            override fun onShoppingCartQuantityClick(
+                                    model: CellProductModel,
+                                    stoFormat: StoFormat?
+                            ) {
+                                QuantityPickerDialog.show(
+                                        this@HomeActivity,
+                                        model.product,
+                                        viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount,
+                                        offerId = null,
+                                        stoFormat = stoFormat
                                 )
-                            )?.show()
 
-                        }
+                            }
 
-                        override fun onShoppingCartQuantityClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            QuantityPickerDialog.show(
-                                this@HomeActivity,
-                                model.product,
-                                viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount,
-                                offerId = null,
-                                stoFormat = stoFormat
-                            )
+                            override fun onAddToFavouriteListClick(product: Product) {/*Unused*/
+                            }
 
-                        }
-
-                        override fun onAddToFavouriteListClick(product: Product) {/*Unused*/
-                        }
-
-                        override fun onShowDetails(
-                            product: Product,
-                            productCellLayout: ProductCellLayout,
-                            stoFormat: StoFormat?
-                        ) {
-                            tagManager.sendOpenProductCriteo(product, stoFormat)
-                            goTo(
-                                ProductDetailsActivity.createIntent(
-                                    this@HomeActivity,
-                                    product,
-                                    FROM_FLAGSHIP,
-                                    stoFormat = stoFormat
+                            override fun onShowDetails(
+                                    product: Product,
+                                    productCellLayout: ProductCellLayout,
+                                    stoFormat: StoFormat?
+                            ) {
+                                tagManager.sendOpenProductCriteo(product, stoFormat)
+                                goTo(
+                                        ProductDetailsActivity.createIntent(
+                                                this@HomeActivity,
+                                                product,
+                                                FROM_FLAGSHIP,
+                                                stoFormat = stoFormat
+                                        )
                                 )
-                            )
-                        }
-                    },
-                    resources = AndroidResources(this),
-                    bannerClickListener = this,
-                    tagManager = tagManager
+                            }
+                        },
+                        resources = AndroidResources(this),
+                        bannerClickListener = this,
+                        tagManager = tagManager
                 )
             }
         } else {
             null
         }
 
-
+        viewModel.alertUserToConnect.observe(this, Observer{
+            if (it == true) {
+                displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
         productUniversesViewModel.actionGoToPromoGallery.observe(this, EmptyEventObserver {
             goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
         })
@@ -428,9 +434,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                val welcomeMsg = viewModel.getWelcomeMsg(
-                                   viewModel.userFirstName,
-                                   this.applicationContext,
-                                   Calendar.getInstance()
+                                       viewModel.userFirstName,
+                                       this.applicationContext,
+                                       Calendar.getInstance()
                                )
                                bindings.txtUserName.wording = welcomeMsg
                            },
@@ -488,8 +494,8 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                    shop_animations.go(true)
                                } else {
                                    bindings.shopAnimationsViewModel = viewModel.shopAnimations(
-                                       animations,
-                                       this@HomeActivity
+                                           animations,
+                                           this@HomeActivity
                                    )
                                    shop_animations.show(true)
 
@@ -533,25 +539,25 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                                val uiPendingOrder = it.first
                                                val loyaltyState = it.second
                                                if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
-                                                   uiPendingOrder.get()
+                                                       uiPendingOrder.get()
                                                ) else pendingOrderViewManager.hide()
                                                loyaltyViewManager.bindLoyalty(
-                                                   viewModel.userFirstName,
-                                                   !uiPendingOrder.isPresent,
-                                                   loyaltyState
+                                                       viewModel.userFirstName,
+                                                       !uiPendingOrder.isPresent,
+                                                       loyaltyState
                                                )
                                            }, {
                                                Timber.e(it.toString())
                                                CrashlyticsExceptionReporter.reportNotFatalException(
-                                                   it,
-                                                   "${HomeActivity::class.java.simpleName}OnResume"
+                                                       it,
+                                                       "${HomeActivity::class.java.simpleName}OnResume"
                                                )
                                            })
 
         val welcomeMsg = viewModel.getWelcomeMsg(
-            viewModel.userFirstName,
-            this.applicationContext,
-            Calendar.getInstance()
+                viewModel.userFirstName,
+                this.applicationContext,
+                Calendar.getInstance()
         )
         bindings.txtUserName.wording = welcomeMsg
     }
@@ -566,11 +572,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                val isUserLogin = it.third
                                showAlertDialog {
                                    setTitle(
-                                       getString(
-                                           R.string.title_change_pdv_force, storeName.toUpperCase(
-                                               Locale.getDefault()
+                                           getString(
+                                                   R.string.title_change_pdv_force, storeName.toUpperCase(
+                                                   Locale.getDefault()
                                            )
-                                       )
+                                           )
                                    )
                                    setMessage(getString(R.string.message_change_pdv_force))
                                    setCancelable(false)
@@ -596,11 +602,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                Glide.with(this@HomeActivity)
-                                   .load(it).apply {
-                                       RequestOptions()
-                                           .centerCrop()
-                                           .error(R.drawable.ic_home_background_image)
-                                   }.into(placeholderParallax)
+                                       .load(it).apply {
+                                           RequestOptions()
+                                                   .centerCrop()
+                                                   .error(R.drawable.ic_home_background_image)
+                                       }.into(placeholderParallax)
 
                            }, {
                                Timber.e(it)
@@ -691,25 +697,25 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
     private fun buildRemoteView(root: ViewGroup, remoteRowModel: HomeRemoteRowModel): View? {
         val remoteCardBinding = HomeRemoteConfigCardLayoutBinding.inflate(
-            layoutInflater,
-            null,
-            false
+                layoutInflater,
+                null,
+                false
         )
 
         remoteCardBinding.model = HomeRemoteCardViewModel(
-            remoteRowModel,
-            viewModel.remoteAssetsRepo,
-            onCtaClicked = { uri ->
-                remoteRowModel.eventName?.let {
-                    trackRemoteRowClick(it)
-                }
-                if (remoteRowModel.removeOnClick) {
-                    viewModel.hideHomeRemoteItem(
-                        remoteRowModel.id
-                    )
-                }
-                redirect(uri)
-            })
+                remoteRowModel,
+                viewModel.remoteAssetsRepo,
+                onCtaClicked = { uri ->
+                    remoteRowModel.eventName?.let {
+                        trackRemoteRowClick(it)
+                    }
+                    if (remoteRowModel.removeOnClick) {
+                        viewModel.hideHomeRemoteItem(
+                                remoteRowModel.id
+                        )
+                    }
+                    redirect(uri)
+                })
         remoteCardBinding.rootRemoteView.tag = "remote"
         return remoteCardBinding.rootRemoteView
 
@@ -717,9 +723,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
     private fun trackRemoteRowClick(eventName: String) {
         tagManager.tagEvent(
-            this,
-            appellant = eventName,
-            eventLabel = getString(R.string.interaction_score_innit_perso_score_home)
+                this,
+                appellant = eventName,
+                eventLabel = getString(R.string.interaction_score_innit_perso_score_home)
         )
     }
 
@@ -739,27 +745,27 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 homeStoreLayout.bindStore(storeStatus.store,
                                           onChangeStoreClickListener = {
                                               goTo(
-                                                  StoreLocatorActivity.createIntent(
-                                                      this
-                                                  ), REQUEST_CODE_LOCATOR
+                                                      StoreLocatorActivity.createIntent(
+                                                              this
+                                                      ), REQUEST_CODE_LOCATOR
                                               )
                                           },
                                           onStoreDetailsClickListener = {
                                               tagManager.tagEvent(
-                                                  context = this,
-                                                  eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${
-                                                      tagContext.screensVariables.get(
-                                                          TagContext.STORE_CITY_KEY
-                                                      )
-                                                  }",
-                                                  appellant = getString(R.string.interaction_home_show_shop_details)
+                                                      context = this,
+                                                      eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${
+                                                          tagContext.screensVariables.get(
+                                                                  TagContext.STORE_CITY_KEY
+                                                          )
+                                                      }",
+                                                      appellant = getString(R.string.interaction_home_show_shop_details)
                                               )
                                               goTo(
-                                                  StoreDetailActivity.createIntent(
-                                                      this,
-                                                      storeStatus.store,
-                                                      DRIVE
-                                                  )
+                                                      StoreDetailActivity.createIntent(
+                                                              this,
+                                                              storeStatus.store,
+                                                              DRIVE
+                                                      )
                                               )
                                           },
                                           onTimeSlotsClickListener = {
@@ -767,18 +773,18 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                           })
 
                 lifeTimeDisposables += productUniversesViewModel.setHomeUniverse(
-                    onSuccessHomeGalleries = {
-                        viewModel.homeGalleries.onSuccess(it)
-                        it.homeGallery?.shops?.let { homeShopsList ->
-                            tagManager.sendGalleriesECom(
-                                this,
-                                homeShop = homeShopsList,
-                                from = HOME
-                            )
-                        }
-                    }, onFailureHomeGalleries = {
-                        viewModel.homeGalleries.onError(it)
-                    })
+                        onSuccessHomeGalleries = {
+                            viewModel.homeGalleries.onSuccess(it)
+                            it.homeGallery?.shops?.let { homeShopsList ->
+                                tagManager.sendGalleriesECom(
+                                        this,
+                                        homeShop = homeShopsList,
+                                        from = HOME
+                                )
+                            }
+                        }, onFailureHomeGalleries = {
+                    viewModel.homeGalleries.onError(it)
+                })
 
                 bindStoreMessage(storeStatus.store)
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
@@ -825,12 +831,12 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                                                          tgtgContainner.show()
                                                                          tgtgButton.setOnClickListener {
                                                                              openCustomTab(
-                                                                                 BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink
+                                                                                     BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink
                                                                              )
                                                                          }
                                                                          tgtgMoreInfo.setOnClickListener {
                                                                              openCustomTab(
-                                                                                 BuildConfig.INTERMARCHE_TGTG_LINK
+                                                                                     BuildConfig.INTERMARCHE_TGTG_LINK
                                                                              )
                                                                          }
 
@@ -874,21 +880,21 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                    { nextTimeSlot ->
-                        if (nextTimeSlot.isNotEmpty()) {
-                            tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
-                            homeStoreLayout.updateNextDriveTimeSlot(nextTimeSlot.firstOrNull { it.accessMode != SHIPPING })
-                            homeStoreLayout.updateNextLadTimeSlot(nextTimeSlot.firstOrNull { it.accessMode == SHIPPING })
-                        } else {
-                            homeStoreLayout.displayTimeSlotErrorValues()
+                        { nextTimeSlot ->
+                            if (nextTimeSlot.isNotEmpty()) {
+                                tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
+                                homeStoreLayout.updateNextDriveTimeSlot(nextTimeSlot.firstOrNull { it.accessMode != SHIPPING })
+                                homeStoreLayout.updateNextLadTimeSlot(nextTimeSlot.firstOrNull { it.accessMode == SHIPPING })
+                            } else {
+                                homeStoreLayout.displayTimeSlotErrorValues()
+                                tagContext.updateNextSlot(null)
+                            }
+                        },
+                        {
                             tagContext.updateNextSlot(null)
+                            Timber.e(it)
+                            homeStoreLayout.displayTimeSlotErrorValues()
                         }
-                    },
-                    {
-                        tagContext.updateNextSlot(null)
-                        Timber.e(it)
-                        homeStoreLayout.displayTimeSlotErrorValues()
-                    }
                 )
     }
 
@@ -947,10 +953,10 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
      * *********************************************/
     override fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean) {
         goTo(
-            DownloadableVouchersActivity.createIntent(
-                context = this,
-                showLoadedVouchers = isMaximumReached
-            )
+                DownloadableVouchersActivity.createIntent(
+                        context = this,
+                        showLoadedVouchers = isMaximumReached
+                )
         )
     }
 
@@ -965,11 +971,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     override fun onShopSelected(homeShop: HomeShop) {
         tagManager.sendGallerieClickECom(this, homeShop, HOME)
         goTo(
-            ShopActivity.createIntent(
-                this@HomeActivity,
-                homeShop.shopId,
-                homeShop.images.headerImageUrl
-            )
+                ShopActivity.createIntent(
+                        this@HomeActivity,
+                        homeShop.shopId,
+                        homeShop.images.headerImageUrl
+                )
         )
     }
 
@@ -988,26 +994,26 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
     private fun showProspectus(uiHomeProspectus: UiHomeProspectus, position: Int) {
         if (FeatureFlippingConfig.isProspectusItmEnabled()) goTo(
-            FlutterProspectusActivity.createIntent(
-                this,
-                uiHomeProspectus.name,
-                uiHomeProspectus.catalogId,
-                uiHomeProspectus.homeProspectus
-            )
+                FlutterProspectusActivity.createIntent(
+                        this,
+                        uiHomeProspectus.name,
+                        uiHomeProspectus.catalogId,
+                        uiHomeProspectus.homeProspectus
+                )
         ) else goTo(
-            ProspectusActivity.createIntent(
-                this,
-                uiHomeProspectus.name,
-                uiHomeProspectus.catalogId,
-                uiHomeProspectus.homeProspectus
-            )
+                ProspectusActivity.createIntent(
+                        this,
+                        uiHomeProspectus.name,
+                        uiHomeProspectus.catalogId,
+                        uiHomeProspectus.homeProspectus
+                )
         )
         tagManager.sendShowProspectus(uiHomeProspectus.homeProspectus, position)
     }
 
 
     private fun onRefreshAll() {
-         viewModel.apply {
+        viewModel.apply {
             retryProspectusesLoad()
             retryNextSlots()
             retryLoyalty()
@@ -1020,7 +1026,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             })
             loadBanner()
             checkTgt(pdvId)
-            storeDisposable+= forceRefreshStore()
+            storeDisposable += forceRefreshStore()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({

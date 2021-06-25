@@ -19,15 +19,18 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -48,7 +51,6 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     private val camera by bindView<SurfaceView>(R.id.camera_view)
     private val lampButton by bindView<ImageView>(R.id.scanner_lamp)
-    private val viewPort by bindView<ViewPort>(R.id.scanner_viewport)
     private var rationaleDialog: AlertDialog? = null
 
     //Scanner corners images used here to change their color to green when detection occur
@@ -60,13 +62,12 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     @Inject lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
     val barCodeviewModel: BarCodeViewModeSearch by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
     @Inject lateinit var cameraSource: CameraSource
-    private var isLampEnabled : Boolean = false
+    private var isLampEnabled: Boolean = false
     protected val compositeDisposable = CompositeDisposable()
-    var detectFrameSet = false
 
     abstract val actionDetector: () -> Unit
 
-    var storeEcommerce  :Boolean = false
+    var storeEcommerce: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injectViewModel()
@@ -93,6 +94,11 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
         })
 
         initButtons()
+        barCodeviewModel.alertUserToConnect.observe(this, Observer {
+            if (it == true) {
+                displaySnackbar(string.alert_to_connect_add_to_cart)
+            }
+        })
     }
 
 
@@ -205,12 +211,14 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     }
 
 }
-class BarCodeViewModeSearchFactory(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext):Factory{
+
+class BarCodeViewModeSearchFactory(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext, val remoteParamsUseCase: RemoteParamsUseCase) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BarCodeViewModeSearch(barcodeEmitter=barcodeEmitter,getProductDetailsInteractor = getProductDetailsInteractor,shoppingCart = shoppingCart,userSession = userSession,tagContext = tagContext) as T
+        return BarCodeViewModeSearch(barcodeEmitter = barcodeEmitter, getProductDetailsInteractor = getProductDetailsInteractor, shoppingCart = shoppingCart, userSession = userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase) as T
     }
 }
-class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext):QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+
+class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext, override val remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
 
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
         return barcodeEmitter
@@ -220,7 +228,7 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
     }
 
     fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
-        return getProductDetailsInteractor.getProductById(ean,fromScan = true)
+        return getProductDetailsInteractor.getProductById(ean, fromScan = true)
                 .subscribeOn(ItmSchedulers.io())
     }
 

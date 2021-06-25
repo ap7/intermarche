@@ -331,7 +331,7 @@
 
         <Button
             style="@style/AppTheme.Button.Borderless"
-            visible='@{!model.isFavorite}'
+            visible='@{!model.isFavorite &amp;&amp; model.initialAddress != null}'
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

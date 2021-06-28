@@ -231,17 +231,6 @@ class DeliveryMethodsMainViewModel(
         return userProfile.isNewFeatureBannerHidden()
     }
 
-    fun refreshItmDeliveries() {
-        compositeDisposable += chooseDeliveryUseCase.refreshItmDeliveries()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    resetData()
-                }, {
-                    finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
-                })
-    }
-
     private fun goToNextScreen() {
         val servicesProviders = chooseDeliveryUseCase.getDeliveryServiceProviders()
 

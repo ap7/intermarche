@@ -35,7 +35,7 @@ class ChooseDeliveryUseCaseTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, storeRepository, storesManager, mock())
+        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, mock())
     }
 
     @Test
@@ -78,27 +78,5 @@ class ChooseDeliveryUseCaseTest {
         assertEquals(accessMode, arg.value.chosenAccessMode)
         assertEquals(slotId, arg.value.chosenSlotId)
         assertEquals(deliveryProviderId, arg.value.chosenDeliveryProviderId)
-    }
-
-    @Test
-    fun should_refresh_data_when_timeslot_fetched() {
-        // Given
-        given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData)
-
-        val storeId = "12345"
-        val newItemdeliveries = Data.deliveryMethods.copy()
-        val newDeliveries = Data.checkoutData.copy(deliveries =
-        Data.deliveries.copy(itmDeliveryMethods = newItemdeliveries))
-
-        given(storesManager.getStoreOrError()).willReturn(Single.just(
-                com.intermarche.moninter.domain.store.Data.store.copy(id = storeId)))
-        given(storeRepository.storeTimeSlots(storeId)).willReturn(Single.just(newItemdeliveries))
-
-        // When
-        val res = useCase.refreshItmDeliveries().test()
-
-        // Then
-        res.assertComplete()
-        verify(checkoutInfosRepository).updateData(eq(newDeliveries))
     }
 }

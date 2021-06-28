@@ -73,8 +73,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         if (resultCode != Activity.RESULT_OK) return
 
         when (requestCode) {
-            REQUEST_CODE_CHOOSE_ADDRESS -> activityViewModel.refreshItmDeliveries()
-            REQUEST_CODE_CREATE_ADDRESS -> activityViewModel.refreshItmDeliveries()
+            REQUEST_CODE_CHOOSE_ADDRESS, REQUEST_CODE_CREATE_ADDRESS -> activityViewModel.retryStepOne()
         }
     }
 

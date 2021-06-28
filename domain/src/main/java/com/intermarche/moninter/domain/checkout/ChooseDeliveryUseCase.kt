@@ -13,8 +13,6 @@ import io.reactivex.Completable
 class ChooseDeliveryUseCase(
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val shoppingCart: ShoppingCart,
-        private val storeRepository: StoreRepository,
-        private val storesManager: UserStoresManager,
         private val localPreferences: LocalPreferences
 ) {
 
@@ -124,13 +122,6 @@ class ChooseDeliveryUseCase(
     val hasMkpDeliveries
         get() = !data.deliveries.mkpDeliveryMethods.isNullOrEmpty()
                 && shoppingCart.countUniqueMkp > 0
-
-    fun refreshItmDeliveries(): Completable {
-        return storesManager.getStoreOrError()
-                .flatMap { storeRepository.storeTimeSlots(it.id) }
-                .map { refreshDeliveries(data.deliveries.copy(itmDeliveryMethods = it)) }
-                .toCompletable()
-    }
 
     fun refreshDeliveries(newDeliveries: GetDeliveriesUseCase.Deliveries) {
         data.deliveries = newDeliveries

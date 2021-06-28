@@ -318,13 +318,9 @@ class CheckoutModule {
     fun provideChooseDeliveryUseCase(
             checkoutInfosRepository: CheckoutInfosRepository,
             shoppingCart: ShoppingCart,
-            storeRepository: StoreRepository,
-            storesManager: UserStoresManager,
             localPreferences: LocalPreferences) = ChooseDeliveryUseCase(
             checkoutInfosRepository = checkoutInfosRepository,
             shoppingCart = shoppingCart,
-            storeRepository = storeRepository,
-            storesManager = storesManager,
             localPreferences = localPreferences)
 
 

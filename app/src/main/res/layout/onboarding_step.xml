@@ -32,8 +32,8 @@
 
         <ImageView
             android:id="@+id/onboarding_image"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/value_256dp"
+            android:layout_height="@dimen/value_256dp"
             android:layout_above="@+id/onboarding_title"
             imageUrl="@{model.imageUrl}"
             android:layout_centerHorizontal="true"
@@ -69,11 +69,10 @@
             android:textAlignment="center"
             android:layout_marginStart="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginBottom="@dimen/value_8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.7"
             tools:text="@string/onboarding_step1_text"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -11892,19 +11892,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "autopromo impression"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%autopromo_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -11942,19 +11942,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "edito impression"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%edito_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -11992,19 +11992,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "regie impression"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%regie_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12042,19 +12042,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "autopromo clic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%autopromo_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12092,19 +12092,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "edito clic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%edito_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12142,19 +12142,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "regie clic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%regie_name%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12179,6 +12179,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12244,19 +12248,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "product clic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%shelf_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12275,6 +12283,10 @@
               {
                 "key": "ITEM_BRAND",
                 "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
               },
               {
                 "key": "ITEM_ID",
@@ -12350,19 +12362,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "product detail"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12387,6 +12399,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12480,19 +12496,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::classic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12517,6 +12537,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12594,19 +12618,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::historic"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12631,6 +12659,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12716,19 +12748,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::promo popin"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12753,6 +12789,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12846,19 +12886,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::replace"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -12883,6 +12927,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -12976,19 +13024,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::regular products"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13013,6 +13065,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13098,19 +13154,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::express"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13135,6 +13195,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13212,19 +13276,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::shopping list"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13249,6 +13317,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13334,19 +13406,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::shopping list total"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13367,6 +13443,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13452,19 +13532,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "remove from cart::product"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13485,6 +13565,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13570,19 +13654,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "remove from cart::total"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13603,6 +13687,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13656,20 +13744,24 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "checkout"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": 1
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "CHECKOUT_STEP",
+                "value": 1
               }
             ]
           }
@@ -13689,6 +13781,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -13742,20 +13838,24 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "checkout"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%checkout_step%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "CHECKOUT_STEP",
+                "value": "%checkout_step%"
               }
             ]
           }
@@ -13773,6 +13873,10 @@
               {
                 "key": "ITEM_BRAND",
                 "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
               },
               {
                 "key": "ITEM_ID",
@@ -13836,20 +13940,44 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "purchase"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%order_id%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "SHIPPING",
+                "value": "%order_delivery_value%"
+              },
+              {
+                "key": "TAX",
+                "value": "%order_tax%"
+              },
+              {
+                "key": "TRANSACTION_ID",
+                "value": "%order_id%"
+              },
+              {
+                "key": "VALUE",
+                "value": "%order_total_value%"
+              },
+              {
+                "key": "CURRENCY",
+                "value": "EUR"
+              },
+              {
+                "key": "COUPON",
+                "value": "%order_voucher_name%"
               }
             ]
           }
@@ -13867,6 +13995,10 @@
               {
                 "key": "ITEM_BRAND",
                 "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
               },
               {
                 "key": "ITEM_ID",
@@ -13962,19 +14094,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "add to cart::autocompletion"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -13995,6 +14131,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -14088,19 +14228,23 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "remove from cart::autocompletion"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "ITEM_LIST",
+                "value": "%list_name%"
+              },
+              {
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]
@@ -14117,15 +14261,15 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "purchase partenaires"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%order_id%"
               },
               {
@@ -14202,15 +14346,15 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "purchase complement"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%order_id%"
               },
               {
@@ -14291,6 +14435,10 @@
                 "value": "%product_brand%"
               },
               {
+                "key": "ITEM_CATEGORY",
+                "value": "%shelf_tree%"
+              },
+              {
                 "key": "ITEM_ID",
                 "value": "%product_id%"
               },
@@ -14364,19 +14512,19 @@
             "key": "ecommerceBundle",
             "values": [
               {
-                "key": "EVENT_ACTION",
+                "key": "event_action",
                 "value": "product scan"
               },
               {
-                "key": "EVENT_CATEGORY",
+                "key": "event_category",
                 "value": "ecommerce"
               },
               {
-                "key": "EVENT_LABEL",
+                "key": "event_label",
                 "value": "%page_type%"
               },
               {
-                "key": "PAGE_NAME",
+                "key": "page_name",
                 "value": "%page_name%"
               }
             ]

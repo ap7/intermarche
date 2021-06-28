@@ -52,7 +52,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(val editShippingAddressAs
 class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                           private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                           userAddressesRepository: UserAddressesRepository,
-                                          private val initialAddress: UserAddress?,
+                                          val initialAddress: UserAddress?,
                                           val forceFavorite: Boolean,
                                           val restrictToStore: Boolean,
                                           val validator: FormValidator = FormValidator(),

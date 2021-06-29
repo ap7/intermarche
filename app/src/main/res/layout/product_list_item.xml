@@ -443,14 +443,15 @@
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
 
-		<include android:id="@+id/search_result_cell_benefit"
+        <include android:id="@+id/search_result_cell_benefit"
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             android:visibility="gone"
             bind:benefitView="@{model.cellModel.benefit}"
             bind:hasBenefit="@{model.hasBenefit}"
             bind:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
-            bind:layout_constraintTop_toTopOf="@id/cart_buttons_container"
+            bind:layout_constraintTop_toBottomOf="@id/pictos"
+            app:layout_constraintBottom_toBottomOf="parent"
             bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
             tools:visibility="visible" />
 

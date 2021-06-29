@@ -435,7 +435,6 @@
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             android:visibility="gone"
-            app:layout_constraintTop_toTopOf="@+id/search_result_cell_origin_price"
             bind:benefitView="@{model.cellModel.benefit}"
             bind:hasBenefit="@{model.hasBenefit}"
             bind:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"

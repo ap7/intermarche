@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -54,6 +55,18 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
         })
         viewModel.trackingInteraction.observe(this, Observer {
             tagManager.tagEvent(this, getString(it.first), it.second)
+        })
+        viewModel.shouldAlertUserAboutSavings.observe(this, Observer {
+            if (it) {
+                showAlertDialog {
+                    setTitle(getString(R.string.checkout_warning_title))
+                    setMessage(getString(R.string.conso_mieux_savings_alert_pdv))
+                    setCancelable(true)
+                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                    }
+                }
+            }
         })
     }
 

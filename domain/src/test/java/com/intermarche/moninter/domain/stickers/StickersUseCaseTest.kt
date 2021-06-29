@@ -63,7 +63,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
 
@@ -83,7 +84,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -101,7 +103,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
 
@@ -124,7 +127,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
 
@@ -152,7 +156,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
 
@@ -319,7 +324,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = emptyList(),
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
 
 
         // When
@@ -354,7 +360,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
 
@@ -376,7 +383,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
                 cacomPilotPdvList = emptyList(),
                 fullInvestiPilotPdvList = emptyList(),
-                bagManagementPilotPdvList = emptyList())))
+                bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
 
 
         // When
@@ -423,7 +431,8 @@ class StickersUseCaseTest {
         given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
             cacomPilotPdvList = emptyList(),
             fullInvestiPilotPdvList = emptyList(),
-            bagManagementPilotPdvList = emptyList())))
+            bagManagementPilotPdvList = emptyList(),
+                bilanConsoPdvList = emptyList())))
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(

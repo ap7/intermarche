@@ -77,8 +77,11 @@ class PackagesSellerMainViewModel(
         nextRedirection.value = if (currentIndex < (cartSellers.size - 1)) {
             currentIndex++
             NextSellerRedirection(seller = cartSellers.elementAt(currentIndex), isFirst = false)
+        } else if (!chooseDeliveryUseCase.hasItmDeliveries
+            && cartSellers.size == 1) {
+            RecapAddress
         } else {
-            ContinueCheckout
+            RecapDelivery
         }
     }
 

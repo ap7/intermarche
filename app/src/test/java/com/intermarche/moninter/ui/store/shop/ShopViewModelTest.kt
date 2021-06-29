@@ -86,32 +86,4 @@ class ShopViewModelTest {
         // Then
         verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
     }
-
-    @Test
-    fun should_observe_true_when_store_is_ecommerce() {
-        // Given
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        // Then
-        viewModel.observeSearchAvailability()
-                .test()
-                .assertValueCount(1)
-                .assertValue(true)
-    }
-
-    @Test
-    fun should_observe_false_when_store_is_not_ecommerce() {
-        // Given
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
-        // Then
-        viewModel.observeSearchAvailability()
-                .test()
-                .assertValueCount(1)
-                .assertValue(false)
-    }
 }
-
-
-private val category2 = ProductCategory(2, "name", "url", 2, false)
-private val category1 = ProductCategory(1, "name", "url", 0, false)

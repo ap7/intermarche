@@ -9,8 +9,10 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.checkout.recap.toFormattedAddress
+import com.intermarche.moninter.ui.recap.RecapAddressRedirections.FinishLaunchStepOne
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
@@ -20,6 +22,7 @@ class RecapAddressViewModel(
         private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
         private val recapUseCase: RecapUseCase
 ) : RecapBaseViewModel(totalCommandUseCase) {
+    val actionRedirection = LiveEvent<RecapAddressRedirections>()
 
     val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
 
@@ -215,6 +218,23 @@ class RecapAddressViewModel(
         recapUseCase.phoneNumber = phoneNumber.get()
     }
 
+    fun updateShippingAddress(requestUpdate: Boolean?, chosenAddress: UserAddress?) {
+        if (isAddressRestrictedToCurrentStore()) {
+            actionRedirection.pushEvent(FinishLaunchStepOne)
+        } else if (requestUpdate == true) {
+            initAddresses(true)
+        } else {
+            chosenAddress?.let {
+                setupShippingAddress(it)
+                manageDeliveryInstructions(it)
+            }
+        }
+    }
+
+}
+
+sealed class RecapAddressRedirections {
+    object FinishLaunchStepOne: RecapAddressRedirections()
 }
 
 class RecapAddressViewModelFactory(

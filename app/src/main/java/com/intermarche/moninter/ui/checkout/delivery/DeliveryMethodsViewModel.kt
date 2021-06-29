@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -21,12 +20,16 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
-import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.RecapAddress
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
@@ -59,15 +62,9 @@ class DeliveryMethodsMainViewModel(
     val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
     val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
-    enum class DeliveryMethodsNextActivityType {
-        DELIVERY_SERVICE_PROVIDERS,
-        MKP_PACKAGES_SELLER,
-        CHECKOUT_RECAP_ACTIVITY;
-    }
-
     enum class PopupType { CLOSED_SHELFS; }
 
-    val nextActivityToDisplay = MutableLiveData<DeliveryMethodsNextActivityType>()
+    val nextActivityToDisplay = LiveEvent<DeliveryMethodsRedirections>()
 
     var showMessageDelete = false
 
@@ -249,20 +246,18 @@ class DeliveryMethodsMainViewModel(
         val servicesProviders = chooseDeliveryUseCase.getDeliveryServiceProviders()
 
         val next = if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
-            DeliveryMethodsNextActivityType.DELIVERY_SERVICE_PROVIDERS
-
+            DeliveryServiceProviders
         } else if (FeatureFlippingConfig.isMkpV2Enabled()) {
             if (chooseDeliveryUseCase.hasMkpDeliveries) {
-                DeliveryMethodsNextActivityType.MKP_PACKAGES_SELLER
+                MKPPackagesSeller
             } else {
-                DeliveryMethodsNextActivityType.CHECKOUT_RECAP_ACTIVITY
+                RecapAddress
             }
-
         } else {
-            DeliveryMethodsNextActivityType.CHECKOUT_RECAP_ACTIVITY
+            CheckoutRecap(showMessageDelete)
         }
 
-        nextActivityToDisplay.postValue(next)
+        nextActivityToDisplay.pushEvent(next)
     }
 
     override fun onCleared() {
@@ -273,6 +268,13 @@ class DeliveryMethodsMainViewModel(
     fun clearData() {
         chooseDeliveryUseCase.clearData()
     }
+}
+
+sealed class DeliveryMethodsRedirections {
+    object DeliveryServiceProviders: DeliveryMethodsRedirections()
+    object MKPPackagesSeller: DeliveryMethodsRedirections()
+    class CheckoutRecap(val showMessageDelete: Boolean): DeliveryMethodsRedirections()
+    object RecapAddress: DeliveryMethodsRedirections()
 }
 
 

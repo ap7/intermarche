@@ -21,10 +21,12 @@ class RemotePilotPdvRepoImpl(val remoteConfigContract: RemoteConfigContract) : R
 data class PilotPdvJson(
         @SerializedName("cacom") val cacomPilotPdvList: List<String>?,
         @SerializedName("full_investi") val fullInvestiPilotPdvList: List<String>?,
-        @SerializedName("consigne_sac") val bagManagementPilotPdvList: List<String>?
+        @SerializedName("consigne_sac") val bagManagementPilotPdvList: List<String>?,
+        @SerializedName("bilan_conso") val bilanConsoPdvList: List<String>?
 ) {
     fun toDomain() = PilotPdv(
             cacomPilotPdvList = cacomPilotPdvList ?: emptyList(),
             fullInvestiPilotPdvList = fullInvestiPilotPdvList ?: emptyList(),
-            bagManagementPilotPdvList = bagManagementPilotPdvList ?: emptyList())
+            bagManagementPilotPdvList = bagManagementPilotPdvList ?: emptyList(),
+            bilanConsoPdvList = bilanConsoPdvList ?: emptyList())
 }

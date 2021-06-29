@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/tools"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
 	<data>
 
@@ -105,7 +105,7 @@
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/families_tabs"
                 style="@style/AppTheme.TabLayout"
-                visible="@{emptyStateViewModel == null &amp;&amp; noEcommerceViewHolder.visible}"
+                visible="@{emptyStateViewModel == null &amp;&amp; !noEcommerceViewHolder.visible}"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
@@ -145,7 +145,7 @@
         <include
             android:id="@+id/not_ecommerce_view"
             layout="@layout/not_ecommerce_layout"
-			app:model="@{noEcommerceViewHolder}"
+			bind:model="@{noEcommerceViewHolder}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"

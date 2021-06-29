@@ -1906,9 +1906,7 @@
 
 	<string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
 	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
-	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.​</string>
-	<string name="score_innit_explanation_bilan_2_title">Bon à savoir :</string>
-	<string name="score_innit_explanation_bilan_2_message">Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
+	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.\n\nBon à savoir : Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
 	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
 	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
@@ -2207,6 +2205,7 @@
 	<string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
 	<string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
 	<string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
+	<string name="conso_mieux_savings_alert_pdv">Pour l’instant, les économies que vous avez réalisées dans votre magasin habituel ne sont pas comprises dans le total affiché.​</string>
 	<string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
 	<string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
 	<string name="conso_mieux_reports_shopping">Accéder aux rayons</string>

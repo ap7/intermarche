@@ -12,6 +12,7 @@ import com.github.mikephil.charting.data.PieEntry
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_INNIT
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
@@ -83,11 +84,11 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
 
         lifecycle.addObserver(viewModel)
         viewModel.trackingScreen.observe(this, Observer {
-            tagContext.updateConsumptionTypeKey(SCREEN_REPORTS_INNIT)
+            tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
             tagManager.tagScreenView(this, it)
         })
         viewModel.trackingInteraction.observe(this, Observer {
-            tagManager.tagEvent(this, getString(it.first), null)
+            tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
         })
         viewModel.tabsToDisplay.observe(this, Observer {
             bindings.navBarSectionsReports.removeAllTabs()
@@ -111,7 +112,6 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             description.isEnabled = false
             legend.isEnabled = false
             isRotationEnabled = false
-            rotationAngle = 0f
             holeRadius = 65f
         }
     }

@@ -11703,7 +11703,7 @@
           },
           {
             "key": "event_action",
-            "value": "clic renseigner mes preferences"
+            "value": "clic completer mes preferences"
           },
           {
             "key": "event_label",
@@ -11727,7 +11727,7 @@
           },
           {
             "key": "event_action",
-            "value": "clic completer mes preferences"
+            "value": "clic modifier mes preferences"
           },
           {
             "key": "event_label",
@@ -11803,7 +11803,55 @@
           },
           {
             "key": "event_label",
-            "value": "%valeur_date%"
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_details_conso_axe_question",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "bilan conso"
+          },
+          {
+            "key": "event_action",
+            "value": "clic detail jauge"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_details_conso_axe",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "bilan conso"
+          },
+          {
+            "key": "event_action",
+            "value": "clic axe jauge"
+          },
+          {
+            "key": "event_label",
+            "value": "%consumption_type%"
           },
           {
             "key": "event_screen",

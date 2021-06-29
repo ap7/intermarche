@@ -39,8 +39,8 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.getItemsCountLabel
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
-import com.intermarche.moninter.ui.checkout.toItemCountLabel
 import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.checkout.toUiPaymentOption
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -205,7 +205,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
 
                                storeLabelView.wording = store.fullStoreName
                                storeAddressView.wording = store.fullAddress
-                               title_cart_total.wording = recapViewModel.shoppingCartSummary.toItemCountLabel(androidResources)
+                               title_cart_total.wording = getItemsCountLabel(androidResources, recapViewModel.orderRecapUseCase.cartItems?.filter { !it.product.isMarketPlace }?.size ?: 0)
                                orderNumberView.wording = resources.getString(R.string.order_recap_number, recapViewModel.orderRecapUseCase.getItmOrderId())
                                cartAmountView.wording = androidResources.getString(string.order_recap_total_commande, PriceFormatter.format(Locale.getDefault(), currency, recapViewModel.orderTotalCommandUseCase.totalPayableValue))
                                recapViewModel.chooseDeliveryUseCase.getChosenAccessMode()?.let { chosenAccessMode ->

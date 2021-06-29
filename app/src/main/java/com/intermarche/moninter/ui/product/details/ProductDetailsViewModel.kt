@@ -365,10 +365,13 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         } else {
             updateQuantity(null)
         }
-        if (productDetails != null) {
-            setDetails(productDetails)
-        } else {
+
+        val rules = productDetails?.product?.addToCartRules
+
+        if ((rules != null && rules.addToCart) || productDetails == null) {
             loadDetails()
+        } else {
+            setDetails(productDetails)
         }
     }
 
@@ -729,6 +732,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
+        unavailableBottomViewModel.displayIfNeeded()
     }
 
     // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean

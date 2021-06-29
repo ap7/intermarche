@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
 import com.intermarche.moninter.domain.product.details.OriginInfo
 import com.intermarche.moninter.domain.product.details.OriginInfosProductType
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
+import com.intermarche.moninter.domain.product.details.ProductInfoSection.Companion.ALLERGENE_ID
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
@@ -43,7 +43,7 @@ class ProductInfoViewModel(private val productInfo: ProductInformations?, val or
 
         productInfo?.sections?.forEach {
             var value = it.value
-            if (it.id == ALLERGENES) {
+            if (it.id == ALLERGENE_ID) {
                 value = it.value.replace(";", ", ").toUpperCase(Locale.FRANCE)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))

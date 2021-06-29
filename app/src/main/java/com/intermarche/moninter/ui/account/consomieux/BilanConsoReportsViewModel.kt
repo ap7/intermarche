@@ -15,8 +15,12 @@ import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.getReportType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import timber.log.Timber
 
 class BilanConsoReportsViewModelFactory(private val reportsUseCase: ReportsUseCase,
@@ -29,7 +33,6 @@ class BilanConsoReportsViewModelFactory(private val reportsUseCase: ReportsUseCa
 class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                                  storesManager: UserStoresManager) : BilanConsoBaseViewModel(reportsUseCase = reportsUseCase, storesManager = storesManager) {
 
-
     val tabsToDisplay = MutableLiveData<List<ReportsNavigationTabs>>()
     val centerPieClicked = MutableLiveData<Boolean>()
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, Int>>>()
@@ -38,18 +41,21 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     var currentReports: BilanConsoReports? = null
     var ordersByScore = listOf<Pair<ScoreLevel, Int>>()
 
-
-    val scorePerso = ObservableBoolean(false)
-    val emptyStateVisibility = ObservableBoolean(false)
-
     private val tabsAvailable = arrayListOf<ReportsNavigationTabs>()
     val tabsVisible = ObservableBoolean(false)
     var currentTab = ReportsNavigationTabs.SCORE
+
+    val scorePerso = ObservableBoolean(false)
+    var backgroundColorID = ObservableInt(R.color.grey_init_background)
+
     val pieChartVisible = ObservableBoolean(true)
+
     val gaugePercentGuideline = ObservableFloat(0f)
     val matchingGaugePercent = ObservableString("")
     val pictoGauge = ObservableInt(0)
     val subTextID = ObservableInt(0)
+
+    val emptyState = ObservableField<EmptyStateViewModel>()
 
     fun onClickQuestionnaire() {
         trackingInteraction.value = Pair(if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill, "")
@@ -72,6 +78,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
             disposable.add(request
                     .doOnSubscribe {
                         scoreSelectedList.clear()
+                        emptyState.set(null)
                     }
                     .subscribe({ report ->
                         currentReports = report
@@ -81,6 +88,9 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
 
                     }, {
                         Timber.e(it)
+                        emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+                                ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
+                        detailsLoaded.set(true)
                     }))
         }
         isEcommerce()
@@ -95,7 +105,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                 }
             }
             tabsToDisplay.value = tabsAvailable
-            tabsVisible.set(tabsAvailable.isNotEmpty())
+            tabsVisible.set(tabsAvailable.size > 1 && FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled())
         }
     }
 
@@ -109,18 +119,18 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         currentReports?.let { safeReport ->
             disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
                 if (mapOrdersScore.isEmpty()) {
-                    emptyStateVisibility.set(true)
+                    tabChanged(ReportsNavigationTabs.SCORE)
+                    val listActions = if (isEcommerce.get()) listOf(ActionViewModel(actionRes = R.string.conso_mieux_reports_shopping, onClick = { onClickShopping() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action)) else emptyList()
+                    emptyState.set(EmptyStateViewModel(titleRes = R.string.conso_mieux_reports_empty_title, infoRes = R.string.conso_mieux_reports_empty_message,
+                            imageRes = R.drawable.ic_empty_piechart, actions = listActions))
                     trackingScreen.value = SCREEN_REPORTS_EMPTY
+                    backgroundColorID.set(R.color.white)
                 } else {
-                    emptyStateVisibility.set(false)
+                    emptyState.set(null)
                     ordersByScore = mapOrdersScore
                     ordersSorted.postValue(ordersByScore)
                     prepareDetailList()
-                    if (scorePerso.get()) {
-                        trackingScreen.value = SCREEN_REPORTS_CUSTOM
-                    } else {
-                        trackingScreen.value = SCREEN_REPORTS_STANDART
-                    }
+                    backgroundColorID.set(R.color.grey_init_background)
                 }
                 detailsLoaded.set(true)
             }, {
@@ -149,7 +159,11 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                     }
                 }
             }
-
+        }
+        if (scorePerso.get()) {
+            trackingScreen.value = SCREEN_REPORTS_CUSTOM
+        } else {
+            trackingScreen.value = SCREEN_REPORTS_STANDART
         }
     }
 

@@ -438,7 +438,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     private fun resolveNextStep(deliveries: Deliveries) {
         val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
         injector.initializeCheckoutComponent(deliveries, cartSummary)
-        onlinePreferences.clearCheckoutData()
         val itmDeliveries = deliveries.itmDeliveryMethods
         val mkpDeliveries = deliveries.mkpDeliveryMethods
         if (FeatureFlippingConfig.isMkpV2Enabled()) {

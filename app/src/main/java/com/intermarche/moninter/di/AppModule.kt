@@ -202,7 +202,7 @@ import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactory
-import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModelFactory
+import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
@@ -788,8 +788,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources): ScanResultViewModelFactory {
-        return ScanResultViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources)
+    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources): ProductQuickViewViewModelFactory {
+        return ProductQuickViewViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources)
     }
 
     @Provides

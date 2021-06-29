@@ -6,6 +6,7 @@ import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -29,6 +30,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     var disposable = CompositeDisposable()
 
     val detailsLoaded = ObservableBoolean(false)
+    val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
@@ -86,7 +88,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.values()
                     .filter {
                         if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            previousYearEnabled
+                            previousYearEnabled && FeatureFlippingConfig.isSavingsLastYearEnabled()
                         } else {
                             true
                         }
@@ -104,15 +106,15 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         override fun onNothingSelected(parent: AdapterView<*>?) {}
 
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, "")
-            dateChanged(position)
+            val newDate = BilanConsoDateSelected.values()[position]
+            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, parent?.context?.getString(newDate.wording)?.toSlugify() ?: "")
+            dateChanged(newDate)
         }
     }
 
-    private fun dateChanged(position: Int) {
-        val newDate = BilanConsoDateSelected.values()[position]
-        if (dateSelected != newDate) {
-            dateSelected = newDate
+    private fun dateChanged(date: BilanConsoDateSelected) {
+        if (dateSelected != date) {
+            dateSelected = date
             loadInfos()
         }
     }

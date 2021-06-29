@@ -11,7 +11,9 @@
         android:background="@color/off_white"
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_8dp"
-        android:paddingTop="@dimen/value_8dp">
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/zero">
 
         <ImageView android:id="@+id/cart_header_option_menu"
             visible="@{viewModel.deleteCartVisible}"
@@ -22,8 +24,8 @@
             android:onClick="@{viewModel::onClickDeleteCart}"
             android:paddingStart="@dimen/value_12dp"
             android:paddingTop="@dimen/value_4dp"
-            android:paddingEnd="@dimen/value_12dp"
             android:paddingBottom="@dimen/value_4dp"
+            android:paddingEnd="@dimen/zero"
             android:src="@drawable/more_menu_horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -90,7 +92,7 @@
             android:layout_height="wrap_content"
             app:layout_constraintHorizontal_bias="1"
             android:gravity="end"
-            android:paddingEnd="@dimen/value_16dp"
+            android:paddingEnd="@dimen/zero"
             android:paddingStart="@dimen/value_16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/cart_header_title"

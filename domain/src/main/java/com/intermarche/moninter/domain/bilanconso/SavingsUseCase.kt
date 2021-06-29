@@ -1,11 +1,13 @@
 package com.intermarche.moninter.domain.bilanconso
 
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 import java.util.*
 
-class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfile: UserProfile) {
+class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfile: UserProfile, val pdvsPilot: RemotePilotPdvRepo, val onlinePreferences: OnlinePreferences) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
@@ -23,6 +25,12 @@ class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfil
 
     fun getSavingsForLastYear(): Single<BilanConsoSavings> {
         return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().get(Calendar.YEAR) - 1).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+    }
+
+    fun isUserInPdvWithoutUpdatedSavings(): Single<Boolean> {
+        return pdvsPilot.getPilotPdvList().map {
+            onlinePreferences.getAccount()?.storeId in it.bilanConsoPdvList
+        }
     }
 
 }

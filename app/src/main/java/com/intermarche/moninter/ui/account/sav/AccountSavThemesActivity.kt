@@ -51,8 +51,11 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_ORDER) && (resultCode == Activity.RESULT_OK)) {
-            setResult(Activity.RESULT_OK)
+        if (requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER
+            || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_ORDER) {
+            if (resultCode == Activity.RESULT_OK) {
+                setResult(Activity.RESULT_OK)
+            }
             finish()
         }
     }

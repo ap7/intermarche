@@ -310,6 +310,11 @@
             android:label="@string/payment_title"
             android:parentActivityName=".ui.checkout.payment.PaymentActivity"/>
         <activity
+            android:name=".ui.checkout.payment.PELWebViewActivity"
+            android:label="@string/payment_title"
+            android:parentActivityName=".ui.checkout.payment.PaymentActivity"/>
+        <activity
+
             android:name=".ui.CallbackActivity"
             android:theme="@style/AppTheme.Callback"/>
         <activity
@@ -418,10 +423,6 @@
             android:label="@string/delivery_service_provider_title" />
 
         <activity android:name=".system.ShortcutInterceptorActivity"/>
-
-
-        <activity android:name=".system.PaymentValidationActivity"
-            android:launchMode="singleTask" />
         <activity android:name=".ui.tagdebug.TagDebugActivity"
             android:screenOrientation="userPortrait" />
         <activity android:name=".ui.tagdebug.TagDebugDetailActivity"

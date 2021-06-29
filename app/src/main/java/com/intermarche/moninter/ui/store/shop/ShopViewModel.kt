@@ -12,23 +12,20 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
-import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 
 class ShopViewModel(
         private val getShopUseCase: GetShopUseCase,
@@ -40,7 +37,6 @@ class ShopViewModel(
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
-    val isSearchAvailable = ObservableBoolean(false)
     var listener: ShopViewModelListener? = null
     private val compositeDisposable = CompositeDisposable()
     val bannerImageUrl = ObservableString("")
@@ -61,17 +57,6 @@ class ShopViewModel(
                 .mapStateWithRetry(retry)
     }
 
-    fun observeSearchAvability() {
-        compositeDisposable += observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isSearchAvailable.set(it) },
-                           {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${ShopViewModel::class.java.simpleName}observeSearchAvability")
-                           })
-    }
-
     fun onSearch() = listener?.onSearch()
 
     fun retry() {
@@ -84,7 +69,7 @@ class ShopViewModel(
     }
 
     fun getBannerImage(shopId: String, imageUrl: String?) {
-        if (isPromotionsById(shopId)) {
+        if (isPromotionsById(shopId) && imageUrl.isNullOrBlank()) {
             bannerImageSrc.set(R.drawable.bg_shop_promotion)
             bannerImageVisibility.set(true)
         } else {
@@ -125,18 +110,15 @@ class ShopViewModel(
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
-
     /**
      * True if Store proposes Ecommerce services else False for "carrelage"
      */
-    fun isEcommerceAvailable(): Observable<Boolean> {
-        return storesManager.observeStoreStatus()
+    fun isEcommerceAvailable(): Single<Boolean> {
+        return storesManager.getStoreOrError()
                 .map {
-                    if (it is StorePresent) {
-                        it.store.eCommerceIsAvailable()
-                    } else false
+                    it.eCommerceIsAvailable()
                 }
+                .onErrorReturn { false }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
     }

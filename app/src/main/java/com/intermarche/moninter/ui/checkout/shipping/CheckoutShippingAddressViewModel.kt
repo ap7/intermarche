@@ -2,6 +2,10 @@ package com.intermarche.moninter.ui.checkout.shipping
 
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.Lifecycle.Event.ON_CREATE
+import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -37,7 +41,7 @@ class DeliveryShippingViewModelFactory(
  */
 class CheckoutShippingAddressViewModel(
         private val checkoutAddressesUseCase: CheckoutAddressesUseCase
-        ) : ViewModel() {
+        ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -127,7 +131,6 @@ class CheckoutShippingAddressViewModel(
 
     init {
         compositeDisposable += deliveryAddressSubject.subscribe(::updateAddress)
-        refreshData()
     }
 
     /* *********************************************
@@ -138,6 +141,7 @@ class CheckoutShippingAddressViewModel(
      * Force fetch default address. This is done at viewModel init time, but for some reason this could be re-processed
      * if necessary (network error, etc...)
      */
+    @OnLifecycleEvent(ON_CREATE)
     fun refreshData() {
         if (isLoading.get()){
             return

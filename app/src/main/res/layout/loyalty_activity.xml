@@ -111,7 +111,7 @@
                         android:foreground="?attr/selectableItemBackground"
                         android:adjustViewBounds="true"
                         android:importantForAccessibility="no"
-                        android:scaleType="centerCrop"
+                        android:scaleType="fitCenter"
                         tools:src="@drawable/img_loyalty_friez_separator"
                         imageUrl="@{model.stickersBanner}"
                         visible="@{model.stickersBanner != null}"

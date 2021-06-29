@@ -123,6 +123,19 @@ class PaymentViewModelTest {
         assertThat(result).isFalse()
     }
 
+    @Test
+    fun should_display_error_when_tos_and_payment_not_valid() {
+        // Given
+        given(validator.validateForm()).willReturn(false)
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertTrue(viewModel.termsOfService.hasTosError.get())
+        // payment is handled by
+    }
+
     /*
     @Test
     fun should_be_valid_when_validator_says_it_is_valid_and_details_are_valid_too() {
@@ -157,15 +170,20 @@ class PaymentViewModelTest {
     }
 
     @Test
+    fun should_cta_activated_at_start() {
+        viewModel.footerViewModel.isValid.observeForever { }
+
+        // Cta activated by default
+        assertTrue(viewModel.footerViewModel.isValid.value == true)
+    }
+
+    @Test
     fun should_cta_activated_when_tos_and_payment_valid() {
         // Given
         val viewMock = mock<CompoundButton>()
         viewModel.footerViewModel.isValid.observeForever { }
 
         // Then
-        // cta not activated by default
-        assertFalse(viewModel.footerViewModel.isValid.value == true)
-
         val paymentMethodViewModel = viewModel.paymentMethodViewModel
 
         // When

@@ -141,19 +141,12 @@ class PaymentViewModel(
     val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
     val isLoading = MutableLiveData<Boolean>(false)
 
-    private val isValid = MediatorLiveData<Boolean>()
-
-    init {
-        isValid.addSource(termsOfService.isTosChecked) { updateIsValid() }
-        isValid.addSource(paymentMethodViewModel.isValid) { updateIsValid() }
-    }
-
     var footerViewModel = CartFooterViewModel(
             price = totalCommandUseCase.totalPayable.toLiveData(),
             count = MutableLiveData(totalCommandUseCase.count),
             savings = MutableLiveData(totalCommandUseCase.savings),
             nextTextId = R.string.payment_cta,
-            isValid = isValid,
+            isValid = MutableLiveData(true),
             isLoading = isLoading,
             clickAction = ::order)
 
@@ -186,11 +179,16 @@ class PaymentViewModel(
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
-    fun validate() = termsOfService.validateTos()
-            && formValidator.validateForm()
-            && paymentMethodViewModel.validate()
+    fun validate(): Boolean {
+        // Call these separately to display error labels.
+        val isTosValid = termsOfService.validateTos()
+        val isPaymentMethodValid = paymentMethodViewModel.validate()
+        val isFormValid = formValidator.validateForm()
+
+        return isTosValid && isPaymentMethodValid && isFormValid
             && paymentDetails.get().let { it == null || it.isValid }
             && (cashback == null || cashback.isValid())
+    }
 
 
     fun resetCashback() {
@@ -326,11 +324,6 @@ class PaymentViewModel(
      * Internal
      * *********************************************/
     private val compositeDisposable = CompositeDisposable()
-
-    private fun updateIsValid() {
-        isValid.value = termsOfService.isTosChecked.value == true
-                && paymentMethodViewModel.isValid.value == true
-    }
 
     private fun buildPackagesItems(): List<AutobindedViewModel> {
         val list = mutableListOf<AutobindedViewModel>()

@@ -857,7 +857,7 @@ class TagManager(private val tagLooper: TagLooper,
 
 
     @SuppressLint("CheckResult")
-    fun tagEvent(context: Context, appellant: String, eventLabel: String?, eventPageName: String? = null) {
+    fun tagEvent(context: Context, appellant: String, eventLabel: String? = null, eventPageName: String? = null) {
         if (!isPdmParsed) {
             initPDMData(context)
                     .subscribe({

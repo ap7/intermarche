@@ -46,7 +46,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
         const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
         const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
-
         const val ACTION_REFRESH_STEP_ONE = "action_refresh_step_one"
 
         fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()

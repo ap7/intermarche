@@ -5,7 +5,6 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
@@ -130,8 +129,11 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
-    fun provideShippingAddressViewModel(checkoutAddressesUseCase: CheckoutAddressesUseCase): CheckoutShippingAddressViewModel {
-        return CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
+    fun provideShippingAddressViewModel(
+            checkoutAddressesUseCase: CheckoutAddressesUseCase,
+            chooseDeliveryUseCase: ChooseDeliveryUseCase
+    ): CheckoutShippingAddressViewModel {
+        return CheckoutShippingAddressViewModel(checkoutAddressesUseCase, chooseDeliveryUseCase)
     }
 
     @Provides

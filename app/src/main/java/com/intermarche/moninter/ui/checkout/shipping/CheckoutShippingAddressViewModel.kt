@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.checkout.shipping
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_CREATE
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
@@ -12,9 +12,9 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -25,22 +25,23 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 class DeliveryShippingViewModelFactory(
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase
+        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        private val chooseDeliveryUseCase: ChooseDeliveryUseCase
         ) {
-    fun supply() = CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
+    fun supply() = CheckoutShippingAddressViewModel(checkoutAddressesUseCase, chooseDeliveryUseCase)
 }
 
 /**
  * View Model of the shipping step inside the checkout workflow.
  */
 class CheckoutShippingAddressViewModel(
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase
+        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        private val chooseDeliveryUseCase: ChooseDeliveryUseCase
         ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
@@ -51,6 +52,7 @@ class CheckoutShippingAddressViewModel(
     val deliveryAddress = ObservableField<UserAddressViewModel>()
     val isLoading = ObservableBoolean(false)
     val emptyState = ObservableField<EmptyStateViewModel>()
+    val goToCartObserver = MutableLiveData<Unit>()
 
     /**
      * Force address changed (manual user operation)
@@ -144,6 +146,16 @@ class CheckoutShippingAddressViewModel(
     @OnLifecycleEvent(ON_CREATE)
     fun refreshData() {
         if (isLoading.get()){
+            return
+        }
+        if (!chooseDeliveryUseCase.getMaxVolumeExceeded().isNullOrBlank()) {
+            emptyState.set(EmptyStateViewModel(titleRes = R.string.information,
+                                               infoRes = R.string.payment_max_volume_error_empty_state,
+                                               infoArgs = arrayOf("${chooseDeliveryUseCase.getMaxVolumeExceeded()} L"),
+            actions = listOf(ActionViewModel(
+                    actionRes = R.string.payment_max_volume_cta,
+                    onClick = { goToCartObserver.postValue(Unit) }
+            ))))
             return
         }
         emptyState.set(null)

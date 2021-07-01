@@ -325,16 +325,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     }
 
-    private fun showMaxVolumeExceeded(maxVolumeValue: Int) {
-        dialog = showAlertDialog {
-            setTitle(R.string.information)
-            setMessage(getString(R.string.payment_max_volume_dialog_error_msg, "$maxVolumeValue L"))
-            setPositiveButton(R.string.ok) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
-    }
-
 /* ******************* */
 /*   Quantity Picker   */
 /* ******************* */
@@ -451,7 +441,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 }
             }
         } else {
-            DeliveryMethodsActivity.createIntent(source = this)
+            DeliveryMethodsActivity.createIntent(this)
         }?.let {
             var nextStepIntent = it
             if (viewModel.isPresentAlcoholProduct() && FeatureFlippingConfig.isMlAlcoolEnabled()) {
@@ -558,13 +548,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     private fun manageConflicts(throwable: ShoppingCartConflictFoundException) {
         val conflicts = throwable.synchronizedItems.conflict
         conflicts?.let {
-            if (it.maxVolumeExceeded != null) {
-                it.maxVolumeExceeded?.let { maxVolume -> showMaxVolumeExceeded(maxVolume) }
-            } else if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
-                val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
-                val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
+            val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
+            val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
+            val deliveries = Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = mkpDeliveries, defaultPaymentTypes = throwable.synchronizedItems.defaultPayments, maxVolumeExceeded = it.maxVolumeExceeded?.toString())
+            if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
                 if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
-                    resolveNextStep(Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages(), defaultPaymentTypes = throwable.synchronizedItems.defaultPayments))
+                    resolveNextStep(deliveries)
                 } else {
                     displayCommonError(throwable)
                 }
@@ -574,7 +563,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         refreshData()
                     }
                 } else {
-                    val deliveries = Deliveries(itmDeliveryMethods = throwable.synchronizedItems.getTimeSlots(), mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages(), defaultPaymentTypes = throwable.synchronizedItems.defaultPayments)
                     goTo(CheckoutConflictActivity.createIntent(this, deliveries = deliveries, conflicts = throwable.synchronizedItems.conflict), COMPLETE_CONFLICT_DELETION_CODE)
                 }
             }

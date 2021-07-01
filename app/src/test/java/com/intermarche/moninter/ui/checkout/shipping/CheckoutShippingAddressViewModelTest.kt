@@ -34,7 +34,7 @@ class CheckoutShippingAddressViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(emptyList<CandidateUserAddress>() to null))
-        viewModel = CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
+        viewModel = CheckoutShippingAddressViewModel(checkoutAddressesUseCase, mock())
     }
 
 

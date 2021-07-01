@@ -1,22 +1,20 @@
 package com.intermarche.moninter.ui.account.consomieux
 
 import android.content.Context
-import android.graphics.Color
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import com.github.mikephil.charting.data.PieData
-import com.github.mikephil.charting.data.PieDataSet
-import com.github.mikephil.charting.data.PieEntry
+import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_INNIT
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
-import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
@@ -36,22 +34,8 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
     lateinit var factory: BilanConsoReportsViewModelFactory
     private val viewModel by viewModels<BilanConsoReportsViewModel> { factory }
 
-    private val listenerTabsNavigation = object : TabLayout.OnTabSelectedListener {
-        override fun onTabSelected(tab: TabLayout.Tab?) {
-            (tab?.tag as? ReportsNavigationTabs)?.let {
-                viewModel.tabChanged(it)
-            }
-        }
-
-        override fun onTabUnselected(tab: TabLayout.Tab?) {
-        }
-
-        override fun onTabReselected(tab: TabLayout.Tab?) {
-
-        }
-    }
-
     private val bindings by bind<BilanReportsActivityBinding>(R.id.bilan_reports_layout)
+    private val pagerAdapter = BilanConsoReportAdapter(this, emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,18 +55,14 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                 }
             }
         })
-
+        viewModel.tabsToDisplay.observe(this, Observer {
+            pagerAdapter.updateTabs(it)
+        })
         viewModel.centerPieClicked.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance(customScore = it, bilanConso = true).apply {
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")
             }
         })
-
-        viewModel.ordersSorted.observe(this, Observer {
-            setData(it)
-        })
-
-        lifecycle.addObserver(viewModel)
         viewModel.trackingScreen.observe(this, Observer {
             tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
             tagManager.tagScreenView(this, it)
@@ -90,57 +70,30 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         viewModel.trackingInteraction.observe(this, Observer {
             tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
         })
-        viewModel.tabsToDisplay.observe(this, Observer {
-            bindings.navBarSectionsReports.removeAllTabs()
-            bindings.navBarSectionsReports.addOnTabSelectedListener(listenerTabsNavigation)
-            it.forEachIndexed { index, reportsNavigationTabs ->
-                bindings.navBarSectionsReports.addTab(bindings.navBarSectionsReports.newTab())
-                bindings.navBarSectionsReports.getTabAt(index)?.apply {
-                    text = getString(reportsNavigationTabs.readableNameID)
-                    tag = reportsNavigationTabs
-                }
 
+        initViewPager()
+        lifecycle.addObserver(viewModel)
+    }
+
+    private fun initViewPager() {
+        bindings.pager.adapter = pagerAdapter
+        TabLayoutMediator(bindings.tabLayout, bindings.pager) { tab, position ->
+            viewModel.tabsToDisplay.value?.get(position)?.let {
+                tab.text = getString(it.readableNameID)
+                tab.tag = it
             }
+        }.attach()
+        bindings.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabReselected(tab: TabLayout.Tab?) {}
+
+            override fun onTabUnselected(tab: TabLayout.Tab?) {}
+
+            override fun onTabSelected(tab: TabLayout.Tab?) {
+                viewModel.tabChanged(tab?.tag as? ReportsNavigationTabs)
+            }
+
         })
-        initChart()
     }
-
-    private fun initChart() {
-        bindings.pieChart.apply {
-            isDrawHoleEnabled = true
-            setDrawEntryLabels(false)
-            description.isEnabled = false
-            legend.isEnabled = false
-            isRotationEnabled = false
-            holeRadius = 65f
-        }
-    }
-
-    private fun setData(count: List<Pair<ScoreLevel, Int>>) {
-        val entries: ArrayList<PieEntry> = ArrayList()
-        val colorsSet: ArrayList<Int> = ArrayList()
-
-        count.forEach {
-            val pieEntry = PieEntry(it.second.toFloat(), it.first.labelHeader)
-            entries.add(pieEntry)
-            colorsSet.add(Color.parseColor(it.first.color))
-        }
-
-        val dataSet = PieDataSet(entries, "").apply {
-            setDrawIcons(false)
-            sliceSpace = 2f
-            selectionShift = 0f
-            colors = colorsSet
-            setDrawValues(false)
-        }
-
-        bindings.pieChart.apply {
-            data = PieData(dataSet)
-            highlightValues(null)
-            invalidate()
-        }
-    }
-
 
     override fun sendScreenTag() {
     }
@@ -148,5 +101,24 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return super.onOptionsItemSelected(item)
+    }
+}
+
+const val TAB_OBJECT = "report_tab_value"
+
+class BilanConsoReportAdapter(activity: BaseActivity, private var listTabs: List<ReportsNavigationTabs>) : FragmentStateAdapter(activity) {
+    override fun getItemCount(): Int = listTabs.size
+
+    override fun createFragment(position: Int): Fragment {
+        val fragment = BilanConsoReportsFragment()
+        fragment.arguments = Bundle().apply {
+            putSerializable(TAB_OBJECT, listTabs[position])
+        }
+        return fragment
+    }
+
+    fun updateTabs(newTabs: List<ReportsNavigationTabs>) {
+        listTabs = newTabs
+        notifyDataSetChanged()
     }
 }

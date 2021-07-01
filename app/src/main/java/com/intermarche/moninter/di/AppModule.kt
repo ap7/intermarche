@@ -138,10 +138,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.*
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
@@ -1121,6 +1118,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideBilanConsoProductsFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager): BilanConsoReportsViewModelFactory {
         return BilanConsoReportsViewModelFactory(reportsUseCase, storesManager)
+    }
+
+    @Provides
+    fun provideBilanConsoReportFragmentFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager): BilanConsoReportsFragmentViewModelFactory {
+        return BilanConsoReportsFragmentViewModelFactory(reportsUseCase, storesManager)
     }
 
     @Provides

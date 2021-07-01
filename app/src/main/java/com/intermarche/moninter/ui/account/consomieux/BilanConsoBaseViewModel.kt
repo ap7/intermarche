@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableInt
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
@@ -23,7 +24,6 @@ import timber.log.Timber
 import java.util.*
 import kotlin.collections.ArrayList
 
-
 abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase? = null, private val reportsUseCase: ReportsUseCase? = null,
                                        private val storesManager: UserStoresManager? = null) : ViewModel(), LifecycleObserver {
 
@@ -32,6 +32,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     val detailsLoaded = ObservableBoolean(false)
     val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
+    val selectedDatePosition = ObservableInt(0)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
     val trackingScreen = MutableLiveData<String>()
@@ -107,15 +108,12 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
 
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
             val newDate = BilanConsoDateSelected.values()[position]
-            trackingInteraction.value = Pair(R.string.interaction_details_conso_date, parent?.context?.getString(newDate.wording)?.toSlugify() ?: "")
-            dateChanged(newDate)
-        }
-    }
-
-    private fun dateChanged(date: BilanConsoDateSelected) {
-        if (dateSelected != date) {
-            dateSelected = date
-            loadInfos()
+            if (dateSelected != newDate) {
+                trackingInteraction.value = Pair(R.string.interaction_details_conso_date, parent?.context?.getString(newDate.wording)?.toSlugify() ?: "")
+                selectedDatePosition.set(position)
+                dateSelected = newDate
+                loadInfos()
+            }
         }
     }
     //endregion

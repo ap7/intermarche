@@ -50,8 +50,8 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
         } ?: Single.just(false)
     }
 
-    fun getMapByScoreAndProducts(currentReports: BilanConsoReports): Single<List<Pair<ScoreLevel, Int>>> {
-        val qualityComparator = compareByDescending<Pair<ScoreLevel, Int>> { it.first.max }
+    fun getMapByScoreAndProducts(currentReports: BilanConsoReports): Single<List<Pair<ScoreLevel, BilanConsoReportEntry>>> {
+        val qualityComparator = compareByDescending<Pair<ScoreLevel, BilanConsoReportEntry>> { it.first.max }
         return scoreLevelsRepository.getScoreLevels()
                 .flatMapObservable {
                     Observable.fromIterable(it.reversed())
@@ -59,7 +59,8 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
                 .filter { score ->
                     score.max != null && score.color != null && score.labelHeader != null && currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.any { it.id == score.key }
                 }.map { score ->
-                    Pair(score, currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }.totalQuantity)
+                    val report = currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }
+                    Pair(score, report)
                 }.toList()
                 .map { list ->
                     list.sortWith(qualityComparator)

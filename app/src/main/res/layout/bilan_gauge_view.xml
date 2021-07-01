@@ -7,6 +7,10 @@
 
 		<variable
 			name="model"
+			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModel" />
+
+		<variable
+			name="modelActivity"
 			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModel" />
 
 	</data>
@@ -107,7 +111,7 @@
 				android:layout_height="30dp"
 				android:layout_marginHorizontal="@dimen/value_16dp"
 				android:layout_marginVertical="@dimen/value_4dp"
-				android:onClick="@{()->model.onClickCenterPie()}"
+				android:onClick="@{()->modelActivity.onClickCenterPie()}"
 				android:src="@drawable/ic_question"
 				android:visibility="gone"
 				app:layout_constraintBottom_toBottomOf="@id/gauge_match"

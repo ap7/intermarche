@@ -57,7 +57,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductR
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
-import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
@@ -754,13 +753,13 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
                                  val stoFormat: StoFormat? = null,
                                  val mentionProspectusVisibility: Boolean = false,
                                  val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
-                                 val priceVisibility: ObservableBoolean = ObservableBoolean(true),
-                                 val isFromZoom: Boolean = false) : AutobindedViewModel, BaseObservable() {
+                                 val priceVisibility: ObservableBoolean = ObservableBoolean(false),
+                                 val grayImage: Boolean = false) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data
     //================================================
-    var isAvailable = cellModel.product.isAvailable
+    var isAvailable = cellModel.product.productInfoUnavailableType == null
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
@@ -803,6 +802,7 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
                                           product = cellModel.product,
                                           resources = resources)
         }
+
 
     }
 
@@ -860,7 +860,6 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     }
 
     fun onProductClicked(view: View) {
-        if (!isAvailable) return
         listener?.onShowDetails(cellModel.product, view as ProductCellLayout, stoFormat)
     }
 

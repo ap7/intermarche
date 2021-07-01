@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityMemoSearchBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -59,7 +60,7 @@ class MemoSearchActivity : BaseProductFamilies(layoutId = R.layout.activity_memo
     }
 
     override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!,product.isAvailable)
         this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)

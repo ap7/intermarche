@@ -12,6 +12,7 @@ import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -276,7 +277,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         tagManager.sendOpenProductCriteo(product, null)
         tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
                 ?: 0)
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!,product.isAvailable)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
         startActivity(ProductDetailsActivity.createIntent(this, product, openFrom, quantityTextInitial = if (view.quantityTextView.visibility == View.VISIBLE) view.quantityTextView.text.toString() else "", stoFormat = stoFormat), activityOptions.toBundle())

@@ -23,6 +23,7 @@ import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -290,7 +291,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
             override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
                 tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item), product.idProduit)
-                val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it) }
+                val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it,isAvailable = product.isAvailable) }
                 this@SearchActivity.window.applyDefaultTransitions()
                 startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE, stoFormat = stoFormat), activityOptions?.toBundle())
             }
@@ -646,7 +647,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!,product.isAvailable)
         this.window.applyDefaultTransitions()
         val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
                 ?: 0

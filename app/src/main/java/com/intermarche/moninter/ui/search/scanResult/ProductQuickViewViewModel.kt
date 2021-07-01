@@ -60,7 +60,7 @@ open class ProductQuickViewViewModel(
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val brand = productDetails.product.brand
     var ecommerce = false
-    val alphaProductDetails : ObservableFloat = ObservableFloat(0F).apply {
+    val alphaProductDetails: ObservableFloat = ObservableFloat(0F).apply {
 
     }
     val mentionProspectusVisibility = (productDetails.product.addToCartRules?.addToCart == false)
@@ -69,8 +69,9 @@ open class ProductQuickViewViewModel(
     } else {
         productDetails.product.addToCartRules?.addToCart ?: true
     })
-    val priceVisibility: ObservableBoolean = ObservableBoolean(!(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false))
     val isFromZoom: Boolean = productDetails.isFromZoom
+
+    val priceVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
 
     init {
         alphaProductDetails.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
@@ -91,7 +92,7 @@ open class ProductQuickViewViewModel(
                                            mentionProspectusVisibility = mentionProspectusVisibility,
                                            addToCartVisibility = addToCartVisibility,
                                            priceVisibility = priceVisibility,
-                                           isFromZoom = isFromZoom)
+                                           grayImage = isFromZoom)
                                    viewHolder.updateShoppingListAvailability(ecommerce)
                                    productQuickView.set(viewHolder)
                                }

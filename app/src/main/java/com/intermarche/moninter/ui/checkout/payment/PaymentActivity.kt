@@ -166,6 +166,9 @@ class PaymentActivity : CheckoutFlowActivity(
                 paymentViewModel.eventPlaceOrder.value = false
             }
         })
+        paymentViewModel.displayPelIncidents.observe(this, Observer {
+            showErrorDialog(it.first, it.second)
+        })
 
         intent.action?.let {
             manageRedirection(it)
@@ -180,10 +183,10 @@ class PaymentActivity : CheckoutFlowActivity(
         }
     }
 
-    private fun manageRedirection(redirection : String?) {
+    private fun manageRedirection(redirection: String?) {
         when (redirection) {
             PAYLINE_ORDER_SUCCESS_ACTION -> {
-                    paymentViewModel.onlinePaymentDone()
+                paymentViewModel.onlinePaymentDone()
             }
 
             PAYLINE_DEEPLINK_ERROR_ACTION, PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {

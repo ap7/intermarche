@@ -165,8 +165,12 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         finish()
     }
 
-    override fun onFeatureFlippingLoaded() {
-         disposable += manageAuthUseCase.updateAuthConfig().subscribe({}, {})
+
+    override fun syncWithRemoteConfig(error: Throwable?) {
+        super.syncWithRemoteConfig(error)
+        if (error != null) {
+            disposable += manageAuthUseCase.updateAuthConfig().subscribe({}, {})
+        }
     }
 
     override fun onDestroy() {

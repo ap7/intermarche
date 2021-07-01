@@ -439,18 +439,13 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         if (!remoteConfigFetchEnabled) return
         remoteConfigContract.fetchRemoteConfigData(onSuccess = {
             syncWithRemoteConfig()
-            onFeatureFlippingLoaded()
         }, onFailed = {
             syncWithRemoteConfig(it)
         })
 
     }
 
-    open fun onFeatureFlippingLoaded() {
-
-    }
-
-    private fun syncWithRemoteConfig(error: Throwable? = null) {
+   open fun syncWithRemoteConfig(error: Throwable? = null) {
         if (error != null) {
             CrashlyticsExceptionReporter.reportNotFatalException(error, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
         }

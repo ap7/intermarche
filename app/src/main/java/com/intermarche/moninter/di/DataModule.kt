@@ -32,6 +32,7 @@ import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
 import com.intermarche.moninter.data.cart.*
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
+import com.intermarche.moninter.data.incidents.IncidentsRepositoryImp
 import com.intermarche.moninter.data.local.*
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.memo.MemoDao
@@ -154,6 +155,7 @@ import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.incidents.IncidentsRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
@@ -975,5 +977,11 @@ class DataModule {
     @Singleton
     fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
         return RemoteParamsRepositoryImp(remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideIncidentsRepository(remoteConfigContract: RemoteConfigContract, gson: Gson, preferencesStorage: PreferencesStorage): IncidentsRepository {
+        return IncidentsRepositoryImp(remoteConfigContract, preferencesStorage, gson)
     }
 }

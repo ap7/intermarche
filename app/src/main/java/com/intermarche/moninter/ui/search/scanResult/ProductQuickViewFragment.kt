@@ -2,16 +2,18 @@ package com.intermarche.moninter.ui.search.scanResult
 
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.*
+import android.view.LayoutInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
-import androidx.appcompat.widget.Toolbar
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.get
+import androidx.core.view.updateLayoutParams
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
-import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_DRAGGING
-import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+import com.google.android.material.bottomsheet.BottomSheetBehavior.*
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
@@ -28,11 +30,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.utils.collapse
-import com.intermarche.moninter.utils.expand
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.*
 import javax.inject.Inject
 
 class ProductQuickViewFragment : BottomSheetDialogFragment() {
@@ -63,7 +61,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     lateinit var viewModel: ProductQuickViewViewModel
     lateinit var shoppingCartToolbarViewModel: ShoppingCartToolbarViewModel
-    override fun getTheme(): Int = R.style.BaseBottomSheetDialog
+    override fun getTheme(): Int = R.style.RoundedBottomSheetDialog
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
@@ -193,6 +191,11 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             }
         })
 
+        binding.quickView.productCell.background = null
+        binding.quickView.scoreBorder.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            topToTop = ConstraintLayout.LayoutParams.UNSET
+            topToBottom = binding.quickView.drag.id
+        }
     }
 
     override fun onDismiss(dialog: DialogInterface) {

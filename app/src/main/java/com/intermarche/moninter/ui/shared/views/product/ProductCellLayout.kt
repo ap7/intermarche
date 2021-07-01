@@ -71,8 +71,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
     val productOriginTextView by bindView<TextView>(R.id.search_result_product_origin)
     val pictogramView by bindView<ImageView>(R.id.cart_item_product_quality_picto)
-    val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
-    val unavailableProductContainer by bindView<ConstraintLayout>(R.id.search_result_cell_unavailable_product_container)
+    val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_text)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     val importantPictoContainer by bindView<LinearLayout>(R.id.search_result_cell_important_picto)
     val importantPictoForAnimations by bindView<ImageView>(R.id.product_important_picto_icon_animations)
@@ -112,6 +111,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean) {
         val isProductAvailable = model.product.isAvailable
+
+        setOnClickListener {
+            listener?.let {
+                if (clickEnabled) {
+                    it.onShowDetails(model.product)
+                    clickEnabled = false
+                }
+            }
+        }
 
         model.product.getScoreInnit()?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
@@ -212,14 +220,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this@ProductCellLayout, model) }
 
             this@ProductCellLayout.quantity = quantity
-            setProductAvailable(this, isProductAvailable)
+            setProductAvailable(isProductAvailable)
             imageView.apply {
-                product.imageUrl.let {
-                    if (isProductAvailable)
-                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
-                    else
-                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
-                }
+                loadUrl(product.imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
                 transitionName = transitionName(model, R.string.shared_elt_product_image)
             }
 
@@ -301,11 +304,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
+    private fun setProductAvailable(isAvailable: Boolean) {
         if (isAvailable) {
-            unavailableProductContainer.go()
+            unavailableProductTextView.go()
             priceTextView.show()
-            this@ProductCellLayout.isEnabled = true
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_black))
             volumeTextView.setTextColor(Color.BLACK)
@@ -314,25 +316,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = true
             quantityTextView.isEnabled = true
             cartButtons.show()
-            setOnClickListener {
-                listener?.let {
-                    if (clickEnabled) {
-                        it.onShowDetails(model.product)
-                        clickEnabled = false
-                    }
-                }
-            }
+            volumePriceTextView.show()
+            originPriceTextView.show()
         } else {
             volumePriceTextView.go()
             originPriceTextView.go()
-            unavailableProductContainer.show()
-            unavailableProductContainer.visibility = VISIBLE
-            unavailableProductTextView.wording =
-                    model.product.productInfoUnavailableType?.let {
-                        unavailableProductTextView.setDrawableLeftRes(it.picto)
-                        context.getString(it.specialLabel)
-                    }
-            this@ProductCellLayout.isEnabled = false
+            unavailableProductTextView.show()
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
             volumeTextView.setTextColor(context.getColorCompat(R.color.text_light))
@@ -341,8 +330,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = false
             quantityTextView.isEnabled = false
             cartButtons.go()
-            this.setOnClickListener(null)
             priceTextView.go()
+
 
         }
     }

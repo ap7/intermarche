@@ -19,6 +19,7 @@ import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
@@ -85,17 +86,12 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
 
 
         //TODO: investigate passing image in the bundle may cause the TransactionTooLargeException
-        fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar?): ActivityOptions {
+        fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar?, isAvailable: Boolean): ActivityOptions {
             return activity.run {
 
                 val transitions = arrayListOf(
                         view.descriptionTextView into getString(R.string.shared_elt_description),
                         view.imageView into getString(R.string.shared_elt_product_image),
-                        view.priceTextView into getString(R.string.shared_elt_price),
-                        view.originPriceTextView into getString(R.string.shared_elt_origin_price),
-                        view.volumePriceTextView into getString(R.string.shared_elt_volume_price),
-                        view.quantityTextView into getString(R.string.shared_elt_picker_button),
-                        view.shoppingCartView into getString(R.string.shared_elt_cart_button),
                         view.volumeTextView into getString(R.string.shared_elt_volume),
                         view.pictogramView into getString(R.string.shared_elt_important_picto),
                         view.conditioningTextView into getString(R.string.shared_elt_conditioning)
@@ -103,6 +99,14 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                 )
                 toolbar?.let {
                     transitions.add(toolbar into getString(R.string.shared_elt_toolbar))
+                }
+                if (isAvailable) {
+                    transitions.addAll(
+                            listOf(view.priceTextView into getString(R.string.shared_elt_price),
+                                   view.originPriceTextView into getString(R.string.shared_elt_origin_price),
+                                   view.volumePriceTextView into getString(R.string.shared_elt_volume_price),
+                                   view.quantityTextView into getString(R.string.shared_elt_picker_button),
+                                   view.shoppingCartView into getString(R.string.shared_elt_cart_button)))
                 }
 
                 ActivityOptions.makeSceneTransitionAnimation(this, *transitions.filter { it.first.visibility == VISIBLE }
@@ -153,7 +157,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
 
         viewModel = getViewModel {
             productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext, intent.getStringExtra(QUANTITY_IN_CART_NAME)
-                    ?: "", stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat,openedFrom = openedFrom)
+                    ?: "", stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat, openedFrom = openedFrom)
         }
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
@@ -267,4 +271,4 @@ enum class OpenedFrom(val hasTransition: Boolean) {
     FROM_CART(false),
     FROM_FLAGSHIP(false),
     FROM_PROSPECTUS(false),
- }
+}

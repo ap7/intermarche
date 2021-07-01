@@ -160,4 +160,7 @@
     <color name="bg_memo">#F1F1F1</color>
     <color name="text_color_prospctus_mention">#6D7278</color>
 
+    <color name="white_unavailable">#F2F0EFEF</color>
+
+
 </resources>

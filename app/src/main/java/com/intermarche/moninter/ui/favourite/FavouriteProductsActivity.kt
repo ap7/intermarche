@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
@@ -201,7 +202,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
 
         override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
             tagManager.sendOpenProductCriteo(product, stoFormat = null)
-            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!)
+            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!,product.isAvailable)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
             startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
         }

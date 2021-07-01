@@ -128,7 +128,7 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
 
     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
         tagManager.sendOpenProductCriteo(product, null)
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!,product.isAvailable)
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }

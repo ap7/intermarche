@@ -11,6 +11,7 @@ import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
@@ -144,7 +145,7 @@ class ProductFamiliesActivity : BaseProductFamilies(R.layout.product_families_ac
         * Details
         * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!,product.isAvailable)
         this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)

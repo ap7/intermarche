@@ -71,7 +71,6 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
         super.onDismiss(dialog)
         (activity as? SearchBarCodeScannerActivity)?.apply {
             updateCornersColor(CornerStatus.RED)
-            actionDetector.invoke()
         }
     }
 }

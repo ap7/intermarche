@@ -45,6 +45,7 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -236,9 +237,10 @@ class CheckoutModule {
             recapUseCase: RecapUseCase,
             orderRecapUseCase: OrderRecapUseCase,
             resources: AndroidResources,
-            shoppingCart: ShoppingCart
+            shoppingCart: ShoppingCart,
+            incidentsUseCase: IncidentsUseCase
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources, shoppingCart)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources, shoppingCart,incidentsUseCase)
 
     @Provides
     @CheckoutScope

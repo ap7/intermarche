@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -56,6 +58,7 @@ class PaymentViewModelTest {
     @Mock private lateinit var paymentUseCase: PaymentUseCase
     @Mock private lateinit var getOrderValidationUseCase: GetOrderValidationUseCase
     @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock lateinit var  incidentsUseCase: IncidentsUseCase
 
     @Mock private lateinit var validator: FormValidator
     lateinit var viewModel: PaymentViewModel
@@ -65,7 +68,7 @@ class PaymentViewModelTest {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-
+        given(incidentsUseCase.fetchIncidentByType(PEL)).willReturn(Single.error(NoSuchElementException()))
         given(userProfile.observeAccount()).willReturn(Observable.empty())
         given(totalCommandUseCase.totalPayable).willReturn(Observable.just(20.0))
         given(totalCommandUseCase.count).willReturn(4)
@@ -82,7 +85,8 @@ class PaymentViewModelTest {
                                      shoppingCartSummary = mock(),
                                      recapUseCase = mock(),
                                      orderRecapUseCase = mock(),
-                                     shoppingCart = mock())
+                                     shoppingCart = mock(),
+                                     incidentsUseCase = incidentsUseCase)
     }
 
     @Test
@@ -100,7 +104,8 @@ class PaymentViewModelTest {
                                      shoppingCartSummary = mock(),
                                      recapUseCase = mock(),
                                      orderRecapUseCase = mock(),
-                                     shoppingCart = mock())
+                                     shoppingCart = mock(),
+                                     incidentsUseCase = incidentsUseCase)
 
         // When
         totalPayable.onNext(19.0)
@@ -200,4 +205,5 @@ class PaymentViewModelTest {
         assertTrue(paymentMethodViewModel.isValid.value == true)
         assertTrue(viewModel.footerViewModel.isValid.value == true)
     }
+
 }

@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 import java.lang.Exception
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true, needReWording: Boolean = true) : PagerViewBaseActivity(layoutId, needReWording) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true, needReWording: Boolean = true, remoteConfigFetchEnabled: Boolean = false) : PagerViewBaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
 
     abstract var viewModel: CheckoutViewModel
 
@@ -45,7 +45,7 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         } catch (e: DaggerComponentInjector.UninitializedComponent) {
             Timber.e(e, "Checkout component must be initialized first")
             drop()
-        } catch (e: Exception){
+        } catch (e: Exception) {
             Timber.e(e, "Could not initialize, activity recreated ?")
             drop()
         }

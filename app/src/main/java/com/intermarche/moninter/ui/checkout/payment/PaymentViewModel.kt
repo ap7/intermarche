@@ -4,7 +4,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -31,15 +30,18 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
+import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
+import com.intermarche.moninter.domain.incidents.StatusIncidents.LIVE
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
@@ -54,6 +56,7 @@ import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.security.InvalidParameterException
 
@@ -72,8 +75,8 @@ class PaymentViewModel(
         private val shoppingCartSummary: ShoppingCartSummary,
         private val recapUseCase: RecapUseCase,
         val orderRecapUseCase: OrderRecapUseCase,
-        private val shoppingCart: ShoppingCart) : ViewModel(), LifecycleObserver {
-
+        private val shoppingCart: ShoppingCart,
+        private val incidentsUseCase: IncidentsUseCase) : ViewModel(), LifecycleObserver {
     /* *********************************************
      * Exposed values
      * *********************************************/
@@ -82,6 +85,7 @@ class PaymentViewModel(
     val actionShowExceptionDialog = MutableLiveData<String>()
     val actionHandleOrderError = LiveEvent<Throwable>()
     val eventPlaceOrder = MutableLiveData<Boolean>()
+    val displayPelIncidents = MutableLiveData<Pair<Int, Int>>()
 
     //tags
     val orderSuccess = MutableLiveData<OrderData>()
@@ -351,6 +355,22 @@ class PaymentViewModel(
     }
 
     private fun refreshData() {
+        compositeDisposable += incidentsUseCase.fetchIncidentByType(PEL)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               if (it.statusIncidents == LIVE) {
+                                   displayPelIncidents.value = Pair(R.string.incidents_pel_title, if (shoppingCart.countUniqueMkp != 0) {
+                                       R.string.incidents_pel_with_payment_online_only
+                                   } else {
+                                       if (paymentMethodUseCase.paymentTypes == listOf(ONLINE)) R.string.incidents_pel_with_payment_online_only else R.string.incidents_pel_with_differents_payment_modes
+                                   })
+                               } else {
+                                   displayPelIncidents.value = Pair(R.string.incidents_pel_title_closed, R.string.incidents_pel_end)
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                           })
         if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             compositeDisposable += totalCommandUseCase.totalPayable
                     .subscribeOn(ItmSchedulers.io())
@@ -443,7 +463,8 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val recapUseCase: RecapUseCase,
                               private val orderRecapUseCase: OrderRecapUseCase,
                               private val resources: AndroidResources,
-                              private val shoppingCart: ShoppingCart
+                              private val shoppingCart: ShoppingCart,
+                              private val incidentsUseCase: IncidentsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(userProfile,
                                                                                   itmReductionsUseCase,
@@ -458,5 +479,6 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                                                                                   shoppingCartSummary = shoppingCartSummary,
                                                                                   recapUseCase = recapUseCase,
                                                                                   orderRecapUseCase = orderRecapUseCase,
-                                                                                  shoppingCart = shoppingCart) as T
+                                                                                  shoppingCart = shoppingCart,
+                                                                                  incidentsUseCase = incidentsUseCase) as T
 }

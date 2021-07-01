@@ -2278,5 +2278,11 @@
 
     <string name="alert_to_connect_add_to_cart">Vous êtes actuellement déconnecté, pensez à vous connecter pour bénéficier de la sauvegarde de votre panier.</string>
 
+    <!--incidents-->
+    <string name="incidents_pel_title">Paiement par carte bancaire</string>
+    <string name="incidents_pel_title_closed">Fin de l\'incident bancaire</string>
+    <string name="incidents_pel_end">L\'incident sur le paiement est désormais résolu, vous pouvez finaliser votre commande</string>
+    <string name="incidents_pel_with_payment_online_only">Certaines banques rencontrent actuellement des problèmes techniques liés au paiement par carte bancaire. Si jamais votre transaction n\'aboutit pas, merci de réessayer un peu plus tard.</string>
+    <string name="incidents_pel_with_differents_payment_modes">Certaines banques rencontrent actuellement des problèmes techniques liés au paiement par carte bancaire. Privilégiez le paiement à la réception de votre commande. Si vous préférez payer en ligne et que la transaction n\'aboutit pas, merci de réessayer un peu plus tard</string>
 </resources>
 

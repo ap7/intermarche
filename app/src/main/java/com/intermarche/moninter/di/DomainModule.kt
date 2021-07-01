@@ -64,6 +64,8 @@ import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
+import com.intermarche.moninter.domain.incidents.IncidentsRepository
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
@@ -642,5 +644,10 @@ class DomainModule {
     @Singleton
     fun provideRemoteParamsUseCase(remoteParamsRepository: RemoteParamsRepository):RemoteParamsUseCase{
         return RemoteParamsUseCase(remoteParamsRepository)
+    }
+    @Provides
+    @Singleton
+    fun provideIncidentsUseCase(incidentsRepository: IncidentsRepository):IncidentsUseCase{
+        return IncidentsUseCase(incidentsRepository)
     }
 }

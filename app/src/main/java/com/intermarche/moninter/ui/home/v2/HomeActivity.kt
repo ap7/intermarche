@@ -300,7 +300,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             null
         }
 
-        viewModel.alertUserToConnect.observe(this, Observer{
+        viewModel.alertUserToConnect.observe(this, Observer {
             if (it == true) {
                 displaySnackbar(string.alert_to_connect_add_to_cart)
             }
@@ -562,39 +562,41 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         bindings.txtUserName.wording = welcomeMsg
     }
 
-    override fun onFeatureFlippingLoaded() {
-        super.onFeatureFlippingLoaded()
-        lifeTimeDisposables += viewModel.observeRemoteActions()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               val remoteAction = it.first
-                               val storeName = it.second
-                               val isUserLogin = it.third
-                               showAlertDialog {
-                                   setTitle(
-                                           getString(
-                                                   R.string.title_change_pdv_force, storeName.toUpperCase(
-                                                   Locale.getDefault()
-                                           )
-                                           )
-                                   )
-                                   setMessage(getString(R.string.message_change_pdv_force))
-                                   setCancelable(false)
-                                   setPositiveButton(getString(R.string.cta_change_pdv_force)) { dialogInterface, _ ->
-                                       if (isUserLogin) {
-                                           if (remoteAction.restData && remoteAction.logout) {
-                                               logoutSessionEnded(true)
-                                               finish()
-                                           } else {
-                                               logoutSessionEnded(false)
+    override fun syncWithRemoteConfig(error: Throwable?) {
+        super.syncWithRemoteConfig(error)
+        if (error != null) {
+            lifeTimeDisposables += viewModel.observeRemoteActions()
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   val remoteAction = it.first
+                                   val storeName = it.second
+                                   val isUserLogin = it.third
+                                   showAlertDialog {
+                                       setTitle(
+                                               getString(
+                                                       R.string.title_change_pdv_force, storeName.toUpperCase(
+                                                       Locale.getDefault()
+                                               )
+                                               )
+                                       )
+                                       setMessage(getString(R.string.message_change_pdv_force))
+                                       setCancelable(false)
+                                       setPositiveButton(getString(R.string.cta_change_pdv_force)) { dialogInterface, _ ->
+                                           if (isUserLogin) {
+                                               if (remoteAction.restData && remoteAction.logout) {
+                                                   logoutSessionEnded(true)
+                                                   finish()
+                                               } else {
+                                                   logoutSessionEnded(false)
+                                               }
                                            }
                                        }
                                    }
-                               }
 
-                           }, {
+                               }, {
 
-                           })
+                               })
+        }
     }
 
     private fun loadHeaderRemoteImage() {

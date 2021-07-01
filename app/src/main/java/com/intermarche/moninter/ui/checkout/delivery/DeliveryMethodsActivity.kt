@@ -37,7 +37,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity) {
+class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_CHECKOUT_DRIVE_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP)
 
@@ -171,7 +171,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                 PackagesSellerActivity.createIntent(this)
             is CheckoutRecap ->
                 CheckoutRecapActivity.createIntent(
-                    this, redirection.showMessageDelete
+                        this, redirection.showMessageDelete
                 )
             is RecapAddress ->
                 RecapAddressActivity.createIntent(this)

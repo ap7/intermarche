@@ -94,8 +94,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         if (viewModel.isShowManualOnStart) {
             showManual()
             tagManager.tagEvent(this,
-                                getString(R.string.interaction_stickers_open_manual_at_first_launch),
-                                getString(R.string.event_label_stickers_manual_first_launch))
+                                getString(R.string.interaction_stickers_open_manual_at_first_launch))
         }
 
         val adapter = AutobindedViewModelAdapter(this)
@@ -181,15 +180,13 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
 
     private fun showManual() {
         tagManager.tagEvent(this,
-                            getString(R.string.interaction_stickers_show_manual),
-                            getString(R.string.event_label_stickers_manual))
+                            getString(R.string.interaction_stickers_show_manual))
         StickersManualFragment().show(supportFragmentManager, TAG_FRAGMENT_MANUAL)
     }
 
     private fun showOnboarding() {
         tagManager.tagEvent(this,
-            getString(R.string.interaction_stickers_show_onboarding),
-            getString(R.string.event_label_stickers_onboarding))
+            getString(R.string.interaction_stickers_show_onboarding))
         showOnboardingCountDown()
     }
 

@@ -48,11 +48,6 @@
                         android:layout_width="0dp"
                         android:layout_height="0dp"
                         android:layout_weight="1.0"/>
-                    <!--Search View -->
-                    <include
-                        layout="@layout/toolbar_search"
-                        bind:model="@{shoppingCartToolbarViewModel}"
-                        />
                     <!-- Shopping Cart -->
                     <include
                         layout="@layout/toolbar_shopping_cart_summary"

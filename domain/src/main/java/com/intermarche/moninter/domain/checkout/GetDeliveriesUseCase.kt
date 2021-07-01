@@ -67,7 +67,8 @@ class GetDeliveriesUseCase(
     @Parcelize
     data class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
                           val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
-                          val defaultPaymentTypes: List<Type>? = null
+                          val defaultPaymentTypes: List<Type>? = null,
+                          val maxVolumeExceeded : String? = null
     ) : Parcelable
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()

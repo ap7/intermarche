@@ -2,21 +2,25 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Intent
+import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliverySlotsShippingFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.utils.PagerAware
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -45,6 +49,15 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         lifecycle.addObserver(viewModel)
         bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
         return bindings.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewModel.goToCartObserver.observe(viewLifecycleOwner, Observer {
+            goTo(ShoppingCartActivity.createIntent(requireActivity()).apply {
+                this.addFlags(FLAG_ACTIVITY_CLEAR_TOP)
+            })
+        })
     }
 
     override fun onStart() {

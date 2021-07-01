@@ -67,6 +67,7 @@ import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -202,8 +203,8 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFa
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
-import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
+import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
@@ -337,8 +338,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideDeliveryShippingViewModelFactory(checkoutAddressesUseCase: CheckoutAddressesUseCase): DeliveryShippingViewModelFactory {
-        return DeliveryShippingViewModelFactory(checkoutAddressesUseCase)
+    fun provideDeliveryShippingViewModelFactory(
+            checkoutAddressesUseCase: CheckoutAddressesUseCase,
+            chooseDeliveryUseCase: ChooseDeliveryUseCase
+    ): DeliveryShippingViewModelFactory {
+        return DeliveryShippingViewModelFactory(checkoutAddressesUseCase, chooseDeliveryUseCase)
     }
 
     @Provides

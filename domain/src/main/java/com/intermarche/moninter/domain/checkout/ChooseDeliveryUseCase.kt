@@ -139,4 +139,6 @@ class ChooseDeliveryUseCase(
     fun clearData() {
         checkoutInfosRepository.reset()
     }
+
+    fun getMaxVolumeExceeded() = checkoutInfosRepository.checkoutData.deliveries.maxVolumeExceeded
 }

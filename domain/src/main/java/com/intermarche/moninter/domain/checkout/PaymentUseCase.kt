@@ -82,12 +82,16 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
     private fun orderOnlineLegacy(serviceProvider: ServiceProvider? = null): Single<OrderPaymentRedirection> {
         return getOrderResponseLegacy(serviceProvider).flatMap {
             Single.just(it.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList()))
+        }.onErrorResumeNext {
+            Single.error(orderErrorMapper.getErrorFromException(it))
         }
     }
 
     private fun orderOfflineLegacy(serviceProvider: ServiceProvider? = null): Single<OrderRecap> {
         return getOrderResponseLegacy(serviceProvider).flatMap {
             Single.just(it.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList()))
+        }.onErrorResumeNext {
+            Single.error(orderErrorMapper.getErrorFromException(it))
         }
     }
 

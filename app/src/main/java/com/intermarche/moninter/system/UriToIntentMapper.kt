@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
@@ -174,6 +175,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
             uri.encodedPath?.let {
                 when {
                     it.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(SearchBarCodeScannerActivity.createIntent(activity))
                     it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
                     it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))

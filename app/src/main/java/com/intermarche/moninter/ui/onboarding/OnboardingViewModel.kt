@@ -25,6 +25,7 @@ class OnboardingViewModel : ViewModel() {
 
     private var currentPosition = 0
     var currentAction = OnboardingActions.FINISH
+    var currentSecondaryAction = OnboardingActions.FINISH
 
     private fun isLastElement() = currentPosition == dataset.size - 1
     private fun getElementAtPos() = dataset[currentPosition]
@@ -34,7 +35,7 @@ class OnboardingViewModel : ViewModel() {
     }
 
     fun onClickSkipButton() {
-        actionLiveData.value = OnboardingActions.FINISH
+        actionLiveData.value = currentSecondaryAction
     }
 
     fun updateCurrentPosition(position: Int) {
@@ -50,7 +51,7 @@ class OnboardingViewModel : ViewModel() {
             } else {
                 skipButtonVisibility.set(true)
                 skipButtonWording.set(skipButton.label)
-                currentAction = OnboardingActions.NEXT
+                currentSecondaryAction = OnboardingActions.NEXT
             }
         } ?: kotlin.run {
             skipButtonVisibility.set(false)

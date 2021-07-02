@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
@@ -14,6 +15,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
@@ -203,5 +206,17 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
             displayUpAsBack(true)
         }
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) {
+            if (isTaskRoot) {
+                goTo(HomeActivity.createIntent(this))
+                finish()
+            } else {
+                super.onBackPressed()
+            }
+        }
+        return true
     }
 }

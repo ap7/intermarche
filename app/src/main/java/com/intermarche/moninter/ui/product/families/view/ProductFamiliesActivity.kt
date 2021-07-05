@@ -32,7 +32,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamiliesActivity : BaseProductFamilies(R.layout.product_families_activity, Type.SHELVES) {
+class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES) {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"

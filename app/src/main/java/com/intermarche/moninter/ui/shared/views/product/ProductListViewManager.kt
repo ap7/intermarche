@@ -19,7 +19,6 @@ import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
-import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -160,8 +159,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onShoppingCartClick(model)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?) {
-        callbacks?.onShoppingCartQuantityClick(model,stoFormat)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        callbacks?.onShoppingCartQuantityClick(model, stoFormat)
     }
 
     override fun onLoadNext(nextPosition: Int) {
@@ -189,13 +188,17 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.openRedirectCriteoButterfly(stoFormatOptionValue, stoFormatOptionType)
     }
 
+    override fun onRecommendationClick(product: Product) {
+        callbacks?.onRecommendationClick(product)
+    }
+
     /* ***************** */
     /*     Callbacks     */
     /* ***************** */
 
     interface Callbacks {
         fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?)
+        fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?)
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)
@@ -206,6 +209,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
         fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
+        fun onRecommendationClick(product: Product)
     }
 
 

@@ -44,20 +44,50 @@ class ProductQuickViewViewModelFactory(
     }
 }
 
+abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
+                                               userSession: UserSession,
+                                               tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), ProductRegularListener {
+
+    val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
+    val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
+    val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
+    val onShowDetails: MutableLiveData<Product> = MutableLiveData()
+
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+        onAddToCart.value = AddToCartParams(model.product, null, null)
+    }
+
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        onOpenQuantityPicker.value = QuantityUpdateParams(model.product, shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
+                ?: 0, null)
+    }
+
+    override fun onAddToFavouriteListClick(product: Product) {
+        onAddToShoppingListClick.value = AddToShoppingList(product, null)
+    }
+
+    override fun onRecommendationClick(product: Product) {
+
+    }
+
+    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+        onShowDetails.value = product
+    }
+
+}
+
 open class ProductQuickViewViewModel(
         storesManager: UserStoresManager,
         shoppingCart: ShoppingCart,
         userSession: UserSession,
         tagContext: TagContext,
         private val resources: AndroidResources,
-        val productDetails: ProductDetails) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), ProductRegularListener {
+        val productDetails: ProductDetails) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+
     val productQuickView: ObservableField<ProductItemViewHolder> = ObservableField()
     val productQuickViewVisibility: ObservableBoolean = ObservableBoolean(true)
     private val compositeSubscription = CompositeDisposable()
-    val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
-    val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
-    val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
-    val onShowDetails: MutableLiveData<Product> = MutableLiveData()
+
     val brand = productDetails.product.brand
     var ecommerce = false
     val alphaProductDetails: ObservableFloat = ObservableFloat(0F).apply {
@@ -109,22 +139,6 @@ open class ProductQuickViewViewModel(
                                                                                     })
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-        onAddToCart.value = AddToCartParams(model.product, null, null)
-    }
-
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        onOpenQuantityPicker.value = QuantityUpdateParams(model.product, shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
-                ?: 0, null)
-    }
-
-    override fun onAddToFavouriteListClick(product: Product) {
-        onAddToShoppingListClick.value = AddToShoppingList(product, null)
-    }
-
-    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-        onShowDetails.value = product
-    }
 
     override fun onCleared() {
         compositeSubscription.clear()

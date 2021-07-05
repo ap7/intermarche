@@ -86,6 +86,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -99,7 +100,6 @@ import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
@@ -107,7 +107,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.android.synthetic.main.home_pending_order.*
-import kotlinx.android.synthetic.main.optional_spinner_view.view.*
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
@@ -273,6 +272,10 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                             }
 
                             override fun onAddToFavouriteListClick(product: Product) {/*Unused*/
+                            }
+
+                            override fun onRecommendationClick(product: Product) {
+                                goTo(RecommendationActivity.createIntent(this@HomeActivity, product))
                             }
 
                             override fun onShowDetails(

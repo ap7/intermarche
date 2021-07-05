@@ -1423,6 +1423,7 @@
     <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
     <string name="product_cell_origine">Origine :%1$s%2$s</string>
     <string name="product_cell_category">CAT. %1$s</string>
+    <string name="product_cell_similar_products">Produits similaires</string>
 
     <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>
@@ -2286,5 +2287,11 @@
     <string name="incidents_pel_end">L\'incident sur le paiement est désormais résolu, vous pouvez finaliser votre commande</string>
     <string name="incidents_pel_with_payment_online_only">Certaines banques rencontrent actuellement des problèmes techniques liés au paiement par carte bancaire. Si jamais votre transaction n\'aboutit pas, merci de réessayer un peu plus tard.</string>
     <string name="incidents_pel_with_differents_payment_modes">Certaines banques rencontrent actuellement des problèmes techniques liés au paiement par carte bancaire. Privilégiez le paiement à la réception de votre commande. Si vous préférez payer en ligne et que la transaction n\'aboutit pas, merci de réessayer un peu plus tard</string>
+
+    <!--recommendation-->
+    <string name="recommendation_label">Remplacer un produit</string>
+    <string name="recommendation_list_title">Produits similaires</string>
+
+
 </resources>
 

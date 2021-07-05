@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
@@ -89,7 +90,7 @@ import javax.inject.Inject
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
-        useNavigableCoordinatorLayout = false),
+                                         useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback, HomeGalleryViewModel.Listener {
 
     companion object {
@@ -143,6 +144,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
+
     @Inject
     lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
@@ -213,8 +215,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             override fun onQueryTextChange(text: String): Boolean {
                 if (initialQuery.isEmpty()) {
                     autocompleteViewModel.terms = text
-                }else{
-                    initialQuery=""
+                } else {
+                    initialQuery = ""
                 }
                 if (text.isNotEmpty()) {
                     scan.go(true)
@@ -240,13 +242,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         })
 
         searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
-                navigationDrawerContentView,
-                onFiltersSelectionUpdate = {
-                    tagContext.updatePageFilter(it)
-                    tagManager.tagScreenView(this, screenName)
-                    viewModel.setFilters(it)
-                },
-                onFilterClosed = ::onFilterClosed))
+                                                              navigationDrawerContentView,
+                                                              onFiltersSelectionUpdate = {
+                                                                  tagContext.updatePageFilter(it)
+                                                                  tagManager.tagScreenView(this, screenName)
+                                                                  viewModel.setFilters(it)
+                                                              },
+                                                              onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
 
@@ -277,7 +279,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                     viewModel.updateItemQuantity(model.product, quantity)
                 }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-                        searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                                  searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
             }
 
             override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
@@ -289,9 +291,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
             }
 
+            override fun onRecommendationClick(product: Product) {
+                goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
+            }
+
             override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
                 tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item), product.idProduit)
-                val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it,isAvailable = product.isAvailable) }
+                val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it, isAvailable = product.isAvailable) }
                 this@SearchActivity.window.applyDefaultTransitions()
                 startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE, stoFormat = stoFormat), activityOptions?.toBundle())
             }
@@ -339,9 +345,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ filters ->
-                        setResultsMode(options.keyword, filters)
-                    },
-                            { startActivity(intentFor<SplashScreenActivity>()) })
+                                   setResultsMode(options.keyword, filters)
+                               },
+                               { startActivity(intentFor<SplashScreenActivity>()) })
         }
     }
 
@@ -350,52 +356,52 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({
-                    snackbars += displaySnackbar(view = contentView,
-                            messageResId = R.string.search_snackbar_no_network,
-                            actionResId = R.string.search_snackbar_cta_ok,
-                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                        snackbar.dismiss()
-                    })
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
-                })
+                               snackbars += displaySnackbar(view = contentView,
+                                                            messageResId = R.string.search_snackbar_no_network,
+                                                            actionResId = R.string.search_snackbar_cta_ok,
+                                                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                                   snackbar.dismiss()
+                               })
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
+                           })
         if (!blockReload) {
             disposables += viewModel.productList
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
-                        snackbars.forEach { it.dismiss() }
-                        searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                                   snackbars.forEach { it.dismiss() }
+                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
-                        when {
-                            state.success -> state.asSuccess().data.let { productList ->
-                                tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
-                                tagManager.trackScreenCriteo(StoSearchPage)
-                                val selectedFilters = productList.filters.toSelectedFilters()
-                                tagFilters(selectedFilters)
-                                searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                        filterCount = productList.filters.size,
-                                        selectedFilters = selectedFilters,
-                                        items = productList.products,
-                                        recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
+                                   when {
+                                       state.success -> state.asSuccess().data.let { productList ->
+                                           tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
+                                           tagManager.trackScreenCriteo(StoSearchPage)
+                                           val selectedFilters = productList.filters.toSelectedFilters()
+                                           tagFilters(selectedFilters)
+                                           searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                     filterCount = productList.filters.size,
+                                                                     selectedFilters = selectedFilters,
+                                                                     items = productList.products,
+                                                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
 //                                                                     When we add it to search, uncomment this line
 //                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
-                                        containsAlcoholBanner = false)
-                                tagManager.sendFinishDisplayProductsBySearch()
-                                tagManager.tagScreenView(this, screenName)
-                            }
-                            state.error -> {
-                                tagContext.updateSearchResult(0, 0)
-                                tagManager.trackScreenCriteo(StoSearchPage)
-                                tagManager.tagScreenView(this, screenName)
-                                handleError(state.asError())
-                            }
-                            state.loading -> searchViewManager.onLoading()
-                        }
-                    }, {
-                        Timber.e(it)
-                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
-                    })
+                                                                     containsAlcoholBanner = false)
+                                           tagManager.sendFinishDisplayProductsBySearch()
+                                           tagManager.tagScreenView(this, screenName)
+                                       }
+                                       state.error -> {
+                                           tagContext.updateSearchResult(0, 0)
+                                           tagManager.trackScreenCriteo(StoSearchPage)
+                                           tagManager.tagScreenView(this, screenName)
+                                           handleError(state.asError())
+                                       }
+                                       state.loading -> searchViewManager.onLoading()
+                                   }
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                               })
         } else {
             blockReload = false
         }
@@ -605,12 +611,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
+    override fun onRecommendationClick(product: Product) {
+        goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
+    }
+
     override fun onShoppingCartClick(model: CellProductModel) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-                searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                                   searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
 
@@ -647,7 +657,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!,product.isAvailable)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!, product.isAvailable)
         this.window.applyDefaultTransitions()
         val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
                 ?: 0

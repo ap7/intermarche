@@ -275,7 +275,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         getItems(cartType = cartType)
                     }
                     .distinctUntilChanged()
-                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribeOn(ItmSchedulers.io())
 
     fun observeToolbar(): Observable<Int> = shoppingCartRepository
             .changes

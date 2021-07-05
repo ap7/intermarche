@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
+import android.content.pm.FeatureGroupInfo
 import android.os.CountDownTimer
 import android.view.View
 import androidx.databinding.BaseObservable
@@ -42,6 +43,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -122,6 +124,7 @@ class FavouriteProductsViewModel(
         fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onAddToFavouriteListClick(product: Product)
+        fun onRecommendationClick(product: Product)
 
     }
 
@@ -791,6 +794,9 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
     val productScoreInnit = cellModel.product.getScoreInnit()
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
+    val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() // TODO: is there a flag in product ?
+    val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
+    val readOnlyQuantityVisible = readOnly && isAvailable
 
 
     init {
@@ -856,6 +862,12 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     fun onShoppingCartClick(view: View? = null) {
         if (listener is ProductRegularListener) {
             listener.onShoppingCartClick(cellModel, stoFormat)
+        }
+    }
+
+    fun onRecommendationClick() {
+        if (listener is ProductRegularListener) {
+            listener.onRecommendationClick(product = cellModel.product)
         }
     }
 

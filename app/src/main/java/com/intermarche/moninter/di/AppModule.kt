@@ -93,6 +93,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
@@ -198,6 +199,8 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
+import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactory
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
@@ -1158,4 +1161,16 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun providePDMGeneratorViewModelFactory(tagManager: TagManager) = PDMGeneratorViewModelFactory(tagManager)
+
+    @Provides
+    @Singleton
+    fun provideRecommendationListViewModelFactory(recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) = RecommendationListViewModelFactory(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext)
+
+    @Provides
+    @Singleton
+    fun provideRecommendationMainViewModelFactoryBuilder(
+            shoppingCart: ShoppingCart,
+            userSession: UserSession,
+            tagContext: TagContext,
+            androidResources: AndroidResources) = RecommendationMainViewModelFactoryBuilder(shoppingCart, userSession, tagContext, androidResources)
 }

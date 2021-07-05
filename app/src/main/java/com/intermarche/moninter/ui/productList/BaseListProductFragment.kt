@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -37,6 +38,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -211,6 +213,12 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
+    override fun onRecommendationClick(product: Product) {
+        activity?.let {
+            goTo(RecommendationActivity.createIntent(it, product))
+
+        }
+    }
 
     override fun onAddToShoppingListClick(product: Product) {
         requireActivity().let {

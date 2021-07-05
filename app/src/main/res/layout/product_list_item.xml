@@ -51,7 +51,7 @@
             tools:visibility="visible">
 
             <TextView style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
-                visible="@{model.readOnly }"
+                visible="@{model.readOnlyQuantityVisible}"
                 android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
                 android:layout_height="@dimen/value_40dp"
                 android:text="@{model.quantityLabel}"
@@ -80,19 +80,20 @@
                 tools:text="10"
                 tools:visibility="gone" />
 
-            <ImageButton android:id="@+id/search_result_cell_cart_button"
-                visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
-                whenNotVisible='@{"gone"}'
-                android:layout_width="44dp"
-                android:layout_height="40dp"
-                android:background="@drawable/cart_button_shape"
-                android:contentDescription="@string/product_list_add_to_cart_content_desc"
-                android:enabled="@{model.available}"
-                android:onClick="@{model::onShoppingCartClick}"
-                bind:srcCompat="@drawable/ic_cart_add"
-                tools:visibility="visible" />
+			<ImageButton
+				android:id="@+id/search_result_cell_cart_button"
+				visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
+				whenNotVisible='@{"gone"}'
+				android:layout_width="44dp"
+				android:layout_height="40dp"
+				android:background="@drawable/cart_button_shape"
+				android:contentDescription="@string/product_list_add_to_cart_content_desc"
+				android:enabled="@{model.available}"
+				android:onClick="@{model::onShoppingCartClick}"
+				bind:srcCompat="@drawable/ic_cart_add"
+				tools:visibility="visible" />
 
-        </FrameLayout>
+		</FrameLayout>
 
         <androidx.appcompat.widget.AppCompatCheckBox android:id="@+id/check_deleteFromList"
             visible="@{model.isEditMode}"
@@ -446,6 +447,64 @@
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent" />
+
+		<LinearLayout
+			android:id="@+id/recommendation"
+			visible="@{model.isSimilarProductsAvailable}"
+			android:layout_width="wrap_content"
+			android:layout_height="@dimen/value_40dp"
+			android:orientation="horizontal"
+			android:layout_marginTop="@dimen/value_8dp"
+			bind:layout_constraintVertical_bias="1"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/pictos"
+			android:background="@drawable/cart_button_shape"
+			android:foreground="?attr/selectableItemBackground"
+			>
+			<TextView
+				android:id="@+id/recommendation_btn_label"
+				visible="@{model.isSimilarProductsLabelVisible}"
+				style="@style/AppTheme.TextAppearence.ProductCell.SimilarProductButtonLabel"
+				android:layout_width="wrap_content"
+				android:layout_height="@dimen/value_40dp"
+				android:paddingLeft="@dimen/value_8dp"
+				android:text="@string/product_cell_similar_products"
+				android:gravity="center"
+				tools:visibility="gone"
+			/>
+			<ImageView
+				android:layout_width="44dp"
+				android:layout_height="@dimen/value_40dp"
+				android:padding="@dimen/value_8dp"
+				android:src="@drawable/ic_substitution"
+				/>
+		</LinearLayout>
+
+<!--        <Button android:id="@+id/recommendation"-->
+<!--            visible="@{model.isSimilarProductsAvailable}"-->
+<!--            whenNotVisible='@{"gone"}'-->
+<!--            android:layout_width="44dp"-->
+<!--            android:layout_height="40dp"-->
+<!--            android:background="@drawable/cart_button_shape"-->
+<!--            android:onClick="@{()->model.onRecommendationClick()}"-->
+<!--			android:padding="@dimen/value_8dp"-->
+<!--			android:layout_marginTop="@dimen/value_8dp"-->
+<!--			bind:layout_constraintVertical_bias="1"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/pictos"-->
+
+<!--				android:drawableEnd="@drawable/ic_substitution"-->
+<!--				app:totalPaddingEnd="@{@dimen/value_44dp}"-->
+<!--				app:drawableEndWidthDp="@{24}"-->
+
+
+<!--			android:text='@{ model.isSimilarProductsLabelVisible ? @string/product_cell_similar_products : ""}'-->
+<!--            tools:visibility="visible" />-->
+<!--&lt;!&ndash;		android:drawablePadding="@{model.isSimilarProductsLabelVisible ? @dimen/value_8dp : 0f}"&ndash;&gt;-->
+<!--&lt;!&ndash;		android:drawableEnd="@drawable/ic_substitution"&ndash;&gt;-->
+<!--&lt;!&ndash;		tools:drawablePadding="0dp"&ndash;&gt;-->
 
     </com.intermarche.moninter.ui.shared.views.product.ProductCellLayout>
 </layout>

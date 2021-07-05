@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -180,10 +179,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         openRedirectCriteo(stoFormatOptionValue,stoFormatOptionType)
     }
 
+    override fun onRecommendationClick(product: Product) {
+        //Nothing to do. Button will be gone.
+
+    }
 
     /* *********************************************
-         * Quantity picker callbacks
-         * *********************************************/
+             * Quantity picker callbacks
+             * *********************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.replaceProduct(newProduct = product, oldProduct = replacedProduct, newQuantity = newQuantity) {
             setResult(Activity.RESULT_OK, intent.apply {

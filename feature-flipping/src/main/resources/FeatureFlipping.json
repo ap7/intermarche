@@ -220,6 +220,16 @@
       "id": "consomieux_temporality",
       "name": "Bilan Conso Temporalité",
       "isEnabled": true
+    },
+    {
+      "id": "tech_poc_emerch",
+      "name": "POC E-merch",
+      "isEnabled": false
+    },
+    {
+      "id": "similar_products_button_label",
+      "name": "Label btn produits similaires",
+      "isEnabled": false
     }
   ]
 }

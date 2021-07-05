@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -104,7 +105,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         toolbar?.setTitle(R.string.favourite_activity_product_title)
     }
 
-    private fun showQuantityPicker(product: Product,stoFormat: StoFormat?) {
+    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null, stoFormat = stoFormat)
     }
 
@@ -138,6 +139,10 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         override fun onAddToFavouriteListClick(product: Product) {
             tagManager.sendAddToSHoppingListInteractionEvent(this@FavouriteProductsActivity, product.idProduit)
             ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+        }
+
+        override fun onRecommendationClick(product: Product) {
+            goTo(RecommendationActivity.createIntent(this@FavouriteProductsActivity, product))
         }
 
         override fun onDeleteProductsError() {
@@ -202,7 +207,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
 
         override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
             tagManager.sendOpenProductCriteo(product, stoFormat = null)
-            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!,product.isAvailable)
+            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!, product.isAvailable)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
             startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
         }

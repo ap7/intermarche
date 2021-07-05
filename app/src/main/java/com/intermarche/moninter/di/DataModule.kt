@@ -98,6 +98,7 @@ import com.intermarche.moninter.data.network.product.category.NetworkProductCate
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.category.RawProductCategories
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository
+import com.intermarche.moninter.data.network.product.recommendation.RecommendationRepositoryImp
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
@@ -171,6 +172,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
@@ -977,6 +979,12 @@ class DataModule {
     @Singleton
     fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
         return RemoteParamsRepositoryImp(remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRecommendationRepository(searchApi: ProductSearchApi, scoreLevelsRepository: ScoreLevelsRepository): RecommendationRepository {
+        return RecommendationRepositoryImp(searchApi, scoreLevelsRepository)
     }
 
     @Provides

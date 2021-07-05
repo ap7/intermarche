@@ -560,6 +560,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                      onAddToShoppingListClick.value = AddToShoppingList(product, null)
                                                  }
 
+                                                 override fun onRecommendationClick(product: Product) {
+
+                                                 }
+
                                                  override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
                                                      sendAlternativeProductInteraction()
                                                      onAddToCart.value = AddToCartParams(model.product, null, productNutrition = null)

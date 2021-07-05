@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager
-import androidx.viewpager2.widget.ViewPager2
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
@@ -17,7 +16,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.families.view.BaseProductFamilies
+import com.intermarche.moninter.ui.product.families.view.BaseProductFamiliesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -25,7 +24,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class MemoSearchActivity : BaseProductFamilies(layoutId = R.layout.activity_memo_search, type = Type.FAVOURITES) {
+class MemoSearchActivity : BaseProductFamiliesActivity(layoutId = R.layout.activity_memo_search, type = Type.FAVOURITES) {
     companion object {
         const val MEMO_LIST_EXTRA_KEY = "memo_key"
         fun createIntent(source: Context, memos: List<String>): Intent {

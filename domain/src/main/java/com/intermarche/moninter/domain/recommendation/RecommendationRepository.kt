@@ -1,0 +1,9 @@
+package com.intermarche.moninter.domain.recommendation
+
+import com.intermarche.moninter.domain.product.Product
+import io.reactivex.Single
+
+interface RecommendationRepository {
+    fun getRecommendationByProduct(productId: String, scope: RecommendationScope,storeId: String): Single<List<Product>>
+}
+

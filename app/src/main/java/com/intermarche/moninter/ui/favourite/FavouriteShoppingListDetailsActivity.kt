@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -128,7 +129,7 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
 
     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
         tagManager.sendOpenProductCriteo(product, null)
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!,product.isAvailable)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!, product.isAvailable)
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }
@@ -219,6 +220,10 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
     override fun onAddToFavouriteListClick(product: Product) {
         tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onRecommendationClick(product: Product) {
+        goTo(RecommendationActivity.createIntent(this, product))
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

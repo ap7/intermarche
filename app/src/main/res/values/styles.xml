@@ -220,6 +220,11 @@
         <item name="android:padding">3dp</item>
         <item name="android:fontFamily">@font/intermarche</item>
     </style>
+    <style name="AppTheme.TextAppearence.ProductCell.SimilarProductButtonLabel" parent="AppTheme">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+    </style>
 
     <style name="AppTheme.TextAppearence.Cart.Item.Description"
         parent="AppTheme.TextAppearence.ProductCell.Description">

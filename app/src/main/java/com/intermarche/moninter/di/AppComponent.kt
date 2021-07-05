@@ -68,6 +68,8 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.view.*
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
 import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
@@ -258,4 +260,6 @@ interface AppComponent {
     fun inject(pdmGeneratorActivity: PDMGeneratorActivity)
 
     fun inject(activity: FlutterProspectusActivity)
+    fun inject(recommendationActivity: RecommendationActivity)
+    fun inject(recommendationProductListFragment: RecommendationProductListFragment)
 }

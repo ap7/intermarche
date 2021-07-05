@@ -24,7 +24,7 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val
         const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
     }
 
-    val disposable = CompositeDisposable()
+    val remoteParamsDisposable = CompositeDisposable()
 
     private val _alertUserToConnect: MutableLiveData<Boolean> = MutableLiveData<Boolean>()
     val alertUserToConnect: LiveData<Boolean> = _alertUserToConnect
@@ -42,9 +42,9 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val
         } else {
             shoppingCart.addProductIntoCartBlocking(product, newQuantity - oldQuantity, observer, offerId)
         }
-        disposable.clear()
         remoteParamsUseCase?.let { remoteParamsUseCase ->
-            disposable += remoteParamsUseCase.getRemoteAddToCartCountToAlert()
+            remoteParamsDisposable.clear()
+            remoteParamsDisposable += remoteParamsUseCase.getRemoteAddToCartCountToAlert()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .map {
@@ -59,6 +59,11 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val
         }
 
 
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        remoteParamsDisposable.clear()
     }
 
     fun removeFlashSaleFromShoppingCart(productId: String) {

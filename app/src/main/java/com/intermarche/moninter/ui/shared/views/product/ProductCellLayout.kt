@@ -89,6 +89,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val scoreBorder by bindView<View>(R.id.score_border)
     private val innitBorder by bindView<ImageView>(R.id.innit_border_color)
     private val categoryTextView by bindView<TextView>(R.id.search_result_product_category)
+    private val recommendation by bindView<View>(R.id.recommendation)
+    private val recommendationButtonLabel by bindView<View>(R.id.recommendation_btn_label)
 
     private var listener: ProductClickListener? = null
     var hasImportantPicto: Boolean = false
@@ -220,7 +222,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this@ProductCellLayout, model) }
 
             this@ProductCellLayout.quantity = quantity
-            setProductAvailable(isProductAvailable)
+            setProductAvailable(isProductAvailable, model.product)
             imageView.apply {
                 loadUrl(product.imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
                 transitionName = transitionName(model, R.string.shared_elt_product_image)
@@ -304,9 +306,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(isAvailable: Boolean) {
+    private fun setProductAvailable(isAvailable: Boolean, product: Product) {
         if (isAvailable) {
             unavailableProductTextView.go()
+            recommendation.go()
+            recommendation.setOnClickListener(null)
             priceTextView.show()
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_black))
@@ -320,6 +324,20 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             originPriceTextView.show()
         } else {
             volumePriceTextView.go()
+            if (FeatureFlippingConfig.isPocEmerchEnabled()) { // TODO: is there a flag in product ?)
+                recommendation.show()
+                if (FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()) {
+                    recommendationButtonLabel.show()
+                } else {
+                    recommendationButtonLabel.go()
+                }
+                recommendation.setOnClickListener {
+                    listener?.onRecommendationClick(product = product)
+                }
+            } else {
+                recommendation.go()
+            }
+
             originPriceTextView.go()
             unavailableProductTextView.show()
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
@@ -346,6 +364,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel)
         fun onShowDetails(product: Product)
         fun onAddToShoppingListClick(product: Product)
+        fun onRecommendationClick(product: Product)
     }
 
 

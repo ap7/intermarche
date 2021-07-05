@@ -19,7 +19,7 @@ import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerMana
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 
-abstract class BaseProductFamilies(val layoutId: Int, type: Type) : NavigableShoppingCartToolbarActivity(layoutId = layoutId, type = type),
+abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) : NavigableShoppingCartToolbarActivity(layoutId = layoutId, type = type),
         QuantityPickerDialog.OnDialogInteractionListener,
         BaseListProductFragment.Delegate,
         ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
@@ -42,7 +42,7 @@ abstract class BaseProductFamilies(val layoutId: Int, type: Type) : NavigableSho
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = { sort ->
                 tagContext.updatePageSort(sort)
-                tagManager.tagScreenView(this@BaseProductFamilies, screenName)
+                tagManager.tagScreenView(this@BaseProductFamiliesActivity, screenName)
                 getCurrentFragment()?.applySort(sort)
             }
         }

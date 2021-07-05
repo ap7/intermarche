@@ -22,7 +22,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -86,14 +85,14 @@ class ProductListAdapter(private val context: Context,
         updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
     }
 
-    private fun setupLuckyCartBanners(){
+    private fun setupLuckyCartBanners() {
         if (models.none { it is LuckyCartBannerModel }) {
             val luckyCartPositions = getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
             addBannersToModules(luckyCartPositions, models) { LuckyCartBannerModel }
         }
     }
 
-    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T) : ArrayList<T>{
+    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T): ArrayList<T> {
         positions.forEachIndexed { indexInPositions, valueOfPostion ->
             //When we add a banner it shifts the indexes of the products
             //We need to take it in count when we add multiple banners
@@ -236,7 +235,7 @@ class ProductListAdapter(private val context: Context,
 
     override fun getItemViewType(position: Int): Int {
 
-        return when(getItem(position)){
+        return when (getItem(position)) {
             is CellProductModel -> PRODUCT.ordinal
             is ButterFlyModel -> BUTTERFLY.ordinal
             is LuckyCartBannerModel -> LUCKY_CART.ordinal
@@ -303,6 +302,7 @@ class ProductListAdapter(private val context: Context,
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
         fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
+        fun onRecommendationClick(product: Product)
     }
 
 
@@ -483,6 +483,10 @@ class ProductListAdapter(private val context: Context,
                     itemClickListener?.onAddToShoppingListClick(product)
                     tagManager.sendAddToListCriteo(stoFormat, product)
 
+                }
+
+                override fun onRecommendationClick(product: Product) {
+                    itemClickListener?.onRecommendationClick(product)
                 }
             }
         }

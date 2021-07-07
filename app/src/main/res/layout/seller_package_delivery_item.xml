@@ -32,9 +32,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="@dimen/value_4dp"
+            android:paddingHorizontal="@dimen/value_4dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/radio"
+            app:layout_constraintEnd_toStartOf="@id/price"
             app:layout_constraintTop_toTopOf="parent">
 
 
@@ -45,7 +46,7 @@
                 android:fontFamily="@font/opensans_bold"
                 android:text="@{model.name}"
                 android:textSize="@dimen/value_13sp"
-                tools:text="Livraison devant mon domicile" />
+                tools:text="Livraison dans votre magasin intermarché" />
 
             <TextView android:id="@+id/time"
                 textHtml="@{@string/lead_time_to_delivery_packages(model.minDateDelivery)}"
@@ -57,7 +58,7 @@
         </LinearLayout>
 
 
-        <TextView android:layout_width="0dp"
+        <TextView android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"
@@ -68,6 +69,7 @@
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toEndOf="@+id/radio"
             app:layout_constraintTop_toTopOf="parent"
+            android:id="@+id/price"
             tools:text="@string/gratuit" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 

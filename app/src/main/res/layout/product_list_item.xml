@@ -190,11 +190,11 @@
             android:paddingBottom="@dimen/value_4dp"
             visible="@{model.productInfoUnavailableType!=null}"
             android:textAlignment="center"
-            android:background="@drawable/unavailble_textview_background"
+            android:background="@color/white_unavailable"
             app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
             bind:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
-            bind:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-            bind:layout_constraintVertical_bias="0" />
+            bind:layout_constraintStart_toStartOf="@id/search_result_cell_image" />
 
 
         <ImageView android:id="@+id/add_product_to_list_button"

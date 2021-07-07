@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
@@ -167,7 +168,7 @@ class PaymentActivity : CheckoutFlowActivity(
             }
         })
         paymentViewModel.displayPelIncidents.observe(this, Observer {
-            showErrorDialog(it.first, it.second)
+            showErrorDialog(it.first, it.second, string.close_dialog)
         })
 
         intent.action?.let {
@@ -208,11 +209,11 @@ class PaymentActivity : CheckoutFlowActivity(
         }
     }
 
-    private fun showErrorDialog(titleRes: Int, bodyRes: Int) {
+    private fun showErrorDialog(@StringRes titleRes: Int, @StringRes bodyRes: Int, @StringRes ctaRes: Int = string.ok) {
         dialog = showAlertDialog {
             setTitle(titleRes)
             setMessage(bodyRes)
-            setPositiveButton(string.ok) { dialogInterface, _ ->
+            setPositiveButton(ctaRes) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
         }

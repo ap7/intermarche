@@ -1,34 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:tools="http://schemas.android.com/tools"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:orientation="vertical"
-              android:padding="@dimen/value_8dp">
+<layout>
 
-    <ImageView android:layout_width="@dimen/value_24dp"
-               android:layout_height="@dimen/value_24dp"
-               android:layout_gravity="center"
-               android:importantForAccessibility="no"
-               android:src="@drawable/ic_warning"
-        />
+    <data>
 
-    <TextView
-        android:id="@+id/error_message"
-        style="@style/AppTheme.TextAppearance.Black"
+        <variable name="model"
+            type="com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel" />
+
+        <variable name="visible" type="boolean" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        tools:text="Une erreur est survenue."
-        />
+        android:orientation="vertical"
+        visible="@{visible}"
+        android:padding="@dimen/value_8dp">
 
-    <Button
-        android:id="@+id/retry_button"
-        style="@style/AppTheme.Button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/retry"
-        />
+        <ImageView android:layout_width="@dimen/value_24dp"
+            android:layout_height="@dimen/value_24dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_warning" />
 
-</LinearLayout>
+        <TextView android:id="@+id/error_message"
+            style="@style/AppTheme.TextAppearance.Black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@{model.errorMessage??@string/error_ws}"
+            tools:text="Une erreur est survenue." />
+
+        <Button android:id="@+id/retry_button"
+            style="@style/AppTheme.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/retry"
+            android:onClick="@{()->model.onErrorAction.invoke()}" />
+
+    </LinearLayout>
+</layout>

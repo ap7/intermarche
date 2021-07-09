@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.view.v2
 
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCartBenefits
@@ -97,6 +98,14 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
         filledView.scrollToProduct(ean13)
     }
 
+    override fun onRecommendationSet() {
+        footerView.setNextText(R.string.cart_recommendation_cta)
+    }
+
+    override fun onRecommendationUnSet() {
+        footerView.setNextText(R.string.next)
+
+    }
 
     data class SellerCartViewData(val sellerId: String,
                                   val sellerName: String,

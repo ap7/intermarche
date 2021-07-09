@@ -55,7 +55,7 @@ class DeliveryMethodsMainViewModel(
         private val userProfile: UserProfile,
         private val bagManagementManager: BagManagementManager,
         private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
-        private val tagContext: TagContext): ViewModel() {
+        private val tagContext: TagContext) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -91,7 +91,7 @@ class DeliveryMethodsMainViewModel(
             price = totalCommandUseCase.totalPayable.toLiveData(),
             count = count,
             savings = savings,
-            nextTextId = R.string.next,
+            nextTextId = MutableLiveData(R.string.next),
             isValid = isValid,
             isLoading = isLoading,
             clickAction = ::goToNextScreen)
@@ -135,8 +135,8 @@ class DeliveryMethodsMainViewModel(
 
     fun getClosedRayonItems(): List<ShoppingCart.Item> {
         return removeItemsForDeliveryUseCase.getClosedRayonItems(
-            selectedTimeSlot.value?.first,
-            selectedTimeSlot.value?.second)
+                selectedTimeSlot.value?.first,
+                selectedTimeSlot.value?.second)
     }
 
     fun deselectTimeSlot() {
@@ -147,31 +147,31 @@ class DeliveryMethodsMainViewModel(
     fun retryStepOne(
             itemsToDelete: List<ShoppingCart.Item> = emptyList(),
             accessMode: Store.AccessMode? = null,
-            successCallback: (()-> Unit)? = null) {
+            successCallback: (() -> Unit)? = null) {
         progressDeletingVisible.value = true
         compositeDisposable += getDeliveriesUseCase.retryStepOne(itemsToDelete, accessMode)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                chooseDeliveryUseCase.refreshDeliveries(it)
-                resetData()
-                successCallback?.invoke()
-                progressDeletingVisible.value = false
-            }, { throwable ->
-                when(throwable) {
-                    is UnauthorizedException ->
-                        Timber.d("Token initialize failed, user will be logged out")
-                    is GetDeliveriesUseCase.MinModeOrderAmountException ->
-                        deselectTimeSlot()
-                    is EmptyShoppingCartException ->
-                        finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
-                    else -> {
-                        val intent = Intent()
-                        intent.putExtra(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM, throwable)
-                        finishWithResult.value = Pair(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE, intent)
-                    }
-                }
-            })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               chooseDeliveryUseCase.refreshDeliveries(it)
+                               resetData()
+                               successCallback?.invoke()
+                               progressDeletingVisible.value = false
+                           }, { throwable ->
+                               when (throwable) {
+                                   is UnauthorizedException ->
+                                       Timber.d("Token initialize failed, user will be logged out")
+                                   is GetDeliveriesUseCase.MinModeOrderAmountException ->
+                                       deselectTimeSlot()
+                                   is EmptyShoppingCartException ->
+                                       finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
+                                   else -> {
+                                       val intent = Intent()
+                                       intent.putExtra(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM, throwable)
+                                       finishWithResult.value = Pair(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE, intent)
+                                   }
+                               }
+                           })
     }
 
     fun selectTimeSlot(accessMode: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
@@ -192,7 +192,8 @@ class DeliveryMethodsMainViewModel(
             tagManager.sendTimeSlotChosen()
             chooseDeliveryUseCase.getSelectedSlot()?.let { slot ->
                 tagContext.updateStoreSelectedSlotDeliveryPartners(
-                        chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData ?: emptyList(),
+                        chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData
+                                ?: emptyList(),
                         slot.serviceProviders)
             }
 
@@ -260,10 +261,10 @@ class DeliveryMethodsMainViewModel(
 }
 
 sealed class DeliveryMethodsRedirections {
-    object DeliveryServiceProviders: DeliveryMethodsRedirections()
-    object MKPPackagesSeller: DeliveryMethodsRedirections()
-    class CheckoutRecap(val showMessageDelete: Boolean): DeliveryMethodsRedirections()
-    object RecapAddress: DeliveryMethodsRedirections()
+    object DeliveryServiceProviders : DeliveryMethodsRedirections()
+    object MKPPackagesSeller : DeliveryMethodsRedirections()
+    class CheckoutRecap(val showMessageDelete: Boolean) : DeliveryMethodsRedirections()
+    object RecapAddress : DeliveryMethodsRedirections()
 }
 
 
@@ -321,7 +322,7 @@ class DeliveryMethodsMainViewModelFactory(
         private val userProfile: UserProfile,
         private val bagManagementManager: BagManagementManager,
         private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
-        private val tagContext: TagContext): ViewModelProvider.Factory {
+        private val tagContext: TagContext) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
             chooseDeliveryUseCase,
             removeItemsForDeliveryUseCase,

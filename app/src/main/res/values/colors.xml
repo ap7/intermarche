@@ -162,5 +162,7 @@
 
     <color name="white_unavailable">#E6FFFFFF</color>
 
+    <!--recommendation-->
+    <color name="recommendation_cart_help">#F5F5F5</color>
 
 </resources>

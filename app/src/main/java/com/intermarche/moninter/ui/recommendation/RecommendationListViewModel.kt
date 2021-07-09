@@ -1,24 +1,37 @@
 package com.intermarche.moninter.ui.recommendation
 
+import android.content.Context
+import androidx.core.content.ContextCompat
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.ItemDecoration
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
+import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.search.scanResult.BaseProductInteractionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -32,50 +45,63 @@ class RecommendationListViewModelFactory(private val recommendationUseCase: Reco
 }
 
 class RecommendationListViewModel(private val recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, private val androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
-    var productModels: ObservableArrayList<ProductItemViewHolder> = ObservableArrayList()
+    var viewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     lateinit var productsList: List<Product>
     val loading: ObservableBoolean = ObservableBoolean(false)
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
-    val  disposable = CompositeDisposable()
+    val disposable = CompositeDisposable()
+    lateinit var scope: RecommendationScope
+    val errorStateViewModel: ObservableField<ErrorStateProductListViewModel?> = ObservableField()
+
     init {
         disposable += shoppingCart.observeChanges(ALL)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ items ->
-                               val newModels = mutableListOf<ProductItemViewHolder>()
-                               productsList.forEach {
-                                   newModels.add(ProductItemViewHolder(it.toCellModel(item = items.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
-                                                                       expandedViews = mutableSetOf(),
-                                                                       resources = androidResources,
-                                                                       listener = this,
-                                                                       isUserConnected = userSession.isSignedIn()))
-                               }
-                               productModels.clear()
-                               productModels.addAll(newModels)
+                               viewModels.clear()
+                               bindRecommendation(productsList, scope, items)
                            }, {
                                Timber.e(it.toString())
                            })
 
     }
 
-    fun setRecommendation(productId: String, recommendationScope: RecommendationScope) {
-        disposable += recommendationUseCase.getRecommendationByProduct(productId, recommendationScope)
+    fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
+            DividerItemDecoration(context, RecyclerView.VERTICAL).apply {
+                ContextCompat.getDrawable(context, R.drawable.recyclerview_horizontal_divider)?.let {
+                    setDrawable(it)
+                }
+            }
+    )
+
+    fun bindRecommendation(productsList: List<Product>, recommendationScope: RecommendationScope, cartItems: Collection<Item> = shoppingCart.getItems(ALL)) {
+        scope = recommendationScope
+        this.productsList = productsList
+        if (recommendationScope == CART) {
+            viewModels.add(CartRecommendationHelpViewModel())
+        }
+        viewModels.addAll(productsList.map {
+            ProductItemViewHolder(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
+                                  expandedViews = mutableSetOf(),
+                                  resources = androidResources,
+                                  listener = this,
+                                  isUserConnected = userSession.isSignedIn())
+        })
+    }
+
+    fun setRecommendationByProductId(productId: String, recommendationScope: RecommendationScope) {
+        disposable += recommendationUseCase.getRecommendationByProduct(listOf(productId), recommendationScope)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .map {
-                    productsList = it
-                    it.map {
-                        ProductItemViewHolder(it.toCellModel(item = shoppingCart.getItems(ALL).firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
-                                              expandedViews = mutableSetOf(),
-                                              resources = androidResources,
-                                              listener = this,
-                                              isUserConnected = userSession.isSignedIn())
-                    }
-                }
+
                 .doOnSubscribe { loading.set(true) }
                 .subscribe({
-                               productModels.addAll(it)
+                               bindRecommendation(it, recommendationScope)
+                               errorStateViewModel.set(null)
                                loading.set(false)
                            }, {
+                               errorStateViewModel.set(ErrorStateProductListViewModel(onErrorAction = {
+                                   setRecommendationByProductId(productId, recommendationScope)
+                               }, errorMessage = it.toCommonErrorString(androidResources.resources)))
                                Timber.e(it.toString())
                                loading.set(false)
                            })
@@ -86,3 +112,5 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
         disposable.clear()
     }
 }
+
+data class CartRecommendationHelpViewModel(override val layout: Int = R.layout.cart_recommendation_help_layout, override val variable: Int = BR.model) : AutobindedViewModel

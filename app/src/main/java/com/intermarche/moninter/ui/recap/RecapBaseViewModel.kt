@@ -12,7 +12,7 @@ import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import io.reactivex.BackpressureStrategy
 import io.reactivex.disposables.CompositeDisposable
 
-abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase): ViewModel() {
+abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
     val disposable = CompositeDisposable()
 
     //Footer Data
@@ -29,7 +29,7 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase): Vie
     val isValid: MutableLiveData<Boolean> = MutableLiveData(true)
     val isLoading: MutableLiveData<Boolean> = MutableLiveData(false)
 
-    var cartFooterViewModel = CartFooterViewModel(price, count, savings, string.op_cart_footer_next, isValid, isLoading) {
+    var cartFooterViewModel = CartFooterViewModel(price, count, savings, MutableLiveData(string.op_cart_footer_next), isValid, isLoading) {
         saveRecap()
         actionNext.pushEvent(true)
     }

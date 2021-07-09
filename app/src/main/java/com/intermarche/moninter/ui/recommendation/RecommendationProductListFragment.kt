@@ -2,31 +2,34 @@ package com.intermarche.moninter.ui.recommendation
 
 import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.databinding.ObservableField
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
-import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 
 class RecommendationProductListFragment : BaseFragment() {
     companion object {
         private const val PRODUCT_ID_KEY = "product_id"
+        private const val PRODUCTS_KEY = "products_key"
         private const val SCOPE_KEY = "scope"
 
         @JvmStatic
@@ -38,26 +41,40 @@ class RecommendationProductListFragment : BaseFragment() {
                     }
                 }
 
+        fun newInstance(productList: List<Product>, scope: RecommendationScope) =
+                RecommendationProductListFragment().apply {
+                    arguments = Bundle().apply {
+                        putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
+                        putSerializable(SCOPE_KEY, scope)
+                    }
+                }
+
     }
 
     lateinit var binding: FragmentRecommendationProductListBinding
-
-    private lateinit var productId: String
+    private var productId: String? = null
     private lateinit var scope: RecommendationScope
+    private var productList: List<Product>? = null
     @Inject lateinit var viewModelFactory: RecommendationListViewModelFactory
-    val viewModel: RecommendationListViewModel by viewModels { viewModelFactory }
+    val viewModel: RecommendationListViewModel by viewModels {
+        viewModelFactory
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
             arguments?.let {
-                productId = it.getString(PRODUCT_ID_KEY, "")
+                it.getString(PRODUCT_ID_KEY)?.let { id ->
+                    productId = id
+                }
+                it.getParcelableArrayList<Product>(PRODUCTS_KEY)?.let { list ->
+                    productList = list
+                }
                 scope = it.getSerializable(SCOPE_KEY) as RecommendationScope
             }
         } catch (e: Exception) {
             activity?.finish()
         }
-
-
     }
 
     override fun onAttach(context: Context) {
@@ -66,7 +83,7 @@ class RecommendationProductListFragment : BaseFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+                              savedInstanceState: Bundle?): View {
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_recommendation_product_list, container, false)
         return binding.root
@@ -75,7 +92,15 @@ class RecommendationProductListFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.model = viewModel
-        viewModel.setRecommendation(productId, scope)
+        productId?.let {
+            viewModel.setRecommendationByProductId(it, scope)
+        } ?: kotlin.run {
+            productList?.let {
+                viewModel.bindRecommendation(it, scope)
+            } ?: kotlin.run {
+                activity?.finish()
+            }
+        }
         viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
             addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
                 viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
@@ -106,6 +131,7 @@ class RecommendationProductListFragment : BaseFragment() {
                 }
             }
         })
-
     }
+
+
 }

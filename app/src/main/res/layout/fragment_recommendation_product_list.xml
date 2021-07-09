@@ -12,14 +12,21 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <include layout="@layout/view_paging_adapter_error_message"
+            app:visible="@{model.errorStateViewModel!=null &amp;&amp; !model.loading}"
+            app:model="@{model.errorStateViewModel}" />
+
         <androidx.recyclerview.widget.RecyclerView android:layout_width="0dp"
             android:layout_height="0dp"
+            visible="@{model.errorStateViewModel==null &amp;&amp; !model.loading}"
+            whenNotVisible='@{"invisible"}'
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            autobind="@{model.productModels}"
+            autobind="@{model.viewModels}"
+            itemDecoration="@{model.getDecorations(context)}"
             tools:context=".ui.recommendation.RecommendationProductListFragment" />
 
         <ProgressBar android:layout_width="wrap_content"

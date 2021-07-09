@@ -37,6 +37,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
+import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
@@ -62,13 +64,15 @@ class ShoppingCartViewModel(
         private val productCategoryRepository: ProductCategoryRepository,
         private val onlinePreferences: OnlinePreferences,
         private val androidResources: AndroidResources,
-        tagContext: TagContext
+        tagContext: TagContext,
+        private val recommendationUseCase: RecommendationUseCase
 ) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveriesUseCase = getDeliveriesUseCase, locale = locale, userSession = userSession, tagContext = tagContext) {
 
 
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
 
+    var deliveries: Deliveries? = null
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
     fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
@@ -150,6 +154,11 @@ class ShoppingCartViewModel(
         ) { sellerToItems, universes, eCommerceStatus ->
             FourUple(eCommerceStatus, shoppingCart.isPresentAlcoholProduct(), mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
         }
+    }
+
+
+    fun getCartItemsRecommendable(): List<String> {
+        return shoppingCart.getItems(ITM).map { it.product.idProduit }
     }
 
     private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: Optional<MutableMap<String, PreOrderStatus>>):
@@ -338,8 +347,19 @@ class ShoppingCartViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .flatMapObservable { conflictCheck(it) }
+                .map {
+                    deliveries=it
+                    it
+                }
     }
 
+    fun getCartRecommendation():Single<List<Product>>{
+        return recommendationUseCase.getRecommendationByProduct(getCartItemsRecommendable(),CART)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .onErrorReturn { emptyList() }
+
+    }
 
     interface Listener : ShoppingCartAnimationsListener
 

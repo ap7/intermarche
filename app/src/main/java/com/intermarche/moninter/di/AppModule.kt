@@ -377,7 +377,8 @@ class AppModule(private val application: Application) {
                                      productCategoryRepository: ProductCategoryRepository,
                                      androidResources: AndroidResources,
                                      onlinePreferences: OnlinePreferences,
-                                     tagContext: TagContext): ShoppingCartViewModel {
+                                     tagContext: TagContext,
+                                     recommendationUseCase: RecommendationUseCase): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      userProfile = userProfile,
                                      userSession = userSession,
@@ -387,7 +388,8 @@ class AppModule(private val application: Application) {
                                      productCategoryRepository = productCategoryRepository,
                                      androidResources = androidResources,
                                      onlinePreferences = onlinePreferences,
-                                     tagContext = tagContext)
+                                     tagContext = tagContext,
+                                     recommendationUseCase = recommendationUseCase)
     }
 
     @Provides

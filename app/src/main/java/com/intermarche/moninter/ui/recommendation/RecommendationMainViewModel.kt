@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.recommendation
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
@@ -26,6 +27,8 @@ class RecommendationMainViewModelFactoryBuilder(
         }
     }
 }
+
+
 
 class RecommendationMainViewModel(
         private val product: Product?,

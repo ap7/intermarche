@@ -5,7 +5,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 
 class AndroidResources(private val context: Context) {
-    private val resources = context.resources
+    val resources = context.resources
     fun getString(resId: Int): String = resources.getString(resId)
     fun getString(resId: Int, vararg args: Any): String = resources.getString(resId, *args)
     fun getPluralString(resId: Int, quantity: Int): String = resources.getQuantityString(resId, quantity)

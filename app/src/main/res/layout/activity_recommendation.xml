@@ -8,15 +8,17 @@
 
         <variable name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
-        <variable name="model" type="com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel" />
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel" />
     </data>
 
-    <LinearLayout
-        android:id="@+id/recommendation_root"
+    <LinearLayout android:id="@+id/recommendation_root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         tools:context=".ui.recommendation.RecommendationActivity">
+
         <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -42,29 +44,22 @@
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
 
-        <include
-            layout="@layout/product_list_item"
-            model="@{model.toReplaceItemViewModel}"
-            />
+        <include layout="@layout/product_list_item" model="@{model.toReplaceItemViewModel}" />
         <!-- TODO style -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.Divider"
+        <TextView style="@style/AppTheme.TextAppearance.Title.Divider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/off_white"
             android:text="@string/recommendation_list_title"
             android:textColor="@color/black"
             android:textAllCaps="false"
-            android:textSize="@dimen/value_16sp"
+            android:id="@+id/separator_recommendation"
+            android:textSize="@dimen/value_16sp" />
 
-            />
-        <FrameLayout android:layout_width="0dp"
+        <FrameLayout android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintTop_toBottomOf="@id/app_bar_layout"
-            android:id="@+id/list_recommendation_fragment"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            android:layout_weight="1"
+            android:id="@+id/list_recommendation_fragment" />
 
     </LinearLayout>
 

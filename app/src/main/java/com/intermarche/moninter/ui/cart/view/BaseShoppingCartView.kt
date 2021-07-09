@@ -13,6 +13,8 @@ abstract class BaseShoppingCartView {
     abstract fun startLoading()
     abstract fun stopLoading()
     abstract fun scrollToProduct(ean13: String)
+    abstract fun onRecommendationSet()
+    abstract fun onRecommendationUnSet()
 
 
     enum class State { UNDEFINED, NO_ECOMMERCE, EMPTY, FILLED }

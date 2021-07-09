@@ -50,7 +50,7 @@ class DeliveryServicesProvidersViewModel(
             price = totalCommandUseCase.totalPayable.toFlowable(BackpressureStrategy.LATEST).toLiveData(),
             count = MutableLiveData<Int>(totalCommandUseCase.count),
             savings = MutableLiveData<Double>(totalCommandUseCase.savings),
-            nextTextId = R.string.next,
+            nextTextId = MutableLiveData(R.string.next),
             isValid = Transformations.map(selectedDeliveryProviderId) { it != null },
             isLoading = isLoading,
             clickAction = ::goToNextActivity)

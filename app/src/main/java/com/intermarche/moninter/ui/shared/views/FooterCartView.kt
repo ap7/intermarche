@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views
 
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -48,5 +49,9 @@ class FooterCartView(private val view: ViewGroup,
     fun update(price: String, count: String) {
         itemCountView.wording = count
         priceView.wording = price
+    }
+
+    fun setButtonText(@StringRes res: Int) {
+        button.text = view.context.getString(res)
     }
 }

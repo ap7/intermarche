@@ -61,8 +61,8 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
-	<string name="account_item_stickers_subtitle">Gérer mes vignettes</string>
-	<string name="account_item_stickers_title">Mes vignettes</string>
+    <string name="account_item_stickers_subtitle">Gérer mes vignettes</string>
+    <string name="account_item_stickers_title">Mes vignettes</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
     <string name="account_item_score_title">ConsoMieux</string>
@@ -191,8 +191,8 @@
     <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde fidélité et vos bons d\'achat.</string>
     <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
 
-	<string name="checkout_warning_title">Information</string>
-	<string name="checkout_warning_footer_next_action">J\'ai compris</string>
+    <string name="checkout_warning_title">Information</string>
+    <string name="checkout_warning_footer_next_action">J\'ai compris</string>
 
     <string name="checkout_delivery_address_empty">Sélectionnez votre adresse de livraison</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
@@ -606,7 +606,7 @@
 
 
     <!-- Payment -->
-	<string name="payment_discount_code_main_title">Utiliser un code de réduction</string>
+    <string name="payment_discount_code_main_title">Utiliser un code de réduction</string>
     <string name="payment_discount_code_title">Saisir un code</string>
     <string name="payment_discount_code_immediate_msg">Code de réduction valide : %s de remise immédiate</string>
     <string name="payment_discount_code_deferred_msg">Code de réduction valide : %s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
@@ -615,11 +615,11 @@
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
-	<string name="payment_fees_shipping_mkp">Frais de livraison</string>
+    <string name="payment_fees_shipping_mkp">Frais de livraison</string>
     <string name="recap_fees_liquid">dont frais de liquide</string>
     <string name="recap_fees_floor">dont frais d\'étages</string>
     <string name="recap_fees_preparation">dont frais de préparation</string>
-	<string name="recap_fees_shipping">dont frais de livraison</string>
+    <string name="recap_fees_shipping">dont frais de livraison</string>
     <string name="payment_cashback_alert_title">Information</string>
     <string name="payment_cashback_alert_message">Le montant que vous voyez ici est une réserve. Il ne comprend pas la réduction après utilisation de votre solde fidélité.
         \nCependant, le montant qui vous sera réellement débité apparaîtra sur l\'email de récapitulatif, envoyé dès la fin de la préparation de votre commande.</string>
@@ -673,7 +673,7 @@
         Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
 
     <string name="payment_fees">Frais</string>
-	<string name="payment_cta">Payer</string>
+    <string name="payment_cta">Payer</string>
 
     <string name="payment_cb_content_desc">Carte bancaire</string>
     <string name="payment_visa_content_desc">Visa</string>
@@ -1269,9 +1269,9 @@
     <string name="account_credentials_new_password_condition_3">1 Minuscule</string>
     <string name="account_credentials_new_password_condition_4">1 Chiffre</string>
     <string name="account_credentials_new_password_condition_5">1 caractère spécial (\u0040, !, &amp; …)</string>
-	<string name="account_credentials_new_password_title">Votre mot de passe doit avoir au minimum :</string>
-	<string name="account_credentials_new_password_advice">Conseil : Evitez les mots de passe que vous utilisez sur d’autres sites.</string>
-	<string name="account_credentials_mandatory">*champs obligatoires</string>
+    <string name="account_credentials_new_password_title">Votre mot de passe doit avoir au minimum :</string>
+    <string name="account_credentials_new_password_advice">Conseil : Evitez les mots de passe que vous utilisez sur d’autres sites.</string>
+    <string name="account_credentials_mandatory">*champs obligatoires</string>
 
     <string name="account_completion_cta">Mettre à jour</string>
 
@@ -1379,15 +1379,15 @@
     <string name="onboarding_step2_title">Vos prospectus en ligne</string>
     <string name="onboarding_step2_text">Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.</string>
 
-	<string name="onboarding_step4_title">Vos courses simplifiées</string>
-	<string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
+    <string name="onboarding_step4_title">Vos courses simplifiées</string>
+    <string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
 
-	<string name="onboarding_update_new">Nouveau</string>
+    <string name="onboarding_update_new">Nouveau</string>
 
-	<string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
-	<string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
-	<string name="onboarding_update_step1_cta">Je découvre</string>
-	<string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
+    <string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
+    <string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
+    <string name="onboarding_update_step1_cta">Je découvre</string>
+    <string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
@@ -1431,7 +1431,7 @@
     <string name="product_details_section_labels">Labels</string>
     <string name="product_details_alcohol_image_content_desc">produit contenant de l\'alcool</string>
 
-	<string name="product_details_nutrition_facts">Nutrition</string>
+    <string name="product_details_nutrition_facts">Nutrition</string>
     <string name="product_details_origin">Caractéristiques</string>
     <string name="product_details_advantages">Avantages</string>
     <string name="product_details_ingredients">Ingrédients</string>
@@ -1766,8 +1766,8 @@
 
     <!--Flash sal -->
     <string name="flash_chrono_withoutDay">%02dH %02dM %02dS</string>
-     <string name="flash_chrono_withDay">%02dJ %02dH %02dM %02dS</string>
-     <string name="flash_sale_stock">%d Exemplaires</string>
+    <string name="flash_chrono_withDay">%02dJ %02dH %02dM %02dS</string>
+    <string name="flash_sale_stock">%d Exemplaires</string>
 
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
@@ -1873,19 +1873,19 @@
     <!--Delivery services-->
     <string name="delivery_services_provider_header">Choisissez votre prestataire de livraison</string>
     <string name="delivery_services_provider_fees_title">Comment sont calculés les frais de livraison ?</string>
-	<string name="delivery_services_provider_fees_description_base">Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :\n</string>
-	<string name="delivery_services_provider_fees_location">•  le nombre d’étages (plus de %2$s étages = +%1$s)\n</string>
-	<string name="delivery_services_provider_fees_volume">•  la quantité de liquides lourds (+%1$s tous les %2$s litres)\n</string>
-	<string name="delivery_services_provider_fees_partner">•  le prix établi par le livreur</string>
+    <string name="delivery_services_provider_fees_description_base">Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :\n</string>
+    <string name="delivery_services_provider_fees_location">•  le nombre d’étages (plus de %2$s étages = +%1$s)\n</string>
+    <string name="delivery_services_provider_fees_volume">•  la quantité de liquides lourds (+%1$s tous les %2$s litres)\n</string>
+    <string name="delivery_services_provider_fees_partner">•  le prix établi par le livreur</string>
 
-	<string name="delivery_services_provider_fees_remak_all_fees">*dont %1s de frais d’étage et %1s de frais de liquides lourds</string>
+    <string name="delivery_services_provider_fees_remak_all_fees">*dont %1s de frais d’étage et %1s de frais de liquides lourds</string>
     <string name="delivery_services_provider_fees_remak_volume_fees_only">*dont %s de frais de liquides lourds</string>
     <string name="delivery_services_provider_fees_remak_location_fees_only">*dont %s de frais d’étage</string>
     <string name="delivery_service_provider_title">Prestataire de livraison</string>
 
-	<!--Delivery - Moving for the planet-->
-	<string name="delivery_slot_moving_for_the_planet_title">Faites un geste pour la planète</string>
-	<string name="delivery_slot_moving_for_the_planet_desc">Récupérez votre commande avec vos propres sacs.</string>
+    <!--Delivery - Moving for the planet-->
+    <string name="delivery_slot_moving_for_the_planet_title">Faites un geste pour la planète</string>
+    <string name="delivery_slot_moving_for_the_planet_desc">Récupérez votre commande avec vos propres sacs.</string>
 
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">Fidélité</string>
@@ -1899,37 +1899,37 @@
     <string name="shortcut_basket_label_short">Panier</string>
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
     <!--init_score-->
-	<string name="personalize_smartconso_preferences">En savoir plus</string>
-	<string name="score_indication_bold">%s points sur 100</string>
+    <string name="personalize_smartconso_preferences">En savoir plus</string>
+    <string name="score_indication_bold">%s points sur 100</string>
 
-	<string name="score_innit_know_more_title">En savoir plus sur le score</string>
-	<string name="score_innit_know_more_title_1">Qu’est-ce que c’est, ce score ?</string>
-	<string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
-	<string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
+    <string name="score_innit_know_more_title">En savoir plus sur le score</string>
+    <string name="score_innit_know_more_title_1">Qu’est-ce que c’est, ce score ?</string>
+    <string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
+    <string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
 
-	<string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
-	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
-	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.\n\nBon à savoir : Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
+    <string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
+    <string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
+    <string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché.\n\nBon à savoir : Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
-	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
-	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
-	<string name="score_innit_standard_know_more_desc_3">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.​</string>
+    <string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
+    <string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
+    <string name="score_innit_standard_know_more_desc_3">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.​</string>
 
-	<string name="score_innit_custom_know_more_desc_1">Intermarché, avec Innit, spécialiste indépendant de la nutrition, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à choisir vos produits pour mieux manger. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte. ​</string>
-	<string name="score_innit_custom_know_more_desc_2">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.</string>
-	<string name="score_innit_custom_know_more_desc_3">La note est calculée sur 100. Elle prend en compte vos préférences personnelles, votre âge et sexe, en plus des valeurs nutritionnelles du produit et la présence d’additifs. En clair, plus le score est élevé, plus le produit correspond à vos attentes.</string>
+    <string name="score_innit_custom_know_more_desc_1">Intermarché, avec Innit, spécialiste indépendant de la nutrition, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à choisir vos produits pour mieux manger. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte. ​</string>
+    <string name="score_innit_custom_know_more_desc_2">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.</string>
+    <string name="score_innit_custom_know_more_desc_3">La note est calculée sur 100. Elle prend en compte vos préférences personnelles, votre âge et sexe, en plus des valeurs nutritionnelles du produit et la présence d’additifs. En clair, plus le score est élevé, plus le produit correspond à vos attentes.</string>
 
-	<string name="score_innit_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES AVEC INNIT</string>
-	<string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
-	<string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
+    <string name="score_innit_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES AVEC INNIT</string>
+    <string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
+    <string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
 
-	<string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
-	<string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
+    <string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
+    <string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
 
-	<string name="score_highlight_product_title">Votre produit en plus clair !</string>
-	<string name="score_highlight_product_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
+    <string name="score_highlight_product_title">Votre produit en plus clair !</string>
+    <string name="score_highlight_product_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
 
-	<string name="socre_standard">Score Standard</string>
+    <string name="socre_standard">Score Standard</string>
     <string name="socre_custom">Votre Score</string>
     <string name="score_complete_prefs">Complétez ou modifiez vos préférences pour personnaliser au mieux votre score Innit.</string>
     <string name="score_custom_knowmore"><![CDATA[Vous avez d’autres questions sur Innit ?<br/><b>en savoir plus</b>]]></string>
@@ -2012,8 +2012,8 @@
     <string name="smart_conso_review_dialog_title">Une remarque ou un problème à signaler ?</string>
     <string name="smart_conso_review_positive_button">Envoyer un commentaire​</string>
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
-	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
-	<string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
+    <string name="smart_conso_end_questions_title">Fin du questionnaire</string>
+    <string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
     <string name="questionnaire_completed_title">Toutes vos préférences alimentaires sont prises en compte !​</string>
     <string name="questionnaire_start_title">Renseignez vos préférences alimentaires !​</string>
     <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
@@ -2048,42 +2048,42 @@
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
     <string name="flash_sale">Vente flash</string>
 
-	<string name="op_cart_header_cart_number">%1$s/%2$s</string>
-	<plurals name="op_cart_header_product_number">
-		<item quantity="one">%1$d produit</item>
-		<item quantity="other">%1$d produits</item>
-	</plurals>
-	<string name="op_cart_footer_total_price">Total commande : %s</string>
+    <string name="op_cart_header_cart_number">%1$s/%2$s</string>
+    <plurals name="op_cart_header_product_number">
+        <item quantity="one">%1$d produit</item>
+        <item quantity="other">%1$d produits</item>
+    </plurals>
+    <string name="op_cart_footer_total_price">Total commande : %s</string>
 
     <plurals name="op_cart_footer_total_products">
         <item quantity="one">%1$d produit</item>
         <item quantity="other">%1$d produits</item>
     </plurals>
 
-	<string name="op_cart_footer_total_economies">Économies : %s</string>
+    <string name="op_cart_footer_total_economies">Économies : %s</string>
     <string name="op_cart_footer_next">Suivant</string>
     <string name="op_cart_footer_validate">Valider</string>
 
     <string name="op_cart_screen_title">Mes paniers</string>
-	<string name="op_cart_header_title">Mon panier %s</string>
+    <string name="op_cart_header_title">Mon panier %s</string>
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
-	<!-- Highlight features -->
-	<string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
-	<string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
-	<string name="highlight_new">Nouveau !</string>
-	<string name="highlight_scan_home_not_ecommerce">Nouveau !</string>
-	<string name="highlight_scan_home_ecommerce">Nouveau !</string>
-	<string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
-	<string name="highlight_scan_details_not_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.</string>
+    <!-- Highlight features -->
+    <string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
+    <string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
+    <string name="highlight_new">Nouveau !</string>
+    <string name="highlight_scan_home_not_ecommerce">Nouveau !</string>
+    <string name="highlight_scan_home_ecommerce">Nouveau !</string>
+    <string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
+    <string name="highlight_scan_details_not_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
     <string name="recap_delivery_title">Récapitulatif</string>
     <string name="recap_address_title">Adresse et suivi</string>
     <string name="recap_address_sub_title">adresses livraison &amp; facturation</string>
     <string name="recap_billing_address_title">ADRESSE DE FACTURATION</string>
-	<string name="recap_pickup_address_title">POINT DE RETRAIT</string>
-	<string name="recap_delivery_address_title">ADRESSE DE LIVRAISON</string>
+    <string name="recap_pickup_address_title">POINT DE RETRAIT</string>
+    <string name="recap_delivery_address_title">ADRESSE DE LIVRAISON</string>
     <string name="recap_tracking_address_sub_title">SUIVI DE COMMANDE</string>
     <string name="resource_tracking_phone_message">Ce numéro sera utilisé si le(s) vendeur(s) ont besoin de vous contacter</string>
     <string name="recap_tracking_contact_sub_title">Contact</string>
@@ -2097,7 +2097,7 @@
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
     <string name="free_fee">GRATUIT</string>
-	<string name="given_fee">OFFERT</string>
+    <string name="given_fee">OFFERT</string>
     <string name="recap_date_from">À partir du %s</string>
 
     <!-- MKP packges-->
@@ -2122,17 +2122,17 @@
     <string name="scan_scroll_snack_message">On aimerait votre avis sur des améliorations potentielles.</string>
     <string name="scan_scroll_snack_cta">Donner mon avis</string>
 
-	<!-- Vignettes (stickers) -->
-	<string name="stickers_title">Mes vignettes</string>
-	<string name="stickers_menu_entry_manual">En savoir plus</string>
-	<string name="stickers_menu_entry_onboarding">Comment ça marche</string>
-	<string name="stickers_nocampaign_title">Il n’y a pas d’opération vignette en ce moment.</string>
+    <!-- Vignettes (stickers) -->
+    <string name="stickers_title">Mes vignettes</string>
+    <string name="stickers_menu_entry_manual">En savoir plus</string>
+    <string name="stickers_menu_entry_onboarding">Comment ça marche</string>
+    <string name="stickers_nocampaign_title">Il n’y a pas d’opération vignette en ce moment.</string>
 
-	<string name="stickers_nocampaign_desc">Encore un peu de patience, nos opérations vignettes reviendront très bientôt avec des offres exceptionnelles !</string>
+    <string name="stickers_nocampaign_desc">Encore un peu de patience, nos opérations vignettes reviendront très bientôt avec des offres exceptionnelles !</string>
 
     <string name="stickers_manual_title">Opération pilote</string>
     <string name="stickers_manual_title2">En savoir plus</string>
-	<string name="stickers_manual_ok">J’ai compris</string>
+    <string name="stickers_manual_ok">J’ai compris</string>
 
     <string name="stickers_item_period">Du %1$s au %2$s</string>
     <string name="stickers_item_counter_label">Vignettes digitales cumulées</string>
@@ -2192,82 +2192,82 @@
     <string name="message_change_pdv_force"> Nous vous invitions à vous reconnecter et à sélectionner un nouveau magasin sur votre application</string>
     <string name="cta_change_pdv_force">J’ai compris</string>
 
-	<!--ConsoMieux Account Entries -->
-	<string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
-	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
-	<string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne (hors régularisations).</string>
-	<string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
-	<string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
-	<string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne, ou en magasin avec votre carte de fidélité.</string>
-	<string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne.</string>
-	<string name="conso_mieux_savings_cta_card">Faire le plein d’économies​</string>
-	<string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
-	<string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
-	<string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
-	<string name="conso_mieux_savings_pro_title_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
-	<string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
-	<string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
-	<string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
-	<string name="conso_mieux_savings_alert_pdv">Pour l’instant, les économies que vous avez réalisées dans votre magasin habituel ne sont pas comprises dans le total affiché.​</string>
-	<string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
-	<string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
-	<string name="conso_mieux_reports_shopping">Accéder aux rayons</string>
-	<string name="conso_mieux_saved">Mes € économisés</string>
-	<string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
-	<string name="conso_mieux_savings_part_ri">Remises immédiates</string>
-	<string name="conso_mieux_spendable">Mes € à dépenser</string>
-	<string name="conso_mieux_spendable_part_card">Mon solde avantages carte</string>
-	<string name="conso_mieux_products">Ma consommation en détail</string>
-	<string name="conso_mieux_spendable_cta_money">J’en profite</string>
-	<string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
-	<string name="conso_mieux_spendable_amount_reset">%1$s à dépenser avant le %2$s</string>
-	<string name="conso_mieux_spendable_amount_calcul_date">(solde calculé le %1$s)</string>
-	<string name="conso_mieux_date_month">Mois en cours</string>
-	<string name="conso_mieux_date_trimester">3 derniers mois</string>
-	<string name="conso_mieux_date_year">Année en cours</string>
-	<string name="conso_mieux_date_last_year">Année %1$s</string>
-	<string name="conso_mieux_reports_questionnaire_fill_standard">Répondez à quelques questions et découvrez vos scores personnalisés grâce à Innit, spécialiste indépendant de la nutrition.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
-	<string name="conso_mieux_reports_section_title">Mes produits</string>
-	<string name="conso_mieux_reports_section_score">avec score Innit</string>
-	<string name="conso_mieux_reports_tab_score">Score Innit</string>
-	<string name="conso_mieux_reports_tab_france">Français</string>
-	<string name="conso_mieux_reports_tab_france_desc">Produits français</string>
-	<string name="conso_mieux_reports_tab_bio">Bio</string>
-	<string name="conso_mieux_reports_tab_bio_desc">Produits bio</string>
-	<string name="conso_mieux_reports_tab_environment">Environnement</string>
-	<string name="conso_mieux_reports_tab_environment_desc">Produits bons pour la planète</string>
-	<string name="conso_mieux_reports_tab_animal">Bien être animal</string>
-	<string name="conso_mieux_reports_tab_animal_desc">Produits bons pour les animaux</string>
-	<string name="conso_mieux_reports_tab_fair_trade">Commerce Equitable</string>
-	<string name="conso_mieux_reports_tab_fair_trade_desc">Produits équitables</string>
-	<string name="conso_mieux_reports_tab_additives">Sans additifs</string>
-	<string name="conso_mieux_reports_tab_additives_desc">Produits sans additifs</string>
-	<string name="conso_mieux_reports_tab_other_desc">Autre</string>
+    <!--ConsoMieux Account Entries -->
+    <string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
+    <string name="conso_mieux_prefs">Mes préférences alimentaires</string>
+    <string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne (hors régularisations).</string>
+    <string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
+    <string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
+    <string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne, ou en magasin avec votre carte de fidélité.</string>
+    <string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne.</string>
+    <string name="conso_mieux_savings_cta_card">Faire le plein d’économies​</string>
+    <string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
+    <string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
+    <string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
+    <string name="conso_mieux_savings_pro_title_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
+    <string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
+    <string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
+    <string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
+    <string name="conso_mieux_savings_alert_pdv">Pour l’instant, les économies que vous avez réalisées dans votre magasin habituel ne sont pas comprises dans le total affiché.​</string>
+    <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
+    <string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
+    <string name="conso_mieux_reports_shopping">Accéder aux rayons</string>
+    <string name="conso_mieux_saved">Mes € économisés</string>
+    <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
+    <string name="conso_mieux_savings_part_ri">Remises immédiates</string>
+    <string name="conso_mieux_spendable">Mes € à dépenser</string>
+    <string name="conso_mieux_spendable_part_card">Mon solde avantages carte</string>
+    <string name="conso_mieux_products">Ma consommation en détail</string>
+    <string name="conso_mieux_spendable_cta_money">J’en profite</string>
+    <string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
+    <string name="conso_mieux_spendable_amount_reset">%1$s à dépenser avant le %2$s</string>
+    <string name="conso_mieux_spendable_amount_calcul_date">(solde calculé le %1$s)</string>
+    <string name="conso_mieux_date_month">Mois en cours</string>
+    <string name="conso_mieux_date_trimester">3 derniers mois</string>
+    <string name="conso_mieux_date_year">Année en cours</string>
+    <string name="conso_mieux_date_last_year">Année %1$s</string>
+    <string name="conso_mieux_reports_questionnaire_fill_standard">Répondez à quelques questions et découvrez vos scores personnalisés grâce à Innit, spécialiste indépendant de la nutrition.</string>
+    <string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
+    <string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>
+    <string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
+    <string name="conso_mieux_reports_section_title">Mes produits</string>
+    <string name="conso_mieux_reports_section_score">avec score Innit</string>
+    <string name="conso_mieux_reports_tab_score">Score Innit</string>
+    <string name="conso_mieux_reports_tab_france">Français</string>
+    <string name="conso_mieux_reports_tab_france_desc">Produits français</string>
+    <string name="conso_mieux_reports_tab_bio">Bio</string>
+    <string name="conso_mieux_reports_tab_bio_desc">Produits bio</string>
+    <string name="conso_mieux_reports_tab_environment">Environnement</string>
+    <string name="conso_mieux_reports_tab_environment_desc">Produits bons pour la planète</string>
+    <string name="conso_mieux_reports_tab_animal">Bien être animal</string>
+    <string name="conso_mieux_reports_tab_animal_desc">Produits bons pour les animaux</string>
+    <string name="conso_mieux_reports_tab_fair_trade">Commerce Equitable</string>
+    <string name="conso_mieux_reports_tab_fair_trade_desc">Produits équitables</string>
+    <string name="conso_mieux_reports_tab_additives">Sans additifs</string>
+    <string name="conso_mieux_reports_tab_additives_desc">Produits sans additifs</string>
+    <string name="conso_mieux_reports_tab_other_desc">Autre</string>
 
-	<string name="conso_mieux_reports_tab_france_subtext">%1$s %% de vos produits avec score Innit sont français</string>
-	<string name="conso_mieux_reports_tab_bio_subtext">%1$s %% de vos produits avec score Innit sont bio</string>
-	<string name="conso_mieux_reports_tab_environment_subtext">%1$s %% de vos produits avec score Innit sont bons pour l\'environnement</string>
-	<string name="conso_mieux_reports_tab_animal_subtext">%1$s %% de vos produits avec score Innit sont soucieux du bien être animal</string>
-	<string name="conso_mieux_reports_tab_fair_trade_subtext">%1$s %% de vos produits avec score Innit sont issus du commerce équitable</string>
-	<string name="conso_mieux_reports_tab_additives_subtext">%1$s %% de vos produits avec score Innit sont sans additifs</string>
-	<string name="conso_mieux_reports_detail_2">... Et c\'est sans compter tous nos fruits et légumes qui le sont également !</string>
-	<string name="conso_mieux_reports_gauge_percent">%1$s %%</string>
-	<string name="conso_mieux_reportsproducts">%1$s produits</string>
-	<string name="conso_mieux_date_since">Depuis le %1$s</string>
-	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
+    <string name="conso_mieux_reports_tab_france_subtext">%1$s %% de vos produits avec score Innit sont français</string>
+    <string name="conso_mieux_reports_tab_bio_subtext">%1$s %% de vos produits avec score Innit sont bio</string>
+    <string name="conso_mieux_reports_tab_environment_subtext">%1$s %% de vos produits avec score Innit sont bons pour l\'environnement</string>
+    <string name="conso_mieux_reports_tab_animal_subtext">%1$s %% de vos produits avec score Innit sont soucieux du bien être animal</string>
+    <string name="conso_mieux_reports_tab_fair_trade_subtext">%1$s %% de vos produits avec score Innit sont issus du commerce équitable</string>
+    <string name="conso_mieux_reports_tab_additives_subtext">%1$s %% de vos produits avec score Innit sont sans additifs</string>
+    <string name="conso_mieux_reports_detail_2">... Et c\'est sans compter tous nos fruits et légumes qui le sont également !</string>
+    <string name="conso_mieux_reports_gauge_percent">%1$s %%</string>
+    <string name="conso_mieux_reportsproducts">%1$s produits</string>
+    <string name="conso_mieux_date_since">Depuis le %1$s</string>
+    <string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 
-	<!--memo-->
-	<string name="favourite_activity_memo_title">Mes memos de courses</string>
-	<string name="memo_label_activity">Mes mémos</string>
-	<string name="favourite_activity_memo_count">Mémos (%s)</string>
-	<string name="favourite_activity_memo_description">Consulter ou saisir un nouveau mémo</string>
-	<string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
-	<string name="memo_query_hint">Ajouter un mémo…</string>
-	<string name="memo_redirection">Consulter (%s)</string>
-	<string name="memo_search_label">Rechercher un produit</string>
+    <!--memo-->
+    <string name="favourite_activity_memo_title">Mes memos de courses</string>
+    <string name="memo_label_activity">Mes mémos</string>
+    <string name="favourite_activity_memo_count">Mémos (%s)</string>
+    <string name="favourite_activity_memo_description">Consulter ou saisir un nouveau mémo</string>
+    <string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
+    <string name="memo_query_hint">Ajouter un mémo…</string>
+    <string name="memo_redirection">Consulter (%s)</string>
+    <string name="memo_search_label">Rechercher un produit</string>
     <string name="memo_select_all">Tout sélectionner</string>
 
     <!-- PDM generator -->
@@ -2291,6 +2291,11 @@
     <!--recommendation-->
     <string name="recommendation_label">Remplacer un produit</string>
     <string name="recommendation_list_title">Produits similaires</string>
+
+    <!--Cart Recommendation-->
+    <string name="cart_recommendation_cta">Continuer</string>
+    <string name="cart_recommendation_title">Un produit oublié ?</string>
+    <string name="cart_recommendation_help">Retrouvez ici les produits que vous achetez régulièrement. Fini, les oublis !</string>
 
 
 </resources>

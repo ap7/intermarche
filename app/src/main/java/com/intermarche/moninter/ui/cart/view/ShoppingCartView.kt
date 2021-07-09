@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCart
@@ -88,5 +89,13 @@ class ShoppingCartView(private val filledView: FilledCartView,
 
     override fun scrollToProduct(ean13: String) {
         filledView.scrollToProduct(ean13)
+    }
+
+    override fun onRecommendationSet() {
+        footerView.setButtonText(R.string.cart_recommendation_cta)
+    }
+
+    override fun onRecommendationUnSet() {
+        footerView.setButtonText(R.string.validate)
     }
 }

@@ -34,7 +34,6 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        setTitle(R.string.op_cart_screen_title)
         swipeRefresh = findViewById(R.id.swipe_refresh_cart)
         swipeRefresh.setOnRefreshListener(::refreshData)
 
@@ -51,17 +50,25 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                                                 ::onCommentClicked,
                                                 deleteUnavailableItems = ::onDeleteUnavailableItems,
                                                 onProductClicked = {
+                                                    //In the case where the user add the product from product details
+                                                    if (recommendationsSet){
+                                                        reCallStep1AfterRecommendation = true
+                                                    }
                                                     goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
                                                 },
                                                 onClearCart = { sellerId, sellerName ->
                                                     showClearCartConfirmDialog(sellerId, sellerName)
                                                 }),
-                               EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
+                               EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
                                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                                shopping_cart_v2_footer.apply {
                                    setLifecycleOwner(this@ShoppingCartActivityV2)
                                    setNextText(R.string.op_cart_footer_validate) {
-                                       validateUserStatus()
+                                       if (recommendationsSet) {
+                                           nextStepAfterRecommendation()
+                                       } else {
+                                           validateUserStatus()
+                                       }
                                    }
                                },
                                onStateChange = { invalidateOptionsMenu() })
@@ -77,8 +84,9 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
     /* ******************* */
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.shopping_cart_menu_v2, menu)
-
+        if (!recommendationsSet) {
+            menuInflater.inflate(R.menu.shopping_cart_menu_v2, menu)
+        }
         return super.onCreateOptionsMenu(menu)
     }
 

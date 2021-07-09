@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
@@ -26,7 +27,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toLiveData
 import javax.inject.Inject
 
-class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_activity) {
+class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_activity) {
 
     companion object {
         private const val NEXT_STEP_PARAM = "NEXT_STEP_PARAM"
@@ -34,7 +35,7 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
         private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
 
         fun createIntent(source: Context, nextStep: Intent, requestCode: Int,
-        cartSummary: ShoppingCartSummary): Intent {
+                         cartSummary: ShoppingCartSummary): Intent {
             val intent = source.intentFor<CheckoutAlcoholWarningActivity>()
             intent.putExtra(NEXT_STEP_PARAM, nextStep)
             intent.putExtra(REQUEST_CODE_PARAM, requestCode)
@@ -62,9 +63,9 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
 
         if (actViewModel.isOldFooter) {
             val footerView = FooterCartView(bindings.shoppingCartFooter as ViewGroup,
-                    actionNameResource = R.string.checkout_warning_footer_next_action,
-                    isDisplayingCartSummary = true,
-                    actionCart = actViewModel::onClickOk)
+                                            actionNameResource = R.string.checkout_warning_footer_next_action,
+                                            isDisplayingCartSummary = true,
+                                            actionCart = actViewModel::onClickOk)
 
             intent.getParcelableExtra<ShoppingCartSummary?>(CART_SUMMARY_PARAM)?.let {
                 val viewModel = it.toUiShoppingCartSummary(AndroidResources(this))
@@ -72,14 +73,14 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
             }
         }
 
-        actViewModel.actionNextActivity.observe(this, Observer {if (it) goToNextStep() })
+        actViewModel.actionNextActivity.observe(this, Observer { if (it) goToNextStep() })
     }
 
     private fun goToNextStep() {
         val nextStep: Intent? = intent.getParcelableExtra(NEXT_STEP_PARAM)
         val requestCode: Int = intent.getIntExtra(REQUEST_CODE_PARAM, -1)
 
-        if (nextStep == null ||requestCode == -1) {
+        if (nextStep == null || requestCode == -1) {
             finish()
             return
         }
@@ -89,7 +90,7 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
     }
 }
 
-class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase): ViewModel() {
+class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
     val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
@@ -97,7 +98,7 @@ class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase):
             price = totalCommandUseCase.totalPayable.toLiveData(),
             count = MutableLiveData(totalCommandUseCase.count),
             savings = MutableLiveData(totalCommandUseCase.savings),
-            nextTextId = R.string.checkout_warning_footer_next_action,
+            nextTextId = MutableLiveData(R.string.checkout_warning_footer_next_action),
             isValid = MutableLiveData(true),
             isLoading = MutableLiveData(false),
             clickAction = ::onClickOk)
@@ -107,7 +108,7 @@ class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase):
     }
 }
 
-class CheckoutAlcoholWarningViewModelFactory(private val totalCommandUseCase: TotalCommandUseCase): ViewModelProvider.Factory {
+class CheckoutAlcoholWarningViewModelFactory(private val totalCommandUseCase: TotalCommandUseCase) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return CheckoutAlcoholWarningViewModel(totalCommandUseCase) as T
     }

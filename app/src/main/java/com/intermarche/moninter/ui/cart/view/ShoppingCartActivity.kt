@@ -88,21 +88,25 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)
         }
-        when (cartType) {
+
+        resolveTitle()
+        swipeRefresh = findViewById(R.id.swipe_refresh_cart)
+        swipeRefresh.setOnRefreshListener(::refreshData)
+    }
+
+    fun resolveTitle() {
+        contentSquareScreenName = when (cartType) {
             ITM -> {
                 setTitle(R.string.shopping_cart_intermarche_title)
-                contentSquareScreenName = CART_ITM_SCREEN_NAME
+                CART_ITM_SCREEN_NAME
             }
             MKP -> {
                 setTitle(R.string.shopping_cart_partenair_title)
-                contentSquareScreenName = CART_MKP_SCREEN_NAME
+                CART_MKP_SCREEN_NAME
             }
             else -> return
         }
 
-
-        swipeRefresh = findViewById(R.id.swipe_refresh_cart)
-        swipeRefresh.setOnRefreshListener(::refreshData)
     }
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {
@@ -116,14 +120,24 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                                             ::onCommentClicked,
                                             deleteUnavailableItems = ::onDeleteUnavailableItems,
                                             onProductClicked = {
+                                                //In case of the user add the product from product details
+                                                if (recommendationsSet){
+                                                    reCallStep1AfterRecommendation = true
+                                                }
                                                 goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
                                             },
                                             typeCart = cartType),
-                             EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
+                             EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
                              NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                              FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action,
-                                            actionCart = { validateUserStatus() }),
+                                            actionCart = {
+                                                if (recommendationsSet) {
+                                                    nextStepAfterRecommendation()
+                                                } else {
+                                                    validateUserStatus()
+                                                }
+                                            }),
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -174,11 +188,13 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
 /* ******************* */
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.shopping_cart_menu, menu)
-        menu?.let {
-            this.menu = it
+        if (!recommendationsSet) {
+            resolveTitle()
+            menuInflater.inflate(R.menu.shopping_cart_menu, menu)
+            menu?.let {
+                this.menu = it
+            }
         }
-
         return super.onCreateOptionsMenu(menu)
     }
 

@@ -9,11 +9,11 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import io.reactivex.Single
 
 class RecommendationRepositoryImp(val api: ProductSearchApi, private val scoreLevelsRepository: ScoreLevelsRepository) : RecommendationRepository {
-    override fun getRecommendationByProduct(productId: String, scope: RecommendationScope, storeId: String): Single<List<Product>> {
+    override fun getRecommendationByProduct(productIds: List<String>, scope: RecommendationScope, storeId: String): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }
                 .flatMap { scoreLevels ->
-                    api.getRecommendation(storeId, RecommendationRequestJson(listOf(productId), scope = scope.name))
+                    api.getRecommendation(storeId, RecommendationRequestJson(productIds = productIds, scope = scope.name))
                             .map {
                                 it.toProducts(scoreLevels = scoreLevels)
                             }

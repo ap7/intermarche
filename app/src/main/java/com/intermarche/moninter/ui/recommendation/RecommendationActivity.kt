@@ -41,16 +41,20 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         initToolbar()
+        displayUpAsBack(true)
         showTitle(true)
 
         bindings.model = viewModel
         bindings.lifecycleOwner = this
 
         supportFragmentManager.beginTransaction()
-                .replace(R.id.list_recommendation_fragment, RecommendationProductListFragment.newInstance(viewModel.productId?: "", PRODUCT))
+                .replace(R.id.list_recommendation_fragment, RecommendationProductListFragment.newInstance(viewModel.productId?:"", PRODUCT))
                 .commit()
+        toolbar?.setNavigationOnClickListener { finish() }
+
 
     }
+
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)

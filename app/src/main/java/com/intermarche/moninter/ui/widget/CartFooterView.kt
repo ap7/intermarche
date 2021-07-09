@@ -26,12 +26,13 @@ class CartFooterView : FrameLayout {
             price,
             count,
             savings,
-            R.string.next,
+            MutableLiveData(R.string.next),
             isValid,
             isLoading,
             null
     )
     private val binding: CartFooterViewBinding = CartFooterViewBinding.inflate(LayoutInflater.from(context), this, true)
+
     init {
         binding.viewModel = viewModel
         binding.executePendingBindings()
@@ -55,14 +56,14 @@ class CartFooterView : FrameLayout {
     }
 
     fun setNextText(nextTextResource: Int, clickAction: (() -> Unit)?) {
-        viewModel.nextTextId = nextTextResource
+        viewModel.nextTextId.value = nextTextResource
         viewModel.clickAction = clickAction
         binding.viewModel = viewModel
         binding.executePendingBindings()
     }
 
-    fun setNextText(nextTextResource: Int){
-        viewModel.nextTextId = nextTextResource
+    fun setNextText(nextTextResource: Int) {
+        viewModel.nextTextId.value = nextTextResource
     }
 
     fun setValid(isValid: Boolean) {

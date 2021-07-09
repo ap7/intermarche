@@ -131,7 +131,7 @@
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal.ShoppingCart" />
         <activity android:name=".ui.cart.view.ShoppingCartActivityV2"
-            android:label="@string/shopping_cart_title"
+            android:label="@string/op_cart_screen_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal.ShoppingCart" />
         <activity android:name=".ui.cart.v2.TwoShoppingCartActivity"
@@ -405,8 +405,8 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.recommendation.RecommendationActivity"
-            android:screenOrientation="portrait"
-            android:label="@string/recommendation_label" />
+            android:label="@string/recommendation_label"
+            android:screenOrientation="portrait" />
 
         <meta-data android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyDXSrqo9hMpOu0H6X5yHxkq0dZib0lzh0A" />

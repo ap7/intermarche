@@ -177,7 +177,7 @@ class PaymentViewModel(
         }
 
     fun isOnlinePayment(): Boolean {
-        return paymentMethodViewModel.selectedPaymentType == DeliveryMethod.PaymentOption.Type.ONLINE
+        return paymentMethodViewModel.selectedPaymentType == ONLINE
     }
 
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
@@ -190,8 +190,8 @@ class PaymentViewModel(
         val isFormValid = formValidator.validateForm()
 
         return isTosValid && isPaymentMethodValid && isFormValid
-            && paymentDetails.get().let { it == null || it.isValid }
-            && (cashback == null || cashback.isValid())
+                && paymentDetails.get().let { it == null || it.isValid }
+                && (cashback == null || cashback.isValid())
     }
 
 
@@ -355,22 +355,25 @@ class PaymentViewModel(
     }
 
     private fun refreshData() {
-        compositeDisposable += incidentsUseCase.fetchIncidentByType(PEL)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               if (it.statusIncidents == LIVE) {
-                                   displayPelIncidents.value = Pair(R.string.incidents_pel_title, if (shoppingCart.countUniqueMkp != 0) {
-                                       R.string.incidents_pel_with_payment_online_only
+        if (paymentMethodUseCase.paymentTypes.contains(ONLINE)) {
+            compositeDisposable += incidentsUseCase.fetchIncidentByType(PEL)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   if (it.statusIncidents == LIVE) {
+                                       displayPelIncidents.value = Pair(R.string.incidents_pel_title, if (shoppingCart.countUniqueMkp != 0) {
+                                           R.string.incidents_pel_with_payment_online_only
+                                       } else {
+                                           if (paymentMethodUseCase.paymentTypes == listOf(ONLINE)) R.string.incidents_pel_with_payment_online_only else R.string.incidents_pel_with_differents_payment_modes
+                                       })
                                    } else {
-                                       if (paymentMethodUseCase.paymentTypes == listOf(ONLINE)) R.string.incidents_pel_with_payment_online_only else R.string.incidents_pel_with_differents_payment_modes
-                                   })
-                               } else {
-                                   displayPelIncidents.value = Pair(R.string.incidents_pel_title_closed, R.string.incidents_pel_end)
-                               }
-                           }, {
-                               Timber.e(it.toString())
-                           })
+                                       displayPelIncidents.value = Pair(R.string.incidents_pel_title_closed, R.string.incidents_pel_end)
+                                   }
+                               }, {
+                                   Timber.e(it.toString())
+                               })
+        }
+
         if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             compositeDisposable += totalCommandUseCase.totalPayable
                     .subscribeOn(ItmSchedulers.io())

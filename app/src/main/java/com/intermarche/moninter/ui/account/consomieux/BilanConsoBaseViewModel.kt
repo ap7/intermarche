@@ -32,7 +32,6 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     val detailsLoaded = ObservableBoolean(false)
     val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
-    val selectedDatePosition = ObservableInt(0)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
     val trackingScreen = MutableLiveData<String>()
@@ -41,7 +40,8 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     var savingsTotal: BilanConsoSavings? = null
     var hasCard = ObservableBoolean(false)
 
-    var dateSelected: BilanConsoDateSelected = BilanConsoDateSelected.CURRENT_MONTH
+    val dateSelected = MutableLiveData(BilanConsoDateSelected.CURRENT_MONTH)
+    var lastDateRequested: BilanConsoDateSelected? = null
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     abstract fun loadInfos()
@@ -51,21 +51,27 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         super.onCleared()
     }
 
-    fun getSavingsRequestForDate(date: BilanConsoDateSelected): Single<BilanConsoSavings>? {
-        return when (date) {
-            BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
-            BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
-            BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
-            BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
+    fun getSavingsRequestForDate(date: BilanConsoDateSelected?): Single<BilanConsoSavings>? {
+        return date?.let {
+            lastDateRequested = date
+            when (date) {
+                BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
+                BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
+                BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
+                BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
+            }
         }
     }
 
-    fun getReportsRequestForDate(date: BilanConsoDateSelected): Single<BilanConsoReports>? {
-        return when (date) {
-            BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
-            BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
-            BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
-            BilanConsoDateSelected.LAST_YEAR -> null
+    fun getReportsRequestForDate(date: BilanConsoDateSelected?): Single<BilanConsoReports>? {
+        return date?.let {
+            lastDateRequested = date
+            when (date) {
+                BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
+                BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
+                BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
+                else -> null
+            }
         }
     }
 
@@ -100,20 +106,6 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
                             add(context.getString(it.wording))
                         }
                     }
-        }
-    }
-
-    val clicksListener = object : AdapterView.OnItemSelectedListener {
-        override fun onNothingSelected(parent: AdapterView<*>?) {}
-
-        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-            val newDate = BilanConsoDateSelected.values()[position]
-            if (dateSelected != newDate) {
-                trackingInteraction.value = Pair(R.string.interaction_details_conso_date, parent?.context?.getString(newDate.wording)?.toSlugify() ?: "")
-                selectedDatePosition.set(position)
-                dateSelected = newDate
-                loadInfos()
-            }
         }
     }
     //endregion

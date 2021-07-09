@@ -39,43 +39,45 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
     val shouldAlertUserAboutSavings = MutableLiveData<Boolean>(false)
 
     override fun loadInfos() {
-        getSavingsRequestForDate(dateSelected)?.let { request ->
-            disposable += request
-                    .doOnSubscribe {
-                        loyaltyExpanded.set(false)
-                        immediateDiscountExpanded.set(false)
-                        detailsLoaded.set(false)
-                    }
-                    .subscribe({ savings ->
-                        savingsTotal = savings
-                        savings.loyaltyCardSpentAmount?.let {
-                            updateSavedAmount(it)
+        if (lastDateRequested != dateSelected.value) {
+            detailsLoaded.set(false)
+            getSavingsRequestForDate(dateSelected.value)?.let { request ->
+                disposable += request
+                        .doOnSubscribe {
+                            loyaltyExpanded.set(false)
+                            immediateDiscountExpanded.set(false)
+                            detailsLoaded.set(false)
                         }
-                        if (userProfile.getAccount()?.isLoyaltyPending == true) {
-                            updateSavedAmount(0.0)
-                        }
-                        if (userProfile.getAccount()?.isPro == true) {
-                            isPro.set(true)
-                        }
-                        immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
-                        totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
-                        detailsLoaded.set(true)
-                        checkTrackingsInfos()
-                        isEcommerce()
-                    }, {
-                        Timber.e(it)
-                    })
-        }
+                        .subscribe({ savings ->
+                            savingsTotal = savings
+                            savings.loyaltyCardSpentAmount?.let {
+                                updateSavedAmount(it)
+                            }
+                            if (userProfile.getAccount()?.isLoyaltyPending == true) {
+                                updateSavedAmount(0.0)
+                            }
+                            if (userProfile.getAccount()?.isPro == true) {
+                                isPro.set(true)
+                            }
+                            immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
+                            totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
+                            detailsLoaded.set(true)
+                            checkTrackingsInfos()
+                            isEcommerce()
+                        }, {
+                            Timber.e(it)
+                        })
+            }
 
-        if (FeatureFlippingConfig.isPopupPdvSansTicketsEnabled()) {
-            disposable += savingsUseCase.isUserInPdvWithoutUpdatedSavings().subscribe({
-                shouldAlertUserAboutSavings.value = it
-            }, {
-                Timber.e(it)
-            })
+            if (FeatureFlippingConfig.isPopupPdvSansTicketsEnabled()) {
+                disposable += savingsUseCase.isUserInPdvWithoutUpdatedSavings().subscribe({
+                    shouldAlertUserAboutSavings.value = it
+                }, {
+                    Timber.e(it)
+                })
+            }
         }
     }
-
 
 
     private fun checkTrackingsInfos() {

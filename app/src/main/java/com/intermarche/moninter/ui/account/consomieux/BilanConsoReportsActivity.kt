@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import timber.log.Timber
 import javax.inject.Inject
 
 class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activity, Type.ACCOUNT) {
@@ -35,7 +36,6 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
     private val viewModel by viewModels<BilanConsoReportsViewModel> { factory }
 
     private val bindings by bind<BilanReportsActivityBinding>(R.id.bilan_reports_layout)
-    private val pagerAdapter = BilanConsoReportAdapter(this, emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,7 +56,9 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             }
         })
         viewModel.tabsToDisplay.observe(this, Observer {
-            pagerAdapter.updateTabs(it)
+            val previousTab = viewModel.tabsToDisplay.value?.indexOf(viewModel.currentTab) ?: 0
+            initViewPager(it)
+            bindings.pager.setCurrentItem(previousTab, false)
         })
         viewModel.centerPieClicked.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance(customScore = it, bilanConso = true).apply {
@@ -70,13 +72,17 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         viewModel.trackingInteraction.observe(this, Observer {
             tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
         })
-
+        viewModel.dateSelected.observe(this, Observer {
+            tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
+            bindings.spinnerEmptyState.setSelection(BilanConsoDateSelected.values().indexOf(it))
+            viewModel.loadInfos()
+        })
         initViewPager()
         lifecycle.addObserver(viewModel)
     }
 
-    private fun initViewPager() {
-        bindings.pager.adapter = pagerAdapter
+    private fun initViewPager(listTabs: List<ReportsNavigationTabs> = emptyList()) {
+        bindings.pager.adapter = BilanConsoReportAdapter(this, listTabs)
         TabLayoutMediator(bindings.tabLayout, bindings.pager) { tab, position ->
             viewModel.tabsToDisplay.value?.get(position)?.let {
                 tab.text = getString(it.readableNameID)
@@ -91,7 +97,6 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 viewModel.tabChanged(tab?.tag as? ReportsNavigationTabs)
             }
-
         })
     }
 
@@ -115,10 +120,5 @@ class BilanConsoReportAdapter(activity: BaseActivity, private var listTabs: List
             putSerializable(TAB_OBJECT, listTabs[position])
         }
         return fragment
-    }
-
-    fun updateTabs(newTabs: List<ReportsNavigationTabs>) {
-        listTabs = newTabs
-        notifyDataSetChanged()
     }
 }

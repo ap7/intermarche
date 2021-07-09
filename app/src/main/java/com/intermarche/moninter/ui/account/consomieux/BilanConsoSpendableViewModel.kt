@@ -50,7 +50,7 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
 
     override fun loadInfos() {
         detailsLoaded.set(false)
-        getSavingsRequestForDate(dateSelected)?.let { request ->
+        getSavingsRequestForDate(dateSelected.value)?.let { request ->
             disposable += request
                     .doOnSubscribe {
                         someLimitedAmountCircle.set(false)

@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
@@ -67,6 +68,10 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
                     }
                 }
             }
+        })
+        viewModel.dateSelected.observe(this, Observer {
+            tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
+            viewModel.loadInfos()
         })
     }
 

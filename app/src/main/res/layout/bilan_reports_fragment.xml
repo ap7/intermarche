@@ -31,6 +31,8 @@
 			<androidx.appcompat.widget.AppCompatSpinner
 				android:id="@+id/spinner"
 				style="@style/bilanConsoSpinner"
+				reportDate="@{modelActivity.getDateSpinnerEntries(context, false)}"
+				selectedReportDate="@={modelActivity.dateSelected}"
 				android:layout_width="wrap_content"
 				android:layout_height="@dimen/value_48dp"
 				android:layout_marginTop="@dimen/value_20dp"
@@ -38,11 +40,9 @@
 				android:enabled="@{modelActivity.histoEnabled}"
 				android:entries="@{modelActivity.getDateSpinnerEntries(context, false)}"
 				android:gravity="end"
-				android:selectedItemPosition="@={modelActivity.selectedDatePosition}"
 				android:spinnerMode="dropdown"
 				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				tools:setOnItemSelectedListener="@{modelActivity.clicksListener}" />
+				app:layout_constraintTop_toTopOf="parent" />
 
 			<ImageView
 				android:id="@+id/picto_gauge"
@@ -123,8 +123,8 @@
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toBottomOf="@id/spinner"
-				tools:modelActivity="@{modelActivity}"
-				tools:model="@{model}" />
+				tools:model="@{model}"
+				tools:modelActivity="@{modelActivity}" />
 
 			<androidx.constraintlayout.widget.Group
 				visible="@{model.pieChartVisible}"
@@ -146,8 +146,8 @@
 				layoutManager="@{model.getLayoutManager(context)}"
 				android:layout_width="@dimen/value_0dp"
 				android:layout_height="wrap_content"
-				android:nestedScrollingEnabled="false"
 				android:layout_marginTop="@dimen/value_16dp"
+				android:nestedScrollingEnabled="false"
 				android:paddingBottom="@dimen/value_2dp"
 				app:layout_constraintLeft_toLeftOf="parent"
 				app:layout_constraintRight_toRightOf="parent"

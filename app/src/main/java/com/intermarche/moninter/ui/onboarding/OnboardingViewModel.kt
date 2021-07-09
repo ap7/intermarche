@@ -51,7 +51,7 @@ class OnboardingViewModel : ViewModel() {
             } else {
                 skipButtonVisibility.set(true)
                 skipButtonWording.set(skipButton.label)
-                currentSecondaryAction = OnboardingActions.NEXT
+                currentSecondaryAction = OnboardingActions.FINISH
             }
         } ?: kotlin.run {
             skipButtonVisibility.set(false)

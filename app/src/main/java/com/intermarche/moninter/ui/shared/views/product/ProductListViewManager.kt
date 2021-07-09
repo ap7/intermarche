@@ -18,6 +18,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
@@ -171,13 +173,13 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onRetryRequested()
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout, position: Int, stoFormat: StoFormat?) {
-        tagContext.updateProductProperties(product, position)
-        callbacks?.onShowDetails(product, view, stoFormat)
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, position: Int, stoFormat: StoFormat?) {
+        tagContext.updateProductProperties(productItemViewModel.cellModel.product, position)
+        callbacks?.onShowDetails(productItemViewModel, view, stoFormat)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        callbacks?.onAddToShoppingListClick(product)
+        callbacks?.onAddToFavouriteListClick(product)
     }
 
     override fun onFlashSaleFinished(productId: String) {
@@ -196,20 +198,15 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     /*     Callbacks     */
     /* ***************** */
 
-    interface Callbacks {
-        fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?)
+    interface Callbacks: FavouriteProductsViewModel.ProductRegularListener {
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)
         fun onNextPageRequested()
         fun onRetryRequested()
-        fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?)
         fun onQuickViewOpened(product: Product)
-        fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
         fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
-        fun onRecommendationClick(product: Product)
     }
 
 

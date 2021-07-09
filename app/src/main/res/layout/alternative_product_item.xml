@@ -5,10 +5,10 @@
 
 	<data>
 
-
+		<import type="android.view.ViewGroup.LayoutParams" />
 		<variable
 			name="model"
-			type="com.intermarche.moninter.ui.favourite.AlternativeProductItemViewHolder" />
+			type="com.intermarche.moninter.ui.product.details.AlternativeProductItemViewHolder" />
 
 		<variable
 			name="modelProduct"
@@ -20,10 +20,10 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content">
 
-		<com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-			takeAllPlace="@{model.isMatchParent}"
+		<androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="@dimen/alternative_product_width"
 			android:layout_height="@dimen/alternative_product_height"
+			widthDp="@{model.isMatchParent ? LayoutParams.MATCH_PARENT : 250}"
 			android:background="@drawable/bg_alternatives"
 			android:clipChildren="false"
 			android:clipToPadding="false"
@@ -143,7 +143,7 @@
 				android:layout_marginBottom="@dimen/value_4dp"
 				android:background="@drawable/volume_textview_shape"
 				android:text="@{model.volume}"
-				textColorRes="@{model.isAvailable?model.textColorBlack: model.textColorLight}"
+				textColorRes="@{model.textColorRes}"
 				app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image"
 				app:layout_constraintStart_toStartOf="@id/score_container"
 				tools:text="6x50cl" />
@@ -178,7 +178,7 @@
 				android:fontFamily="@font/intermarche_regular"
 				android:gravity="center"
 				android:text="@{model.label}"
-				textColorRes="@{model.isAvailable?model.textColorBlack: model.textColorLight}"
+				textColorRes="@{model.textColorRes}"
 				android:textSize="16sp"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
@@ -420,7 +420,7 @@
 
 			</FrameLayout>
 
-		</com.intermarche.moninter.ui.shared.views.product.ProductCellLayout>
+		</androidx.constraintlayout.widget.ConstraintLayout>
 	</FrameLayout>
 
 </layout>

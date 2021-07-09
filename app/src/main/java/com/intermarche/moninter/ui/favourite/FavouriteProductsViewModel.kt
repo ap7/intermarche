@@ -1,11 +1,8 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
-import android.content.pm.FeatureGroupInfo
-import android.os.CountDownTimer
-import android.view.View
+import android.view.ViewGroup
 import androidx.databinding.BaseObservable
-import androidx.databinding.Bindable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -19,7 +16,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.core.quantityLabel
-import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -30,9 +26,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -43,40 +37,26 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_NOT_CONNECTED
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavoriteCheckListener
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsHeaderListener
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.product.FlashSaleViewModel
-import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
-import com.intermarche.moninter.ui.product.formattedScore
-import com.intermarche.moninter.ui.product.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.*
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
-import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.countNumberOfPages
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
@@ -133,9 +113,7 @@ class FavouriteProductsViewModel(
     }
 
     interface BaseProductsListListener {
-        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?)
-
-
+        fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?)
     }
 
 
@@ -155,7 +133,7 @@ class FavouriteProductsViewModel(
         if (!isFavouriteListDetails) {
             return
         }
-        val currentPageIndex = countNumberOfPages(productsViewModel.filterIsInstance<ProductItemViewHolder>().size, 100)
+        val currentPageIndex = countNumberOfPages(productsViewModel.filterIsInstance<ProductItemViewModel>().size, 100)
         if (currentPageIndex < maximumPagesToShow) {
             observeProducts(false, currentPageIndex + 1)
         }
@@ -201,7 +179,7 @@ class FavouriteProductsViewModel(
         override fun onEditClicked() {
             visibilityPullToRefresh.set(false)
             productsViewModel.forEach {
-                if (it is ProductItemViewHolder) {
+                if (it is ProductItemViewModel) {
                     it.isEditMode.set(true)
                 }
             }
@@ -209,7 +187,7 @@ class FavouriteProductsViewModel(
 
         override fun onCancelEditClicked() {
             productsViewModel.forEach {
-                if (it is ProductItemViewHolder) {
+                if (it is ProductItemViewModel) {
                     it.isEditMode.set(false)
                     it.isEnabled.set(false)
                 }
@@ -219,8 +197,8 @@ class FavouriteProductsViewModel(
 
         override fun onRemoveClicked() {
             val products = mutableListOf<Product>()
-            productsViewModel.filter { it is ProductItemViewHolder && it.isEnabled.get() }.map {
-                products.add((it as ProductItemViewHolder).cellModel.product)
+            productsViewModel.filter { it is ProductItemViewModel && it.isEnabled.get() }.map {
+                products.add((it as ProductItemViewModel).cellModel.product)
             }
 
             if (isFavouriteListDetails) {
@@ -234,7 +212,7 @@ class FavouriteProductsViewModel(
     private val checkedStateListener = object : FavoriteCheckListener {
         override fun onCheckStateChanged() {
 
-            checkedStateObserver.set(productsViewModel.filterIsInstance<ProductItemViewHolder>().any {
+            checkedStateObserver.set(productsViewModel.filterIsInstance<ProductItemViewModel>().any {
                 it.isEnabled.get()
             })
 
@@ -286,7 +264,7 @@ class FavouriteProductsViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ eCommerce ->
-                               productsViewModel.filterIsInstance(ProductItemViewHolder::class.java).forEach {
+                               productsViewModel.filterIsInstance(ProductItemViewModel::class.java).forEach {
                                    it.updateShoppingListAvailability(eCommerce)
                                }
                            },
@@ -302,7 +280,7 @@ class FavouriteProductsViewModel(
                                shoppingCartInfo.set(cart)
                                if (shoppingCartInfo.get() is EmptyCart) {
                                    productsViewModel.forEach {
-                                       if (it is ProductItemViewHolder) {
+                                       if (it is ProductItemViewModel) {
                                            it.isProductInCart.set(false)
                                        }
                                    }
@@ -315,21 +293,21 @@ class FavouriteProductsViewModel(
                 .subscribe({
                                it.forEach { shoppingCartItem ->
                                    val itemViewModel = productsViewModel.firstOrNull {
-                                       it is ProductItemViewHolder && shoppingCartItem.product.idProduit == it.cellModel.product.idProduit
+                                       it is ProductItemViewModel && shoppingCartItem.product.idProduit == it.cellModel.product.idProduit
                                    }
-                                   if (itemViewModel is ProductItemViewHolder) {
+                                   if (itemViewModel is ProductItemViewModel) {
                                        updateCellItemQuantity(itemViewModel.cellModel.product, shoppingCartItem.quantityIncrementCount)
                                    }
 
                                }
                                productsViewModel.filter {
-                                   it is ProductItemViewHolder
+                                   it is ProductItemViewModel
                                }.forEach { usualProductViewModel ->
                                    val containsInShoppingCart = shoppingCart.any {
-                                       (usualProductViewModel is ProductItemViewHolder) && (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
+                                       (usualProductViewModel is ProductItemViewModel) && (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
                                    }
                                    if (!containsInShoppingCart) {
-                                       (usualProductViewModel as ProductItemViewHolder).isProductInCart.set(false)
+                                       (usualProductViewModel as ProductItemViewModel).isProductInCart.set(false)
                                    }
                                }
                            }, {
@@ -499,9 +477,9 @@ class FavouriteProductsViewModel(
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
         val itemProductViewModel = productsViewModel.firstOrNull {
-            (it is ProductItemViewHolder) && (it.cellModel.product.idProduit == product.idProduit)
+            (it is ProductItemViewModel) && (it.cellModel.product.idProduit == product.idProduit)
         }
-        if (itemProductViewModel is ProductItemViewHolder) {
+        if (itemProductViewModel is ProductItemViewModel) {
             itemProductViewModel.isProductInCart.set(newQuantity > 0)
             itemProductViewModel.quantityLabel.set(quantityLabel(product, newQuantity, locale))
 
@@ -550,13 +528,13 @@ class FavouriteProductsViewModel(
         }
     }
 
-    private fun List<CellProductModel>.toUsualProductViewModel(): List<ProductItemViewHolder> {
+    private fun List<CellProductModel>.toUsualProductViewModel(): List<ProductItemViewModel> {
         return this.map {
-            ProductItemViewHolder(cellModel = it,
-                                  expandedViews = viewsExpanded,
-                                  listener = listener,
-                                  checkedStateListener = checkedStateListener,
-                                  resources = resources)
+            ProductItemViewModel(cellModel = it,
+                    expandedViews = viewsExpanded,
+                    listener = listener,
+                    checkedStateListener = checkedStateListener,
+                    resources = resources)
         }
     }
 
@@ -725,170 +703,6 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
         listener.onRemoveClicked()
     }
 
-}
-
-
-class AlternativeProductItemViewHolder(cellModel: CellProductModel,
-                                       resources: AndroidResources,
-                                       listener: BaseProductsListListener?,
-                                       isUserConnected: Boolean = false,
-                                       layout: Int = R.layout.alternative_product_item) : ProductItemViewHolder(cellModel, resources, listener, expandedViews = hashSetOf(), isUserConnected = isUserConnected, layout = layout) {
-
-    fun isOriginValid(): Boolean {
-        cellModel.product.productOrigin?.let {
-            return it.isNotBlank() && !it.equals("-", false)
-        }
-        return false
-    }
-}
-
-open class ProductItemViewHolder(val cellModel: CellProductModel,
-                                 val resources: AndroidResources,
-                                 val listener: BaseProductsListListener?,
-                                 val expandedViews: MutableSet<String> = mutableSetOf(),
-                                 val isEditable: Boolean = false,
-                                 val readOnly: Boolean = false,
-                                 private val isUserConnected: Boolean = false,
-                                 val checkedStateListener: FavoriteCheckListener? = null,
-                                 val isMatchParent: Boolean = false,
-                                 override val layout: Int = R.layout.product_list_item,
-                                 override val variable: Int = BR.model,
-                                 val stoFormat: StoFormat? = null,
-                                 val mentionProspectusVisibility: Boolean = false,
-                                 val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
-                                 val priceVisibility: ObservableBoolean = ObservableBoolean(false),
-                                 val grayImage: Boolean = false) : AutobindedViewModel, BaseObservable() {
-
-    //================================================
-    // Exposed data
-    //================================================
-    var isAvailable = cellModel.product.productInfoUnavailableType == null
-    val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
-    var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
-    var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
-    val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl
-            ?: ""
-    val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
-    val description: CharSequence = cellModel.description
-    val brand: String = cellModel.product.brand ?: ""
-    val label: String = cellModel.product.label ?: ""
-    val price: CharSequence = cellModel.price
-    val priceOrigin: CharSequence? = cellModel.priceOrigin
-    val pricePerUnit: CharSequence? = cellModel.pricePerUnit
-    val benefit: UiBenefit? = cellModel.benefit
-    val hasBenefit: Boolean = cellModel.product.hasBenefit
-    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit))
-    val imageUrl: String? = cellModel.product.imageUrl
-    val volume: String? = cellModel.product.toVolumeLabel()
-    val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
-    val conditioning: CharSequence = cellModel.product.conditioning ?: ""
-    val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
-    val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
-    val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
-    val textColorLight = R.color.text_light
-    val textColorBlack = R.color.text_black
-    val deliveryVisibility = cellModel.marketPlaceDelivery != null
-    val origin = cellModel.productOrigin
-    val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
-    private var countDownTimerFlashSale: CountDownTimer? = null
-    val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
-    val productScoreInnit = cellModel.product.getScoreInnit()
-    val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
-    val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() // TODO: is there a flag in product ?
-    val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
-    val readOnlyQuantityVisible = readOnly && isAvailable
-
-
-    init {
-        countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
-            it.getCountDownTimerFlashSale(flashSaleViewModel, onFinished = {
-                countDownTimerFlashSale?.cancel()
-                flashSaleViewModel.isFlashSale.set(false)
-            },
-                                          product = cellModel.product,
-                                          resources = resources)
-        }
-
-
-    }
-
-    fun getProductCategory(context: Context): String {
-        return cellModel.product.category?.toCategoryFormat(context) ?: ""
-    }
-
-    var isAddToListVisible = listener != null
-
-
-    var isEnabled = ObservableBoolean(false)
-
-    var isEditMode = ObservableBoolean(isEditable)
-
-    fun onAddToShoppingListCLick() {
-        if (listener is ProductRegularListener) {
-            listener.onAddToFavouriteListClick(cellModel.product)
-        }
-    }
-
-    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected)
-
-    fun updateShoppingListAvailability(ecommerce: Boolean) {
-        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected)
-    }
-
-    fun onCheckedChanged(checked: Boolean) {
-        isEnabled.set(checked)
-        checkedStateListener?.onCheckStateChanged()
-    }
-
-    fun isAvoidableScore() = productScoreInnit?.isAvoidableScore() ?: false
-
-
-    @get:Bindable
-    val isExpanded: Boolean
-        get() = expandedViews.contains(cellModel.product.idProduit)
-
-    @get:Bindable("expanded")
-    val hasPictogramsShown: Boolean
-        get() = urlPicto1 != "" && isExpanded
-
-    val hasImportantPicto = cellModel.importantPictoViewModel != null
-
-    fun onShoppingCartQuantityClick(view: View? = null) {
-        if (listener is ProductRegularListener) {
-            listener.onShoppingCartQuantityClick(cellModel, stoFormat)
-        }
-    }
-
-    fun onShoppingCartClick(view: View? = null) {
-        if (listener is ProductRegularListener) {
-            listener.onShoppingCartClick(cellModel, stoFormat)
-        }
-    }
-
-    fun onRecommendationClick() {
-        if (listener is ProductRegularListener) {
-            listener.onRecommendationClick(product = cellModel.product)
-        }
-    }
-
-    fun onProductClicked(view: View) {
-        listener?.onShowDetails(cellModel.product, view as ProductCellLayout, stoFormat)
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        countDownTimerFlashSale?.cancel()
-        countDownTimerFlashSale = null
-    }
-
-    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.idProduit}"
-
-    enum class ScreenStatus {
-        USER_CONNECTED_WITHOUT_ECOMMERCE,
-        USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY,
-        USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY,
-        USER_NOT_CONNECTED
-    }
 }
 
 

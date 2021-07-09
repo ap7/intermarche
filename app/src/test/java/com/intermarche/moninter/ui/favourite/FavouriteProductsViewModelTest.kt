@@ -28,6 +28,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
@@ -122,8 +123,8 @@ class FavouriteProductsViewModelTest {
 
         //then
         assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewHolder::class.java)
-        assertThat((viewModel.productsViewModel[1] as ProductItemViewHolder).cellModel).isEqualTo(productCellModel)
+        assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewModel::class.java)
+        assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).cellModel).isEqualTo(productCellModel)
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
 
@@ -283,7 +284,7 @@ class FavouriteProductsViewModelTest {
         viewModel.clearUsualProductsObserver()
         viewModel.updateItemQuantity(product, 6)
         //then
-        assertThat((viewModel.productsViewModel[1] as ProductItemViewHolder).quantityLabel).isNotEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).quantityLabel).isNotEqualTo("6")
     }
 
     @Test

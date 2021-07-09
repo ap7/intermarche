@@ -24,8 +24,8 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.search.scanResult.BaseProductInteractionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
@@ -80,7 +80,7 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
             viewModels.add(CartRecommendationHelpViewModel())
         }
         viewModels.addAll(productsList.map {
-            ProductItemViewHolder(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
+            ProductItemViewModel(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
                                   expandedViews = mutableSetOf(),
                                   resources = androidResources,
                                   listener = this,
@@ -92,7 +92,6 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
         disposable += recommendationUseCase.getRecommendationByProduct(listOf(productId), recommendationScope)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-
                 .doOnSubscribe { loading.set(true) }
                 .subscribe({
                                bindRecommendation(it, recommendationScope)

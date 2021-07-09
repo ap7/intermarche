@@ -6,6 +6,7 @@ import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
 import android.transition.Transition.TransitionListener
+import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -65,7 +66,7 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
@@ -82,7 +83,6 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
 import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
@@ -209,17 +209,17 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             return
         }
         lotProductsList?.map {
-            ProductItemViewHolder(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                                  resources = resources,
-                                  isEditable = false,
-                                  readOnly = true,
-                                  expandedViews = mutableSetOf(),
-                                  listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                                      override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-                                          tagManager.sendOpenProductCriteo(product, null)
-                                          onLotProductCompositionClick.value = product
-                                      }
-                                  })
+            ProductItemViewModel(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
+                    resources = resources,
+                    isEditable = false,
+                    readOnly = true,
+                    expandedViews = mutableSetOf(),
+                    listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                        override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                            tagManager.sendOpenProductCriteo(product, null)
+                            onLotProductCompositionClick.value = product
+                        }
+                    })
         }?.map {
             it.isAddToListVisible = false
             lotProductsViewModelList.add(it)
@@ -462,7 +462,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
-    val lotProductsViewModelList = ObservableArrayList<ProductItemViewHolder>()
+    val lotProductsViewModelList = ObservableArrayList<ProductItemViewModel>()
     val hasLotProduct = ObservableBoolean(false)
     val productInnitQualificationViewModel = ObservableField<ProductInnitQualificationDetailsViewModel>()
     var needRefresh: Boolean = false
@@ -575,7 +575,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                              ?: 0, null)
                                                  }
 
-                                                 override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+                                                 override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
                                                      sendAlternativeProductInteraction()
                                                      onShowDetails.value = product
                                                  }

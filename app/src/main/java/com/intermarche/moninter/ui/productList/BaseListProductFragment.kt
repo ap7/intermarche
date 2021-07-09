@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -26,10 +25,10 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
@@ -186,7 +185,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     }
 
     abstract fun sendAddToCart(product: Product)
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         dialog = activity?.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
@@ -220,7 +219,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         }
     }
 
-    override fun onAddToShoppingListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product) {
         requireActivity().let {
             tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
         }
@@ -248,8 +247,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        delegate?.onShowDetails(product, view, stoFormat)
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
+        delegate?.onShowDetails(productItemViewModel, view, stoFormat)
     }
 
     /* ***************** */
@@ -282,6 +281,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         fun showQuantityPicker(product: Product, offerId: String?,stoFormat: StoFormat?)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
-        fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?)
+        fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?)
     }
 }

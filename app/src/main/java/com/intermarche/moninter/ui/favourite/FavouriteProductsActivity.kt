@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -13,25 +13,24 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus.USER_NOT_CONNECTED
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -205,11 +204,13 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
             goTo(StoreLocatorActivity.createIntent(this@FavouriteProductsActivity))
         }
 
-        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-            tagManager.sendOpenProductCriteo(product, stoFormat = null)
-            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!, product.isAvailable)
+        override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+            tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat = null)
+            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
-            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity,
+                    productItemViewModel.cellModel.product, FROM_FAVOURITE,
+                    quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""), activityOptions.toBundle())
         }
 
         override fun onStoreStatus(storeStatus: StoreStatus) {

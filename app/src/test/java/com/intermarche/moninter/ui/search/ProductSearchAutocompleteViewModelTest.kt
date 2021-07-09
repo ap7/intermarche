@@ -23,7 +23,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.store
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -210,7 +210,7 @@ class ProductSearchAutocompleteViewModelTest {
 
         assertThat(models.size).isEqualTo(4)
         assertThat(models.map { it is SearchSuggestionCategoriesViewHolder }).containsExactly(true, true, false, false)
-        assertThat(models.map { it is ProductItemViewHolder }).containsExactly(false, false, true, true)
+        assertThat(models.map { it is ProductItemViewModel }).containsExactly(false, false, true, true)
 
     }
 

@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import java.util.*
@@ -38,7 +38,7 @@ class RecommendationMainViewModel(
         private val androidResources: AndroidResources) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
     val productId = product?.idProduit
     val toReplaceItemViewModel = product?.let {
-        ProductItemViewHolder(
+        ProductItemViewModel(
                 it.toCellModel(item = null, locale = Locale.getDefault(), resources = androidResources),
                 expandedViews = mutableSetOf(),
                 resources = androidResources,

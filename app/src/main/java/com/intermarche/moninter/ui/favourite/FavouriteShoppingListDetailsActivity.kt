@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
@@ -19,7 +19,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
@@ -29,8 +29,8 @@ import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivi
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -127,11 +127,11 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
     }
 
 
-    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-        tagManager.sendOpenProductCriteo(product, null)
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!, product.isAvailable)
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+        tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, null)
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, productItemViewModel.cellModel.product, FROM_FAVOURITE, quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""), activityOptions.toBundle())
     }
 
     override fun onSearch() {

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -20,11 +21,11 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
@@ -153,7 +154,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /*    View Manager   */
     /* ***************** */
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null, stoFormat = null)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         tagManager.sendAddToCartECom(model.product, this, 1, 0)
@@ -167,7 +168,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onQuickViewOpened(product: Product) {}
 
-    override fun onAddToShoppingListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product) {
         //Nothing to do. Button will be gone.
     }
 
@@ -223,7 +224,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout,stoFormat: StoFormat?) {
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
         // No. Do not go to details.
     }
 

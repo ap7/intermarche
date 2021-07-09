@@ -30,10 +30,8 @@ import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.Group
-import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
@@ -414,16 +412,4 @@ fun EditText.setMaxLength(maxLength: Int) {
 fun EditText.setImeOption(option: Int) {
     this.imeOptions = option
     this.context.inputMethodManager.restartInput(this) // refresh action
-}
-
-@BindingAdapter(value = ["takeAllPlace"])
-fun isTakeAllPlace(productCellLayout: ProductCellLayout, takeAllPlace: Boolean?) {
-    takeAllPlace?.let {
-        val layoutParams = productCellLayout.layoutParams
-        if (it) {
-            layoutParams.width = LayoutParams.MATCH_PARENT
-        } else {
-            if (layoutParams.width == LayoutParams.MATCH_PARENT) layoutParams.width = productCellLayout.context.convertDpToPixel(150)
-        }
-    }
 }

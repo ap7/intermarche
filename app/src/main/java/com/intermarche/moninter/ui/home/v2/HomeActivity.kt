@@ -69,6 +69,7 @@ import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
@@ -90,7 +91,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -279,15 +279,15 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                             }
 
                             override fun onShowDetails(
-                                    product: Product,
-                                    productCellLayout: ProductCellLayout,
+                                    productItemViewModel: ProductItemViewModel,
+                                    productCellLayout: ViewGroup,
                                     stoFormat: StoFormat?
                             ) {
-                                tagManager.sendOpenProductCriteo(product, stoFormat)
+                                tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat)
                                 goTo(
                                         ProductDetailsActivity.createIntent(
                                                 this@HomeActivity,
-                                                product,
+                                                productItemViewModel.cellModel.product,
                                                 FROM_FLAGSHIP,
                                                 stoFormat = stoFormat
                                         )

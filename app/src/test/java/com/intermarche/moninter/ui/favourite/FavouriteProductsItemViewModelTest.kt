@@ -1,13 +1,14 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.os.Build
+import android.view.ViewGroup
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
@@ -31,17 +32,17 @@ class FavouriteProductsItemViewModelTest {
     private val product = ProductData().domain.product
     private val productCellModel: CellProductModel = product.toCellModel(locale = Locale.FRANCE,
                                                                          resources = AndroidResources(RuntimeEnvironment.application))
-    private lateinit var viewModel: ProductItemViewHolder
+    private lateinit var viewModel: ProductItemViewModel
     private lateinit var resources: AndroidResources
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
 
     }
 
@@ -50,10 +51,10 @@ class FavouriteProductsItemViewModelTest {
         //given
         val productCellModel = productCellModel.copy(quantity = 2)
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //then
         assertThat(viewModel.isProductInCart.get()).isTrue()
     }
@@ -64,10 +65,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(quantity = 0)
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //then
         assertThat(viewModel.isProductInCart.get()).isFalse()
     }
@@ -78,9 +79,9 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "description")
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit), resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit), resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -91,10 +92,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "description")
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -105,10 +106,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = null)
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -119,10 +120,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "")
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit),
+                resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -133,10 +134,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = null)
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit),
+                resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -147,10 +148,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModel = productCellModel.copy(benefitDescription = "    ")
 
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit),
+                resources = resources)
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -160,10 +161,10 @@ class FavouriteProductsItemViewModelTest {
         //given
         val productCellModel = productCellModel.copy(product = product.copy(volume = 200, type = PVI))
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit),
+                resources = resources)
         //then
         assertThat(viewModel.hasVolume).isTrue()
     }
@@ -173,10 +174,10 @@ class FavouriteProductsItemViewModelTest {
         //given
         val productCellModel = productCellModel.copy(product = product.copy(volume = 0))
         //when
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productCellModel.product.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(productCellModel.product.idProduit),
+                resources = resources)
         //then
         assertThat(viewModel.hasVolume).isFalse()
     }
@@ -184,10 +185,10 @@ class FavouriteProductsItemViewModelTest {
     @Test
     fun should_shopping_cart_click_delegate_to_listener() {
         //given
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //when
         viewModel.onShoppingCartClick()
         //then
@@ -197,10 +198,10 @@ class FavouriteProductsItemViewModelTest {
     @Test
     fun should_shopping_cart_quantity_click_delegate_to_listener() {
         //given
-        viewModel = ProductItemViewHolder(cellModel = productCellModel,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModel,
+                listener = listener,
+                expandedViews = mutableSetOf(),
+                resources = resources)
         //when
         viewModel.onShoppingCartQuantityClick()
         //then
@@ -217,13 +218,13 @@ class FavouriteProductsItemViewModelTest {
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
 
-        viewModel = ProductItemViewHolder(cellModel = productCellModelWithQuality,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
+                resources = resources)
 
         //when
-        viewModel.onProductClicked(mock<ProductCellLayout>())
+        viewModel.onProductClicked(mock<ViewGroup>())
 
         //then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
@@ -245,10 +246,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
 
-        viewModel = ProductItemViewHolder(cellModel = productCellModelWithQuality,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
+                resources = resources)
 
         //when
 
@@ -273,10 +274,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
 
-        viewModel = ProductItemViewHolder(cellModel = productCellModelWithQuality,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
+                resources = resources)
 
         //when
 
@@ -300,10 +301,10 @@ class FavouriteProductsItemViewModelTest {
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
                                                                                                 resources = AndroidResources(RuntimeEnvironment.application))
 
-        viewModel = ProductItemViewHolder(cellModel = productCellModelWithQuality,
-                                          listener = listener,
-                                          expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-                                          resources = resources)
+        viewModel = ProductItemViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
+                resources = resources)
 
         //when
 

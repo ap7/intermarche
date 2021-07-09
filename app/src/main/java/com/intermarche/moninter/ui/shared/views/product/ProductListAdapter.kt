@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.os.CountDownTimer
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -20,18 +21,20 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.databinding.ProductListItemBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.ALCOHOL_BANNER
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.BUTTERFLY
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.LUCKY_CART
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.PRODUCT
+import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
@@ -40,16 +43,11 @@ import com.intermarche.moninter.utils.milliSecondsToTime
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
-import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeUnit.DAYS
-import java.util.concurrent.TimeUnit.HOURS
-import java.util.concurrent.TimeUnit.MINUTES
-import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductListAdapter(private val context: Context,
                          private var itemCallBacks: ItemCallBacks?,
@@ -137,68 +135,26 @@ class ProductListAdapter(private val context: Context,
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        when (holder) {
-            is ProductCellViewHolder -> {
+        when (getItemViewType(position)) {
+            PRODUCT.ordinal -> {
                 val model = getItem(position)
                 if (model is CellProductModel) {
-                    holder.view.apply {
-                        bind(model, isProductReplace, isUserConnected = isUserConnected)
-                        if (holder.countDownTimer != null) {
-                            holder.countDownTimer?.cancel()
-                        }
-                        model.product.benefits.firstOrNull()?.let { benefit ->
-                            benefit.flashSale?.let {
-                                holder.countDownTimer = bindFlashSale(hide =
-                                                                      {
-                                                                          flashSaleContainer.go()
-                                                                          flashSaleContainer.flash_sale_number.wording = ""
-                                                                      },
-                                                                      onFinished = {
-                                                                          models.removeAt(position)
-                                                                          notifyDataSetChanged()
-                                                                          itemCallBacks?.onFlashSaleFinished(model.product.getIdProduct())
-
-                                                                      },
-                                                                      flashSale = it,
-                                                                      show = {
-                                                                          flashSaleContainer.flash_sale_chronometer.textSize = 9F
-                                                                          flashSaleContainer.flash_sale_number.textSize = 9F
-                                                                          flashSaleContainer.flash_sale_title.textSize = 9F
-                                                                          flashSaleContainer.show(true)
-                                                                          flashSaleContainer.flash_sale_number.wording = resources?.getString(R.string.flash_sale_stock, model.product.stock)
-                                                                                  ?: ""
-                                                                      },
-                                                                      exprationDate = benefit.expirationDate,
-                                                                      update = { remainingTime, needDay ->
-                                                                          if (needDay) {
-                                                                              flashSaleContainer.flash_sale_chronometer.wording = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                      ?: ""
-                                                                          } else {
-                                                                              flashSaleContainer.flash_sale_chronometer.wording = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                      ?: ""
-                                                                          }
-
-                                                                      })
-                                        ?.apply {
-                                            countDownTimers.add(this)
-                                        }
-
-                            } ?: kotlin.run {
-                                flashSaleContainer.go()
-                            }
-                        } ?: kotlin.run {
-                            flashSaleContainer.go()
-                        }
-                        setOnProductClickListener(addOnProductClickListener(itemClickListener = itemCallBacks, productCellLayout = holder.view, position = position, stoFormat = null, tagManager = tagManager))
-                    }
+                    val viewModel = ProductItemViewModel(
+                            cellModel = model,
+                            listener = addOnProductClickListener(itemClickListener = itemCallBacks, position = position, stoFormat = null, tagManager = tagManager),
+                            resources = AndroidResources(context),
+                            isUserConnected = isUserConnected,
+                            isProductReplace = isProductReplace)
+                    (holder as GenericAutobindedViewHolder).data = viewModel
                 }
             }
-            is ButterFlyViewHolder -> {
-                holder.bind(butterFlyModel)
+            BUTTERFLY.ordinal -> {
+                (holder as? ButterFlyViewHolder)?.bind(butterFlyModel)
             }
-            is AlcoholBannerViewHolder -> {
+            ALCOHOL_BANNER.ordinal -> {
                 //Noting to bind
             }
+            else -> {}
 
         }
 
@@ -212,17 +168,18 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-
+        val inflater = LayoutInflater.from(context)
         return when (viewType) {
             ViewType.LUCKY_CART.ordinal -> {
                 luckyCartBanner?.getView(parent, true)?.let { LuckyCartViewHolder(it) }
                         ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {
+
                 ButterFlyViewHolder(context.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
             }
             ViewType.PRODUCT.ordinal -> {
-                ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent, false) as ProductCellLayout)
+                GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
             }
             ViewType.ALCOHOL_BANNER.ordinal -> {
                 AlcoholBannerViewHolder(context.inflate(R.layout.alcohol_banner_layout, parent, false))
@@ -298,7 +255,7 @@ class ProductListAdapter(private val context: Context,
         fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
-        fun onShowDetails(product: Product, view: ProductCellLayout, position: Int, stoFormat: StoFormat?)
+        fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, position: Int, stoFormat: StoFormat?)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
         fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
@@ -310,15 +267,10 @@ class ProductListAdapter(private val context: Context,
     /*     ViewHolder    */
     /* ***************** */
 
-    class ProductCellViewHolder(val view: ProductCellLayout) : ViewHolder(view) {
-        var countDownTimer: CountDownTimer? = null
-    }
-
-
     class AlcoholBannerViewHolder(val view: View) : ViewHolder(view)
 
     inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
-        private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
+        private val productItemBinding = ProductListItemBinding.bind(view.product_list_item)
         private var sendBrowseTag: Boolean = false
         private var currentStoButtonContentModel: StoButtonContentModel? = null
             set(value) {
@@ -330,11 +282,15 @@ class ProductListAdapter(private val context: Context,
                     sendBrowseTag = true
                 }
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
-                    productCellLayout.show()
-                    productCellLayout.bind(model = cellModel, isProductReplace = false, isUserConnected = isUserConnected)
-                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition, stoFormat = butterFlyModel?.stoButterfly, tagManager = tagManager))
+                    val productItemViewModel = ProductItemViewModel(
+                            cellModel = cellModel,
+                            resources = AndroidResources(context),
+                            listener = addOnProductClickListener(itemClickListener, position = this.adapterPosition, stoFormat = butterFlyModel?.stoButterfly, tagManager = tagManager),
+                            isUserConnected = isUserConnected)
+                    productItemBinding.model = productItemViewModel
+                    productItemBinding.root.show()
                 } ?: kotlin.run {
-                    productCellLayout.go()
+                    productItemBinding.root.go()
                 }
                 field = value
             }
@@ -460,26 +416,26 @@ class ProductListAdapter(private val context: Context,
 
     companion object {
         const val CRITEO_BANNER_POSITION = 3
-        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int, stoFormat: StoFormat? = null, tagManager: TagManager): ProductClickListener {
-            return object : ProductClickListener {
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, position: Int, stoFormat: StoFormat? = null, tagManager: TagManager): FavouriteProductsViewModel.ProductRegularListener {
+            return object : FavouriteProductsViewModel.ProductRegularListener {
 
 
-                override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
+                override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
                     itemClickListener?.onShoppingCartQuantityClick(model, stoFormat)
                 }
 
-                override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
+                override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
                     itemClickListener?.onShoppingCartClick(model)
                     tagManager.sendProductAddBasketCriteo(model.product, stoFormat, quantity = 1)
                 }
 
-                override fun onShowDetails(product: Product) {
-                    itemClickListener?.onShowDetails(product, productCellLayout, position, stoFormat)
-                    tagManager.sendOpenProductCriteo(product, stoFormat)
+                override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                    itemClickListener?.onShowDetails(productItemViewModel, productCellLayout, position, stoFormat)
+                    tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat)
 
                 }
 
-                override fun onAddToShoppingListClick(product: Product) {
+                override fun onAddToFavouriteListClick(product: Product) {
                     itemClickListener?.onAddToShoppingListClick(product)
                     tagManager.sendAddToListCriteo(stoFormat, product)
 

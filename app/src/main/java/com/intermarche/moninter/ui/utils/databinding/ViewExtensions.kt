@@ -1,12 +1,15 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.view.View
 import android.view.View.OnFocusChangeListener
 import android.view.View.OnLayoutChangeListener
+import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
@@ -17,9 +20,11 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.MenuRes
+import androidx.annotation.RequiresApi
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.databinding.BindingAdapter
@@ -129,6 +134,13 @@ fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableR
         } else {
             view.setBackgroundColor(Color.parseColor(colorCode))
         }
+    }
+}
+
+@BindingAdapter("backgroundTintRes")
+fun setBackgroundTint(view: View, colorRes: Int?) {
+    colorRes?.let {
+        view.backgroundTintList = ContextCompat.getColorStateList(view.context, colorRes)
     }
 }
 
@@ -309,11 +321,18 @@ fun setViewFocus(editText: EditText, isFocused: Boolean) {
 }
 
 @BindingAdapter("widthDp", "heightDp", requireAll = false)
-fun setLayoutWidthHeight(view: View, width: Int?, height: Int?) {
-    val layoutParams = view.layoutParams
-    if (width != null) layoutParams.width = view.context.convertDpToPixel(width)
-    if (height != null) layoutParams.height = view.context.convertDpToPixel(height)
-    view.layoutParams = layoutParams
+fun setLayoutWidthHeightDp(view: View, width: Int?, height: Int?) {
+    val toLayoutParamsValue = { dimenDp: Int ->
+        when (dimenDp) {
+            ViewGroup.LayoutParams.MATCH_PARENT -> ViewGroup.LayoutParams.MATCH_PARENT
+            ViewGroup.LayoutParams.WRAP_CONTENT -> ViewGroup.LayoutParams.WRAP_CONTENT
+            else -> view.context.convertDpToPixel(dimenDp)
+        }
+    }
+        val layoutParams = view.layoutParams
+        if (width != null) layoutParams.width = toLayoutParamsValue(width)
+        if (height != null) layoutParams.height = toLayoutParamsValue(height)
+        view.layoutParams = layoutParams
 }
 
 fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) -> Boolean) {

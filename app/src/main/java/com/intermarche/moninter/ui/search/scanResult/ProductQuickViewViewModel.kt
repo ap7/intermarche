@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search.scanResult
 
+import android.view.ViewGroup
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
@@ -17,14 +18,13 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.details.AddToCartParams
 import com.intermarche.moninter.ui.product.details.AddToShoppingList
 import com.intermarche.moninter.ui.product.details.QuantityUpdateParams
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -70,8 +70,8 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
 
     }
 
-    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-        onShowDetails.value = product
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+        onShowDetails.value = productItemViewModel.cellModel.product
     }
 
 }
@@ -84,7 +84,7 @@ open class ProductQuickViewViewModel(
         private val resources: AndroidResources,
         val productDetails: ProductDetails) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
 
-    val productQuickView: ObservableField<ProductItemViewHolder> = ObservableField()
+    val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
     val productQuickViewVisibility: ObservableBoolean = ObservableBoolean(true)
     private val compositeSubscription = CompositeDisposable()
 
@@ -114,7 +114,7 @@ open class ProductQuickViewViewModel(
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                                productDetails.product.let {
-                                   val viewHolder = ProductItemViewHolder(
+                                   val viewHolder = ProductItemViewModel(
                                            it.toCellModel(shoppingCart[it.getIdProduct()], Locale.getDefault(), resources),
                                            resources = resources,
                                            listener = this,

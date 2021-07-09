@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Observer
@@ -23,7 +24,6 @@ import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -42,6 +42,7 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
@@ -62,7 +63,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
@@ -295,11 +295,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
             }
 
-            override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
-                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item), product.idProduit)
-                val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it, isAvailable = product.isAvailable) }
+            override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item),
+                        productItemViewModel.cellModel.product.idProduit)
+                val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout)
                 this@SearchActivity.window.applyDefaultTransitions()
-                startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE, stoFormat = stoFormat), activityOptions?.toBundle())
+                startActivity(ProductDetailsActivity.createIntent(this@SearchActivity,
+                        productItemViewModel.cellModel.product, FROM_FAVOURITE, stoFormat = stoFormat), activityOptions?.toBundle())
             }
 
 
@@ -615,7 +617,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
     }
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
@@ -656,16 +658,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!, product.isAvailable)
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
+        val quantity = viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())?.quantityIncrementCount
                 ?: 0
-        tagManager.sendProductClickECom(this, product, quantity)
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH, stoFormat = stoFormat), activityOptions.toBundle())
+        tagManager.sendProductClickECom(this, productItemViewModel.cellModel.product, quantity)
+        startActivity(ProductDetailsActivity.createIntent(this, productItemViewModel.cellModel.product, FROM_SEARCH, stoFormat = stoFormat), activityOptions.toBundle())
     }
 
-    override fun onAddToShoppingListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product) {
         tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }

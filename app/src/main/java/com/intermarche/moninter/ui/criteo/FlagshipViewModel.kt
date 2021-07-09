@@ -23,7 +23,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -40,7 +40,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                         private val productListener: ProductRegularListener,
                         private val flagShipBannerClickListener: FlagShipBannerClickListener?,
                         private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository, tagManager) {
-    val productsViewModelList = ObservableArrayList<ProductItemViewHolder>()
+    val productsViewModelList = ObservableArrayList<ProductItemViewModel>()
     val productsList = mutableListOf<Product>()
     var visible: ObservableBoolean = ObservableBoolean(false)
     var stoFormatCustom: StoFormatCustom? = null
@@ -52,16 +52,16 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
     override fun onShoppingCartChanged(items: Collection<Item>) {
         productsViewModelList.clear()
         productsViewModelList.addAll(productsList.map {
-            ProductItemViewHolder(cellModel = it.toCellModel(item = items.firstOrNull { item -> it.idProduit == item.product.idProduit },
-                                                             locale = Locale.FRANCE,
-                                                             resources = resources,
-                                                             lotListProducts = shoppingCart.lotListProducts),
-                                  expandedViews = mutableSetOf(),
-                                  resources = resources,
-                                  layout = R.layout.flagship_product_item,
-                                  isMatchParent = productsList.size < 3,
-                                  stoFormat = stoFormatCustom,
-                                  listener = productListener)
+            ProductItemViewModel(cellModel = it.toCellModel(item = items.firstOrNull { item -> it.idProduit == item.product.idProduit },
+                    locale = Locale.FRANCE,
+                    resources = resources,
+                    lotListProducts = shoppingCart.lotListProducts),
+                    expandedViews = mutableSetOf(),
+                    resources = resources,
+                    layout = R.layout.flagship_product_item,
+                    isMatchParent = productsList.size < 3,
+                    stoFormat = stoFormatCustom,
+                    listener = productListener)
         })
 
     }
@@ -137,13 +137,13 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                     productsList.clear()
                                     productsList.addAll(filtedList.mapNotNull { it.product })
                                     filtedList.map {
-                                        ProductItemViewHolder(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources, lotListProducts = shoppingCart.lotListProducts),
-                                                              expandedViews = mutableSetOf(),
-                                                              resources = resources,
-                                                              layout = R.layout.flagship_product_item,
-                                                              isMatchParent = filtedList.size < 3,
-                                                              listener = productListener,
-                                                              stoFormat = stoFormat
+                                        ProductItemViewModel(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources, lotListProducts = shoppingCart.lotListProducts),
+                                                expandedViews = mutableSetOf(),
+                                                resources = resources,
+                                                layout = R.layout.flagship_product_item,
+                                                isMatchParent = filtedList.size < 3,
+                                                listener = productListener,
+                                                stoFormat = stoFormat
                                         )
                                     }
                                 }

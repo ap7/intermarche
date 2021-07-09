@@ -5,7 +5,6 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.VisibleForTesting
-import androidx.core.content.ContextCompat
 import androidx.core.text.bold
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -14,9 +13,6 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.RecyclerView.ItemDecoration
-import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.quantityLabel
@@ -45,11 +41,10 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
@@ -147,7 +142,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     }
 
     private fun updateProductQuantity() {
-        suggestions.filterIsInstance<ProductItemViewHolder>().forEach { holder ->
+        suggestions.filterIsInstance<ProductItemViewModel>().forEach { holder ->
             productItems.firstOrNull { it.product.idProduit == holder.cellModel.product.idProduit }?.let {
                 holder.isProductInCart.set(it.quantityIncrementCount > 0)
                 holder.quantityLabel.set(quantityLabel(holder.cellModel.product, it.quantityIncrementCount, Locale.FRANCE))
@@ -296,7 +291,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         var previousModel: AutobindedViewModel? = null
         return mutableListOf<AutobindedViewModel>().apply {
             models.forEach {
-                if ((previousModel != null && previousModel?.javaClass != it.javaClass) || it is ProductItemViewHolder) {
+                if ((previousModel != null && previousModel?.javaClass != it.javaClass) || it is ProductItemViewModel) {
                     add(DividerViewHolder())
                 }
                 previousModel = it
@@ -332,15 +327,15 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         return getModelsByConfig(suggestionsConfig, propositionsModels, productModels, categoriesModels)
     }
 
-    private fun getProductsModels(products: List<Product>?): List<ProductItemViewHolder>? {
+    private fun getProductsModels(products: List<Product>?): List<ProductItemViewModel>? {
 
         return products?.map { product ->
 
-            ProductItemViewHolder(cellModel = product.toCellModel(locale = Locale.FRANCE, resources = androidResources),
-                                  expandedViews = mutableSetOf(),
-                                  resources = androidResources,
-                                  listener = productCellListener,
-                                  isUserConnected = userSession.isSignedIn())
+            ProductItemViewModel(cellModel = product.toCellModel(locale = Locale.FRANCE, resources = androidResources),
+                    expandedViews = mutableSetOf(),
+                    resources = androidResources,
+                    listener = productCellListener,
+                    isUserConnected = userSession.isSignedIn())
         }
     }
 
@@ -358,7 +353,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         }
     }
 
-    private fun getModelsByConfig(suggestionsConfig: List<SuggestionConfig>, propositionsModels: List<SearchSuggestionPropositionsViewHolder>?, productsModels: List<ProductItemViewHolder>?, categoriesModels: List<SearchSuggestionCategoriesViewHolder>?): List<AutobindedViewModel> {
+    private fun getModelsByConfig(suggestionsConfig: List<SuggestionConfig>, propositionsModels: List<SearchSuggestionPropositionsViewHolder>?, productsModels: List<ProductItemViewModel>?, categoriesModels: List<SearchSuggestionCategoriesViewHolder>?): List<AutobindedViewModel> {
         return mutableListOf<AutobindedViewModel>().apply {
             suggestionsConfig.forEach {
                 when (it.type) {

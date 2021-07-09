@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
@@ -32,7 +33,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -41,6 +41,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import timber.log.Timber
+import java.lang.Exception
 import javax.inject.Inject
 
 
@@ -84,33 +85,37 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                         .putExtra(EXTRA_PRODUCT, productDetails.product)
                         .putExtra(OPENED_FROM, FROM_SCAN_DEEPLINK)
 
-
         //TODO: investigate passing image in the bundle may cause the TransactionTooLargeException
-        fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar?, isAvailable: Boolean): ActivityOptions {
+        fun makeTransitionAnimations(activity: Activity, viewGroup: ViewGroup): ActivityOptions {
+            val ids = listOf(
+                R.id.search_result_cell_description,
+                R.id.search_result_cell_image,
+                R.id.search_result_cell_volume,
+                R.id.cart_item_product_quality_picto,
+                R.id.search_result_cell_conditioning,
+
+                R.id.search_result_cell_price,
+                R.id.search_result_cell_origin_price,
+                R.id.search_result_cell_volume_price,
+                R.id.search_result_cell_quantity,
+                R.id.search_result_cell_cart_button)
+
             return activity.run {
+                val views = ArrayList<View?>()
+                views.addAll(ids.map { try { viewGroup.findViewById<View>(it) } catch (e: Exception) { null } })
+                views.add(try { findViewById<View>(R.id.toolbar) } catch (e: Exception) { null })
 
-                val transitions = arrayListOf(
-                        view.descriptionTextView into getString(R.string.shared_elt_description),
-                        view.imageView into getString(R.string.shared_elt_product_image),
-                        view.volumeTextView into getString(R.string.shared_elt_volume),
-                        view.pictogramView into getString(R.string.shared_elt_important_picto),
-                        view.conditioningTextView into getString(R.string.shared_elt_conditioning)
-
-                )
-                toolbar?.let {
-                    transitions.add(toolbar into getString(R.string.shared_elt_toolbar))
-                }
-                if (isAvailable) {
-                    transitions.addAll(
-                            listOf(view.priceTextView into getString(R.string.shared_elt_price),
-                                   view.originPriceTextView into getString(R.string.shared_elt_origin_price),
-                                   view.volumePriceTextView into getString(R.string.shared_elt_volume_price),
-                                   view.quantityTextView into getString(R.string.shared_elt_picker_button),
-                                   view.shoppingCartView into getString(R.string.shared_elt_cart_button)))
+                val transitions = views.mapNotNull { view ->
+                    if (view != null && view.transitionName != null
+                            && view.visibility == VISIBLE) {
+                        view into view.transitionName
+                    } else {
+                        null
+                    }
                 }
 
-                ActivityOptions.makeSceneTransitionAnimation(this, *transitions.filter { it.first.visibility == VISIBLE }
-                        .toTypedArray())
+                ActivityOptions.makeSceneTransitionAnimation(this,
+                        *transitions.toTypedArray())
             }
         }
     }

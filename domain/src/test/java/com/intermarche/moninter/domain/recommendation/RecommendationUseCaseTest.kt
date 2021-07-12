@@ -31,10 +31,10 @@ class RecommendationUseCaseTest {
         val productId = "productId"
         val scope = RecommendationScope.PRODUCT
         val value = emptyList<Product>()
-        given(recommendationRepository.getRecommendationByProduct(productId, scope, dummyStore.id)).willReturn(Single.just(value))
+        given(recommendationRepository.getRecommendationByProduct(listOf(productId), scope, dummyStore.id)).willReturn(Single.just(value))
 
         // When
-        val res = useCase.getRecommendationByProduct(productId, scope).test()
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope).test()
 
         // Then
         res.assertValue(value)
@@ -49,7 +49,7 @@ class RecommendationUseCaseTest {
         given(userStoresManager.getStoreOrError()).willReturn(Single.error(error))
 
         // When
-        val res = useCase.getRecommendationByProduct(productId, scope).test()
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope).test()
 
         // Then
         res.assertError(error)

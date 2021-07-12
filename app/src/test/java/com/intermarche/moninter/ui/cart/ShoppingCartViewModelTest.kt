@@ -175,7 +175,8 @@ class ShoppingCartViewModelTest {
                                           productCategoryRepository = universeRepository,
                                           androidResources = resources,
                                           onlinePreferences = mock(),
-                                          tagContext = mock())
+                                          tagContext = mock(),
+                                          recommendationUseCase = mock())
 
     }
 
@@ -215,7 +216,8 @@ class ShoppingCartViewModelTest {
                               productCategoryRepository = universeRepository,
                               androidResources = resources,
                               onlinePreferences = mock(),
-                              tagContext = mock())
+                              tagContext = mock(),
+                              recommendationUseCase = mock())
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -264,7 +266,8 @@ class ShoppingCartViewModelTest {
                                               productCategoryRepository = universeRepository,
                                               androidResources = resources,
                                               onlinePreferences = mock(),
-                                              tagContext = mock())
+                                              tagContext = mock(),
+                                              recommendationUseCase = mock())
         //when
         viewModel.observeAccount().test()
                 //then

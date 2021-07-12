@@ -486,6 +486,7 @@
 			app:layout_constraintTop_toBottomOf="@+id/pictos"
 			android:background="@drawable/cart_button_shape"
 			android:foreground="?attr/selectableItemBackground"
+			android:onClick="@{model::onRecommendationClick}"
 			>
 			<TextView
 				android:id="@+id/recommendation_btn_label"

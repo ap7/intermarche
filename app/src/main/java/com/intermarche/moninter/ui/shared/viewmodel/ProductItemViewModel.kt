@@ -158,7 +158,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
         }
     }
 
-    fun onRecommendationClick() {
+    fun onRecommendationClick(view: View) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
             listener.onRecommendationClick(product = cellModel.product)
         }

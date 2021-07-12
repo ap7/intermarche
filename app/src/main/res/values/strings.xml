@@ -2228,8 +2228,8 @@
     <string name="conso_mieux_date_last_year">Année %1$s</string>
     <string name="conso_mieux_reports_questionnaire_fill_standard">Répondez à quelques questions et découvrez vos scores personnalisés grâce à Innit, spécialiste indépendant de la nutrition.</string>
     <string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
-    <string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>
-    <string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
+    <string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences</string>
+    <string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences</string>
     <string name="conso_mieux_reports_section_title">Mes produits</string>
     <string name="conso_mieux_reports_section_score">avec score Innit</string>
     <string name="conso_mieux_reports_tab_score">Score Innit</string>

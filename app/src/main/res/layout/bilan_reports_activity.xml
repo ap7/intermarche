@@ -35,14 +35,18 @@
 
 			<com.google.android.material.tabs.TabLayout
 				android:id="@+id/tab_layout"
-				style="@style/BilanConsoTabAppearance"
+				style="@style/AppTheme.TabLayout"
 				visible="@{model.tabsVisible}"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toTopOf="parent"
-				app:tabMode="scrollable" />
+				app:tabGravity="fill"
+				app:tabIndicatorHeight="1dp"
+				app:tabMode="scrollable"
+				app:tabPaddingEnd="@dimen/value_16dp"
+				app:tabPaddingStart="@dimen/value_16dp" />
 
 			<androidx.viewpager2.widget.ViewPager2
 				android:id="@+id/pager"

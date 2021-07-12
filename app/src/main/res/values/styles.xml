@@ -1040,15 +1040,5 @@
 		<item name="cornerSizeBottomRight">0dp</item>
 		<item name="cornerSizeBottomLeft">0dp</item>
 	</style>
-
-
-
-	<style name="BilanConsoTabAppearance" parent="Widget.Design.TabLayout">
-		<item name="tabTextAppearance">@style/BilanConsoTabTextAppearance</item>
-	</style>
-
-	<style name="BilanConsoTabTextAppearance" parent="TextAppearance.Design.Tab">
-		<item name="textAllCaps">false</item>
-	</style>
-
+	
 </resources>

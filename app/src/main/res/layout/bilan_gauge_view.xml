@@ -21,9 +21,11 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:clipChildren="false"
-		android:clipToPadding="false">
+		android:clipToPadding="false"
+		android:onClick="@{()-> modelActivity.onClickGauge()}">
 
-		<androidx.cardview.widget.CardView
+
+	<androidx.cardview.widget.CardView
 			android:id="@+id/gauge_other"
 			android:layout_width="@dimen/value_40dp"
 			android:layout_height="240dp"
@@ -106,14 +108,13 @@
 				tools:text="95%" />
 
 			<ImageView
-				android:id="@+id/pie_question"
+				android:id="@+id/gauge_question"
 				android:layout_width="30dp"
 				android:layout_height="30dp"
 				android:layout_marginHorizontal="@dimen/value_16dp"
 				android:layout_marginVertical="@dimen/value_4dp"
-				android:onClick="@{()->modelActivity.onClickCenterPie()}"
+				android:onClick="@{()->modelActivity.onClickGauge()}"
 				android:src="@drawable/ic_question"
-				android:visibility="gone"
 				app:layout_constraintBottom_toBottomOf="@id/gauge_match"
 				app:layout_constraintStart_toEndOf="@id/gauge_match"
 				app:tint="@color/black" />

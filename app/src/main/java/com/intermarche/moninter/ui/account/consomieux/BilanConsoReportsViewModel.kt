@@ -37,6 +37,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     val scorePerso = ObservableBoolean(false)
 
     val centerPieClicked = MutableLiveData<Boolean>()
+    val gaugeClicked = MutableLiveData<ReportsNavigationTabs>()
 
     val emptyState = ObservableField<EmptyStateViewModel>()
 
@@ -55,8 +56,13 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         centerPieClicked.value = scorePerso.get()
     }
 
+    fun onClickGauge() {
+        trackingInteraction.value = Pair(R.string.interaction_details_conso_axe_question, "")
+        gaugeClicked.value = currentTab
+    }
+
     override fun loadInfos() {
-        if (lastDateRequested != dateSelected.value) {
+        if (hasDateChanged()) {
             detailsLoaded.set(false)
             tabsToDisplay.value = emptyList()
             getReportsRequestForDate(dateSelected.value)?.let { request ->
@@ -84,9 +90,12 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
             tabsAvailable.clear()
             ReportsNavigationTabs.values().forEach { tabToCheck ->
                 report.reports.firstOrNull { it.type == tabToCheck.linkedTab }?.takeIf { it.reports.isNotEmpty() }?.let {
-                    tabsAvailable.add(tabToCheck)
+                    if (FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled() || !FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled() && tabsAvailable.isEmpty()) {
+                        tabsAvailable.add(tabToCheck)
+                    }
                 }
             }
+
             tabsToDisplay.value = tabsAvailable
             tabsVisible.set(tabsAvailable.size > 1 && FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled())
             if (tabsAvailable.isNotEmpty()) {
@@ -114,14 +123,25 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
             currentTab = it
         }
     }
+
+    fun hasDateChanged() = lastDateRequested != dateSelected.value
 }
 
-enum class ReportsNavigationTabs(val linkedTab: BilanConsoReports.ReportType, val readableNameID: Int, val readableListNameID: Int, val pictoResid: Int, val subTextID: Int) {
-    SCORE(BilanConsoReports.ReportType.SCORE, R.string.conso_mieux_reports_tab_score, R.string.conso_mieux_reports_tab_bio_desc, 0, 0),
-    FRANCE(BilanConsoReports.ReportType.FRANCE, R.string.conso_mieux_reports_tab_france, R.string.conso_mieux_reports_tab_france_desc, R.drawable.ic_gauge_france, R.string.conso_mieux_reports_tab_france_subtext),
-    BIO(BilanConsoReports.ReportType.BIO, R.string.conso_mieux_reports_tab_bio, R.string.conso_mieux_reports_tab_bio_desc, R.drawable.ic_gauge_bio, R.string.conso_mieux_reports_tab_bio_subtext),
-    ENVIRONMENT(BilanConsoReports.ReportType.ENVIRONMENT, R.string.conso_mieux_reports_tab_environment, R.string.conso_mieux_reports_tab_environment_desc, 0, R.string.conso_mieux_reports_tab_environment_subtext),
-    ANIMAL(BilanConsoReports.ReportType.ANIMAL, R.string.conso_mieux_reports_tab_animal, R.string.conso_mieux_reports_tab_animal_desc, 0, R.string.conso_mieux_reports_tab_animal_subtext),
-    FAIR(BilanConsoReports.ReportType.FAIR, R.string.conso_mieux_reports_tab_fair_trade, R.string.conso_mieux_reports_tab_fair_trade_desc, 0, R.string.conso_mieux_reports_tab_fair_trade_subtext),
-    ADDITIVES(BilanConsoReports.ReportType.ADDITIVES, R.string.conso_mieux_reports_tab_additives, R.string.conso_mieux_reports_tab_additives_desc, 0, R.string.conso_mieux_reports_tab_additives_subtext),
+enum class ReportsNavigationTabs(val linkedTab: BilanConsoReports.ReportType, val readableNameID: Int, val readableListNameID: Int, val pictoResid: Int, val subTextID: Int, val tabExplanation: ReportsNavigationTabExplanation) {
+    SCORE(BilanConsoReports.ReportType.SCORE, R.string.conso_mieux_reports_tab_score, R.string.conso_mieux_reports_tab_bio_desc, 0, 0, ReportsNavigationTabExplanation.BIO_EXPLANATION_WORDINGS),
+    BIO(BilanConsoReports.ReportType.BIO, R.string.conso_mieux_reports_tab_bio, R.string.conso_mieux_reports_tab_bio_desc, R.drawable.ic_gauge_bio, R.string.conso_mieux_reports_tab_bio_subtext, ReportsNavigationTabExplanation.BIO_EXPLANATION_WORDINGS),
+    FRANCE(BilanConsoReports.ReportType.FRANCE, R.string.conso_mieux_reports_tab_france, R.string.conso_mieux_reports_tab_france_desc, R.drawable.ic_gauge_france, R.string.conso_mieux_reports_tab_france_subtext, ReportsNavigationTabExplanation.FRANCE_EXPLANATION_WORDINGS),
+    ADDITIVES(BilanConsoReports.ReportType.ADDITIVES, R.string.conso_mieux_reports_tab_additives, R.string.conso_mieux_reports_tab_additives_desc, R.drawable.ic_gauge_additives, R.string.conso_mieux_reports_tab_additives_subtext, ReportsNavigationTabExplanation.ADDITIVES_EXPLANATION_WORDINGS),
+    ENVIRONMENT(BilanConsoReports.ReportType.ENVIRONMENT, R.string.conso_mieux_reports_tab_environment, R.string.conso_mieux_reports_tab_environment_desc, R.drawable.ic_gauge_environment, R.string.conso_mieux_reports_tab_environment_subtext, ReportsNavigationTabExplanation.ENVIRONMENT_EXPLANATION_WORDINGS),
+    ANIMAL(BilanConsoReports.ReportType.ANIMAL, R.string.conso_mieux_reports_tab_animal, R.string.conso_mieux_reports_tab_animal_desc, R.drawable.ic_gauge_animal, R.string.conso_mieux_reports_tab_animal_subtext, ReportsNavigationTabExplanation.ANIMAL_EXPLANATION_WORDINGS),
+    FAIR(BilanConsoReports.ReportType.FAIR, R.string.conso_mieux_reports_tab_fair_trade, R.string.conso_mieux_reports_tab_fair_trade_desc, R.drawable.ic_gauge_fair, R.string.conso_mieux_reports_tab_fair_trade_subtext, ReportsNavigationTabExplanation.FAIR_EXPLANATION_WORDINGS)
+}
+
+enum class ReportsNavigationTabExplanation(val titleId: Int, val headerId: Int, val messageId: Int, val secondMessageId: Int) {
+    FRANCE_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_france_dialog_title, R.string.conso_mieux_reports_tab_france_dialog_1_title, R.string.conso_mieux_reports_tab_france_dialog_1_message, R.string.conso_mieux_reports_tab_france_dialog_2_message),
+    BIO_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_bio_dialog_title, R.string.conso_mieux_reports_tab_bio_dialog_1_title, R.string.conso_mieux_reports_tab_bio_dialog_1_message, R.string.conso_mieux_reports_tab_bio_dialog_2_message),
+    ADDITIVES_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_additives_dialog_title, R.string.conso_mieux_reports_tab_additives_dialog_1_title, R.string.conso_mieux_reports_tab_additives_dialog_1_message, R.string.conso_mieux_reports_tab_additives_dialog_2_message),
+    ENVIRONMENT_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_environment_dialog_title, R.string.conso_mieux_reports_tab_environment_dialog_1_title, R.string.conso_mieux_reports_tab_environment_dialog_1_message, R.string.conso_mieux_reports_tab_environment_dialog_2_message),
+    ANIMAL_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_animal_dialog_title, R.string.conso_mieux_reports_tab_animal_dialog_1_title, R.string.conso_mieux_reports_tab_animal_dialog_1_message, R.string.conso_mieux_reports_tab_animal_dialog_2_message),
+    FAIR_EXPLANATION_WORDINGS(R.string.conso_mieux_reports_tab_fair_trade_dialog_title, R.string.conso_mieux_reports_tab_fair_trade_dialog_1_title, R.string.conso_mieux_reports_tab_fair_trade_dialog_1_message, R.string.conso_mieux_reports_tab_fair_trade_dialog_2_message),
 }

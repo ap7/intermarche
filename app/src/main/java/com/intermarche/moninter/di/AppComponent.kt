@@ -55,6 +55,7 @@ import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
+import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
@@ -228,6 +229,7 @@ interface AppComponent {
     fun inject(additivesSourcesActivity: ProductAdditivesExplanationSourcesActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
+    fun inject(gaugeExplanationDialogFragment: GaugeExplanationDialogFragment)
 
     fun inject(tagDebugActivity: TagDebugActivity)
     fun inject(tagDebugDetailActivity: TagDebugDetailActivity)

@@ -17,6 +17,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
+import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
@@ -65,6 +66,11 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")
             }
         })
+        viewModel.gaugeClicked.observe(this, Observer {
+            GaugeExplanationDialogFragment.newInstance(it).apply {
+                this.show(supportFragmentManager, "GaugeExplanationDialogFragment")
+            }
+        })
         viewModel.trackingScreen.observe(this, Observer {
             tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
             tagManager.tagScreenView(this, it)
@@ -73,9 +79,11 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
         })
         viewModel.dateSelected.observe(this, Observer {
-            tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
-            bindings.spinnerEmptyState.setSelection(BilanConsoDateSelected.values().indexOf(it))
-            viewModel.loadInfos()
+            if (viewModel.hasDateChanged()) {
+                tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
+                bindings.spinnerEmptyState.setSelection(BilanConsoDateSelected.values().indexOf(it))
+                viewModel.loadInfos()
+            }
         })
         initViewPager()
         lifecycle.addObserver(viewModel)

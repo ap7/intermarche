@@ -57,19 +57,25 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         this.currentReports?.let { safeReport ->
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
-            disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
-                if (mapOrdersScore.isEmpty()) {
-                    backgroundColorID.set(R.color.white)
-                } else {
-                    ordersByScore = mapOrdersScore
-                    ordersSorted.postValue(ordersByScore)
-                    prepareDetailList()
-                    backgroundColorID.set(R.color.grey_init_background)
-                }
+            if (currentTab == ReportsNavigationTabs.SCORE) {
+                disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
+                    if (mapOrdersScore.isEmpty()) {
+                        backgroundColorID.set(R.color.white)
+                    } else {
+                        ordersByScore = mapOrdersScore
+                        ordersSorted.postValue(ordersByScore)
+                        prepareDetailList()
+                        backgroundColorID.set(R.color.grey_init_background)
+                    }
+                    detailsLoaded.set(true)
+                }, {
+                    Timber.e(it)
+                }))
+            } else {
+                prepareDetailList()
+                backgroundColorID.set(R.color.grey_init_background)
                 detailsLoaded.set(true)
-            }, {
-                Timber.e(it)
-            }))
+            }
         }
     }
 

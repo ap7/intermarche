@@ -190,6 +190,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFacto
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
+import com.intermarche.moninter.ui.product.GaugeExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
@@ -1067,6 +1068,9 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)
+
+    @Provides
+    fun provideGaugeExplanationViewModelFactory(): GaugeExplanationViewModelFactory = GaugeExplanationViewModelFactory()
 
     @Provides
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {

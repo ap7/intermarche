@@ -6,7 +6,7 @@ import io.reactivex.Completable
 
 class DmpRepositoryImp(private val dmpApi: DmpApi) : DmpRepository {
     override fun sendTag(uid: String, tag: String, consent: String?, grpd: Boolean): Completable {
-        return dmpApi.sendDmpTag(wamid = "7480", uid = uid, site = "inapp", tagJson = tag, consent = consent, gdpr = if (grpd) 1 else 0)
+        return dmpApi.sendDmpTag(wamid = "7480", uid = uid, tagJson = tag, consent = consent, gdpr = if (grpd) 1 else 0)
                 .subscribeOn(ItmSchedulers.io())
     }
 }

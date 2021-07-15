@@ -15,11 +15,12 @@ class DmpTagUseCase(private val dmpRepository: DmpRepository, private val unique
         }
         if (userIdSha256 != null) {
             bundleToSend.putString("user_id_sha256", userIdSha256)
-            bundleToSend.putString("ID_RC",userIdSha256)
-            bundleToSend.putString("ID_RC_T",userIdSha256)
-            bundleToSend.putString("ID_RC_C",userIdSha256)
+            bundleToSend.putString("ID_RC", userIdSha256)
+            bundleToSend.putString("ID_RC_T", userIdSha256)
+            bundleToSend.putString("ID_RC_C", userIdSha256)
         }
         bundleToSend.putString("event", eventType)
+        bundleToSend.putString("site", "inapp")
         return uniqueIdGenerator.observeAdvertisingInfo()
                 .flatMapCompletable {
                     dmpRepository.sendTag(it, bundleToSend.toJson().toString(), conset, grpd)

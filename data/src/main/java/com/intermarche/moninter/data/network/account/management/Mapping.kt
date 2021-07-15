@@ -154,9 +154,9 @@ internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAd
 }
 
 internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress = UserAddress(
-        id = id,
-        isMainAddress = isMainAddress,
-        label = label,
+        id = id?:0,
+        isMainAddress = isMainAddress?:false,
+        label = label?:"",
         addressInfo = UserAddressInfo(
                 floor = address1?.toFloor(),
                 building = address2,
@@ -172,7 +172,7 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
                 digiCode = digiCode,
                 adviceForDeliveryMan = adviceForDeliveryMan
         ),
-        userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
+        userInfo = UserInfo(firstName?:"", lastName?:"", mobilePhoneNumber, homePhoneNumber)
 )
 
 internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(address = address3 ?: "",

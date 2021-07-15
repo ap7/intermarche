@@ -14,26 +14,26 @@ class UserAddressesJson(
      * A user address.
      */
     class UserAddressJson(
-            @SerializedName("adresse1", alternate= ["address1"]) val address1: String?,
-            @SerializedName("adresse2", alternate= ["address2"]) val address2: String?,
-            @SerializedName("adresse3", alternate= ["address3"]) val address3: String?,
-            @SerializedName("adresse4", alternate= ["address4"]) val address4: String?,
-            @SerializedName("adresseRc" , alternate= ["rcAddress"]) val isGroundFloor: Boolean?,
-            @SerializedName("appartement" , alternate= ["apartment"]) val isFlat: Boolean?,
-            @SerializedName("ascenseur", alternate= ["elevator"]) val hasElevator: Boolean?,
-            @SerializedName("civilite", alternate= ["civility"]) val civility: String?=null,
-            @SerializedName("codePostal", alternate= ["zipCode"]) val zipCode: String,
+            @SerializedName("adresse1", alternate = ["address1"]) val address1: String?,
+            @SerializedName("adresse2", alternate = ["address2"]) val address2: String?,
+            @SerializedName("adresse3", alternate = ["address3"]) val address3: String?,
+            @SerializedName("adresse4", alternate = ["address4"]) val address4: String?,
+            @SerializedName("adresseRc", alternate = ["rcAddress"]) val isGroundFloor: Boolean?,
+            @SerializedName("appartement", alternate = ["apartment"]) val isFlat: Boolean?,
+            @SerializedName("ascenseur", alternate = ["elevator"]) val hasElevator: Boolean?,
+            @SerializedName("civilite", alternate = ["civility"]) val civility: String? = null,
+            @SerializedName("codePostal", alternate = ["zipCode"]) val zipCode: String,
             @SerializedName("consigneLivreur") val adviceForDeliveryMan: String?,
             @SerializedName("digicode") val digiCode: String?,
-            @SerializedName("id") val id: Int,
-            @SerializedName("libelle", alternate= ["addressLabel"]) val label: String,
+            @SerializedName("id",alternate = ["addressId"]) val id: Int?,
+            @SerializedName("libelle", alternate = ["addressLabel"]) val label: String? = "",
             @SerializedName("mob") val mobilePhoneNumber: String?,
-            @SerializedName("nom", alternate= ["lastName"]) val lastName: String,
-            @SerializedName("pays", alternate= ["country"]) val countryCode: String,
-            @SerializedName("prenom", alternate= ["firstName"]) val firstName: String,
-            @SerializedName("principale", alternate= ["isMainAddress"]) val isMainAddress: Boolean,
+            @SerializedName("nom", alternate = ["lastName"]) val lastName: String? = "",
+            @SerializedName("pays", alternate = ["country"]) val countryCode: String = "",
+            @SerializedName("prenom", alternate = ["firstName"]) val firstName: String? = "",
+            @SerializedName("principale", alternate = ["isMainAddress"]) val isMainAddress: Boolean? = false,
             @SerializedName("tel") val homePhoneNumber: String?,
-            @SerializedName("ville", alternate= ["city"]) val cityName: String
+            @SerializedName("ville", alternate = ["city"]) val cityName: String
     )
 
 }

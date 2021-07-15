@@ -247,7 +247,8 @@ fun setTextSize(textView: TextView, textSize: Int?, defaultTextSize: Int?){
     }
 }
 @BindingAdapter("textHtml")
-fun setTextHtml(textView: TextView, textHtml: String) {
+fun setTextHtml(textView: TextView, textHtml: String?) {
+    if (textHtml == null) return
     val spannable = textHtml.toHtmlSpanned() as Spannable
     for (urlSpan in spannable.getSpans(0, spannable.length, URLSpan::class.java)) {
         spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)

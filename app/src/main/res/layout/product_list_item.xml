@@ -181,7 +181,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/volume_textview_shape"
-			app:backgroundTintRes="@{model.textColorRes}"
             android:text="@{model.volume}"
 			app:textColorRes="@{model.textColorRes}"
 			bind:layout_constraintBottom_toBottomOf="@id/search_result_cell_image"
@@ -301,7 +300,7 @@
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_description"
             bind:layout_constraintTop_toBottomOf="@id/search_result_product_origin"
             tools:visibility="gone"
-			android:text="@{@string/solde_by(model.mkpSeller)}"
+			textHtml="@{@string/solde_by(model.mkpSeller)}"
 			/>
 
 
@@ -316,7 +315,7 @@
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_description"
             bind:layout_constraintTop_toBottomOf="@id/market_place_seller"
             tools:visibility="gone"
-			android:text="@{model.mkpDelivery}"
+            textHtml="@{model.mkpDelivery}"
 			/>
 
 

@@ -1,17 +1,20 @@
 package com.intermarche.moninter.domain.auth
 
 
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
 
 class ManageAuthUseCase(
         private val authRepository: AuthRepository,
         private val authStateManager: AuthStateRepository,
         private val syncAccountService: SyncAccountService,
-        private val cartSyncer: ShoppingCartSyncer
-) {
+        private val cartSyncer: ShoppingCartSyncer,
+        private val onlinePreferences: OnlinePreferences
+){
 
     companion object {
         const val AUTH_CLIENT_ID = "red-mobile"
@@ -32,7 +35,6 @@ class ManageAuthUseCase(
 
     fun loadDataOnConnect(): Completable {
         return syncAccountService.syncUserInfo()
-                .doOnComplete { cartSyncer.notifyChange() }
+            .doOnComplete { cartSyncer.notifyChange() }
     }
-
 }

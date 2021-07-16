@@ -35,7 +35,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     }
 
     private var loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
-    private val accountIdObservable = PublishSubject.create<Optional<String>>()
 
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
@@ -53,25 +52,18 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         synchronized(this) {
             preferencesStorage.save(AUTH_PROFILE_KEY, gson.toJson(authProfile))
         }
-        accountIdObservable.onNext(Optional(authProfile.accountId))
     }
 
     override fun removeAuthProfile() {
         synchronized(this) {
             preferencesStorage.remove(AUTH_PROFILE_KEY)
         }
-        accountIdObservable.onNext(empty())
     }
 
     override fun containsAuthProfile(): Boolean {
         synchronized(this) {
             return preferencesStorage.contains(AUTH_PROFILE_KEY)
         }
-    }
-
-    override fun observeAccountId(): Observable<Optional<String>> {
-        val startValue = getAuthProfile()?.accountId?.let { Optional(it) } ?: empty()
-        return accountIdObservable.startWith(Observable.just(startValue))
     }
 
     private val accountObservable = BehaviorSubject.create<Optional<Account>>()

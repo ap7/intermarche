@@ -7,7 +7,6 @@ import android.os.Bundle
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
@@ -92,17 +91,9 @@ class TagManager(private val tagLooper: TagLooper,
                                val optin = it.value?.optins?.smartConso ?: false
                                tagContext.userProperties[TagContext.USER_SES_OPTIN] = optin.toFormattedIntGa()
                                batchTagManager.sendSmartConsoOptin(optin)
+
                            }, {
                                Timber.e(it.toString())
-                           })
-        onlinePreferences.observeAccountId()
-                .distinctUntilChanged()
-                .subscribe({
-                               it.value?.let {
-                                   FirebaseCrashlytics.getInstance().setUserId(it)
-                               }
-                           }, {
-                               Timber.e("observeAccountId failed ${it}")
                            })
     }
 
@@ -1015,7 +1006,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun getScreenTAG(name: String): ScreenTAG? {
         val screenTAG = screenList.firstOrNull {
-            it.technicalName.trim() == name.trim() || it.name.trim() == name.trim()
+            it.technicalName.trim() == name.trim() || it.name.trim()==name.trim()
         }
         screenTAG?.let { tag ->
             val newParams: ArrayList<FieldJson> = ArrayList()

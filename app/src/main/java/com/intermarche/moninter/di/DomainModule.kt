@@ -589,8 +589,7 @@ class DomainModule {
                 authRepository,
                 authStateManager,
                 syncAccountService,
-                cartSyncer,
-                onlinePreferences
+                cartSyncer
         )
     }
 

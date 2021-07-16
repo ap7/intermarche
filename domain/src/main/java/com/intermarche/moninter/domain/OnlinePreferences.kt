@@ -14,6 +14,7 @@ interface OnlinePreferences {
     fun getAuthProfile(): AuthProfile?
     fun removeAuthProfile()
     fun containsAuthProfile(): Boolean
+    fun observeAccountId(): Observable<Optional<String>>
 
     fun saveAccount(account: Account)
     fun getAccount(): Account?

@@ -2,13 +2,10 @@ package com.intermarche.moninter.ui.utils.databinding
 
 import android.view.View
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Spinner
-import androidx.appcompat.widget.AppCompatSpinner
 import androidx.databinding.BindingAdapter
 import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
-import com.google.firebase.crashlytics.internal.report.model.Report
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
 import com.intermarche.moninter.ui.shared.views.OptionalSpinnerAdapter
 

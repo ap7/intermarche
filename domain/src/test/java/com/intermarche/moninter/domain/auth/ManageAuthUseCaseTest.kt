@@ -7,10 +7,7 @@ import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Completable
-import io.reactivex.Observable
-import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.Single
-import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,7 +29,7 @@ class ManageAuthUseCaseTest {
 
     @Before
     fun setup() {
-        useCase = ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, onlinePreferences)
+        useCase = ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer)
     }
 
     @Test

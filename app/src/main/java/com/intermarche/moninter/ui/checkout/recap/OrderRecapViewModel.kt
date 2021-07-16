@@ -245,7 +245,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
             adsFactory.loadBanner(LUCKY_CART_GAME, Bundle().apply {
                 putString(AdsFactory.LUCKY_GAME_ORDER_ID, it)
             })
-                    .delaySubscription<Banner>(500, MILLISECONDS)
+                    .delaySubscription(500, MILLISECONDS)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Single.error(Throwable())

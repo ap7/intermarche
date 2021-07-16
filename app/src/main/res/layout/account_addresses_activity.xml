@@ -12,7 +12,7 @@
 
         <variable
             name="decorations"
-            type="java.util.List"/>
+            type="java.util.List&lt;androidx.recyclerview.widget.RecyclerView.ItemDecoration&gt;"/>
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout

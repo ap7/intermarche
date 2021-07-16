@@ -176,7 +176,7 @@
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:layout_margin="@dimen/value_16dp"
-					android:alpha="@{model.getAvailableQuestionsAlpha}"
+					android:alpha="@{model.availableQuestionsAlpha}"
 					android:fontFamily="@font/opensans_bold"
 					android:onClick="@{() -> model.onValidateClick()}"
 					android:text="@{model.availableQuestionsButton}"

@@ -144,7 +144,7 @@ fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
         nextSlotDate = currentDate.plusDays(diffDays)
     }
 
-    nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }?.let {
+    nextOpeningDay?.slots?.minByOrNull { it.from.toSecondOfDay() }?.let {
         nextTimeSlotResult = it
     }
 
@@ -163,7 +163,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
 
     //check if it's an opening day.
     val openingDayToday = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
-    val timeSlotToday = openingDayToday?.slots?.filter { it.from.isAfter(currentTime.toLocalTime()) }?.minBy { it.from.toSecondOfDay() }
+    val timeSlotToday = openingDayToday?.slots?.filter { it.from.isAfter(currentTime.toLocalTime()) }?.minByOrNull { it.from.toSecondOfDay() }
 
     if (openingDayToday != null && timeSlotToday != null) {
         // CASE 1 -> before opening
@@ -205,7 +205,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
             if (opening.isBefore(nextSlotDate)) {
                 val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
                 wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
-                nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
+                nextOpeningDay.slots.minByOrNull { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
             }
         }
     }

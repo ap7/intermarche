@@ -60,7 +60,7 @@ class CheckoutAddressesUseCase(
                 }
     }
 
-    fun loadShippingAddress(): Single<UserAddress?> {
+    fun loadShippingAddress(): Single<UserAddress> {
         return if (pickedShippingAddress != null) {
             Single.just(pickedShippingAddress)
         } else {

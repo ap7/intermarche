@@ -55,6 +55,8 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.Maybe
 import io.reactivex.Single
+import io.reactivex.SingleObserver
+import io.reactivex.SingleSource
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -326,22 +328,19 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     private fun asyncFetchStoreDetails(storeId: String) {
-        compositeDisposable += Maybe.create<Store> { emitter ->
-            userProfile.getLoyaltyStore()?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
-        }.switchIfEmpty { observer ->
-            storeRepository.getStoreDetails(storeId)
-                    .subscribe({ observer.onSuccess(it) },
-                               { observer.onError(it) })
-        }
-                .subscribeOn(ItmSchedulers.computation())
-                .doOnError(Timber::w)
-                .onErrorComplete()
-                .subscribe({ store ->
-                               storeSummary.set(LoyaltyStoreSummaryViewModel(store) { actionGotoStoreSummary.pushEvent(store) })
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.getLoyaltyStore()")
-                           })
+        compositeDisposable += (userProfile.getLoyaltyStore()?.let {
+                Single.just(it)
+            } ?: run {
+                storeRepository.getStoreDetails(storeId)
+            })
+            .subscribeOn(ItmSchedulers.computation())
+            .doOnError(Timber::w)
+            .subscribe({ store ->
+                storeSummary.set(LoyaltyStoreSummaryViewModel(store) { actionGotoStoreSummary.pushEvent(store) })
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.getLoyaltyStore()")
+            })
     }
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(

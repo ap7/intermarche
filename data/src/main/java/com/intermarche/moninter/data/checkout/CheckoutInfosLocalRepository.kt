@@ -10,10 +10,10 @@ import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.Deliveries, private val shoppingCartSummary: ShoppingCartSummary) : CheckoutInfosRepository {
-    private val data = BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
+    private val data: BehaviorSubject<CheckoutData> = BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
 
     override val checkoutDataObservable: Observable<CheckoutData> = data
-    override val checkoutData: CheckoutData get() = data.value
+    override val checkoutData: CheckoutData get() = data.value!!
 
     override fun updateData(data: CheckoutData) {
         this.data.onNext(data)
@@ -32,6 +32,6 @@ class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.
 
 
     override fun reset() {
-        data.onNext(CheckoutData(data.value.deliveries, data.value.shoppingCartSummary))
+        data.onNext(CheckoutData(checkoutData.deliveries, checkoutData.shoppingCartSummary))
     }
 }

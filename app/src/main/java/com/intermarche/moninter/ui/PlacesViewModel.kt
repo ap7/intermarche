@@ -114,7 +114,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 }
     }
 
-    fun getFullAddressByLatLon(scheduler: Scheduler = ItmSchedulers.io()): Observable<android.location.Address?> {
+    fun getFullAddressByLatLon(scheduler: Scheduler = ItmSchedulers.io()): Observable<android.location.Address> {
         return observePlaceSearchResult(scheduler)
                 .flatMap {
                     placeSearch.getFullAddress(latLon = it.latLon)

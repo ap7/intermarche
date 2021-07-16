@@ -93,7 +93,7 @@ class CheckoutShippingAddressViewModel(
     /**
      * When user presses button to change address
      */
-    fun onEditShippingAddress() = listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value.value) }
+    fun onEditShippingAddress() = listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value?.value) }
 
     /* *********************************************
      * Internal

@@ -77,7 +77,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     override fun getAccount(): Account? {
         if (accountObservable.hasValue()) {
-            return accountObservable.value.value
+            return accountObservable.value?.value
         }
         synchronized(this) {
             return try {

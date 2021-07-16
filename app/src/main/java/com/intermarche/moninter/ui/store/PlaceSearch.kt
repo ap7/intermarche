@@ -97,14 +97,14 @@ interface PlaceSearch {
 
     }
 
-    fun getFullAddress(latLon: LatLon?): Observable<android.location.Address?>
+    fun getFullAddress(latLon: LatLon?): Observable<android.location.Address>
 }
 
 class GooglePlaceSearch(private val token: AutocompleteSessionToken = AutocompleteSessionToken.newInstance(),
                         private val geocoder: Geocoder,
                         private val client: PlacesClient) : PlaceSearch {
 
-    override fun getFullAddress(latLon: LatLon?): Observable<Address?> =
+    override fun getFullAddress(latLon: LatLon?): Observable<Address> =
             Observable.fromCallable {
                 geocoder.getFromLocation(latLon?.latitude ?: 0.0, latLon?.longitude
                         ?: 0.0, 1).first()

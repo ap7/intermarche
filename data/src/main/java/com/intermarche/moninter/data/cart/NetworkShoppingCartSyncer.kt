@@ -170,7 +170,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
      * *********************************************/
 
     // Use a Single<Unit> because RX does not support switchMapCompletable()
-    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value)
+    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value?: false)
             .map { Unit }
             .onErrorReturn {
                 Unit

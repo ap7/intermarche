@@ -115,7 +115,7 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
 
     fun getAvailableQuestions(context: Context): String = context.resources.getQuantityString(R.plurals.score_filter_button_questions_filtered, getAvailableQuestions(), getAvailableQuestions())
 
-    fun getAvailableQuestionsAlpha() = if (getAvailableQuestions() == 0) 0.5f else 1f
+    private fun getAvailableQuestionsAlpha() = if (getAvailableQuestions() == 0) 0.5f else 1f
 
     private fun getAvailableQuestions() = smartConsoPreferencesQuestionnaire.getAvailableQuestions(actualFilters).size
 

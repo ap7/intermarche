@@ -397,7 +397,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
         emitter.onSuccess(GalleriesActivity.createIntent(activity, isFromUniverses = false))
     }
 
-    private fun getUniverseById(universeId: Int): Single<ProductCategory?> {
+    private fun getUniverseById(universeId: Int): Single<ProductCategory> {
         return productCategoryRepository.observeUniverses()
                 .flatMap {
                     return@flatMap Observable.fromIterable(it)

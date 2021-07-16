@@ -45,7 +45,7 @@ class GetDeliveriesUseCase(
     private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries {
         val deliveryMethods = deliveries.itmDeliveryMethods
         deliveryMethods?.let { itmDeliveryMethods ->
-            val minAmount = itmDeliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+            val minAmount = itmDeliveryMethods.deliveryMethods.values.minByOrNull { it.minAmount }?.minAmount
                     ?: throw NoDeliveryOptionsException()
             if (minAmount > shoppingCart.totalPriceItm) {
                 throw MinimumOrderAmountNotReachedException(minAmount)

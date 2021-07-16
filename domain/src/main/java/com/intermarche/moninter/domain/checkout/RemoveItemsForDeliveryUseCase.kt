@@ -37,8 +37,8 @@ class RemoveItemsForDeliveryUseCase(
     fun getBenefitExpirationDate(): ZonedDateTime? {
         return shoppingCart.getItems().mapNotNull { item ->
             item.product.benefits.filter { it is LoyaltyCardBenefit }
-                    .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.min()
-        }.min()//TODO Test unitaire CF PR 694
+                    .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.minOrNull()
+        }.minOrNull()//TODO Test unitaire CF PR 694
     }
 
 }

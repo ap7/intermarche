@@ -212,7 +212,7 @@
 				android:layout_width="@dimen/value_0dp"
 				android:layout_height="wrap_content"
 				android:layout_marginHorizontal="@dimen/value_20dp"
-				android:layout_marginTop="@dimen/value_32dp"
+				android:layout_marginTop="@dimen/value_4dp"
 				android:fontFamily="@font/opensans_regular"
 				android:paddingBottom="@dimen/value_32dp"
 				android:text="@string/conso_mieux_reports_detail_2"

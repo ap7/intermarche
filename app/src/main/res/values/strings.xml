@@ -2253,39 +2253,39 @@
 
     <string name="conso_mieux_reports_tab_france_subtext">%1$s %% de vos produits avec score Innit sont français.</string>
 
-    <string name="conso_mieux_reports_tab_france_dialog_title">MES PRODUITS FRANCAIS​</string>
-    <string name="conso_mieux_reports_tab_france_dialog_1_title">Qu’est-ce qu’un produit français ?​</string>
+    <string name="conso_mieux_reports_tab_france_dialog_title">MES PRODUITS FRANCAIS</string>
+    <string name="conso_mieux_reports_tab_france_dialog_1_title">Qu’est-ce qu’un produit français ?</string>
     <string name="conso_mieux_reports_tab_france_dialog_1_message">Il s’agit d’un produit dont les ingrédients proviennent de France, ou qui a été préparé en France (collecté, fabriqué, transformé, conditionné, etc.).​</string>
     <string name="conso_mieux_reports_tab_france_dialog_2_message">Retrouvez ici vos produits alimentaires français achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.​</string>
 
     <string name="conso_mieux_reports_tab_bio_dialog_title">MES PRODUITS BIO</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_1_title">Qu’est-ce qu’un produit bio ?​</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_1_message">Il s’agit d’un produit portant l’un des deux labels bio : AB (en France) et Bio (en Europe).​\n\nCes labels certifient des aliments dont la production vise à mieux respecter l\'environnement, le bien-être animal et la biodiversité.​</string>
+    <string name="conso_mieux_reports_tab_bio_dialog_1_title">Qu’est-ce qu’un produit bio ?</string>
+    <string name="conso_mieux_reports_tab_bio_dialog_1_message">Il s’agit d’un produit portant l’un des deux labels bio : AB (en France) et Bio (en Europe).\nCes labels certifient des aliments dont la production vise à mieux respecter l\'environnement, le bien-être animal et la biodiversité.​</string>
     <string name="conso_mieux_reports_tab_bio_dialog_2_message">Retrouvez ici vos produits alimentaires bio achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.​</string>
 
-    <string name="conso_mieux_reports_tab_additives_dialog_title">MES PRODUITS SANS ADDITIFS​</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_1_title">Qu’est-ce qu’un produit sans additifs ?​</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_1_message">Il s’agit d’un produit pour lequel aucun additif n’a été reconnu dans la liste d’ingrédients.​</string>
+    <string name="conso_mieux_reports_tab_additives_dialog_title">MES PRODUITS SANS ADDITIFS</string>
+    <string name="conso_mieux_reports_tab_additives_dialog_1_title">Qu’est-ce qu’un produit sans additifs ?</string>
+    <string name="conso_mieux_reports_tab_additives_dialog_1_message">Il s’agit d’un produit pour lequel aucun additif n’a été reconnu dans la liste d’ingrédients.</string>
     <string name="conso_mieux_reports_tab_additives_dialog_2_message">Retrouvez ici vos produits alimentaires sans additifs achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.​</string>
 
     <string name="conso_mieux_reports_tab_environment_dialog_title">MES PRODUITS REDUISANT L’IMPACT SUR L’ENVIRONNEMENT</string>
-    <string name="conso_mieux_reports_tab_environment_dialog_1_title">​Qu’est-ce qu’un produit réduisant l’impact sur l’environnement ?</string>
+    <string name="conso_mieux_reports_tab_environment_dialog_1_title">Qu’est-ce qu’un produit réduisant l’impact sur l’environnement ?</string>
     <string name="conso_mieux_reports_tab_environment_dialog_1_message">Il s’agit d’un produit portant au moins un label valorisant les modes de production vertueux, ou le recyclage des emballages.</string>
     <string name="conso_mieux_reports_tab_environment_dialog_2_message">Retrouvez ici vos produits alimentaires avec un impact environnemental réduit, achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.</string>
 
     <string name="conso_mieux_reports_tab_animal_dialog_title">MES PRODUITS RESPECTUEUX DU BIEN-ETRE ANIMAL</string>
-    <string name="conso_mieux_reports_tab_animal_dialog_1_title">​Qu’est-ce qu’un produit respectueux du bien-être animal ?</string>
+    <string name="conso_mieux_reports_tab_animal_dialog_1_title">Qu’est-ce qu’un produit respectueux du bien-être animal ?</string>
     <string name="conso_mieux_reports_tab_animal_dialog_1_message">Il s’agit d’un produit portant au moins un label garantissant des pratiques d’élevage respectueuses des animaux (plein air, pâturage). </string>
     <string name="conso_mieux_reports_tab_animal_dialog_2_message">Retrouvez ici vos produits alimentaires respectueux du bien-être animal achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.</string>
 
     <string name="conso_mieux_reports_tab_fair_trade_dialog_title">MES PRODUITS ISSUS DU COMMERCE EQUITABLE</string>
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_1_title">​Qu’est-ce qu’un produit issu du commerce équitable ?</string>
+    <string name="conso_mieux_reports_tab_fair_trade_dialog_1_title">Qu’est-ce qu’un produit issu du commerce équitable ?</string>
     <string name="conso_mieux_reports_tab_fair_trade_dialog_1_message">Il s’agit d’un produit portant au moins un label garantissant le respect des droits fondamentaux des travailleurs et producteurs, et leur rémunération adéquate, en France et à l’étranger.</string>
     <string name="conso_mieux_reports_tab_fair_trade_dialog_2_message">Retrouvez ici vos produits issus du commerce équitable achetés en ligne ou en magasin avec votre carte de fidélité, hormis certains rayons comme nos fruits et légumes en vrac, produits à la coupe, etc.</string>
 
     <string name="conso_mieux_reports_tab_bio_subtext">%1$s %% de vos produits avec score Innit sont bio.</string>
     <string name="conso_mieux_reports_tab_environment_subtext">%1$s %% de vos produits avec score Innit ont un impact réduit sur l’environnement.</string>
-    <string name="conso_mieux_reports_tab_animal_subtext">%1$s %% de vos produits avec score Innit sont respectueux du bien-être animal.​</string>
+    <string name="conso_mieux_reports_tab_animal_subtext">%1$s %% de vos produits avec score Innit sont respectueux du bien-être animal.</string>
     <string name="conso_mieux_reports_tab_fair_trade_subtext">%1$s %% de vos produits avec score Innit sont issus du commerce équitable.</string>
     <string name="conso_mieux_reports_tab_additives_subtext">%1$s %% de vos produits avec score Innit sont sans additifs.</string>
     <string name="conso_mieux_reports_detail_2">Pour information, vos fruits et légumes en vrac ne sont pas comptés ici !</string>

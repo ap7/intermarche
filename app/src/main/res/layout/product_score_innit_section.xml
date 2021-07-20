@@ -461,7 +461,7 @@
 			android:background="@color/green_custom_innit"
 			android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
 			android:paddingHorizontal="@dimen/value_32dp"
-			android:text="@string/conso_mieux_reports_questionnaire_fill_cta_standard"
+			android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
 			app:eventLabel="@string/interaction_score_innit_perso_score_product_detail"
 			app:eventName="@string/interaction_more_info_innit"
 			app:layout_constraintLeft_toLeftOf="parent"

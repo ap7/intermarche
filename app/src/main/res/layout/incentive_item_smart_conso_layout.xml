@@ -8,7 +8,6 @@
 		xmlns:app="http://schemas.android.com/apk/res-auto"
 		android:layout_width="@dimen/alternative_product_width"
 		android:layout_height="@dimen/alternative_product_height"
-        android:onClick="@{()->model.onIncentiveButtonClick()}"
         android:foreground="?selectableItemBackground"
 		app:cardCornerRadius="4dp"
 		app:cardElevation="@dimen/value_0dp"
@@ -16,9 +15,12 @@
 		app:strokeColor="@color/stroke_score_color"
 		app:strokeWidth="@dimen/value_1dp">
 
-		<androidx.constraintlayout.widget.ConstraintLayout
+		<com.intermarche.moninter.ui.widget.GATagConstraintLayout
 			android:layout_width="match_parent"
-			android:layout_height="match_parent">
+			android:layout_height="match_parent"
+			android:onClick="@{()->model.onIncentiveButtonClick()}"
+			app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
+			app:eventName="@string/interaction_more_info_innit">
 
 			<ImageView
 				android:layout_width="@dimen/value_0dp"
@@ -31,15 +33,17 @@
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toTopOf="parent" />
 
-			<Button
+			<com.intermarche.moninter.ui.widget.GATagButtonView
 				android:id="@+id/cta"
 				style="@style/AppTheme.Button"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
 				android:layout_marginBottom="@dimen/value_16dp"
-				android:text="@string/score_additives_know_more"
 				android:onClick="@{()->model.onIncentiveButtonClick()}"
+				android:text="@string/score_additives_know_more"
 				android:theme="@style/AppTheme.SmartConso"
+				app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
+				app:eventName="@string/interaction_more_info_innit"
 				app:layout_constraintBottom_toBottomOf="parent"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent" />
@@ -60,7 +64,7 @@
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toTopOf="parent" />
-		</androidx.constraintlayout.widget.ConstraintLayout>
+		</com.intermarche.moninter.ui.widget.GATagConstraintLayout>
 
 	</com.google.android.material.card.MaterialCardView>
 

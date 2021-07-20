@@ -29,6 +29,7 @@ import com.intermarche.moninter.databinding.BottomViewUnavailableBinding
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
@@ -326,10 +327,14 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
             }
         })
+        viewModel.goMobileLandingInnit.observe(viewLifecycleOwner, Observer { eventLabel ->
+            (activity as? BaseActivity)?.let {
+                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
+            }
+        })
         viewModel.goToSmartConsoPreferencesObservable.observe(viewLifecycleOwner, Observer { eventLabel ->
             (activity as? BaseActivity)?.let {
-                tagManager.tagEvent(it, appellant = getString(R.string.interaction_more_info_innit), eventLabel = getString(eventLabel), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
+                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}${SMART_CONSO_RECAP_PATH}"))
             }
         })
 

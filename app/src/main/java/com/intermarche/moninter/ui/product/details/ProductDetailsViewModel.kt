@@ -251,6 +251,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val goMobileLandingInnit: MutableLiveData<Int> = MutableLiveData()
     val goToSmartConsoPreferencesObservable: MutableLiveData<Int> = MutableLiveData()
     val scrollToAlternativesObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goToAdditivesExplanationObservable: MutableLiveData<ProductScoreInnit> = MutableLiveData()
@@ -552,7 +553,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                              dynamicPositionsRepository = dynamicPositionsRepository,
                                              onIncentiveBlockSmartConsoClicked = {
                                                  sendAlternativeProductInteraction()
-                                                 goToSmartConsoPreferencesObservable.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
+                                                 goMobileLandingInnit.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
                                              },
                                              productListener = object : ProductRegularListener {
                                                  override fun onAddToFavouriteListClick(product: Product) {

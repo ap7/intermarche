@@ -14,6 +14,7 @@ import com.intermarche.moninter.system.DATA_PATH
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.utils.goTo
@@ -119,6 +120,11 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
     }
 
     override fun onBackPressed() {
-        goTo(HomeActivity.createIntent(this))
+        if (isTaskRoot) {
+            goTo(HomeActivity.createIntent(this))
+            finish()
+        } else {
+            super.onBackPressed()
+        }
     }
 }

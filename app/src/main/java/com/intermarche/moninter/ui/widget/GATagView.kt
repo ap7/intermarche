@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.widget
 import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
+import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.View.OnClickListener
 import android.widget.ImageButton
@@ -162,7 +163,12 @@ open class GaClickListener() : View.OnClickListener {
             val eventName = eventParams?.second
             if (eventLabel != null && eventName != null) {
                 if (!::tagManager.isInitialized) {
-                    val context = v.context
+
+                    // When a view has the android:theme attribute, it doesn't use its activity's context directly.
+                    // Instead, the android framework will "wrap" the activity's context in a ContextThemeWrapper in order to modify the view's theme.
+                    // To access the activity from this wrapper, you'll have to "unwrap" it using baseContext
+
+                    val context = if (v.context !is Activity && v.context is ContextThemeWrapper) (v.context as ContextThemeWrapper).baseContext else v.context
                     if (context is Activity) {
                         context.injector.appComponent().inject(this)
                     }

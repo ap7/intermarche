@@ -49,7 +49,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     //================================================
     // Exposed data
     //================================================
-    var isAvailable = cellModel.product.productInfoUnavailableType == null
+    var isAvailable = cellModel.product.productInfoUnavailableType == null && !grayImage
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
@@ -62,7 +62,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin
     val pricePerUnit: CharSequence? = cellModel.pricePerUnit
-    val priceColor = if (cellModel.benefit == null) R.color.text_black else R.color.intermarche_basket_red
+    val priceColor = if (cellModel.benefit == null) R.color.black else R.color.intermarche_basket_red
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit))
@@ -91,7 +91,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val readOnlyQuantityVisible = readOnly && isAvailable
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
-    val textColorRes = if (isAvailable) R.color.text_black else R.color.text_light
+    val textColorRes = if (isAvailable) R.color.black else R.color.text_light_shade
 
 
     init {

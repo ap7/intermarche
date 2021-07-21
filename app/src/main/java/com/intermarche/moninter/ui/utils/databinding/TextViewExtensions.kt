@@ -186,7 +186,9 @@ private fun getBitmap(context: Context, drawable: Drawable, desireWidth: Int? = 
 
 @BindingAdapter("textColorRes")
 fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
-    view.setTextColor(ContextCompat.getColor(view.context, colorRes))
+    if (colorRes != 0) {
+        view.setTextColor(ContextCompat.getColor(view.context, colorRes))
+    }
 }
 
 // TODO everything that manages flags should be added to this adapter

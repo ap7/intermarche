@@ -36,11 +36,13 @@ val Product.decorateLabel: CharSequence
     get() = decorateLabel(label, brand)
 
 internal fun decorateLabel(label: String, brand: String?): CharSequence {
-    return brand?.let {
-        "$it - $label".toSpannable().apply {
-            setSpan(StyleSpan(Typeface.BOLD), 0, it.length + 2, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+    return if (brand.isNullOrBlank()) {
+        label
+    } else {
+        "$brand - $label".toSpannable().apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, brand.length + 2, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         }
-    } ?: label
+    }
 }
 
 fun Product.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency = defaultCurrency): Spannable {

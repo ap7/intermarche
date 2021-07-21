@@ -140,7 +140,9 @@ fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableR
 @BindingAdapter("backgroundTintRes")
 fun setBackgroundTint(view: View, colorRes: Int?) {
     colorRes?.let {
-        view.backgroundTintList = ContextCompat.getColorStateList(view.context, colorRes)
+        if (it != 0) {
+            view.backgroundTintList = ContextCompat.getColorStateList(view.context, colorRes)
+        }
     }
 }
 

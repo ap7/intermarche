@@ -83,8 +83,10 @@ open class ProductQuickViewViewModel(
         tagContext: TagContext,
         private val resources: AndroidResources,
         val productDetails: ProductDetails) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+    val priceVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
+    val isFromZoom: Boolean = productDetails.isFromZoom
 
-    val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
+
     val productQuickViewVisibility: ObservableBoolean = ObservableBoolean(true)
     private val compositeSubscription = CompositeDisposable()
 
@@ -93,15 +95,15 @@ open class ProductQuickViewViewModel(
     val alphaProductDetails: ObservableFloat = ObservableFloat(0F).apply {
 
     }
-    val mentionProspectusVisibility = (productDetails.product.addToCartRules?.addToCart == false)
-    val addToCartVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.product.idProduit.isBlank()) {
+    private val mentionProspectusVisibility = (productDetails.product.addToCartRules?.addToCart == false)
+    private val addToCartVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.product.idProduit.isBlank()) {
         false
     } else {
         productDetails.product.addToCartRules?.addToCart ?: true
     })
-    val isFromZoom: Boolean = productDetails.isFromZoom
 
-    val priceVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
+    val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
+
 
     init {
         alphaProductDetails.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {

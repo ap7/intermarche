@@ -149,6 +149,7 @@
         <item name="colorAccent">@color/smart_conso_accent_color</item>
         <item name="colorButtonNormal">@color/smart_conso_accent_color</item>
         <item name="android:colorButtonNormal">@color/smart_conso_accent_color</item>
+		<item name="android:windowAnimationStyle">@style/AppTheme.Animation.Fade</item>
     </style>
 
     <!-- Home -->

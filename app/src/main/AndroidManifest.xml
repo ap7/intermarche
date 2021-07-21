@@ -368,13 +368,15 @@
             android:theme="@style/AppTheme.SmartConso" />
         <activity android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
             android:label="@string/conso_mieux_saved"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.pdmGenerator.PDMGeneratorActivity"
             android:label="@string/generate_pdm_title"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
             android:label="@string/conso_mieux_spendable"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.account.consomieux.BilanConsoReportsActivity"
             android:label="@string/conso_mieux_products"
             android:screenOrientation="portrait"

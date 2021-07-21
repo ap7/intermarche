@@ -7,7 +7,6 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
@@ -20,7 +19,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
-import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -158,7 +157,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
     private fun replaceProduct(shoppingCartItem: Item) {
         tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_replace_product), eventLabel = shoppingCartItem.product.idProduit)
-        goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
+        goTo(RecommendationActivity.createIntent(this, shoppingCartItem.product, isReplaceScope = true), REPLACE_REQUEST_CODE)
     }
 
     private fun onDeleteProduct(shoppingCartItem: Item) {

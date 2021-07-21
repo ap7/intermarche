@@ -47,30 +47,27 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <FrameLayout android:id="@+id/cart_buttons_container"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/value_8dp"
-                bind:layout_constraintBottom_toBottomOf="parent"
-                bind:layout_constraintEnd_toEndOf="parent"
-                bind:layout_constraintTop_toBottomOf="@id/pictos"
-                bind:layout_constraintVertical_bias="1"
-                visible="@{model.addToCartVisibility &amp;&amp; model.productInfoUnavailableType==null}"
-                tools:visibility="visible">
-
-                <TextView style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
-                    visible="@{model.readOnlyQuantityVisible}"
-                    android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
-                    android:layout_height="@dimen/value_40dp"
-                    android:text="@{model.quantityLabel}"
-                    android:visibility="gone"
-                    bind:layout_constraintEnd_toEndOf="@+id/search_result_cell_cart_button"
-                    tools:text="10"
-                    tools:visibility="gone" />
+        <FrameLayout android:id="@+id/cart_buttons_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            bind:layout_constraintBottom_toBottomOf="parent"
+            bind:layout_constraintEnd_toEndOf="parent"
+            bind:layout_constraintTop_toBottomOf="@id/pictos"
+            bind:layout_constraintVertical_bias="1"
+            visible="@{model.addToCartVisibility}"
+            tools:visibility="visible">
+            <TextView style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
+                visible="@{model.readOnlyQuantityVisible}"
+                android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
+                android:layout_height="@dimen/value_40dp"
+                android:text="@{model.quantityLabel}"
+                tools:text="10"
+                tools:visibility="visible" />
 
                 <Button android:id="@+id/search_result_cell_quantity"
                     style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-                    visible="@{model.isProductInCart &amp;&amp;!model.isEditMode  &amp;&amp; !model.readOnly}"
+                    visible="@{model.isProductInCart &amp;&amp;!model.isEditMode &amp;&amp; !model.readOnly &amp;&amp; model.productInfoUnavailableType==null}"
                     whenNotVisible='@{"gone"}'
                     android:layout_width="44dp"
                     android:layout_height="40dp"
@@ -90,7 +87,7 @@
                     tools:visibility="gone" />
 
                 <ImageButton android:id="@+id/search_result_cell_cart_button"
-                    visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
+                    visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly &amp;&amp; model.productInfoUnavailableType==null}"
                     whenNotVisible='@{"gone"}'
                     android:layout_width="44dp"
                     android:layout_height="40dp"
@@ -100,7 +97,7 @@
                     android:onClick="@{model::onShoppingCartClick}"
                     app:drawableRes="@{model.addToCartIconRes}"
                     app:transitionName="@{@string/shared_elt_cart_button}"
-                    tools:visibility="visible" />
+                    tools:visibility="gone" />
 
             </FrameLayout>
 
@@ -183,12 +180,8 @@
             <TextView android:id="@+id/search_result_cell_unavailable_text"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/search_product_unavailable"
-                android:paddingTop="@dimen/value_4dp"
-                android:paddingBottom="@dimen/value_4dp"
-                visible="@{model.productInfoUnavailableType!=null}"
-                android:textAlignment="center"
-                android:background="@color/white_unavailable"
+                style="@style/unavailable_text_style"
+            visible="@{model.productInfoUnavailableType!=null}"
                 app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
                 app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
                 bind:layout_constraintEnd_toEndOf="@id/search_result_cell_image"

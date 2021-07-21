@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -195,7 +196,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
                 data?.let {
-                    val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
+                    val newProduct = it.getParcelableExtra<Product>(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT)
                     shoppingCartView.scrollToProduct(newProduct.idProduit)
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,
@@ -402,7 +403,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     internal fun replaceProduct(shoppingCartItem: Item) {
-        goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
+        goTo(RecommendationActivity.createIntent(this, shoppingCartItem.product, true), REPLACE_REQUEST_CODE)
     }
 
 /* ******************* */

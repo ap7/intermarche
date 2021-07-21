@@ -200,7 +200,7 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
-import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactory
+import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
@@ -1170,7 +1170,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideRecommendationListViewModelFactory(recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) = RecommendationListViewModelFactory(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext)
+    fun provideRecommendationListViewModelFactory(recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) = RecommendationListViewModelFactoryBuilder(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext)
 
     @Provides
     @Singleton

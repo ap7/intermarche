@@ -7,6 +7,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -19,31 +20,31 @@ class RecommendationMainViewModelFactoryBuilder(
         private val tagContext: TagContext,
         private val androidResources: AndroidResources) {
 
-    fun build(product: Product?): ViewModelProvider.Factory {
+    fun build(product: Product?, isReplaceScope: Boolean): ViewModelProvider.Factory {
         return object : ViewModelProvider.Factory {
             override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-                return RecommendationMainViewModel(product, shoppingCart, userSession, tagContext, androidResources) as T
+                return RecommendationMainViewModel(product, shoppingCart, userSession, tagContext, androidResources, isReplaceScope) as T
             }
         }
     }
 }
 
 
-
 class RecommendationMainViewModel(
-        private val product: Product?,
+        product: Product?,
         override val shoppingCart: ShoppingCart,
         override val userSession: UserSession,
         override val tagContext: TagContext,
-        private val androidResources: AndroidResources) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+        private val androidResources: AndroidResources,
+        val isReplaceScope: Boolean) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
     val productId = product?.idProduit
     val toReplaceItemViewModel = product?.let {
         ProductItemViewModel(
-                it.toCellModel(item = null, locale = Locale.getDefault(), resources = androidResources),
+                it.toCellModel(item = shoppingCart.get(it.getIdProduct()), locale = Locale.getDefault(), resources = androidResources),
                 expandedViews = mutableSetOf(),
                 resources = androidResources,
                 listener = null,
                 isUserConnected = userSession.isSignedIn(),
-                readOnly = true)
+                readOnly = isReplaceScope)
     }
 }

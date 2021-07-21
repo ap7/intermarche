@@ -1040,5 +1040,20 @@
 		<item name="cornerSizeBottomRight">0dp</item>
 		<item name="cornerSizeBottomLeft">0dp</item>
 	</style>
-	
+
+    <style name="ReplaceButton" parent="AppTheme.Button">
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_marginStart">@dimen/value_16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:text">@string/shopping_cart_list_unavailable_replace</item>
+    </style>
+
+    <style name="unavailable_text_style">
+        <item name="android:paddingTop">@dimen/value_4dp</item>
+        <item name="android:paddingBottom">@dimen/value_4dp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:background">@color/white_unavailable</item>
+        <item name="android:text">@string/search_product_unavailable</item>
+    </style>
+
 </resources>

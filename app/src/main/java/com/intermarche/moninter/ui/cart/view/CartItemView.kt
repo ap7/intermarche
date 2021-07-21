@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -45,7 +46,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val quantityReadOnlyView = view.findViewById<TextView>(R.id.cart_item_quantity_unavailable)
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
-    private val replaceView = view.findViewById<GATagButtonView>(R.id.cart_item_unavailable_replace)
+    private val replaceView = view.findViewById<Button>(R.id.cart_item_unavailable_replace)
     private val importantPictoContainer = view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
     private val importantPictoForAnimations = view.findViewById<ImageView>(R.id.product_important_picto_icon_animations)
     private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)
@@ -82,14 +83,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 wording = volume
                 if (volume == null) go() else show()
             }
-            imageView.apply {
-                imageUrl.let {
-                    if (isAvailable)
-                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
-                    else
-                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
-                }
-            }
+            imageView.loadUrl(imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
             productOriginView.apply {
                 productOrigin?.let {
                     wording = it

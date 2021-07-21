@@ -37,14 +37,18 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.Locale
 
-class RecommendationListViewModelFactory(private val recommendationUseCase: RecommendationUseCase, private val shoppingCart: ShoppingCart, private val androidResources: AndroidResources, private val userSession: UserSession, private val tagContext: TagContext) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return RecommendationListViewModel(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext) as T
-    }
 
+class RecommendationListViewModelFactoryBuilder(private val recommendationUseCase: RecommendationUseCase, private val shoppingCart: ShoppingCart, private val androidResources: AndroidResources, private val userSession: UserSession, private val tagContext: TagContext) {
+    fun build(isReplaceScope: Boolean = false): Factory {
+        return object : Factory {
+            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+                return RecommendationListViewModel(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext, isReplaceScope) as T
+            }
+        }
+    }
 }
 
-class RecommendationListViewModel(private val recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, private val androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+class RecommendationListViewModel(private val recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, private val androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext, val isReplaceScope: Boolean = false) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
     var viewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     lateinit var productsList: List<Product>
     val loading: ObservableBoolean = ObservableBoolean(false)
@@ -81,10 +85,11 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
         }
         viewModels.addAll(productsList.map {
             ProductItemViewModel(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
-                                  expandedViews = mutableSetOf(),
-                                  resources = androidResources,
-                                  listener = this,
-                                  isUserConnected = userSession.isSignedIn())
+                                 expandedViews = mutableSetOf(),
+                                 resources = androidResources,
+                                 listener = this,
+                                 isUserConnected = userSession.isSignedIn(),
+                                 isProductReplace = isReplaceScope)
         })
     }
 

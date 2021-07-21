@@ -45,7 +45,7 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
-abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutRes val layoutId: Int) : BaseFragment(), ProductListViewManager.Callbacks {
+abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutRes val layoutId: Int, val isReplace: Boolean = false) : BaseFragment(), ProductListViewManager.Callbacks {
 
     abstract var viewModelFactory: T
     val viewModel by lazy {
@@ -99,19 +99,16 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                                         filterEnabled = true,
                                                         sortOrderEnabled = true,
                                                         headerEnabled = true,
+                                                        isProductReplace = isReplace,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext,
                                                         tagManager = tagManager)
-
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
         viewModel.alertUserToConnect.observe(viewLifecycleOwner, Observer {
             if (it == true) {
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
             }
         })
+
     }
 
     private fun setupBanner() {
@@ -247,8 +244,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
-        delegate?.onShowDetails(productItemViewModel, view, stoFormat)
+    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+        delegate?.onShowDetails(productItemViewModel, productCellLayout, stoFormat)
     }
 
     /* ***************** */
@@ -278,7 +275,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product, offerId: String?,stoFormat: StoFormat?)
+        fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
         fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?)

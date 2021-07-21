@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -102,5 +103,13 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val
                 addProductIntoCart(lotProduct, newQuantity * it, oldQuantity * it, withSync, observer, offerId)
             }
         }
+    }
+    fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
+        val oldProductQuantity = shoppingCart[oldProduct.getIdProduct()]?.quantityIncrementCount
+                ?: 0
+        shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
+            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
+        })
+
     }
 }

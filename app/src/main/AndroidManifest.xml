@@ -226,9 +226,6 @@
             android:screenOrientation="sensorLandscape"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity android:name=".ui.onboarding.OnboardingActivity" />
-        <activity android:name=".ui.cart.view.ProductReplacementActivity"
-            android:label="@string/product_replacement_label"
-            android:parentActivityName=".ui.cart.view.ShoppingCartActivity" />
         <activity android:name=".ui.feedback.FeedbackActivity"
             android:label="@string/feedback_title"
             android:theme="@style/AppTheme" />

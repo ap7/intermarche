@@ -33,7 +33,7 @@ import com.intermarche.moninter.ui.account.sav.*
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
-import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
+import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivityV2
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
@@ -163,7 +163,6 @@ interface AppComponent {
     fun inject(fragment: OnboardingFragment)
     fun inject(fragment: PrivateStorePasswordDialogFragment)
     fun inject(activity: FeedbackActivity)
-    fun inject(activity: ProductReplacementActivity)
     fun inject(fragment: AccountEditShippingAddressMainFragment)
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
     fun inject(activity: ProductDetailsActivity)
@@ -264,4 +263,5 @@ interface AppComponent {
     fun inject(activity: FlutterProspectusActivity)
     fun inject(recommendationActivity: RecommendationActivity)
     fun inject(recommendationProductListFragment: RecommendationProductListFragment)
+    fun inject(productReplacementLegacyFragment: ProductReplacementLegacyFragment)
 }

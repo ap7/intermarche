@@ -36,7 +36,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: View,
-                             headerView: View,
+                             headerView: View?,
                              private val progressBar: ProgressBar,
                              private val callbacks: Callbacks?,
                              filterEnabled: Boolean = true,
@@ -54,10 +54,12 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     val shouldResetRecyclerPosition = ObservableBoolean(false)
 
     private val headerViewManager by unsafeLazy {
-        val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
-        val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks?.onSortClick() } else null
-        val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
-        HeaderViewManager(headerView, onFilterClick, onSortClick, onFilterDelete)
+        if (headerView == null) null else {
+            val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
+            val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks?.onSortClick() } else null
+            val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
+            HeaderViewManager(headerView, onFilterClick, onSortClick, onFilterDelete)
+        }
     }
 
     private val pagingAdapter by unsafeLazy {
@@ -81,7 +83,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     fun clearData() {
         productsAdapter.clear()
-        headerViewManager.hide()
+        headerViewManager?.hide()
         pagingAdapter.maxItems = 0
     }
 
@@ -108,11 +110,12 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             shouldResetRecyclerPosition.set(false)
         }
         pagingAdapter.maxItems = recalculatedTotalItemCount
+
         if (items.isEmpty()) {
-            headerViewManager.hide()
+            headerViewManager?.hide()
             emptyView.show(true)
         } else {
-            if (headerEnabled) headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
+            if (headerEnabled) headerViewManager?.bind(totalItemCount, filterCount, selectedFilters)
             emptyView.go()
         }
     }
@@ -198,7 +201,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     /*     Callbacks     */
     /* ***************** */
 
-    interface Callbacks: FavouriteProductsViewModel.ProductRegularListener {
+    interface Callbacks : FavouriteProductsViewModel.ProductRegularListener {
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)

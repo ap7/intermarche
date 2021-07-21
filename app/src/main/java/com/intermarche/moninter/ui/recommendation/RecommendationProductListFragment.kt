@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.databinding.ObservableField
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.goTo
@@ -55,9 +54,11 @@ class RecommendationProductListFragment : BaseFragment() {
     private var productId: String? = null
     private lateinit var scope: RecommendationScope
     private var productList: List<Product>? = null
-    @Inject lateinit var viewModelFactory: RecommendationListViewModelFactory
+    @Inject lateinit var viewModelFactoryBuilder: RecommendationListViewModelFactoryBuilder
+
+    val mainViewModel by activityViewModels<RecommendationMainViewModel>()
     val viewModel: RecommendationListViewModel by viewModels {
-        viewModelFactory
+        viewModelFactoryBuilder.build(mainViewModel.isReplaceScope)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +76,7 @@ class RecommendationProductListFragment : BaseFragment() {
         } catch (e: Exception) {
             activity?.finish()
         }
+        mainViewModel.isReplaceScope
     }
 
     override fun onAttach(context: Context) {
@@ -118,7 +120,7 @@ class RecommendationProductListFragment : BaseFragment() {
             activity?.let { context ->
                 quantityUpdateParams?.let { paramas ->
                     QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = null)
+                            ?: paramas.quantityIncrementCount, isProductReplace = mainViewModel.isReplaceScope, offerId = paramas.offerId, stoFormat = null)
                 }
             }
         })

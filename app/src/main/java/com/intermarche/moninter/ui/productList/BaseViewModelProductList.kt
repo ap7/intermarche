@@ -125,7 +125,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
-            currentQueryParams = QueryParamsProducts(categoryId = categoryId)
+             currentQueryParams = QueryParamsProducts(categoryId = categoryId)
             queryParams.accept(currentQueryParams)
         } else {
             if (currentQueryParams is QueryParamsProducts && categoryId != currentQueryParams.categoryId) {
@@ -190,14 +190,6 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         queryParams.accept(currentQueryParams)
     }
 
-    fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
-        val oldProductQuantity = shoppingCart[oldProduct.getIdProduct()]?.quantityIncrementCount
-                ?: 0
-        shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
-            shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
-        })
-
-    }
 
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)

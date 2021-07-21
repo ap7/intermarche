@@ -48,6 +48,6 @@ class ProductListViewModelFamilyFactory(private val productSearchRepository: Pro
                                         val adsFactory: AdsFactory,
                                         private val remoteParamsUseCase: RemoteParamsUseCase) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale,resources =  resources, exceptionReporter = exceptionReporter,userSession =  userSession,tagContext =  tagContext,storesManager =  storesManager,adsFactory =  adsFactory, modeFilter = CATEGORY, remoteParamsUseCase =remoteParamsUseCase)
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, storesManager = storesManager, adsFactory = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 }

@@ -93,12 +93,7 @@ class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var
     }
 
     private fun initNbrIndispoProduct() {
-        nbrUnavailableProducts = 0
-        list.forEach {
-            if (it.typeConflict.readOnly && !it.isHeaderView) {
-                nbrUnavailableProducts++
-            }
-        }
+        nbrUnavailableProducts = list.count { !it.isHeaderView && it.typeConflict in listOf(UNAVAILABLE,NO_STOCK)}
     }
 
 }
@@ -185,7 +180,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
             }
 
             imageView?.apply {
-                loadUrl(item.imageUrl, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
+                loadUrl(item.imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
             }
             isInvalidAdvantage = false
             availableProductsView?.hide()

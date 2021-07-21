@@ -44,7 +44,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
                                 val priceVisibility: ObservableBoolean = ObservableBoolean(false),
                                 val grayImage: Boolean = false,
                                 val isProductReplace: Boolean = false
-                                 ) : AutobindedViewModel, BaseObservable() {
+) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data
@@ -88,7 +88,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
     val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() // TODO: is there a flag in product ?
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
-    val readOnlyQuantityVisible = readOnly && isAvailable
+    val readOnlyQuantityVisible = readOnly
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = if (isAvailable) R.color.black else R.color.text_light_shade
@@ -154,7 +154,11 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            listener.onShoppingCartClick(cellModel, stoFormat)
+            if (!isProductReplace){
+                listener.onShoppingCartClick(cellModel, stoFormat)
+            }else{
+                listener.onShoppingCartQuantityClick(cellModel, stoFormat)
+            }
         }
     }
 

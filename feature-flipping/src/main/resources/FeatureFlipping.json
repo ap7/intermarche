@@ -230,6 +230,11 @@
       "id": "similar_products_button_label",
       "name": "Label btn produits similaires",
       "isEnabled": false
+    },
+    {
+      "id": "tech_T2S_flux_indispo",
+      "name": "T2S_flux_indispo",
+      "isEnabled": false
     }
   ]
 }

@@ -23,7 +23,6 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import timber.log.Timber
 import javax.inject.Inject
 
 class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activity, Type.ACCOUNT) {
@@ -91,6 +90,9 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
 
     private fun initViewPager(listTabs: List<ReportsNavigationTabs> = emptyList()) {
         bindings.pager.adapter = BilanConsoReportAdapter(this, listTabs)
+        if (listTabs.isNotEmpty()) {
+            bindings.pager.offscreenPageLimit = listTabs.size
+        }
         TabLayoutMediator(bindings.tabLayout, bindings.pager) { tab, position ->
             viewModel.tabsToDisplay.value?.get(position)?.let {
                 tab.text = getString(it.readableNameID)

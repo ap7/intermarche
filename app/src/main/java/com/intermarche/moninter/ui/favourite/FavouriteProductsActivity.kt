@@ -62,8 +62,6 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
     lateinit var viewModel: FavouriteProductsViewModel
     override val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
 
-    private var dialog: AlertDialog? = null
-
     private val coordinator by bindView<CoordinatorLayout>(R.id.usual_products)
 
     //================================================

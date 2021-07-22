@@ -12,8 +12,6 @@ import com.intermarche.moninter.utils.intentFor
 
 class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
 
-    var dialog: AlertDialog? = null
-
     companion object {
         private const val CAME_FROM_CART = "CAME_FROM_CART"
         fun createIntent(source: Context, isFromCart: Boolean = false) = source.intentFor<AccountCompletionActivity>().apply {
@@ -54,6 +52,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     }
 
     private fun showAccountCompletionDialog() {
+        dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.account_empty_address_button)
             setMessage(R.string.account_empty_address_msg_dialog)

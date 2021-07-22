@@ -22,6 +22,8 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.BaseContextWrappingDelegate
@@ -127,7 +129,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     var isCheckVersionServiceEmitting: Boolean = false
 
-    private var dialog: AlertDialog? = null
+    var dialog: Dialog? = null
 
     open fun shouldLockOrientation(): Boolean = true
 
@@ -258,12 +260,13 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     }
 
-    fun showBusinessExceptionDialog(message: String) {
+    fun showBusinessExceptionDialog(title: String, message: String, @DrawableRes iconId: Int? = null, cta: String = getString(R.string.ok)) {
+        dialog?.dismiss()
         dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
-            setIcon(R.drawable.img_warning)
+            setTitle(title)
+            if (iconId != null) setIcon(iconId)
             setMessage(message)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+            setPositiveButton(cta) { dialog, _ -> dialog.dismiss() }
         }
     }
 
@@ -445,7 +448,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     }
 
-   open fun syncWithRemoteConfig(error: Throwable? = null) {
+    open fun syncWithRemoteConfig(error: Throwable? = null) {
         if (error != null) {
             CrashlyticsExceptionReporter.reportNotFatalException(error, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
         }
@@ -878,8 +881,9 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         goTo(AuthenticationActivity.createIntent(this, intent))
     }
 
-    fun displayUnsynchronizedCartDialog(onDismiss: (() -> Unit)): AlertDialog {
-        return showAlertDialog {
+    fun displayUnsynchronizedCartDialog(onDismiss: (() -> Unit)) {
+        dialog?.dismiss()
+        dialog = showAlertDialog {
             setTitle(R.string.checkout_conflict_dialog_tunel2_title)
             setMessage(resources.getString(R.string.checkout_conflict_dialog_tunel2_msg))
             setCancelable(false)

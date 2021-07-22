@@ -22,6 +22,10 @@ import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.incidents.Incident
+import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
+import com.intermarche.moninter.domain.incidents.StatusIncidents.CLOSED
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.*
@@ -64,6 +68,7 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -95,7 +100,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
                     gasStationUseCase: GasStationUseCase,
                     getDynamicUiUseCase: GetDynamicUiUseCase,
-                    override val remoteParamsUseCase: RemoteParamsUseCase
+                    override val remoteParamsUseCase: RemoteParamsUseCase,
+                    val incidentsUseCase: IncidentsUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
@@ -314,6 +320,14 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                                         ?: false)
                             }
                 }
+    }
+
+    fun observeIncidentPelClosed(): Maybe<Incident> {
+        return incidentsUseCase.fetchIncidentByType(PEL)
+                .filter { it.statusIncidents == CLOSED }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+
     }
 
     fun onStoreChanged() {

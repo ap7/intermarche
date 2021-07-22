@@ -539,23 +539,23 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                           return@BiFunction Pair(uiPendingOrder, loyaltyState)
                                       }
         ).subscribe({
-                                               val uiPendingOrder = it.first
-                                               val loyaltyState = it.second
-                                               if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
-                                                       uiPendingOrder.get()
-                                               ) else pendingOrderViewManager.hide()
-                                               loyaltyViewManager.bindLoyalty(
-                                                       viewModel.userFirstName,
-                                                       !uiPendingOrder.isPresent,
-                                                       loyaltyState
-                                               )
-                                           }, {
-                                               Timber.e(it.toString())
-                                               CrashlyticsExceptionReporter.reportNotFatalException(
-                                                       it,
-                                                       "${HomeActivity::class.java.simpleName}OnResume"
-                                               )
-                                           })
+                        val uiPendingOrder = it.first
+                        val loyaltyState = it.second
+                        if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
+                                uiPendingOrder.get()
+                        ) else pendingOrderViewManager.hide()
+                        loyaltyViewManager.bindLoyalty(
+                                viewModel.userFirstName,
+                                !uiPendingOrder.isPresent,
+                                loyaltyState
+                        )
+                    }, {
+                        Timber.e(it.toString())
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                                it,
+                                "${HomeActivity::class.java.simpleName}OnResume"
+                        )
+                    })
 
         val welcomeMsg = viewModel.getWelcomeMsg(
                 viewModel.userFirstName,
@@ -568,6 +568,12 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     override fun syncWithRemoteConfig(error: Throwable?) {
         super.syncWithRemoteConfig(error)
         if (error != null) {
+            lifeTimeDisposables += viewModel.observeIncidentPelClosed()
+                    .subscribe({
+                                   showBusinessExceptionDialog(getString(R.string.incidents_pel_title_closed), getString(R.string.incidents_pel_end), cta = getString(R.string.close_dialog))
+                               }, {
+
+                               })
             lifeTimeDisposables += viewModel.observeRemoteActions()
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({

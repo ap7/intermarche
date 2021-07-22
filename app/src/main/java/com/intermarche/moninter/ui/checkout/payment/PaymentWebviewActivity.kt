@@ -31,7 +31,7 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 
-class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity,needReWording = false) {
+class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity, needReWording = false) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
@@ -47,7 +47,6 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     }
 
     private val webView by bindView<WebView>(R.id.payment_webview)
-    private var dialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
@@ -124,13 +123,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
 
     private fun displayCashbackAlertDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.payment_cashback_alert_title)
-            setMessage(getString(R.string.payment_cashback_alert_message))
-            setPositiveButton(R.string.ok) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
+        showBusinessExceptionDialog(getString(R.string.payment_cashback_alert_title), getString(R.string.payment_cashback_alert_message))
     }
 
     private fun logPayBoxException() {

@@ -141,7 +141,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val snackbars = arrayListOf<Snackbar>()
     lateinit var searchViewManager: SearchViewManager
 
-    private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
 

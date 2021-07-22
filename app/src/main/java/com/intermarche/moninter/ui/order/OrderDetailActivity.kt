@@ -44,7 +44,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     lateinit var viewModel: OrderDetailViewModel
 
     private val disposables = CompositeDisposable()
-    private var dialog: AlertDialog? = null
     private var isEcomAvailable: Boolean = false
 
     private val viewManager by unsafeLazy {

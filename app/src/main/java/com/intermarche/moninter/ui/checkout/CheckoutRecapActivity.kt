@@ -35,8 +35,6 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         }
     }
 
-    private var dialog: AlertDialog? = null
-
     var callbacks: OnValidationListener? = null
 
     private val disposable = CompositeDisposable()
@@ -124,12 +122,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
                 goToPayment()
             }
         } else {
-            dialog = showAlertDialog {
-                setTitle(R.string.delivery_fragment_validation_err_dialog_title)
-                setIcon(R.drawable.img_warning)
-                setMessage(validationResult.message)
-                setPositiveButton(R.string.delivery_fragment_validation_err_dialog_ok) { dialog, _ -> dialog.dismiss() }
-            }
+            showBusinessExceptionDialog(getString(R.string.delivery_fragment_validation_err_dialog_title), message = getString(validationResult.message), iconId = R.drawable.img_warning, cta = getString(R.string.delivery_fragment_validation_err_dialog_ok))
         }
     }
 

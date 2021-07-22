@@ -108,7 +108,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     internal val disposables = CompositeDisposable()
     internal var retryStepOne = false
     internal lateinit var swipeRefresh: SwipeRefreshLayout
-    internal var dialog: DialogInterface? = null
     internal lateinit var shoppingCartView: BaseShoppingCartView
     private var recommendationContainer: FrameLayout? = null
     var recommendationsSet = false
@@ -292,6 +291,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     internal fun showClearCartConfirmDialog(cartType: CartType) {
         tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
+        dialog?.dismiss()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
@@ -307,6 +307,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     internal fun showClearCartConfirmDialog(sellerId: String, sellerName: String) {
         tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
+        dialog?.dismiss()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(getString(R.string.clear_cart_dialog_title, sellerName))
@@ -321,6 +322,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
 
     internal fun showCartChangedDialog() {
+        dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_authentication_cart_changed_title)
             setMessage(R.string.shopping_cart_authentication_cart_changed_msg)
@@ -578,7 +580,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         getString(R.string.error_operation_failed)
                     }
                 }
-                showBusinessExceptionDialog(message)
+                showBusinessExceptionDialog(getString(R.string.shopping_cart_validation_warning_dialog_title), message, iconId = R.drawable.img_warning)
             }
             is ValidationShoppingCartConflictFoundException -> {
                 val deliveryMethods = throwable.deliveryMethods
@@ -619,7 +621,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 }
             } else {
                 if (it.unsynchronizedItems.isNotEmpty()) {
-                    dialog = displayUnsynchronizedCartDialog {
+                    displayUnsynchronizedCartDialog {
                         refreshData()
                     }
                 } else {

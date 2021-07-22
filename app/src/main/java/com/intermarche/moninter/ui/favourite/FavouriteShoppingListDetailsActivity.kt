@@ -54,7 +54,6 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
 
     lateinit var viewModel: FavouriteProductsViewModel
 
-    private var dialog: AlertDialog? = null
     override val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
 
     companion object {

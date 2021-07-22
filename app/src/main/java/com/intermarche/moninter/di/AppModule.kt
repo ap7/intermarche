@@ -78,6 +78,7 @@ import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -943,11 +944,12 @@ class AppModule(private val application: Application) {
                              remoteActionUseCase: RemoteActionUseCase,
                              remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
                              gasStationUseCase: GasStationUseCase,
-                             getDynamicUiUseCase: GetDynamicUiUseCase, remoteParamsUseCase: RemoteParamsUseCase): HomeViewModel {
+                             getDynamicUiUseCase: GetDynamicUiUseCase,
+                             remoteParamsUseCase: RemoteParamsUseCase,
+                             incidentsUseCase: IncidentsUseCase): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
-
                              prospectusProviderUseCase = prospectusProviderUseCase,
                              shopAnimationsRepository = shopAnimations,
                              orderPlacedRepository = ordersPlacedRepository,
@@ -969,7 +971,8 @@ class AppModule(private val application: Application) {
                              remoteOrderStatusConfigUseCase = remoteOrderStatusConfigUseCase,
                              gasStationUseCase = gasStationUseCase,
                              getDynamicUiUseCase = getDynamicUiUseCase,
-                             remoteParamsUseCase = remoteParamsUseCase)
+                             remoteParamsUseCase = remoteParamsUseCase,
+                             incidentsUseCase = incidentsUseCase)
     }
 
     @Provides

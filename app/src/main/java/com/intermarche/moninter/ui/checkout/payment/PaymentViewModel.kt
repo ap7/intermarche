@@ -82,7 +82,6 @@ class PaymentViewModel(
      * *********************************************/
     val actionOpenUrl = MutableLiveData<String>()
     val actionOpenActivity = MutableLiveData<ActivityType>()
-    val actionShowExceptionDialog = MutableLiveData<String>()
     val actionHandleOrderError = LiveEvent<Throwable>()
     val eventPlaceOrder = MutableLiveData<Boolean>()
     val displayPelIncidents = MutableLiveData<Pair<Int, Int>>()

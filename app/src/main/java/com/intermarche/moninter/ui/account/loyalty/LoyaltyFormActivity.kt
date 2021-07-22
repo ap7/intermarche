@@ -81,7 +81,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val button by bindView<Button>(R.id.full_form_next_button)
 
     private val formValidator = FormValidator()
-    private var dialog: DatePickerDialog? = null
+    private var datePickerDialog: DatePickerDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -91,7 +91,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     }
 
     override fun onPause() {
-        dialog?.dismiss()
+        datePickerDialog?.dismiss()
         super.onPause()
     }
 

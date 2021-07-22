@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
@@ -111,6 +112,7 @@ class HomeViewModelTest {
     @Mock private lateinit var remoteAssetsRepo: RemoteAssetsRepo
     @Mock private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
     @Mock private lateinit var mockPrefs: SharedPreferences
+    @Mock private lateinit var incidentsUseCase: IncidentsUseCase
 
     @Before
     fun before() {
@@ -150,7 +152,8 @@ class HomeViewModelTest {
                                   remoteOrderStatusConfigUseCase = mock(),
                                   gasStationUseCase = mock(),
                                   getDynamicUiUseCase = getDynamicUiUseCase,
-                                  remoteParamsUseCase = mock())
+                                  remoteParamsUseCase = mock(),
+                                  incidentsUseCase = incidentsUseCase)
     }
 
     @Test

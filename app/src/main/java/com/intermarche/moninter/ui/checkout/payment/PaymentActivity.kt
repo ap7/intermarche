@@ -88,7 +88,6 @@ class PaymentActivity : CheckoutFlowActivity(
     private val bindings by bind<ViewDataBinding>(R.id.payment_activity)
 
     private val disposables = CompositeDisposable()
-    private var dialog: AlertDialog? = null
 
     /* ******************* */
     /*      Lifecycle      */
@@ -150,14 +149,6 @@ class PaymentActivity : CheckoutFlowActivity(
 
         })
 
-        paymentViewModel.actionShowExceptionDialog.observe(this, Observer {
-            if (it != null) {
-                showBusinessExceptionDialog(it)
-                paymentViewModel.actionShowExceptionDialog.value = null
-            }
-
-        })
-
         paymentViewModel.actionHandleOrderError.observe(this) { handleError(it) }
 
         paymentViewModel.eventPlaceOrder.observe(this, Observer {
@@ -168,7 +159,7 @@ class PaymentActivity : CheckoutFlowActivity(
             }
         })
         paymentViewModel.displayPelIncidents.observe(this, Observer {
-            showErrorDialog(it.first, it.second, string.close_dialog)
+            showBusinessExceptionDialog(getString(it.first), getString(it.second), cta = getString(string.close_dialog), iconId = null)
         })
 
         intent.action?.let {
@@ -191,33 +182,24 @@ class PaymentActivity : CheckoutFlowActivity(
             }
 
             PAYLINE_DEEPLINK_ERROR_ACTION, PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
-                showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
-                                bodyRes = string.payment_validation_error_invalid_snapshot_desc)
+                showBusinessExceptionDialog(getString(string.payment_validation_error_invalid_snapshot_title),
+                                            getString(string.payment_validation_error_invalid_snapshot_desc))
             }
 
             PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION -> {
-                showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
-                                bodyRes = string.payment_validation_error_mean_of_payment_desc)
+                showBusinessExceptionDialog(getString(string.payment_validation_error_mean_of_payment_title),
+                                            getString(string.payment_validation_error_mean_of_payment_desc))
             }
 
             PAYLINE_ERROR_SESSION_EXPIRED_ACTION -> {
-                showErrorDialog(titleRes = string.payment_validation_error_session_expired_title,
-                                bodyRes = string.payment_validation_error_session_expired_desc)
+                showBusinessExceptionDialog(getString(string.payment_validation_error_session_expired_title),
+                                            getString(string.payment_validation_error_session_expired_desc))
             }
 
             else -> displaySnackbar(string.payment_validation_error_drop)
         }
     }
 
-    private fun showErrorDialog(@StringRes titleRes: Int, @StringRes bodyRes: Int, @StringRes ctaRes: Int = string.ok) {
-        dialog = showAlertDialog {
-            setTitle(titleRes)
-            setMessage(bodyRes)
-            setPositiveButton(ctaRes) { dialogInterface, _ ->
-                dialogInterface.dismiss()
-            }
-        }
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -255,7 +237,6 @@ class PaymentActivity : CheckoutFlowActivity(
     }
 
     override fun onPause() {
-        dialog?.dismiss()
         disposables.clear()
         super.onPause()
     }
@@ -288,7 +269,7 @@ class PaymentActivity : CheckoutFlowActivity(
     private fun handleError(throwable: Throwable) {
         when (throwable) {
             is UnavailableProductException -> {
-                dialog = displayUnsynchronizedCartDialog {
+                displayUnsynchronizedCartDialog {
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 }
             }
@@ -319,13 +300,13 @@ class PaymentActivity : CheckoutFlowActivity(
             }
 
             is OnlinePaymentNotSupportedException -> {
-                showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
-                                bodyRes = string.payment_validation_error_mean_of_payment_desc)
+                showBusinessExceptionDialog(getString(string.payment_validation_error_mean_of_payment_title),
+                                            getString(string.payment_validation_error_mean_of_payment_desc))
             }
 
             is RefusedPaymentException, is OnlinePaymentUnavailableException -> {
-                showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
-                                bodyRes = string.payment_validation_error_invalid_snapshot_desc)
+                showBusinessExceptionDialog(getString(string.payment_validation_error_invalid_snapshot_title),
+                                            getString(string.payment_validation_error_invalid_snapshot_desc))
             }
 
             is UnavailableServiceException -> {

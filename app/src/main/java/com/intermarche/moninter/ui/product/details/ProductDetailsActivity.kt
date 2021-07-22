@@ -122,7 +122,6 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
     private lateinit var viewModel: ProductDetailsViewModel
-    private var dialog: AlertDialog? = null
     lateinit var product: Product
     private var productDetails: ProductDetails? = null
 

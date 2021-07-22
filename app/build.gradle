@@ -262,7 +262,8 @@ android {
     }
 
     lintOptions {
-        abortOnError false
+        abortOnError true
+        checkReleaseBuilds false
     }
 
     sourceSets {
@@ -435,7 +436,7 @@ private boolean dynatraceEnabled() {
             properties.load(project.file("../local.properties").newDataInputStream())
         } catch (ignored) {
         }
-        isDynatraceEnabled = properties.getProperty(dynatraceProperty, "true").toBoolean()
+        isDynatraceEnabled = properties.getProperty(dynatraceProperty, "false").toBoolean()
     }
     return isDynatraceEnabled
 }

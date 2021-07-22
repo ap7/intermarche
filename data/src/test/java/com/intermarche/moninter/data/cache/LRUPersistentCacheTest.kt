@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.cache
 
 import android.os.Build
 import com.google.gson.Gson
-import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.utils.ignoreOnWindows
 import com.jakewharton.disklrucache.DiskLruCache
 import org.junit.Before
@@ -25,7 +24,7 @@ class LRUPersistentCacheTest : CommonCacheTests() {
 
         val diskLruCache = DiskLruCache.open(
                 RuntimeEnvironment.application.cacheDir,
-                BuildConfig.VERSION_CODE,
+                1,
                 3,
                 1 * 1024 * 1024
         )

@@ -117,7 +117,6 @@ pipeline {
             }
             steps {
                 sh './gradlew clean testDebugUnitTest --stacktrace'
-                sh './gradlew lintDebug --stacktrace'
                 sh './gradlew detekt --stacktrace'
             }
         }
@@ -250,12 +249,12 @@ def createBuildStage(stageName, buildNumber) {
             buildCommand = "compileReleaseSources assembleRc"
             uploadCommand = "appDistributionUploadRc"
             apkPath = "app/build/outputs/apk/rc/app-rc.apk"
-            additionalParams = "-Ditm.dynatrace.enabled=true"
+            additionalParams = "-Ditm.dynatrace.enabled=false"
         } else if (stageName == "CT") {
             buildCommand = "assembleCt"
             uploadCommand = "appDistributionUploadCt"
             apkPath = "app/build/outputs/apk/ct/app-ct.apk"
-            additionalParams = "-Ditm.dynatrace.enabled=true"
+            additionalParams = "-Ditm.dynatrace.enabled=false"
         }
 
         sh "./gradlew $buildCommand -P build_number=$buildNumber $additionalParams --info --stacktrace"

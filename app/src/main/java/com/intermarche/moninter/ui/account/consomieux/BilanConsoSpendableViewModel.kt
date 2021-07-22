@@ -15,6 +15,9 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
 import java.util.*
@@ -49,21 +52,25 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
     val onlyLimitedAmountCircle = ObservableBoolean(false)
 
     override fun loadInfos() {
-        detailsLoaded.set(false)
         getSavingsRequestForDate(dateSelected.value)?.let { request ->
             disposable += request
                     .doOnSubscribe {
+                        detailsLoaded.set(false)
                         someLimitedAmountCircle.set(false)
                         onlyLimitedAmountCircle.set(false)
+                        emptyState.set(null)
+                    }.doFinally {
+                        detailsLoaded.set(true)
                     }
                     .subscribe({ spendable ->
                         savingsTotal = spendable
                         updateObservable()
                         handleCircleStatus()
                         trackInfos()
-                        detailsLoaded.set(true)
                     }, {
                         Timber.e(it)
+                        emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+                                ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
                     })
             isEcommerce()
         }

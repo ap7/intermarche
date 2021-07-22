@@ -87,6 +87,28 @@
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintTop_toBottomOf="@id/tab_layout" />
 
+			<View
+				visible="@{!model.detailsLoaded}"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="@dimen/value_0dp"
+				android:background="@color/white"
+				android:elevation="@dimen/value_4dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<ProgressBar
+				visible="@{!model.detailsLoaded}"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:elevation="@dimen/value_4dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>

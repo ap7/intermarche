@@ -67,14 +67,12 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
                         prepareDetailList()
                         backgroundColorID.set(R.color.grey_init_background)
                     }
-                    detailsLoaded.set(true)
                 }, {
                     Timber.e(it)
                 }))
             } else {
                 prepareDetailList()
                 backgroundColorID.set(R.color.grey_init_background)
-                detailsLoaded.set(true)
             }
         }
     }

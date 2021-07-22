@@ -14,6 +14,9 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
 
@@ -40,13 +43,15 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
 
     override fun loadInfos() {
         if (lastDateRequested != dateSelected.value) {
-            detailsLoaded.set(false)
             getSavingsRequestForDate(dateSelected.value)?.let { request ->
                 disposable += request
                         .doOnSubscribe {
                             loyaltyExpanded.set(false)
                             immediateDiscountExpanded.set(false)
                             detailsLoaded.set(false)
+                            emptyState.set(null)
+                        }.doFinally {
+                            detailsLoaded.set(true)
                         }
                         .subscribe({ savings ->
                             savingsTotal = savings
@@ -61,11 +66,15 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
                             }
                             immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
                             totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
-                            detailsLoaded.set(true)
                             checkTrackingsInfos()
                             isEcommerce()
                         }, {
                             Timber.e(it)
+                            emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+                                    ActionViewModel(actionRes = R.string.retry, onClick = {
+                                        lastDateRequested = null
+                                        loadInfos()
+                                    }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
                         })
             }
 

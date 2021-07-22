@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -32,6 +34,8 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     val detailsLoaded = ObservableBoolean(false)
     val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
+
+    val emptyState = ObservableField<EmptyStateViewModel>()
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
     val trackingScreen = MutableLiveData<String>()

@@ -39,8 +39,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     val centerPieClicked = MutableLiveData<Boolean>()
     val gaugeClicked = MutableLiveData<ReportsNavigationTabs>()
 
-    val emptyState = ObservableField<EmptyStateViewModel>()
-
     fun onClickQuestionnaire() {
         trackingInteraction.value = Pair(if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill, "")
         livedataRedirection.value = SavingsRedirection.QUESTIONNAIRE
@@ -63,12 +61,15 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
 
     override fun loadInfos() {
         if (hasDateChanged()) {
-            detailsLoaded.set(false)
             tabsToDisplay.value = emptyList()
             getReportsRequestForDate(dateSelected.value)?.let { request ->
                 disposable.add(request
                         .doOnSubscribe {
                             emptyState.set(null)
+                            detailsLoaded.set(false)
+                        }
+                        .doFinally {
+                            detailsLoaded.set(true)
                         }
                         .subscribe({ report ->
                             currentReports = report
@@ -78,7 +79,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                             Timber.e(it)
                             emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                                     ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
-                            detailsLoaded.set(false)
                         }))
             }
             isEcommerce()
@@ -99,10 +99,8 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
             tabsToDisplay.value = tabsAvailable
             tabsVisible.set(tabsAvailable.size > 1 && FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled())
             if (tabsAvailable.isNotEmpty()) {
-                detailsLoaded.set(true)
                 emptyState.set(null)
             } else {
-                detailsLoaded.set(false)
                 val listActions = if (isEcommerce.get()) listOf(ActionViewModel(actionRes = R.string.conso_mieux_reports_shopping, onClick = { onClickShopping() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action)) else emptyList()
                 emptyState.set(EmptyStateViewModel(titleRes = R.string.conso_mieux_reports_empty_title, infoRes = R.string.conso_mieux_reports_empty_message,
                         imageRes = R.drawable.ic_empty_piechart, actions = listActions))

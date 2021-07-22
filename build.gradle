@@ -58,13 +58,11 @@ ext {
     glide_version = "4.0.0"
     gson_version = "2.8.0"
     guava_version = "20.0"
-    junit_version = "4.12"
     json_assert_version = "1.5.0"
     jjwt_version = '0.10.5'
     material_version = "1.2.0"
     materialprogressbar_version = "1.4.1"
     taptargetview_version = "1.13.0"
-    mockito_version = "3.8.0"
     okhttp_version = "3.12.1"
     photodraweeview_version = "1.1.3"
     play_services_ads_version = "15.0.1"
@@ -74,7 +72,6 @@ ext {
     google_places_version = "2.4.0"
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
-    robolectric_version = "4.3.1"
     room_version = "2.3.0"
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"
@@ -105,10 +102,14 @@ ext {
     viewpagerdotsindicator_version = "4.1.2"
 
     // Test
+    androidx_test_version = "1.4.0"
     androidx_arch_test_version = "2.1.0"
+    junit_version = "4.13.1"
+    mockito_version = "3.11.2"
+    // 20210722: Stuck to robolectric 4.5.1 because 4.6.1 has dependency with jdk15 and doesn't build.
+    robolectric_version = "4.5.1"
 
     // androidTest
-    androidx_test_version = "1.3.0"
     androidx_junit_version = "1.1.2"
     espresso_version = "3.3.0"
     barista_version = "3.7.0"

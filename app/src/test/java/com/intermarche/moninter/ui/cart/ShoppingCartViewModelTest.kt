@@ -307,7 +307,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.detailsPaniers).willReturn(null)
         given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
-        val expectedUiCart = UiCart(price = "22,29 €",
+        val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
                                     items = listOf(uiCart1, uiCart2, uiCart3),
                                     uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 2))
@@ -397,7 +397,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.detailsPaniers).willReturn(null)
         given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
-        val uiCart = UiCart(price = "22,29 €",
+        val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
                             uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 1, containsAvailableItems = true))
@@ -433,7 +433,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.detailsPaniers).willReturn(null)
         given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
-        val uiCart = UiCart(price = "22,29 €",
+        val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
                             uiSubstitution = UiSubstitution(hasASubstitutableItem = false, numberOfChosenItems = 0, containsAvailableItems = true))

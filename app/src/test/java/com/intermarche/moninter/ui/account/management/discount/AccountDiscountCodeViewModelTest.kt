@@ -43,7 +43,7 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de remise immédiate à partir de 70 € d'achat")
+        assertThat(title).isEqualTo("5 € de remise immédiate à partir de 70 € d'achat")
         assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
     }
 
@@ -62,7 +62,7 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de remise immédiate")
+        assertThat(title).isEqualTo("5 € de remise immédiate")
         assertThat(appPeriod).isNull()
     }
 
@@ -80,7 +80,7 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5% de remise immédiate à partir de 10 € d'achat")
+        assertThat(title).isEqualTo("5% de remise immédiate à partir de 10 € d'achat")
         assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
     }
 
@@ -100,7 +100,7 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de réduction sous forme de bon d'achat à partir de 10 € d'achats sur votre prochaine commande")
+        assertThat(title).isEqualTo("5 € de réduction sous forme de bon d'achat à partir de 10 € d'achats sur votre prochaine commande")
         assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
     }
 

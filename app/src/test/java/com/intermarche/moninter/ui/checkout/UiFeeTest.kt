@@ -51,29 +51,29 @@ class UiFeeTest {
 
     @Test
     fun should_amount_be_zero() {
-        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+0,00 €")
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+0,00 €")
     }
 
     @Test
     fun should_amount_be_non_zero() {
-        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+2,20 €")
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+2,20 €")
     }
 
     @Test
     fun should_amount_be_zero_without_prefix() {
-        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
     }
 
     @Test
     fun should_amount_be_non_zero_without_prefix() {
-        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
     }
 
     @Test
     fun should_be_delivery_fee() {
         // Given
         val fee = Fee(DELIVERY, Amount(1.0))
-        val expected = UiFee("Livraison", "+1,00 €")
+        val expected = UiFee("Livraison", "+1,00 €")
         //Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -82,7 +82,7 @@ class UiFeeTest {
     fun should_be_volume_fee() {
         // Given
         val fee = Fee(VOLUME, Amount(1.0))
-        val expected = UiFee("Liquides lourds", "+1,00 €", "Parce que plus une commande est lourde, plus on met de temps à la livrer.")
+        val expected = UiFee("Liquides lourds", "+1,00 €", "Parce que plus une commande est lourde, plus on met de temps à la livrer.")
         //Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -100,7 +100,7 @@ class UiFeeTest {
     fun should_be_location_fee() {
         // Given
         val fee = Fee(LOCATION, Amount(1.0))
-        val expected = UiFee("Étages", "+1,00 €", "Parce que nos livreurs sont à la hauteur, même sans ascenseur.")
+        val expected = UiFee("Étages", "+1,00 €", "Parce que nos livreurs sont à la hauteur, même sans ascenseur.")
         //Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -109,7 +109,7 @@ class UiFeeTest {
     fun should_be_delivery_payment_fee() {
         // Given
         val fee = Fee(DELIVERY, Amount(1.0))
-        val expected = UiPaymentFee(fee.type, "1,00 €")
+        val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -118,7 +118,7 @@ class UiFeeTest {
     fun should_be_volume_payment_fee() {
         // Given
         val fee = Fee(VOLUME, Amount(21.0))
-        val expected = UiPaymentFee(fee.type, "21,00 €")
+        val expected = UiPaymentFee(fee.type, "21,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -136,7 +136,7 @@ class UiFeeTest {
     fun should_be_location_payment_fee() {
         // Given
         val fee = Fee(LOCATION, Amount(1.0))
-        val expected = UiPaymentFee(fee.type, "1,00 €")
+        val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }

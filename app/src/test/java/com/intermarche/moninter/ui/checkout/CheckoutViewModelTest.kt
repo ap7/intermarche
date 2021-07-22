@@ -440,7 +440,7 @@ class CheckoutViewModelTest {
         //when
         val priceLabel = deliveryMethod.minAmountLabel(Locale.FRANCE)
         //then
-        Truth.assertThat(priceLabel).isEqualTo("30,00 €")
+        Truth.assertThat(priceLabel).isEqualTo("30,00 €")
     }
 
     @Test
@@ -615,7 +615,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_create_cart_footer_ui_model() {
         //given
-        val expected = UiCartFooter("45,00 €", "12 produits")
+        val expected = UiCartFooter("45,00 €", "12 produits")
         val viewModel = checkoutViewModel(shoppingCartSummary = ShoppingCartSummary(45.0, 12))
 
         //then
@@ -971,7 +971,7 @@ class CheckoutViewModelTest {
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
 
         //then
-        assertThat(viewModel.totalPayableLabel(Locale.FRANCE)).isEqualTo("45,00 €")
+        assertThat(viewModel.totalPayableLabel(Locale.FRANCE)).isEqualTo("45,00 €")
 
     }
 

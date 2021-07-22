@@ -51,11 +51,11 @@ class BenefitQuantityContentTest {
     fun should_have_bundle_discount_labels() {
         // Given
         val expected = SparseArray<QuantityContent.Item.Benefit>()
-        expected.put(3, QuantityContent.Item.Benefit("2,50 €\nDE REMISE"))
-        expected.put(6, QuantityContent.Item.Benefit("5 €\nDE REMISE"))
-        expected.put(9, QuantityContent.Item.Benefit("7,50 €\nDE REMISE"))
-        expected.put(12, QuantityContent.Item.Benefit("10 €\nDE REMISE"))
-        expected.put(15, QuantityContent.Item.Benefit("12,50 €\nDE REMISE"))
+        expected.put(3, QuantityContent.Item.Benefit("2,50 €\nDE REMISE"))
+        expected.put(6, QuantityContent.Item.Benefit("5 €\nDE REMISE"))
+        expected.put(9, QuantityContent.Item.Benefit("7,50 €\nDE REMISE"))
+        expected.put(12, QuantityContent.Item.Benefit("10 €\nDE REMISE"))
+        expected.put(15, QuantityContent.Item.Benefit("12,50 €\nDE REMISE"))
         val benefit = data.domain.bundleDiscount.copy(amount = 2.5,
                                                       bundleSize = 3,
                                                       maxAllowedCount = 5)

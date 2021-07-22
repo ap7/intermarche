@@ -5,13 +5,9 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.some
-import com.intermarche.moninter.utils.twice
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
@@ -25,6 +21,7 @@ class TagManagerTest {
 
     @Before
     fun setUp() {
+        ItmSchedulers.initForTests()
         tagLooper = mock()
         val onlinePreferences = mock<OnlinePreferences>()
         val userProfile = mock<UserProfile>()

@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.product.details
 
 import android.content.SharedPreferences
 import android.os.Build
-import android.os.Looper
-import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
@@ -35,20 +33,16 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P], qualifiers = "fr-rFR")
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductDetailsViewModelTest {
-    @get: Rule
-    var instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Mock
     private lateinit var shoppingCart: ShoppingCart
@@ -71,7 +65,7 @@ class ProductDetailsViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        MockitoAnnotations.openMocks(this)
+        MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
@@ -182,7 +176,6 @@ class ProductDetailsViewModelTest {
         mockCartObservable.onNext(newCart)
 
         // Then
-        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.isInCart.get()).isTrue()
         assertThat(viewModel.currentQuantity.get()).isEqualTo("1")
 
@@ -283,7 +276,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0, stock = 10))))
         viewModelTest.initViewModel()
         //then
-        Truth.assertThat(viewModelTest.price.get().toString()).isEqualTo("7,43 €")
+        Truth.assertThat(viewModelTest.price.get().toString()).isEqualTo("EUR7.43")
     }
 
     /* ****************************************

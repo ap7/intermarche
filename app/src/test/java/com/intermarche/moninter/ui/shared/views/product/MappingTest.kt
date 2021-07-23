@@ -51,7 +51,7 @@ class MappingTest {
         // Given
         val discount = ImmediateReduction(BenefitType.PERCENTAGE, 50.0, 2.0, 3,
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
+        val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
         // When
         val description = discount.toDescription(locale)
         // Then
@@ -75,7 +75,7 @@ class MappingTest {
         // Given
         val discount = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 50.0, 2.20, 3,
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
+        val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
         // When
         val description = discount.toDescription(locale)
         // Then
@@ -87,7 +87,7 @@ class MappingTest {
         // Given
         val discount = LoyaltyCardBenefit(BenefitType.AMOUNT, 2.0, 2.20, 3,
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
+        val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
         // When
         val description = discount.toDescription(locale)
         // Then
@@ -99,7 +99,7 @@ class MappingTest {
         // Given
         val discount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 50.0, 2.20, 3,
                                       3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
+        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
         val description = discount.toDescription(locale)
         // Then
@@ -123,7 +123,7 @@ class MappingTest {
         // Given
         val discount = BundleDiscount(BundleDiscount.Type.UNIT, 1.00, 2.20, 3, 3,
                                       ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
+        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
         val description = discount.toDescription(locale)
         // Then

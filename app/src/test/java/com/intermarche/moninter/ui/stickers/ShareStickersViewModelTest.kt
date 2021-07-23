@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.stickers.StickersOperation.Status
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException

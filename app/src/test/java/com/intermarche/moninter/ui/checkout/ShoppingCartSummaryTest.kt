@@ -43,18 +43,18 @@ class ShoppingCartSummaryTest {
 
     @Test
     fun should_format_amount_to_label() {
-        Truth.assertThat(ShoppingCartSummary(2.2, 1).toPriceLabel(locale)).isEqualTo("2,20 €")
+        Truth.assertThat(ShoppingCartSummary(2.2, 1).toPriceLabel(locale)).isEqualTo("2,20 €")
     }
 
     @Test
     fun should_format_0_amount_to_label() {
-        Truth.assertThat(ShoppingCartSummary(0.0, 1).toPriceLabel(locale)).isEqualTo("0,00 €")
+        Truth.assertThat(ShoppingCartSummary(0.0, 1).toPriceLabel(locale)).isEqualTo("0,00 €")
     }
 
     @Test
     fun should_format_shopping_cart_summary_to_cart_ui_model() {
         val shoppingCartSummary = ShoppingCartSummary(24.2, 12)
-        val expected = UiCartFooter("24,20 €", "12 produits")
+        val expected = UiCartFooter("24,20 €", "12 produits")
         Truth.assertThat(shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)).isEqualTo(expected)
     }
 

@@ -96,7 +96,7 @@ class ProductExtensionsTest {
         //when
         val decoratePrice = product.decoratePrice(resources, Locale.FRANCE)
         //then
-        Truth.assertThat(decoratePrice.toString()).isEqualTo("35,29 €")
+        Truth.assertThat(decoratePrice.toString()).isEqualTo("35,29 €")
     }
 
     @Test
@@ -271,7 +271,7 @@ class ProductExtensionsTest {
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
         val product = defaultProduct.copy(initialPrice = 37.00, benefits = listOf(discount))
-        val expected = "74,00 €"
+        val expected = "74,00 €"
         //when
         val totalPriceBeforeDiscount = product.decoratePriceBeforeDiscount(Locale.FRANCE, currency, 2)
         //then
@@ -292,7 +292,7 @@ class ProductExtensionsTest {
                 benefits = listOf(discount),
                 volume = 600,
                 type = Product.ProductType.PVI)
-        val expected = "3,45 €" // for 4 quantity = 1050g price = 3.45
+        val expected = "3,45 €" // for 4 quantity = 1050g price = 3.45
         //when
         val totalPriceBeforeDiscount = product.decoratePriceBeforeDiscount(Locale.FRANCE, currency, 4)
         //then

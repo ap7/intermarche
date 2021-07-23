@@ -93,7 +93,7 @@ class SubstitutionViewModelTest {
         assertThat(viewModel.productsViewModel[2]).isInstanceOf(SubstitutableProductViewModel::class.java)
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).isSubstitutable).isTrue()
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).description.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
-        assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).price.toString()).isEqualTo("7,43 €")
+        assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).price.toString()).isEqualTo("7,43 €")
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).priceOrigin).isNull()
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).pricePerUnit).isEqualTo("2,20 €/Kilo")
         assertThat((viewModel.productsViewModel[2] as SubstitutableProductViewModel).benefit).isNull()

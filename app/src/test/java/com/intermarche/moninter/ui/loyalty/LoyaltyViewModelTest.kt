@@ -158,7 +158,7 @@ class LoyaltyViewModelTest {
         assertThat(viewModel.updateDate.get()).isEqualTo("01 mars 2017")
         assertThat(viewModel.updateTime.get()).isEqualTo("11:59")
         assertThat(viewModel.loyaltyDiscountPercent.get()).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
-        assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
+        assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
         assertThat(viewModel.reset.get()).isNull()
         assertThat(viewModel.emptyState.get()).isNull()
     }
@@ -178,7 +178,7 @@ class LoyaltyViewModelTest {
         /* THEN */
         val reset = viewModel.reset.get()!!
         assertThat(reset).isNotNull()
-        assertThat(reset.balance).isEqualTo("12,50 €")
+        assertThat(reset.balance).isEqualTo("12,50 €")
         assertThat(reset.updateDate).isEqualTo("05/01/2018")
         assertThat(reset.ceilingDate).isEqualTo("07/01/2018")
         assertThat(viewModel.emptyState.get()).isNull()

@@ -32,7 +32,7 @@ class AccountStoreCouponsViewModelTest {
         val viewModel = AccountStoreCouponsViewModel(coupons, initialStoreId = store.id, onStoreChosen = mock())
 
         // Then
-        assertThat(viewModel.totalAmount).isEqualTo("1,20 €")
+        assertThat(viewModel.totalAmount).isEqualTo("1,20 €")
         assertThat(viewModel.coupons).hasSize(1)
         assertThat(viewModel.isMyStore.get()).isTrue()
     }
@@ -50,7 +50,7 @@ class AccountStoreCouponsViewModelTest {
 
         // Then
         assertThat(viewModel.isMyStore.get()).isFalse()
-        assertThat(viewModel.totalAmount).isEqualTo("4 €")
+        assertThat(viewModel.totalAmount).isEqualTo("4 €")
         assertThat(viewModel.coupons).hasSize(2)
     }
 

@@ -42,7 +42,9 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           override val standardProductScoreInnit: ProductScoreInnit?,
                           override val customProductScoreInnit: ProductScoreInnit? = null,
                           val isPresentAlcoholProduct: Boolean? = false,
-                          var isFromZoom: Boolean = false) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
+                          var isFromZoom: Boolean = false,
+                          val repairIndex: String? = null,
+                          val energyClass: String? = null) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 
 @Parcelize
@@ -87,10 +89,10 @@ data class ProductInfoSection(val id: String,
                               val type: String,
                               val label: String,
                               val value: String) : Parcelable {
-                                  companion object {
-                                      const val ALLERGENE_ID = "allergenes"
-                                  }
-                              }
+    companion object {
+        const val ALLERGENE_ID = "allergenes"
+    }
+}
 
 @Parcelize
 data class ProductNutrition(val label: String?,
@@ -216,3 +218,8 @@ enum class INNIT_ADDITIVE_RATING(val key: String) {
 
 const val INNIT_BIO_KEY = "BIO"
 const val BIO_KEY_JSON = 69
+
+
+fun ProductDetails.hasNoAlimentaryLegalMention(): Boolean {
+    return !energyClass.isNullOrBlank() || !repairIndex.isNullOrBlank()
+}

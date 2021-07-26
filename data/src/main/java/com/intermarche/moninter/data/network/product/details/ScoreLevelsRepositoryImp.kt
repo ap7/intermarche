@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.GsonBuilder
-import com.intermarche.moninter.domain.product.InnitLabel
+import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.InnitLabelContainer
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
@@ -21,7 +21,7 @@ import io.reactivex.Single
 class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : ScoreLevelsRepository {
     private var nutritionLevel: List<ScoreNutritionLevel> = emptyList()
     private var additiveLevels: List<ScoreAdditiveLevel> = emptyList()
-    private var innitLabels : List<InnitLabel> = emptyList()
+    private var innitLabels : List<QualityLabel> = emptyList()
     override fun getScoreLevelByKey(key: String): Single<Optional<ScoreLevel>> {
         return getScoreLevels()
                 .map {
@@ -68,7 +68,7 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
         }
     }
 
-    override fun getLabelsByKey(keys:IntArray, sortTypeLabels: SORT_TYPE_LABELS):Single<List<InnitLabel>>{
+    override fun getLabelsByKey(keys:IntArray, sortTypeLabels: SORT_TYPE_LABELS):Single<List<QualityLabel>>{
         if (innitLabels.isNotEmpty()){
             return Single.just(innitLabels.filter { innitLabel -> innitLabel.key in keys }.sortedBy { it.order })
         }
@@ -92,7 +92,7 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
 
     }
 
-    override fun getQualificationsInnit(): Single<List<InnitLabel>> {
+    override fun getQualificationsInnit(): Single<List<QualityLabel>> {
         return if (innitLabels.isNotEmpty()) {
             Single.just(innitLabels.filter { innitLabel -> innitLabel.order > 0 }.sortedBy { it.order })
         } else {

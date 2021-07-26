@@ -54,7 +54,11 @@ data class ProductDetailsJson(
         @SerializedName("itemId") val itemId: String? = null,
         @SerializedName("itemParentId") val itemParentId: String? = null,
         @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson? = null,
-        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null)
+        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
+        @SerializedName("energyClass") val energyClass: String? = null,
+        @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null)
+
+data class RepairIndexJson(@SerializedName("value") val value: Double?)
 
 data class AlternativeProductJson(@SerializedName("origin") val provider: String?, @SerializedName("product") val productJson: ProductJson)
 

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <data>
         <variable name="model"
-            type="com.intermarche.moninter.ui.product.details.ProductInnitQualificationDetailsViewModel" />
+            type="com.intermarche.moninter.ui.product.details.ProductQualificationDetailsViewModel" />
     </data>
     <merge
         xmlns:tools="http://schemas.android.com/tools">
@@ -12,12 +12,12 @@
 			android:id="@+id/section_qualifs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableStart="@drawable/ic_labels"
+            drawableStartRes="@{model.sectionIconRes}"
+            textRes="@{model.sectionTextRes}"
             android:paddingStart="@dimen/value_16dp"
             android:paddingTop="@dimen/value_8dp"
             visible="@{model!=null &amp;&amp; model.visibile}"
             android:paddingEnd="@dimen/value_16dp"
-            android:text="@string/product_qualification_details_header"
             android:drawableEnd="@{model.isExpended ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
             android:onClick="@{()->model.onToggleClicked()}"
             android:paddingBottom="@dimen/value_8dp"
@@ -37,7 +37,7 @@
                 android:layout_width="0dp"
                 layoutManager="@{model.getLayoutManager(context)}"
                 app:layout_constraintEnd_toEndOf="parent"
-                autobind="@{model.innitLabelViewModels}"
+                autobind="@{model.qualityLabelViewModels}"
                 itemDecoration="@{model.getItemDecoration}"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

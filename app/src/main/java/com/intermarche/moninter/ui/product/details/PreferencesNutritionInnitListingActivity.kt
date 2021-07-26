@@ -5,6 +5,7 @@ import androidx.activity.viewModels
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.PreferencesNutritionLisitingActvityBinding
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -54,7 +55,7 @@ class PreferencesNutritionInnitListingViewModel(private val scoreLevelsRepositor
                     Observable.fromIterable(it)
                 }
                 .map {
-                    ProductInnitQualificationViewModel(first = false,picto = it.picto,label = it.display).apply {
+                    ProductInnitQualificationViewModel(first = false,pictoUrl = "${ BuildConfig.CDN_URL}${it.picto}.png",label = it.display).apply {
                         isVisible.set(true)
                     }
                 }

@@ -16,6 +16,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -39,6 +40,7 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
+import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
@@ -50,6 +52,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.details.hasNoAlimentaryLegalMention
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
@@ -138,8 +141,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    tagContext: TagContext,
                                    private val scoreLevelsRepository: ScoreLevelsRepository,
                                    private val dynamicPositionsRepository: DynamicPositionsRepository,
-                                   private val cartInitialQuantityLabel: String = "",
-                                   private val unavailableRepository: SharedPreferencesUnavailableRepository,
+                                   cartInitialQuantityLabel: String = "",
+                                   unavailableRepository: SharedPreferencesUnavailableRepository,
                                    val stoFormat: StoFormat?,
                                    private val openedFrom: OpenedFrom?,
                                    remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver, TransitionListener {
@@ -174,7 +177,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     })
     val priceVisibility: ObservableBoolean = ObservableBoolean(!(product.idProduit.isBlank() && product.addToCartRules?.addToCart == false))
     val unavailableBottomViewModel = BottomViewUnavailableModel(productUnavailable, productInfoUnavailableType, unavailableRepository)
+    val isNoAlimentaryLegalMentionVisible = ObservableBoolean(false)
 
+    val imageUrlEnergyClass = ObservableField<String?>()
+    val imageUrlRepairIndex = ObservableField<String?>()
     /* ****************************************
     * Exposed dynamic vals
    * ****************************************/
@@ -210,16 +216,16 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         lotProductsList?.map {
             ProductItemViewModel(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                    resources = resources,
-                    isEditable = false,
-                    readOnly = true,
-                    expandedViews = mutableSetOf(),
-                    listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                        override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
-                            tagManager.sendOpenProductCriteo(product, null)
-                            onLotProductCompositionClick.value = product
-                        }
-                    })
+                                 resources = resources,
+                                 isEditable = false,
+                                 readOnly = true,
+                                 expandedViews = mutableSetOf(),
+                                 listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                                     override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                                         tagManager.sendOpenProductCriteo(product, null)
+                                         onLotProductCompositionClick.value = product
+                                     }
+                                 })
         }?.map {
             it.isAddToListVisible = false
             lotProductsViewModelList.add(it)
@@ -230,6 +236,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
         const val ID_PICTO_JACKPOT = 29
+        const val REPAIRABILITY_CDN_REPO = "repairability/"
+        const val ENERGY_CDN_REPO = "energy/"
     }
     /* ****************************************
      * Exposed vals : static
@@ -465,7 +473,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val layoutWeightSum = ObservableField<Float>()
     val lotProductsViewModelList = ObservableArrayList<ProductItemViewModel>()
     val hasLotProduct = ObservableBoolean(false)
-    val productInnitQualificationViewModel = ObservableField<ProductInnitQualificationDetailsViewModel>()
+    val productQualificationViewModel = ObservableField<ProductQualificationDetailsViewModel>()
     var needRefresh: Boolean = false
 
 
@@ -526,17 +534,17 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         isLoading.set(true)
                     }
                 }.subscribe({
-                                                               handler.post {
-                                                                   setDetails(it)
-                                                                   isLoading.set(false)
-                                                               }
-                                                           }, { error ->
-                                                               handler.post {
-                                                                   detailsLoadedObservable.postValue(null)
-                                                                   Timber.w(error)
-                                                                   isLoading.set(false)
-                                                               }
-                                                           })
+                                handler.post {
+                                    setDetails(it)
+                                    isLoading.set(false)
+                                }
+                            }, { error ->
+                                handler.post {
+                                    detailsLoadedObservable.postValue(null)
+                                    Timber.w(error)
+                                    isLoading.set(false)
+                                }
+                            })
 
     }
 
@@ -624,8 +632,18 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         loadDetails()
     }
 
+    private fun formatImageUrlNoAlimentaryMention(cdnRepo: String, mention: String?): String? {
+        return if (!mention.isNullOrBlank()) {
+            "${BuildConfig.CDN_URL}${cdnRepo}${mention}.png"
+        } else null
+    }
+
     private fun setDetails(productDetails: ProductDetails) {
         setAlternativeProducts(productDetails)
+        imageUrlEnergyClass.set(formatImageUrlNoAlimentaryMention(cdnRepo = ENERGY_CDN_REPO, productDetails.energyClass))
+        imageUrlRepairIndex.set(formatImageUrlNoAlimentaryMention(cdnRepo = REPAIRABILITY_CDN_REPO, productDetails.repairIndex))
+        isNoAlimentaryLegalMentionVisible.set(productDetails.hasNoAlimentaryLegalMention())
+
         detailsLoadedObservable.postValue(productDetails)
         productDetails.getScoreInnit()?.let { productScoreInnit ->
             val productInnitLabelsKeys = mutableListOf<Int>()
@@ -640,12 +658,13 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                          ?: emptyList()).flatten().distinct().map { it.key })
 
 
-            if (productInnitLabelsKeys.isNotEmpty()) productInnitQualificationViewModel.set(ProductInnitQualificationDetailsViewModel(labelsKeys = productInnitLabelsKeys.toIntArray(), scoreLevelsRepository = scoreLevelsRepository, onExpendView = {
-                onExpendLabels.value = it
-            }, onLabelClicked = { oldValue: Int, newValue: Int ->
-                onLabelClicked.value = Pair(newValue, oldValue)
-            }))
-
+            if (productInnitLabelsKeys.isNotEmpty()) {
+                productQualificationViewModel.set(ProductInnitQualificationDetailsViewModel(keys = productInnitLabelsKeys.toIntArray(), scoreLevelsRepository = scoreLevelsRepository, onExpendView = {
+                    onExpendLabels.value = it
+                }, onLabelClicked = { oldValue: Int, newValue: Int ->
+                    onLabelClicked.value = Pair(newValue, oldValue)
+                }))
+            }
             scoreInnitViewModel.set(Optional(value =
                                              ScoreInnitViewModel(productScoreInnit = productScoreInnit,
                                                                  scoreInnitType = productDetails.getScoreInnitType(),
@@ -674,6 +693,22 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         } ?: kotlin.run {
             hasScoreInnitNutrition.set(false)
             scoreInnitViewModel.set(Optional(null))
+            val noAlimentaryQualityLabel = mutableListOf<QualityLabel>()
+            productDetails.energyClass?.let {
+                noAlimentaryQualityLabel.add(QualityLabel(1, display = resources.getString(R.string.energy_class_title), picto = formatImageUrlNoAlimentaryMention(ENERGY_CDN_REPO, it)
+                        ?: "", description = resources.getString(R.string.energy_class_description), order = 1))
+            }
+            productDetails.repairIndex?.let {
+                noAlimentaryQualityLabel.add(QualityLabel(2, display = resources.getString(R.string.repair_index_title), picto = formatImageUrlNoAlimentaryMention(REPAIRABILITY_CDN_REPO, it)
+                        ?: "", description = resources.getString(R.string.repair_index_description), order = 2))
+            }
+            if (noAlimentaryQualityLabel.isNotEmpty()) {
+                productQualificationViewModel.set(ProductNoAlimentaryLabelViewModel(noAlimentaryQualityLabel.toTypedArray(), onExpendView = {
+                    onExpendLabels.value = it
+                }, onLabelClicked = { oldValue: Int, newValue: Int ->
+                    onLabelClicked.value = Pair(newValue, oldValue)
+                }))
+            }
         }
         product.privateData = productDetails.product.privateData
         if (openedFrom != FROM_PROSPECTUS) {
@@ -761,7 +796,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             ProductDetailsActivity.NavigationTabs.INFOS -> tab.shouldBeDisplayed = productInfoSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.NUTRITION -> tab.shouldBeDisplayed = productNutritionSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed = productAlternativesSectionVisibility.get()
-            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productInnitQualificationViewModel.get() != null
+            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null
         }
         return tab
     }
@@ -917,7 +952,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         super.onCleared()
         countDownTimerFlashSale?.cancel()
         compositeDisposable.clear()
-        productInnitQualificationViewModel.get()?.compositeDisposable?.clear()
+        productQualificationViewModel.get()?.compositeDisposable?.clear()
         productAlternatives.get()?.compositeDisposable?.clear()
     }
 
@@ -1003,3 +1038,4 @@ fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, 
 data class AddToShoppingList(val product: Product, val productNutrition: ProductNutrition?)
 data class AddToCartParams(val product: Product, val offerId: String?, val productNutrition: ProductNutrition?)
 data class QuantityUpdateParams(val product: Product, val quantityIncrementCount: Int, val offerId: String?)
+

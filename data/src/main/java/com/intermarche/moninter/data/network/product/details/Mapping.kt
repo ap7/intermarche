@@ -37,8 +37,14 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                         ?: emptyList(),
                 standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels),
                 customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels),
-                isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled()
+                isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled(),
+                energyClass = energyClass,
+                repairIndex = repairIndex.toDomain()
         )
+
+private fun RepairIndexJson?.toDomain(): String? {
+    return this?.value?.toString()?.replace(".", "_")
+}
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKCal = energyKCal?.toInt(),
@@ -144,26 +150,26 @@ private fun String.checkVal(): String {
 fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()): ProductScoreInnit? {
 
     return this?.default?.let { score ->
-            val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
-            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }
-                                             ?: emptyList())
-            qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.toProductInnitQualification() }?.filter { it !in qualificationList }
-                                             ?: emptyList())
+        val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
+        qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }
+                                         ?: emptyList())
+        qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.toProductInnitQualification() }?.filter { it !in qualificationList }
+                                         ?: emptyList())
 
 
-            this.scoreInnitRatingJson?.key?.let { key ->
-                ProductScoreInnit(score = score,
-                                  keyRating = key,
-                                  scoreLevel = scoreLevels?.firstOrNull { it.key == key },
-                                  additives = this.additiveJson?.mapNotNull {
-                                      it.toDomain()
-                                  } ?: emptyList(),
-                                  avoidables = labelsJson?.avoidables?.mapNotNull { it.toProductInnitQualification() },
-                                  isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
-                                          ?: false,
-                                  productInnitQualifications = if (qualificationList.isNotEmpty()) qualificationList else null)
-            }
+        this.scoreInnitRatingJson?.key?.let { key ->
+            ProductScoreInnit(score = score,
+                              keyRating = key,
+                              scoreLevel = scoreLevels?.firstOrNull { it.key == key },
+                              additives = this.additiveJson?.mapNotNull {
+                                  it.toDomain()
+                              } ?: emptyList(),
+                              avoidables = labelsJson?.avoidables?.mapNotNull { it.toProductInnitQualification() },
+                              isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
+                                      ?: false,
+                              productInnitQualifications = if (qualificationList.isNotEmpty()) qualificationList else null)
         }
+    }
 }
 
 fun ProductInnitKeyValueJson.toProductInnitQualification(): ProductInnitQualification? {

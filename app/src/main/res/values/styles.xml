@@ -1041,6 +1041,12 @@
 		<item name="cornerSizeBottomLeft">0dp</item>
 	</style>
 
+    <style name="no_alimentary_legal_mention_image_style">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">@dimen/value_48dp</item>
+    </style>
+
+
     <style name="ReplaceButton" parent="AppTheme.Button">
         <item name="android:layout_marginEnd">@dimen/value_8dp</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>

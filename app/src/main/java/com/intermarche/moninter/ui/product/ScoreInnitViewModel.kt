@@ -21,7 +21,7 @@ import com.bumptech.glide.Glide
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.product.InnitLabel
+import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
@@ -31,7 +31,6 @@ import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
@@ -99,16 +98,16 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
                     scoreLevelsRepository.getLabelsByKey(qualifcations.map { it.key }.toIntArray(),sortTypeLabels = ORDER)
                             .subscribeOn(Schedulers.io())
                             .flatMapObservable {
-                                Observable.fromIterable(it.mapIndexed { index: Int, innitLabel: InnitLabel ->
+                                Observable.fromIterable(it.mapIndexed { index: Int, innitLabel: QualityLabel ->
                                     val display:String =  qualifcations.firstOrNull{item ->innitLabel.key== item.key}?.details?.let { details ->
                                         if (details.isNotBlank()){
                                             String.format( WordingServiceImp.getStringByName(innitLabel.display),details)
                                         }else{
                                             ""
                                         }
-                                    }?:innitLabel.display
-                                    ProductInnitQualificationViewModel(label = display,picto = innitLabel.picto,first = index==0).apply {
-                                        isVisible.set(index<intialQualificationToShow)
+                                    } ?: innitLabel.display
+                                    ProductInnitQualificationViewModel(label = display, pictoUrl = "${BuildConfig.CDN_URL}${innitLabel.picto}.png", first = index == 0).apply {
+                                        isVisible.set(index < intialQualificationToShow)
                                     }
                                 })
                             }

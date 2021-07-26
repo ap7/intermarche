@@ -216,6 +216,30 @@
                 tools:src="@drawable/ic_nutri_score_a" />
 
         </LinearLayout>
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/no_alimentary_legal_mention_container"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/container_scores"
+            android:background="@color/grey_header"
+            android:paddingVertical="@dimen/value_16dp"
+            visible="@{model.isNoAlimentaryLegalMentionVisible()}"
+            animated="@{true}"
+            android:gravity="center">
+
+            <ImageView style="@style/no_alimentary_legal_mention_image_style"
+                visible="@{model.imageUrlEnergyClass!=null}"
+                imageUrl="@{model.imageUrlEnergyClass}"
+                android:layout_marginEnd="@dimen/value_8dp"/>
+            <ImageView
+                style="@style/no_alimentary_legal_mention_image_style"
+                visible="@{model.imageUrlRepairIndex!=null}"
+                imageUrl="@{model.imageUrlRepairIndex}"
+                android:layout_marginStart="8dp"/>
+         </LinearLayout>
+
 
         <TextView android:id="@+id/product_details_brand"
             style="@style/AppTheme.TextAppearance.Title.H3"
@@ -227,7 +251,7 @@
             android:transitionName="@string/shared_elt_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/container_scores"
+            app:layout_constraintTop_toBottomOf="@+id/no_alimentary_legal_mention_container"
             tools:text="Pâturages" />
 
         <TextView android:id="@+id/product_details_name"

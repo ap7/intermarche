@@ -2332,6 +2332,11 @@
     <string name="cart_recommendation_title">Un produit oublié ?</string>
     <string name="cart_recommendation_help">Retrouvez ici les produits que vous achetez régulièrement. Fini, les oublis !</string>
 
-
+    <!--no alimentary label-->
+    <string name="energy_class_title">La classe énergétique</string>
+    <string name="energy_class_description"><b>L’étiquette-énergie</b> éclaire sur les performances énergétiques des produits électroménagers. L’efficacité énergétique va de <b>A</b> (pour les produits les moins gourmands en énergie) à <b>G</b> (pour les produits les plus énergivores).</string>
+    <string name="repair_index_title">L’indice de réparabilité</string>
+    <string name="repair_index_description">Il permet de savoir si un produit peut facilement être réparé ou non. L’indice de réparabilité prend la forme d’un barème qui va de 1 à 10. Plus la note du produit est élevée et plus il est facile de le réparer. À l’inverse, plus la note du produit est basse et plus il est difficile de le réparer.</string>
+    <string name="no_alimentary_section_title">Mieux comprendre pour mieux choisir</string>
 </resources>
 

@@ -294,7 +294,7 @@
                         </FrameLayout>
 
                         <include layout="@layout/product_qualifaction_details_container_layout"
-                            bind:model="@{model.productInnitQualificationViewModel}" />
+                            bind:model="@{model.productQualificationViewModel}" />
 
                         <TextView android:id="@+id/similar_offer_title"
                             style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"

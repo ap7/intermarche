@@ -1,13 +1,11 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.auth
 
-import android.net.Uri
 import android.os.Build
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.utils.eq
-import org.bouncycastle.asn1.pkcs.AuthenticatedSafe
-import org.json.JSONObject
-import org.json.JSONString
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -16,12 +14,11 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
-import org.mockito.junit.MockitoJUnitRunner
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [Build.VERSION_CODES.P])
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AuthStateManagerTest {
 
     @Mock lateinit var preferencesStorage: PreferencesStorage

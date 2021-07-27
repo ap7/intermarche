@@ -2,10 +2,8 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.AccountJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -14,9 +12,11 @@ import com.intermarche.moninter.data.network.account.management.willInvalidateTo
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -45,7 +45,7 @@ class NetworkAccountServiceTest {
     private lateinit var onLinePreferences: OnlinePreferences
     private lateinit var accountApi: AccountApi
     @Mock private lateinit var prefsStorage: PreferencesStorage
-    @Mock private lateinit var authStateManager: AuthStateManager
+    @Mock private lateinit var authStateManager: AuthStateRepository
     @Mock private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
 
     @Before
@@ -291,7 +291,7 @@ class NetworkAccountServiceTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
                 accountApi = api,
-                authStateManager = mock(),
+                authStateRepository = mock(),
                 onlinePreferences = onlinePreferences,
                 saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
                 genders = emptyList(),
@@ -347,7 +347,7 @@ class NetworkAccountServiceTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
                 accountApi = api,
-                authStateManager = mock(),
+                authStateRepository = mock(),
                 onlinePreferences = onlinePreferences,
                 saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
                 genders = emptyList(),

@@ -5,14 +5,13 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
-
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
 import io.reactivex.disposables.CompositeDisposable

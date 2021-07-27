@@ -7,7 +7,7 @@ import java.nio.charset.Charset
 
 
 @Throws(UnsupportedEncodingException::class)
-internal fun String.decodeJwt(): String {
+fun String.decodeJwt(): String {
     val split = split("\\.".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
     Timber.d("JWT_DECODED Payload : ${getJson(split[1])}")
     return getJson(split[1])

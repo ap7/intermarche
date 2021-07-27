@@ -9,7 +9,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -60,6 +59,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig

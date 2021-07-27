@@ -35,9 +35,9 @@ android {
             }
         }
 
-        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                appScheme            : "${app_scheme}",
-                                hostName             : "${app_host}"]
+        manifestPlaceholders = [appAuthRedirectScheme: "com.data",
+                                appScheme            : "data",
+                                hostName             : "data"]
     }
 
     buildTypes {
@@ -48,6 +48,11 @@ android {
     }
 
     testOptions {
+        defaultConfig{
+            manifestPlaceholders = [appAuthRedirectScheme: "com.data",
+                                    appScheme            : "data",
+                                    hostName             : "data"]
+        }
         unitTests {
             includeAndroidResources = true
             returnDefaultValues = true
@@ -83,7 +88,6 @@ dependencies {
 
     api 'com.jakewharton:disklrucache:2.0.2'
 
-    implementation "net.openid:appauth:$appauth_version"
     api "com.batch.android:batch-sdk:$batch_version"
     implementation "com.github.imangazalievm:slugify:$slugify_version"
 

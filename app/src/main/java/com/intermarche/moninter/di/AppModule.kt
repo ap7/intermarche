@@ -20,7 +20,6 @@ import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -60,6 +59,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
@@ -132,6 +132,7 @@ import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -328,8 +329,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountService(accountApi: AccountApi, authStateManager: AuthStateManager, onlinePreferences: OnlinePreferences, userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
-        return NetworkAccountService(accountApi, authStateManager, onlinePreferences, userLoyaltyStoreInteractor, genders, countries, gson)
+    fun provideAccountService(accountApi: AccountApi, authStateRepository: AuthStateRepository, onlinePreferences: OnlinePreferences, userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
+        return NetworkAccountService(accountApi, authStateRepository, onlinePreferences, userLoyaltyStoreInteractor, genders, countries, gson)
     }
 
     @Provides

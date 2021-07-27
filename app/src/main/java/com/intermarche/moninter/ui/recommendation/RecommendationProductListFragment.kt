@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_L
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
+import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -30,13 +31,16 @@ class RecommendationProductListFragment : BaseFragment() {
         private const val PRODUCT_ID_KEY = "product_id"
         private const val PRODUCTS_KEY = "products_key"
         private const val SCOPE_KEY = "scope"
+        private const val IS_REPLACE_SCOPE = "isReplaceScope"
+
 
         @JvmStatic
-        fun newInstance(productId: String, scope: RecommendationScope) =
+        fun newInstance(productId: String, scope: RecommendationScope, isReplaceScope: Boolean) =
                 RecommendationProductListFragment().apply {
                     arguments = Bundle().apply {
                         putString(PRODUCT_ID_KEY, productId)
                         putSerializable(SCOPE_KEY, scope)
+                        putSerializable(IS_REPLACE_SCOPE, isReplaceScope)
                     }
                 }
 
@@ -45,6 +49,8 @@ class RecommendationProductListFragment : BaseFragment() {
                     arguments = Bundle().apply {
                         putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
                         putSerializable(SCOPE_KEY, scope)
+                        putSerializable(IS_REPLACE_SCOPE, false)
+
                     }
                 }
 
@@ -56,15 +62,17 @@ class RecommendationProductListFragment : BaseFragment() {
     private var productList: List<Product>? = null
     @Inject lateinit var viewModelFactoryBuilder: RecommendationListViewModelFactoryBuilder
 
-    val mainViewModel by activityViewModels<RecommendationMainViewModel>()
+    var isReplaceScope = false
     val viewModel: RecommendationListViewModel by viewModels {
-        viewModelFactoryBuilder.build(mainViewModel.isReplaceScope)
+        viewModelFactoryBuilder.build(isReplaceScope)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
             arguments?.let {
+                isReplaceScope = it.getBoolean(IS_REPLACE_SCOPE, false)
+
                 it.getString(PRODUCT_ID_KEY)?.let { id ->
                     productId = id
                 }
@@ -76,7 +84,6 @@ class RecommendationProductListFragment : BaseFragment() {
         } catch (e: Exception) {
             activity?.finish()
         }
-        mainViewModel.isReplaceScope
     }
 
     override fun onAttach(context: Context) {
@@ -120,7 +127,7 @@ class RecommendationProductListFragment : BaseFragment() {
             activity?.let { context ->
                 quantityUpdateParams?.let { paramas ->
                     QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, isProductReplace = mainViewModel.isReplaceScope, offerId = paramas.offerId, stoFormat = null)
+                            ?: paramas.quantityIncrementCount, isProductReplace = isReplaceScope, offerId = paramas.offerId, stoFormat = null)
                 }
             }
         })

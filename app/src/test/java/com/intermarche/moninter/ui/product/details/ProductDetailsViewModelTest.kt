@@ -276,7 +276,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0, stock = 10))))
         viewModelTest.initViewModel()
         //then
-        Truth.assertThat(viewModelTest.price.get().toString()).isEqualTo("EUR7.43")
+        Truth.assertThat(viewModelTest.price.get().toString()).contains("7.43")
     }
 
     /* ****************************************

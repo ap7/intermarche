@@ -30,7 +30,7 @@ class RecommendationMainViewModelFactoryBuilder(
 }
 
 
-class RecommendationMainViewModel(
+open class RecommendationMainViewModel(
         product: Product?,
         override val shoppingCart: ShoppingCart,
         override val userSession: UserSession,

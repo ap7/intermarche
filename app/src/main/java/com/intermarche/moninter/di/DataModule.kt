@@ -14,7 +14,6 @@ import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
@@ -45,7 +44,6 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
 import com.intermarche.moninter.data.network.account.management.AccountApi
@@ -58,7 +56,7 @@ import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
-import com.intermarche.moninter.data.network.auth.AuthRepositoryImpl
+import com.intermarche.moninter.tools.auth.AuthRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
@@ -128,6 +126,7 @@ import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.AccountService
@@ -212,6 +211,8 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig

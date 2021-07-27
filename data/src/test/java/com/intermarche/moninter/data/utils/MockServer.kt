@@ -8,9 +8,14 @@ import org.junit.rules.ExternalResource
 
 class MockServer : ExternalResource() {
 
-    private val server = MockWebServer().apply {
-        setDispatcher(DefaultTestDispatcher())
+    private fun buildMockServer(): MockWebServer {
+        System.setProperty("javax.net.ssl.trustStore", "NONE")
+        return MockWebServer().apply {
+            setDispatcher(DefaultTestDispatcher())
+        }
     }
+
+    private val server = buildMockServer()
 
     val baseUrl: String
         get() = server.url("/").toString()
@@ -42,7 +47,7 @@ class MockServer : ExternalResource() {
 
     fun takeRequest(): RecordedRequest {
         return server.takeRequest() ?: throw IllegalStateException("Call Start before")
-     }
+    }
 
     class DefaultTestDispatcher : Dispatcher() {
         override fun dispatch(request: RecordedRequest?): MockResponse {

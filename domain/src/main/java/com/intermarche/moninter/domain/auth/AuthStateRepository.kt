@@ -9,4 +9,7 @@ interface AuthStateRepository {
     fun getEndSessionUrl(): String?
 
     fun isAuthorized(): Observable<Boolean>
+    fun removeAuthState()
+    fun askForAFreshToken()
+
 }

@@ -1,9 +1,8 @@
-package com.intermarche.moninter.data.network.account
+package com.intermarche.moninter.auth
 
 import android.os.Build
 import com.google.gson.Gson
-import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.store.Data
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -14,6 +13,8 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -26,18 +27,24 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito
+import org.mockito.Mockito.anyString
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.LooperMode
+import org.robolectric.annotation.LooperMode.Mode.PAUSED
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [Build.VERSION_CODES.P])
+@LooperMode(PAUSED)
+
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class NetworkSyncAccountServiceTest {
 
     @Mock lateinit var accountService: AccountService
@@ -50,8 +57,6 @@ class NetworkSyncAccountServiceTest {
     @Mock lateinit var batchTagSender: BatchTagSender
 
     private val gson = Gson()
-
-    private val storeJson = Data.Json().storeJson
 
     private lateinit var itmConnectService: NetworkSyncAccountService
 
@@ -75,7 +80,7 @@ class NetworkSyncAccountServiceTest {
 
     @Before
     fun before() {
-        MockitoAnnotations.initMocks(this)
+        MockitoAnnotations.openMocks(this)
 
         ItmSchedulers.initForTests()
 
@@ -100,7 +105,7 @@ class NetworkSyncAccountServiceTest {
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //then
         itmConnectService.syncUserInfo().test()
                 .assertComplete()
@@ -162,7 +167,6 @@ class NetworkSyncAccountServiceTest {
     }
 
 
-
     @Test
     fun should_call_signOut_when_sign_in_fail() {
         given(authStateManager.currentState).willReturn(currentState)
@@ -176,6 +180,7 @@ class NetworkSyncAccountServiceTest {
 
         Mockito.verify(userSession, once()).signOut()
     }
+
     @Test
     fun should_not_squash_user_data_when_sync_failed_and_parameter_specified() {
         given(authStateManager.currentState).willReturn(currentState)
@@ -199,7 +204,6 @@ class NetworkSyncAccountServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 
@@ -222,7 +226,6 @@ class NetworkSyncAccountServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 
@@ -245,7 +248,6 @@ class NetworkSyncAccountServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(false)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
         val newState = mock<AuthState>()
         given(newState.accessToken).willReturn(ALTERNATE_TOKEN)
 
@@ -276,7 +278,6 @@ class NetworkSyncAccountServiceTest {
                 Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
                 Single.just(account),
                 Single.just(account))
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 

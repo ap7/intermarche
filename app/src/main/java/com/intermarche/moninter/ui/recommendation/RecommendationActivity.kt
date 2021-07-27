@@ -70,10 +70,10 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
         supportFragmentManager.beginTransaction()
                 .replace(R.id.list_recommendation_fragment, if (isReplaceScope) {
                     if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) ProductReplacementLegacyFragment.newInstance(productUnavailable) else RecommendationProductListFragment.newInstance(viewModel.productId
-                                                                                                                                                                                                      ?: "", PRODUCT)
+                                                                                                                                                                                                      ?: "", PRODUCT,isReplaceScope)
                 } else {
                     RecommendationProductListFragment.newInstance(viewModel.productId
-                                                                          ?: "", PRODUCT)
+                                                                          ?: "", PRODUCT,isReplaceScope)
                 })
                 .commit()
         toolbar?.setNavigationOnClickListener { finish() }

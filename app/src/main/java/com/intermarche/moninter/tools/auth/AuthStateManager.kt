@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.tools.auth
 
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
@@ -62,11 +62,11 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage): Auth
         return state
     }
 
-    fun askForAFreshToken() {
+    override fun askForAFreshToken() {
         currentState.needsTokenRefresh = true
     }
 
-    fun removeAuthState() {
+    override fun removeAuthState() {
         replace(AuthState())
         removeState()
     }

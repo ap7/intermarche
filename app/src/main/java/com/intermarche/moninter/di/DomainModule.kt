@@ -3,7 +3,6 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.data.UniqueIdGeneratorImp
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
@@ -120,6 +119,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton

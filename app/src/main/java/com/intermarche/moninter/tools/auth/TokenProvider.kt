@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.local.account
 
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR

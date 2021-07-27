@@ -1,22 +1,18 @@
-package com.intermarche.moninter.data
+package com.intermarche.moninter.auth
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType.ALL
-import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.twice
 import io.reactivex.Completable
-import io.reactivex.Single
 import net.openid.appauth.AuthState
 import org.junit.Before
 import org.junit.Test
@@ -40,7 +36,7 @@ class ItmUserSessionTest {
     @Before
     fun setup() {
         FeatureFlippingLocal.init(preferences)
-        itmUserSession = ItmUserSession(onlinePreferences = onlinePreferences, authStateManager = authStateManager, userCacheService = userCacheService, newsletterOptionsStorage =newsletterOptionsStorage,shoppingCartSyncer = cartSyncer)
+        itmUserSession = ItmUserSession(onlinePreferences = onlinePreferences, authStateManager = authStateManager, userCacheService = userCacheService, newsletterOptionsStorage = newsletterOptionsStorage, shoppingCartSyncer = cartSyncer)
 
         given(cartSyncer.clearData(ALL)).willReturn(Completable.complete())
 

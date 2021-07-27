@@ -368,22 +368,18 @@
                                 android:gravity="start"
                                 android:text="@string/home_univers_title" />
 
-                            <HorizontalScrollView
-								android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/value_4dp"
-                                android:layout_marginEnd="@dimen/value_4dp"
-                                android:scrollbars="none">
-
-                                <LinearLayout android:id="@+id/list_univers"
-                                    autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
-                                    onItemClick="@{productUniversesViewModel::onItemClick}"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/value_16dp"
-                                    android:contentDescription="@string/home_universes_content_desc"
-                                    android:orientation="horizontal" />
-                            </HorizontalScrollView>
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/list_univers"
+                                autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
+                                layoutManager="@{productUniversesViewModel.getLayoutManager(context)}"
+                                onItemClick="@{productUniversesViewModel::onItemClick}"
+                                android:paddingStart="@dimen/value_4dp"
+                                android:paddingEnd="@dimen/value_4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="@dimen/height_home_category"
+                                android:layout_marginTop="@dimen/value_16dp"
+                                android:contentDescription="@string/home_universes_content_desc"
+                                android:orientation="horizontal" />
                         </LinearLayout>
 
 

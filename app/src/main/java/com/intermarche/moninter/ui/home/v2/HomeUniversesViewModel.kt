@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.home.v2
 
+import android.content.Context
 import androidx.databinding.ObservableArrayList
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
@@ -25,6 +28,9 @@ class HomeUniversesViewModel(private val getUniverses: GetUniversesUseCase,
     val actionGoToPromoGallery = EmptyLiveEvent()
     val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
 
+    fun getLayoutManager(context: Context): RecyclerView.LayoutManager {
+        return LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+    }
 
     fun setHomeUniverse(onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null): Disposable {
         return getUniverses.execute(
@@ -50,10 +56,9 @@ class HomeUniversesViewModel(private val getUniverses: GetUniversesUseCase,
             .toList()
         }
         .observeOn(ItmSchedulers.mainThread())
-        .doOnSubscribe {
-            homeUniverseItemViewModels.clear()
-        }
         .subscribe({
+
+                       homeUniverseItemViewModels.clear()
                        homeUniverseItemViewModels.addAll(it)
                    }, {
                        homeUniverseItemViewModels.clear()

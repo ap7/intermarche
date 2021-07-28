@@ -6,6 +6,7 @@ import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -62,16 +63,18 @@ class ProductDetailsViewModelTest {
     private val mockCartObservable = BehaviorSubject.create<Collection<Item>>()
     @Mock private lateinit var mockPrefs: SharedPreferences
 
+    @Mock private lateinit var userSession: UserSession
+
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        MockitoAnnotations.initMocks(this)
+        MockitoAnnotations.openMocks(this)
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = openedFrom, remoteParamsUseCase = mock())
+    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null, product: Product = this.product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, userSession = userSession, productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock(), openedFrom = openedFrom, remoteParamsUseCase = mock())
 
 
     /* ****************************************
@@ -277,6 +280,15 @@ class ProductDetailsViewModelTest {
         viewModelTest.initViewModel()
         //then
         Truth.assertThat(viewModelTest.price.get().toString()).contains("7.43")
+    }
+
+    @Test
+    fun should_not_show_add_to_list_when_product_id_is_blank() {
+        //given
+        given(userSession.isSignedIn()).willReturn(true)
+        val viewModelTest = viewModel(productDetails = productDetails.copy(product = product.copy(idProduit = "")),product = product.copy(idProduit = ""))
+        //then
+        assertThat(viewModelTest.isAddToListVisible.get()).isFalse()
     }
 
     /* ****************************************

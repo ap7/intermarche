@@ -92,6 +92,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = if (isAvailable) R.color.black else R.color.text_light_shade
+    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && !grayImage)
 
 
     init {
@@ -124,10 +125,9 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
         }
     }
 
-    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
 
     fun updateShoppingListAvailability(ecommerce: Boolean) {
-        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected)
+        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && !grayImage)
     }
 
     fun onCheckedChanged(checked: Boolean) {
@@ -154,9 +154,9 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            if (!isProductReplace){
+            if (!isProductReplace) {
                 listener.onShoppingCartClick(cellModel, stoFormat)
-            }else{
+            } else {
                 listener.onShoppingCartQuantityClick(cellModel, stoFormat)
             }
         }

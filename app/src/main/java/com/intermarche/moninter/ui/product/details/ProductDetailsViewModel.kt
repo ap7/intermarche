@@ -287,7 +287,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val hasScoreInnitNutrition: ObservableBoolean = ObservableBoolean(false)
 
 
-    var isAddToListVisible = ObservableBoolean(!product.isMarketPlace && userSession.isSignedIn())
+    var isAddToListVisible = ObservableBoolean(!product.isMarketPlace && userSession.isSignedIn() && product.idProduit.isNotBlank())
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -488,7 +488,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         compositeDisposable += observeEcommerceAvailable(storesManager)
                 .subscribe({ isEcommerce ->
                                // We refresh the visibility of the shopping list icon with the new status of the PDV
-                               isAddToListVisible.set(isEcommerce && !product.isMarketPlace && userSession.isSignedIn())
+                               isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
                            }, {
                                Timber.e(it)
                            })

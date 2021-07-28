@@ -1,21 +1,22 @@
 package com.intermarche.moninter.ui
 
+import android.location.Address
 import androidx.lifecycle.ViewModel
 import com.google.android.libraries.places.api.model.TypeFilter
 import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch
-import com.intermarche.moninter.ui.store.PlaceSearch.Address
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
-import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import timber.log.Timber
 import java.util.Locale
 import kotlin.properties.Delegates
 
@@ -27,7 +28,6 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
 
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
-    val errorsRelay = PublishRelay.create<Throwable>()
     var countryAutoCompleteFilter: String? = "FR"
 
     var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
@@ -35,13 +35,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                 .map {
                     return@map Locale("", it)
                 }.filter {
-                    it.isO3Country.toUpperCase() == newValue.toUpperCase()
-                }
-                .map { locale ->
-                    locale.country?.let {
-                        countryAutoCompleteFilter = it
-                    }
-
+                    it.isO3Country.equals(newValue, ignoreCase = true)
                 }
     }
 
@@ -52,7 +46,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
     fun observeAutoCompletePlaceResult(filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
                 .filter {
-                    it.isNotEmpty()
+                    it.isNotBlank() && it.length >= 2
                 }
                 .withLatestFrom(observeLastKnownLocation()
                                         .map { LatLonBounds.create(it, radiusInMeter = 100) }
@@ -103,26 +97,15 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return false
     }
 
-    fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<Address> {
+    fun observePlaceSearchResult(): Observable<Optional<Address>> {
         return geocodeQueryRelay
-                .flatMap { (id, text) ->
-                    when {
-                        id != null -> placeSearch.getPlaceByIdSingle(id).toObservable()
-                        else -> placeSearch.geocodeSingle(text, DEFAULT_BOUNDARIES).toObservable()
-                    }.subscribeOn(scheduler)
-                            .doOnError { errorsRelay.accept(it) }
+                .flatMap { (_, text) ->
+                    placeSearch.getPlaceByTextSingle(text).map { Optional(it) }.toObservable()
+                            .onErrorReturn {
+                                Timber.e(it.toString())
+                                empty<Address>()
+                            }
                 }
     }
 
-    fun getFullAddressByLatLon(scheduler: Scheduler = ItmSchedulers.io()): Observable<android.location.Address> {
-        return observePlaceSearchResult(scheduler)
-                .flatMap {
-                    placeSearch.getFullAddress(latLon = it.latLon)
-                }
-
-    }
-
-    fun observeErrors(): Observable<Throwable> {
-        return errorsRelay
-    }
 }

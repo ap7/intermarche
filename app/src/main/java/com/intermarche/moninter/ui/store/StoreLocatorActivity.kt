@@ -381,16 +381,19 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (name, latLon) ->
-                               shouldCollapseStoresBottomSheet = true
-                               searchLayoutManager.setQuery(name)
-                               searchLayoutManager.clearFocus()
-                               latLon?.let {
-                                   storeMapManager.centerMap(it, LOCAL_ZOOM)
+                .subscribe({
+                               it.value?.let {
+                                   shouldCollapseStoresBottomSheet = true
+                                   searchLayoutManager.setQuery(it.getAddressLine(0))
+                                   searchLayoutManager.clearFocus()
+                                   storeMapManager.centerMap(latLon = LatLon(latitude = it.latitude, it.longitude), LOCAL_ZOOM)
+                               } ?: kotlin.run {
+                                   displaySnackbar(R.string.error_unexpected, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
                                }
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")
+
                            })
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
@@ -403,7 +406,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAutoCompletePlaceResult()")
                            })
 
-        compositeDisposable += viewModel.observeErrors().subscribe({ error ->
+        compositeDisposable += viewModel.errorsRelay.subscribe({ error ->
                                                                        Timber.e(error, "error happened during communication with server ")
                                                                        val message = error.toCommonErrorString(resources)
                                                                        displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
@@ -472,6 +475,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {
             storeMapManager.enableMyLocation(true)
             locationPermissionGranted = true
@@ -539,10 +543,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onStoreSaved(store: Store) = onSuccess(store)
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
-        /** TODO
-         * An unresolvable error has occurred and a connection to Google APIs could not be established.
-         * Display an error message, or handle the failure silently
-         **/
 
     }
 }

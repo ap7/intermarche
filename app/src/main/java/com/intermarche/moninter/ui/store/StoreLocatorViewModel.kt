@@ -45,7 +45,7 @@ class StoreLocatorViewModel(locationSource: LocationSource,
 
 
     private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
-
+    val errorsRelay = BehaviorRelay.create<Throwable>()
 
     enum class StoreType(val value: Int) {
         DRIVE(0),

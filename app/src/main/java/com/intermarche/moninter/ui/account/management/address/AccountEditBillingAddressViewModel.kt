@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.PlacesViewModel
@@ -26,6 +25,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.store.PlaceSearch
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 data class EditBillingAddressViewModelAssets(val countries: List<Country>, val updateInteractor: UpdateUserBillingAddressInteractor)
@@ -64,11 +64,13 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     var getPlacesAutoComplete = true
 
     init {
-        compositeDisposable += getFullAddressByLatLon()
+        compositeDisposable += observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               city.set(it.locality ?: "")
-                               zipCode.set(it.postalCode ?: "")
+                .subscribe({ optional ->
+                               optional?.get()?.let {
+                                   city.set(it.locality ?: "")
+                                   zipCode.set(it.postalCode ?: "")
+                               }
                            }, {
                                Timber.e(it.toString())
                            })

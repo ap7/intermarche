@@ -6,7 +6,6 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import com.google.android.gms.common.ConnectionResult
@@ -14,7 +13,6 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
@@ -111,21 +109,15 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
                            })
 
 
-        compositeDisposable += addressSearchViewModel.getFullAddressByLatLon()
+        compositeDisposable += addressSearchViewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               onAddressResolvedListener.onAddressResolved(it)
+                            it.value?.let {
+                                onAddressResolvedListener.onAddressResolved(it)
+                            }
                            }, {
                                Timber.e(it.toString())
                            })
-
-        compositeDisposable += addressSearchViewModel.observeErrors().subscribe({ error ->
-                                                                                    Log.e("placeQuery", error.toString())
-                                                                                    Timber.e(error, "error happened during communication with server ")
-                                                                                }, {
-                                                                                    Timber.e(it)
-                                                                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeErrors()")
-                                                                                })
 
     }
 

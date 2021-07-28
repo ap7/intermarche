@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store
 
+import android.location.Address
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
@@ -28,8 +29,8 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -195,53 +196,13 @@ class StoreLocatorViewModelTest {
     }
 
     @Test
-    fun should_search_place_by_geocode_id_when_new_place_query_with_id() {
-        // Given
-        val viewModel = viewModel(StoreType.DRIVE)
-        val observable = viewModel.observePlaceSearchResult().test()
-        val placeQuery = PlaceQuery("id", "fullText")
-        val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
-
-        given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.just(address))
-
-        // When
-        viewModel.newPlaceQuery(placeQuery)
-
-        // Then
-        observable.assertValueCount(1)
-                .assertNoErrors()
-                .assertValueAt(0) { it == address }
-
-    }
-
-    @Test
     fun should_geocode_search_fail_silently_and_publish_error_when_error_occurs() {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
         val observable = viewModel.observePlaceSearchResult().test()
-        val errors = viewModel.observeErrors().test()
         val placeQuery = PlaceQuery("id", "fullText")
 
-        given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.error(RuntimeException("For tests")))
-
-        // When
-        viewModel.newPlaceQuery(placeQuery)
-
-        // Then
-        observable.assertValueCount(0)
-        errors.assertValueCount(1)
-                .assertValueAt(0) { it is RuntimeException }
-    }
-
-    @Test
-    fun should_search_place_by_geocode_text_when_new_place_query_without_id() {
-        // Given
-        val viewModel = viewModel(StoreType.DRIVE)
-        val placeQuery = PlaceQuery(null, "searchText")
-        val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
-        given(placeSearch.geocodeSingle(eq("searchText"), any())).willReturn(Maybe.fromSingle(Single.just(address)))
-
-        val observable = viewModel.observePlaceSearchResult().test()
+        given(placeSearch.getPlaceByTextSingle(eq("fullText"))).willReturn(Single.error(RuntimeException("For tests")))
 
         // When
         viewModel.newPlaceQuery(placeQuery)
@@ -249,9 +210,10 @@ class StoreLocatorViewModelTest {
         // Then
         observable.assertValueCount(1)
                 .assertNoErrors()
-                .assertValueAt(0) { it == address }
+                .assertValueAt(0) { it.value == null }
 
     }
+
 
     @Test
     fun should_filter_stores_when_accepting_a_filter() {

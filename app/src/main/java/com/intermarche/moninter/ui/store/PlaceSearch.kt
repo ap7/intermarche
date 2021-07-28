@@ -7,24 +7,21 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.tasks.Task
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
-import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.model.RectangularBounds
 import com.google.android.libraries.places.api.model.TypeFilter
-import com.google.android.libraries.places.api.net.FetchPlaceRequest
-import com.google.android.libraries.places.api.net.FetchPlaceResponse
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsResponse
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.maps.android.SphericalUtil
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import timber.log.Timber
 import java.io.IOException
-import java.util.Arrays
 
 
 interface PlaceSearch {
@@ -35,12 +32,14 @@ interface PlaceSearch {
                                       val secondaryText: CharSequence)
 
     data class Address(val name: String,
+                       val zipCode: String? = null,
+                       val city: String? = null,
                        val latLon: LatLon?)
 
 
     fun autocomplete(query: String, bounds: LatLonBounds, country: String? = "FR", filter: TypeFilter? = null): Task<FindAutocompletePredictionsResponse>
     fun geocode(locationName: String, bounds: LatLonBounds): Address?
-    fun getPlaceAddressById(id: String): Task<FetchPlaceResponse>
+    fun decodeAddressByText(text: String): android.location.Address
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
     fun getCityBounds(city: String): LatLonBounds?
     fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR", filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
@@ -75,41 +74,22 @@ interface PlaceSearch {
         }
     }
 
-    fun getPlaceByIdSingle(id: String): Single<Address> {
-        return Single.create { emitter ->
-            try {
-                getPlaceAddressById(id).addOnSuccessListener {
-                    val place = it.place
-                    emitter.onSuccess(Address(place.name?.let {
-                        "${place.name}, ${place.address}"
-                    } ?: "${place.address}", place.latLng?.toLatLon()))
-                }.addOnFailureListener {
-                    emitter.onError(it)
-                }
-            } catch (e: Exception) {
-                emitter.onError(e)
-            }
+    fun getPlaceByTextSingle(text: String): Single<android.location.Address> {
+        return Single.fromCallable {
+            return@fromCallable decodeAddressByText(text)
         }
+                .subscribeOn(ItmSchedulers.io())
     }
 
     fun getZipCodeAndCityFromLatlon(latLon: LatLon): Single<Pair<String, String>> {
         return Single.just(getCityZipCodeByLatLng(latLon))
 
     }
-
-    fun getFullAddress(latLon: LatLon?): Observable<android.location.Address>
 }
 
 class GooglePlaceSearch(private val token: AutocompleteSessionToken = AutocompleteSessionToken.newInstance(),
                         private val geocoder: Geocoder,
                         private val client: PlacesClient) : PlaceSearch {
-
-    override fun getFullAddress(latLon: LatLon?): Observable<Address> =
-            Observable.fromCallable {
-                geocoder.getFromLocation(latLon?.latitude ?: 0.0, latLon?.longitude
-                        ?: 0.0, 1).first()
-            }
-
 
     override fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address? {
         return geocoder
@@ -131,11 +111,8 @@ class GooglePlaceSearch(private val token: AutocompleteSessionToken = Autocomple
         return client.findAutocompletePredictions(request)
     }
 
-    override fun getPlaceAddressById(id: String): Task<FetchPlaceResponse> {
-        val placeFields = Arrays.asList(Place.Field.ADDRESS, Place.Field.LAT_LNG)
-        val request = FetchPlaceRequest.builder(id, placeFields)
-                .build()
-        return client.fetchPlace(request)
+    override fun decodeAddressByText(text: String): Address {
+        return geocoder.getFromLocationName(text, 1).first()
     }
 
     override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
@@ -181,6 +158,6 @@ class GooglePlaceSearch(private val token: AutocompleteSessionToken = Autocomple
         val address = (0..maxAddressLineIndex).fold(arrayListOf<String>()) { sb, index ->
             sb.apply { getAddressLine(index)?.let { if (it.isNotEmpty()) add(it) } }
         }.joinToString(", ")
-        return PlaceSearch.Address(address, LatLon(latitude, longitude))
+        return PlaceSearch.Address(address, zipCode = this.postalCode, city = this.locality, LatLon(latitude, longitude))
     }
 }

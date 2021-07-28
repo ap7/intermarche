@@ -111,10 +111,13 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     }
 
     init {
-        disposables += getFullAddressByLatLon()
+        disposables += observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               cityViewModel.zipCode.set(it.postalCode ?: "")
+                .subscribe({ optional ->
+                               optional.value?.let {
+                                   cityViewModel.zipCode.set(it.postalCode ?: "")
+                                   cityViewModel.city.set(it.locality ?: "")
+                               }
                            }, {
                                Timber.e(it.toString())
                            })

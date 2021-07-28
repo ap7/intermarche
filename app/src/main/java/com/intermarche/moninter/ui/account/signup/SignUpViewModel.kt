@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -65,9 +67,8 @@ class SignUpViewModel(private val accountService: AccountService,
 
     val liveLinkClick = MutableLiveData<String>()
 
-
     override fun onPartnersLinkClicked() {
-        liveLinkClick.value = WordingServiceImp.getStringByName("optin_account_creation_form_partners_link")
+        liveLinkClick.value = MonInterApplication.getStringI18N(R.string.optin_account_creation_form_partners_link).toString()
     }
 
     override val isCreation: Boolean = true

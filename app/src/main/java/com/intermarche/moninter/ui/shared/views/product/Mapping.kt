@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -59,47 +60,52 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
     is ImmediateReduction ->
         when (type) {
             BenefitType.PERCENTAGE -> expirationDate?.let {
-                WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION).format(PriceFormatter.format(locale, currency, unitAmount),
-                                                                                                             DateFormatter.format(it))
-            } ?: WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE)
-                    .format(PriceFormatter.format(locale, currency, unitAmount))
+                getStringI18N(R.string.benefit_immediate_reduction_percentage_description,
+                    PriceFormatter.format(locale, currency, unitAmount), DateFormatter.format(it))
+            } ?: getStringI18N(
+                R.string.benefit_immediate_reduction_percentage_description_without_end_date,
+                PriceFormatter.format(locale, currency, unitAmount))
             BenefitType.AMOUNT -> expirationDate?.let {
-                WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION)
-                        .format(DateFormatter.format(it))
+                getStringI18N(
+                    R.string.benefit_immediate_reduction_amount_description,
+                    DateFormatter.format(it))
             } ?: ""
         }
 
     is LoyaltyCardBenefit -> expirationDate?.let {
-        WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_DESCRIPTION)
-                .format(PriceFormatter.format(locale, currency, amount),
-                        DateFormatter.format(it))
+        getStringI18N(R.string.benefit_loyalty_card_description,
+                PriceFormatter.format(locale, currency, amount),
+                DateFormatter.format(it))
     } ?: ""
     is BundleDiscount -> expirationDate?.let {
         when (type) {
-            BundleDiscount.Type.PERCENTAGE -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION)
-                    .format(PriceFormatter.format(locale, currency, amount),
-                            bundleSize,
-                            DateFormatter.format(it))
-            BundleDiscount.Type.AMOUNT -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION)
-                    .format(bundleSize,
-                            DateFormatter.format(it))
-            BundleDiscount.Type.UNIT -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION)
-                    .format(PriceFormatter.format(locale, currency, amount),
-                            bundleSize,
-                            DateFormatter.format(it))
+            BundleDiscount.Type.PERCENTAGE -> getStringI18N(
+                R.string.benefit_bundle_discount_percentage_description,
+                PriceFormatter.format(locale, currency, amount),
+                bundleSize,
+                DateFormatter.format(it))
+            BundleDiscount.Type.AMOUNT ->
+                getStringI18N(
+                    R.string.benefit_bundle_discount_amount_description,
+                    bundleSize,
+                    DateFormatter.format(it))
+            BundleDiscount.Type.UNIT ->
+                getStringI18N(
+                    R.string.benefit_bundle_discount_unit_description,
+                    PriceFormatter.format(locale, currency, amount),
+                    bundleSize,
+                    DateFormatter.format(it))
         }
     } ?: ""
 
     is CurrentlyBenefit -> {
         expirationDate?.let {
-            WordingServiceImp.getStringByName(CURRENTLY_BENEFIT_DESCRIPTION)
-                    .format(DateFormatter.format(it))
+            getStringI18N(R.string.currently_benefit_description, DateFormatter.format(it))
         } ?: ""
     }
     is GoodDealBenefit -> {
         expirationDate?.let {
-            WordingServiceImp.getStringByName(GOOD_DEAL_BENEFIT_DESCRIPTION)
-                    .format(DateFormatter.format(it))
+            getStringI18N(R.string.good_deal_benefit_description, DateFormatter.format(it))
         } ?: ""
     }
     else -> throw IllegalArgumentException("Unknown Benefit type $this")

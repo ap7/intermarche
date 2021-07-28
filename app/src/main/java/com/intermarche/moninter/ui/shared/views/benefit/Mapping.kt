@@ -1,26 +1,16 @@
 package com.intermarche.moninter.ui.shared.views.benefit
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.GoodDealBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.freeUnits
-import com.intermarche.moninter.domain.product.paidUnits
+import com.intermarche.moninter.app.MonInterApplication.Companion.getQuantityStringI18N
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.store.prospectus.BenefitUiFlutter
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_TEXT
-import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_TEXT
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
-import java.util.Currency
-import java.util.Locale
+import java.util.*
 
 
 fun Benefit.toFlutter(resources: AndroidResources,
@@ -30,12 +20,11 @@ fun Benefit.toFlutter(resources: AndroidResources,
         is ImmediateReduction -> BenefitUiFlutter(
                 background = resources.getString(R.color.benefit_immediate_reduction),
                 leftText = toLeftText(resources, locale, currency),
-                rightText = WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT)
-        )
+                rightText = getStringI18N(R.string.benefit_immediate_reduction_text))
 
         is LoyaltyCardBenefit -> BenefitUiFlutter(background = resources.getString(R.color.benefit_loyalty_card),
                                                   leftText = toLeftText(resources, locale, currency),
-                                                  rightText = WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_TEXT).format(amount.toInt()))
+                                                  rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()))
 
         is BundleDiscount -> BenefitUiFlutter(background = resources.getString(R.color.benefit_bundle_discount),
                                               leftText = toLeftText(resources, locale, currency).toString(),
@@ -53,13 +42,13 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                         currency: Currency): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT).toSpannable(),
+                                       rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toSpannable(),
                                        endIcon = R.drawable.ic_bri_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
 
     is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_TEXT).format(amount.toInt()).toSpannable(),
+                                       rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()).toSpannable(),
                                        endIcon = R.drawable.ic_loyalty_card_benefit_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
 

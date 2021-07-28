@@ -20,6 +20,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
 import com.intermarche.moninter.data.util.toSlugify
@@ -358,7 +359,7 @@ class PaymentActivity : CheckoutFlowActivity(
     private fun handelLoyaltyExceedError() {
         dialog = showAlertDialog {
             setTitle(R.string.information)
-            setMessage(WordingServiceImp.getStringByName("loyalty_exceed_error_dialog_message"))
+            setMessage(getStringI18N(R.string.loyalty_exceed_error_dialog_message))
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 paymentViewModel.resetCashback()

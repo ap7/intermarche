@@ -3,19 +3,8 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_DESCRIPTION
-import com.intermarche.moninter.ui.CURRENTLY_BENEFIT_DESCRIPTION
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -25,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
-import java.util.Locale
+import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -37,13 +26,13 @@ class MappingTest {
     fun before() {
         locale = Locale.FRANCE
         WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION)).willReturn("Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction.")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION)).willReturn("Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_LOYALTY_CARD_DESCRIPTION)).willReturn("Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s.")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION)).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION)).willReturn("Pour l'achat de %1\$d produits jusqu'au %2\$s.")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION)).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
-        given(WordingServiceImp.wordingRepository.getStringByName(CURRENTLY_BENEFIT_DESCRIPTION)).willReturn("Offre valable jusqu'au %s.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_percentage_description")).willReturn("Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_amount_description")).willReturn("Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_loyalty_card_description")).willReturn("Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_percentage_description")).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_amount_description")).willReturn("Pour l'achat de %1\$d produits jusqu'au %2\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_unit_description")).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName("currently_benefit_description")).willReturn("Offre valable jusqu'au %s.")
     }
 
     @Test

@@ -1,12 +1,82 @@
 package com.intermarche.moninter.tools.wording
 
+import android.content.res.Resources
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.utils.getResourceIdName
+import com.jcminarro.philology.PhilologyRepository
 import javax.inject.Inject
 
 object WordingServiceImp : WordingService() {
-    fun getStringByName(name: String): String {
-        return wordingRepository.getStringByName(name) ?: ""
+    fun getStringByName(name: String): String? {
+        return wordingRepository.getStringByName(name)
+    }
+
+    fun getPlurals(key: String, quantityString: String): String?  {
+        try {
+            val idField = R.plurals::class.java.getDeclaredField(key)
+            idField.getInt(idField)
+        } catch (e: java.lang.Exception) {
+            return null
+        }
+        // Try to get remote version with appropriate plural,
+        // then fallback on "other" plural value (manage the "zero, two, few, many" cases)
+        // and then fallback on non-plural value.
+        return wordingRepository.getStringByName("${key}_$quantityString")
+            ?: wordingRepository.getStringByName("${key}_other")
+            ?: wordingRepository.getStringByName("$key")
+    }
+
+    fun getStringI18N(resources: Resources, @StringRes stringRes: Int): String {
+        return getStringByName(resources.getResourceEntryName(stringRes)) ?:
+            resources.getString(stringRes)
+    }
+
+    fun getStringI18N(resources: Resources, @StringRes stringRes: Int, vararg formatArgs: Any): String {
+        return (getStringByName(resources.getResourceEntryName(stringRes))
+            ?: resources.getString(stringRes))
+            .format(*formatArgs)
+    }
+
+    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int): String {
+        val quantityString = when (quantity) {
+            0 -> "zero"
+            1 -> "one"
+            else -> "other"
+        }
+        return getPlurals(resources.getResourceEntryName(pluralsRes), quantityString) ?:
+        resources.getQuantityString(pluralsRes, quantity)
+    }
+}
+
+object PhilologyRepositoryImp : PhilologyRepository {
+
+    override fun getText(key: String): CharSequence? {
+        if (getResId(key) == -1) return null
+        return WordingServiceImp.getStringByName(key)
+    }
+
+    private fun getResId(key: String): Int {
+        return try {
+            val idField = R.string::class.java.getDeclaredField(key)
+            idField.getInt(idField)
+        } catch (e: java.lang.Exception) {
+            -1
+        }
+    }
+
+    override fun getPlural(key: String, quantityString: String): CharSequence?  {
+        try {
+            val idField = R.plurals::class.java.getDeclaredField(key)
+            idField.getInt(idField)
+        } catch (e: java.lang.Exception) {
+            return null
+        }
+        return WordingServiceImp.getPlurals(key, quantityString)
     }
 }
 

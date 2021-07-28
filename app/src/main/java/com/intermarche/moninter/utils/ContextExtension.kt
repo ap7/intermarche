@@ -19,6 +19,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -36,6 +37,8 @@ import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESI
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.wording.WordingService
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate

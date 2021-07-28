@@ -6,9 +6,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Resources
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.PreferenceManager
 import com.adjust.sdk.Adjust
@@ -55,6 +58,7 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -84,6 +88,22 @@ class MonInterApplication : BuildTypeApplication() {
         const val RATING_POPUP_TITLE = "notation"
         const val CONSENT_KEY = "IABTCF_TCString"
         const val PROSPECTUS_ENGINE = "prospectus_engine"
+
+        internal lateinit var resources: Resources
+
+        // This Helper use a static instance of MonInterApplication to get string resources without
+        // requiring context argument.
+        fun getStringI18N(@StringRes stringRes: Int): String {
+            return WordingServiceImp.getStringI18N(resources, stringRes)
+        }
+
+        fun getStringI18N(@StringRes stringRes: Int, vararg formatArgs: Any): String {
+            return WordingServiceImp.getStringI18N(resources, stringRes, *formatArgs)
+        }
+
+        fun getQuantityStringI18N(@PluralsRes pluralsRes: Int, quantity: Int): String {
+            return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity)
+        }
     }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
@@ -102,6 +122,8 @@ class MonInterApplication : BuildTypeApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        MonInterApplication.resources = resources
+
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
         WordingServiceImp.init(injector)
@@ -137,25 +159,6 @@ class MonInterApplication : BuildTypeApplication() {
         flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
         flutterEngine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault()) // Start executing Dart code to pre-warm the FlutterEngine.
         FlutterEngineCache.getInstance().put(PROSPECTUS_ENGINE, flutterEngine) // Cache the FlutterEngine to be used by FlutterActivity.
-    }
-
-
-    object PhilologyRepositoryImp : PhilologyRepository {
-
-        override fun getText(key: String): CharSequence? {
-            if (getResId(key) == -1) return null
-            val remoteWording = WordingServiceImp.getStringByName(key)
-            return if (remoteWording.isEmpty()) null else remoteWording
-        }
-
-        private fun getResId(key: String): Int {
-            return try {
-                val idField = R.string::class.java.getDeclaredField(key);
-                idField.getInt(idField);
-            } catch (e: java.lang.Exception) {
-                -1
-            }
-        }
     }
 
     fun initApp() {

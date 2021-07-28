@@ -11,6 +11,7 @@ import android.widget.EditText
 import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -113,10 +114,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun initTitle() {
-        val title = if (viewModel.flowType == LINKING(false)) {
-            WordingServiceImp.getStringByName(ACTIVATE_LOYALTY_CARD_TITLE)
-        } else WordingServiceImp.getStringByName(ASSOCIATE_LOYALTY_CARD_TITLE)
-        setTitle(title)
+        setTitle(MonInterApplication.getStringI18N(
+            if (viewModel.flowType == LINKING(false)) R.string.activate_loyalty_card_title
+            else R.string.associate_loyalty_card_title))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

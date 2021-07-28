@@ -7,8 +7,6 @@ import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_TEXT
-import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_TEXT
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -17,8 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Currency
-import java.util.Locale
+import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -31,10 +28,11 @@ class MappingTest {
 
     @Before
     fun before() {
+
         resources = AndroidResources(RuntimeEnvironment.application)
         WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT)).willReturn("DE REMISE\nIMMÉDIATE")
-        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_LOYALTY_CARD_TEXT)).willReturn("EN AVANTAGE CARTE")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_text")).willReturn("DE REMISE\nIMMÉDIATE")
+        given(WordingServiceImp.wordingRepository.getStringByName("benefit_loyalty_card_text")).willReturn("EN AVANTAGE CARTE")
         locale = Locale.FRANCE
         currency = Currency.getInstance("EUR")
         data = Data()

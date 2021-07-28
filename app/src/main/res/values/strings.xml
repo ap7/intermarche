@@ -508,6 +508,10 @@
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
     <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
 
+    <string name="loyalty_exceed_error_dialog_message">Le montant du solde crédité sur votre carte de fidélité ne semble pas être à jour. Veuillez saisir de nouveau le montant fidélité que vous souhaitez utiliser.</string>
+
+    <string name="associate_loyalty_card_title">Associer ma carte</string>
+    <string name="activate_loyalty_card_title">Activer ma carte</string>
     <string name="menu_action_sopping_cart">Panier</string>
 
     <string name="nav_bar_account">Compte</string>
@@ -1217,6 +1221,11 @@
     <string name="account_help_message_us">Courrier</string>
     <string name="account_help_messenger">Messenger</string>
     <string name="account_help_form">Formulaire</string>
+    <string name="post_address_intermarche_title">Service client Intermarché</string>
+    <string name="post_address_intermarche">CS61704\n35517 Cesson Sévigné CEDEX</string>
+
+
+
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
     <string name="account_contact_form_detail_title">Aide et contact</string>
     <string name="account_contact_form_detail_form_type">Type de demande</string>
@@ -1321,6 +1330,9 @@
         <item quantity="one">OFFERT</item>
         <item quantity="other">OFFERTS</item>
     </plurals>
+
+    <string name="currently_benefit_description">Offre valable jusqu’au %s.</string>
+    <string name="good_deal_benefit_description">Pour l’achat de ce produit jusqu’au %1$s. Le prix affiché tient compte de la réduction.</string>
     <string name="benefit_bundle_discount_percentage_description">Soit %1$s de remise pour l’achat de %2$d produits jusqu’au %3$s.</string>
     <string name="benefit_bundle_discount_amount_description">Pour l’achat de %1$d produits jusqu’au %2$s.</string>
     <string name="benefit_bundle_discount_unit_description">Soit %1$s de remise pour l’achat de %2$d produits jusqu’au %3$s.</string>

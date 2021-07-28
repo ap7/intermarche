@@ -30,8 +30,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
-import com.intermarche.moninter.ui.LOYALTY_SETUP_LINKING_CTA
 import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -94,8 +92,8 @@ class LoyaltyViewModelTest {
         given(localPreferences.isLSUpdateRequested()).willReturn(false)
         given(stickersUseCase.getOperationBanner()).willReturn(Single.error(NoDataAvailableException()))
         WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_CTA_CREATE_CARD)).willReturn("Créer ma carte")
-        given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_SETUP_LINKING_CTA)).willReturn("Activer ma carte")
+        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn("Créer ma carte")
+        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn("Activer ma carte")
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager)
     }
 

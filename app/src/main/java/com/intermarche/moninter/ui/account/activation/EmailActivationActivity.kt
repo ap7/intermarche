@@ -11,10 +11,9 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREADY_ACTIVATED
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
@@ -66,7 +65,10 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_step_1)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
-                body.wording = if (isLsFLowWithCreation) WordingServiceImp.getStringByName(LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE).format(email).toHtmlSpanned() else getString(R.string.signup_success_body, email).toHtmlSpanned()
+                body.text = MonInterApplication.getStringI18N(
+                        if (isLsFLowWithCreation) R.string.loyalty_success_account_creation_card_attach_message
+                        else R.string.signup_success_body,
+                    email).toHtmlSpanned()
                 principal_action.eventName = null
                 principal_action.eventLabel = null
                 with(principal_action) {

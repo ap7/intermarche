@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -64,9 +65,9 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         post.setOnClickListener {
             showAlertDialog {
                 setIcon(R.drawable.ic_img_help)
-                setTitle(WordingServiceImp.getStringByName("post_address_intermarche_title"))
-                setMessage(WordingServiceImp.getStringByName("post_address_intermarche"))
-                setPositiveButton(getString(R.string.close_dialog)) { dialogInterface, _ ->
+                setTitle(getStringI18N(R.string.post_address_intermarche_title))
+                setMessage(getStringI18N(R.string.post_address_intermarche))
+                setPositiveButton(getStringI18N(R.string.close_dialog)) { dialogInterface, _ ->
                     dialogInterface.dismiss()
                 }
             }
@@ -77,7 +78,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
         account_help_faq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
 
-        help_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        help_version_text.text = getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 
     override fun onResume() {

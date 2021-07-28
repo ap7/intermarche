@@ -7,14 +7,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.LOYALTY_LS_ACTIVATION_SUCCESS_BUTTON
-import com.intermarche.moninter.ui.LOYALTY_LS_ATTACH_SUCCESS_BUTTON
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_MESSAGE
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_PAGE_TITLE
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_TITLE
-import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ATTACH_MESSAGE
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
@@ -50,20 +43,24 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         when (val flowType = viewModel.flowType) {
 
             is FlowType.CREATION -> {
-                titleText = getString(R.string.loyalty_success_creation_title)
-                msgText = getString(R.string.loyalty_success_creation_msg, email)
-                btnText = getString(R.string.loyalty_success_button)
+                titleText = getStringI18N(R.string.loyalty_success_creation_title)
+                msgText = getStringI18N(R.string.loyalty_success_creation_msg, email)
+                btnText = getStringI18N(R.string.loyalty_success_button)
             }
             is FlowType.LINKING -> {
-                titleText = getString(R.string.loyalty_success_linking_title)
-                msgText = getString(R.string.loyalty_success_linking_msg)
-                btnText = getString(R.string.loyalty_success_button)
+                titleText = getStringI18N(R.string.loyalty_success_linking_title)
+                msgText = getStringI18N(R.string.loyalty_success_linking_msg)
+                btnText = getStringI18N(R.string.loyalty_success_button)
             }
             is FlowType.LS_CARD_FLOW -> {
-                setTitle(WordingServiceImp.getStringByName(LOYALTY_SUCCESS_CARD_ACTIVATION_PAGE_TITLE))
-                titleText = WordingServiceImp.getStringByName(LOYALTY_SUCCESS_CARD_ACTIVATION_TITLE)
-                msgText = WordingServiceImp.getStringByName(if (flowType.isActivationOnly) LOYALTY_SUCCESS_CARD_ACTIVATION_MESSAGE else LOYALTY_SUCCESS_CARD_ATTACH_MESSAGE)
-                btnText = WordingServiceImp.getStringByName((if (flowType.isActivationOnly) LOYALTY_LS_ACTIVATION_SUCCESS_BUTTON else LOYALTY_LS_ATTACH_SUCCESS_BUTTON))
+                setTitle(getStringI18N(R.string.loyalty_success_card_activation_page_title))
+                titleText = getStringI18N(R.string.loyalty_success_card_activation_title)
+                msgText = getStringI18N(
+                    if (flowType.isActivationOnly) R.string.loyalty_success_card_activation_message
+                    else R.string.loyalty_success_card_attach_message)
+                btnText = getStringI18N(
+                    if (flowType.isActivationOnly) R.string.loyalty_ls_activation_success_button
+                    else R.string.loyalty_ls_attach_success_button)
                 if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }

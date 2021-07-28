@@ -94,14 +94,14 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
     private fun setProductInnitQualification() {
         if (scoreInnitType==CUSTOM){
             productScoreInnit.productInnitQualifications?.let {qualifcations->
-                if (qualifcations.isNotEmpty()){
+                if (qualifcations.isNotEmpty()) {
                     scoreLevelsRepository.getLabelsByKey(qualifcations.map { it.key }.toIntArray(),sortTypeLabels = ORDER)
                             .subscribeOn(Schedulers.io())
                             .flatMapObservable {
                                 Observable.fromIterable(it.mapIndexed { index: Int, innitLabel: QualityLabel ->
                                     val display:String =  qualifcations.firstOrNull{item ->innitLabel.key== item.key}?.details?.let { details ->
                                         if (details.isNotBlank()){
-                                            String.format( WordingServiceImp.getStringByName(innitLabel.display),details)
+                                            String.format(WordingServiceImp.getStringByName(innitLabel.display) ?: "",details)
                                         }else{
                                             ""
                                         }

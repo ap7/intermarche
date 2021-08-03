@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
+import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class GetOrderValidationUseCase(
         private val paymentRepository: PaymentRepository,
@@ -18,6 +19,10 @@ class GetOrderValidationUseCase(
         private val shoppingCartRepository: ShoppingCartRepository,
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val errorMapper: ErrorMapper) {
+
+    companion object {
+        private const val VALIDATION_DEBOUNCE_TIME : Long = 1000
+    }
 
     fun validateOrder(token: String): Completable {
         // If we already call validateOrder and received the validation, continue.
@@ -32,6 +37,8 @@ class GetOrderValidationUseCase(
                         .onErrorResumeNext {
                             Single.error(errorMapper.getErrorFromException(it))
                         }
+                        .toObservable()
+                        .debounce(VALIDATION_DEBOUNCE_TIME, MILLISECONDS)
                         .flatMapCompletable {
                             checkoutInfosRepository.setOrderRecap(it)
                             orderWasPaid()

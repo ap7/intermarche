@@ -640,8 +640,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun setDetails(productDetails: ProductDetails) {
         setAlternativeProducts(productDetails)
-        imageUrlEnergyClass.set(formatImageUrlNoAlimentaryMention(cdnRepo = ENERGY_CDN_REPO, productDetails.energyClass))
-        imageUrlRepairIndex.set(formatImageUrlNoAlimentaryMention(cdnRepo = REPAIRABILITY_CDN_REPO, productDetails.repairIndex))
+        imageUrlEnergyClass.set(formatImageUrlNoAlimentaryMention(cdnRepo = ENERGY_CDN_REPO, mention = productDetails.energyClass))
+        imageUrlRepairIndex.set(formatImageUrlNoAlimentaryMention(cdnRepo = REPAIRABILITY_CDN_REPO, mention = productDetails.repairIndex))
         isNoAlimentaryLegalMentionVisible.set(productDetails.hasNoAlimentaryLegalMention())
 
         detailsLoadedObservable.postValue(productDetails)

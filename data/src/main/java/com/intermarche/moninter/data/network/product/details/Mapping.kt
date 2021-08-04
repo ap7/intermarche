@@ -12,7 +12,7 @@ import com.intermarche.moninter.utils.nullIfEmpty
 
 fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
         ProductDetails(
-                informations = extension?.informations?.toDomain(),
+                informations = extension?.informations?.toDomain(extension.features),
                 nutrition = extension?.nutrition?.toDomain(),
                 nutriscore = extension?.nutriscore?.toDomain(),
                 origin = categories?.origin?.toDomain(),
@@ -76,13 +76,22 @@ private fun ProductNutritionJson?.toDomain() = ProductNutrition(label = this?.la
                                                                 }
 )
 
-private fun ProductInformationsJson?.toDomain() = ProductInformations(label = this?.label,
-                                                                      pictoUrl = this?.pictoUrl,
-                                                                      sections = this?.sections?.map {
-                                                                          it.toDomain()
-                                                                      }
+private fun ProductInformationsJson?.toDomain(features: ProductFeaturesJson?) = ProductInformations(label = this?.label,
+                                                                                                    pictoUrl = this?.pictoUrl,
+                                                                                                    sections = this?.sections?.toDomain(features)
 )
 
+//Merge informations with features
+private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?): List<ProductInfoSection> {
+    val listOfInformations = mutableListOf<ProductInfoSection>()
+    listOfInformations.addAll(this.map { it.toDomain() })
+    features?.sections?.let { list ->
+        if (!list.isNullOrEmpty()) {
+            listOfInformations.addAll(list.map { it.toDomain() })
+        }
+    }
+    return listOfInformations.toList()
+}
 
 private fun toOriginInfo(key: ORIGIN_INFO_KEY, value: String?): OriginInfo? {
     return value?.let {

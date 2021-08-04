@@ -47,7 +47,7 @@ object Data {
             origin = listOf(ProductOriginJson(" - ", "-", "specie", "espagne")),
             nutrition = ProductNutritionJson("label", "url", emptyList()),
 
-            informations = ProductInformationsJson("label", "pictoUrl", emptyList()))
+            informations = ProductInformationsJson("label", "pictoUrl", emptyList()), features = null)
     val productDetailsJson = ProductDetailsJson(
             categories = ProductCategoriesJson(ProductGlobalJson(ecoparticipationDeee = 3.9, imageMarque = "imageMarqueUrl"),
                                                usefulInfo = ProductUsefulInfoJson(

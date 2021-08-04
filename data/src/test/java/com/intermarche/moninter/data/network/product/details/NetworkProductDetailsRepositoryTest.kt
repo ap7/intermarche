@@ -46,7 +46,8 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
+                                                                           ORIGINE.toString(),
+                                                                           FEATURES.toString())), ArgumentMatchers.isNull()))
                 .willReturn(Single.just(detailsJson))
 
         // When
@@ -90,7 +91,8 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString())), ArgumentMatchers.isNull())).willReturn(Single.just(detailsJson))
+                                                                           ORIGINE.toString(),
+                                                                           FEATURES.toString())), ArgumentMatchers.isNull())).willReturn(Single.just(detailsJson))
         // When
         val test = repository.getProductDetails("storeId", "productId").test()
         //Then
@@ -112,7 +114,8 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
+                                                                           ORIGINE.toString(),
+                                                                           FEATURES.toString())), ArgumentMatchers.isNull()))
                 .willReturn(Single.just(detailsJson))
         val test = repository.getProductDetails("storeId", "productId").test()
         test.assertNoErrors()
@@ -135,7 +138,8 @@ class NetworkProductDetailsRepositoryTest {
                                                                            NUTRISCORE.toString(),
                                                                            NUTRITION.toString(),
                                                                            PRIX.toString(),
-                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
+                                                                           ORIGINE.toString(),
+                                                                           FEATURES.toString())), ArgumentMatchers.isNull()))
                 .willReturn(Single.just(detailsJson))
         val test = repository.getProductDetails("storeId", "productId").test()
         test.assertNoErrors()

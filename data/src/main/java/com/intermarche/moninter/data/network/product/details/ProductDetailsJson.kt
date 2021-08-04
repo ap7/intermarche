@@ -100,11 +100,14 @@ data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecopart
 data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,
                                        @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
                                        @SerializedName("nutriscore") val nutriscore: ProductNutriscoreJson?,
-                                       @SerializedName("origine") val origin: List<ProductOriginJson>?)
+                                       @SerializedName("origine") val origin: List<ProductOriginJson>?,
+                                       @SerializedName("features") val features : ProductFeaturesJson?)
 
 data class ProductInformationsJson(@SerializedName("label") val label: String,
                                    @SerializedName("picto") val pictoUrl: String?,
                                    @SerializedName("section") val sections: List<ProductInfoSectionsJson>? = emptyList())
+
+data class ProductFeaturesJson(@SerializedName("section") val sections: List<ProductInfoSectionsJson>?)
 
 data class ProductInfoSectionsJson(@SerializedName("id") val id: String,
                                    @SerializedName("type") val type: String,

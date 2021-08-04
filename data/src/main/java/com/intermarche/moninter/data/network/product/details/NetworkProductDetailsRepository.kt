@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.details
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRISCORE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRITION
@@ -26,7 +27,8 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
                                                              NUTRISCORE.toString(),
                                                              NUTRITION.toString(),
                                                              PRIX.toString(),
-                                                             ORIGINE.toString()).joinToString())
+                                                             ORIGINE.toString(),
+                                                             FEATURES.toString()).joinToString())
         } else {
             itmInterceptor.trackingCodeHeader = trackingCode
             productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
@@ -34,7 +36,8 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
                                                                        NUTRISCORE.toString(),
                                                                        NUTRITION.toString(),
                                                                        PRIX.toString(),
-                                                                       ORIGINE.toString()),
+                                                                       ORIGINE.toString(),
+                                                                       FEATURES.toString()),
                                             if (isMarketPlace) Catalogue.MKP.value else null)
         }
                 .map { Optional(it.toDomain(scoreLevels)) }
@@ -55,6 +58,7 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
         NUTRISCORE,
         NUTRITION,
         PRIX,
-        ORIGINE
+        ORIGINE,
+        FEATURES
     }
 }

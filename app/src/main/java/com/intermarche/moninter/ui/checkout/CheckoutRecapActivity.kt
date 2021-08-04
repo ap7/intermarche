@@ -9,7 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment

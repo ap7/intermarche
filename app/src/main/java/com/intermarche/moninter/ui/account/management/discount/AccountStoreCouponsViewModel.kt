@@ -44,7 +44,7 @@ class AccountStoreCouponsViewModel(private val storeCoupons: StoreCoupons,
     val totalAmount: CharSequence = PriceFormatter.format(
             locale = Locale.getDefault(),
             currency = currency,
-            price = storeCoupons.coupons.sumByDouble { it.amount },
+            price = storeCoupons.coupons.sumOf { it.amount },
             round = true
     )
 

@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedirection.AddressSelected

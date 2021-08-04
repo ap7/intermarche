@@ -50,7 +50,7 @@ fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?, animated:
     if (visible == true) {
         view.show(animated)
     } else {
-        when (whenNotVisible?.toLowerCase()) {
+        when (whenNotVisible?.lowercase()) {
             "gone", null -> view.go(animated)
             "invisible" -> view.hide(animated)
             else -> throw IllegalStateException("Unknown visibility $whenNotVisible")

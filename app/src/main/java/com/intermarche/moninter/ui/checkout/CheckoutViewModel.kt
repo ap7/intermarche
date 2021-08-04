@@ -66,7 +66,7 @@ import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
@@ -158,11 +158,11 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     private fun computeTotalPayable() {
         var total = cartAmount
         if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            total += form.pickedPackages.values.flatten().sumByDouble {
+            total += form.pickedPackages.values.flatten().sumOf {
                 it.pickedShippingType?.price ?: 0.0
             }
         }
-        total += fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
+        total += fees.sumOf { if (it.amount.isFree) .0 else it.amount.value }
         total -= computeReductions()
         totalPayableObservable.value = total
     }
@@ -203,9 +203,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
 
-    val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
-        it.totalDiscount ?: 0.0
-    } ?: 0.0 else uiCartBenefits?.totalDiscountSource ?: 0.0
+    val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMkpV2Enabled())
+        shoppingCart.lastValorisationForCartsV2.value?.values?.sumOf {
+            it.totalDiscount ?: 0.0 } ?: 0.0
+        else uiCartBenefits?.totalDiscountSource ?: 0.0
 
     var benefitUiVisibility = ObservableBoolean(false)
 
@@ -262,7 +263,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
     fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
-            loyaltyBenefitExpirationItemList(timeSlot).sumByDouble { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
+            loyaltyBenefitExpirationItemList(timeSlot).sumOf { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
 
     fun hasLoyaltyCard() = userProfile.hasLoyaltyCard()
 
@@ -296,7 +297,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     private fun getShippingFees(): Double {
         return fees.filter {
             it.type == DELIVERY || it.type == PREPARATION
-        }.sumByDouble { it.amount.value }
+        }.sumOf { it.amount.value }
     }
 
     fun observePlacingOrderWithPayment(): Completable {
@@ -345,7 +346,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                 },
                 orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
                 orderProductQuantity = shoppingCart.getItems().size,
-                orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount },
+                orderItemQuantity = shoppingCart.getItems(ITM).sumOf { item -> item.quantityIncrementCount },
                 pickedDeliveryPartner = deliveryServiceProviderPicked?.second?.label
         )
     }
@@ -465,7 +466,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                            store = store,
                     // TAG NEEDS
                            cartItemCount = shoppingCartSummary.itemCount,
-                           totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
+                           totalFees = fees.sumOf { if (it.amount.isFree) .0 else it.amount.value },
                            totalPayable = totalPayable,
                            orderRecap = recap,
                            orderPlacement = form.toOrderPlacement(store.id, null, deliveryServiceProviderPicked?.first),

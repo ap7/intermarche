@@ -12,7 +12,7 @@ String CAUSE_DESCRIPTION_CRON = "Started by timer"
 pipeline {
     agent {
         docker {
-            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
+            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder:1.0'
             registryUrl 'https://registry-red.mousquetaires.com'
             registryCredentialsId 'docker-stime-registry-credentials'
             args '-u root'

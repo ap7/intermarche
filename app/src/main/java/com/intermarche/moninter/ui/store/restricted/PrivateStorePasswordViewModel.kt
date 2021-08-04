@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.Completable

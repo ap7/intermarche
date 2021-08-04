@@ -20,7 +20,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel

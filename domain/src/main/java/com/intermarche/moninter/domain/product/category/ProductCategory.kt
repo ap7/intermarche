@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.product.category
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ProductCategory(val id: Int,

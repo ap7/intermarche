@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -56,7 +56,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        order = intent.getParcelableExtra(EXTRA_ORDER)
+        order = intent.getParcelableExtra(EXTRA_ORDER) ?: return finish()
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(true)
             setDisplayHomeAsUpEnabled(true)

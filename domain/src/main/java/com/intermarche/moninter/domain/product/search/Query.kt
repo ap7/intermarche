@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.product.search
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 const val DEFAULT_PAGE_SIZE = 20
 data class Query(val text: String? = null,

@@ -36,6 +36,8 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
     private lateinit var homeProspectus: HomeProspectus
+    private var prospectusId: Int = -1
+    private lateinit var prospectusName: String
 
     //================================================
     // Lifecycle
@@ -45,8 +47,8 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
-        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)
-        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)
+        prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)?: return finish()
+        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)?: return finish()
         tagContext.updatePageProspectusName(homeProspectus.name)
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
@@ -79,7 +81,9 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
      * *********************************************/
     private fun inflateFiltersFragment() {
         supportFragmentManager.beginTransaction()
-                .replace(R.id.filters_placeholder, filtersFragment, TAG_PROSPECTUS_FILTERS)
+                .replace(R.id.filters_placeholder,
+                    ProspectusFiltersFragment.newInstance(prospectusName, prospectusId),
+                    TAG_PROSPECTUS_FILTERS)
                 .commit()
     }
 
@@ -88,10 +92,16 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
     //================================================
 
     override fun onSinglePageChosen() {
+        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES)
+            ?: ProspectusPagesFragment.newInstance(prospectusName, prospectusId)
+
+
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder, prospectusPagesFragment, TAG_PROSPECTUS_PAGES)
+                    .replace(R.id.fragment_placeholder,
+                        ProspectusPagesFragment.newInstance(prospectusName, prospectusId),
+                        TAG_PROSPECTUS_PAGES)
                     .commit()
         }
     }
@@ -101,7 +111,9 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
+                    .replace(R.id.fragment_placeholder,
+                        ProspectusGridFragment.newInstance(prospectusName, prospectusId),
+                        TAG_PROSPECTUS_GRID)
                     .commit()
         }
     }
@@ -111,7 +123,9 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder, prospectusListFragment, TAG_PROSPECTUS_LIST)
+                    .replace(R.id.fragment_placeholder,
+                        ProspectusSortedListFragment.newInstance(prospectusName, prospectusId),
+                        TAG_PROSPECTUS_LIST)
                     .commit()
         }
     }
@@ -174,30 +188,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         private const val TAG_PROSPECTUS_LIST = "TAG_PROSPECTUS_LIST"
         private const val TAG_PROSPECTUS_FILTERS = "TAG_PROSPECTUS_FILTERS"
     }
-
-    private val prospectusPagesFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES)
-                ?: ProspectusPagesFragment.newInstance(prospectusName, prospectusId)
-    }
-
-    private val prospectusGridFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID)
-                ?: ProspectusGridFragment.newInstance(prospectusName, prospectusId)
-    }
-
-    private val prospectusListFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST)
-                ?: ProspectusSortedListFragment.newInstance(prospectusName, prospectusId)
-    }
-
-    private val filtersFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_FILTERS)
-                ?: ProspectusFiltersFragment.newInstance(prospectusName, prospectusId)
-    }
-
-    private val prospectusId by lazy { intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1) }
-
-    private val prospectusName by lazy { intent.getStringExtra(PROSPECTUS_NAME_EXTRA) }
 }
 
 private const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"

@@ -74,8 +74,8 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                         eventAttributeslist.add(event.second.first)
                     }
                     else -> {
-                        eventAttributeslist.add(event.second.second.get(id.toUpperCase(Locale.getDefault()))?.toString()
-                                                        ?: event.second.second.get(id.toLowerCase(Locale.getDefault()))?.toString()
+                        eventAttributeslist.add(event.second.second.get(id.lowercase(Locale.getDefault()))?.toString()
+                                                        ?: event.second.second.get(id.lowercase(Locale.getDefault()))?.toString()
                                                         ?: getInsideBundleValue(id, event.second.second)
                                                         ?: "No Value")
                     }
@@ -117,7 +117,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("promotions") as? ArrayList<Bundle>)?.forEach {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.toLowerCase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
                 resultStringList.add(it.toString())
             }
         }
@@ -125,7 +125,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("items") as? Bundle)?.let {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.toLowerCase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
                 resultStringList.add(it.toString())
             }
         }
@@ -133,7 +133,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("items") as? ArrayList<Bundle>)?.forEach {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.toLowerCase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
                 resultStringList.add(it.toString())
             }
         }

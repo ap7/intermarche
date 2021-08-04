@@ -4,7 +4,7 @@ import android.graphics.Color
 import android.os.Parcelable
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterQuestionsType
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmartConsoPreferencesQuestionnaire(val questionnaireId: Int, val label: String, val description: String, val themes: List<SmartConsoPreferencesThemes>, val responseType: List<SmartConsoPreferencesResponseType>, var smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>) : Parcelable

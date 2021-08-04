@@ -221,8 +221,8 @@ class GraphicCharterColorItem(val color: Int, val name: String, colorInt: Int): 
     override val layout: Int = R.layout.debug_graphic_charter_color_item
     override val variable: Int = BR.model
 
-    val hex: String = "#" + Color.alpha(colorInt).toString(16).toUpperCase() +
-            Color.red(colorInt).toString(16).toUpperCase() +
-            Color.green(colorInt).toString(16).toUpperCase() +
-            Color.blue(colorInt).toString(16).toUpperCase()
+    val hex: String = "#" + Color.alpha(colorInt).toString(16).uppercase() +
+            Color.red(colorInt).toString(16).uppercase() +
+            Color.green(colorInt).toString(16).uppercase() +
+            Color.blue(colorInt).toString(16).uppercase()
 }

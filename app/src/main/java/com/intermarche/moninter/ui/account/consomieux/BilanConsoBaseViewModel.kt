@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType

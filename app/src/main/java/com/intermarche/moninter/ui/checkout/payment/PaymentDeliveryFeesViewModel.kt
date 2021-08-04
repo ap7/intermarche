@@ -26,7 +26,8 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
     constructor(pkgs: List<SynchronizedItems.Delivery.Package>) {
         lines = listOf(PaymentDeliveryFeesLineViewModel(
                 null,
-                pkgs.sumByDouble { it.pickedShippingType?.price ?: 0.0 }))
+            pkgs.sumOf { it.pickedShippingType?.price ?: 0.0 }
+        ))
     }
 
     constructor(pickedPartner: ServiceProviderMetaData?,

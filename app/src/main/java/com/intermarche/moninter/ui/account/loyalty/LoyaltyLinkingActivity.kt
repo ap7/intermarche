@@ -15,7 +15,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.*

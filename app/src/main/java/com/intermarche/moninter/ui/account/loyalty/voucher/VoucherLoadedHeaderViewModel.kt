@@ -26,7 +26,7 @@ class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_l
         get() = loaded.size
 
     val totalAmount: Double
-        get() = loaded.sumByDouble { it.amount }
+        get() = loaded.sumOf { it.amount }
 
     val displayedAmount: String
         @Bindable

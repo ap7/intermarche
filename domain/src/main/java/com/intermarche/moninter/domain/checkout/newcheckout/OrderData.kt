@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderS
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class OrderData(

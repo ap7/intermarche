@@ -4,7 +4,7 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 import java.util.Currency
 

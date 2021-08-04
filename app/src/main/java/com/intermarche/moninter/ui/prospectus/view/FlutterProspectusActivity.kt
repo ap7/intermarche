@@ -67,8 +67,8 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
-        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)
-        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)
+        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)?: return finish()
+        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)?: return finish()
         tagContext.updatePageProspectusName(homeProspectus.name)
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

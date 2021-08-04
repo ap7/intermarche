@@ -74,7 +74,8 @@ class PaymentDetailsViewModel(cartPrice: Double,
     fun getFloorFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[LOCATION]?.amount?.toTextColor(context, isEnabled)
 
     @VisibleForTesting
-    val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
+    val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }
+        .sumOf { it.amount.value } - (cashbackValue + discountValue + couponValue)
 
     val totalPriceWithoutLoyalty = totalPrice + cashbackValue
     val total = totalPrice.toPriceLabel()
@@ -84,19 +85,21 @@ class PaymentDetailsViewModel(cartPrice: Double,
     fun getItmShippingFees(): Double {
         return fees.filter {
             it.type == DELIVERY || it.type == PREPARATION
-        }.sumByDouble { it.amount.value }
+        }.sumOf { it.amount.value }
     }
 
     fun getItmPreparationFee(): Double {
-        return fees.filter { fee -> fee.type == PREPARATION }.sumByDouble { it.amount.value }
+        return fees.filter { fee -> fee.type == PREPARATION }
+            .sumOf { it.amount.value }
     }
 
     fun getItmDeliveryFee(): Double {
-        return fees.filter { fee -> fee.type == DELIVERY }.sumByDouble { it.amount.value }
+        return fees.filter { fee -> fee.type == DELIVERY }.sumOf { it.amount.value }
     }
 
     fun getDeliveryExtraCost(): Double {
-        return fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }.sumByDouble { it.amount.value }
+        return fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }
+            .sumOf { it.amount.value }
     }
 }
 

@@ -8,8 +8,8 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepository,

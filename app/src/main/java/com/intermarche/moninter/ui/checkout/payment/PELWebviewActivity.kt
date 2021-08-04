@@ -50,7 +50,7 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 
-        val url = intent.getStringExtra(URL_PARAM)
+        val url = intent.getStringExtra(URL_PARAM)?: return finish()
 
         paymentValidationViewModel.resultObserver.observe(this, Observer { redirectionKey ->
             handleRedirection(redirectionKey)

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.score
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmartConsoPreferencesAnsweredValue(val questionId: Int, var text: String? = null, var answersChosen: List<Int>? = null) : Parcelable

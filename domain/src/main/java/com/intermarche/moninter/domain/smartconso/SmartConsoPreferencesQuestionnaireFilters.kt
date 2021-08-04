@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.smartconso
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmartConsoPreferencesQuestionnaireFilters(var orientation: SmartConsoPreferencesFilterOrientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL, var themesSelected: ArrayList<Int> = arrayListOf(), var filteredQuestionsType: SmartConsoPreferencesFilterQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL) : Parcelable

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.coupon.Coupon
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -17,7 +18,7 @@ import io.reactivex.Single
 import io.reactivex.rxkotlin.toMaybe
 
 class UseItmReductionsUseCase(
-        private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val checkoutInfosRepository: CheckoutInfosRepository,
         private val couponRepository: CouponRepository,
         private val discountCodeRepository: DiscountCodeRepository,
         private val loyaltyRepository: LoyaltyRepository,
@@ -100,7 +101,7 @@ class UseItmReductionsUseCase(
             storeCoupons.filter { it.storeId == userStoreId }
                 .flatMap { it.coupons }
                 .filter { it.deliveryModes.contains(deliveryMode) }
-                .sumByDouble { it.amount }
+                .sumOf { it.amount }
         }
     }
 

@@ -25,6 +25,7 @@ import com.intermarche.moninter.utils.showPopupMenu
 import org.threeten.bp.format.DateTimeFormatter
 import java.lang.System.currentTimeMillis
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 

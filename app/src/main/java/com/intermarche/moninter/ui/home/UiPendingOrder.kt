@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
 

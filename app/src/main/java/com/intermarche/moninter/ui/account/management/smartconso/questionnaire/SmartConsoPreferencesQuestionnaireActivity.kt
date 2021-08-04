@@ -111,7 +111,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         viewModel.scrollToPositionAfterUserAction.observe(this, Observer { pairPositionDelay ->
             val position = pairPositionDelay.first
             val delay = pairPositionDelay.second
-            Handler().postDelayed({
+            Handler(mainLooper).postDelayed({
                 recyclerViewQuestions.smoothScrollToPosition(position)
             }, delay.toLong())
         })

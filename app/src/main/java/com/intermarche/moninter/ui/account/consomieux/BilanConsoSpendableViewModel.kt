@@ -13,7 +13,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel

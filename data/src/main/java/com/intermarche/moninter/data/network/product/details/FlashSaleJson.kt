@@ -6,7 +6,7 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
 import com.intermarche.moninter.utils.toZonedDateTime
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.threeten.bp.format.DateTimeFormatter
 import java.time.Year
 import java.util.Calendar

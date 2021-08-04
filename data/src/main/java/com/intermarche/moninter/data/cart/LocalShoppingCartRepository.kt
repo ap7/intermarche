@@ -34,7 +34,7 @@ import com.intermarche.moninter.domain.product.getChosenOffer
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
@@ -238,7 +238,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 }
                             }
                         }
-                    }.toCompletable()
+                    }.ignoreElement()
     }
 
     private fun reloadDataCompletableV2(isUserConnected: Boolean = isUserConnectedInit, synchronizedItems: SynchronizedItems? = null): Completable {
@@ -392,7 +392,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                             }
                         }
                     }
-                }.toCompletable()
+                }.ignoreElement()
     }
 
     override fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)?): Item {

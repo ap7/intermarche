@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import io.reactivex.Completable
 import io.reactivex.Maybe

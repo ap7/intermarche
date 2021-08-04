@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.remoteconfig
 
 import android.os.Parcelable
 import io.reactivex.Single
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 interface RemotePilotPdvRepo {
     fun getPilotPdvList(): Single<PilotPdv>

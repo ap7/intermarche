@@ -55,7 +55,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
                                      if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
                                      onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
                                  }
-                                 .toCompletable())
+                                 .ignoreElement())
     }
 
 

@@ -44,7 +44,7 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent?.extras?.let {
             // set delay to show to the user the optin change
-            Handler().postDelayed({
+            Handler(mainLooper).postDelayed({
                                       if (!isFinishing) {
                                           if (it.getBoolean(EXTRA_FORCE_OPTIN, false)) {
                                               viewModel.form.mobileNotifications = true

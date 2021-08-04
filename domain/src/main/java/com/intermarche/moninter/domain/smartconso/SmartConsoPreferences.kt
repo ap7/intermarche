@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.smartconso
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmartConsoPreferences(

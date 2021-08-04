@@ -13,6 +13,7 @@ import com.intermarche.moninter.system.AndroidResources
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 /**
  * View Model that describes e-commerce services for a given Store

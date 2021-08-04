@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 data class OrderResponse(
         //--------> payment offline

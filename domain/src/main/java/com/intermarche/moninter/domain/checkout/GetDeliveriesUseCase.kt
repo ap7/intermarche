@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 class GetDeliveriesUseCase(
         private val deliveryMethodsRepository: DeliveryMethodsRepository,

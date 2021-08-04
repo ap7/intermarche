@@ -132,7 +132,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
         val scheme = uri.scheme
-        val host = uri.host?.toLowerCase()
+        val host = uri.host?.lowercase()
 
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)

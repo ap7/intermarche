@@ -30,7 +30,7 @@ class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInter
 
     @get:Bindable("items")
     val count: Int
-        get() = items.sumBy { it.coupons.size }
+        get() = items.sumOf { it.coupons.size }
 
     @get:Bindable
     var items: List<AccountStoreCouponsViewModel> by bindable(emptyList(), BR.items)

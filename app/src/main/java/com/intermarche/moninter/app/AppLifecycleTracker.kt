@@ -35,6 +35,6 @@ class AppLifecycleTracker(val tagManager: TagManager) : Application.ActivityLife
     override fun onActivityPaused(activity: Activity) {}
     override fun onActivityResumed(activity: Activity) {}
     override fun onActivityDestroyed(activity: Activity) {}
-    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle?) {}
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
 }

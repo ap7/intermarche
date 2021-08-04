@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 import java.util.UUID
 

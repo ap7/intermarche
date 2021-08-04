@@ -14,6 +14,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -71,7 +72,17 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
         val locationSource = AndroidLocationSource(this,
                                                    AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
-        viewModel = AccountEditBillingAddressViewModelPlacesFactory(editBillingAddressViewModelAssets = vmAssets, placeSearch = placeSearch, locationSource = locationSource).supply(initialAddress = intent.getParcelableExtra(INITIAL_BILLING_ADDRESS_EXTRA))
+
+        intent.getParcelableExtra<BillingAddress>(INITIAL_BILLING_ADDRESS_EXTRA)?.let {
+            viewModel = AccountEditBillingAddressViewModelPlacesFactory(
+                editBillingAddressViewModelAssets = vmAssets,
+                placeSearch = placeSearch,
+                locationSource = locationSource
+            ).supply(initialAddress = it)
+        }?: run {
+            finish()
+            return
+        }
 
         bindings.model = viewModel
         bindings.addressBillingAutoComplete.setAdapter(autoCompleteAddressAdapter)
@@ -140,5 +151,4 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
      * *********************************************/
 
     override fun onSupportNavigateUp(): Boolean = finish().let { true }
-
 }

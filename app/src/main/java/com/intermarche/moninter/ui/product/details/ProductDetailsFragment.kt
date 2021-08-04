@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
@@ -158,7 +159,7 @@ open class ProductDetailsFragment : BaseFragment() {
         })
         viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer { expanded ->
             if (expanded) {
-                Handler().postDelayed({
+                Handler(Looper.getMainLooper()).postDelayed({
                                           scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
                                       }, DELAY_TIME_SCROLL)
             }
@@ -178,7 +179,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
 
                 if (isScrollToNutritionTableEnabled) {
-                    Handler().postDelayed({
+                    Handler(Looper.getMainLooper()).postDelayed({
                                               activity?.let {
                                                   if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
                                               }
@@ -195,7 +196,7 @@ open class ProductDetailsFragment : BaseFragment() {
 
         })
         viewModel.scrollToAlternativesObservable.observe(viewLifecycleOwner, Observer {
-            Handler().postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                                       scrollToView(binding.productAlternativesContainer, true)
 
                                   }, DELAY_TIME_SCROLL)
@@ -408,7 +409,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 smoothScroller.targetPosition = position
                 it.startSmoothScroll(smoothScroller)
             }
-            Handler().postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                                       scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
                                   }, DELAY_TIME_SCROLL)
         }

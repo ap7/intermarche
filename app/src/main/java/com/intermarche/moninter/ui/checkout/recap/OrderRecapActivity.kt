@@ -25,6 +25,7 @@ import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.databinding.OrderRecapActivityLegacyBinding
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
@@ -252,9 +253,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
                                if (listOfItems.isNotEmpty()) {
                                    remainingOrderSection.show()
                                    val numberOfProducts = listOfItems.size
-                                   val total = listOfItems.sumByDouble { item ->
-                                       item.price
-                                   }
+                                   val total = listOfItems.sumOf { it.price }
                                    remaining_cart_total.wording = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), PriceFormatter.format(Locale.getDefault(), currency = currency, price = total)).toHtmlSpanned()
                                } else {
                                    remainingOrderSection.apply {
@@ -345,7 +344,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
                                                          },
                                                          orderServiceType = recapViewModel.chooseDeliveryUseCase.getSelectedMethod()?.accessMode?.value,
                                                          orderProductQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().size,
-                                                         orderItemQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().sumBy { it.quantityIncrementCount },
+                                                         orderItemQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().sumOf { it.quantityIncrementCount },
                                                          pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label,
                                                          shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems(),
                                                          hasEarnedStickers = recapViewModel.hasEarnedStickers
@@ -376,7 +375,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
                                                              orderServiceType = order.selectedPackage?.pickedShippingType?.name,
                                                              orderProductQuantity = order.itemsNumber
                                                                      ?: 0,
-                                                             orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id).sumBy { it.quantityIncrementCount },
+                                                             orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id).sumOf { it.quantityIncrementCount },
                                                              pickedDeliveryPartner = "",
                                                              shoppingCartItems = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id),
                                                              hasEarnedStickers = recapViewModel.hasEarnedStickers

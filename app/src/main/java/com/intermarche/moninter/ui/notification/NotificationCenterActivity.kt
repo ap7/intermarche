@@ -125,28 +125,21 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         return super.onPrepareOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return item?.let {
-            when (it.itemId) {
-                R.id.redirect_to_preferences -> {
-                    goTo(NotificationsActivity.createIntent(this))
-                    true
-                }
-                R.id.mark_all_read -> {
-                    viewModel.markAsAllRead()
-                    true
-                }
-                else -> {
-                    super.onOptionsItemSelected(item)
-                }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.redirect_to_preferences -> {
+                goTo(NotificationsActivity.createIntent(this))
+                true
             }
-        } ?: kotlin.run {
-            super.onOptionsItemSelected(item)
+            R.id.mark_all_read -> {
+                viewModel.markAsAllRead()
+                true
+            }
+            else -> {
+                super.onOptionsItemSelected(item)
+            }
         }
-
     }
-
-
 
     override fun onSupportNavigateUp() = handleBack(AccountActivity.createIntent(this)).let { true }
 

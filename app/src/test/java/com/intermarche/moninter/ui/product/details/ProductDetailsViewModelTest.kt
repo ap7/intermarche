@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.product.details
 
 import android.content.SharedPreferences
 import android.os.Build
+import android.os.Looper
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
@@ -34,16 +36,20 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductDetailsViewModelTest {
+    @get: Rule
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Mock
     private lateinit var shoppingCart: ShoppingCart
@@ -179,6 +185,7 @@ class ProductDetailsViewModelTest {
         mockCartObservable.onNext(newCart)
 
         // Then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.isInCart.get()).isTrue()
         assertThat(viewModel.currentQuantity.get()).isEqualTo("1")
 

@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.webkit.WebView
 
-class ToSWebView(context: Context?, attrs: AttributeSet? = null) : WebView(context, attrs) {
+class ToSWebView(context: Context, attrs: AttributeSet? = null) : WebView(context, attrs) {
 
     interface OnScrollListener {
         fun onBottomReached()

@@ -12,6 +12,7 @@ import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.PreferenceManager
 import com.adjust.sdk.Adjust
@@ -213,12 +214,7 @@ class MonInterApplication : BuildTypeApplication() {
         })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
-        if (VERSION.SDK_INT >= VERSION_CODES.M) {
-            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red, null))
-        } else {
-            Batch.Push.setNotificationsColor(resources.getColor(R.color.intermarche_red))
-
-        }
+        Batch.Push.setNotificationsColor(ContextCompat.getColor(this, R.color.intermarche_red))
     }
 
     override fun onTerminate() {
@@ -472,16 +468,16 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
         isAdjustCyclesEnabled = true
     }
 
-    override fun onActivityStarted(activity: Activity?) {
+    override fun onActivityStarted(activity: Activity) {
     }
 
-    override fun onActivityDestroyed(activity: Activity?) {
+    override fun onActivityDestroyed(activity: Activity) {
         runningActivities.remove(activity)
     }
 
-    override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
+    override fun onActivitySaveInstanceState(p0: Activity, p1: Bundle) {}
 
-    override fun onActivityStopped(activity: Activity?) {
+    override fun onActivityStopped(activity: Activity) {
         visibleActivities.remove(activity)
     }
 

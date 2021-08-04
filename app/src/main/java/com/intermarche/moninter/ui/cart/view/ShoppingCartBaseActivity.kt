@@ -33,7 +33,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -194,15 +194,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
-                data?.let {
-                    val newProduct = it.getParcelableExtra<Product>(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT)
-                    shoppingCartView.scrollToProduct(newProduct.idProduit)
-                }
+                data?.getParcelableExtra<Product>(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT)
+                    ?.let { newProduct -> shoppingCartView.scrollToProduct(newProduct.idProduit) }
+
                 displaySnackbar(messageResId = R.string.product_replace_success,
                                 duration = Snackbar.LENGTH_LONG,
                                 view = getSnackBarContainer())
-
-
             }
 
             COMPLETE_FORM_REQUEST_CODE -> {

@@ -11,11 +11,12 @@ import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.maxLoadedVouchers
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.withAppearance
@@ -129,7 +130,7 @@ class LoyaltyDownloadableVouchersViewModel(private val userVouchersInteractor: G
      * ****************************************/
     private fun onSuccess(downloadableVouchers: DownloadableVouchers) {
         error.set(0)
-        val amount = downloadableVouchers.loaded.sumByDouble { it.amount }
+        val amount = downloadableVouchers.loaded.sumOf { it.amount }
         loadedAmount.set(PriceFormatter.format(Locale.getDefault(), currency, amount, true))
         countOffers.set(downloadableVouchers.loaded.size)
         isFirstUseMode.set(downloadableVouchers.loaded.isEmpty())

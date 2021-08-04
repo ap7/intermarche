@@ -150,7 +150,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         if (intent.hasExtra(EXTRA_FAMILY_NAME)) {
             familyName = intent.getStringExtra(EXTRA_FAMILY_NAME)
         }
-        product = intent.getParcelableExtra(EXTRA_PRODUCT)
+        product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
         contentSquareScreenName = product.getScoreInnit()?.let {
             if (product.getScoreInnitType() == STANDARD) INNIT_PRODUCT_DETAILS_SCREEN_NAME else INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
         }

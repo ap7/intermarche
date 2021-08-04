@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.tos.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.tos.TosViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned

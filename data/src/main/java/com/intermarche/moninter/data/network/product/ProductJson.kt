@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
 
 import com.intermarche.moninter.domain.product.Vendeur
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ProductJson(

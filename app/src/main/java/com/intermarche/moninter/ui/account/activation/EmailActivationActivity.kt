@@ -208,13 +208,13 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 
     private fun handleIntent(intent: Intent?) {
         intent?.let {
-            if (it.hasExtra(EMAIL_EXTRAT)) {
-                email = it.getStringExtra(EMAIL_EXTRAT)
+            it.getStringExtra(EMAIL_EXTRAT)?.let  { emailExtra ->
+                email = emailExtra
                 isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
                 body.wording = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
-            } else {
+            }?: run {
                 it.data?.lastPathSegment?.let { intentToken ->
                     token = intentToken
                     step = SecondStep

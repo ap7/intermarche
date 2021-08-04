@@ -12,7 +12,7 @@ fun SmartConsoPreferencesQuestionnaireJson.toQuestionnaire(): SmartConsoPreferen
             themes = referentialQuestionnaire.themes.map { it.toQuestionnaireTheme() },
             responseType = referentialQuestionnaire.responseTypes.map { it.toQuestionnaireResponseType() },
             smartConsoPreferencesQuestions = questions.filter { question ->
-                SmartConsoPreferencesQuestionStyleType.values().any { it.name == question.style.toUpperCase(Locale.getDefault()) }
+                SmartConsoPreferencesQuestionStyleType.values().any { it.name == question.style.uppercase(Locale.getDefault()) }
             }.map { it.toQuestion() })
 }
 
@@ -28,7 +28,7 @@ fun SmartConsoPreferencesThemeJson.toQuestionnaireTheme(): SmartConsoPreferences
 fun SmartConsoPreferencesResponseTypeJson.toQuestionnaireResponseType(): SmartConsoPreferencesResponseType {
     return SmartConsoPreferencesResponseType(
             responseTypeId = responseTypeId,
-            typeSmartConsoPreferencesAnswer = SmartConsoPreferencesAnswerResponseType.valueOf(label.toUpperCase(Locale.getDefault())))
+            typeSmartConsoPreferencesAnswer = SmartConsoPreferencesAnswerResponseType.valueOf(label.uppercase(Locale.getDefault())))
 }
 
 fun SmartConsoPreferencesAnswersJson.toQuestionAnswers(): SmartConsoPreferencesQuestionAnswer {
@@ -47,7 +47,7 @@ fun SmartConsoPreferencesQuestionJson.toQuestion(): SmartConsoPreferencesQuestio
             responseTypeId = responseTypeId,
             themeId = themeId,
             answers = answers?.map { it.toQuestionAnswers() },
-            style = SmartConsoPreferencesQuestionStyleType.valueOf(style.toUpperCase(Locale.getDefault())),
+            style = SmartConsoPreferencesQuestionStyleType.valueOf(style.uppercase(Locale.getDefault())),
             mandatory = mandatory ?: false)
 }
 

@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage.Zoom
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class Prospectus(val pages: List<ProspectusPage>, @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null) : Parcelable {

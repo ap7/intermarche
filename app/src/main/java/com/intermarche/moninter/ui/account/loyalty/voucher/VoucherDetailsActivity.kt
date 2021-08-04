@@ -56,10 +56,12 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val voucher = intent.getParcelableExtra<DownloadableVoucher>(EXTRA_VOUCHER)
-        voucherViewModel = getViewModel { voucherDetailsViewModelFactory.supply(voucher = voucher) }
+        intent.getParcelableExtra<DownloadableVoucher>(EXTRA_VOUCHER)?.let { voucher ->
+            voucherViewModel =
+                getViewModel { voucherDetailsViewModelFactory.supply(voucher = voucher) }
 
-        binding.model = voucherViewModel
+            binding.model = voucherViewModel
+        }?: run { finish() }
     }
 
     override fun onResume() {

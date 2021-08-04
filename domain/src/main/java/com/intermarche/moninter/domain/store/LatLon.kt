@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import java.lang.Math.cos
 import java.lang.Math.toDegrees
 import java.lang.Math.toRadians

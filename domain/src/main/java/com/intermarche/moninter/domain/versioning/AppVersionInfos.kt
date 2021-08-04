@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.versioning
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 data class AppVersionInfos(val status: Status,
                            val lastAppVersion: String?,

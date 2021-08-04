@@ -96,7 +96,7 @@ class LRUPersistentCache<T>(private val gson: Gson,
     }
 
     private fun  getClearKey ():String {
-        val key = "${type.simpleName.toLowerCase().toSlugify()}_clear"
+        val key = "${type.simpleName.lowercase().toSlugify()}_clear"
         return  if (key.length>64) key.substring(0,63) else key
     }
 

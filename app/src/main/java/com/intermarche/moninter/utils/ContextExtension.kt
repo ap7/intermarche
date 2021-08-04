@@ -72,16 +72,6 @@ private fun Context.findActivityContext(): Activity? {
     }
 }
 
-fun Context.isTablet(): Boolean {
-    val display = (this as Activity).windowManager.defaultDisplay
-    val metrics = DisplayMetrics()
-    display.getMetrics(metrics)
-    val widthInches = metrics.widthPixels / metrics.xdpi
-    val heightInches = metrics.heightPixels / metrics.ydpi
-    val diagonalInches = sqrt(widthInches.pow(2) + heightInches.pow(2));
-    return diagonalInches >= 7.0
-}
-
 fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 
 fun Context.isPermissionGranted(permission: String) =

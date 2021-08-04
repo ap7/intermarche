@@ -4,8 +4,8 @@ import android.os.Build
 import android.os.Parcel
 import android.os.Parcelable
 import com.google.common.truth.Truth.assertThat
-import kotlinx.android.parcel.Parcelize
-import kotlinx.android.parcel.WriteWith
+import kotlinx.parcelize.Parcelize
+import kotlinx.parcelize.WriteWith
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

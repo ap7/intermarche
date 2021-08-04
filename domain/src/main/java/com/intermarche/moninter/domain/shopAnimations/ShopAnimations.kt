@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.shopAnimations
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ShopAnimation(val title: String,

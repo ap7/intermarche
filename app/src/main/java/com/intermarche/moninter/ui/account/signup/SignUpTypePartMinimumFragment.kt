@@ -14,7 +14,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup

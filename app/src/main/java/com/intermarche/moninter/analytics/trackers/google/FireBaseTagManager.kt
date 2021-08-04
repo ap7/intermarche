@@ -93,7 +93,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
             }
         }
 
-        screenDebug.addTag((screenTAG.name ?: "") to bundle)
+        screenDebug.addTag(screenTAG.name to bundle)
 
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
             fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)

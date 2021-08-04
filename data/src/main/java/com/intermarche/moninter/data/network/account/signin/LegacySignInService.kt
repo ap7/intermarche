@@ -24,6 +24,6 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
                 .doOnSuccess { (accessToken, accountId) -> onlinePreferences.saveAuthProfile(AuthProfile(accessToken, accountId)) }
                 .flatMap { (_, accountId) -> accountService.fetchAccount(accountId) }
                 .doOnError { onlinePreferences.removeAuthProfile() }
-                .toCompletable()
+                .ignoreElement()
     }
 }

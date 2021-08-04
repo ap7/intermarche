@@ -117,8 +117,10 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        contactFormTypesListExtra = this.intent.getParcelableArrayListExtra(CONTACT_FORM_TYPES_EXTRA_KEY)
-        themeExtra = this.intent.getParcelableExtra(CONTACT_THEME_TYPE_EXTRA_KEY)
+        intent.getParcelableArrayListExtra<ContactFormType>(CONTACT_FORM_TYPES_EXTRA_KEY)
+            ?.let { contactFormTypesListExtra = it }
+        intent.getParcelableExtra<SavContactFormThemeType>(CONTACT_THEME_TYPE_EXTRA_KEY)
+            ?.let { themeExtra = it }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = this.intent.getStringExtra(CONTACT_FORM_TITLE_EXTRA_KEY)

@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 data class OrderPlacement(val storeId: String,
                           val useCoupons: Boolean = false,

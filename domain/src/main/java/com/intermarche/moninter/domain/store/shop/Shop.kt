@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.store.shop
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 data class HomeShops(private val shops: List<HomeShop>, var failedToRefresh: Boolean = false) {
     val promotionShop: HomeShop? = shops.firstOrNull { it.shopId == PROMOTION_SHOP_ID }

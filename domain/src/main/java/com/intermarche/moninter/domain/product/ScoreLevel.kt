@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ScoreLevel(var color: String?, val labelHeader: String?, val labelDescription: String?, val key: String?, val min: Int?, val max: Int?) : Parcelable

@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.product.search
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ProductsSearchResponseJson(@SerializedName("searchResultsMetaData") val metadata: MetadataJson,

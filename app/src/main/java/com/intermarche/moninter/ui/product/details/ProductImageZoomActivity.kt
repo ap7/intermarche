@@ -34,7 +34,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
         injector.appComponent().inject(this)
 
         if (intent.hasExtra(EXTRA_IMAGE_URLS)) {
-            imageUrls = intent.getStringArrayExtra(EXTRA_IMAGE_URLS).asList()
+            imageUrls = intent.getStringArrayExtra(EXTRA_IMAGE_URLS)?.asList()
         }
 
         if (intent.hasExtra(EXTRA_POSITION)) {

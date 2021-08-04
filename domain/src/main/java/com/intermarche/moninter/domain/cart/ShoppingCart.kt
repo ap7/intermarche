@@ -30,7 +30,7 @@ import io.reactivex.CompletableObserver
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 
 /**
@@ -62,13 +62,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
                 if (!userSession.isSignedIn() || snapshot == null || (!allItems.isEmpty() && !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity }))) {
                     // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
-                    return allItems.sumByDouble { it.price }
+                    return allItems.sumOf { it.price }
                 }
 
                 // Complex case : combine server global price with individual items in basket
 
                 val snapshotPrice = snapshot.price
-                val additionalPrice = allItems.sumByDouble { item ->
+                val additionalPrice = allItems.sumOf { item: Item ->
                     val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
                     when {
                         snapshotItem == null || snapshotItem.quantity == 0 -> item.price
@@ -88,7 +88,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 return 0.0
             }
             val localItem = filterItems(includeNoStock = false, cartType = MKP)
-            val localPrice = localItem.sumByDouble { it.price }
+            val localPrice = localItem.sumOf { it.price }
 
             if (userSession.isSignedIn()) {
                 val snapshotPrice = shoppingCartRepository.snapshot?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
@@ -104,7 +104,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         }
                     }
 
-                    val additionalPrice: Double = localItem.sumByDouble { item ->
+                    val additionalPrice: Double = localItem.sumOf { item: Item ->
 
                         val snapshotItem = listOfOffer.firstOrNull { item.offerId == it.offerId }
                         Timber.e("Mkp additional Price $snapshotItem")
@@ -123,11 +123,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             }
 
             val allItems = filterItems(includeNoStock = false, cartType = MKP)
-            return allItems.sumByDouble { it.price }
+            return allItems.sumOf { it.price }
         }
 
     fun getSnapShotCartTotalPrice(): Double {
-        return shoppingCartRepository.snapshot?.price ?: getItems(ALL).sumByDouble { it.price }
+        return shoppingCartRepository.snapshot?.price ?: getItems(ALL).sumOf { it.price }
     }
 
     fun getCartPrice(sellerId: String): Double {
@@ -144,7 +144,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     private fun computeCartPrice(currentItems: List<Item>, syncedItems: List<SnapshotItem>?): Double {
         return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshotV2(syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity })) {
-            currentItems.sumByDouble { it.price }
+            currentItems.sumOf { it.price }
         } else {
             //combine server global price with individual items in basket
             verifiedPriceWithSnapshot(syncedItems, currentItems)
@@ -152,8 +152,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun verifiedPriceWithSnapshot(syncedItems: List<SnapshotItem>, currentItems: List<Item>): Double {
-        val syncedPrice = syncedItems.sumByDouble { it.price }
-        val filteredPrice = currentItems.sumByDouble { item ->
+        val syncedPrice = syncedItems.sumOf { it.price }
+        val filteredPrice = currentItems.sumOf { item: Item ->
             val syncedItem = syncedItems.firstOrNull { it.itemId == item.product.itemId }
             when {
                 syncedItem == null || syncedItem.quantity == 0 -> item.price

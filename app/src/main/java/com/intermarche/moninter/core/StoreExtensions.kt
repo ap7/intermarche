@@ -31,11 +31,11 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
-import org.threeten.bp.temporal.ChronoUnit
 import org.threeten.bp.temporal.ChronoUnit.DAYS
 import org.threeten.bp.temporal.WeekFields
 import java.util.Locale
 import kotlin.math.abs
+import com.intermarche.moninter.utils.capitalize
 
 
 val Store.postCodeCity
@@ -325,7 +325,7 @@ fun Store.DateSlot.getLabel(forceShowYear: Boolean = false): String {
     var fromLabel = "Du"
     if (forceShowYear) fromLabel = "du"
 
-    return "$fromLabel ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true, forceShowYear).toLowerCase()}".replace("\\s+".toRegex(), " ")
+    return "$fromLabel ${this.getLabelFrom(showMonthForFromDate, false).lowercase()} au ${this.getLabelTo(true, forceShowYear).lowercase()}".replace("\\s+".toRegex(), " ")
 }
 
 fun Store.getExceptionalOpenings() = this.nextExceptionalDates()?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }

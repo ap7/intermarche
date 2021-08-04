@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.favourite
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ShoppingList(val shoppingList: List<ShoppingListItem>) : Parcelable

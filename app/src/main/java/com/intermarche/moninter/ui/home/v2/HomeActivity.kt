@@ -52,7 +52,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ShortcutFactory
@@ -583,7 +583,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                    showAlertDialog {
                                        setTitle(
                                                getString(
-                                                       R.string.title_change_pdv_force, storeName.toUpperCase(
+                                                       R.string.title_change_pdv_force, storeName.uppercase(
                                                        Locale.getDefault()
                                                )
                                                )

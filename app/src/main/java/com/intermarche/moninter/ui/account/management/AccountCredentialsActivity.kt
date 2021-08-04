@@ -16,7 +16,7 @@ import com.intermarche.moninter.databinding.AccountCredentialsActivityBinding
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -193,7 +193,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
             )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    Handler().postDelayed({ scrollView.smoothScrollTo(0, obligatoryFieldsTextView.bottom + 45) }, 200)
+                    Handler(mainLooper).postDelayed({ scrollView.smoothScrollTo(0, obligatoryFieldsTextView.bottom + 45) }, 200)
                 }
             }
             addTextChangedListener(passwordTextWatcher)

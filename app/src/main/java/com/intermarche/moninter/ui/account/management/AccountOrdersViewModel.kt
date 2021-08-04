@@ -23,7 +23,7 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
 import com.intermarche.moninter.ui.order.getStoreLabel
@@ -38,6 +38,7 @@ import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 
 class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository, val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) {

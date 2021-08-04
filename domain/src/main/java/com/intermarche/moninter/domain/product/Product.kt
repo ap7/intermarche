@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.android.parcel.IgnoredOnParcel
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 // TODO : Normaliser l'appellation "Quantity"
 @Parcelize

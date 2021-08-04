@@ -10,7 +10,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData

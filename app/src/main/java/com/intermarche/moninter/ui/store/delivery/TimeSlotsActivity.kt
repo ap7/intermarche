@@ -9,7 +9,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAI
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_LIVRAISON_STEP
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

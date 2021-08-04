@@ -44,7 +44,7 @@ class ProductInfoViewModel(private val productInfo: ProductInformations?, val or
         productInfo?.sections?.forEach {
             var value = it.value
             if (it.id == ALLERGENE_ID) {
-                value = it.value.replace(";", ", ").toUpperCase(Locale.FRANCE)
+                value = it.value.replace(";", ", ").uppercase(Locale.FRANCE)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))
         }

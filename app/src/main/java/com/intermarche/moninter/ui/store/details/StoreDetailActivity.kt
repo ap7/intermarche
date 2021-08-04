@@ -16,7 +16,7 @@ import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -82,7 +82,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         injector.appComponent().inject(this)
 
-        store = intent.getParcelableExtra(EXTRA_STORE)
+        store = intent.getParcelableExtra(EXTRA_STORE)?: return finish()
         storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         storeDetailViewModel = getViewModel {

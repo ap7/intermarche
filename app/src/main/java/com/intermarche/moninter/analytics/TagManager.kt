@@ -932,7 +932,7 @@ class TagManager(private val tagLooper: TagLooper,
             }
             val eComBundle = Bundle()
             ecomBundleJson?.values?.forEach { json ->
-                if (json.key == EVENT_LABEL_KEY.toUpperCase(Locale.getDefault())) {
+                if (json.key == EVENT_LABEL_KEY.uppercase()) {
                     if (eventLabel != null) {
                         eComBundle.putString(json.key, eventLabel.toSlugify())
                     } else {
@@ -989,7 +989,7 @@ class TagManager(private val tagLooper: TagLooper,
                     EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
                                                                value = eventLabel?.toSlugify()
                                                                        ?: defineValue(it.value as String)
-                                                                       ?: UNDEFINED, values = null))
+                                                                        , values = null))
                     EVENT_SCREEN_KEY -> if (eventPageName != null) {
                         newParams.add(FieldJson(it.key, value = eventPageName, values = null))
                     } else {

@@ -10,7 +10,7 @@ import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutRecapFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment

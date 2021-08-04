@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import io.reactivex.Completable
 import org.threeten.bp.LocalDate
 import java.io.InputStream
+import com.intermarche.moninter.utils.capitalize
 
 class AccountContactFormDetailsViewModelFactory(private val savRepository: SavRepository,
                                                 private val localStoreRepository: UserLocalStoreRepository,

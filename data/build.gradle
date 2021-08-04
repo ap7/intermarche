@@ -1,10 +1,7 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
-apply plugin: 'kotlin-android-extensions'
-
-def app_scheme = "monintermarche"
-def app_host = "intermarche.com"
+apply plugin: 'kotlin-parcelize'
 
 kapt {
     correctErrorTypes = true
@@ -12,18 +9,15 @@ kapt {
 
 
 android {
-    compileSdkVersion 29
+    compileSdkVersion compile_sdk_version
 
-    androidExtensions {
-        experimental = true
-    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 29
+        minSdkVersion min_sdk_version
+        targetSdkVersion target_sdk_version
         versionCode 1
         versionName "1.0"
 
@@ -34,10 +28,6 @@ android {
                 arguments = ["room.schemaLocation": "$projectDir/src/test/resources/schemas".toString()]
             }
         }
-
-        manifestPlaceholders = [appAuthRedirectScheme: "com.data",
-                                appScheme            : "data",
-                                hostName             : "data"]
     }
 
     buildTypes {
@@ -48,11 +38,6 @@ android {
     }
 
     testOptions {
-        defaultConfig{
-            manifestPlaceholders = [appAuthRedirectScheme: "com.data",
-                                    appScheme            : "data",
-                                    hostName             : "data"]
-        }
         unitTests {
             includeAndroidResources = true
             returnDefaultValues = true
@@ -67,34 +52,15 @@ android {
 dependencies {
     implementation project(':domain')
     implementation project(':commons')
+    implementation project(':feature-flipping')
+    implementation project(':i-annotation')
+
+
+    implementation "com.adjust.sdk:adjust-android:$adjust_version"
+    debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
+
     api(name: 'Tracker', ext: 'aar')
-    api "androidx.room:room-runtime:$room_version"
-    implementation "androidx.room:room-rxjava2:$room_version"
-    kapt "androidx.room:room-compiler:$room_version"
-    implementation "com.google.dagger:dagger:$dagger_version"
-    kapt "com.google.dagger:dagger-compiler:$dagger_version"
-    implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
-    implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-    implementation "androidx.room:room-rxjava2:$room_version"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-
-    implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
-    implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
-    implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
-    implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
-    implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
-
-    implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
-
-    api 'com.jakewharton:disklrucache:2.0.2'
-
-    api "com.batch.android:batch-sdk:$batch_version"
-    implementation "com.github.imangazalievm:slugify:$slugify_version"
-
-    implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
-
-    api "com.apptentive:apptentive-android:$apptentive_version"
-
 
     // JJWT : implementation of JWT compatible with Android @see https://github.com/jwtk/jjwt for explanations
     api "io.jsonwebtoken:jjwt-api:$jjwt_version"
@@ -103,32 +69,48 @@ dependencies {
         exclude group: 'org.json', module: 'json' //provided by Android natively
     }
 
-    testImplementation "com.google.truth:truth:$truth_version"
-    testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
-    testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
+    kapt "androidx.room:room-compiler:$androidx_room_version"
+    kapt "com.google.dagger:dagger-compiler:$dagger_version"
+
+    api "androidx.room:room-runtime:$androidx_room_version"
+    api "com.apptentive:apptentive-android:$apptentive_version"
+    api "com.batch.android:batch-sdk:$batch_version"
+    api "com.jakewharton:disklrucache:$disklrucache"
+
+
+    implementation "androidx.room:room-rxjava2:$androidx_room_version"
+    implementation "androidx.room:room-rxjava2:$androidx_room_version"
+    implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
+    implementation "com.github.bumptech.glide:glide:$glide_version"
+    implementation "com.github.imangazalievm:slugify:$slugify_version"
+    implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
+    implementation "com.google.dagger:dagger:$dagger_version"
+    implementation "com.google.firebase:firebase-config:$firebase_config_version"
+    implementation "com.google.firebase:firebase-storage:$firebase_storage_version"
+    implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
+    implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
+    implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
+    implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
+    implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
     testImplementation project(":commons-test")
 
-    testImplementation "org.mockito:mockito-core:$mockito_version"
-    testImplementation "junit:junit:$junit_version"
-    testImplementation "org.robolectric:robolectric:$robolectric_version"
     testImplementation "androidx.arch.core:core-testing:$androidx_arch_test_version"
-    testImplementation "androidx.room:room-testing:$room_version"
-    testImplementation "org.xerial:sqlite-jdbc:3.21.0"
+    testImplementation "androidx.room:room-testing:$androidx_room_version"
+
+    testImplementation "com.google.truth:truth:$truth_version"
+    testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
+    testImplementation "junit:junit:$junit_version"
+    testImplementation "org.mockito:mockito-core:$mockito_version"
+    testImplementation "org.robolectric:robolectric:$robolectric_version"
+    testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
+    testImplementation "org.xerial:sqlite-jdbc:$sqlite_jdbc"
     /**
      * We use the regular version of thretenbp for unit tests
      * see : https://github.com/JakeWharton/ThreeTenABP/issues/14
      */
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
-
-    implementation "com.adjust.sdk:adjust-android:$adjust_version"
-    debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
-    releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
-
-    implementation "com.github.bumptech.glide:glide:$glide_version"
-    implementation "com.google.firebase:firebase-config:$firebase_config_version"
-    implementation "com.google.firebase:firebase-storage:$firebase_storage_version"
-
-    implementation project(':feature-flipping')
-    implementation project(':i-annotation')
 }

@@ -127,7 +127,7 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
             type = type.toSlotType(),
             status = slotStatus,
             freeShipping = freeShipping ?: false,
-            rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList())
+            rayonTimeSlots = rayonJson.map { it.toRayonTimeSlot() } ?: emptyList())
 
 }
 

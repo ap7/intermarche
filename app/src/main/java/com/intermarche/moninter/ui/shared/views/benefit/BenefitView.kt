@@ -8,6 +8,7 @@ import android.util.AttributeSet
 import android.view.ViewGroup.LayoutParams
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -89,7 +90,7 @@ class BindableBenefitView @JvmOverloads constructor(context: Context, attrs: Att
     }
 
     private fun setDummyBenefitForDebug() {
-        val discountBenefit = UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
+        val discountBenefit = UiBenefit(backgroundTint = ContextCompat.getColor(context, R.color.benefit_immediate_reduction),
                                         leftText = "10%".toSpannable(),
                                         rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
                                         leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction).toInt())

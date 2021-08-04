@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment.Companion.TAG_DELIVERY_PARTNER_DESC_DIALOG
@@ -101,10 +101,9 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
     private fun showPartnerPopup() {
         viewModel.deliveryServiceProviderPicked?.second?.let {
             tagManager.tagEvent(requireContext(), appellant = getString(R.string.interaction_show_lad_partner_info_popup), eventLabel = "lad::${it.label}")
-            fragmentManager?.let { manager ->
-                DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it, deliveryRule = viewModel.getShippingExtraCostViewModel()?.getLabel(requireContext().resources))
-                .show(manager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
-            }
+            DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it,
+                deliveryRule = viewModel.getShippingExtraCostViewModel()?.getLabel(requireContext().resources))
+            .show(parentFragmentManager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
         }
     }
 }

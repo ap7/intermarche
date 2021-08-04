@@ -173,7 +173,7 @@ private fun List<SnapshotItem>.toCartsJson(gson: Gson, checkoutData: CheckoutDat
         val sellerItemsList = this.filter { it.sellerId == sellerId }.toList()
         listOfCarts.add(CartJson(cartType = if (sellerId == ITM_SELLER_ID) PDV else MKP,
                                  numberItems = sellerItemsList.count(),
-                                 amount = sellerItemsList.sumByDouble { it.price }.round(),
+                                 amount = sellerItemsList.sumOf { it.price }.round(),
                                  seller = CartSellerJson(sellerId, sellerItemsList.firstOrNull()?.sellerName
                                          ?: ""),
                                  products = sellerItemsList.map { it.toJson(gson) },

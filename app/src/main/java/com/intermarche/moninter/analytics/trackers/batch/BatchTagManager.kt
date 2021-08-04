@@ -145,7 +145,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
     }
 
     private fun buildStickersId(stickersBalance: StickersBalance)
-        = "fid_stickers_nb_${stickersBalance.code.toLowerCase()}"
+        = "fid_stickers_nb_${stickersBalance.code.lowercase()}"
 
     /* *********************************************
      * Store

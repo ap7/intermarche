@@ -65,6 +65,6 @@ class PaymentMethodUseCase(
     fun getItmShippingFees(): Double {
         return itmFees.filter {
             it.type == DELIVERY || it.type == PREPARATION
-        }.sumByDouble { it.amount.value }
+        }.sumOf { it.amount.value }
     }
 }

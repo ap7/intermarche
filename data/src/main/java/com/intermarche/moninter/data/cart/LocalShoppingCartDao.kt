@@ -200,7 +200,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
 @Dao
 abstract class ShoppingCartItemsDao {
-    @Insert(onConflict = OnConflictStrategy.FAIL)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     abstract fun insertAll(event: DaoCartEvent)
 
     @Query("SELECT * FROM dao_cart_event WHERE item_id IS NULL ORDER BY id ASC")
@@ -255,7 +255,7 @@ abstract class ShoppingCartItemsDao {
     @Update()
     protected abstract fun updateEvent(event: DaoCartEvent)
 
-    @Insert(onConflict = OnConflictStrategy.FAIL)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     protected abstract fun insertAll(event: List<DaoCartEvent>)
 
     @Query("DELETE FROM dao_cart_event")

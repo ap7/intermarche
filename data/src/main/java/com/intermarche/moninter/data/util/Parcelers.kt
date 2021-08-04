@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.util
 
 import android.os.Parcel
 import com.intermarche.moninter.utils.toEpochMilli
-import kotlinx.android.parcel.Parceler
+import kotlinx.parcelize.Parceler
 import org.threeten.bp.Instant
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime

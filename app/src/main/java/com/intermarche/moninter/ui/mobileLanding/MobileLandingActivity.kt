@@ -48,7 +48,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
 
         bindings.model = viewModel
         viewModel.getMobileLandingInfos((intent.getStringExtra(LANDING_KEY)
-                ?: "").toLowerCase(Locale.getDefault()))
+                ?: "").lowercase(Locale.getDefault()))
         viewModel.redirectLivedata.observe(this, Observer {
             trackCtaIfEligible(it)
             redirectTo(it)

@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.details.FlashSale
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 import kotlin.math.min
 

@@ -55,7 +55,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 
-        val url = intent.getStringExtra(URL_PARAM)
+        val url = intent.getStringExtra(URL_PARAM)?: return finish()
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {

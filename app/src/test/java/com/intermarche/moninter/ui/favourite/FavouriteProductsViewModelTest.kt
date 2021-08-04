@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.favourite
 
 import android.content.SharedPreferences
 import android.os.Build
+import android.os.Looper
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -41,6 +43,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
@@ -52,14 +55,19 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.LooperMode
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.store.Data as StoreData
 
 @RunWith(RobolectricTestRunner::class)
+@LooperMode(LooperMode.Mode.PAUSED)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class FavouriteProductsViewModelTest {
+    @get: Rule
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Mock
     private lateinit var usualProductsRepository: ProductSearchRepository
@@ -122,6 +130,7 @@ class FavouriteProductsViewModelTest {
         viewModel.initContent()
 
         //then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.productsViewModel).hasSize(2)
         assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewModel::class.java)
         assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).cellModel).isEqualTo(productCellModel)
@@ -134,6 +143,7 @@ class FavouriteProductsViewModelTest {
         viewModel.initContent()
 
         //then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.productsViewModel).hasSize(2)
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(ProductHeaderViewModel::class.java)
         assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo("promotions (1)")
@@ -147,6 +157,7 @@ class FavouriteProductsViewModelTest {
         //when
         viewModel.initContent()
         //then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         val emptyState = viewModel.emptyStateViewModel.get()!!
         assertThat(viewModel.productsViewModel).hasSize(0)
         assertThat(emptyState.titleRes).isEqualTo(R.string.usual_products_empty_state_title)
@@ -181,6 +192,8 @@ class FavouriteProductsViewModelTest {
                 .willAnswer { Single.create<List<Product>> { it.onError(Exception()) } }
         //when
         viewModel.initContent()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
         val emptyState = viewModel.emptyStateViewModel.get()!!
@@ -245,6 +258,7 @@ class FavouriteProductsViewModelTest {
         viewModel.initContent()
 
         //then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.shoppingCartInfo.get()).apply {
             isInstanceOf(ToolbarShoppingCartSummary.Model.FilledCart::class.java)
             isEqualTo(FilledCart("10,00 €", 1))
@@ -280,10 +294,14 @@ class FavouriteProductsViewModelTest {
     fun should_clearing_usual_products_disposable_stop_tracking_shopping_cart_changes() {
         //given
         viewModel.initContent()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+
         //when
         viewModel.clearUsualProductsObserver()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         viewModel.updateItemQuantity(product, 6)
         //then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat((viewModel.productsViewModel[1] as ProductItemViewModel).quantityLabel).isNotEqualTo("6")
     }
 
@@ -294,6 +312,7 @@ class FavouriteProductsViewModelTest {
 
         // When
         viewModel.initContent()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
 
         // Then
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(TutorialViewModel::class.java)
@@ -304,6 +323,8 @@ class FavouriteProductsViewModelTest {
         // Given
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(false)
         viewModel.initContent()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+
         val tutorial = viewModel.productsViewModel[0]
         assertThat(tutorial).isInstanceOf(TutorialViewModel::class.java)
 
@@ -311,6 +332,7 @@ class FavouriteProductsViewModelTest {
         (tutorial as TutorialViewModel).onDismiss()
 
         // Then
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.productsViewModel).doesNotContain(tutorial)
         verify(productLocalPreferences).userHasClosedUsualProductsTutorial = eq(true)
     }
@@ -326,6 +348,7 @@ class FavouriteProductsViewModelTest {
 
         // When
         viewModel.initContent()
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
 
         // Then
         verifyZeroInteractions(usualProductsRepository)

@@ -1,10 +1,13 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
@@ -19,7 +22,7 @@ class TotalCommandUseCase(
 
     val savings: Double
         get() = if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
+            shoppingCart.lastValorisationForCartsV2.value?.values?.sumOf {
                 it.totalDiscount ?: 0.0
             } ?: 0.0
         } else {
@@ -54,9 +57,7 @@ class TotalCommandUseCase(
         else shoppingCart.totalPriceItm
 
         // MKP packages
-        total += data.pickedPackages.values.flatten().sumByDouble {
-            it.pickedShippingType?.price ?: 0.0
-        }
+        total += data.pickedPackages.values.flatten().sumOf { it.pickedShippingType?.price ?: 0.0 }
 
         total += getFees(data)
         //fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
@@ -76,7 +77,7 @@ class TotalCommandUseCase(
         if (method != null && selectedSlot != null) {
             return method.getFees(selectedSlot,
                                   selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId })
-                    .sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
+                .sumOf { if (it.amount.isFree) .0 else it.amount.value }
         } else return 0.0
     }
 }

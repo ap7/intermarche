@@ -126,7 +126,7 @@ private val Floor.serverValue: String?
         FLOOR_10_PLUS -> "10ème étage"
     }
 
-private fun String.toFloor(): Floor? = when (this.toLowerCase()) {
+private fun String.toFloor(): Floor? = when (this.lowercase()) {
     "rez de chaussée" -> GROUND
     "1er étage" -> FLOOR_1
     "2ème étage" -> FLOOR_2

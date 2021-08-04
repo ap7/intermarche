@@ -1,14 +1,17 @@
 apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
+
 dependencies {
     api "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
     api "com.jakewharton.timber:timber:$timber_version"
     api "io.reactivex.rxjava2:rxjava:$rxjava_version"
-    api "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    api "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
+    testImplementation "com.google.code.gson:gson:$gson_version"
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "junit:junit:$junit_version"
     testImplementation "org.mockito:mockito-core:$mockito_version"
-    testImplementation "com.google.code.gson:gson:$gson_version"
 }

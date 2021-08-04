@@ -18,12 +18,12 @@ class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfi
                 ?: throw IllegalStateException("A store should be set at that time")
 
         return allCoupons
-                .filter { it.storeId == userStoreId }
-                .flatMap { it.coupons }
-                .filter {
-                    it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(now())
-                }
-                .sumByDouble { it.amount }
+            .filter { it.storeId == userStoreId }
+            .flatMap { it.coupons }
+            .filter {
+                it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(now())
+            }
+            .sumOf { it.amount }
     }
 
 }

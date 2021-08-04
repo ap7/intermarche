@@ -33,6 +33,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Currency
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 class OrderViewManager(private val view: RecyclerView,
                        private val isEcommerceAvailable: Boolean,

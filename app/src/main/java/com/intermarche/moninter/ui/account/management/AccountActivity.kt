@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
@@ -139,8 +139,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        when (item?.itemId) {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
             R.id.account_menu_legal_notice -> goToCGU()
             R.id.account_menu_personal_data -> goToCookies()
             R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")

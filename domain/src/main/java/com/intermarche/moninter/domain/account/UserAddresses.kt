@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.account.Account.Country
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 data class UserAddresses(
         @Deprecated("Use Account's nested address instead") val billingAddresses: List<UserAddress>,

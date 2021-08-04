@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.loyalty.voucher
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize

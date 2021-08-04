@@ -30,6 +30,8 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Currency
+import com.intermarche.moninter.utils.capitalize
+
 
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
@@ -59,8 +61,8 @@ fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
         zipCode = zipCode,
         city = city,
         region = region,
-        tradeName = tradeName.firstWord().toLowerCase().capitalize(),
-        model = model?.firstWord()?.toLowerCase()?.capitalize() ?: "")
+        tradeName = tradeName.firstWord().lowercase().capitalize(),
+        model = model?.firstWord()?.lowercase()?.capitalize() ?: "")
 
 
 internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {

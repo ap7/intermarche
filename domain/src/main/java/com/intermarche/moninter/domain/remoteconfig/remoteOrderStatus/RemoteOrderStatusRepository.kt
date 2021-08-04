@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.toOriginalString
 import io.reactivex.Single
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 interface RemoteOrderStatusRepository {
     fun fetchRemoteOrderStatusConfig(): Single<RemoteOrderStatusConfig>

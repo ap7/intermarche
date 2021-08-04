@@ -27,15 +27,16 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import com.intermarche.moninter.utils.capitalize
+
 
 
 internal fun StoreJson.toStore(): Store {
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
     val exceptionalDates = this.calendar?.toExceptionalDates().orEmpty()
-
     return Store(id = pos,
-                 tradeNameLabel = tradeNameLabel.firstWord().toLowerCase().capitalize(),
-                 modelLabel = modelLabel?.firstWord()?.toLowerCase()?.capitalize() ?: "",
+                 tradeNameLabel = tradeNameLabel.firstWord().lowercase().capitalize(),
+                 modelLabel = modelLabel?.firstWord()?.lowercase()?.capitalize() ?: "",
                  address = this.extractAddress(),
                  contact = contacts?.toContact(),
                  services = eCommerce?.services?.map { it.toService() } ?: emptyList(),

@@ -20,7 +20,7 @@ class OrderRecapAddressesViewHolder(firstName: String?, lastName: String?, val s
 
 
 fun UserAddress.toFormattedAddress() =
-        "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}".toUpperCase(Locale.getDefault())
+        "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}".uppercase(Locale.getDefault())
 
 fun Store.toFormattedAddress(): String {
     val title = "$modelLabel ${address.townLabel}"
@@ -29,7 +29,7 @@ fun Store.toFormattedAddress(): String {
                 (additionalAddress?.let { it + "\n" } ?: "") +
                 "${postCode ?: ""} ${townLabel ?: ""}"
     }
-    return "$title\n$addressString".toUpperCase(Locale.getDefault())
+    return "$title\n$addressString".uppercase(Locale.getDefault())
 }
 
 fun BillingAddress.toFormattedAddress(firstName: String?, lastName: String?): String {
@@ -38,5 +38,5 @@ fun BillingAddress.toFormattedAddress(firstName: String?, lastName: String?): St
     } else {
         "$address\n$zipCode $city"
     }
-    return address.toUpperCase(Locale.getDefault())
+    return address.uppercase(Locale.getDefault())
 }

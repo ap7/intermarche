@@ -12,6 +12,7 @@ import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.capitalize
 import java.util.regex.Pattern
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
@@ -42,6 +43,7 @@ fun String.containsHtml(): Boolean {
 @SuppressLint("DefaultLocale")
 fun String.capitalized():String {
     return this.split(" ").joinToString(" ") {
-        it.toLowerCase().capitalize()
+        it.lowercase().capitalize()
     }
 }
+

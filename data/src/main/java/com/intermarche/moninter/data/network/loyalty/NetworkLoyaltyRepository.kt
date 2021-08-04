@@ -106,7 +106,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
             } else {
                 error(it.message())
             }
-        }.toCompletable()
+        }.ignoreElement()
     }
 }
 

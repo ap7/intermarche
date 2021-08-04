@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.bilanconso
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class BilanConsoReports(val customScore: Boolean, val reports: List<BilanConsoReportType>) : Parcelable {

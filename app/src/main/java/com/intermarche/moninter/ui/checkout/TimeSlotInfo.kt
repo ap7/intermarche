@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
-
+import com.intermarche.moninter.utils.capitalize
 private var dateFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm")
 
 data class TimeSlotInfo(val method: Store.AccessMode, val timeSlot: DeliveryMethod.TimeSlot, var fees: List<UiFee>)

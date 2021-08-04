@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.sav
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SavTheme(val type: String,

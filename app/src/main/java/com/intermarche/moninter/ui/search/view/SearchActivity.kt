@@ -162,10 +162,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             searchViewManager.productListViewManager.addCriteoButterFly(it)
         })
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        var initialQuery = ""
-        if (intent.hasExtra(ARG_QUERY)) {
-            initialQuery = intent.getStringExtra(ARG_QUERY)
-        }
+        var initialQuery = intent.getStringExtra(ARG_QUERY)?: ""
+
         var showScan = true
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)

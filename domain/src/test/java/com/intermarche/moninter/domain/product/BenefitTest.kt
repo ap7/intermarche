@@ -5,7 +5,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.ZonedDateTime

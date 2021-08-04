@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 
 data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val orderNumber: String,

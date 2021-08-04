@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import io.reactivex.Single
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 interface RemoteOnboardingTemplatesRepo {
     fun fetchRemoteOnboardingTemplates(): Single<OnboardingTemplates>

@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
-import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson

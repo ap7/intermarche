@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.activation
 
-import com.intermarche.moninter.data.network.account.activation.EmailActivationService
-import com.intermarche.moninter.domain.account.EmailActivationRepository
+import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.android.schedulers.AndroidSchedulers

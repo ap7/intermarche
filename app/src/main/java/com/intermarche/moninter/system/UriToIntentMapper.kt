@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.resetPassword.PasswordRestRequestActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -201,6 +202,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
                     it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
                     it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
                     it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso(emitter)
+                    it.startsWith(EMAIL_REST_PASSWORD) -> manageEmailRestPassword(uri, emitter)
                     else -> emitter.onSuccess(splashScreenIntent)
                 }
             } ?: emitter.onSuccess(splashScreenIntent)
@@ -209,10 +211,14 @@ class UriToIntentMapper(private val activity: BaseActivity,
 
     private fun manageSmartConso(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-                emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
+            emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
         } else {
             emitter.onError(UserNoAuthenticated(SmartConsoPrefencesRecapActivity.createIntent(activity)))
         }
+    }
+
+    private fun manageEmailRestPassword(uri: Uri, emitter: SingleEmitter<Intent>) {
+        emitter.onSuccess(PasswordRestRequestActivity.createIntent(activity, uri.getQueryParameter("email")))
     }
 
     private fun manageBilanConso(emitter: SingleEmitter<Intent>) {

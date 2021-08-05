@@ -157,6 +157,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
             }
         }
+
+        fun createIntentNewTask(source: Context): Intent = source.intentFor<HomeActivity>().apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        }
     }
 
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)

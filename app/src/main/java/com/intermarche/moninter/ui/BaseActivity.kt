@@ -20,6 +20,7 @@ import android.provider.Settings
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup.LayoutParams
+import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.DrawableRes
@@ -35,6 +36,7 @@ import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
@@ -260,12 +262,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     }
 
-    fun showBusinessExceptionDialog(title: String, message: String, @DrawableRes iconId: Int? = null, cta: String = getString(R.string.ok)) {
+    fun showBusinessExceptionDialog(title: String, message: String? = null, @DrawableRes iconId: Int? = null, cta: String = getString(R.string.ok)) {
         dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(title)
             if (iconId != null) setIcon(iconId)
-            setMessage(message)
+            if (message != null) setMessage(message)
             setPositiveButton(cta) { dialog, _ -> dialog.dismiss() }
         }
     }
@@ -918,6 +920,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             })
         }
 
+    }
+    fun openEmailsApps(){
+        val intent = Intent(Intent.ACTION_MAIN)
+        intent.addCategory(Intent.CATEGORY_APP_EMAIL)
+        startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
+    }
+    fun hideKeyBoard(){
+        val imm: InputMethodManager? = this.getSystemService(Activity.INPUT_METHOD_SERVICE) as? InputMethodManager
+        var view: View? = currentFocus
+        if (view == null) {
+            view = View(this)
+        }
+        imm?.hideSoftInputFromWindow(view.windowToken, 0)
     }
 }
 

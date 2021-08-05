@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.newsletter
 
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NewsletterService
@@ -8,8 +9,7 @@ import io.reactivex.Single
 import timber.log.Timber
 
 class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
-                               private val newsletterApi: NewsletterApi,
-                               private val newsletterPostApi: NewsletterPostApi,
+                               private val accountApi: AccountApi,
                                private val localStorage: LocalNewsletterOptionsStorage) : NewsletterService {
 
     override fun getNewsletterOptions(force: Boolean): Single<NewsletterOptions> {
@@ -20,7 +20,7 @@ class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
         val authProfile = onlinePreferences.getAuthProfile()
                 ?: return Single.error(IllegalStateException("An auth profile should be present at that point !"))
 
-        return newsletterApi.getNewsletterOptions(authProfile.accountId)
+        return accountApi.getNewsletterOptions(authProfile.accountId)
                 .map { it.toDomain() }
                 .doAfterSuccess { localStorage.localOptions = it }
 
@@ -35,7 +35,7 @@ class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
         val authProfile = onlinePreferences.getAuthProfile()
                 ?: return Completable.error(IllegalStateException("An auth profile should be present at that point !"))
 
-        return newsletterPostApi.updateNewsletterOptions(authProfile.accountId, options.toJson())
+        return accountApi.updateNewsletterOptions(authProfile.accountId, options.toJson())
                 .doOnComplete { localStorage.localOptions = options }
     }
 }

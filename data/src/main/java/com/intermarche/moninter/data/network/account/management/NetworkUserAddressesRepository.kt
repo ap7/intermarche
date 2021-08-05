@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.GetCitiesShippedByStoreRequestJson
 import com.intermarche.moninter.data.network.store.ShippedCityJson

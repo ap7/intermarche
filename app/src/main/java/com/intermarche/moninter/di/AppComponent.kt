@@ -29,6 +29,8 @@ import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarke
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.ordersList.PlaceholderMarketPlaceOrdersListFragment
+import com.intermarche.moninter.ui.account.resetPassword.EmailConfirmationRestPasswordActivity
+import com.intermarche.moninter.ui.account.resetPassword.PasswordRestRequestActivity
 import com.intermarche.moninter.ui.account.sav.*
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
@@ -264,4 +266,7 @@ interface AppComponent {
     fun inject(recommendationActivity: RecommendationActivity)
     fun inject(recommendationProductListFragment: RecommendationProductListFragment)
     fun inject(productReplacementLegacyFragment: ProductReplacementLegacyFragment)
+
+    fun inject(activity: PasswordRestRequestActivity)
+    fun inject(activity: EmailConfirmationRestPasswordActivity)
 }

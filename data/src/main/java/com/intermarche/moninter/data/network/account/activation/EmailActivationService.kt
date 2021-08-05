@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.account.activation
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.account.EmailActivationRepository
+import com.intermarche.moninter.domain.account.EmailActivationService
 import io.reactivex.Completable
 
 class NetworkEmailActivationService(private val emailActivationRepository: EmailActivationRepository) : EmailActivationService {
@@ -20,6 +21,10 @@ class NetworkEmailActivationService(private val emailActivationRepository: Email
                 }
             }
 
+    override fun requestNewActivationToken(email: String): Completable {
+        return emailActivationRepository.requestNewActivationToken(email)
+    }
+
 
 }
 
@@ -35,9 +40,6 @@ private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean {
     }
 }
 
-interface EmailActivationService {
-    fun activateEmail(token: String): Completable
-}
 
 class EmailAlreadyActivatedException : Throwable()
 

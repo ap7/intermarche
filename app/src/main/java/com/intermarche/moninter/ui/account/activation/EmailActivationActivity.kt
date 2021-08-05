@@ -167,9 +167,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         checkLocalCartAndSignIn()
     }
     private val showEmailClients = OnClickListener {
-        val intent = Intent(Intent.ACTION_MAIN)
-        intent.addCategory(Intent.CATEGORY_APP_EMAIL)
-        startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
+        openEmailsApps()
     }
 
     private val retryActivation = OnClickListener {

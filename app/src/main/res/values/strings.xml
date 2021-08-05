@@ -485,7 +485,7 @@
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_ls_attach_success_button">Continuer</string>
     <string name="loyalty_ls_activation_success_button">Voir ma fidélité</string>
-    <string name="loyalty_success_account_creation_card_attach_message">Votre carte de fidélité a bien été activée !<br/><br/>Terminez vite votre inscription pour profiter de tous vos avantages en ligne ! Rendez-vous dans votre boîte mail <b>%s</b> pour confirmer la création de compte. L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d’informations.</string>
+    <string name="loyalty_success_account_creation_card_attach_message">Votre carte de fidélité a bien été activée !<br /><br />Terminez vite votre inscription pour profiter de tous vos avantages en ligne ! Rendez-vous dans votre boîte mail <b>%s</b> pour confirmer la création de compte. L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d’informations.</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
@@ -927,7 +927,7 @@
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fermé • Ouvre à %s</string>
-    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre à %s]]></string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre à %s]]></string>
     <string name="store_locator_cell_closed_will_open_next_days_msg">Fermé • Ouvre %s à %s</string>
     <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
@@ -1223,7 +1223,6 @@
     <string name="account_help_form">Formulaire</string>
     <string name="post_address_intermarche_title">Service client Intermarché</string>
     <string name="post_address_intermarche">CS61704\n35517 Cesson Sévigné CEDEX</string>
-
 
 
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
@@ -1532,7 +1531,7 @@
     <string name="voucher_filters_delete">Effacer</string>
     <plurals name="voucher_filters_validate_button">
         <item quantity="zero">Pas d\'offre</item>
-        <item quantity="one">Voir l\'offre</item>
+        <item quantity="one" tools:ignore="ImpliedQuantity">Voir l\'offre</item>
         <item quantity="other">Voir les %1$d offres</item>
     </plurals>
 
@@ -1992,10 +1991,6 @@
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>
 
 
-
-
-
-
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>
     <string name="smart_conso_shake_message_1">Nous vous proposerons de donner votre avis tout au long des questions.</string>
@@ -2261,7 +2256,7 @@
     <string name="conso_mieux_reports_tab_additives_desc">Produits sans additifs</string>
     <string name="conso_mieux_reports_tab_other_desc">Autre</string>
 
-	<string name="conso_mieux_reports_tab_dialog_2_title">Ok, mais quels produits sont affichés ici ?</string>
+    <string name="conso_mieux_reports_tab_dialog_2_title">Ok, mais quels produits sont affichés ici ?</string>
 
     <string name="conso_mieux_reports_tab_france_subtext">%1$s %% de vos produits avec score Innit sont français.</string>
 
@@ -2350,5 +2345,15 @@
     <string name="repair_index_title">L’indice de réparabilité</string>
     <string name="repair_index_description">Il permet de savoir si un produit peut facilement être réparé ou non. L’indice de réparabilité prend la forme d’un barème qui va de 1 à 10. Plus la note du produit est élevée et plus il est facile de le réparer. À l’inverse, plus la note du produit est basse et plus il est difficile de le réparer.</string>
     <string name="no_alimentary_section_title">Mieux comprendre pour mieux choisir</string>
+
+    <!--reset password-->
+    <string name="email_field_password_screen_title">Mot de passe oublié ?</string>
+    <string name="rest_password_email_msg">Saisissez votre adresse email pour recevoir le lien de réinitialisation du mot de passe</string>
+    <string name="email_rest_password_succes"><![CDATA[
+<b>C\'est envoyé !</b><br/><br/> Nous venons de vous envoyer un mail à l\'adresse suivante :<br/><br/><b>%s</b><br/><br/>Pour modifier votre mot de passe, il vous suffit d\'ouvrir le mail et de cliquer sur le lien de réinitialisation. Ce lien est valable 7 jours. Passé ce délai, vous devrez recommencer la démarche.<br/><br/>Vous n\'avez rien reçu ? Patientez encore quelques minutes ou vérifiez dans vos spams.
+    ]]></string>
+
+    <string name="email_not_activited_error_message">Votre compte n’a pas encore été activé. Cliquez ici pour bénéficier de tous les avantages de votre compte.</string>
+    <string name="email_not_activited_error_action">Activer</string>
 </resources>
 

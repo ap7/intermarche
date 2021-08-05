@@ -44,19 +44,15 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
-import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
-import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
-import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
-import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
+import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
 import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
 import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
-import com.intermarche.moninter.tools.auth.AuthRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
@@ -131,7 +127,7 @@ import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
-import com.intermarche.moninter.domain.account.NewsletterService
+import com.intermarche.moninter.domain.account.ResetPasswordRepository
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthRepository
@@ -211,6 +207,7 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.tools.auth.AuthRepositoryImpl
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -652,13 +649,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNewsletterService(onlinePreferences: OnlinePreferences, newsletterApi: NewsletterApi, newsletterPostApi: NewsletterPostApi, localStorage: LocalNewsletterOptionsStorage): NewsletterService {
-        return NetworkNewsletterService(onlinePreferences, newsletterApi, newsletterPostApi, localStorage)
-    }
-
-
-    @Provides
-    @Singleton
     fun provideShopAnimationsNetworkRepository(shopAnimationApi: ShopAnimationsApi, cacheHomeAnimations: Cache<Array<ShopAnimation>>): ShopAnimationsRepository {
         return ShopAnimationsNetworkRepository(shopAnimationApi, cacheHomeAnimations)
     }
@@ -671,8 +661,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideEmailActivationRepository(emailActivationApi: EmailActivationApi): EmailActivationRepository {
-        return EmailActivationRepositoryImp(emailActivationApi)
+    fun provideEmailActivationRepository(accountApi: AccountApi): EmailActivationRepository {
+        return EmailActivationRepositoryImp(accountApi)
     }
 
 
@@ -992,4 +982,8 @@ class DataModule {
     fun provideIncidentsRepository(remoteConfigContract: RemoteConfigContract, gson: Gson, preferencesStorage: PreferencesStorage): IncidentsRepository {
         return IncidentsRepositoryImp(remoteConfigContract, preferencesStorage, gson)
     }
+
+    @Provides
+    @Singleton
+    fun provideResetPasswordRepository(accountApi: AccountApi, gson: Gson): ResetPasswordRepository = ResetPasswordRepositoryImp(accountApi, gson)
 }

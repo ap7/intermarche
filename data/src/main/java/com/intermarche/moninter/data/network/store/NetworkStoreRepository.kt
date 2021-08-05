@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.store
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.domain.UnauthorizedException
-import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
 import com.intermarche.moninter.domain.OnlinePreferences

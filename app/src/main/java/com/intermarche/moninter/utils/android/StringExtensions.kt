@@ -13,6 +13,10 @@ import android.text.style.TextAppearanceSpan
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.Companion
+import com.intermarche.moninter.utils.Either
+import java.util.Locale
 import java.util.regex.Pattern
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
@@ -33,7 +37,7 @@ fun String.toHtmlSpanned(): Spanned {
 fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
 
 fun String.toCategoryFormat(context: Context): String {
-    return context.resources.getString(R.string.product_cell_category,this)
+    return context.resources.getString(R.string.product_cell_category, this)
 }
 
 fun String.containsHtml(): Boolean {
@@ -46,4 +50,12 @@ fun String.capitalized():String {
         it.lowercase().capitalize()
     }
 }
+fun String.isEmailValid(): Either<Boolean, Int> {
+    return when {
+        this.length > 64 -> Either(false, R.string.signup_error_email_too_long)
+        !Pattern.compile(Field.emailValidatorPattern).matcher(this).matches() -> Either(false, R.string.signup_error_invalid_email)
+        else -> Either.OK
+    }
+}
+
 

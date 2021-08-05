@@ -18,8 +18,11 @@ import android.text.method.LinkMovementMethod
 import android.text.style.ImageSpan
 import android.text.style.URLSpan
 import android.util.TypedValue
+import android.view.KeyEvent
 import android.view.MotionEvent
+import android.widget.EditText
 import android.widget.TextView
+import android.widget.TextView.OnEditorActionListener
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -36,6 +39,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.setTextUrlSpan
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -65,7 +69,7 @@ fun setBold(view: TextView, bold: Boolean) {
 
 @BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)
 fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?, textStringValue: String?) {
-    if (stringRes==null) return
+    if (stringRes == null) return
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
     val text = if (stringRes == 0) {
@@ -122,8 +126,8 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
                 view.context.getDrawable(it) else null
         }
         drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
-             totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
-             drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp)
+                 totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
+                 drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp)
     } catch (e: Exception) {
         Timber.e(e)
     }
@@ -243,11 +247,12 @@ fun setTextAlignment(textView: TextView, textAlignment: String?) {
 }
 
 @BindingAdapter("textSize", "defaultTextSize", requireAll = false)
-fun setTextSize(textView: TextView, textSize: Int?, defaultTextSize: Int?){
-    (textSize?:defaultTextSize)?.let {
+fun setTextSize(textView: TextView, textSize: Int?, defaultTextSize: Int?) {
+    (textSize ?: defaultTextSize)?.let {
         textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, it.toFloat())
     }
 }
+
 @BindingAdapter("textHtml")
 fun setTextHtml(textView: TextView, textHtml: String?) {
     if (textHtml == null) return
@@ -273,19 +278,23 @@ fun setTextUrlSpan(textView: TextView, text: String) {
 }
 
 @BindingAdapter("setLinkClickInterceptor")
-fun setLinkClickInterceptor(textView: TextView, textViewLinkHandler: TextViewLinkHandler){
+fun setLinkClickInterceptor(textView: TextView, textViewLinkHandler: TextViewLinkHandler) {
     textView.movementMethod = textViewLinkHandler
 }
 
 @BindingAdapter("constraintGuidePercent")
-fun setConstraintGuidePercent(guideline: Guideline, value: Float){
+fun setConstraintGuidePercent(guideline: Guideline, value: Float) {
     guideline.setGuidelinePercent(value)
 }
 
 @BindingAdapter("onEditorAction")
-fun setOnEditorActionListener(view: TextView, listener: TextView.OnEditorActionListener?) {
-    view.setOnEditorActionListener(listener)
+fun setOnEditorActionListener(view: EditText, listener: () -> Unit) {
+    view.setOnEditorActionListener { _, _, _ ->
+        listener.invoke()
+        false
+    }
 }
+
 
 abstract class TextViewLinkHandler : LinkMovementMethod() {
     override fun onTouchEvent(widget: TextView, buffer: Spannable, event: MotionEvent): Boolean {
@@ -308,7 +317,6 @@ abstract class TextViewLinkHandler : LinkMovementMethod() {
 
     abstract fun onLinkClick(url: String?)
 }
-
 
 
 var TextView.wording: CharSequence?

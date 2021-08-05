@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account.newsletter
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
@@ -17,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -25,11 +27,10 @@ class NetworkNewsletterServiceTest {
 
     @Mock private lateinit var onlinePreferences: OnlinePreferences
     @Mock private lateinit var localStorage: LocalNewsletterOptionsStorage
-    @Mock private lateinit var newsletterApi: NewsletterApi
-    @Mock private lateinit var newsletterPostApi: NewsletterPostApi
+    @Mock private lateinit var accountApi: AccountApi
 
     private val service by lazy {
-        NetworkNewsletterService(onlinePreferences, newsletterApi, newsletterPostApi, localStorage)
+        NetworkNewsletterService(onlinePreferences, accountApi, localStorage)
     }
 
 
@@ -43,7 +44,7 @@ class NetworkNewsletterServiceTest {
     fun should_get_empty_optins_when_service_answers_empty_and_local_has_nothing() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(newsletterApi.getNewsletterOptions(eq("accountId"))).willReturn(Single.just(NewsletterOptionsJson(emptyList())))
+        given(accountApi.getNewsletterOptions(eq("accountId"))).willReturn(Single.just(NewsletterOptionsJson(emptyList())))
 
         // When
         val test = service.getNewsletterOptions().test()
@@ -88,7 +89,7 @@ class NetworkNewsletterServiceTest {
     fun should_get_from_WS_then_store_result_when_force_is_true() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        given(newsletterApi.getNewsletterOptions(eq("accountId"))).willReturn(Single.just(NewsletterOptionsJson(listOf(
+        given(accountApi.getNewsletterOptions(eq("accountId"))).willReturn(Single.just(NewsletterOptionsJson(listOf(
                 NewsletterSubscriptionJson(false, "promo", "1"), // Actualités et promotions Intermarché
                 NewsletterSubscriptionJson(true, "driveInfo", "3"), // Actualités et offres de votre Drive Intermarché
                 NewsletterSubscriptionJson(true, "code 9", "9"), // Actualités de votre magasin
@@ -124,7 +125,7 @@ class NetworkNewsletterServiceTest {
     fun should_post_values_to_server_when_local_storage_is_empty() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.complete())
+        given(accountApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.complete())
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("fid", true)
@@ -135,7 +136,7 @@ class NetworkNewsletterServiceTest {
 
         // Then
         test.assertComplete()
-        verify(newsletterPostApi).updateNewsletterOptions(eq("accountId"), argThat { opt ->
+        verify(accountApi).updateNewsletterOptions(eq("accountId"), argThat { opt ->
             opt.subscriptions.any { it.optionCode == "1" && it.isActive == true }
                     && opt.subscriptions.any { it.optionCode == "2" && it.isActive == true }
                     && opt.subscriptions.any { it.optionCode == "3" && it.isActive == true }
@@ -148,7 +149,7 @@ class NetworkNewsletterServiceTest {
     fun should_not_write_to_local_storage_when_WS_failed() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        given(newsletterPostApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.error(RuntimeException("Test error")))
+        given(accountApi.updateNewsletterOptions(eq("accountId"), any())).willReturn(Completable.error(RuntimeException("Test error")))
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("fid", true)
@@ -174,7 +175,7 @@ class NetworkNewsletterServiceTest {
         val test = service.updateNewsletterIfNecessary(options).test()
 
         // Then
-        verifyZeroInteractions(newsletterPostApi)
+        verifyNoInteractions(accountApi)
         test.assertComplete()
                 .assertNoErrors()
     }

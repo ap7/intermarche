@@ -5,8 +5,6 @@ import com.intermarche.moninter.BuildConfig
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
-        val newsletterApiBaseUrl: String,
-        val activationApiBaseUrl: String,
         val geolocationApiBaseUrl: String,
         val loyaltyApiBaseUrl: String,
         val loyaltyApiBaseUrlLegacy: String,
@@ -46,8 +44,6 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api.intermarche.com",
-                          newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                          activationEnv = "/gestiondecompte/v1/moncompte/",
                           appVersionApiBaseUrl = "https://qa-api.intermarche.com/mobileversions/develop/",
                           appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                           appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -67,8 +63,6 @@ class UrlEnvConfig private constructor(
                           paymentEnv = "/payment/v1/payments/")
 
         val INTEG = wsConfig(baseUrl = "https://int-api.intermarche.com",
-                             newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                             activationEnv = "/gestiondecompte/v1/moncompte/",
                              appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
                              appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                              appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -88,8 +82,6 @@ class UrlEnvConfig private constructor(
                              paymentEnv = "/payment/v1/payments/")
 
         val PREPROD = wsConfig(baseUrl = "https://ppr-api.intermarche.com",
-                               newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                               activationEnv = "/gestiondecompte/v1/moncompte/",
                                appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
                                appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -109,8 +101,6 @@ class UrlEnvConfig private constructor(
                                paymentEnv = "/payment/v1/payments/")
 
         val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api.intermarche.com",
-                                    newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                                    activationEnv = "/gestiondecompte/v1/moncompte/",
                                     appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
                                     appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                     appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -129,8 +119,6 @@ class UrlEnvConfig private constructor(
                                     luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                     paymentEnv = "/payment/v1/payments/")
         val POSTPROD = wsConfig(baseUrl = "https://postprod-api.intermarche.com",
-                                newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                                activationEnv = "/gestiondecompte/v1/moncompte/",
                                 appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",
                                 appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                 appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -150,8 +138,6 @@ class UrlEnvConfig private constructor(
                                 paymentEnv = "/payment/v1/payments/")
 
         val PROD = wsConfig(baseUrl = "https://api.intermarche.com",
-                            newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                            activationEnv = "/gestiondecompte/v1/moncompte/",
                             appVersionApiBaseUrl = "https://api.intermarche.com/mobileversions/",
                             appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
@@ -172,7 +158,6 @@ class UrlEnvConfig private constructor(
 
         private fun wsConfig(baseUrl: String,
                              appVersionApiBaseUrl: String,
-                             activationEnv: String,
                              appProspectusApiBaseUrlLegacy: String,
                              appProspectusApiBaseUrl: String,
                              itmConnectDiscoveryUrlLegacy: String,
@@ -183,7 +168,6 @@ class UrlEnvConfig private constructor(
                              termsOfServiceUrl: String,
                              catalinaUrl: String,
                              catalinaKey: String,
-                             newsletterEnv: String,
                              mkpStep1Cart: String,
                              mkpOrders: String,
                              favouriteListsUrl: String,
@@ -192,8 +176,6 @@ class UrlEnvConfig private constructor(
                              paymentEnv: String,
                              gasStationPath: String = "/gasstation/") = UrlEnvConfig(signInApiBaseUrl = baseUrl,
                                                                                      accountApiBaseUrl = baseUrl,
-                                                                                     newsletterApiBaseUrl = baseUrl + newsletterEnv,
-                                                                                     activationApiBaseUrl = baseUrl + activationEnv,
                                                                                      geolocationApiBaseUrl = baseUrl,
                                                                                      loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
                                                                                      loyaltyApiBaseUrlLegacy = baseUrl + loyaltyBasePathLegacy,

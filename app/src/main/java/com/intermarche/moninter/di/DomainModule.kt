@@ -4,8 +4,10 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.data.UniqueIdGeneratorImp
 import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
-import com.intermarche.moninter.data.network.account.activation.EmailActivationService
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
+import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
+import com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
@@ -20,9 +22,12 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
+import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.ResetPasswordRepository
+import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -245,6 +250,10 @@ class DomainModule {
     ): UpsertShippingAddressInteractor {
         return UpsertShippingAddressInteractor(userAddressesRepository, onlinePreferences)
     }
+
+    @Provides
+    @Singleton
+    fun provideNewsletterService(onlinePreferences: OnlinePreferences, accountApi: AccountApi, localStorage: LocalNewsletterOptionsStorage): NewsletterService = NetworkNewsletterService(onlinePreferences, accountApi, localStorage)
 
     @Provides
     @Singleton
@@ -652,9 +661,14 @@ class DomainModule {
     fun provideRecommendationUseCase(recommendationRepository: RecommendationRepository, userStoresManager: UserStoresManager): RecommendationUseCase {
         return RecommendationUseCase(userStoresManager, recommendationRepository)
     }
+
     @Provides
     @Singleton
-    fun provideIncidentsUseCase(incidentsRepository: IncidentsRepository):IncidentsUseCase{
+    fun provideIncidentsUseCase(incidentsRepository: IncidentsRepository): IncidentsUseCase {
         return IncidentsUseCase(incidentsRepository)
     }
+
+    @Provides
+    @Singleton
+    fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository): ResetPasswordUseCase = ResetPasswordUseCase(resetPasswordRepository)
 }

@@ -24,8 +24,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.activation.EmailActivationService
-import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
@@ -48,8 +47,10 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -162,6 +163,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
+import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestViewModelFactoryBuilder
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
@@ -1183,4 +1185,8 @@ class AppModule(private val application: Application) {
             userSession: UserSession,
             tagContext: TagContext,
             androidResources: AndroidResources) = RecommendationMainViewModelFactoryBuilder(shoppingCart, userSession, tagContext, androidResources)
+
+    @Provides
+    @Singleton
+    fun providePasswordRestRequestViewModelFactoryBuilder(restPasswordUseCase: ResetPasswordUseCase, emailActivationService: EmailActivationService): PasswordResetRequestViewModelFactoryBuilder = PasswordResetRequestViewModelFactoryBuilder(restPasswordUseCase, emailActivationService)
 }

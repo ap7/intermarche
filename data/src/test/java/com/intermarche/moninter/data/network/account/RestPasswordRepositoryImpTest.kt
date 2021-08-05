@@ -1,0 +1,51 @@
+package com.intermarche.moninter.data.network.account
+
+import com.google.gson.Gson
+import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
+import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
+import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.account.ResetPasswordActivationError
+import com.intermarche.moninter.utils.given
+import io.reactivex.Completable
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class RestPasswordRepositoryImpTest {
+    @Mock lateinit var api: AccountApi
+    lateinit var restPasswordRepositoryImp: ResetPasswordRepositoryImp
+
+    @Before
+    fun before() {
+        restPasswordRepositoryImp = ResetPasswordRepositoryImp(api, Gson())
+    }
+
+    @Test
+    fun should_skip_error_mail_not_found() {
+        given(api.requesetRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
+                "\t\"errors\": [{\n" +
+                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                "\t\t\"code\": \"EMAIL_NOT_FOUND\"\n" +
+                "\t}]\n" +
+                "}", throwable = Throwable())))
+        restPasswordRepositoryImp.resetPasswordRequest("email").test()
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_have_an_error_when_user_not_activited() {
+        given(api.requesetRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
+                "\t\"errors\": [{\n" +
+                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                "\t\t\"code\": \"USER_NOT_ACTIVATED\"\n" +
+                "\t}]\n" +
+                "}", throwable = Throwable())))
+        restPasswordRepositoryImp.resetPasswordRequest("email").test()
+                .assertError {
+                    it is ResetPasswordActivationError && it.email == "email"
+                }
+    }
+}

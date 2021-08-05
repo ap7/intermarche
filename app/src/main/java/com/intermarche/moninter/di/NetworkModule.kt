@@ -14,11 +14,8 @@ import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
-import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
-import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
-import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
-import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.signin.SignInApi
@@ -356,20 +353,6 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideNewsletterApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): NewsletterApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
-                .create(NewsletterApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideNewsletterPostApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): NewsletterPostApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.newsletterApiBaseUrl, gsonConverterFactory)
-                .create(NewsletterPostApi::class.java)
-    }
-
-    @Provides
-    @Singleton
     fun provideFavouriteListsApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): FavouriteListsApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.favouriteListsUrl, gsonConverterFactory)
                 .create(FavouriteListsApi::class.java)
@@ -382,13 +365,6 @@ class NetworkModule {
         return buildRetrofit(okHttpClient, urlEnvConfig.animationsApiBaseUrl, gsonConverterFactory)
                 .create(ShopAnimationsApi::class.java)
 
-    }
-
-    @Provides
-    @Singleton
-    fun provideAccountActivationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): EmailActivationApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.activationApiBaseUrl, gsonConverterFactory)
-                .create(EmailActivationApi::class.java)
     }
 
     @Provides

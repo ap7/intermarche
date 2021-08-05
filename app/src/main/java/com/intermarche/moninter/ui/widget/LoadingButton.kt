@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
 import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.use
-import timber.log.Timber
 
 @BindingMethods(
         BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading"),

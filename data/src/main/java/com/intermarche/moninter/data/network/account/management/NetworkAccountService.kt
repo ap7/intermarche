@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.account.management
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences

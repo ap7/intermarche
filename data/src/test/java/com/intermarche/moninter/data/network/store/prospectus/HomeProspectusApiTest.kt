@@ -10,6 +10,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import retrofit2.Response
 
 class HomeProspectusApiTest {
 
@@ -34,13 +35,13 @@ class HomeProspectusApiTest {
     fun should_parse_response() {
         // Given
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "prospectus_list_response.json") }
-        val observer = TestObserver<HomeProspectusResponseJson>()
+        val observer = TestObserver<Response<HomeProspectusResponseJson>>()
         // When
         api.getProspectuses("2").subscribe(observer)
         // Then
         observer.assertValueCount(1)
                 .assertValue { response ->
-                    response == HomeProspectusResponseJson(
+                    response.body() == HomeProspectusResponseJson(
                             200,
                             "API_KEY_OK",
                             listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))

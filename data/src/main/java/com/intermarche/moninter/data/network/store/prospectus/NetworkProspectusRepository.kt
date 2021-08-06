@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
@@ -29,15 +28,21 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             prospectusWsApi.getProspectuses(storeId)
         } else {
             prospectusApi.getProspectuses(storeId).map {
-                it.homeProspectuses
+                if (it.isSuccessful) {
+                    //204 no pros for pdv
+                    if (it.code() == 204) {
+                        emptyList()
+                    } else {
+                        it.body()?.homeProspectuses
+                    }
+                } else throw Throwable(it.message())
             }
         }
                 .map { list -> list.map { it.toHomeProspectus(FeatureFlippingConfig.isProspectusItmEnabled()) } }
                 .doOnSuccess { cacheHomeProspectus.put(storeId, it.toTypedArray()) }
-                .onErrorReturn {
+                .onErrorResumeNext {
                     val cachedValue = cacheHomeProspectus.get(storeId)?.toList()
-                    if (cachedValue != null)
-                        return@onErrorReturn cachedValue else throw BusinessException(it)
+                    if (cachedValue != null) Single.just(cachedValue) else Single.error(it)
                 }
     }
 

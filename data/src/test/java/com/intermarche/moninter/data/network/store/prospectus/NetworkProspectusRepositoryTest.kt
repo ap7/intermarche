@@ -35,6 +35,7 @@ import org.mockito.Mockito.startsWith
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import retrofit2.Response
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class NetworkProspectusRepositoryTest {
@@ -78,7 +79,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
 
-        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
+        given(api.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(Response.success(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3)))) })
         // Then
         repository.getHomeProspectuses("2")
                 .test()
@@ -93,7 +94,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { true }
 
-        given(apiItm.getProspectuses(any())).willReturn(Single.create<List<HomeProspectusJson>> { emitter -> emitter.onSuccess(listOf()) })
+        given(apiItm.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
 
         // Then
         repository.getHomeProspectuses("2")
@@ -107,7 +108,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
 
-        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(300, "message", listOf())) })
+        given(api.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(Response.success(HomeProspectusResponseJson(300, "message", listOf()))) })
 
         // Then
         repository.getHomeProspectuses("2")
@@ -176,7 +177,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getProspectusItmId(), false)).willAnswer { false }
         FeatureFlippingLocal.isTesting = true
-        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
+        given(api.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(Response.success(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3)))) })
 
         // When
         val test = repository.getHomeProspectuses("12345", forceLoad = true).test()

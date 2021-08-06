@@ -78,7 +78,7 @@ data class DeliveryMethodJson(
                             @SerializedName("prestataires", alternate = ["deliveryProvider"]) val serviceProviderJson: List<ServiceProviderJson>? = null,
                             @SerializedName("typePeriode", alternate = ["periodType"]) val type: String?,
                             @SerializedName("statut", alternate = ["status"]) val status: String?,
-                            @SerializedName("rayons", alternate = ["saleDepartments"]) val rayonJson: List<RayonJson> = emptyList(),
+                            @SerializedName("rayons", alternate = ["saleDepartments"]) val rayonJson: List<RayonJson>? = emptyList(),
                             @SerializedName("fraisOfferts", alternate = ["costsOffered"]) val freeShipping: Boolean?)
 
     data class ServiceProviderJson(

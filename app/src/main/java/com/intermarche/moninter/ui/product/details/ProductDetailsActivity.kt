@@ -254,7 +254,8 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         INFOS(R.string.product_details_section_infos, R.id.section_infos),
         NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
         ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),
-        LABELS(R.string.product_details_section_labels, R.id.section_qualifs);
+        LABELS(R.string.product_details_section_labels, R.id.section_qualifs),
+        INDEXES(R.string.product_details_section_indexes, R.id.section_qualifs);
 
         fun fetchValues(view: View) {
             titleTab = view.context.getString(titleId)

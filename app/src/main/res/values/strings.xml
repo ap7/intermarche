@@ -1441,6 +1441,7 @@
     <string name="product_details_section_alternate">Produits alternatifs</string>
     <string name="product_details_section_labels">Labels</string>
     <string name="product_details_alcohol_image_content_desc">produit contenant de l\'alcool</string>
+    <string name="product_details_section_indexes">Mieux choisir</string>
 
     <string name="product_details_nutrition_facts">Nutrition</string>
     <string name="product_details_origin">Caractéristiques</string>

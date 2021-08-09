@@ -9,12 +9,17 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.ResetPasswordActivationError
 import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.EmailNewActivationRequestEvent
+import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.EmailNewActivationSuccess
+import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.ErrorMessageEvent
+import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.HideKeyBord
+import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.ResetPassWordSuccess
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.isEmailValid
 import io.reactivex.disposables.CompositeDisposable
@@ -30,6 +35,16 @@ class PasswordResetRequestViewModelFactoryBuilder(private val resetPasswordUseCa
 
         }
     }
+
+    fun buildNewPasswordView(token: String): Factory {
+        return object : Factory {
+            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+                return NewPasswordViewModel(token, resetPasswordUseCase) as T
+            }
+
+        }
+    }
+
 }
 
 class PasswordResetRequestViewModel(private val email: String, private val resetPasswordUseCase: ResetPasswordUseCase, private val emailActivationService: EmailActivationService) : ViewModel() {
@@ -46,8 +61,8 @@ class PasswordResetRequestViewModel(private val email: String, private val reset
     val isValid: ObservableField<Boolean?> = ObservableField(email.isEmailValid().value)
     val error: ObservableInt = ObservableInt(email.isEmailValid().message)
     val isLoading: ObservableBoolean = ObservableBoolean(false)
-    private val _onEvent: MutableLiveData<TypeEvent> = MutableLiveData()
-    val onEvent: LiveData<TypeEvent> = _onEvent
+    private val _onEvent: MutableLiveData<TypeEventPasswordResetRequest> = MutableLiveData()
+    val onEvent: LiveData<TypeEventPasswordResetRequest> = _onEvent
 
 
     fun requestPasswordReset() {
@@ -65,7 +80,7 @@ class PasswordResetRequestViewModel(private val email: String, private val reset
                            }, {
                                Timber.e(it)
                                isLoading.set(false)
-                               _onEvent.value = if (it is ResetPasswordActivationError) EmailNewActivationRequestEvent(emailRequest, messageRes = R.string.email_not_activited_error_message) else ErrorMessageEvent(it.toCommonErrorStringRes(isWriteOperation = true))
+                               _onEvent.value = if (it is ResetPasswordActivationError) EmailNewActivationRequestEvent(emailRequest, messageRes = string.email_not_activited_error_message) else ErrorMessageEvent(it.toCommonErrorStringRes(isWriteOperation = true))
                            })
     }
 
@@ -98,11 +113,15 @@ class PasswordResetRequestViewModel(private val email: String, private val reset
     }
 }
 
-sealed class TypeEvent
-class ResetPassWordSuccess(val email: String) : TypeEvent()
-class EmailNewActivationRequestEvent(val email: String, val messageRes: Int) : TypeEvent()
-class EmailNewActivationSuccess(val email: String) : TypeEvent()
-class ErrorMessageEvent(val messageRes: Int) : TypeEvent()
-object HideKeyBord : TypeEvent()
+
+sealed class TypeEventPasswordResetRequest {
+    class ResetPassWordSuccess(val email: String) : TypeEventPasswordResetRequest()
+    class EmailNewActivationRequestEvent(val email: String, val messageRes: Int) : TypeEventPasswordResetRequest()
+    class EmailNewActivationSuccess(val email: String) : TypeEventPasswordResetRequest()
+    class ErrorMessageEvent(val messageRes: Int) : TypeEventPasswordResetRequest()
+    object HideKeyBord : TypeEventPasswordResetRequest()
+
+}
+
 
 

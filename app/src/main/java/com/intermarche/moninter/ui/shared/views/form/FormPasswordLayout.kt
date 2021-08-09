@@ -8,11 +8,20 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.databinding.Bindable
+import androidx.databinding.BindingAdapter
+import androidx.databinding.BindingMethod
+import androidx.databinding.BindingMethods
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.*
 import java.util.regex.Pattern
+import kotlin.properties.Delegates
 
 class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs), FormInputValidator {
 
@@ -22,6 +31,11 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
 
     var validator: (String, Boolean) -> Either<Boolean, Int> = Field.RequiredField::validate
     var textChangeListener: ((String) -> Unit)? = null
+
+    var validationListener: ((Boolean) -> Unit)? = null
+    var isValid by Delegates.observable(false) { _, _, newValue ->
+        validationListener?.invoke(newValue)
+    }
 
     override val view: View
         get() = this
@@ -60,9 +74,9 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
         }
 
         textInputLayout.editText?.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable) { }
+            override fun afterTextChanged(s: Editable) {}
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (s != null) {
@@ -103,14 +117,14 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
 
         var shouldBeFive = 0
 
-        if (s!= null) {
+        if (s != null) {
             if (Field.StrongPasswordConditions.LENGTH.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionLength, shouldBeFive)
             if (Field.StrongPasswordConditions.UPPERCASE.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionUpperCase, shouldBeFive)
             if (Field.StrongPasswordConditions.LOWERCASE.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionLowerCase, shouldBeFive)
             if (Field.StrongPasswordConditions.NUMERIC.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionNumber, shouldBeFive)
             if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
         }
-
+        isValid = (shouldBeFive == 5)
         if (shouldBeFive == 5) {
             textInputLayout.boxStrokeColor = ContextCompat.getColor(context, R.color.text_input_layout_border_valid)
             textInputLayout.hintTextColor = ContextCompat.getColorStateList(context, R.color.text_input_layout_border_valid)
@@ -121,18 +135,25 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
     private fun updatePasswordCondition(strongPasswordTextView: TextView, isEmpty: Boolean) {
         if (isEmpty) {
             strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.black))
-            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_default,0, 0, 0)
+            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_default, 0, 0, 0)
         } else {
             strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.red_error))
-            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_error,0, 0, 0)
+            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_error, 0, 0, 0)
         }
     }
 
     private fun setPasswordConditionValid(strongPasswordTextView: TextView, shouldBeFive: Int): Int {
         val shouldBeFiveReturn = shouldBeFive + 1
         strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.green_valid))
-        strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_good,0, 0, 0)
+        strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_good, 0, 0, 0)
         return shouldBeFiveReturn
     }
+
+}
+
+
+@BindingAdapter("validationListener")
+fun setValidationListener(fromPasswordLayout: FormPasswordLayout, validationListener: (Boolean) -> Unit) {
+    fromPasswordLayout.validationListener = validationListener
 
 }

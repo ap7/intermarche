@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain
 
+import com.google.gson.Gson
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import java.util.regex.Pattern
@@ -66,4 +67,4 @@ class ShoppingCartNotSynced : BusinessException("Shopping cart never synced")
 
 class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
-class NoDataAvailableException(): Exception()
+class NoDataAvailableException() : Exception()

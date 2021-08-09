@@ -369,14 +369,14 @@
         <activity android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
             android:label="@string/conso_mieux_saved"
             android:screenOrientation="portrait"
-			android:theme="@style/AppTheme.NavigableActivity" />
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.pdmGenerator.PDMGeneratorActivity"
             android:label="@string/generate_pdm_title"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
             android:label="@string/conso_mieux_spendable"
             android:screenOrientation="portrait"
-			android:theme="@style/AppTheme.NavigableActivity" />
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.account.consomieux.BilanConsoReportsActivity"
             android:label="@string/conso_mieux_products"
             android:screenOrientation="portrait"
@@ -405,12 +405,17 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.recommendation.RecommendationActivity"
             android:label="@string/recommendation_label"
-            android:screenOrientation="portrait" />
-        <activity android:name=".ui.account.resetPassword.PasswordRestRequestActivity"
+            android:screenOrientation="fullSensor" />
+        <activity android:name=".ui.account.resetPassword.PasswordResetRequestActivity"
             android:label="@string/email_field_password_screen_title"
             android:screenOrientation="fullSensor" />
-        <activity android:name=".ui.account.resetPassword.EmailConfirmationRestPasswordActivity"
-             android:screenOrientation="fullSensor" />
+        <activity android:name=".ui.account.resetPassword.EmailConfirmationResetPasswordActivity"
+            android:screenOrientation="fullSensor" />
+        <activity android:name=".ui.account.resetPassword.NewPasswordActivity"
+            android:label="@string/new_password_screen_title"
+            android:screenOrientation="fullSensor" />
+        <activity android:name=".ui.account.resetPassword.NewPasswordConfirmationActivity"
+            android:screenOrientation="fullSensor" />
 
 
         <meta-data android:name="com.google.android.geo.API_KEY"

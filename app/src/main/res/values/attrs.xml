@@ -2,8 +2,8 @@
 <resources>
 
     <attr name="progressButtonStyle" format="reference" />
-	<attr name="isRequired" format="boolean" />
-	<attr name="hasStarSuffix" format="boolean" />
+    <attr name="isRequired" format="boolean" />
+    <attr name="hasStarSuffix" format="boolean" />
 
     <declare-styleable name="GlobalCommonDeclaration">
         <attr name="isRequired" />
@@ -19,10 +19,10 @@
         <attr name="hasStarSuffix" />
     </declare-styleable>
 
-	<declare-styleable name="FormPasswordLayout">
-		<attr name="isRequiredPwd" format="boolean" />
-		<attr name="hasStarSuffixPwd" format="boolean" />
-	</declare-styleable>
+    <declare-styleable name="FormPasswordLayout">
+        <attr name="isRequiredPwd" format="boolean" />
+        <attr name="hasStarSuffixPwd" format="boolean" />
+    </declare-styleable>
 
     <declare-styleable name="LoadingButton">
         <attr name="itm_spinner_width" format="dimension" />
@@ -76,7 +76,6 @@
     </declare-styleable>
 
 
-
     <declare-styleable name="SeeMoreView">
         <attr name="text" format="string" />
         <attr name="seeMoreText" format="string" />
@@ -94,17 +93,17 @@
         <attr name="radioTintColor" format="reference" />
     </declare-styleable>
 
-	<declare-styleable name="HighlightFeature">
-		<attr name="nameFeature" format="reference" />
-		<attr name="orientationArrowFeature" format="enum">
-			<enum name="top_left" value="0" />
-			<enum name="top_right" value="1" />
-			<enum name="left" value="2" />
-			<enum name="right" value="3" />
-			<enum name="bottom_left" value="4" />
-			<enum name="bottom_right" value="5" />
-			<enum name="top_center" value="6" />
-			<enum name="bottom_center" value="7" />
-		</attr>
-	</declare-styleable>
+    <declare-styleable name="HighlightFeature">
+        <attr name="nameFeature" format="reference" />
+        <attr name="orientationArrowFeature" format="enum">
+            <enum name="top_left" value="0" />
+            <enum name="top_right" value="1" />
+            <enum name="left" value="2" />
+            <enum name="right" value="3" />
+            <enum name="bottom_left" value="4" />
+            <enum name="bottom_right" value="5" />
+            <enum name="top_center" value="6" />
+            <enum name="bottom_center" value="7" />
+        </attr>
+    </declare-styleable>
 </resources>

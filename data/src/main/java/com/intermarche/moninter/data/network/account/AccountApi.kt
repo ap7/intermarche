@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterOptionsJson
 import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
+import com.intermarche.moninter.data.network.account.restPasword.NewPasswordRequestJson
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
 import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
@@ -79,10 +80,13 @@ interface AccountApi {
     fun updateNewsletterOptions(@Path("accountId") accountId: String, @Body options: NewsletterOptionsJson): Completable
 
     @POST("registration/v1/users/password_reset")
-    fun requesetRestPassword(@Body request: EmailRequestJson): Completable
+    fun requestRestPassword(@Body request: EmailRequestJson): Completable
 
     @POST("registration/v1/users/renew_activation")
     fun requestNewActivationEmailToken(@Body request: EmailRequestJson): Completable
+
+    @POST("registration/v1/users/validate_password")
+    fun requestNewPassword(@Body requestJson: NewPasswordRequestJson): Completable
 }
 
 

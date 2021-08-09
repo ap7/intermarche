@@ -2355,5 +2355,11 @@
 
     <string name="email_not_activited_error_message">Votre compte n’a pas encore été activé. Cliquez ici pour bénéficier de tous les avantages de votre compte.</string>
     <string name="email_not_activited_error_action">Activer</string>
+    <string name="new_password_screen_title">Nouveau mot de passe</string>
+    <string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
+    <string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
+    <string name="new_password_token_invalid_title">Oups !</string>
+    <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
+    <string name="request_new_token_pwd">Envoyer le lien</string>
 </resources>
 

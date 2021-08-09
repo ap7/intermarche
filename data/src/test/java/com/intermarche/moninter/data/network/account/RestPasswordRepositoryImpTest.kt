@@ -2,9 +2,11 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
+import com.intermarche.moninter.data.network.account.restPasword.NewPasswordRequestJson
 import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.account.ResetPasswordActivationError
+import com.intermarche.moninter.domain.account.TokenNewPasswordNotValidError
 import com.intermarche.moninter.utils.given
 import io.reactivex.Completable
 import org.junit.Before
@@ -25,7 +27,7 @@ class RestPasswordRepositoryImpTest {
 
     @Test
     fun should_skip_error_mail_not_found() {
-        given(api.requesetRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
+        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
                 "\t\"errors\": [{\n" +
                 "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
                 "\t\t\"code\": \"EMAIL_NOT_FOUND\"\n" +
@@ -35,9 +37,10 @@ class RestPasswordRepositoryImpTest {
                 .assertNoErrors()
     }
 
+
     @Test
     fun should_have_an_error_when_user_not_activited() {
-        given(api.requesetRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
+        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
                 "\t\"errors\": [{\n" +
                 "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
                 "\t\t\"code\": \"USER_NOT_ACTIVATED\"\n" +
@@ -46,6 +49,20 @@ class RestPasswordRepositoryImpTest {
         restPasswordRepositoryImp.resetPasswordRequest("email").test()
                 .assertError {
                     it is ResetPasswordActivationError && it.email == "email"
+                }
+    }
+
+    @Test
+    fun should_have_an_error_when_token_not_valid() {
+        given(api.requestNewPassword(NewPasswordRequestJson(password = "password", token = "token"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
+                "\t\"errors\": [{\n" +
+                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                "\t\t\"code\": \"TOKEN_NOT_VALID\"\n" +
+                "\t}]\n" +
+                "}", throwable = Throwable())))
+        restPasswordRepositoryImp.setNewPassword("token", password = "password").test()
+                .assertError {
+                    it is TokenNewPasswordNotValidError
                 }
     }
 }

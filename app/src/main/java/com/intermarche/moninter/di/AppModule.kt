@@ -35,7 +35,7 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.BagManagementManager
+import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource

@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems
 
@@ -22,8 +21,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val VERSION_HOME_CUSTOMISATION = 1
         private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
         private const val DELIVERY_MESSAGE_ACCEPTED = "delivery_message_accepted"
-        private const val HIDE_BAG_MANAGEMENT_BANNER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_KEY"
-        private const val HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY = "HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY"
+        private const val USE_OWN_BAGS = "use_own_bags"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
         private const val GAS_PRICES_ORDER = "gas_prices_order"
     }
@@ -186,34 +184,21 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun isNewFeatureBannerHidden(): Boolean {
+    override fun isUseOwnBagsChoiceSaved(): Boolean {
         synchronized(this) {
-            val isBannerHidden = preferencesStorage.getBoolean(HIDE_BAG_MANAGEMENT_BANNER_KEY)
-            return if (isBannerHidden) true else {
-                val currentViewCounter = preferencesStorage.getLong(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY)
-                if (currentViewCounter >= 3) {
-                    preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_KEY, true)
-                    true
-                } else {
-                    val newCounter = currentViewCounter + 1
-                    preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY, newCounter)
-                    false
-                }
-            }
+            return preferencesStorage.contains(USE_OWN_BAGS)
         }
     }
 
-    override fun hideBagManagementNewFeatureBanner(doHideBanner : Boolean) {
+    override fun isUseOwnBags(): Boolean {
         synchronized(this) {
-            preferencesStorage.save(HIDE_BAG_MANAGEMENT_BANNER_KEY, doHideBanner)
+            return preferencesStorage.getBoolean(USE_OWN_BAGS, false)
         }
     }
 
-    override fun resetNewFeatureBanner() {
+    override fun setUseOwnBags(useOwnBags: Boolean) {
         synchronized(this) {
-            preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_KEY)
-            preferencesStorage.remove(HIDE_BAG_MANAGEMENT_BANNER_COUNTER_KEY)
-
+            preferencesStorage.save(USE_OWN_BAGS, useOwnBags)
         }
     }
 
@@ -221,7 +206,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         synchronized(this) {
             val json = preferencesStorage.get(GAS_PRICES_ORDER)
             return try {
-                Gson().fromJson(json, object : TypeToken<List<Type>>() {}.type)
+                Gson().fromJson(json, object : TypeToken<List<GasPrice.Type>>() {}.type)
             } catch (e: Exception) {
                 emptyList()
             }
@@ -234,4 +219,13 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
+    override fun resetUserChoices() {
+        synchronized(this) {
+            preferencesStorage.remove(GAS_PRICES_ORDER)
+            preferencesStorage.remove(USE_OWN_BAGS)
+            HomeCustomisation.items.forEach {
+                preferencesStorage.remove(it.keyLocal.name)
+            }
+        }
+    }
 }

@@ -22,7 +22,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModel.PopupType
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
@@ -39,7 +38,11 @@ import javax.inject.Inject
 
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
     override var id: Int? = null
-    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_CHECKOUT_DRIVE_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP)
+    override var screenNamesList: List<String>? = listOf(
+        SCREEN_EVENT_CHECKOUT_DRIVE_STEP,
+        SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP,
+        SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP
+    )
 
     companion object {
         const val INSTRUCTIONS_REQUEST_CODE = 1601
@@ -51,8 +54,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
     }
 
-    @Inject lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
-    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject
+    lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
 
     private val mainViewModel: DeliveryMethodsMainViewModel by viewModels() { viewModelFactory }
 
@@ -82,13 +87,13 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         injector.checkoutComponent().inject(this)
         binding = DataBindingUtil.bind<DeliveryMethodsActivityBinding>(findViewById(R.id.root))!!
         binding.lifecycleOwner = this
+        lifecycle.addObserver(mainViewModel)
 
         onViewCreated()
     }
 
     private fun onViewCreated() {
-        mainViewModel.displayPopup.observe(this, Observer { displayPopup(it) })
-        mainViewModel.nextActivityToDisplay.observe(this, ::startNextActivity)
+        mainViewModel.actionNavigate.observe(this, ::navigate)
         mainViewModel.finishWithResult.observe(this, Observer { (resultCode, intent) ->
             if (intent != null) {
                 setResult(resultCode, intent)
@@ -108,28 +113,30 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private fun updateViews(deliveryMethodsViewModel: DeliveryMethodsViewModel) {
         binding.methodsViewModel = deliveryMethodsViewModel
 
-        val adapter = DeliveryMethodsFragmentPagerAdapter(this,
-                                                          deliveryMethodsViewModel)
+        val adapter = DeliveryMethodsFragmentPagerAdapter(
+            this,
+            deliveryMethodsViewModel
+        )
 
         binding.deliveryMethodsViewpager.adapter = adapter
 
-        TabLayoutMediator(binding.deliveryMethodsTablayout,
-                          binding.deliveryMethodsViewpager) { tab, position ->
+        TabLayoutMediator(
+            binding.deliveryMethodsTablayout,
+            binding.deliveryMethodsViewpager
+        ) { tab, position ->
             tab.text = deliveryMethodsViewModel.getTabName(position, this)
         }.attach()
 
-        binding.deliveryMethodsViewpager.currentItem = deliveryMethodsViewModel.getSelectedPageIndex()
+        binding.deliveryMethodsViewpager.currentItem =
+            deliveryMethodsViewModel.getSelectedPageIndex()
 
         binding.deliveryMethodsViewpager.registerOnPageChangeCallback(
-                object : ViewPager2.OnPageChangeCallback() {
-                    override fun onPageSelected(position: Int) {
-
-                        deliveryMethodsViewModel.onPageSelected(position)
-                        mainViewModel.deselectTimeSlot()
-                        mainViewModel.clearData()
-                        viewModel.onDeliveryMethodSelection()
-                    }
-                })
+            object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    deliveryMethodsViewModel.onPageSelected(position)
+                    viewModel.onDeliveryMethodSelection()
+                }
+            })
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -162,36 +169,35 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     /*      Private      */
     /* ***************** */
 
-    private fun startNextActivity(redirection: DeliveryMethodsRedirections) {
-        val intent = when (redirection) {
+    private fun navigate(redirection: DeliveryMethodsRedirections) {
+        when (redirection) {
             is DeliveryServiceProviders ->
-                DeliveryServicesProvidersActivity.createIntent(this)
+                goTo(
+                    DeliveryServicesProvidersActivity.createIntent(this),
+                    INSTRUCTIONS_REQUEST_CODE
+                )
             is MKPPackagesSeller ->
-                PackagesSellerActivity.createIntent(this)
+                goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             is CheckoutRecap ->
-                CheckoutRecapActivity.createIntent(
-                        this, redirection.showMessageDelete
+                goTo(
+                    CheckoutRecapActivity.createIntent(this, redirection.showMessageDelete),
+                    INSTRUCTIONS_REQUEST_CODE
                 )
             is RecapAddress ->
-                RecapAddressActivity.createIntent(this)
+                goTo(RecapAddressActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+            is DeliveryMethodsRedirections.PopupBag ->
+                OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
+            is DeliveryMethodsRedirections.ClosedShelf -> {
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_shelfs_closed),
+                    getString(string.interaction_shelfs_closed_event_label)
+                )
+                ClosedRayonDialogAlert.newInstance().show(supportFragmentManager, "alert")
+            }
         }
-        goTo(intent, INSTRUCTIONS_REQUEST_CODE)
-    }
-
-    private fun displayPopup(type: PopupType) {
-        when (type) {
-            PopupType.CLOSED_SHELFS -> tagManager.tagEvent(this,
-                                                           getString(R.string.interaction_shelfs_closed),
-                                                           getString(string.interaction_shelfs_closed_event_label))
-        }
-
-        val fragment = when (type) {
-            PopupType.CLOSED_SHELFS -> ClosedRayonDialogAlert.newInstance()
-        }
-        fragment.show(supportFragmentManager, "alert")
     }
 }
-
 
 private class DeliveryMethodsFragmentPagerAdapter(activity: FragmentActivity,
                                                   private val viewModel: DeliveryMethodsViewModel) : FragmentStateAdapter(activity) {

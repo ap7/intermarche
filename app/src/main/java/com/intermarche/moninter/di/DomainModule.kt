@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.network.account.newsletter.NetworkNewslette
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
-import com.intermarche.moninter.domain.BagManagementManager
+import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences

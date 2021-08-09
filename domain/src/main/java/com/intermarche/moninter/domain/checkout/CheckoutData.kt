@@ -25,7 +25,7 @@ data class CheckoutData(
         var chosenAccessMode: AccessMode? = null,
         var chosenSlotId: Int? = null,
         var chosenDeliveryProviderId: String? = null,
-        var needBag: Boolean = true,
+        var needBag: Boolean? = null,
 
         val pickedPackages: MutableMap<CartSeller, List<Package>> = mutableMapOf(),
 

@@ -4,11 +4,8 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
-import com.intermarche.moninter.domain.store.user.UserStoresManager
-import io.reactivex.Completable
 
 class ChooseDeliveryUseCase(
         private val checkoutInfosRepository: CheckoutInfosRepository,
@@ -32,6 +29,14 @@ class ChooseDeliveryUseCase(
 
     fun getMethod(am: Store.AccessMode?) = data.getMethod(am)
 
+    fun resetAccessMode(accessMode: Store.AccessMode) {
+        data.chosenAccessMode = accessMode
+        data.chosenSlotId = null
+        data.chosenDeliveryProviderId = null
+        data.needBag = null
+        checkoutInfosRepository.updateData(data)
+    }
+
     fun updateSlot(accessMode: Store.AccessMode, slotId: Int) {
         data.chosenAccessMode = accessMode
         data.chosenSlotId = slotId
@@ -46,11 +51,6 @@ class ChooseDeliveryUseCase(
 
     fun setDeliveryServiceProvider(providerId: String) {
         data.chosenDeliveryProviderId = providerId
-        checkoutInfosRepository.updateData(data)
-    }
-
-    fun updateNeedBag(needBag: Boolean) {
-        data.needBag = needBag
         checkoutInfosRepository.updateData(data)
     }
     // END Choose ITM Delivery

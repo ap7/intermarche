@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GPL
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
-import org.junit.Assert.assertEquals
+import org.junit.Assert.*
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
@@ -73,5 +73,24 @@ class IntermarcheLocalPreferencesTest {
 
         // Then
         assertEquals(order, res)
+    }
+
+    @Test
+    fun should_save_own_bags_choice() {
+        // Given
+        val preferences = IntermarcheLocalPreferences(MemoryPreferenceStorage())
+
+        // When
+        val hasChoice = preferences.isUseOwnBagsChoiceSaved()
+
+        // Then
+        assertFalse(hasChoice)
+
+        // When
+        preferences.setUseOwnBags(true)
+
+        // Then
+        assertTrue(preferences.isUseOwnBagsChoiceSaved())
+        assertTrue(preferences.isUseOwnBags())
     }
 }

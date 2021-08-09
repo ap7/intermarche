@@ -1,10 +1,9 @@
-package com.intermarche.moninter.domain
+package com.intermarche.moninter.domain.bagmanagement
 
 import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
-import timber.log.Timber
 
 class BagManagementManager(
         private val userStoresManager: UserStoresManager

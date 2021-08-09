@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnel
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
-import com.intermarche.moninter.domain.BagManagementManager
+import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -40,6 +40,7 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
@@ -139,23 +140,19 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideDeliveryMethodsMainViewModelFactory(
-            chooseDeliveryUseCase: ChooseDeliveryUseCase,
-            removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-            totalCommandUseCase: TotalCommandUseCase,
-            getDeliveriesUseCase: GetDeliveriesUseCase,
-            tagManager: TagManager,
-            userProfile: UserProfile,
-            bagManagementManager: BagManagementManager,
-            pilotPdvUseCase: GetRemotePilotPdvUseCase,
-            tagContext: TagContext) = DeliveryMethodsMainViewModelFactory(
+        chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
+        totalCommandUseCase: TotalCommandUseCase,
+        getDeliveriesUseCase: GetDeliveriesUseCase,
+        tagManager: TagManager,
+        ownBagsUseCase: OwnBagsChoiceUseCase,
+        tagContext: TagContext) = DeliveryMethodsMainViewModelFactory(
             chooseDeliveryUseCase = chooseDeliveryUseCase,
             removeItemsForDeliveryUseCase = removeItemsForDeliveryUseCase,
             totalCommandUseCase = totalCommandUseCase,
             getDeliveriesUseCase = getDeliveriesUseCase,
+            ownBagsUseCase = ownBagsUseCase,
             tagManager = tagManager,
-            userProfile = userProfile,
-            bagManagementManager = bagManagementManager,
-            pilotPdvUseCase = pilotPdvUseCase,
             tagContext = tagContext)
 
     @Provides
@@ -370,4 +367,12 @@ class CheckoutModule {
         return GetCheckoutStockChangedUseCase(shoppingCart)
     }
 
+    @Provides
+    @CheckoutScope
+    fun provideOwnBagChoiceUseCase(
+        checkoutInfosRepository: CheckoutInfosRepository,
+        localPreferences: LocalPreferences
+    ): OwnBagsChoiceUseCase {
+        return OwnBagsChoiceUseCase(checkoutInfosRepository, localPreferences)
+    }
 }

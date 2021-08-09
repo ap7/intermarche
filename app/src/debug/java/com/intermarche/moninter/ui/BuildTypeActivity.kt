@@ -121,10 +121,10 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
-        val resetBagManagementNewBannerFeatureButton = debugNavigationView.menu.findItem(R.id.reset_bag_management_new_feature_banner_onboarding)
-        resetBagManagementNewBannerFeatureButton.apply {
+        val resetLocalUserChoicesButton = debugNavigationView.menu.findItem(R.id.reset_local_user_choices)
+        resetLocalUserChoicesButton.apply {
             setOnMenuItemClickListener {
-                profile.resetNewFeatureBanner()
+                profile.resetUserChoices()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

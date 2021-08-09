@@ -238,7 +238,7 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
                            depositDelivery = if (checkoutData.isDeliveryInstructionsOn) checkoutData.deliveryInstructions else null,
                            discountCode = checkoutData.usedDiscount?.code,
                            loyaltyAmountToApply = checkoutData.usedLoyalty,
-                           needBag = checkoutData.needBag,
+                           needBag = checkoutData.needBag?: true,
                            paymentCardType = checkoutData.paymentCard,
                            paymentType = checkoutData.paymentType?.toJson(),
                            smsInfos = SmsInfosJson(checkoutData.isDeliveryConfirmationOn

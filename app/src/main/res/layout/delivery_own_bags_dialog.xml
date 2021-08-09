@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel"/>
+    </data>
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/value_16dp"
+    >
+    <ImageView
+        android:id="@+id/illustration"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_152dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/title"
+        android:layout_marginBottom="@dimen/value_8dp"
+        app:layout_constraintVertical_chainStyle="packed"
+        android:src="@drawable/img_bag_management"
+        />
+    <TextView
+        android:id="@+id/title"
+        style="@style/AppTheme.TextAppearance.Title.H3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/illustration"
+        app:layout_constraintBottom_toTopOf="@+id/description"
+        android:layout_marginBottom="@dimen/value_8dp"
+        android:text="@string/delivery_bag_choice_dialog_title"
+        />
+    <TextView
+        android:id="@+id/description"
+        style="@style/AppTheme.TextAppearance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/title"
+        app:layout_constraintBottom_toTopOf="@+id/remember_choice"
+        android:layout_marginBottom="@dimen/value_8dp"
+        android:text="@string/delivery_bag_choice_dialog_description"
+        />
+
+    <CheckBox
+        android:id="@+id/remember_choice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/description"
+        app:layout_constraintBottom_toTopOf="@+id/button_positive"
+        android:checked="@={model.rememberChoice}"
+        android:text="@string/delivery_bag_choice_dialog_remember_choice"
+        android:layout_marginBottom="@dimen/value_8dp"
+        />
+    <Button
+        style="@style/AppTheme.Button.Borderless"
+        android:id="@+id/button_negative"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/no"
+        app:layout_constraintRight_toLeftOf="@+id/button_positive"
+        app:layout_constraintBottom_toBottomOf="@+id/button_positive"
+        android:onClick="@{model::onClickNegative}"
+        />
+    <Button
+        style="@style/AppTheme.Button.Borderless"
+        android:id="@+id/button_positive"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/yes"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:onClick="@{model::onClickPositive}"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.databinding.DeliverySlotBagManagementBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
@@ -20,7 +21,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotDescView
+import com.intermarche.moninter.ui.checkout.delivery.OwnBagsItemViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -36,13 +39,11 @@ import org.threeten.bp.LocalDate
 class TimeSlotsView(private val view: RecyclerView,
                     private val accessMode: AccessMode,
                     private val isInSingleMode: Boolean = false,
-                    days: List<Day>,
+                    private val days: List<Day>,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
                     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                     private val price: Double? = null,
-                    private val onNeedBagUpdate: ((Pair<Boolean, Boolean>) -> Unit)? = null,
-                    private val isBagManagementActive: Boolean = false,
-                    private val hideNewBanner : Boolean = false,
+                    private val bagsItemViewModel: OwnBagsItemViewModel? = null,
                     val tagManager: TagManager) {
 
     private val adapter by unsafeLazy {
@@ -52,7 +53,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 ) { view -> DeliverySlotDescView(view) },
                 Binder(R.id.type_delivery_slot_bag_management,
                        R.layout.delivery_slot_bag_management
-                ) { view -> BagManagementView(view, onNeedBagUpdate, tagManager, hideNewBanner) },
+                ) { view -> BagManagementView(view) },
                 Binder(R.id.type_delivery_slot_item,
                        R.layout.delivery_slot_list_item
                 ) { view -> TimeSlotItemView(view, onDeliverySlotSelected) },
@@ -101,12 +102,13 @@ class TimeSlotsView(private val view: RecyclerView,
         }
         listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
 
-        if (isBagManagementActive) {
-            onNeedBagUpdate?.let { it(Pair(first = true, second = false)) }
-            listItems.add(1, BagManagementItem())
+        bagsItemViewModel?.let {
+            if (it.visible) {
+                listItems.add(1, BagManagementItem(it))
+            }
         }
 
-        adapter.setItems(listItems, notifyChanges = false)
+        adapter.setItems(listItems, notifyChanges = true)
     }
 
     fun updateSelected(slotId: Int?) {
@@ -122,15 +124,16 @@ class TimeSlotsView(private val view: RecyclerView,
     }
 
     fun onResume() {
-        val noBagSwitch: SwitchCompat? = try {
-            view.findViewById(R.id.delivery_slot_moving_for_the_planet_switch)
-        } catch (e: Exception) {
-            null
+        bagsItemViewModel?.let {
+            it.onResume()
+            if (it.visible
+                && adapter.itemCount > 1
+                && adapter.getItemViewType(1) != R.id.type_delivery_slot_bag_management) {
+                setData(days)
+            }
         }
-
-        val noNeedBag = noBagSwitch?.isChecked?: false
-        onNeedBagUpdate?.let { it(Pair(first = !noNeedBag, second = false)) }
     }
+
 
     /* ***************** */
     /*       VIEWS      */
@@ -192,28 +195,16 @@ class TimeSlotsView(private val view: RecyclerView,
         override fun bindItem(item: BonusExpirationErrorMessage) {}
     }
 
-    class BagManagementItem : Item {
+    class BagManagementItem(val viewModel: OwnBagsItemViewModel) : Item {
         override val viewType = R.id.type_delivery_slot_bag_management
     }
 
-    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Pair<Boolean, Boolean>) -> Unit)?, private val tagManager: TagManager, private val isNewFeatureBannerHidden : Boolean) : ViewHolderDelegate<BagManagementItem> {
+    class BagManagementView(override val view: View) : ViewHolderDelegate<BagManagementItem> {
+        val bindings = DeliverySlotBagManagementBinding.bind(view)
+
         override fun bindItem(item: BagManagementItem) {
-            val switchView = view.findViewById<SwitchCompat>(R.id.delivery_slot_moving_for_the_planet_switch)
-            val newFeatureBanner = view.findViewById<TextView>(R.id.new_feature_banner)
-            if (isNewFeatureBannerHidden) {
-                newFeatureBanner.go()
-            }
-            onNeedBagUpdate?.let {
-                switchView.setOnCheckedChangeListener { _, newValue ->
-                    it(Pair(!newValue, true))
-                    val context = view.context
-                    if (newValue) {
-                        tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_drive_move_for_planet_yes), eventLabel = null)
-                    } else {
-                        tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_drive_move_for_planet_no), eventLabel = null)
-                    }
-                }
-            }
+            bindings.model = item.viewModel
+            bindings.executePendingBindings()
         }
     }
 }

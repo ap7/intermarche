@@ -32,14 +32,16 @@ interface LocalPreferences {
     fun getLastVersionCode() : String?
     fun saveLastVersionCode(version : String)
 
-    //BagMangement Feature visibility
-    fun isNewFeatureBannerHidden() : Boolean
-    fun hideBagManagementNewFeatureBanner(doHideBanner : Boolean)
+    //BagMangement Feature
+    fun isUseOwnBagsChoiceSaved(): Boolean
+    fun isUseOwnBags(): Boolean
+    fun setUseOwnBags(useOwnBags: Boolean)
+
+    // Gas display feature
+    fun getGasPricesOrder(): List<GasPrice.Type>
+    fun setGasPricesOrder(order: List<GasPrice.Type>)
 
     //used for debug Testing
     fun deleteVersionCode()
-    fun resetNewFeatureBanner()
-
-    fun getGasPricesOrder(): List<GasPrice.Type>
-    fun setGasPricesOrder(order: List<GasPrice.Type>)
+    fun resetUserChoices()
 }

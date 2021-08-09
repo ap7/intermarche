@@ -3,16 +3,13 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
-import com.intermarche.moninter.domain.BagManagementManager
 import com.intermarche.moninter.domain.UnauthorizedException
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -20,21 +17,17 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
-import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.RecapAddress
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.*
+import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.toLiveData
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
@@ -47,24 +40,20 @@ import timber.log.Timber
  * a retryStepOne
  */
 class DeliveryMethodsMainViewModel(
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-        private val totalCommandUseCase: TotalCommandUseCase,
-        private val getDeliveriesUseCase: GetDeliveriesUseCase,
-        private val tagManager: TagManager,
-        private val userProfile: UserProfile,
-        private val bagManagementManager: BagManagementManager,
-        private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
-        private val tagContext: TagContext) : ViewModel() {
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val getDeliveriesUseCase: GetDeliveriesUseCase,
+    private val ownBagsUseCase: OwnBagsChoiceUseCase,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
     val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
     val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
-    enum class PopupType { CLOSED_SHELFS; }
-
-    val nextActivityToDisplay = LiveEvent<DeliveryMethodsRedirections>()
+    val actionNavigate = LiveEvent<DeliveryMethodsRedirections>()
 
     var showMessageDelete = false
 
@@ -120,17 +109,18 @@ class DeliveryMethodsMainViewModel(
         savings.value = totalCommandUseCase.savings
     }
 
-    val displayPopup = MutableLiveData<PopupType>()
-
     val finishWithResult = MutableLiveData<Pair<Int, Intent?>>()
+
+    fun resetAccessMode(accessMode: Store.AccessMode) {
+        this.accessMode = accessMode
+        chooseDeliveryUseCase.resetAccessMode(accessMode)
+        ownBagsUseCase.applySavedUserChoice()
+        deselectTimeSlot()
+    }
 
     fun deleteCumbersomeProducts() {
         removeItemsForDeliveryUseCase.removeCumbersomeItems()
         onCumbersomeDeletionEvent.value = true
-    }
-
-    fun updateNeedBag(needBag: Boolean) {
-        chooseDeliveryUseCase.updateNeedBag(needBag)
     }
 
     fun getClosedRayonItems(): List<ShoppingCart.Item> {
@@ -178,7 +168,7 @@ class DeliveryMethodsMainViewModel(
         selectedTimeSlot.value = Pair(accessMode, timeSlot.id)
 
         if (timeSlot.rayonTimeSlots.isNotEmpty()) {
-            displayPopup.value = PopupType.CLOSED_SHELFS
+            actionNavigate.pushEvent(ClosedShelf)
             return
         }
 
@@ -218,21 +208,20 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
-    fun hideNewFeatureBanner() {
-        userProfile.hideBagManagementNewFeatureBanner(true)
+    fun getOwnBagsItemViewModel(accessMode: Store.AccessMode): OwnBagsItemViewModel {
+        return OwnBagsItemViewModel(accessMode, ownBagsUseCase)
     }
 
-    fun isBagManagementEnabled(): Single<Boolean> {
-        return bagManagementManager.isBagManagementActive(pilotPdvUseCase.getPilotPdv())
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
+    fun getOwnBagsDialogViewModel(): OwnBagsDialogViewModel {
+        return OwnBagsDialogViewModel(this, ownBagsUseCase)
     }
 
-    fun isNewFeatureBannerHidden(): Boolean {
-        return userProfile.isNewFeatureBannerHidden()
-    }
+    fun goToNextScreen() {
+        if (ownBagsUseCase.userHasToChoose()) {
+            actionNavigate.pushEvent(PopupBag)
+            return
+        }
 
-    private fun goToNextScreen() {
         val servicesProviders = chooseDeliveryUseCase.getDeliveryServiceProviders()
 
         val next = if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
@@ -247,7 +236,12 @@ class DeliveryMethodsMainViewModel(
             CheckoutRecap(showMessageDelete)
         }
 
-        nextActivityToDisplay.pushEvent(next)
+        actionNavigate.pushEvent(next)
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    fun onStart() {
+        ownBagsUseCase.applySavedUserChoice()
     }
 
     override fun onCleared() {
@@ -265,6 +259,8 @@ sealed class DeliveryMethodsRedirections {
     object MKPPackagesSeller : DeliveryMethodsRedirections()
     class CheckoutRecap(val showMessageDelete: Boolean) : DeliveryMethodsRedirections()
     object RecapAddress : DeliveryMethodsRedirections()
+    object PopupBag: DeliveryMethodsRedirections()
+    object ClosedShelf: DeliveryMethodsRedirections()
 }
 
 
@@ -297,7 +293,7 @@ class DeliveryMethodsViewModel(
     fun getBenefitExpirationDate(): ZonedDateTime? = removeItemsForDeliveryUseCase.getBenefitExpirationDate()
 
     fun onPageSelected(position: Int) {
-        parentViewModel.accessMode = getDeliveryMethod(position).accessMode
+        parentViewModel.resetAccessMode(getDeliveryMethod(position).accessMode)
     }
 
     fun getSelectedPageIndex(): Int {
@@ -308,29 +304,25 @@ class DeliveryMethodsViewModel(
         return deliveryMethodsList.get(position)
     }
 
-    fun getTabName(position: Int, context: Context): String? {
+    fun getTabName(position: Int, context: Context): String {
         return getDeliveryMethod(position).toTitle(context)
     }
 }
 
 class DeliveryMethodsMainViewModelFactory(
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-        private val totalCommandUseCase: TotalCommandUseCase,
-        private val getDeliveriesUseCase: GetDeliveriesUseCase,
-        private val tagManager: TagManager,
-        private val userProfile: UserProfile,
-        private val bagManagementManager: BagManagementManager,
-        private val pilotPdvUseCase: GetRemotePilotPdvUseCase,
-        private val tagContext: TagContext) : ViewModelProvider.Factory {
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val getDeliveriesUseCase: GetDeliveriesUseCase,
+    private val ownBagsUseCase: OwnBagsChoiceUseCase,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
             chooseDeliveryUseCase,
             removeItemsForDeliveryUseCase,
             totalCommandUseCase,
             getDeliveriesUseCase,
+            ownBagsUseCase,
             tagManager,
-            userProfile,
-            bagManagementManager,
-            pilotPdvUseCase,
             tagContext) as T
 }

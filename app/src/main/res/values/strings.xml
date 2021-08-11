@@ -1902,6 +1902,7 @@
     <!--Delivery - Moving for the planet-->
     <string name="delivery_slot_moving_for_the_planet_desc">Faites un geste pour la planète, vous pouvez désormais venir en Drive avec vos propres  sacs. On se charge de tout !</string>
     <string name="delivery_slot_moving_for_the_planet_cta">Voulez-vous récupérer vos courses avec vos sacs ?</string>
+    <string name="delivery_slot_moving_for_the_planet_remembered">Votre choix sera conservé</string>
 
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">Fidélité</string>

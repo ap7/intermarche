@@ -11,23 +11,21 @@ import com.intermarche.moninter.utils.forEachChild
 /**
  * Autobind a list of views inside a ViewGroup (like a LinearLayout, a GridView, ...)
  */
+@Synchronized
 @BindingAdapter("autobind", "onItemClick", requireAll = false)
 fun autobindViewModels(viewGroup: ViewGroup, contentModels: List<AutobindedViewModel>?, itemClickListener: OnItemClickListener<AutobindedViewModel>?) {
-    viewGroup.post {
-        viewGroup.removeAllViews()
-
+    viewGroup.apply {
+        removeAllViews()
         contentModels?.forEach { model ->
             val bindings = DataBindingUtil.inflate<ViewDataBinding>(
-                    LayoutInflater.from(viewGroup.context), model.layout, viewGroup, false)
+                    LayoutInflater.from(context), model.layout, this, false)
             bindings.setVariable(model.variable, model)
             itemClickListener?.let { itemClickListener ->
                 bindings.root.setOnClickListener {
                     itemClickListener.onItemClick(model)
                 }
             }
-            viewGroup.post {
-                viewGroup.addView(bindings.root)
-            }
+            addView(bindings.root)
         }
     }
 }

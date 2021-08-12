@@ -65,29 +65,19 @@ class NetworkAccountServiceTest {
     @Test
     fun should_parse_bad_request_errors() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("""
-            {
-              "err": [
-                {
-                  "code": "erreur.civilite.valide",
-                  "message": "L'identifiant de civilité est incorrect.",
-                  "champs": [
-                    "civilite"
-                  ]
-                }
-              ]
-            }
-            """)
+            MockResponse().setResponseCode(400).setBody("{\n" +
+                                                                "\t\"errors\": [{\n" +
+                                                                "\t\t\"code\": \"EMAIL_ALREADY_USED\",\n" +
+                                                                "\t\t\"message\": \"The email acthg@yopmail.com is already used\"\n" +
+                                                                "\t}]\n" +
+                                                                "}")
         }
         val observer = TestObserver<Unit>()
         accountService.validateFields(AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
             it is FieldValidationException
-                    && it.errors.size == 1
-                    && it.errors[0].code == "erreur.civilite.valide"
-                    && it.errors[0].message == "L'identifiant de civilité est incorrect."
-
+                    && it.code == "EMAIL_ALREADY_USED"
         }
     }
 

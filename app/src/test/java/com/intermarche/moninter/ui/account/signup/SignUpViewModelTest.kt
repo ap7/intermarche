@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldErrorJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -53,9 +52,8 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_email_already_exists() {
-        val expectedError = FieldErrorJson("erreur.email.unique", "message")
         given(mockedAccountService.validateFields(any())).willReturn(
-                Completable.error(FieldValidationException(errors = listOf(expectedError)))
+                Completable.error(FieldValidationException(code = "EMAIL_ALREADY_USED"))
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials().subscribe(observer)
@@ -64,30 +62,14 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_account_is_inactive() {
-        val expectedError = FieldErrorJson("erreur.compte.inactif", "message")
         given(mockedAccountService.validateFields(any())).willReturn(
-                Completable.error(FieldValidationException(errors = listOf(expectedError)))
+                Completable.error(FieldValidationException(code = "erreur.compte.inactif"))
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials().subscribe(observer)
         observer.assertError(InactiveAccountException::class.java)
     }
 
-    @Test
-    fun should_concat_all_error_messages_when_unhandled_field_error() {
-        given(mockedAccountService.validateFields(any())).willReturn(
-                Completable.error(FieldValidationException(errors = listOf(
-                        FieldErrorJson("erreur1", "message1"),
-                        FieldErrorJson("erreur2", "message2"))))
-        )
-        val observer = TestObserver<Unit>()
-        viewModel.validateCredentials().subscribe(observer)
-        observer.assertError(UnexpectedAccountException::class.java)
-        observer.assertErrorMessage("""
-            |- message1
-            |- message2
-            """.trimMargin())
-    }
 
     @Test
     fun should_handle_unexpected_error() {

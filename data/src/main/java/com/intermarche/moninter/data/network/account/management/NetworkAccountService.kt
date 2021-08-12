@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.account.management
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
@@ -69,7 +70,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
                     }
                     // Have to do that because the structure of error is different depending error....... -_-"""
                     gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
-                        return it.firstOrNull()?.let {errorJson ->
+                        return it.firstOrNull()?.let { errorJson ->
                             if (errorJson.code == InvalidEmailException.ERROR_CODE) {
                                 Completable.error(InvalidEmailException())
                             } else errorJson.message?.let { message ->
@@ -97,7 +98,11 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return when (t) {
             is BadRequestException -> {
                 try {
-                    Completable.error(gson.fromJson(t.errorBody, FieldValidationException::class.java))
+                    val errorJson = gson.fromJson(t.errorBody, ErrorJson::class.java)
+                    val exception = errorJson?.errors?.firstOrNull()?.code?.let {
+                        FieldValidationException(it)
+                    }
+                    Completable.error(exception ?: UnexpectedException(t))
                 } catch (e: Exception) {
                     Completable.error(UnexpectedException(e))
                 }
@@ -106,8 +111,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
         }
     }
 
-    data class FieldValidationException(@SerializedName("err") val errors: List<FieldErrorJson>) : Exception()
-    data class FieldErrorJson(val code: String, val message: String)
+    data class FieldValidationException(val code: String) : Exception()
 
     override fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse> {
         return accountApi.getPELWalletUrl(accountId)

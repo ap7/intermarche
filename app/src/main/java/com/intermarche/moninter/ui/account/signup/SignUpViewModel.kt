@@ -13,12 +13,11 @@ import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.internal.operators.completable.CompletableError
+import io.reactivex.rxkotlin.plusAssign
 
 
 class SignUpViewModel(private val accountService: AccountService,
@@ -134,17 +133,17 @@ class SignUpViewModel(private val accountService: AccountService,
     private fun handleError(t: Throwable): Completable {
         return when (t) {
             is FieldValidationException -> {
-                when {
-                    t.errors.find { it.code == "erreur.email.unique" } != null -> {
+                when (t.code) {
+                    "EMAIL_ALREADY_USED" -> {
                         Completable.error(EmailAlreadyExistException())
                     }
-                    t.errors.find { it.code == InvalidEmailException.ERROR_CODE } != null -> {
+                    InvalidEmailException.ERROR_CODE -> {
                         Completable.error(InvalidEmailException())
                     }
-                    t.errors.find { it.code == "erreur.compte.inactif" } != null -> {
+                    "erreur.compte.inactif" -> {
                         Completable.error(InactiveAccountException())
                     }
-                    else -> CompletableError(UnexpectedAccountException(t.errors.joinToString("\n") { "- ${it.message}" }))
+                    else -> CompletableError(UnexpectedAccountException())
                 }
             }
             else -> CompletableError(UnexpectedAccountException())

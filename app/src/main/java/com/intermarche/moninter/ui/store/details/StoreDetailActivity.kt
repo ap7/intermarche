@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
@@ -82,7 +83,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         injector.appComponent().inject(this)
 
-        store = intent.getParcelableExtra(EXTRA_STORE)?: return finish()
+        store = intent.getParcelableExtra(EXTRA_STORE) ?: return finish()
         storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         storeDetailViewModel = getViewModel {
@@ -160,7 +161,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
                     setNegativeButton(getString(string.change_store_dialog_stay)) { _, i ->
                     }
                     setPositiveButton(getString(string.change_store_dialog_change)) { _, _ ->
-                        storeDetailViewModel.saveStore(store, storeType, true)
+                        compositeDisposable += storeDetailViewModel.saveStore(store, storeType, true)
+                                .subscribeOn(ItmSchedulers.io())
+                                .observeOn(ItmSchedulers.mainThread())
                                 .doOnSubscribe { storeDetailViewModel.setLoading(true) }
                                 .doFinally { storeDetailViewModel.setLoading(false) }
                                 .subscribe({

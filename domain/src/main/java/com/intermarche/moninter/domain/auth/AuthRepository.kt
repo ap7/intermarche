@@ -4,6 +4,8 @@ import io.reactivex.Single
 
 interface AuthRepository {
     fun fetchServiceConfiguration(): Single<AuthServiceConfiguration>
+
+    fun deleteCache()
 }
 
 data class AuthServiceConfiguration(

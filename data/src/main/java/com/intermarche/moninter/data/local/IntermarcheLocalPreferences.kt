@@ -24,6 +24,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val USE_OWN_BAGS = "use_own_bags"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
         private const val GAS_PRICES_ORDER = "gas_prices_order"
+        private const val ITM_CACHE_KEY = "ITM_CACHE_KEY"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -216,6 +217,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun setGasPricesOrder(order: List<GasPrice.Type>) {
         synchronized(this) {
             preferencesStorage.save(GAS_PRICES_ORDER, Gson().toJson(order))
+        }
+    }
+
+    override fun useItmCache(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.getBoolean(ITM_CACHE_KEY, false)
+        }
+    }
+
+    override fun setUseItmCache(useCache : Boolean) {
+        synchronized(this) {
+            preferencesStorage.save(ITM_CACHE_KEY, useCache)
         }
     }
 

@@ -4,15 +4,12 @@ import android.net.Uri
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import net.openid.appauth.AuthorizationServiceConfiguration
 
 
-
 class AuthRepositoryImpl(
         private val itmConnectDiscoveryUrl: String,
-        private val itmConnectDiscoveryLegacyUrl: String,
         private val cache: Cache<AuthServiceConfiguration>
 ): AuthRepository {
 
@@ -26,9 +23,7 @@ class AuthRepositoryImpl(
         }
 
         return Single.create {  emitter ->
-            AuthorizationServiceConfiguration.fetchFromUrl(Uri.parse(
-                if (FeatureFlippingConfig.isNewItmConnectEnabled()) itmConnectDiscoveryUrl
-                else itmConnectDiscoveryLegacyUrl)) { serviceConfiguration, authorizationException ->
+            AuthorizationServiceConfiguration.fetchFromUrl(Uri.parse(itmConnectDiscoveryUrl)) { serviceConfiguration, authorizationException ->
             if (authorizationException == null && serviceConfiguration != null) {
                 val data = AuthServiceConfiguration(
                         endSessionEndPoint = serviceConfiguration.discoveryDoc?.docJson
@@ -43,4 +38,9 @@ class AuthRepositoryImpl(
         }
     }
     }
+
+    override fun deleteCache() {
+        cache.drop(CACHE_KEY)
+    }
+
 }

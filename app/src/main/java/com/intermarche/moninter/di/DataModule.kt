@@ -943,7 +943,6 @@ class DataModule {
     ): AuthRepository {
         return AuthRepositoryImpl(
                 urlEnvConfig.itmConnectDiscoveryUrl,
-                urlEnvConfig.itmConnectDiscoveryUrlLegacy,
                 cache)
     }
 

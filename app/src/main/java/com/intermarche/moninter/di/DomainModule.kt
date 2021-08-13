@@ -592,13 +592,14 @@ class DomainModule {
             authStateManager: AuthStateManager,
             syncAccountService: SyncAccountService,
             cartSyncer: ShoppingCartSyncer,
-            onlinePreferences: OnlinePreferences
+            localPreferences: LocalPreferences
     ): ManageAuthUseCase {
         return ManageAuthUseCase(
                 authRepository,
                 authStateManager,
                 syncAccountService,
-                cartSyncer
+                cartSyncer,
+                localPreferences
         )
     }
 

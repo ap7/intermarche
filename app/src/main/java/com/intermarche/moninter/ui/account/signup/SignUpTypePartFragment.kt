@@ -83,7 +83,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        viewModel.liveLinkClick.observe(this, Observer { activity.openCustomTab(it) })
+        viewModel.liveLinkClick.observe(viewLifecycleOwner, { activity.openCustomTab(it) })
     }
 
     override fun sendScreenTag() {

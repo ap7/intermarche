@@ -1,10 +1,14 @@
 package com.intermarche.moninter.ui.home.view
 
+import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
@@ -26,6 +30,10 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor) :
     val homeGalleryList = ObservableArrayList<AutobindedViewModel>()
 
     private val disposables = CompositeDisposable()
+
+    fun getLayoutManager(context: Context): LayoutManager {
+        return LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
+    }
 
     fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false, forceLoad: Boolean = false) {
         disposables += interactor.execute(force = forceLoad)

@@ -46,11 +46,6 @@
       "isEnabled": true
     },
     {
-      "id": "new_itm_connect",
-      "name": "ITM Connect V2",
-      "isEnabled": true
-    },
-    {
       "id": "chatbot",
       "name": "Chatbot",
       "isEnabled": true

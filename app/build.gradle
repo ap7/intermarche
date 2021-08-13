@@ -256,7 +256,7 @@ android {
             }
 
             ndk {
-                abiFilters 'armeabi-v7a'
+                abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
             }
         }
     }
@@ -406,8 +406,13 @@ private String generateVersion() {
 }
 
 private int generateVersionCode() {
-    int versionCode = Integer.parseInt(new Date().format("yyyyMMddHHmm").substring(2, 12))
-    return versionCode
+    String year = "20"
+    String currentYear = new Date().format("yy")
+    int diff = Integer.parseInt(currentYear) - Integer.parseInt(year)
+    String month = (Integer.parseInt(new Date().format("MM")) + (12 * diff)).toString()
+    String day = new Date().format("ddHHmm")
+    String vc = year+month+day
+    return Integer.parseInt(vc)
 }
 
 

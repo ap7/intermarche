@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.auth
 
 
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import io.reactivex.Completable
@@ -10,7 +11,8 @@ class ManageAuthUseCase(
         private val authRepository: AuthRepository,
         private val authStateManager: AuthStateRepository,
         private val syncAccountService: SyncAccountService,
-        private val cartSyncer: ShoppingCartSyncer
+        private val cartSyncer: ShoppingCartSyncer,
+        private val localPreferences: LocalPreferences
 ) {
 
     companion object {
@@ -19,12 +21,14 @@ class ManageAuthUseCase(
     }
 
     fun updateServiceConfiguration(): Single<AuthServiceConfiguration> {
+        checkItmCache()
         return authRepository.fetchServiceConfiguration().map {
             it.also { authStateManager.updateServiceConfig(it) }
         }
     }
 
     fun updateAuthConfig(): Completable {
+        checkItmCache()
         return authRepository.fetchServiceConfiguration()
                 .map { authStateManager.updateServiceConfig(it) }
                 .toCompletable()
@@ -33,6 +37,13 @@ class ManageAuthUseCase(
     fun loadDataOnConnect(): Completable {
         return syncAccountService.syncUserInfo()
                 .doOnComplete { cartSyncer.notifyChange() }
+    }
+
+    private fun checkItmCache() {
+        if (!localPreferences.useItmCache()) {
+            authRepository.deleteCache()
+            localPreferences.setUseItmCache(true)
+        }
     }
 
 }

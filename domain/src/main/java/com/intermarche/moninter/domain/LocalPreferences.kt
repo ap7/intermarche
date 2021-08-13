@@ -44,4 +44,8 @@ interface LocalPreferences {
     //used for debug Testing
     fun deleteVersionCode()
     fun resetUserChoices()
+
+    //ITM cache
+    fun useItmCache() : Boolean
+    fun setUseItmCache(useCache : Boolean)
 }

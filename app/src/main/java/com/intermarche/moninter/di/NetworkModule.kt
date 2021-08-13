@@ -448,13 +448,7 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideDmpApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): DmpApi {
-        val okHttpClient = OkHttpClient.Builder()
-                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
-                .readTimeout(READ_TIMEOUT, SECONDS)
-                .addInterceptor(HttpLoggingInterceptor().apply {
-                    level = if (BuildConfig.DEBUG) BODY else NONE
-                }).build()
+    fun provideDmpApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory, okHttpClient: OkHttpClient): DmpApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.dmpBaseUrl, gsonConverterFactory)
                 .create(DmpApi::class.java)
     }

@@ -62,14 +62,4 @@ class `06_Shop`: BaseTest() {
         waitUntilActivityVisible<CritizrActivity>()
         takeScreenshot("CritizrActivity")
     }
-
-    @Test
-    fun openShops() {
-        scrollTo(R.id.home_shop_list_container)
-        takeScreenshot("HomeShopTitle")
-        clickFixedListItem(R.id.home_shop_list, 0)
-
-        waitUntilActivityVisible<ShopActivity>(mandatory = true)
-        takeScreenshot("ShopActivity")
-    }
 }

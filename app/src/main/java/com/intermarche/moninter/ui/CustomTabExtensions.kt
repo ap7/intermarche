@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
@@ -8,6 +9,7 @@ import androidx.core.content.res.ResourcesCompat
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import com.intermarche.moninter.R
+import timber.log.Timber
 
 /**
  * Set of custom tab extensions
@@ -33,15 +35,19 @@ fun Activity.openCustomTab(uri: Uri,
                            enterAnimation: Int? = null,
                            exitAnimation: Int? = null,
                            popEnterAnimation: Int? = null,
-                           popExitAnimation: Int? = null): Unit =
+                           popExitAnimation: Int? = null) {
+    try {
         customTabsIntent(
                 themeOverride = themeOverride,
                 enterAnimation = enterAnimation,
                 exitAnimation = exitAnimation,
                 popEnterAnimation = popEnterAnimation,
                 popExitAnimation = popExitAnimation
-        )
-                .launchUrl(this, uri)
+        ).launchUrl(this, uri)
+    } catch (e: ActivityNotFoundException) {
+        Timber.e(e)
+    }
+}
 
 private fun Activity.customTabsIntent(themeOverride: Int? = null,
                                       enterAnimation: Int? = null,

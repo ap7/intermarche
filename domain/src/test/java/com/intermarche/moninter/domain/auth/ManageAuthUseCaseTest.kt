@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.auth
 
 
-import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.LocalPreferences
 
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -23,13 +23,13 @@ class ManageAuthUseCaseTest {
     @Mock lateinit var authStateManager: AuthStateRepository
     @Mock lateinit var syncAccountService: SyncAccountService
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
-    @Mock lateinit var onlinePreferences: OnlinePreferences
+    @Mock lateinit var localPreferences: LocalPreferences
 
     lateinit var useCase: ManageAuthUseCase
 
     @Before
     fun setup() {
-        useCase = ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer)
+        useCase = ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, localPreferences)
     }
 
     @Test

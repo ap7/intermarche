@@ -42,5 +42,3 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
         }
     }
 }
-
-

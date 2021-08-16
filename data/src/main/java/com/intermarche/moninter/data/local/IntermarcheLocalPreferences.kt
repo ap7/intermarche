@@ -14,6 +14,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
         private const val LAST_APP_CODE_VERSION = "LAST_APP_CODE_VERSION"
+        private const val SHOWN_ONBOARDINGS = "SHOWN_ONBOARDINGS"
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
@@ -51,9 +52,22 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun deleteVersionCode() {
+    override fun getShownOnboardings(): Set<String> {
+        synchronized(this) {
+            return preferencesStorage.getSet(SHOWN_ONBOARDINGS)
+        }
+    }
+
+    override fun saveShownOnboarding(id: String) {
+        synchronized(this) {
+            preferencesStorage.addToSet(SHOWN_ONBOARDINGS, id)
+        }
+    }
+
+    override fun deleteOnboardingUpdateData() {
         synchronized(this) {
             preferencesStorage.remove(LAST_APP_CODE_VERSION)
+            preferencesStorage.remove(SHOWN_ONBOARDINGS)
         }
     }
 
@@ -108,7 +122,6 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             }
         }
     }
-
 
     override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
         if (preferencesStorage.contains(key.name)) {

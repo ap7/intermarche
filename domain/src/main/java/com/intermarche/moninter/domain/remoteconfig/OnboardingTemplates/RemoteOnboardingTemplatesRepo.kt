@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
 
 import android.os.Parcelable
-import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZonedDateTime
 
 interface RemoteOnboardingTemplatesRepo {
     fun fetchRemoteOnboardingTemplates(): Single<OnboardingTemplates>
@@ -11,8 +13,8 @@ interface RemoteOnboardingTemplatesRepo {
 
 @Parcelize
 data class OnboardingTemplates(
-        @SerializedName("install") val installTemplates: OnboardingPages,
-        @SerializedName("update") val updateTemplates: OnboardingPages
+        val installTemplates: OnboardingPages,
+        val updateTemplates: OnboardingPages
 ) : Parcelable {
 
     companion object {
@@ -21,29 +23,42 @@ data class OnboardingTemplates(
 
     @Parcelize
     data class OnboardingPages(
-            @SerializedName("pages") val templates: List<PageTemplate>,
-            @SerializedName("targetVersion") val targetVersion: String? = null
+        val templates: List<PageTemplate>,
+        val targetVersion: String? = null
     ) : Parcelable
 
     @Parcelize
     data class PageTemplate(
-            @SerializedName("id") val id: String,
-            @SerializedName("title") val title: String,
-            @SerializedName("image") val image: String,
-            @SerializedName("description") val description: String,
-            @SerializedName("ga_key_android") val gaScreenName : String? = null,
-            @SerializedName("isDelayedDisplay") val isDelayedDisplay: Boolean,
-            @SerializedName("rank") val rank: Int,
-            @SerializedName("cta") val firstCta: PageButton? = null,
-            @SerializedName("second_cta") val secondCta: PageButton? = null
+        val id: String,
+        val title: String,
+        val image: String,
+        val description: String,
+        val gaScreenName: String? = null,
+        val isDelayedDisplay: Boolean,
+        val rank: Int,
+        val firstCta: PageButton? = null,
+        val secondCta: PageButton? = null,
+        val displayRules: DisplayRule? = null
     ) : Parcelable
 
     @Parcelize
     data class PageButton(
-            @SerializedName("label") val label: String,
-            @SerializedName("action") val deeplink: String?
+        val label: String,
+        val deeplink: String?
     ) : Parcelable
-}
 
-fun OnboardingTemplates.getInstallTemplates() = this.installTemplates.templates.filter { !it.isDelayedDisplay }.sortedBy { it.rank }
-fun OnboardingTemplates.getUpdateTemplates() = this.updateTemplates.templates.filter { !it.isDelayedDisplay }.sortedBy { it.rank }
+    sealed class DisplayRule : Parcelable {
+        abstract fun isFullFiled(): Boolean
+    }
+
+    @Parcelize
+    data class DisplayRuleDate(val startDate: LocalDateTime) : DisplayRule() {
+        override fun isFullFiled() = LocalDateTime.now().isAfter(startDate)
+    }
+
+    @Parcelize
+    data class DisplayRuleFeatureFlipping(val ffKey: String) : DisplayRule() {
+        override fun isFullFiled() = FeatureFlippingLocal.isFeatureActivated(ffKey)
+    }
+
+}

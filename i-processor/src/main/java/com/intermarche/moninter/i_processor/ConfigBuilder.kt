@@ -70,14 +70,14 @@ internal class ConfigBuilder(private val featureFlippingFile: File) {
     }
 
     private fun getFeatureFunName(nameOrigin: String): String {
-        var functionName = nameOrigin.toLowerCase(Locale.US).removePrefix(TEMPORARY_FEATURE_PREFIX + "_").replace("_", " ")
-        functionName = functionName.replaceRange(0, 1, functionName[0].toUpperCase().toString())
+        var functionName = nameOrigin.lowercase(Locale.US).removePrefix(TEMPORARY_FEATURE_PREFIX + "_").replace("_", " ")
+        functionName = functionName.replaceRange(0, 1, functionName[0].uppercase().toString())
 
         var cursor = 0
         while (cursor < functionName.length) {
             while (functionName[cursor].isWhitespace()) {
                 if (functionName.length > cursor + 1) {
-                    functionName = functionName.replaceRange(cursor, cursor + 2, functionName[cursor + 1].toUpperCase().toString())
+                    functionName = functionName.replaceRange(cursor, cursor + 2, functionName[cursor + 1].uppercase())
                 } else {
                     functionName = functionName.replaceRange(cursor, cursor + 1, "")
                 }

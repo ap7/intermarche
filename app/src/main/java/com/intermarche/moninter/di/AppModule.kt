@@ -567,16 +567,12 @@ class AppModule(private val application: Application) {
             userSession: UserSession,
             userProfile: UserProfile,
             remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
-            remotePilotPdvUseCase: GetRemotePilotPdvUseCase,
-            bagManagementManager: BagManagementManager
     ): SplashViewModel {
         return SplashViewModel(userLocalStoreRepository = localStoreRepository,
                                userSession = userSession,
                                appVersionManager = appVersionManager,
                                userProfile = userProfile,
-                               remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase,
-                               remotePilotPdvUseCase = remotePilotPdvUseCase,
-                               bagManagementManager = bagManagementManager)
+                               remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase)
     }
 
     @Provides

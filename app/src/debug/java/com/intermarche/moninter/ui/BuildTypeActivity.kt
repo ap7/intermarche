@@ -13,7 +13,6 @@ import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.iterator
-import androidx.core.widget.addTextChangedListener
 import androidx.drawerlayout.widget.DrawerLayout
 import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
@@ -38,7 +37,6 @@ import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
-import timber.log.Timber
 import javax.inject.Inject
 
 const val FF_DEBUG_STARTING_POSITION = 200
@@ -115,7 +113,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetUpdateOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_update_onboarding)
         resetUpdateOnboardingButton.apply {
             setOnMenuItemClickListener {
-                profile.deleteVersionCode()
+                profile.deleteOnboardingUpdateData()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

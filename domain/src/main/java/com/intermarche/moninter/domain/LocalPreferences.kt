@@ -31,6 +31,8 @@ interface LocalPreferences {
     fun shouldShowOnboarding(shouldShow: Boolean)
     fun getLastVersionCode() : String?
     fun saveLastVersionCode(version : String)
+    fun getShownOnboardings(): Set<String>
+    fun saveShownOnboarding(id: String)
 
     //BagMangement Feature
     fun isUseOwnBagsChoiceSaved(): Boolean
@@ -42,7 +44,7 @@ interface LocalPreferences {
     fun setGasPricesOrder(order: List<GasPrice.Type>)
 
     //used for debug Testing
-    fun deleteVersionCode()
+    fun deleteOnboardingUpdateData()
     fun resetUserChoices()
 
     //ITM cache

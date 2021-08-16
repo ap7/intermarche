@@ -607,9 +607,11 @@ class DomainModule {
     @Singleton
     fun provideRemoteOnboardingUseCase(
             remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
-            userProfile: UserProfile
+            userProfile: UserProfile,
+            bagManagementManager: BagManagementManager,
+            remotePilotPdvRepo: RemotePilotPdvRepo
     ): GetRemoteOnboardingTemplatesUseCase {
-        return GetRemoteOnboardingTemplatesUseCase(remoteOnboardingTemplatesRepo, userProfile)
+        return GetRemoteOnboardingTemplatesUseCase(remoteOnboardingTemplatesRepo, userProfile, bagManagementManager, remotePilotPdvRepo)
     }
 
     @Provides

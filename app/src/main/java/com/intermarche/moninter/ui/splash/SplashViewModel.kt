@@ -19,9 +19,7 @@ class SplashViewModel(
         private val userLocalStoreRepository: UserLocalStoreRepository,
         private val userSession: UserSession,
         private val userProfile: UserProfile,
-        private val remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
-        private val remotePilotPdvUseCase: GetRemotePilotPdvUseCase,
-        private val bagManagementManager: BagManagementManager
+        private val remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase
 ) {
 
 
@@ -39,8 +37,9 @@ class SplashViewModel(
 
     fun getUserCardNumber() = userProfile.getAccount()?.loyaltyCard?.cardNumber
 
-    fun getAppOnboarding(): Single<OnBoardingResultType> = bagManagementManager.isBagManagementActive(remotePilotPdvUseCase.getPilotPdv())
-            .flatMap { remoteOnboardingTemplatesUseCase.getAppOnboarding(BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION, it) }
+    fun getAppOnboarding(): Single<OnBoardingResultType> =
+        remoteOnboardingTemplatesUseCase.getAppOnboarding(
+            BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
 }

@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -113,6 +114,7 @@ class HomeViewModelTest {
     @Mock private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
     @Mock private lateinit var mockPrefs: SharedPreferences
     @Mock private lateinit var incidentsUseCase: IncidentsUseCase
+    @Mock private lateinit var remoteParamsUseCase: RemoteParamsUseCase
 
     @Before
     fun before() {
@@ -128,6 +130,7 @@ class HomeViewModelTest {
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
         given(getDynamicUiUseCase.getCategoryDynamicUi(any(), any())).willReturn(Single.just(Optional(null)))
+        given(remoteParamsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
                                   storesManager = storesManager,
@@ -152,7 +155,7 @@ class HomeViewModelTest {
                                   remoteOrderStatusConfigUseCase = mock(),
                                   gasStationUseCase = mock(),
                                   getDynamicUiUseCase = getDynamicUiUseCase,
-                                  remoteParamsUseCase = mock(),
+                                  remoteParamsUseCase = remoteParamsUseCase,
                                   incidentsUseCase = incidentsUseCase)
     }
 

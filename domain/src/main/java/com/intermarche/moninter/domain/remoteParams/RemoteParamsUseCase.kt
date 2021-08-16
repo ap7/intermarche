@@ -5,12 +5,23 @@ import io.reactivex.Single
 class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsRepository) {
     companion object {
         const val ADD_TO_CART_COUNT_KEY = "add_to_cart_count"
+        const val VISIT_COUNT_BEFORE_BONUS_KEY = "loyalty_visits_needed_for_bonus"
     }
+
 
     fun getRemoteAddToCartCountToAlert(): Single<Int> {
         return remoteParamsRepository.getRemoteParams()
                 .map {
                     it.getInt(ADD_TO_CART_COUNT_KEY)
+                }
+    }
+
+    fun getRemoteNumberVisitToBonus(): Single<Int> {
+        return remoteParamsRepository.getRemoteParams()
+                .map {
+                    it.getInt(VISIT_COUNT_BEFORE_BONUS_KEY)
+                }.onErrorReturn {
+                    3
                 }
     }
 }

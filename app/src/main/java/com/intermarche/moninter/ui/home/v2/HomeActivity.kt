@@ -77,7 +77,6 @@ import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
-import com.intermarche.moninter.ui.home.view.LoyaltyViewManager
 import com.intermarche.moninter.ui.home.view.PendingOrderViewManager
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
@@ -188,12 +187,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     private val pendingOrderViewManager by lazy {
         PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
                                 { goTo(OrderDetailActivity.createIntent(this, it)) })
-    }
-
-    private val loyaltyViewManager by lazy {
-        LoyaltyViewManager(findViewById(R.id.home_loyalty),
-                           findViewById(R.id.home_no_loyalty),
-                           { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
     val disposables = CompositeDisposable()
@@ -351,6 +344,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             this@HomeActivity.lifecycle.addObserver(this)
         }
         bindings.productUniversesViewModel = productUniversesViewModel
+        viewModel.loyaltyHomeViewModel.onLoyaltyClicked.observe(this, Observer {
+            goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+        })
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -514,53 +510,26 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                            })
 
 
-        val pendingOrdersMaybe = viewModel.observePendingOrders()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .onErrorReturn {
-                    Timber.e(it)
-                    empty()
-                }
 
 
-        val loyaltyMaybe = viewModel.observeLoyalty()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .onErrorReturn {
-                    Timber.e(it)
-                    LoyaltyState(null, NOT_CONNECTED)
-                }
-                .map { loyaltyStatus ->
-                    loyaltyStatus.also {
-                        it.infos?.stickersBalances?.let { stickersBalances ->
-                            tagManager.sendStickersBalances(stickersBalances)
-                        }
-                    }
-                }
+        disposables += viewModel.loyaltyPendingOrderZip.subscribe({
+                                                                      it.second?.infos?.stickersBalances?.let { stickersBalances ->
+                                                                          tagManager.sendStickersBalances(stickersBalances)
+                                                                      }
+                                                                      val uiPendingOrder = it.first
+                                                                      val loyaltyState = it.second
+                                                                      if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
+                                                                              uiPendingOrder.get()
+                                                                      ) else pendingOrderViewManager.hide()
 
-        disposables += Observable.zip(pendingOrdersMaybe,
-                                      loyaltyMaybe,
-                                      BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
-                                          return@BiFunction Pair(uiPendingOrder, loyaltyState)
-                                      }
-        ).subscribe({
-                        val uiPendingOrder = it.first
-                        val loyaltyState = it.second
-                        if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
-                                uiPendingOrder.get()
-                        ) else pendingOrderViewManager.hide()
-                        loyaltyViewManager.bindLoyalty(
-                                viewModel.userFirstName,
-                                !uiPendingOrder.isPresent,
-                                loyaltyState
-                        )
-                    }, {
-                        Timber.e(it.toString())
-                        CrashlyticsExceptionReporter.reportNotFatalException(
-                                it,
-                                "${HomeActivity::class.java.simpleName}OnResume"
-                        )
-                    })
+
+                                                                  }, {
+                                                                      Timber.e(it.toString())
+                                                                      CrashlyticsExceptionReporter.reportNotFatalException(
+                                                                              it,
+                                                                              "${HomeActivity::class.java.simpleName}OnResume"
+                                                                      )
+                                                                  })
 
         val welcomeMsg = viewModel.getWelcomeMsg(
                 viewModel.userFirstName,

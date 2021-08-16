@@ -78,6 +78,7 @@ import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 import timber.log.Timber.DebugTree
 import java.util.Locale
@@ -104,6 +105,11 @@ class MonInterApplication : BuildTypeApplication() {
 
         fun getQuantityStringI18N(@PluralsRes pluralsRes: Int, quantity: Int): String {
             return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity)
+        }
+
+        fun getCurrentMonthLabel(): String {
+            val currentMonth = LocalDate.now().monthValue - 1
+            return resources.getStringArray(R.array.months)[currentMonth]
         }
     }
 
@@ -153,8 +159,8 @@ class MonInterApplication : BuildTypeApplication() {
         ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
 
         registerReceiver(tokenReceiver,
-                         IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
-                         Batch.getBroadcastPermissionName(this), null)
+                IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
+                Batch.getBroadcastPermissionName(this), null)
 
         // Flutter
         flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
@@ -167,11 +173,11 @@ class MonInterApplication : BuildTypeApplication() {
         if (FeatureFlippingConfig.isDidomiEnabled()) {
             try {
                 Didomi.getInstance().initialize(this,
-                                                BuildConfig.Didomi_KEY,
-                                                null,
-                                                null,
-                                                null,
-                                                false)
+                        BuildConfig.Didomi_KEY,
+                        null,
+                        null,
+                        null,
+                        false)
                 Didomi.getInstance().onReady {
                     loadVendors()
 
@@ -326,9 +332,15 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-        @Inject lateinit var adsFactory: AdsFactory
-        @Inject lateinit var criteoSdkManager: CriteoSdkManager
-        @Inject lateinit var smartConsoRefreshStrategy: SmartConsoRefreshStrategy
+
+        @Inject
+        lateinit var adsFactory: AdsFactory
+
+        @Inject
+        lateinit var criteoSdkManager: CriteoSdkManager
+
+        @Inject
+        lateinit var smartConsoRefreshStrategy: SmartConsoRefreshStrategy
         var adjustInitialized = false
 
         private val startAppWorkers = mutableListOf<StartAppWorker>()
@@ -365,20 +377,20 @@ class MonInterApplication : BuildTypeApplication() {
             if (!BuildConfig.DYNATRACE_ENABLED) return
             dynatraceEnvConfig?.let {
                 Dynatrace.startup(this@MonInterApplication,
-                                  DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
-                                          .withCommunicationProblemListener(object : CommunicationProblemListener {
-                                              override fun onFailure(p0: Int, p1: String?, p2: String?) {
-                                                  Timber.e("Dynatrace failure : $p0::$p1::$p2")
-                                              }
+                        DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
+                                .withCommunicationProblemListener(object : CommunicationProblemListener {
+                                    override fun onFailure(p0: Int, p1: String?, p2: String?) {
+                                        Timber.e("Dynatrace failure : $p0::$p1::$p2")
+                                    }
 
-                                              override fun onError(p0: Throwable?) {
-                                                  Timber.e(p0, "Dynatrace failure")
-                                              }
-                                          })
-                                          .withCrashReporting(true)
-                                          .loadDefaultProperties(this@MonInterApplication)
-                                          .withDebugLogging(BuildConfig.DEBUG)
-                                          .buildConfiguration())
+                                    override fun onError(p0: Throwable?) {
+                                        Timber.e(p0, "Dynatrace failure")
+                                    }
+                                })
+                                .withCrashReporting(true)
+                                .loadDefaultProperties(this@MonInterApplication)
+                                .withDebugLogging(BuildConfig.DEBUG)
+                                .buildConfiguration())
                 Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
             }
         }

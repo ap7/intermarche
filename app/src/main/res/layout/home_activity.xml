@@ -35,8 +35,7 @@
     <RelativeLayout android:id="@+id/cl_root_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/transparent"
-        >
+        android:background="@color/transparent">
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -161,7 +160,7 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-							<androidx.cardview.widget.CardView android:id="@+id/search_container"
+                            <androidx.cardview.widget.CardView android:id="@+id/search_container"
                                 style="@style/card_view_search_app_bar_home"
                                 visible="@{model.searchTextMode}"
                                 android:layout_marginTop="24dp"
@@ -173,7 +172,8 @@
                                 app:layout_constraintTop_toBottomOf="@id/txtLabelCommande">
 
                                 <androidx.constraintlayout.widget.ConstraintLayout
-                                    android:layout_width="match_parent" android:layout_height="match_parent">
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent">
 
                                     <FrameLayout android:id="@+id/separator_scan"
                                         android:layout_width="@dimen/value_1dp"
@@ -218,6 +218,7 @@
 
 
                             </androidx.cardview.widget.CardView>
+
                             <androidx.cardview.widget.CardView style="@style/card_view_search_app_bar_home"
                                 android:layout_marginTop="@dimen/value_8dp"
                                 app:cardCornerRadius="@dimen/value_8dp"
@@ -229,6 +230,7 @@
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toBottomOf="@id/txtLabelCommande"
                                 visible="@{model.scanOnly}">
+
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:layout_width="match_parent"
                                     android:paddingHorizontal="@dimen/value_16dp"
@@ -239,7 +241,7 @@
                                         android:layout_height="wrap_content"
                                         android:src="@drawable/ic_scan_search"
                                         app:layout_constraintBottom_toBottomOf="parent"
-										app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />
 
                                     <TextView android:id="@+id/place_holder_scan"
@@ -259,7 +261,7 @@
 
                             </androidx.cardview.widget.CardView>
 
-						</androidx.constraintlayout.widget.ConstraintLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
                     </com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing>
 
                 </com.google.android.material.appbar.CollapsingToolbarLayout>
@@ -273,8 +275,7 @@
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 
-                <androidx.core.widget.NestedScrollView
-					android:layout_width="match_parent"
+                <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipChildren="false"
                     android:scrollbars="none"
@@ -303,13 +304,11 @@
                         </androidx.cardview.widget.CardView>
 
                         <!-- Gas prices -->
-                        <include
-                            android:id="@+id/home_gas_prices"
+                        <include android:id="@+id/home_gas_prices"
                             layout="@layout/home_gas_prices"
                             model="@{model.gasPricesViewModel}"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            />
+                            android:layout_height="wrap_content" />
 
                         <!-- Loyalty -->
                         <FrameLayout android:id="@+id/home_loyalty_container"
@@ -318,6 +317,7 @@
                             android:clipToPadding="false"
                             android:orientation="vertical"
                             android:paddingTop="@dimen/value_4dp"
+                            visible="@{!model.loyaltyHomeViewModel.hideLoyalty}"
                             android:paddingBottom="@dimen/value_4dp">
 
                             <androidx.cardview.widget.CardView android:id="@+id/home_loyalty"
@@ -325,10 +325,12 @@
                                 android:minHeight="@dimen/min_width_loyality_card"
                                 app:cardElevation="@dimen/value_2dp"
                                 app:cardUseCompatPadding="true"
+                                visible="@{model.loyaltyHomeViewModel.hasLoyalty}"
                                 tools:visibility="visible">
 
                                 <include layout="@layout/home_loyalty"
                                     android:layout_width="match_parent"
+                                    bind:model="@{model.loyaltyHomeViewModel}"
                                     android:layout_height="match_parent" />
                             </androidx.cardview.widget.CardView>
 
@@ -336,6 +338,7 @@
                                 style="@style/AppTheme.CardView.welcomeCardHome"
                                 app:cardElevation="@dimen/value_2dp"
                                 app:cardUseCompatPadding="true"
+                                visible="@{!model.loyaltyHomeViewModel.hasLoyalty}"
                                 tools:visibility="gone">
 
                                 <include layout="@layout/home_no_loyalty" />
@@ -368,8 +371,7 @@
                                 android:gravity="start"
                                 android:text="@string/home_univers_title" />
 
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/list_univers"
+                            <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_univers"
                                 autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
                                 layoutManager="@{productUniversesViewModel.getLayoutManager(context)}"
                                 onItemClick="@{productUniversesViewModel::onItemClick}"

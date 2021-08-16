@@ -53,6 +53,7 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.user.*
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
@@ -60,6 +61,7 @@ import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
+import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
@@ -67,13 +69,16 @@ import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.functions.BiFunction
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 import java.util.Calendar
 
 class HomeViewModel(shoppingCart: ShoppingCart,
@@ -111,6 +116,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val shopAnimationRetry = PublishSubject.create<Unit>()
     private val storeRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
+    val loyaltyHomeViewModel = LoyaltyHomeViewModel()
 
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
@@ -217,6 +223,41 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     }
         }.doOnSubscribe { loyaltyRetry.onNext(false) }
     }
+
+    val pendingOrdersMaybe = observePendingOrders()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .onErrorReturn {
+                Timber.e(it)
+                empty()
+            }
+
+
+    val loyaltyMaybe = observeLoyalty()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .onErrorReturn {
+                Timber.e(it)
+                LoyaltyState(null, NOT_CONNECTED)
+            }
+
+    val loyaltyPendingOrderZip = Observable.zip(pendingOrdersMaybe,
+                                                loyaltyMaybe,
+                                                remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable(),
+                                                { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
+                                                    Triple(uiPendingOrder, loyaltyState, nbToBonus)
+                                                }
+    ).doOnNext {
+        val uiPendingOrder = it.first
+        val loyaltyState = it.second
+        loyaltyHomeViewModel.numberVisitToBonus = it.third
+        if (FeatureFlippingConfig.isOptimFidEnabled()) {
+            loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
+        } else {
+            loyaltyHomeViewModel.handleLoyaltyStateLegacy(loyaltyState, userFirstName, !uiPendingOrder.isPresent)
+        }
+    }
+
 
     fun observeHomeShopAnimations(): Observable<List<ShopAnimation>> {
         return storesManager.observeStoreStatus()

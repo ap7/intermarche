@@ -230,6 +230,11 @@
       "id": "tech_T2S_flux_indispo",
       "name": "T2S_flux_indispo",
       "isEnabled": false
+    },
+    {
+      "id": "tech_optim_fid",
+      "name": "optim_fid",
+      "isEnabled": false
     }
   ]
 }

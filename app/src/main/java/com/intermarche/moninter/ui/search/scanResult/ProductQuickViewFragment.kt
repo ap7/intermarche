@@ -166,6 +166,12 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
             tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
         })
+        viewModel.onTrackingProductReady.observe(viewLifecycleOwner, { value ->
+            activity?.let { context ->
+                tagManager.tagScreenView(context, value)
+            }
+
+        })
         viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
             activity?.let { context ->
                 productLocal?.let {

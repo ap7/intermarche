@@ -9,6 +9,9 @@ import androidx.databinding.ObservableFloat
 import androidx.lifecycle.MutableLiveData
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_AVAILABLE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_SOON
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_UNAVAILABLE
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -18,6 +21,7 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.product.ProductInfoUnavailableType
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.details.AddToCartParams
 import com.intermarche.moninter.ui.product.details.AddToShoppingList
@@ -52,6 +56,7 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
+    val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
 
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
@@ -127,8 +132,12 @@ open class ProductQuickViewViewModel(
                                            grayImage = isFromZoom)
                                    viewHolder.updateShoppingListAvailability(ecommerce)
                                    productQuickView.set(viewHolder)
+                                   onTrackingProductReady.value = when (viewHolder.productInfoUnavailableType) {
+                                       ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV -> SCREEN_SCAN_RESULT_UNAVAILABLE
+                                       ProductInfoUnavailableType.PRODUCT_STOCK_ZERO -> SCREEN_SCAN_RESULT_SOON
+                                       null -> SCREEN_SCAN_RESULT_AVAILABLE
+                                   }
                                }
-
                            }, {
 
                            })

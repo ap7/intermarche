@@ -30,6 +30,10 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
 
 class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
+    init {
+        dateSelected.value = BilanConsoDateSelected.CURRENT_YEAR
+    }
+    
     val totalSaved = ObservableString("")
     val loyaltySaved = ObservableString("-")
     val loyaltyAmount = ObservableDouble(0.0)

@@ -150,6 +150,7 @@ class CheckoutShippingAddressViewModel(
         }
         if (!chooseDeliveryUseCase.getMaxVolumeExceeded().isNullOrBlank()) {
             emptyState.set(EmptyStateViewModel(titleRes = R.string.information,
+                                               isScrollable = true,
                                                infoRes = R.string.payment_max_volume_error_empty_state,
                                                infoArgs = arrayOf("${chooseDeliveryUseCase.getMaxVolumeExceeded()} L"),
             actions = listOf(ActionViewModel(

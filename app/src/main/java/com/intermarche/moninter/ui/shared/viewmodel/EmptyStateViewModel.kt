@@ -16,6 +16,7 @@ class EmptyStateViewModel(val titleRes: Int,
                           val imageRes: Int? = drawable.img_warning_connect,
                           val infoRes: Int? = null,
                           val actions: List<ActionViewModel> = emptyList(),
+                          val isScrollable : Boolean = false,
                           override val layout: Int = R.layout.commons_empty_state,
                           override val variable: Int = BR.model,
                           val infoArgs: Array<Any?>? = null) : AutobindedViewModel

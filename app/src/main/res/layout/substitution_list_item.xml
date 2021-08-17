@@ -173,7 +173,7 @@
                 android:layout_height="wrap_content" android:layout_marginEnd="@dimen/value_8dp"
                 android:layout_width="wrap_content"
                 android:text="@{model.pricePerUnit}"
-                app:layout_constraintBottom_toBottomOf="@+id/cart_item_benefit"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 tools:text="36,00 €/Kg" />
         </androidx.constraintlayout.widget.ConstraintLayout>

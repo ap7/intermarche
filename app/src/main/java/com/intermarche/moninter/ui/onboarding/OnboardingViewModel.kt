@@ -14,7 +14,7 @@ class OnboardingViewModelFactory : ViewModelProvider.Factory {
 
 class OnboardingViewModel : ViewModel() {
 
-    val indicatorVisibility = ObservableBoolean(true)
+    val indicatorVisibility = ObservableBoolean(false)
     val skipButtonVisibility = ObservableBoolean(false)
     val actionWording = ObservableString("")
     val skipButtonWording = ObservableString("")
@@ -29,6 +29,11 @@ class OnboardingViewModel : ViewModel() {
 
     private fun isLastElement() = currentPosition == dataset.size - 1
     private fun getElementAtPos() = dataset[currentPosition]
+
+    fun updateDataset(items: List<OnBoardingFragmentViewHolder>) {
+        dataset.addAll(items)
+        indicatorVisibility.set(dataset.size > 1)
+    }
 
     fun onClickActionButton() {
         actionLiveData.value = currentAction

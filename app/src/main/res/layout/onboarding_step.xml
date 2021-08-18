@@ -63,7 +63,7 @@
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@{model.description}"
+            textHtml="@{model.description}"
             android:layout_alignParentBottom="true"
             android:layout_marginEnd="@dimen/value_16dp"
             android:textAlignment="center"

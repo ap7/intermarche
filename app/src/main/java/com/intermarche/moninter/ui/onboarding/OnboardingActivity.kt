@@ -52,7 +52,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
             val isUpdate = intent.extras?.getBoolean(ONBOARDING_UPDATE, false) ?: false
             screenNamesList = templates.mapNotNull { it.gaScreenName }
             val dataset = getDatasetFromState(templates, isUpdate)
-            viewModel.dataset.addAll(dataset)
+            viewModel.updateDataset(dataset)
             adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager, dataset)
 
             addOnPageChangeListener(object : OnPageChangeListener {

@@ -13,6 +13,7 @@ object FontProvider {
 
     private var openSansNormal: Typeface? = null
     private var openSansBold: Typeface? = null
+    private var openSansItalic: Typeface? = null
     private var interNormal: Typeface? = null
     private var interBold: Typeface? = null
     private var interDemi: Typeface? = null
@@ -22,6 +23,7 @@ object FontProvider {
             OPENSANS -> when (style) {
                 Typeface.NORMAL -> openSansNormal ?: Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_regular.ttf").also { openSansNormal = it }
                 Typeface.BOLD -> openSansBold ?: Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_bold.ttf").also { openSansBold = it }
+                Typeface.ITALIC -> openSansItalic ?: Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_italic.ttf").also { openSansItalic = it }
                 else -> null
             }
             INTER -> when (style) {

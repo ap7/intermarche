@@ -14,7 +14,9 @@ data class BilanConsoReportsJson(
         @SerializedName("animalWelfare") val animalWelfare: List<BilanConsoReportEntryJson>?,
         @SerializedName("fairTrade") val fairTrade: List<BilanConsoReportEntryJson>?,
         @SerializedName("withoutAdditives") val withoutAdditives: List<BilanConsoReportEntryJson>?,
-        @SerializedName("customScore") val customScore: Boolean?
+        @SerializedName("customScore") val customScore: Boolean?,
+        @SerializedName("isUpToDate") val isUpToDate: Boolean?,
+        @SerializedName("bcUpdatedDate") val bcUpdatedDate: Long?
 )
 
 data class BilanConsoReportEntryJson(
@@ -45,7 +47,7 @@ fun BilanConsoReportsJson.toDomain(): BilanConsoReports {
     withoutAdditives?.let {
         listReports.add(BilanConsoReportType(BilanConsoReports.ReportType.ADDITIVES, it.toDomain()))
     }
-    return BilanConsoReports(customScore ?: false, listReports)
+    return BilanConsoReports(customScore ?: false, listReports, isUpToDate ?: true, bcUpdatedDate)
 }
 
 fun BilanConsoReportEntryJson.toDomain() = BilanConsoReportEntry(id, value, totalQuantity,

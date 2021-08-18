@@ -91,6 +91,21 @@
 				app:layout_constraintStart_toStartOf="@id/pie_chart"
 				app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
+			<TextView
+				visible="@{model.updatedTextVisible}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_8dp"
+				android:fontFamily="@font/opensans_italic"
+				android:gravity="center"
+				android:onClick="@{()->modelActivity.onClickCenterPie()}"
+				android:text="@{String.format(@string/conso_mieux_reports_date_last_update, model.updatedTextValue)}"
+				android:textSize="@dimen/value_10sp"
+				app:layout_constraintEnd_toEndOf="@id/text_type_selected"
+				app:layout_constraintStart_toStartOf="@id/text_type_selected"
+				app:layout_constraintTop_toBottomOf="@id/text_type_selected"
+				tools:text="dernière maj le 12/07/2021" />
+
 			<ImageView
 				android:id="@+id/pie_question"
 				android:layout_width="wrap_content"
@@ -123,7 +138,8 @@
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toBottomOf="@id/spinner"
 				tools:model="@{model}"
-				tools:modelActivity="@{modelActivity}" />
+				tools:modelActivity="@{modelActivity}"
+				tools:visibility="gone" />
 
 			<androidx.constraintlayout.widget.Group
 				visible="@{model.pieChartVisible}"
@@ -192,6 +208,21 @@
 				tools:text="@string/conso_mieux_reports_questionnaire_fill_cta_standard" />
 
 			<TextView
+				android:id="@+id/updated_text_description"
+				visible="@{model.updatedTextVisible}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/value_20dp"
+				android:layout_marginTop="@dimen/value_24dp"
+				android:fontFamily="@font/opensans_regular"
+				android:text="@string/conso_mieux_reports_date_explanation"
+				android:textColor="@color/grey_shade"
+				android:textSize="@dimen/value_13sp"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
+
+			<TextView
 				android:id="@+id/text_gauge_1"
 				format_dynamic_string="@{model.matchingGaugePercent}"
 				load_dynamic_string="@{model.subTextID}"
@@ -227,7 +258,7 @@
 				android:layout_height="@dimen/value_1dp"
 				android:layout_marginTop="@dimen/value_32dp"
 				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
+				app:layout_constraintTop_toBottomOf="@id/updated_text_description" />
 
 		</androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.fromTimestampToDayMonthYear
 import timber.log.Timber
 
 class BilanConsoReportsFragmentViewModelFactory(private val reportsUseCase: ReportsUseCase,
@@ -42,6 +43,8 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
     var backgroundColorID = ObservableInt(R.color.grey_init_background)
 
     val pieChartVisible = ObservableBoolean(true)
+    val updatedTextVisible = ObservableBoolean(false)
+    val updatedTextValue = ObservableString("")
 
     val gaugePercentGuideline = ObservableFloat(0f)
     val matchingGaugePercent = ObservableString("")
@@ -57,6 +60,10 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         this.currentReports?.let { safeReport ->
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
+            safeReport.updatedDate?.let {
+                updatedTextVisible.set(!safeReport.isUpToDate)
+                updatedTextValue.set(it.fromTimestampToDayMonthYear())
+            }
             if (currentTab == ReportsNavigationTabs.SCORE) {
                 disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
                     if (mapOrdersScore.isEmpty()) {

@@ -3,6 +3,8 @@ package com.intermarche.moninter.utils
 import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
+import java.text.DecimalFormat
+import java.text.NumberFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.DAYS
@@ -36,6 +38,17 @@ fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_
         ZonedDateTime.parse(this, formatter)
     } catch (e: Exception) {
         millisToZonedDateTime()
+    }
+}
+
+fun Long.fromTimestampToDayMonthYear(): String {
+    return try {
+        val f: NumberFormat = DecimalFormat("00")
+        val cal = Calendar.getInstance()
+        cal.timeInMillis = this * 1000
+        "${f.format(cal.get(Calendar.DAY_OF_MONTH))}/${f.format(cal.get(Calendar.MONTH) + 1)}/${cal.get(Calendar.YEAR)}"
+    } catch (exception: Exception) {
+        ""
     }
 }
 

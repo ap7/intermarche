@@ -400,8 +400,8 @@
     <string name="home_loyalty_desc">pour bénéficier de 10\%</string>
 
     <plurals name="home_loyalty_desc_remaining_visits">
-        <item quantity="one"><![CDATA[plus que <font color="#1f9849"><b>%d visite</b></font> pour bénéficier de 10%%]]></item>
-        <item quantity="other"><![CDATA[plus que <font color="#1f9849"><b>%d visites</b></font> pour bénéficier de 10%%]]></item>
+        <item quantity="one"><![CDATA[plus que <font color="#1f9849"><b>%d visite</b></font> pour bénéficier de 10 %%]]></item>
+        <item quantity="other"><![CDATA[plus que <font color="#1f9849"><b>%d visites</b></font> pour bénéficier de 10 %%]]></item>
     </plurals>
 
     <string name="home_loyalty_desc_remaining_one_visit"><![CDATA[à partir de <font color="#1f9849"><b>la prochaine visite</b></font>, bénéficiez des 10\%]]></string>

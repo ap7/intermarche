@@ -107,6 +107,10 @@ class MonInterApplication : BuildTypeApplication() {
             return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity)
         }
 
+        fun getQuantityStringI18N(@PluralsRes pluralsRes: Int, quantity: Int, vararg formatArgs: Any): String {
+            return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity, *formatArgs)
+        }
+
         fun getCurrentMonthLabel(): String {
             val currentMonth = LocalDate.now().monthValue - 1
             return resources.getStringArray(R.array.months)[currentMonth]

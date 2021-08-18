@@ -99,7 +99,7 @@ class LoyaltyHomeViewModel() {
                         when (visitsInProgress) {
                             0, 1, 2 -> {
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title))
-                                loyaltyDescription.set(getQuantityStringI18N(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress)))
+                                loyaltyDescription.set(getQuantityStringI18N(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress),remainingVisits(visitsInProgress)))
                                 loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 5))
                             }
                             3 -> {

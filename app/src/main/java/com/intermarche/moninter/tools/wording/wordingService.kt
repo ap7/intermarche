@@ -42,15 +42,26 @@ object WordingServiceImp : WordingService() {
             .format(*formatArgs)
     }
 
-    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int): String {
-        val quantityString = when (quantity) {
+
+
+    private fun Int.getQuantityString():String{
+        return when (this) {
             0 -> "zero"
             1 -> "one"
             else -> "other"
         }
-        return getPlurals(resources.getResourceEntryName(pluralsRes), quantityString) ?:
-        resources.getQuantityString(pluralsRes, quantity)
     }
+    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int): String {
+        val quantityString = quantity.getQuantityString()
+        return getPlurals(resources.getResourceEntryName(pluralsRes), quantityString)
+                ?: resources.getQuantityString(pluralsRes, quantity)
+
+    }
+
+    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int, vararg formatArgs: Any): String {
+      return  getQuantityStringI18N(resources,pluralsRes,quantity).format(*formatArgs)
+    }
+
 }
 
 object PhilologyRepositoryImp : PhilologyRepository {
@@ -69,7 +80,7 @@ object PhilologyRepositoryImp : PhilologyRepository {
         }
     }
 
-    override fun getPlural(key: String, quantityString: String): CharSequence?  {
+    override fun getPlural(key: String, quantityString: String): CharSequence? {
         try {
             val idField = R.plurals::class.java.getDeclaredField(key)
             idField.getInt(idField)
@@ -81,7 +92,8 @@ object PhilologyRepositoryImp : PhilologyRepository {
 }
 
 abstract class WordingService {
-    @Inject lateinit var wordingRepository: WordingRepository
+    @Inject
+    lateinit var wordingRepository: WordingRepository
     fun init(injector: DaggerComponentInjector) {
         injector.appComponent().inject(this)
     }

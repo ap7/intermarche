@@ -79,7 +79,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
 
     private var contactFormTypesListExtra: List<ContactFormType> = listOf()
     private var themeExtra: SavContactFormThemeType = SavContactFormThemeType.User
-    private var title: String? = null
+    private var themeName: String? = null
 
     @Inject
     lateinit var factory: AccountContactFormDetailsViewModelFactory
@@ -123,8 +123,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
             ?.let { themeExtra = it }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        title = this.intent.getStringExtra(CONTACT_FORM_TITLE_EXTRA_KEY)
-        supportActionBar?.title = title
+        themeName = this.intent.getStringExtra(CONTACT_FORM_TITLE_EXTRA_KEY)
         toolbar?.setNavigationOnClickListener { onBackPressed() }
 
         viewModel = getViewModel {
@@ -329,7 +328,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
 
     private fun sendForm() {
         if (formValidator.validateForm()) {
-            compositeDisposable += viewModel.sendSavForm()
+            compositeDisposable += viewModel.sendSavForm(themeName)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.post { button.startAnimation() } }
@@ -356,7 +355,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     }
 
     private fun showOrdersList() {
-        goTo(OrdersListSavActivity.createIntent(this, title = title), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
+        goTo(OrdersListSavActivity.createIntent(this, title = themeName), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
     }
 
     private fun setPickedFile(data: Intent?) {

@@ -115,11 +115,11 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
         })
     }
 
-    fun sendSavForm(): Completable {
+    fun sendSavForm(themeName: String?): Completable {
         return savRepository.uploadContactForm(
                 SavContactFormRequest(
                         CAPTCHA,
-                        theme.name,
+                        themeName,
                         formType.get()?.name,
                         demandType.get()?.name,
                         reason.get(),

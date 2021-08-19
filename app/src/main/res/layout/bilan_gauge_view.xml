@@ -22,7 +22,8 @@
 		android:layout_height="wrap_content"
 		android:clipChildren="false"
 		android:clipToPadding="false"
-		android:onClick="@{()-> modelActivity.onClickGauge()}">
+		android:onClick="@{()-> modelActivity.onClickGauge()}"
+		android:visibility="gone">
 
 
 	<androidx.cardview.widget.CardView

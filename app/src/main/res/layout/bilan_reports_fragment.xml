@@ -55,6 +55,19 @@
 				app:layout_constraintTop_toTopOf="parent"
 				tools:src="@drawable/ic_gauge_bio" />
 
+			<include
+				android:id="@+id/gauge"
+				layout="@layout/bilan_gauge_view"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:background="@color/red_init_explanation"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/spinner"
+				tools:model="@{model}"
+				tools:modelActivity="@{modelActivity}"
+				tools:visibility="gone" />
+
 			<com.github.mikephil.charting.charts.PieChart
 				android:id="@+id/pie_chart"
 				android:layout_width="0dp"
@@ -128,18 +141,7 @@
 				app:layout_constraintStart_toStartOf="@id/pie_chart"
 				app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
-			<include
-				android:id="@+id/gauge"
-				layout="@layout/bilan_gauge_view"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:background="@color/red_init_explanation"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/spinner"
-				tools:model="@{model}"
-				tools:modelActivity="@{modelActivity}"
-				tools:visibility="gone" />
+
 
 			<androidx.constraintlayout.widget.Group
 				visible="@{model.pieChartVisible}"
@@ -197,6 +199,7 @@
 				whenNotVisible='@{"invisible"}'
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
+				android:background="@color/smart_conso_accent_color"
 				android:layout_marginHorizontal="@dimen/value_32dp"
 				android:layout_marginTop="@dimen/value_32dp"
 				android:onClick="@{()->modelActivity.onClickQuestionnaire()}"

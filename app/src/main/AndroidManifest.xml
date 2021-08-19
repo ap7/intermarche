@@ -380,7 +380,7 @@
         <activity android:name=".ui.account.consomieux.BilanConsoReportsActivity"
             android:label="@string/conso_mieux_products"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.SmartConso" />
+			android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.favourite.memo.GroceryMemoActivity"
             android:label="@string/memo_label_activity"
             android:parentActivityName=".ui.favourite.FavouriteActivity"

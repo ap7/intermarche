@@ -143,6 +143,7 @@ allprojects {
         if (nexusUserName != null && nexusPassWord != null) {
             maven {
                 url "http://nexus.red.mousquetaires.com/repository/red-public/"
+                allowInsecureProtocol = true
                 credentials {
                     username = nexusUserName
                     password = nexusPassWord

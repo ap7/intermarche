@@ -106,6 +106,7 @@ import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInt
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -498,6 +499,17 @@ class DomainModule {
             loyaltyRepository,
             remoteBannersRepository
     )
+
+    @Provides
+    @Singleton
+    fun provideSmartConsoPreferencesUseCase(
+            userProfile: UserProfile,
+            repository: SmartConsoPreferencesRepository
+    ) = SmartConsoPreferencesUseCase(
+            userProfile,
+            repository
+    )
+
 
     @Provides
     @Singleton

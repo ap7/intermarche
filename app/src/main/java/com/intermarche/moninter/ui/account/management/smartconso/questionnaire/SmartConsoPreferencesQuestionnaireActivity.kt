@@ -88,6 +88,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
     private fun confirmOnBack() {
         UsabillaKeysUtils.prepareNextEventToBeSent(USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
+        viewModel.sendAnswers()
         finish()
     }
 
@@ -137,6 +138,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         })
         viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
             tagManager.sendQuestionnaireFinished()
+            viewModel.sendAnswers()
             viewModel.openFinishedDialog()
         })
 

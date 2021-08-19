@@ -70,6 +70,29 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
 
     }
 
+    override fun insertNewAnswersInDb(synced: Boolean, items: List<SmartConsoPreferencesAnsweredValue>, accountId: String): Completable {
+        val arrayItem = Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(items.size) { index -> items[index].toEntityDb(accountId, synced = synced) }
+        return questionnaireDao.insertAnswers(*arrayItem)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+    }
+
+    override fun sendStoredSmartConsoPreferencesResponses(accountId: String, questionnaireId: Int): Single<Boolean> {
+        val unsyncedAnswersObservable = questionnaireDao.getAllAnswers(accountId, synced = false).flatMap { localAnswers ->
+            Single.just(localAnswers.map { it.toJson() })
+        }
+
+        val answersSyncedResponseObservable = unsyncedAnswersObservable.flatMap { list ->
+            smartConsoPrefrencesApi.sendSmartConsoPreferences(accountId, SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list))
+                    .map { it.toDomaine() }
+        }
+
+        return answersSyncedResponseObservable.flatMap {
+            insertAnswersInDb(true, it.answers ?: emptyList(), accountId)
+            deleteSyncedPreferences(accountId)
+            Single.just(true)
+        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+    }
 
     @SuppressLint("CheckResult")
     override fun sendSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>): Single<SmartConsoPreferences> {
@@ -91,10 +114,10 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnError {
                     if (it is BadRequestException) exceptionReporter.reportError("error 400 smartconso questionnaire")
-                    insetAnswersInDb(false, questionnaireAnsweredValue, accountId)
+                    insertAnswersInDb(false, questionnaireAnsweredValue, accountId)
                 }
                 .doAfterSuccess {remotePreferences ->
-                    insetAnswersInDb(true, remotePreferences.answers ?: emptyList(), accountId)
+                    insertAnswersInDb(true, remotePreferences.answers ?: emptyList(), accountId)
                     val remoteQuestionnaireIds = remotePreferences.answers?.map { it.questionId }?: emptyList()
                     if (remoteQuestionnaireIds.isEmpty()){
                         dropUserDataBase(accountId)
@@ -131,7 +154,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
     }
 
     @SuppressLint("CheckResult")
-    fun insetAnswersInDb(synced: Boolean, items: List<SmartConsoPreferencesAnsweredValue>, accountId: String) {
+    fun insertAnswersInDb(synced: Boolean, items: List<SmartConsoPreferencesAnsweredValue>, accountId: String) {
 
         val arrayItem = Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(items.size) { index -> items[index].toEntityDb(accountId, synced = synced) }
         questionnaireDao.insertAnswers(*arrayItem)

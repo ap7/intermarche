@@ -22,19 +22,22 @@ import com.intermarche.moninter.ui.account.management.smartconso.questions.Smart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
-class SmartConsoPreferencesQuestionnaireViewModelFactory(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository) {
-    fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) = SmartConsoPreferencesQuestionnaireViewModel(smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, screenSize = screenSize, userProfile = userProfile, smartConsoPreferences = smartConsoPreferences)
+class SmartConsoPreferencesQuestionnaireViewModelFactory(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase) {
+    fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) = SmartConsoPreferencesQuestionnaireViewModel(smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, screenSize = screenSize, userProfile = userProfile, smartConsoPreferences = smartConsoPreferences, smartConsoPreferencesUseCase = smartConsoPreferencesUseCase)
 }
 
 const val SCROLL_NO_DELAY = 0
 const val SCROLL_SMALL_DELAY = 500
 
 class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                                                  private val screenSize: DisplayMetrics, var smartConsoPreferences: SmartConsoPreferences?) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
+                                                  private val screenSize: DisplayMetrics, var smartConsoPreferences: SmartConsoPreferences?, private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
+    val compositeDisposable = CompositeDisposable()
     val scrollToPositionAfterUserAction = MutableLiveData<Pair<Int, Int>>()
     val forceRefreshPosition = MutableLiveData<Int>()
 
@@ -148,35 +151,31 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun onQuestionValidated(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
-        sendAnswer(smartConsoPreferencesQuestion.toAnsweredValues())
+        storeAnswer(smartConsoPreferencesQuestion.toAnsweredValues())
         goToNextQuestionIfPossible(smartConsoPreferencesQuestion)
     }
 
     @SuppressLint("CheckResult")
-    private fun sendAnswer(answer: SmartConsoPreferencesAnsweredValue) {
-        storeAnswer(answer)
-        val accountId = userProfile.getAuthProfile()?.accountId
-        if (accountId == null) {
-            Single.error(Throwable(NoAccountFound()))
-        } else {
-            smartConsoPreferencesRepository.sendSmartConsoPreferencesResponse(accountId, questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
-                    ?: 0, questionnaireAnsweredValue = listOf(answer))
-        }.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    smartConsoPreferences = it
-                    setQuestionsSelection()
-                    Timber.e(it.toString())
-                }, {
-                    Timber.e(it)
-                })
-    }
-
     private fun storeAnswer(answer: SmartConsoPreferencesAnsweredValue) {
         if (!answersFilled.containsKey(answer.questionId)) {
             answersFilled[answer.questionId] = answer
         }
+        smartConsoPreferencesUseCase.storeSmartConsoPreferencesResponse(listOf(answer)).subscribe({
+            Timber.d("Answer stored with success")
+        }, {
+            Timber.e("Error while storing current answer")
+        })
     }
+
+    fun sendAnswers() {
+        compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
+                ?: 0).subscribe({
+            Timber.d("All prefs answers sent with success")
+        }, {
+            Timber.e("Error while sending current answers")
+        })
+    }
+
     //endregion
 
     //region Navigation through questions and related UI Updates

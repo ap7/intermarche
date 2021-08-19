@@ -110,6 +110,7 @@ import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -689,8 +690,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideScoreFormViewModelFactory(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile): SmartConsoPreferencesQuestionnaireViewModelFactory {
-        return SmartConsoPreferencesQuestionnaireViewModelFactory(smartConsoPreferencesRepository, userProfile, questionnairePreferencesRepository)
+    fun provideScoreFormViewModelFactory(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile, smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase): SmartConsoPreferencesQuestionnaireViewModelFactory {
+        return SmartConsoPreferencesQuestionnaireViewModelFactory(smartConsoPreferencesRepository, userProfile, questionnairePreferencesRepository, smartConsoPreferencesUseCase)
     }
 
     @Provides

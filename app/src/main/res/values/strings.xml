@@ -408,13 +408,18 @@
     <string name="home_loyalty_desc_bravo_optim_fid"><![CDATA[
       Bravo ! <font color="#1f9849"><b>Vous bénéficiez jusqu\'à la fin du mois de 10 \%</font></b> sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
+	<string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
+      Bravo ! Vous bénéficiez jusqu\'à la fin du mois de 10 \% sur les fruits et légumes en magasin ou en ligne.
+    ]]></string>
     <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
     <string name="home_loyalty_desc_remaining_one_visit_optim_fid"><![CDATA[
     Bénéficiez de <font color="#1f9849"><b>10 \% sur les fruits et légumes dès la prochaine commande en ligne</font></b> ou après 1 visite en magasin]]></string>
+	<string name="home_loyalty_desc_remaining_one_visit_optim_fid_compose">Bénéficiez de 10 \% sur les fruits et légumes dès la prochaine commande en ligne ou après 1 visite en magasin</string>
 
     <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid"><![CDATA[
     <font color="#1f9849"><b>Encore %s visites en magasin</b></font> pour bénéficier de 10 %% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.
     ]]></string>
+	<string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Encore %s visites en magasin pour bénéficier de 10 %% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
     <string name="home_loyalty_title_bravo">Bravo !</string>
     <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
     <string name="home_loyalty_desc_completed"><![CDATA[<font color="#1f9849"><b>Vous bénéficiez des 10\% jusqu\'à la fin du mois</b></font>]]></string>
@@ -442,7 +447,9 @@
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
     <!-- Loyalty -->
-    <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
+	<string name="loylty_low_budget_title_optim_fid">L’avantage petits budgets</string>
+	<string name="loyalty_low_budget_url">https://www.les-communautes-actives.intermarche.com</string>
+	<string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
     <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
@@ -1373,6 +1380,8 @@
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
     <string name="loyalty_discount_bottom_part">en avantage carte</string>
     <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
+    <string name="loyalty_discounts_contents_optim_fid">En avantage carte sur les fruits et légumes* de nos marques. (*hors fruits et légumes sec, olives et épices)</string>
+    <string name="loyalty_discounts_description">TOUS\nLES\nJOURS</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>

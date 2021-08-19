@@ -164,5 +164,7 @@
 
     <!--recommendation-->
     <color name="recommendation_cart_help">#F5F5F5</color>
+	<!--loyalty_optim-->
+	<color name="loyalty_divider">#ececec</color>
 
 </resources>

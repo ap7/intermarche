@@ -1,0 +1,193 @@
+package com.intermarche.moninter.ui.account.loyalty
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.constraintlayout.compose.ConstraintLayout
+import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.utils.RegularOpen
+import com.intermarche.moninter.utils.boldIntermarche
+import com.intermarche.moninter.utils.boldOpen
+
+@Composable
+fun VisitLoyaltyItem(selected: Boolean, index: Int) {
+    if (selected) {
+        Surface(
+                shape = RoundedCornerShape(50),
+                color = colorResource(id = R.color.benefit_loyalty_card),
+                modifier = Modifier
+                        .width(43.dp)
+                        .height(43.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(4.dp, 0.dp)) {
+                Text(text = "$index.",
+                        color = Color.White,
+                        fontFamily = boldIntermarche)
+                Image(painter = painterResource(id = R.drawable.ic_cadis),
+                        contentDescription = "",
+                        colorFilter = ColorFilter.tint(
+                                colorResource(id = R.color.white),
+                                BlendMode.SrcAtop
+                        ), modifier = Modifier
+                        .width(27.dp)
+                        .height(27.dp)
+                )
+            }
+        }
+    } else {
+        Row(verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(4.dp, 0.dp)) {
+            Text(text = "$index.",
+                    color = Color.Black,
+                    fontFamily = boldIntermarche)
+            Image(painter = painterResource(id = R.drawable.ic_cadis),
+                    contentDescription = "",
+                    colorFilter = ColorFilter.tint(
+                            Color.Black,
+                            BlendMode.SrcAtop
+                    ), modifier = Modifier
+                    .width(27.dp)
+                    .height(27.dp)
+            )
+        }
+
+
+    }
+}
+
+@Composable
+fun VisitLoyaltyCounter(visitInProgress: Int, totalVisitToBonus: Int) {
+    LazyRow(
+            modifier = Modifier
+                    .fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+
+    ) {
+        items(totalVisitToBonus) { index ->
+            VisitLoyaltyItem(selected = index < visitInProgress, index = index + 1)
+        }
+    }
+}
+
+@ExperimentalMaterialApi
+@Composable
+fun LoyaltyInfo(viewModel: LoyaltyInfoViewModel, onClickDiscount: () -> Unit, onLowBudgetClicked: () -> Unit) {
+    val visitInProgress = viewModel.nbVisits.observeAsState()
+    val discount = viewModel.loyaltyDiscountPercent.observeAsState()
+    val numberVisitToBonus = viewModel.numberVisitToBonus.observeAsState()
+    val isOnError = viewModel.isLoyaltyInfoOnError.observeAsState()
+
+    val visitInProgressValue = visitInProgress.value
+    val numberVisitToBonusValue = numberVisitToBonus.value
+    val discountValue = discount.value
+    val isOnErrorValue = isOnError.value ?: false
+    Column(modifier = Modifier
+            .fillMaxWidth()
+            .padding(all = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (visitInProgressValue != null && numberVisitToBonusValue != null && !isOnErrorValue) {
+            Text(text = MonInterApplication.getStringI18N(R.string.home_loyltiy_title_optim_fid, MonInterApplication.getCurrentMonthLabel().lowercase()), fontFamily = boldIntermarche)
+            VisitLoyaltyCounter(visitInProgress = visitInProgressValue, totalVisitToBonus = numberVisitToBonusValue)
+            Text(text = getLoyaltyMessageByVisitRemaining(if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else numberVisitToBonusValue - visitInProgressValue, color = colorResource(id = R.color.benefit_loyalty_card)))
+        }
+        if (discountValue != null) {
+            DiscountLoyalty(discount = discountValue, onClick = onClickDiscount)
+        }
+        Divider(color = colorResource(id = R.color.loyalty_divider))
+        Text(text = MonInterApplication.getStringI18N(R.string.loylty_low_budget_title_optim_fid), fontFamily = boldIntermarche)
+        Image(painter = painterResource(id = R.drawable.bg_low_budget_loyalty), modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(4.dp))
+                .clickable {
+                    onLowBudgetClicked()
+                }, contentDescription = "", contentScale = ContentScale.Crop)
+    }
+
+}
+
+@ExperimentalMaterialApi
+@Composable
+fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
+    Card(shape = RoundedCornerShape(4.dp), modifier = Modifier
+            .fillMaxWidth(), elevation = 0.dp, onClick = onClick) {
+        ConstraintLayout {
+            val (row, image) = createRefs()
+            Image(painter = painterResource(id = R.drawable.bg_craft_texture), contentDescription = "", modifier = Modifier.constrainAs(image) {
+                top.linkTo(row.top)
+                end.linkTo(row.end)
+                start.linkTo(row.start)
+                bottom.linkTo(row.bottom)
+            }, contentScale = ContentScale.FillWidth)
+            Row(modifier = Modifier
+                    .constrainAs(row) {
+                        parent
+                    }
+                    .padding(16.dp)) {
+                Row {
+                    Text(text = "$discount%", fontFamily = boldIntermarche, fontSize = 52.sp, color = Color.Black)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = stringResource(id = R.string.loyalty_discounts_description), fontFamily = boldIntermarche, fontSize = 13.sp, color = Color.Black, modifier = Modifier.align(Alignment.CenterVertically))
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Column {
+                    Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid), fontFamily = RegularOpen, color = Color.Black, fontSize = 12.sp)
+                    Text(text = stringResource(id = R.string.loyalty_visits_show_more), fontFamily = boldOpen, color = Color.Black, fontSize = 12.sp, modifier = Modifier.align(Alignment.End))
+                }
+            }
+
+        }
+
+    }
+}
+
+fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): AnnotatedString {
+    return when (remainingVisit) {
+        0 -> {
+            val text = MonInterApplication.getStringI18N(R.string.home_loyalty_desc_bravo_optim_fid_compose)
+            buildAnnotatedString {
+                append(text)
+                addStyle(
+                        SpanStyle(color = color, fontFamily = boldOpen), start = 8, end = 55
+                )
+            }
+        }
+        1 -> {
+            val text = MonInterApplication.getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid_compose)
+            buildAnnotatedString {
+                append(text)
+                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 14, end = 79)
+            }
+
+        }
+        else -> {
+            val text = MonInterApplication.getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose, remainingVisit)
+            buildAnnotatedString {
+                append(text)
+                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 0, end = 27)
+            }
+
+        }
+    }
+
+}

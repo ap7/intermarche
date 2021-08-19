@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.stickers.StickersUseCase
@@ -66,16 +67,28 @@ class LoyaltyViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var accountService: AccountService
-    @Mock lateinit var storeRepository: StoreRepository
-    @Mock lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
-    @Mock lateinit var localPreferences: LocalPreferences
-    @Mock lateinit var userSession: UserSession
-    @Mock lateinit var stickersUseCase: StickersUseCase
-    @Mock lateinit var mockPrefs: SharedPreferences
-    @Mock lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock
+    lateinit var userProfile: UserProfile
+    @Mock
+    lateinit var accountService: AccountService
+    @Mock
+    lateinit var storeRepository: StoreRepository
+    @Mock
+    lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
+    @Mock
+    lateinit var localPreferences: LocalPreferences
+    @Mock
+    lateinit var userSession: UserSession
+    @Mock
+    lateinit var stickersUseCase: StickersUseCase
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
+    @Mock
+    lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var paramsUseCase: RemoteParamsUseCase
 
 
     lateinit var viewModel: LoyaltyViewModel
@@ -94,7 +107,8 @@ class LoyaltyViewModelTest {
         WordingServiceImp.wordingRepository = mock()
         given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn("Créer ma carte")
         given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn("Activer ma carte")
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager)
+        given(paramsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
     }
 
     @Test
@@ -143,19 +157,19 @@ class LoyaltyViewModelTest {
     fun should_format_loyalty_bonus() {
         val now = ZonedDateTime.now()
         val loyaltyState = createLoyaltyState(visitsInProgress = 2,
-                                              minVisitsForBonus = 4,
-                                              dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
-                                              balance = 5010)
+                minVisitsForBonus = 4,
+                dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
+                balance = 5010)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(now), any(), eq(false), any())).willReturn(Single.just(loyaltyState))
         given(userSession.isSignedIn()).willReturn(true)
         viewModel.refresh()
 
-        assertThat(viewModel.nbVisits.get()).isEqualTo(2)
+        assertThat(viewModel.nbVisits.value).isEqualTo(2)
         assertThat(viewModel.updateDate.get()).isEqualTo("01 mars 2017")
         assertThat(viewModel.updateTime.get()).isEqualTo("11:59")
-        assertThat(viewModel.loyaltyDiscountPercent.get()).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
+        assertThat(viewModel.loyaltyDiscountPercent.value).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
         assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
         assertThat(viewModel.reset.get()).isNull()
         assertThat(viewModel.emptyState.get()).isNull()
@@ -297,9 +311,9 @@ class LoyaltyViewModelTest {
         val store = Domain().store
         given(userProfile.getLoyaltyStore()).willReturn(store)
         val loyaltyState = createLoyaltyState(visitsInProgress = 2,
-                                              minVisitsForBonus = 4,
-                                              dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                              balance = 5010)
+                minVisitsForBonus = 4,
+                dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                balance = 5010)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(now()), eq(true), eq(false), any())).willReturn(Single.just(loyaltyState))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
@@ -551,16 +565,16 @@ class LoyaltyViewModelTest {
                                    balance: Long = 374,
                                    reset: BalanceReset? = null): LoyaltyState {
         return LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                                       visitsInProgress = visitsInProgress,
-                                                       minVisitsForBonus = minVisitsForBonus,
-                                                       balance = balance,
-                                                       storeId = storeId,
-                                                       dateTime = dateTime,
-                                                       bonusSentence = "Encore 2 visites !!!",
-                                                       balanceReset = reset,
-                                                       operational = true,
-                                                       stickersBalances = emptyList()),
-                            status = LoyaltyState.Status.OK)
+                visitsInProgress = visitsInProgress,
+                minVisitsForBonus = minVisitsForBonus,
+                balance = balance,
+                storeId = storeId,
+                dateTime = dateTime,
+                bonusSentence = "Encore 2 visites !!!",
+                balanceReset = reset,
+                operational = true,
+                stickersBalances = emptyList()),
+                status = LoyaltyState.Status.OK)
     }
 
     @Test
@@ -568,12 +582,12 @@ class LoyaltyViewModelTest {
         // Given
         given(stickersUseCase.getOperationBanner()).willReturn(
                 Single.just(Banner(
-                    id = FID_STICKERS,
-                    screen = "fid",
-                    url = "banner.png",
-                    target = "PYR",
-                    startDate = null,
-                    endDate = null)))
+                        id = FID_STICKERS,
+                        screen = "fid",
+                        url = "banner.png",
+                        target = "PYR",
+                        startDate = null,
+                        endDate = null)))
 
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)

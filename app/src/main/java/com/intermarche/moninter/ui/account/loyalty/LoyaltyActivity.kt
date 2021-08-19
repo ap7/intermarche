@@ -6,14 +6,23 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.*
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
-import com.intermarche.moninter.domain.NoAccountFound
-import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
@@ -24,15 +33,10 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isLandscape
-import io.reactivex.Single
+import com.intermarche.moninter.utils.*
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
@@ -58,8 +62,12 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     //================================================
 
     private var loyaltyReceiver: LoyaltyCardActivationReceiver? = null
-    @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
-    @Inject lateinit var urlEnvConfig: UrlEnvConfig
+
+    @Inject
+    lateinit var viewModelFactory: LoyaltyViewModelFactory
+
+    @Inject
+    lateinit var urlEnvConfig: UrlEnvConfig
 
     private lateinit var viewModel: LoyaltyViewModel
     private val bindings by bind<LoyaltyActivityBinding>(R.id.loyalty_layout)
@@ -105,18 +113,25 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
+    @ExperimentalMaterialApi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
         viewModel = getViewModel { viewModelFactory.supply() }
         bindings.model = viewModel
+        bindings.lifecycleOwner = this
+        if (FeatureFlippingConfig.isOptimFidEnabled()) {
+            bindings.composeLoyalty.setContent {
+                LoyaltyInfo(viewModel, onClickDiscount = { showAdvantages() }, onLowBudgetClicked = { openCustomTab(Uri.parse(getString(R.string.loyalty_low_budget_url))) })
+            }
+        }
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
             tagManager.tagEvent(this, eventLabel = getString(R.string.interaction_loyalty_show_card_paysage), appellant = getString(R.string.interaction_loyalty_show_card))
             showFullScreen()
         }
 
-        if (viewModel.emptyState.get()?.titleRes == R.string.loyalty_pro_not_available) {
+        if (viewModel.emptyState.value?.titleRes == R.string.loyalty_pro_not_available) {
             tagManager.sendLoyaltyHomeScreenWhenUserIsPro()
         }
 
@@ -124,7 +139,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             goTo(StickersActivity.createIntent(this, filterOperationCode = it, navTabType = type))
         }
         viewModel.actionShowAdvantages.observe(this) {
-            openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+            showAdvantages()
         }
         viewModel.actionGoPromotions.observe(this) {
             (intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type)?.let {
@@ -155,16 +170,16 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
 
         viewModel.actionShowAuthenticateOrSigintUp.observe(this) {
-                goTo(LoyaltyAuthenticationActivity.createIntent(
-                        this,
-                        viewModel.cardCreationRequestNotAuth ?: false), REQUEST_SIGN_IN)
-            }
+            goTo(LoyaltyAuthenticationActivity.createIntent(
+                    this,
+                    viewModel.cardCreationRequestNotAuth ?: false), REQUEST_SIGN_IN)
+        }
 
         viewModel.actionShowCreationLoyaltyFlow.observe(this) {
             goTo(LoyaltyFormActivity.createIntent(this))
         }
         viewModel.actionSendLoyaltyScreenTag.observe(this) {
-            screenName = viewModel.emptyState.get()?.let {
+            screenName = viewModel.emptyState.value?.let {
                 return@let when (it.titleRes) {
                     R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -> LOYALTY_PENDING_SCREEN_NAME
                     else -> LOYALTY_EMPTY_SCREEN_NAME
@@ -172,6 +187,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             } ?: LOYALTY_DETAILS_SCREEN_NAME
             tagManager.tagScreenView(this, screenName)
         }
+    }
+
+    fun showAdvantages() {
+        openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -218,7 +237,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         val orientation = resources.configuration.orientation
         if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
 
@@ -282,3 +301,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
     }
 }
+
+
+
+
+

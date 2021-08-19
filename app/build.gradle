@@ -34,11 +34,11 @@ def app_host = "intermarche.com"
 def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
 
-        exec {
-            commandLine 'bash', '-c', 'git log --pretty="[%ad] %s (by: %an)" --date=format:\'%d-%m-%Y %H:%M:%S\' | grep -E "\\[|\\(" | grep -v "^  " | grep -v "^*" | grep -v "Merge*" | grep -v "Revert" | head -50'
-            standardOutput = result
-        }
-        return result.toString().trim()
+    exec {
+        commandLine 'bash', '-c', 'git log --pretty="[%ad] %s (by: %an)" --date=format:\'%d-%m-%Y %H:%M:%S\' | grep -E "\\[|\\(" | grep -v "^  " | grep -v "^*" | grep -v "Merge*" | grep -v "Revert" | head -50'
+        standardOutput = result
+    }
+    return result.toString().trim()
 }
 
 buildscript {
@@ -70,6 +70,12 @@ android {
     compileOptions {
         sourceCompatibility 1.8
         targetCompatibility 1.8
+    }
+    buildFeatures {
+        compose true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.0.1'
     }
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
@@ -339,7 +345,8 @@ dependencies {
     // Unused ?implementation "com.android.installreferrer:installreferrer:$installreferer_version"
     implementation "com.contentsquare.android:library:$contentsquare_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
-    implementation "com.facebook.fresco:fresco:$fresco_version" // Only used in old prospectus UI (pre-flutter)
+    implementation "com.facebook.fresco:fresco:$fresco_version"
+    // Only used in old prospectus UI (pre-flutter)
     implementation "com.getkeepsafe.taptargetview:taptargetview:$taptargetview_version"
     implementation "com.github.bumptech.glide:glide:$glide_version"
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
@@ -375,6 +382,20 @@ dependencies {
     implementation "net.openid:appauth:$appauth_version"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
+    // Integration with activities
+    implementation "androidx.activity:activity-compose:$compose_activity_version"
+    // Compose Material Design
+    implementation "androidx.compose.material:material:$compose_version"
+    // Animations
+    implementation "androidx.compose.animation:animation:$compose_version"
+    // Tooling support (Previews, etc.)
+    implementation "androidx.compose.ui:ui-tooling:$compose_version"
+    // Integration with ViewModels
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycle_viewmodel_compose_version"
+    implementation "androidx.constraintlayout:constraintlayout-compose:$constraintlayout_compose_version"
+    implementation "androidx.compose.runtime:runtime-livedata:$compose_version"
+    implementation "com.google.android.material:compose-theme-adapter:$compose_version"
+
 
     testImplementation(project(':commons-test'))
     testImplementation "androidx.test:core-ktx:$androidx_test_version"
@@ -387,7 +408,7 @@ dependencies {
     testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
 
-
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.0.1'
     androidTestImplementation "androidx.test:core:$androidx_test_version"
     androidTestImplementation "androidx.test.ext:junit:$androidx_junit_version"
     androidTestImplementation "androidx.test:runner:$androidx_test_version"
@@ -411,7 +432,7 @@ private int generateVersionCode() {
     int diff = Integer.parseInt(currentYear) - Integer.parseInt(year)
     String month = (Integer.parseInt(new Date().format("MM")) + (12 * diff)).toString()
     String day = new Date().format("ddHHmm")
-    String vc = year+month+day
+    String vc = year + month + day
     return Integer.parseInt(vc)
 }
 

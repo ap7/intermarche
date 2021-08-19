@@ -30,11 +30,32 @@ class LoyaltyHomeViewModel() {
     val onLoyaltyClicked: LiveData<Unit> = _onLoyaltyClicked
     val hideStatus: ObservableBoolean = ObservableBoolean(true)
 
+    companion object {
+        const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 3
+    }
+
     fun onClick() {
         _onLoyaltyClicked.value = Unit
     }
 
-    var numberVisitToBonus = 3
+
+    private fun getLoyaltyMessageByVisitRemainingOptimFid(remainingVisit: Int): String {
+        return when (remainingVisit) {
+            0 -> {
+                getStringI18N(R.string.home_loyalty_desc_bravo_optim_fid)
+            }
+            1 -> {
+                getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid)
+            }
+            else -> {
+                getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid, remainingVisit)
+            }
+        }
+
+    }
+
+
+    var numberVisitToBonus = DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS
 
     private fun remainingVisits(visitsInProgress: Int): Int {
         val remaining = numberVisitToBonus - visitsInProgress
@@ -42,7 +63,6 @@ class LoyaltyHomeViewModel() {
     }
 
     fun handleLoyaltyStateOptimFidOn(loyaltyState: LoyaltyState?) {
-
         if (loyaltyState == null) {
             hasLoyalty.set(false)
             hideLoyalty.set(true)
@@ -54,18 +74,7 @@ class LoyaltyHomeViewModel() {
                         hasLoyalty.set(true)
                         hideLoyalty.set(false)
                         loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title_optim_fid, getCurrentMonthLabel().lowercase()))
-                        when (val remainingVisit = remainingVisits(it)) {
-                            0 -> {
-                                loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_bravo_optim_fid))
-                            }
-                            1 -> {
-                                loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid))
-                            }
-                            else -> {
-                                loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid, remainingVisit))
-
-                            }
-                        }
+                        loyaltyDescription.set(getLoyaltyMessageByVisitRemainingOptimFid(remainingVisits(it)))
                     } ?: kotlin.run {
                         hideLoyalty.set(true)
                     }

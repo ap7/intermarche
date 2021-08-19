@@ -82,6 +82,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             return
         }
         monInterApplication.initApp()
+        disposable += manageAuthUseCase.updateAuthConfig().subscribe({}, {})
         shouldShowDidomi = true
         viewModel.deepLink?.let {
             val uriMapper = UriToIntentMapper(this,
@@ -163,14 +164,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             goTo(HomeActivity.createIntent(this))
         }
         finish()
-    }
-
-
-    override fun syncWithRemoteConfig(error: Throwable?) {
-        super.syncWithRemoteConfig(error)
-        if (error != null) {
-            disposable += manageAuthUseCase.updateAuthConfig().subscribe({}, {})
-        }
     }
 
     override fun onDestroy() {

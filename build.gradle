@@ -26,6 +26,8 @@ buildscript {
         classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
         classpath "org.codehaus.groovy:groovy-all:$groovy_version"
         classpath 'com.google.firebase:firebase-crashlytics-gradle:2.7.1'
+        classpath 'com.google.firebase:firebase-appdistribution-gradle:2.1.3'
+
     }
 
 }

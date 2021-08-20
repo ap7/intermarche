@@ -417,57 +417,60 @@
                         android:layout_marginEnd="@dimen/value_8dp"
                         android:orientation="vertical" />
 
+					<androidx.constraintlayout.widget.ConstraintLayout
+						android:layout_width="match_parent"
+						android:layout_marginTop="@dimen/value_40dp"
+						android:paddingBottom="@dimen/value_24dp"
+						android:layout_height="wrap_content">
+
+						<TextView
+							android:id="@+id/text_innit_incentive"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="@dimen/value_32dp"
+							android:fontFamily="@font/intermarche_bold"
+							android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+							android:text="@string/personalize_smartconso_incentive"
+							android:textColor="@color/black"
+							android:textSize="17sp"
+							android:textStyle="bold"
+							app:layout_constraintLeft_toLeftOf="parent"
+							app:layout_constraintRight_toRightOf="parent"/>
+
+						<TextView
+							android:id="@+id/text_innit_incentive_copyright"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginStart="@dimen/value_2dp"
+							android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+							android:text="@string/personalize_smartconso_incentive_copyright"
+							android:textColor="@color/black"
+							android:textSize="12sp"
+							app:layout_constraintBottom_toBottomOf="@id/text_innit_incentive"
+							app:layout_constraintLeft_toRightOf="@id/text_innit_incentive" />
+
+						<com.intermarche.moninter.ui.widget.GATagButtonView
+							android:id="@+id/cta_redirection"
+							style="@style/AppTheme.Button"
+							android:layout_width="0dp"
+							android:layout_height="wrap_content"
+							android:layout_marginHorizontal="@dimen/value_32dp"
+							android:layout_marginTop="@dimen/value_24dp"
+							android:fontFamily="@font/opensans_regular"
+							android:background="@color/green_custom_innit"
+							android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+							android:paddingHorizontal="@dimen/value_32dp"
+							android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
+							app:eventLabel="@string/interaction_score_innit_perso_score_product_detail"
+							app:eventName="@string/interaction_more_info_innit"
+							app:layout_constraintLeft_toLeftOf="parent"
+							app:layout_constraintRight_toRightOf="parent"
+							app:layout_constraintTop_toBottomOf="@id/text_innit_incentive" />
+
+					</androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-
-		<TextView
-			android:id="@+id/text_innit_incentive"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_32dp"
-			android:fontFamily="@font/intermarche_bold"
-			android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
-			android:text="@string/personalize_smartconso_incentive"
-			android:textColor="@color/black"
-			android:textSize="17sp"
-			android:textStyle="bold"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/score_container" />
-
-		<TextView
-			android:id="@+id/text_innit_incentive_copyright"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:fontFamily="@font/intermarche_bold"
-			android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
-			android:text="@string/personalize_smartconso_incentive_copyright"
-			android:textColor="@color/black"
-			android:textSize="12sp"
-			android:layout_marginStart="@dimen/value_2dp"
-			android:textStyle="bold"
-			app:layout_constraintBottom_toBottomOf="@id/text_innit_incentive"
-			app:layout_constraintLeft_toRightOf="@id/text_innit_incentive"
-			app:layout_constraintTop_toTopOf="@id/text_innit_incentive" />
-
-		<com.intermarche.moninter.ui.widget.GATagButtonView
-			android:id="@+id/cta_redirection"
-			style="@style/AppTheme.Button"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginHorizontal="@dimen/value_32dp"
-			android:layout_marginTop="@dimen/value_32dp"
-			android:background="@color/green_custom_innit"
-			android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
-			android:paddingHorizontal="@dimen/value_32dp"
-			android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
-			app:eventLabel="@string/interaction_score_innit_perso_score_product_detail"
-			app:eventName="@string/interaction_more_info_innit"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/text_innit_incentive" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

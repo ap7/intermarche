@@ -118,7 +118,7 @@ class LoyaltyViewModelTest {
         // When
         viewModel.refresh()
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.value
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
         assertThat(emptyState?.actions?.size).isEqualTo(2)
@@ -135,7 +135,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         //Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.value
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
 
@@ -148,7 +148,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()
+        val emptyState = viewModel.emptyState.value
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
     }
@@ -172,7 +172,7 @@ class LoyaltyViewModelTest {
         assertThat(viewModel.loyaltyDiscountPercent.value).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
         assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
         assertThat(viewModel.reset.get()).isNull()
-        assertThat(viewModel.emptyState.get()).isNull()
+        assertThat(viewModel.emptyState.value).isNull()
     }
 
     @Test
@@ -193,7 +193,7 @@ class LoyaltyViewModelTest {
         assertThat(reset.balance).isEqualTo("12,50 €")
         assertThat(reset.updateDate).isEqualTo("05/01/2018")
         assertThat(reset.ceilingDate).isEqualTo("07/01/2018")
-        assertThat(viewModel.emptyState.get()).isNull()
+        assertThat(viewModel.emptyState.value).isNull()
         assertThat(viewModel.actionDataChanged.getEventValue()).isTrue()
     }
 
@@ -212,7 +212,7 @@ class LoyaltyViewModelTest {
 
         /* THEN */
         assertThat(viewModel.reset.get()).isNull()
-        assertThat(viewModel.emptyState.get()).isNull()
+        assertThat(viewModel.emptyState.value).isNull()
     }
 
     @Test
@@ -228,7 +228,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()!!
+        val emptyState = viewModel.emptyState.value!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.conso_mieux_savings_pro_title_ecommerce)
         assertThat(emptyState.infoRes).isEqualTo(R.string.conso_mieux_savings_pro_message_ecommerce)
@@ -246,7 +246,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()!!
+        val emptyState = viewModel.emptyState.value!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pending_msg)
@@ -264,7 +264,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()!!
+        val emptyState = viewModel.emptyState.value!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_setup_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
@@ -290,7 +290,7 @@ class LoyaltyViewModelTest {
         viewModel.refresh()
 
         // Then
-        val emptyState = viewModel.emptyState.get()!!
+        val emptyState = viewModel.emptyState.value!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_setup_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
@@ -368,7 +368,7 @@ class LoyaltyViewModelTest {
 
         // Then 2
         assertThat(viewModel.hasData.get()).isTrue()
-        assertThat(viewModel.emptyState.get()).isNull()
+        assertThat(viewModel.emptyState.value).isNull()
         verify(loyaltyRepository, once()).getLoyaltyInfos(eq(loyaltyIdentifier1), any(now()), any(), eq(false), any())
         verify(loyaltyRepository, once()).getLoyaltyInfos(eq(loyaltyIdentifier2), any(now()), any(), eq(false), any())
     }
@@ -529,7 +529,7 @@ class LoyaltyViewModelTest {
         viewModel.refreshData(force = false)
 
         // Then
-        val emptyState = viewModel.emptyState.get()!!
+        val emptyState = viewModel.emptyState.value!!
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         verify(accountService).fetchAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile

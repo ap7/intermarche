@@ -49,6 +49,7 @@ pipeline {
                     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
                     sh"""git submodule update --remote"""
                     dir("flutter"){
+                        sh """flutter upgrade"""
                         git(
                                 url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
                                 credentialsId: 'gitlab-red-auth',

@@ -170,7 +170,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract

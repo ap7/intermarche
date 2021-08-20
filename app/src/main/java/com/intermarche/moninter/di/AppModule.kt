@@ -35,7 +35,6 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -98,11 +97,10 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
-import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository

@@ -24,7 +24,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.BaseContextWrappingDelegate
@@ -45,7 +44,6 @@ import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
-import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.*
@@ -103,7 +101,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var highlightUtils: HighlightUtils
     @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
     @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
-    @Inject lateinit var pilotPdvUseCase: GetRemotePilotPdvUseCase
     @Inject lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 
 
@@ -455,7 +452,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             CrashlyticsExceptionReporter.reportNotFatalException(error, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
         }
         remoteOrderStatusConfigUseCase.execute()
-        pilotPdvUseCase.execute()
         WordingServiceImp.syncWording()
         baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
                 .map {

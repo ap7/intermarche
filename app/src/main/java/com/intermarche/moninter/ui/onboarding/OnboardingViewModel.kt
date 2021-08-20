@@ -51,7 +51,8 @@ class OnboardingViewModel : ViewModel() {
     private fun updateObservables() {
         val currentElement = getElementAtPos() as? OnBoardingFragmentViewHolder
         currentElement?.secondCta?.let { skipButton ->
-            if (isLastElement()) {
+            if (isLastElement()
+                && currentElement.firstCta?.deeplink.isNullOrBlank()) {
                 skipButtonVisibility.set(false)
             } else {
                 skipButtonVisibility.set(true)

@@ -3,11 +3,72 @@
     <entry>
         <key>onBoarding</key>
         <value>
-            {
-            "install": {
-            "pages": [
-            ]
-            },
+			{
+			"install": {
+			"pages": [
+			{
+				"id": "page 1",
+				"title": "Bienvenue chez Intermarché",
+				"image": "https://cdn.intermarche.com/faq/onBoardingMagasin.png",
+				"description": "Courses en magasin, Drive, Livraison à domicile... Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.",
+				"isDelayedDisplay": false,
+				"ga_key_ios": "screen_onboarding_welcome",
+				"ga_key_android": "onboarding_bienvenue",
+				"rank": 1,
+				"cta": {
+					"label": "Lire la suite"
+				},
+				"second_cta": {
+					"label": "Passer"
+				}
+			},
+			{
+				"id": "page 2",
+				"title": "Vos prospectus en ligne",
+				"image": "https://cdn.intermarche.com/faq/onBoardingprospectus.png",
+				"ga_key_ios": "screen_onboarding_prospectus",
+				"ga_key_android": "onboarding_prospectus",
+				"description": "Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.",
+				"isDelayedDisplay": false,
+				"rank": 2,
+				"cta": {
+					"label": "Lire la suite"
+				},
+				"second_cta": {
+					"label": "Passer"
+				}
+			},
+			{
+				"id": "page 3",
+				"title": "Votre fidélité connectée",
+				"ga_key_ios": "screen_onboarding_loyalty",
+				"ga_key_android": "onboarding_fid",
+				"image": "https://cdn.intermarche.com/faq/onBoardingfid.png",
+				"description": "Profitez d’offres personnalisées et cumulez  des avantages en euros à chaque achat. Vous verrez on y prend goût très vite.",
+				"isDelayedDisplay": false,
+				"rank": 3,
+				"cta": {
+					"label": "Lire la suite"
+				},
+				"second_cta": {
+					"label": "Passer"
+				}
+			},
+			{
+				"id": "page 4",
+				"ga_key_ios": "screen_onboarding_ecom",
+				"ga_key_android": "onboarding_smart_conso",
+				"title": "Vos courses simplifiées",
+				"image": "https://cdn.intermarche.com/faq/onBoardinglist.png",
+				"description": "Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.",
+				"isDelayedDisplay": false,
+				"rank": 4,
+				"cta": {
+					"label": "C’est parti !"
+				}
+			}
+			]
+			},
             "update": {
             "pages": []
             }

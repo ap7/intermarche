@@ -11,7 +11,22 @@
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
-        android:layout_width="match_parent" android:layout_height="match_parent">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/onboarding_image"
+            android:layout_width="@dimen/value_256dp"
+            android:layout_height="@dimen/value_256dp"
+            android:layout_above="@+id/onboarding_title"
+            imageUrl="@{model.imageUrl}"
+            android:layout_centerHorizontal="true"
+            app:layout_constraintBottom_toTopOf="@+id/onboarding_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/img_onboarding_step1"
+            android:contentDescription="@null"/>
 
         <TextView
             android:id="@+id/text_new"
@@ -29,20 +44,6 @@
             android:textSize="@dimen/value_13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/onboarding_image"
-            android:layout_width="@dimen/value_256dp"
-            android:layout_height="@dimen/value_256dp"
-            android:layout_above="@+id/onboarding_title"
-            imageUrl="@{model.imageUrl}"
-            android:layout_centerHorizontal="true"
-            app:layout_constraintBottom_toTopOf="@+id/onboarding_title"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/img_onboarding_step1"
-            android:contentDescription="@null"/>
 
         <TextView
             android:id="@+id/onboarding_title"

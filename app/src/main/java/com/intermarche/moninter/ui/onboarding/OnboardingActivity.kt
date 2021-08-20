@@ -11,7 +11,7 @@ import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.OnboardingActivityBinding
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates.PageTemplate
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.PageTemplate
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.PagerViewBaseActivity

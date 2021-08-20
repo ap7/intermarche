@@ -1,17 +1,14 @@
 package com.intermarche.moninter.domain.remoteconfig
 
-import android.os.Parcelable
 import io.reactivex.Single
-import kotlinx.parcelize.Parcelize
 
 interface RemotePilotPdvRepo {
-    fun getPilotPdvList(): Single<PilotPdv>
-}
+    fun getPilotPdvList(type: PilotPdvListType): Single<List<String>>
 
-@Parcelize
-data class PilotPdv(
-        val cacomPilotPdvList: List<String>,
-        val fullInvestiPilotPdvList: List<String>,
-        val bagManagementPilotPdvList: List<String>,
-        val bilanConsoPdvList: List<String>
-) : Parcelable
+    enum class PilotPdvListType {
+        PILOT_CACOM,
+        PILOT_STICKERS,
+        PILOT_BAG_MANAGEMENT,
+        PILOT_BILAN_CONSO
+    }
+}

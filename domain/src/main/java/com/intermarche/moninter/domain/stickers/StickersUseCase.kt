@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -23,13 +25,14 @@ private const val MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE = "fullinvesti_instructio
 private const val MOBILE_LANDING_KEY_MANUAL_PDV_NON_PILOTE = "fullinvesti_instructions_nopilote"
 
 class StickersUseCase(
-        private val pdvPilotRepo: RemotePilotPdvRepo,
-        private val onlinePreferences: OnlinePreferences,
-        private val mobileLandingRepository: MobileLandingRepository,
-        private val stickersOperationsRepository: StickersOperationsRepository,
-        private val loyaltyRepository: LoyaltyRepository,
-        private val remoteBannersRepository: RemoteBannersRepository
-        ) {
+    private val pdvPilotRepo: RemotePilotPdvRepo,
+    private val onlinePreferences: OnlinePreferences,
+    private val mobileLandingRepository: MobileLandingRepository,
+    private val stickersOperationsRepository: StickersOperationsRepository,
+    private val loyaltyRepository: LoyaltyRepository,
+    private val remoteBannersRepository: RemoteBannersRepository,
+    private val userLocalStoreRepository: UserLocalStoreRepository
+    ) {
 
     fun getManualContent(): Single<List<MobileLandingItem>> {
         return isPilotPdv().flatMap { isPilotPdv ->
@@ -100,13 +103,14 @@ class StickersUseCase(
     }
 
     fun isPilotPdv(): Single<Boolean> {
-        if (!FeatureFlippingConfig.isFullInvestiEnabled()) {
-            return Single.just(false)
-        }
-
-        return pdvPilotRepo.getPilotPdvList().map {
-            it.fullInvestiPilotPdvList.isEmpty()
-            || onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
+        return pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS).flatMap {
+            GetRemotePilotPdvUseCase.isPilotPdv(
+                pdvPilotRepo, userLocalStoreRepository,
+                RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS,
+                FeatureFlippingConfig.isFullInvestiEnabled(),
+                // No pilot FF for full investi, all pdv activated when list is empty.
+                !it.isEmpty()
+            )
         }
     }
 

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.remoteconfig.remoteonboardings
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates
 import org.threeten.bp.LocalDateTime
 
 data class OnboardingTemplatesJson(

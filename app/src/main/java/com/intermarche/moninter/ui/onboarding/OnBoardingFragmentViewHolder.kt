@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.onboarding
 
 import android.os.Parcelable
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize

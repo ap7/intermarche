@@ -11,7 +11,6 @@ import com.intermarche.moninter.data.network.account.newsletter.NetworkNewslette
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
-import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -94,8 +93,8 @@ import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
@@ -490,14 +489,16 @@ class DomainModule {
             mobileLandingRepository: MobileLandingRepository,
             stickersOperationsRepository: StickersOperationsRepository,
             loyaltyRepository: LoyaltyRepository,
-            remoteBannersRepository: RemoteBannersRepository
+            remoteBannersRepository: RemoteBannersRepository,
+            userLocalStoreRepository: UserLocalStoreRepository
     ) = StickersUseCase(
             pdvPiloteRepo,
             onlinePreferences,
             mobileLandingRepository,
             stickersOperationsRepository,
             loyaltyRepository,
-            remoteBannersRepository
+            remoteBannersRepository,
+            userLocalStoreRepository
     )
 
     @Provides
@@ -620,10 +621,10 @@ class DomainModule {
     fun provideRemoteOnboardingUseCase(
             remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
             userProfile: UserProfile,
-            bagManagementManager: BagManagementManager,
-            remotePilotPdvRepo: RemotePilotPdvRepo
+            remotePilotPdvRepo: RemotePilotPdvRepo,
+            userLocalStoreRepository: UserLocalStoreRepository
     ): GetRemoteOnboardingTemplatesUseCase {
-        return GetRemoteOnboardingTemplatesUseCase(remoteOnboardingTemplatesRepo, userProfile, bagManagementManager, remotePilotPdvRepo)
+        return GetRemoteOnboardingTemplatesUseCase(remoteOnboardingTemplatesRepo, userProfile, remotePilotPdvRepo, userLocalStoreRepository)
     }
 
     @Provides
@@ -631,11 +632,6 @@ class DomainModule {
     fun provideRemotePilotPdvUseCase(remotePilotPdvRepo: RemotePilotPdvRepo): GetRemotePilotPdvUseCase {
         return GetRemotePilotPdvUseCase(remotePilotPdvRepo)
     }
-
-    @Provides
-    @Singleton
-    fun provideBagManagementManager(userStoresManager: UserStoresManager): BagManagementManager =
-            BagManagementManager(userStoresManager)
 
     @Provides
     @Singleton

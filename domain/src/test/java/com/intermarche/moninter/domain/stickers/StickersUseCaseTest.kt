@@ -9,19 +9,21 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
-import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
@@ -41,6 +43,7 @@ class StickersUseCaseTest {
     @Mock lateinit var stickersOperationsRepository: StickersOperationsRepository
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
     @Mock lateinit var remoteBannersRepository: RemoteBannersRepository
+    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
     @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: StickersUseCase
@@ -50,7 +53,7 @@ class StickersUseCaseTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
 
-        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository)
+        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository, userLocalStoreRepository)
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
     }
 
@@ -60,13 +63,10 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("012345", "112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
-        given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        val store: Store = mock()
+        given(store.id).willReturn(storeId)
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -81,11 +81,7 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = emptyList<String>()
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -100,13 +96,11 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
-        given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+
+        val store: Store = mock()
+        given(store.id).willReturn(storeId)
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -124,13 +118,11 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
-        given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+
+        val store: Store = mock()
+        given(store.id).willReturn(storeId)
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
         given(mobileLandingRepository.getMobileLanding()).willReturn(Single.just(mapOf(
                 "fullinvesti_instructions_pilote" to piloteManualContent,
@@ -153,13 +145,11 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
-        given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+
+        val store: Store = mock()
+        given(store.id).willReturn(storeId)
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
         given(mobileLandingRepository.getMobileLanding()).willReturn(Single.just(mapOf(
                 "fullinvesti_instructions_pilote" to piloteManualContent,
@@ -321,11 +311,10 @@ class StickersUseCaseTest {
                         endDate = null
                 )))
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = emptyList(),
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+            .willReturn(Single.just(
+            emptyList()))
+
 
 
         // When
@@ -357,13 +346,12 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = pilotList,
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
-        given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+            .willReturn(Single.just(pilotList))
+
+        val store: Store = mock()
+        given(store.id).willReturn(storeId)
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
         // When
         val res = useCase.getOperationBanner().test()
@@ -380,11 +368,10 @@ class StickersUseCaseTest {
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-                cacomPilotPdvList = emptyList(),
-                fullInvestiPilotPdvList = emptyList(),
-                bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+            .willReturn(Single.just(
+            emptyList()))
+
 
 
         // When
@@ -428,11 +415,9 @@ class StickersUseCaseTest {
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
 
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
-            cacomPilotPdvList = emptyList(),
-            fullInvestiPilotPdvList = emptyList(),
-            bagManagementPilotPdvList = emptyList(),
-                bilanConsoPdvList = emptyList())))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+            .willReturn(Single.just(emptyList()))
+
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(

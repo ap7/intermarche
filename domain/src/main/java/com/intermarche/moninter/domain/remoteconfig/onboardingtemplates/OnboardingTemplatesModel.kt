@@ -1,15 +1,9 @@
-package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
+package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
 import android.os.Parcelable
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDateTime
-import org.threeten.bp.ZonedDateTime
-
-interface RemoteOnboardingTemplatesRepo {
-    fun fetchRemoteOnboardingTemplates(): Single<OnboardingTemplates>
-}
 
 @Parcelize
 data class OnboardingTemplates(
@@ -19,6 +13,7 @@ data class OnboardingTemplates(
 
     companion object {
         const val BAG_MANAGEMENT_TEMPLATE_ID = "consigne_sac"
+        const val STICKERS_TEMPLATE_ID = "op_vignette"
     }
 
     @Parcelize

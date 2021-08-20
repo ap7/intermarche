@@ -1,22 +1,25 @@
-package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
+package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates.Companion.BAG_MANAGEMENT_TEMPLATE_ID
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates.PageTemplate
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.BAG_MANAGEMENT_TEMPLATE_ID
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.STICKERS_TEMPLATE_ID
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.PageTemplate
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.internal.operators.observable.ObservableWindow
+import timber.log.Timber
 
 class GetRemoteOnboardingTemplatesUseCase(
-        private val remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
-        private val userProfile: UserProfile,
-        private val bagManagementManager: BagManagementManager,
-        private val remotePilotPdvRepo: RemotePilotPdvRepo
-) {
+    private val remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
+    private val userProfile: UserProfile,
+    private val remotePilotPdvRepo: RemotePilotPdvRepo,
+    private val userLocalStoreRepository: UserLocalStoreRepository
+    ) {
     private fun fetchOnboardingTemplates() = remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()
 
     fun getAppOnboarding(currentAppCodeVersion: String, currentAppVersion : String) : Single<OnBoardingResultType> {
@@ -64,11 +67,10 @@ class GetRemoteOnboardingTemplatesUseCase(
             updateTemplates.filter { !it.isDelayedDisplay }
 
         } else { emptyList() }
-
         return Single.just(updatePages)
             .flatMap(::filterOnboardingUpdateCustomConditions)
             .flatMap { pages ->
-                // If there is standard onboardingUpdate page, display them.
+                    // If there is standard onboardingUpdate page, display them.
                 if (pages.isNotEmpty()) {
                     Single.just(pages)
                 } else {
@@ -106,15 +108,24 @@ class GetRemoteOnboardingTemplatesUseCase(
 
     private fun checkOnboardingUpdateCustomConditions(updateTemplates: PageTemplate): Single<Boolean> {
         return when (updateTemplates.id) {
-            BAG_MANAGEMENT_TEMPLATE_ID ->  checkBagManagementConditions()
+            BAG_MANAGEMENT_TEMPLATE_ID -> checkBagManagementConditions()
+            STICKERS_TEMPLATE_ID -> checkStickersConditions()
             else -> Single.just(true)
         }
     }
 
     private fun checkBagManagementConditions(): Single<Boolean> {
-        return remotePilotPdvRepo.getPilotPdvList().flatMap {
-            bagManagementManager.isBagManagementActive(it)
-        }
+        return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
+            RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT,
+            FeatureFlippingConfig.isBagManagementEnabled(),
+            FeatureFlippingConfig.isBagManagementPilotEnabled())
+    }
+
+    private fun checkStickersConditions(): Single<Boolean> {
+        return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
+            RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS,
+            FeatureFlippingConfig.isFullInvestiEnabled(),
+            true)
     }
 
     sealed class OnBoardingResultType {

@@ -1,13 +1,17 @@
-package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
+package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bagmanagement.BagManagementManager
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
@@ -17,14 +21,15 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDateTime
 
 @RunWith(MockitoJUnitRunner::class)
 class GetRemoteOnboardingTemplatesUseCaseTest {
 
     @Mock lateinit var remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo
     @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var bagManagementManager: BagManagementManager
     @Mock lateinit var remotePilotPdvRepo: RemotePilotPdvRepo
+    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
     @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GetRemoteOnboardingTemplatesUseCase
@@ -37,8 +42,8 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         useCase = GetRemoteOnboardingTemplatesUseCase(
             remoteOnboardingTemplatesRepo,
             userProfile,
-            bagManagementManager,
-            remotePilotPdvRepo)
+            remotePilotPdvRepo,
+            userLocalStoreRepository)
 
     }
 
@@ -146,8 +151,12 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList()).willReturn(Single.just(mock()))
-        given(bagManagementManager.isBagManagementActive(any())).willReturn(Single.just(false))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        val store: Store = mock()
+        given(store.id).willReturn("12345")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementId()), any())).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementPilotId()), any())).willReturn(true)
 
         // When
         val res = useCase.getAppOnboarding("1234", "7.2.0").test()
@@ -159,7 +168,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
     }
 
     @Test
-    fun should_not_get_bagmanagement_onboarding_when_available() {
+    fun should_get_bagmanagement_onboarding_when_available() {
         // Given
         val page = Data.page1.copy(id = "consigne_sac")
         given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(Single.just(
@@ -168,16 +177,76 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList()).willReturn(Single.just(mock()))
-        given(bagManagementManager.isBagManagementActive(any())).willReturn(Single.just(true))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        val store: Store = mock()
+        given(store.id).willReturn("12345")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementId()), any())).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementPilotId()), any())).willReturn(true)
+        // When
+        val res = useCase.getAppOnboarding("1234", "7.2.0").test()
+
+        // Then
+        //res.assertValue(GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding(listOf(page)))
+        res.assertValue {
+            it is GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
+            && it.templatesList == listOf(page)
+        }
+    }
+
+    @Test
+    fun should_not_get_stickers_onboarding_when_not_available() {
+        // Given
+        val page = Data.page1.copy(id = "op_vignette", isDelayedDisplay = true,
+            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00")))
+
+        given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(Single.just(
+            Data.buildOnboardingTemplates(updatePages = listOf(page
+            ))))
+        given(userProfile.shouldShowOnboarding()).willReturn(false)
+        given(userProfile.getShownOnboardings()).willReturn(emptySet())
+
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        val store: Store = mock()
+        given(store.id).willReturn("12345")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+
+        // When
+        val res = useCase.getAppOnboarding("1234", "7.2.0").test()
+
+        // Then
+        res.assertValue(GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow)
+        res.assertValue {
+            it is GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
+        }
+    }
+
+    @Test
+    fun should_get_Stickers_onboarding_when_available() {
+        // Given
+        val page = Data.page1.copy(id = "op_vignette", isDelayedDisplay = true,
+            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00")))
+        given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(Single.just(
+            Data.buildOnboardingTemplates(updatePages = listOf(page
+            ))))
+        given(userProfile.shouldShowOnboarding()).willReturn(false)
+        given(userProfile.getShownOnboardings()).willReturn(emptySet())
+
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        val store: Store = mock()
+        given(store.id).willReturn("12345")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
+
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
         // When
         val res = useCase.getAppOnboarding("1234", "7.2.0").test()
 
         // Then
         res.assertValue {
             it is GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
-            && it.templatesList == listOf(page)
+                    && it.templatesList == listOf(page)
         }
     }
 }

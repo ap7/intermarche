@@ -1,9 +1,6 @@
-package com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates
+package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
-import com.intermarche.moninter.domain.BuildConfig
 import org.threeten.bp.LocalDateTime
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
 
 object Data {
 

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.data.network.remoteconfig
 
 import com.intermarche.moninter.data.network.remoteconfig.remoteonboardings.OnboardingTemplatesJson
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.OnboardingTemplates
-import com.intermarche.moninter.domain.remoteconfig.OnboardingTemplates.RemoteOnboardingTemplatesRepo
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.REMOTE_ONBOARDING_TEMPLATES_KEY

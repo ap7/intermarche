@@ -151,9 +151,9 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
-        given(store.id).willReturn("12345")
+        given(store.id).willReturn("01234")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementId()), any())).willReturn(true)
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getBagManagementPilotId()), any())).willReturn(true)
@@ -177,7 +177,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("12345")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -207,9 +207,9 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
-        given(store.id).willReturn("12345")
+        given(store.id).willReturn("01234")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
 
@@ -234,7 +234,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvList.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("12345")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)

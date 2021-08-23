@@ -48,7 +48,7 @@ class LoyaltyHomeViewModel() {
                 getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid)
             }
             else -> {
-                getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid, remainingVisit)
+                getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid, remainingVisit.toString())
             }
         }
 

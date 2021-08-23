@@ -406,18 +406,18 @@
 
     <string name="home_loyalty_desc_remaining_one_visit"><![CDATA[à partir de <font color="#1f9849"><b>la prochaine visite</b></font>, bénéficiez des 10\%]]></string>
     <string name="home_loyalty_desc_bravo_optim_fid"><![CDATA[
-      Bravo ! <font color="#1f9849"><b>Vous bénéficiez jusqu\'à la fin du mois de 10 \%</font></b> sur les fruits et légumes en magasin ou en ligne.
+      Bravo ! <font color="#1f9849"><b>Vous bénéficiez jusqu\'à la fin du mois de 10 &#37;</font></b> sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
 	<string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
       Bravo ! Vous bénéficiez jusqu\'à la fin du mois de 10 \% sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
     <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
     <string name="home_loyalty_desc_remaining_one_visit_optim_fid"><![CDATA[
-    Bénéficiez de <font color="#1f9849"><b>10 \% sur les fruits et légumes dès la prochaine commande en ligne</font></b> ou après 1 visite en magasin]]></string>
+    Bénéficiez de <font color="#1f9849"><b>10 &#37; sur les fruits et légumes dès la prochaine commande en ligne</font></b> ou après 1 visite en magasin]]></string>
 	<string name="home_loyalty_desc_remaining_one_visit_optim_fid_compose">Bénéficiez de 10 \% sur les fruits et légumes dès la prochaine commande en ligne ou après 1 visite en magasin</string>
 
     <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid"><![CDATA[
-    <font color="#1f9849"><b>Encore %s visites en magasin</b></font> pour bénéficier de 10 %% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.
+    <font color="#1f9849"><b>Encore %s visites en magasin</b></font> pour bénéficier de 10 &#37; sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.
     ]]></string>
 	<string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Encore %s visites en magasin pour bénéficier de 10 %% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
     <string name="home_loyalty_title_bravo">Bravo !</string>

@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.product.universes.view
 
-import android.content.Context
-import android.graphics.drawable.Drawable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -37,6 +35,7 @@ val ProductCategory.localImageResId: Int
         10962 -> R.drawable.l_jouets_sports_et_loisirs
         11184 -> R.drawable.l_rentree_des_classes_et_culture
         11283 -> R.drawable.l_mode_accessoires_et_bagagerie
+        10022 -> R.drawable.l_vrac
         else -> R.drawable.rectangle_with_light_grey_radius
     }
 
@@ -64,6 +63,7 @@ val ProductCategory.localGridImageResId: Int
         10962 -> R.drawable.univers_ic_nes_app_22
         11184 -> R.drawable.univers_ic_nes_app_23
         11283 -> R.drawable.univers_ic_nes_app_24
+        10022 -> R.drawable.univers_ic_nes_app_3
         else -> R.drawable.rectangle_with_light_grey_radius
     }
 

@@ -48,7 +48,7 @@ class ItmConnectTokenProvider(
         const val NETWORK_ERROR_CODE = 3
     }
 
-    private fun signOut(traceId: String?, e: Exception? = null) {
+    override fun signOut() {
         numberOfFail = 0
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
@@ -57,7 +57,7 @@ class ItmConnectTokenProvider(
     @Synchronized
     private fun refreshTokenIfNeeded(traceId: String?, rcId: String?) {
         if (numberOfFail >= numberRetryFail) {
-            signOut(traceId)
+            signOut()
             return
         }
         if (authStateManager.currentState.needsTokenRefresh || isTokenExpired()) {
@@ -75,7 +75,7 @@ class ItmConnectTokenProvider(
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
                                 reporter.reportError("Session expirée rcId : $rcId traceId : TODO")
-                                signOut(traceId)
+                                signOut()
                                 return@performActionWithFreshTokens
                             } else {
                                 refreshTokenIfNeeded(traceId, rcId)

@@ -17,11 +17,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
     }
 
     override fun reportError(error: String) {
-        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
-            Timber.w(error)
-        } else {
-            FirebaseCrashlytics.getInstance().log(error)
-        }
+        reportNotFatalException(Throwable(error),errorTag = "")
     }
 
     override fun reportException(throwable: Throwable) {

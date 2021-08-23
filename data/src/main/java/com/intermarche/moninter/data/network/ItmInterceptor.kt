@@ -52,7 +52,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        if (!tokenProvider.isUserConnected()) {
+        if (!tokenProvider.isUserConnected() || baseRequest.url().toString().contains("weborama")) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
@@ -63,6 +63,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             if (firstToken == null) {
                 reporter.reportError("Token is null\nrcId:${onlinePreferences.getAuthProfile()?.accountId}\napi:${chain.request().url()}")
                 Timber.e("Fake Response")
+                tokenProvider.signOut()
                 return Response.Builder()
                         .addHeader("content-type", "text")
                         .body(ResponseBody.create(MediaType.parse("text"), "test"))
@@ -139,6 +140,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         val numberRetryFail = 2
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
+        abstract fun signOut()
         abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null, rcId: String? = null)
         abstract fun getAccessToken(): String?
         abstract fun isUserConnected(): Boolean

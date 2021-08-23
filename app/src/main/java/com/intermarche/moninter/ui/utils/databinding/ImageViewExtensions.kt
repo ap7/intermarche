@@ -50,6 +50,8 @@ fun loadImage(imageView: ImageView, url: String?, placeholder: Drawable?, onErro
 
     if (!url.isNullOrBlank()) {
         imageView.loadUrl(url, *options.toTypedArray())
+    } else if (!options.isNullOrEmpty()) {
+        imageView.loadUrl(null, *options.toTypedArray())
     }
 }
 

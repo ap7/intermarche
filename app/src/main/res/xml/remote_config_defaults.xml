@@ -91,15 +91,6 @@
 			"textAlignment": "center",
 			"fontSize": 12
 			}
-			],
-			"rayons": [
-			{
-			"id": "PROMO",
-			"textColor": "000000",
-			"isBold": false,
-			"textAlignment": "center",
-			"fontSize": 16
-			}
 			]
 			}
 		</value>

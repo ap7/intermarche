@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.R.attr.bitmap
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -18,38 +17,31 @@ import android.text.method.LinkMovementMethod
 import android.text.style.ImageSpan
 import android.text.style.URLSpan
 import android.util.TypedValue
-import android.view.KeyEvent
 import android.view.MotionEvent
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.TextView.OnEditorActionListener
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
-import com.google.android.material.internal.ViewUtils.dpToPx
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.setTextUrlSpan
-import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.dpToPx
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.getStringResourceId
-import com.intermarche.moninter.utils.toList
 import timber.log.Timber
 import java.util.Locale
 
@@ -236,13 +228,22 @@ fun setHtmlSpannedText(textView: TextView, htmlSpannedText: String) {
     textView.wording = htmlSpannedText.toHtmlSpanned()
 }
 
-@BindingAdapter("textAlignment")
-fun setTextAlignment(textView: TextView, textAlignment: String?) {
+@BindingAdapter("textAlignment", "defaultTextAlignment", requireAll = false)
+fun setTextAlignment(textView: TextView, textAlignment: String?, defaultTextAlignment: String?) {
+    textAlignment?.let {
+        getTextAlignment(textView, it)
+    } ?: defaultTextAlignment?.let {
+        getTextAlignment(textView, it)
+    } ?: run {
+        textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
+    }
+}
+
+private fun getTextAlignment(textView: TextView, textAlignment: String) {
     when (textAlignment) {
         "center" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
         "start" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_START
         "end" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_END
-        else -> textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
     }
 }
 

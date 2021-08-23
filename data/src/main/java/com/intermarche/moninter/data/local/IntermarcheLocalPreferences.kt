@@ -26,6 +26,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
         private const val GAS_PRICES_ORDER = "gas_prices_order"
         private const val ITM_CACHE_KEY = "ITM_CACHE_KEY"
+        private const val USER_SHELVES_DISPLAY_CHOICE = "USER_SHELVES_DISPLAY_CHOICE"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -252,6 +253,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             HomeCustomisation.items.forEach {
                 preferencesStorage.remove(it.keyLocal.name)
             }
+        }
+    }
+
+    override fun isGridDisplayChosen(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.getBoolean(USER_SHELVES_DISPLAY_CHOICE, true)
+        }
+    }
+
+    override fun setShelvesDisplayChoice(isGrid: Boolean) {
+        synchronized(this) {
+            preferencesStorage.save(USER_SHELVES_DISPLAY_CHOICE, isGrid)
         }
     }
 }

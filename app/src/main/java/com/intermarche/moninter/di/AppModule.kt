@@ -463,8 +463,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideUniversesViewModelFactory(usecase: GetUniversesUseCase,
-                                         getDynamicUiUseCase: GetDynamicUiUseCase): ProductUniversesViewModelFactory {
-        return ProductUniversesViewModelFactory(usecase, getDynamicUiUseCase)
+                                         getDynamicUiUseCase: GetDynamicUiUseCase,
+                                         storesManager: UserStoresManager,
+                                         localPreferences: LocalPreferences): ProductUniversesViewModelFactory {
+        return ProductUniversesViewModelFactory(usecase, getDynamicUiUseCase, storesManager, localPreferences)
     }
 
     @Provides

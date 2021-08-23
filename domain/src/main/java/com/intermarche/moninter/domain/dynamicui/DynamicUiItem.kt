@@ -8,7 +8,8 @@ data class DynamicUiItem (
         val textAlignment : String,
         val fontSize : Int,
         val textPosition: Position?,
-        val backgroundImage: String?
+        val backgroundImage: String?,
+        val gridImage: String?
 ) {
     enum class Position { TOP, BOTTOM, CENTER }
 }

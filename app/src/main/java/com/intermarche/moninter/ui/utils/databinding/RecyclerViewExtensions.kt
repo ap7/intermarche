@@ -32,6 +32,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
+import com.intermarche.moninter.ui.utils.databinding.LayoutManagerTypes.GridLayoutManagerType
+import com.intermarche.moninter.ui.utils.databinding.LayoutManagerTypes.LinearLayoutManagerType
 import com.intermarche.moninter.utils.convertDpToPixel
 import timber.log.Timber
 
@@ -55,8 +57,8 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
 }
 
 
-@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager",
-  "onItemClick", "itemsAnimationRes", requireAll = false)
+@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager",
+  "onItemClick", "itemsAnimationRes", "layoutManagerType", requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -68,13 +70,22 @@ fun autobind(recycler: RecyclerView,
              adaptPagingUpdate: Boolean?,
              forceLayoutManager: Boolean? = false,
              onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null,
-             itemsAnimationRes: Int? = null) {
+             itemsAnimationRes: Int? = null,
+             layoutManagerType : LayoutManagerTypes? = null) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
-    if (!sameLayoutManger(new = layoutManager,old = recycler.layoutManager)||forceLayoutManager==true){
-        recycler.layoutManager = layoutManager?:LinearLayoutManager(recycler.context, VERTICAL, false)
+
+    layoutManagerType?.let {
+        recycler.layoutManager = when (it) {
+            is GridLayoutManagerType -> GridLayoutManager(recycler.context, it.spanCount)
+            is LinearLayoutManagerType -> LinearLayoutManager(recycler.context, it.orientaion, false)
+        }
+    } ?: run {
+        if (!sameLayoutManger(new = layoutManager,old = recycler.layoutManager)||forceLayoutManager==true){
+            recycler.layoutManager = layoutManager?:LinearLayoutManager(recycler.context, VERTICAL, false)
+        }
     }
 
     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
@@ -92,6 +103,11 @@ fun autobind(recycler: RecyclerView,
             lastPositionChangedEvent = lastPositionChangedEvent,
             lastPositionReached = lastPositionReachedEvent
     )
+}
+
+sealed class LayoutManagerTypes {
+    class GridLayoutManagerType(val spanCount : Int) : LayoutManagerTypes()
+    class LinearLayoutManagerType(val orientaion: Int) : LayoutManagerTypes()
 }
 
 @BindingAdapter("verticalSpaceDp", "horizontalSpaceDp", requireAll = false)

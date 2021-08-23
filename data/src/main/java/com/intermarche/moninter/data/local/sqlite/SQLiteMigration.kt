@@ -34,5 +34,6 @@ fun provideSQLiteMigrations(): Array<SQLiteMigration> {
             ItmMigration_15_16(),
             ItmMigration_16_17(),
             ItmMigration_17_18(),
-            ItmMigration_18_19())
+            ItmMigration_18_19(),
+            ItmMigration_19_20())
 }

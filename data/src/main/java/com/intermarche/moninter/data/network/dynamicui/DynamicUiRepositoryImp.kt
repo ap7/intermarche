@@ -42,7 +42,8 @@ class DynamicUiRepositoryImp(val remoteConfigContract: RemoteConfigContract) : D
                                 "center" -> CENTER
                                 else -> null
                             },
-                            backgroundImage = it.backgroundImage
+                            backgroundImage = it.backgroundImage,
+                            gridImage = it.gridImage
                     )
                 }
 

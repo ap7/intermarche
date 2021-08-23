@@ -23,8 +23,8 @@ class Data {
     }
 
     class Db {
-        val category1 = ProductCategoryEntity(1, "name1", "url1", 0, true, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false)
-        val category2 = ProductCategoryEntity(2, "name2", "url2", 2, false, 1, 1, imageHomeUrl = null, isPresentAlcoholProduct = false)
-        val category3 = ProductCategoryEntity(3, "name", "url3", 0, false, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false)
+        val category1 = ProductCategoryEntity(1, "name1", "url1", 0, true, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false, imageGridUrl = null)
+        val category2 = ProductCategoryEntity(2, "name2", "url2", 2, false, 1, 1, imageHomeUrl = null, isPresentAlcoholProduct = false, imageGridUrl = null)
+        val category3 = ProductCategoryEntity(3, "name", "url3", 0, false, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false, imageGridUrl = null)
     }
 }

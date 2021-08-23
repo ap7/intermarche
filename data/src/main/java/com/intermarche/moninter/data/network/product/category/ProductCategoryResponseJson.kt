@@ -22,5 +22,8 @@ enum class ProductCategoryImageFormat {
     LANDSCAPE,
 
     @SerializedName("Portrait")
-    PORTRAIT
+    PORTRAIT,
+
+    @SerializedName("Carré")
+    GRID
 }

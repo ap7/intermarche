@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.home.view
 
-import android.graphics.Color
-import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -11,7 +9,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.view.categoryIdToSmallImageRes
 
 

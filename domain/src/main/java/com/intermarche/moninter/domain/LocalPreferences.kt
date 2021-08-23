@@ -50,4 +50,8 @@ interface LocalPreferences {
     //ITM cache
     fun useItmCache() : Boolean
     fun setUseItmCache(useCache : Boolean)
+
+    //shelves display choice
+    fun isGridDisplayChosen() : Boolean
+    fun setShelvesDisplayChoice(isGrid: Boolean)
 }

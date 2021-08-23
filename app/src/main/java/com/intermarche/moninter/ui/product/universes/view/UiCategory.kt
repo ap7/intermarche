@@ -15,23 +15,57 @@ data class UiCategory(val category: ProductCategory) : MixedDelegate.Item {
 
 val ProductCategory.localImageResId: Int
     get() = when (id) {
-        3516 -> R.drawable.bg_rayon_tout_le_bio
-        288 -> R.drawable.bg_rayon_bebe
-        2212 -> R.drawable.bg_rayon_produits_laitiers
-        2214 -> R.drawable.bg_rayon_fruits_legumes
-        2217 -> R.drawable.bg_rayon_marchefrais
-        262 -> R.drawable.bg_rayon_surgeles
-        2213 -> R.drawable.bg_rayon_epicerie_sale
-        2874 -> R.drawable.bg_rayon_epicerie_sucree
-        159 -> R.drawable.bg_rayon_boissons
-        486 -> R.drawable.bg_rayon_animaux
-        2875 -> R.drawable.bg_rayon_beaute
-        2215 -> R.drawable.bg_rayon_entretien
-        637 -> R.drawable.bg_rayon_maison
-        7748 -> R.drawable.bg_rayon_high_teck
-        else -> R.drawable.bg_empty
+        3516 -> R.drawable.l_bio
+        288 -> R.drawable.l_bebe
+        2212 -> R.drawable.l_produits_laitiers_oeufs_vegetal
+        2214 -> R.drawable.l_fruits_et_legumes
+        262 -> R.drawable.l_surgeles_ete
+        2213 -> R.drawable.l_epicerie_salee
+        2874 -> R.drawable.l_epicerie_sucree
+        159 -> R.drawable.l_boissons
+        486 -> R.drawable.l_animaux
+        2875 -> R.drawable.l_hygiene_et_beaute
+        2215 -> R.drawable.l_entretien_et_nettoyage
+        10060 -> R.drawable.l_saison_du_barbecue
+        9255 -> R.drawable.l_viandes_et_poissons
+        9426 -> R.drawable.l_charcuterie_et_traiteur
+        9546 -> R.drawable.l_pains_et_patisseries
+        10344 -> R.drawable.l_maison
+        10560 -> R.drawable.l_jardin_bricolage_et_auto
+        10756 -> R.drawable.l_electromenager
+        10891 -> R.drawable.l_high_tech
+        10962 -> R.drawable.l_jouets_sports_et_loisirs
+        11184 -> R.drawable.l_rentree_des_classes_et_culture
+        11283 -> R.drawable.l_mode_accessoires_et_bagagerie
+        else -> R.drawable.rectangle_with_light_grey_radius
     }
 
+val ProductCategory.localGridImageResId: Int
+    get() = when (id) {
+        3516 -> R.drawable.univers_ic_nes_app_2
+        288 -> R.drawable.univers_ic_nes_app_14
+        2212 -> R.drawable.univers_ic_nes_app_9
+        2214 -> R.drawable.univers_ic_nes_app_4
+        262 -> R.drawable.univers_ic_nes_app_10
+        2213 -> R.drawable.univers_ic_nes_app_11
+        2874 -> R.drawable.univers_ic_nes_app_12
+        159 -> R.drawable.univers_ic_nes_app_13
+        486 -> R.drawable.univers_ic_nes_app_15
+        2875 -> R.drawable.univers_ic_nes_app_16
+        2215 -> R.drawable.univers_ic_nes_app_17
+        10060 -> R.drawable.univers_ic_nes_app_5
+        9255 -> R.drawable.univers_ic_nes_app_6
+        9426 -> R.drawable.univers_ic_nes_app_7
+        9546 -> R.drawable.univers_ic_nes_app_8
+        10344 -> R.drawable.univers_ic_nes_app_18
+        10560 -> R.drawable.univers_ic_nes_app_19
+        10756 -> R.drawable.univers_ic_nes_app_20
+        10891 -> R.drawable.univers_ic_nes_app_21
+        10962 -> R.drawable.univers_ic_nes_app_22
+        11184 -> R.drawable.univers_ic_nes_app_23
+        11283 -> R.drawable.univers_ic_nes_app_24
+        else -> R.drawable.rectangle_with_light_grey_radius
+    }
 
 fun categoryIdToSmallImageRes(idCategory: Int): Int? {
     return when (idCategory) {

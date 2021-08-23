@@ -98,8 +98,8 @@ import java.util.Calendar
                     textAlignment = "left",
                     fontSize = 18,
                     textPosition = null,
-                    backgroundImage = "BIO.jpg"
-                ))))
+                    backgroundImage = "BIO.jpg",
+                    gridImage = null))))
 
         // When
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)

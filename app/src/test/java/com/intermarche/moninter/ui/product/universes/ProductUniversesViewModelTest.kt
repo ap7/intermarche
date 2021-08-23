@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.store.shop.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.given
@@ -40,6 +41,7 @@ class ProductUniversesViewModelTest {
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var dynamicUiUseCase: GetDynamicUiUseCase
+    private lateinit var storesManager: UserStoresManager
 
     @Before
     fun before() {
@@ -49,7 +51,9 @@ class ProductUniversesViewModelTest {
         storeData = storeData()
         useCase = mock()
         dynamicUiUseCase= mock()
-        viewModel = ProductUniversesViewModel(useCase,dynamicUiUseCase)
+        storesManager = mock()
+        given(storesManager.getStoreOrError(any())).willReturn(Single.just(store))
+        viewModel = ProductUniversesViewModel(useCase,dynamicUiUseCase, storesManager, mock())
     }
 
     @Test

@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.getReportType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.fromTimestampToDayMonthYear
@@ -60,9 +61,11 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         this.currentReports?.let { safeReport ->
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
-            safeReport.updatedDate?.let {
-                updatedTextVisible.set(!safeReport.isUpToDate)
-                updatedTextValue.set(it.fromTimestampToDayMonthYear())
+            if (FeatureFlippingConfig.isBilanConsoDetailsUpdateEnabled()) {
+                safeReport.updatedDate?.let {
+                    updatedTextVisible.set(!safeReport.isUpToDate)
+                    updatedTextValue.set(it.fromTimestampToDayMonthYear())
+                }
             }
             if (currentTab == ReportsNavigationTabs.SCORE) {
                 disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->

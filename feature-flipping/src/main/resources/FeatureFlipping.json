@@ -217,6 +217,11 @@
       "isEnabled": true
     },
     {
+      "id": "bilan_conso_details_update",
+      "name": "Bilan Conso - Date dernière MàJ",
+      "isEnabled": false
+    },
+    {
       "id": "tech_poc_emerch",
       "name": "POC E-merch",
       "isEnabled": false

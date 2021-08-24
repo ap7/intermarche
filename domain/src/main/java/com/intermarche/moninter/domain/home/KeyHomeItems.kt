@@ -21,10 +21,10 @@ object HomeCustomisation {
     fun firstSate() {
         items.clear()
         items.add(HomeCustomisationItem(isEnabled = true, keyLocal = COMMANDES))
+        items.add(HomeCustomisationItem(isEnabled = true, keyLocal = LOYALTY))
         if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
             items.add(HomeCustomisationItem(isEnabled = true, keyLocal = GAS_PRICES))
         }
-        items.add(HomeCustomisationItem(isEnabled = true, keyLocal = LOYALTY))
         items.add(HomeCustomisationItem(true, PROSPECTUS))
         items.add(HomeCustomisationItem(true, RAYONS))
         items.add(HomeCustomisationItem(true, GALLERIES))

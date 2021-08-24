@@ -1392,7 +1392,7 @@
     <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
 
     <string name="delete_local_cart_before_auth_dialog_title">Attention !</string>
-    <string name="delete_local_cart_before_auth_dialog_msg">Un panier existant est déjà associé à ce compte. Souhaitez-vous le fusionner ? (si non, seul ce dernier sera conservé)</string>
+    <string name="delete_local_cart_before_auth_dialog_msg">Si un panier est déjà associé à votre compte, il sera fusionné avec vos derniers ajouts. Souhaitez-vous fusionner vos paniers ? Si non, vos ajouts hors connexion ne seront pas conservés.</string>
 
 
     <!-- Onboarding -->

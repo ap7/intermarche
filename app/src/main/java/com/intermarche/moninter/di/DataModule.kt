@@ -130,8 +130,6 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
-import com.intermarche.moninter.domain.auth.AuthRepository
-import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
@@ -170,12 +168,8 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
+import com.intermarche.moninter.domain.remoteconfig.*
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
-import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
-import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
-import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
-import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
@@ -207,7 +201,6 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.tools.auth.AuthRepositoryImpl
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -927,23 +920,6 @@ class DataModule {
     @Singleton
     fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract): RemoteOrderStatusRepository {
         return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
-    }
-
-    @Provides
-    @Singleton
-    fun provideAuthServiceConfigurationCache(gson: Gson, diskLruCache: DiskLruCache): Cache<AuthServiceConfiguration> {
-        return LRUPersistentCache(gson, AuthServiceConfiguration::class.java, diskLruCache, TTL.expiringTomorrow())
-    }
-
-    @Provides
-    @Singleton
-    fun provideAuthRepository(
-            urlEnvConfig: UrlEnvConfig,
-            cache: Cache<AuthServiceConfiguration>
-    ): AuthRepository {
-        return AuthRepositoryImpl(
-                urlEnvConfig.itmConnectDiscoveryUrl,
-                cache)
     }
 
     @Singleton

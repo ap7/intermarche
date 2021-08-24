@@ -11,7 +11,7 @@ import com.batch.android.Batch.Messaging
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository

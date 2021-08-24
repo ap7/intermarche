@@ -60,7 +60,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase

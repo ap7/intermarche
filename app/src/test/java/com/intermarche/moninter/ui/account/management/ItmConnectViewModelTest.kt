@@ -6,7 +6,7 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.auth.AuthStateManager

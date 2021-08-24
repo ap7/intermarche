@@ -38,9 +38,8 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
-import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.auth.AuthStateRepository
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -125,6 +124,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
@@ -601,19 +601,15 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideManageAuthUseCase(
-            authRepository: AuthRepository,
             authStateManager: AuthStateManager,
             syncAccountService: SyncAccountService,
             cartSyncer: ShoppingCartSyncer,
-            localPreferences: LocalPreferences
-    ): ManageAuthUseCase {
+            urlEnvConfig: UrlEnvConfig): ManageAuthUseCase {
         return ManageAuthUseCase(
-                authRepository,
                 authStateManager,
                 syncAccountService,
-                cartSyncer,
-                localPreferences
-        )
+                urlEnvConfig.itmConnectDiscoveryUrl,
+                cartSyncer)
     }
 
     @Provides

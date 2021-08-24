@@ -5,23 +5,15 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import net.openid.appauth.AuthorizationException
-import net.openid.appauth.AuthorizationRequest
-import net.openid.appauth.AuthorizationResponse
-import net.openid.appauth.AuthorizationService
-import net.openid.appauth.AuthorizationServiceConfiguration
-import net.openid.appauth.ResponseTypeValues
+import net.openid.appauth.*
 
 class ItmConnectViewModel(
         private val manageAuthUseCase: ManageAuthUseCase,
@@ -82,9 +74,9 @@ class ItmConnectViewModel(
     // Private
     //================================================
 
-    private fun getItmConnectIntent(authServiceConfig: AuthServiceConfiguration): Intent {
+    private fun getItmConnectIntent(authServiceConfig: AuthorizationServiceConfiguration): Intent {
         val authRequestBuilder = AuthorizationRequest.Builder(
-                AuthorizationServiceConfiguration.fromJson(authServiceConfig.jsonValue),
+                authServiceConfig,
                 ManageAuthUseCase.AUTH_CLIENT_ID,
                 ResponseTypeValues.CODE,
                 Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)

@@ -25,11 +25,11 @@ class ManageAuthUseCaseTest {
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
     @Mock lateinit var localPreferences: LocalPreferences
 
-    lateinit var useCase: ManageAuthUseCase
+    lateinit var useCase: com.intermarche.moninter.tools.auth.ManageAuthUseCase
 
     @Before
     fun setup() {
-        useCase = ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, localPreferences)
+        useCase = com.intermarche.moninter.tools.auth.ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, localPreferences)
     }
 
     @Test

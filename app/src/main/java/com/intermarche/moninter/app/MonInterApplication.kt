@@ -8,8 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Resources
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
@@ -51,7 +49,7 @@ import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
-import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
@@ -356,11 +354,6 @@ class MonInterApplication : BuildTypeApplication() {
 
         init {
             injector.appComponent().inject(this)
-            manageAuthUseCase.updateAuthConfig().subscribe({
-                Timber.d("updateAuthConfig finshed")
-            }, {
-                Timber.e(it.toString())
-            })
 
             startAppWorkers.apply {
                 add(productCategoryRefreshStrategy)

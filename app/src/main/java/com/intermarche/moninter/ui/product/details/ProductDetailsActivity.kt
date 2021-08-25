@@ -251,14 +251,16 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
     enum class NavigationTabs(private val titleId: Int, private val viewId: Int,
                               var titleTab: String = "", var viewAnchor: View? = null,
                               var shouldBeDisplayed: Boolean = false) {
-        INFOS(R.string.product_details_section_infos, R.id.section_infos),
-        NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
-        ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),
-        LABELS(R.string.product_details_section_labels, R.id.section_qualifs),
-        INDEXES(R.string.product_details_section_indexes, R.id.section_qualifs);
+        SELLER(string.about_seller_title, R.id.about_seller_title),
+        INFOS(string.product_details_section_infos, R.id.section_infos),
+        NUTRITION(string.product_details_section_nutrition, R.id.section_nutritions),
+        ALTERNATE(string.product_details_section_alternate, R.id.section_alternatives),
+        LABELS(string.product_details_section_labels, R.id.section_qualifs),
+        INDEXES(string.product_details_section_indexes, R.id.section_qualifs),
+        OFFERS(string.similar_offer_title_one, R.id.similar_offer_title);
 
         fun fetchValues(view: View) {
-            titleTab = view.context.getString(titleId)
+            titleTab = if (titleTab.isBlank()) view.context.getString(titleId) else titleTab
             viewAnchor = view.findViewById(viewId)
         }
     }

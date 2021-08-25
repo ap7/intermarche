@@ -798,6 +798,11 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed = productAlternativesSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == true
             ProductDetailsActivity.NavigationTabs.INDEXES -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false
+            ProductDetailsActivity.NavigationTabs.SELLER -> tab.shouldBeDisplayed = hasMarketPlaceSeller
+            ProductDetailsActivity.NavigationTabs.OFFERS -> {
+                tab.shouldBeDisplayed = hasSimilarOffer.get()
+                tab.titleTab = similarOfferCountTitle.get()
+            }
         }
         return tab
     }

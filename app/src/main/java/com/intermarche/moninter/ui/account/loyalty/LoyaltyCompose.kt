@@ -11,6 +11,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -119,6 +120,7 @@ fun LoyaltyInfo(viewModel: LoyaltyInfoViewModel, onClickDiscount: () -> Unit, on
         Image(painter = painterResource(id = R.drawable.bg_low_budget_loyalty), modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(4.dp))
+                .aspectRatio(1.9F)
                 .clickable {
                     onLowBudgetClicked()
                 }, contentDescription = "", contentScale = ContentScale.Crop)
@@ -131,7 +133,7 @@ fun LoyaltyInfo(viewModel: LoyaltyInfoViewModel, onClickDiscount: () -> Unit, on
 fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
     Card(shape = RoundedCornerShape(4.dp), modifier = Modifier
             .fillMaxWidth(), elevation = 0.dp, onClick = onClick) {
-        ConstraintLayout {
+         ConstraintLayout {
             val (row, image) = createRefs()
             Image(painter = painterResource(id = R.drawable.bg_craft_texture), contentDescription = "", modifier = Modifier.constrainAs(image) {
                 top.linkTo(row.top)
@@ -168,7 +170,7 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
             buildAnnotatedString {
                 append(text)
                 addStyle(
-                        SpanStyle(color = color, fontFamily = boldOpen), start = 8, end = 55
+                        SpanStyle(color = color, fontFamily = boldOpen), start = 8, end = 54
                 )
             }
         }
@@ -176,7 +178,7 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
             val text = MonInterApplication.getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid_compose)
             buildAnnotatedString {
                 append(text)
-                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 14, end = 79)
+                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 14, end = 78)
             }
 
         }

@@ -288,7 +288,7 @@
       "isEnabled": false
     },
     {
-      "id": "show_recap_packages",
+      "id": " show_recap_packages",
       "name": "récap-colis visible",
       "isEnabled": false
     }

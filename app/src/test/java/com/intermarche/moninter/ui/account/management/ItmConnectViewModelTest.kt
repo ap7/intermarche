@@ -5,11 +5,10 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
 import com.intermarche.moninter.utils.any
@@ -20,6 +19,7 @@ import io.reactivex.Single
 import net.openid.appauth.AuthorizationResponse.EXTRA_RESPONSE
 import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationService.TokenResponseCallback
+import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.TokenResponse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -71,7 +71,7 @@ class ItmConnectViewModelTest {
     @Test
     fun should_fetch_config_and_build_intent_when_start_dance() {
         // Given
-        val config = AuthServiceConfiguration(null, authServiceConfigJSONString)
+        val config = mock<AuthorizationServiceConfiguration>()
         given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
 
         val intent = Intent()

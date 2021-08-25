@@ -105,7 +105,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
 
     @SuppressLint("CheckResult")
     fun sendDmpTag(eventType: String, bundle: Bundle) {
-        if (FeatureFlippingConfig.isWipWeboramaEnabled()) {
+        if (FeatureFlippingConfig.isWeboramaEnabled()) {
             if (DidomiFeatureFlipping.dmpEnabled) {
                 dmpTagUseCase.sendTag(consentValue, Didomi.getInstance().isConsentRequired, bundle, userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String, userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String, eventType = eventType)
                         .subscribe({

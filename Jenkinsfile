@@ -1,13 +1,10 @@
 enum JobTypes {
-    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT ; JobTypes() {}
+    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT, DEBUG ; JobTypes() {}
 }
 
 String UPLOAD_COMMAND = ""
 String APK_PATH = ""
-String LATEST_RELEASE_BRANCH = "release/1.0.0"
 JobTypes JOB_TYPE = JobTypes.AUTO
-String CAUSE_DESCRIPTION_BRANCH_EVENT = "Push event to branch"
-String CAUSE_DESCRIPTION_CRON = "Started by timer"
 
 pipeline {
     agent {
@@ -35,75 +32,18 @@ pipeline {
         cron(env.BRANCH_NAME == "develop" ? "0 22 * * 2,4,6,7" : "0 22 * * 1-5")
     }
     stages {
-        stage('Check Conditions') {
+        stage('Setup') {
             steps {
                 script {
-                    withCredentials([[
-                        $class: 'UsernamePasswordMultiBinding',
-                        credentialsId: 'gitlab-red-auth',
-                        usernameVariable: 'GITLAB_USERNAME',
-                        passwordVariable: 'GITLAB_PASSWORD'
-                    ]]){
-                        sh """git remote set-url origin https://$GITLAB_USERNAME:$GITLAB_PASSWORD@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
+                    setupGit()
+
+                    String latestReleaseBranch = getLatestReleaseBranch()
+
+                    JOB_TYPE = getJobType(latestReleaseBranch)
+
+                    if (JOB_TYPE != JobTypes.DEBUG) {
+                        flutterTask(JOB_TYPE, latestReleaseBranch)
                     }
-                    sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
-                    sh"""git submodule update --remote"""
-                    dir("flutter"){
-                        sh """flutter upgrade"""
-                        git(
-                                url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
-                                credentialsId: 'gitlab-red-auth',
-                                branch: "develop"
-                        )
-
-                        sh """flutter pub get"""
-                    }
-                    LATEST_RELEASE_BRANCH = sh (
-                            script: "(git fetch 2>&1; echo $env.BRANCH_NAME) | sed -E s:.+origin/:: | sort -u | grep 'release/[0-9]' | tail -1",
-                            returnStdout: true).trim()
-                    println("env.BRANCH_NAME = ${env.BRANCH_NAME}")
-                    println("LATEST_RELEASE_BRANCH = ${LATEST_RELEASE_BRANCH}")
-
-                    def causes = currentBuild.getBuildCauses()
-                    causes.each {
-                        echo "$it"
-                    }
-                    echo "${causes.iterator().next().shortDescription}"
-                    echo "${causes.iterator().next().userId}"
-
-                    def causeDescription = causes.iterator().next().shortDescription
-                    def userId = causes.iterator().next().userId
-
-                    if (causeDescription == CAUSE_DESCRIPTION_CRON) {
-                        def buildToCheck = currentBuild.getPreviousSuccessfulBuild()
-                        def okForCTBuild = false
-                        if (buildToCheck != null && buildToCheck.getBuildCauses().iterator().next().shortDescription != CAUSE_DESCRIPTION_CRON) {
-                            okForCTBuild = true
-                        }
-                        println("okForCTBuild = $okForCTBuild")
-
-                        if (env.BRANCH_NAME == "develop") {
-                            JOB_TYPE = JobTypes.TESTLAB_AUTO
-                        } else if (env.BRANCH_NAME == LATEST_RELEASE_BRANCH && okForCTBuild) {
-                            JOB_TYPE = JobTypes.CT
-                        } else {
-                            currentBuild.result = 'ABORTED'
-                            error("CRON was triggered on a branch that is not develop or the latest release with new commits")
-                        }
-                    } else if (causeDescription.contains(CAUSE_DESCRIPTION_BRANCH_EVENT)) {
-                        if (env.BRANCH_NAME == "develop") {
-                            JOB_TYPE = JobTypes.AUTO
-                        } else if (env.BRANCH_NAME.contains("release")) {
-                            JOB_TYPE = JobTypes.RC
-                        }
-                    } else if (userId != null) {
-                        if (params.type == "Auto") JOB_TYPE = JobTypes.AUTO
-                        if (params.type == "RC") JOB_TYPE = JobTypes.RC
-                        if (params.type == "Test Lab RC") JOB_TYPE = JobTypes.TESTLAB_RC
-                        if (params.type == "CT") JOB_TYPE = JobTypes.CT
-                    }
-
-                    println("JOB_TYPE = ${JOB_TYPE}")
                 }
             }
         }
@@ -121,6 +61,9 @@ pipeline {
             }
         }
         stage('Build') {
+            when {
+                expression { JOB_TYPE != JobTypes.DEBUG }
+            }
             steps {
                 script {
                     (UPLOAD_COMMAND, APK_PATH) = createBuildStage(JOB_TYPE.toString(), env.BUILD_NUMBER)
@@ -235,6 +178,103 @@ pipeline {
             office365ConnectorSend(message: "Build ${env.BUILD_NUMBER} has failed. Please check the report at ${env.RUN_DISPLAY_URL}", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
         }
     }
+}
+
+def setupGit() {
+    withCredentials(
+            [[
+                     $class: 'UsernamePasswordMultiBinding',
+                     credentialsId: 'gitlab-red-auth',
+                     usernameVariable: 'GITLAB_USERNAME',
+                     passwordVariable: 'GITLAB_PASSWORD'
+             ]]) {
+        sh """git remote set-url origin https://$GITLAB_USERNAME:$GITLAB_PASSWORD@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
+    }
+
+    sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
+}
+
+def getJobType(latestReleaseBranch) {
+    String causeDescriptionBranchEvent = "Push event to branch"
+    String causeDescriptionCron = "Started by timer"
+    def jobType = JobTypes.AUTO
+
+    def causes = currentBuild.getBuildCauses()
+    causes.each {
+        echo "$it"
+    }
+    echo "${causes.iterator().next().shortDescription}"
+    echo "${causes.iterator().next().userId}"
+
+    def causeDescription = causes.iterator().next().shortDescription
+    def userId = causes.iterator().next().userId
+
+    if (causeDescription == causeDescriptionCron) {
+        def buildToCheck = currentBuild.getPreviousSuccessfulBuild()
+        def okForCTBuild = false
+        if (buildToCheck != null && buildToCheck.getBuildCauses().iterator().next().shortDescription != causeDescriptionCron) {
+            okForCTBuild = true
+        }
+        println("okForCTBuild = $okForCTBuild")
+
+        if (env.BRANCH_NAME == "develop") {
+            jobType = JobTypes.TESTLAB_AUTO
+        } else if (env.BRANCH_NAME == latestReleaseBranch && okForCTBuild) {
+            jobType = JobTypes.CT
+        } else {
+            currentBuild.result = 'ABORTED'
+            error("CRON was triggered on a branch that is not develop or the latest release with new commits")
+        }
+    } else if (causeDescription.contains(causeDescriptionBranchEvent)) {
+        if (env.BRANCH_NAME == "develop") {
+            jobType = JobTypes.AUTO
+        } else if (env.BRANCH_NAME.contains("tmp") || env.BRANCH_NAME.contains("debug")) {
+            jobType = JobTypes.DEBUG
+        } else if (env.BRANCH_NAME.contains("release")) {
+            jobType = JobTypes.RC
+        }
+    } else if (userId != null) {
+        if (params.type == "Auto") jobType = JobTypes.AUTO
+        if (params.type == "RC") jobType = JobTypes.RC
+        if (params.type == "Test Lab RC") jobType = JobTypes.TESTLAB_RC
+        if (params.type == "CT") jobType = JobTypes.CT
+    }
+
+    println("jobType = ${jobType}")
+
+    return jobType
+}
+
+def flutterTask(jobType, latestReleaseBranch) {
+    String flutterBranch = "develop"
+    if (jobType == JobTypes.RC || jobType == JobTypes.CT) {
+        flutterBranch = latestReleaseBranch
+    }
+    sh"""git submodule update --remote"""
+    dir("flutter") {
+        git(
+                url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
+                credentialsId: 'gitlab-red-auth',
+                branch: flutterBranch
+        )
+
+        sh """flutter pub get"""
+    }
+}
+
+def getLatestReleaseBranch() {
+    // Detecting 5 latest release branches - used for branch sync between native and Flutter: Firebase dashboard
+    String latestFiveReleaseBranches = sh (
+            script: "(git fetch 2>&1; echo $env.BRANCH_NAME) | sed -E s:.+origin/:: | sort -u | grep 'release/[0-9]' | tail -5",
+            returnStdout: true).trim().replaceAll("\n",";")
+    sh """curl -X PATCH -d '{"android":"$latestFiveReleaseBranches"}' 'https://intermarche-tools.firebaseio.com/.json'"""
+
+    // Detecting latest release branch - useful for CT builds
+    String latestReleaseBranch = latestFiveReleaseBranches.split(";").last()
+    println("env.BRANCH_NAME = ${env.BRANCH_NAME}")
+    println("latestReleaseBranch = ${latestReleaseBranch}")
+
+    return latestReleaseBranch
 }
 
 def createBuildStage(stageName, buildNumber) {

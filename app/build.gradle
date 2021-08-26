@@ -41,6 +41,12 @@ def releaseCommits = { ->
     return result.toString().trim()
 }
 
+def customizeFlutterBuildForRCCT = { ->
+    exec {
+        commandLine 'bash', '-c', 'cp ../flutter/custom_build.gradle ../flutter/.android/Flutter/build.gradle'
+    }
+}
+
 buildscript {
     ext.firebase_appdistribution_version = "1.0.0"
 
@@ -205,8 +211,10 @@ android {
 
         rc {
             initWith(buildTypes.debug)
+            customizeFlutterBuildForRCCT()
             versionNameSuffix = checkVersionNumber("RC", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            matchingFallbacks = ['profile', 'debug']
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -217,8 +225,10 @@ android {
 
         ct {
             initWith(buildTypes.debug)
+            customizeFlutterBuildForRCCT()
             versionNameSuffix = checkVersionNumber("CT", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            matchingFallbacks = ['profile', 'debug']
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
             firebaseAppDistribution {

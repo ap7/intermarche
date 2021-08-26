@@ -9,12 +9,22 @@
 ### Installation
 1.  Get the project source files
     ```
-    git clone https://bitbucket.org/Stime_EDC/app-android-moninter.git
+    git clone git@gitlab-ecommerce.intermarche.com:red/mobile/app-android-moninter.git
     ```
 2.  Edit your local.properties file (in your project root dir) to disable dynatrace
     ```
     itm.dynatrace.enabled=false
     ```
+3. Get the flutter submodule sources
+    ```
+   git submodule update --init --recursive
+   ```
+4. With flutter sdk installed, init the flutter submodule
+    ```
+   # go to flutter submodule
+   cd YOUR_PROJECT_DIR/flutter
+   flutter pub get
+   ```
 
 ###  Libraries
 * [Kotlin](https://kotlinlang.org/)

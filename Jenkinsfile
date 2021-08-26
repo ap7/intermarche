@@ -252,6 +252,7 @@ def flutterTask(jobType, latestReleaseBranch) {
     }
     sh"""git submodule update --remote"""
     dir("flutter") {
+        sh """flutter upgrade"""
         git(
                 url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
                 credentialsId: 'gitlab-red-auth',

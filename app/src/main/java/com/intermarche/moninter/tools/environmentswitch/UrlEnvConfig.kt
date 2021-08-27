@@ -18,7 +18,6 @@ class UrlEnvConfig private constructor(
         val ordersPlacedApiBaseUrl: String,
         val animationsApiBaseUrl: String,
         val appVersionApiBaseUrl: String,
-        val appProspectusApiBaseUrlLegacy: String,
         val appProspectusApiBaseUrl: String,
         val itmConnectDiscoveryUrl: String,
         val loyaltyAdvantagesUrl: String,
@@ -44,7 +43,6 @@ class UrlEnvConfig private constructor(
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api.intermarche.com",
                           appVersionApiBaseUrl = "https://qa-api.intermarche.com/mobileversions/develop/",
-                          appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                           appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                           itmConnectDiscoveryUrl = "https://qa-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_POST_PROD}/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -62,7 +60,6 @@ class UrlEnvConfig private constructor(
 
         val INTEG = wsConfig(baseUrl = "https://int-api.intermarche.com",
                              appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
-                             appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                              appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                              itmConnectDiscoveryUrl = "https://int-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -80,7 +77,6 @@ class UrlEnvConfig private constructor(
 
         val PREPROD = wsConfig(baseUrl = "https://ppr-api.intermarche.com",
                                appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
-                               appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -98,7 +94,6 @@ class UrlEnvConfig private constructor(
 
         val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api.intermarche.com",
                                     appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
-                                    appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                     appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                     itmConnectDiscoveryUrl = "https://homologation-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
                                     loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -115,7 +110,6 @@ class UrlEnvConfig private constructor(
                                     paymentEnv = "/payment/v1/payments/")
         val POSTPROD = wsConfig(baseUrl = "https://postprod-api.intermarche.com",
                                 appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",
-                                appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                 appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                 itmConnectDiscoveryUrl = "https://postprod-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                                 loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -133,7 +127,6 @@ class UrlEnvConfig private constructor(
 
         val PROD = wsConfig(baseUrl = "https://api.intermarche.com",
                             appVersionApiBaseUrl = "https://api.intermarche.com/mobileversions/",
-                            appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                             itmConnectDiscoveryUrl = "https://itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -151,7 +144,6 @@ class UrlEnvConfig private constructor(
 
         private fun wsConfig(baseUrl: String,
                              appVersionApiBaseUrl: String,
-                             appProspectusApiBaseUrlLegacy: String,
                              appProspectusApiBaseUrl: String,
                              itmConnectDiscoveryUrl: String,
                              loyaltyBasePathLegacy: String,
@@ -181,7 +173,6 @@ class UrlEnvConfig private constructor(
                                                                                      ordersPlacedApiBaseUrl = baseUrl,
                                                                                      animationsApiBaseUrl = baseUrl,
                                                                                      appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                                     appProspectusApiBaseUrlLegacy = appProspectusApiBaseUrlLegacy,
                                                                                      appProspectusApiBaseUrl = appProspectusApiBaseUrl,
                                                                                      itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
                                                                                      loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,

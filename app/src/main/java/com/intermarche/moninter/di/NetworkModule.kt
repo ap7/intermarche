@@ -43,7 +43,6 @@ import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQue
 import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusApiLegacy
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusITMApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
@@ -280,15 +279,6 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.appVersionApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(AppVersioningApi::class.java)
-
-    }
-
-    @Provides
-    @Singleton
-    fun provideProspectusApiLegacy(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusApiLegacy {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.appProspectusApiBaseUrlLegacy,
-                             gsonConverterFactory = gsonConverterFactory).create(ProspectusApiLegacy::class.java)
 
     }
 

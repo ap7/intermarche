@@ -41,7 +41,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
             position = intent.getIntExtra(EXTRA_POSITION, 0)
         }
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(imageUrls, supportFragmentManager, false)
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(imageUrls, supportFragmentManager, isClickable = false,gray = false)
         imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
         pagerView.currentItem = position

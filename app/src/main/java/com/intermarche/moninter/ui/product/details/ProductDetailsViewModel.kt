@@ -526,6 +526,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
 
     private fun loadDetails() {
+        //this happens when coming from prospectus
+        if (product.idProduit.isBlank()) {
+            return
+        }
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

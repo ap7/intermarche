@@ -180,11 +180,11 @@ internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = id
                                                                          tooltip = tooltip ?: "")
 
 internal fun ProductJson.BenefitJson.toBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = when (category) {
-    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(dataFormatter)
-    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(dataFormatter)
-    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(dataFormatter)
+    in BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(dataFormatter)
+    in BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(dataFormatter)
+    in BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(dataFormatter)
     BENEFIT_CATEGORY_PROSPECTUS -> toCurrentlyBenefit(dataFormatter)
-    BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
+    in BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
@@ -238,26 +238,26 @@ private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSo
         ?: "", publisher, year)
 
 internal fun String.toBenefitType() = when (this) {
-    BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
+    in BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
 internal fun String.toBundleDiscountType() = when (this) {
-    BENEFIT_TYPE_AMOUNT -> BundleDiscount.Type.AMOUNT
+    in BENEFIT_TYPE_AMOUNT -> BundleDiscount.Type.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BundleDiscount.Type.PERCENTAGE
-    BENEFIT_TYPE_UNIT -> BundleDiscount.Type.UNIT
+    in BENEFIT_TYPE_UNIT -> BundleDiscount.Type.UNIT
     else -> throw IllegalArgumentException("Bundle discount type not known $this")
 }
 
-const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
-const val BENEFIT_CATEGORY_LOYALTY = "AC"
-const val BENEFIT_CATEGORY_BUNDLE = "LV"
+val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = listOf("RI", "IMMEDIATE_DISCOUNT")
+val BENEFIT_CATEGORY_LOYALTY = listOf("AC", "LOYALTY_CARD")
+val BENEFIT_CATEGORY_BUNDLE = listOf("LV", "VIRTUAL_BUNDLE")
 const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
-const val BENEFIT_CATEGORY_GOOD_DEAL = "BON_PLAN"
+val BENEFIT_CATEGORY_GOOD_DEAL = listOf("GOOD_DEAL", "BON_PLAN")
 
 const val BENEFIT_TYPE_PERCENTAGE = "PCT"
-const val BENEFIT_TYPE_AMOUNT = "DEVISE"
-const val BENEFIT_TYPE_UNIT = "UNITE"
+val BENEFIT_TYPE_AMOUNT = listOf("DEVISE", "CURRENCY")
+val BENEFIT_TYPE_UNIT = listOf("UNITE", "UNIT")
 
 

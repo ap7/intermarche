@@ -70,7 +70,7 @@ data class ProductJson(
     @Parcelize
     data class BenefitJson(@SerializedName("categorie", alternate = ["category"]) val category: String,
                            @SerializedName("type") val type: String,
-                           @SerializedName("valeur") val value: Double?,
+                           @SerializedName("valeur", alternate = ["value"]) val value: Double?,
                            @SerializedName("remise", alternate = ["discount"]) val discount: Double,
                            @SerializedName("dateFin", alternate = ["endDate"]) val endDate: String?,
                            @SerializedName("quantiteLot", alternate = ["bundleQuantity"]) val bundleSize: Int?,

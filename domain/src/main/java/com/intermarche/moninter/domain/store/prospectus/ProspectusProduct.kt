@@ -57,7 +57,7 @@ fun ProspectusProduct.toProduct(): Product {
             label = label,
             familyId = null,
             collector = null,
-            initialPrice = if (advantage?.isDiscount == true) oldPrice ?: 0.0 else price ?: 0.0,
+            initialPrice = price ?: 0.0,
             brand = brand,
             itemId = itemId,
             stock = stock ?: 0,
@@ -70,7 +70,7 @@ fun ProspectusProduct.toProduct(): Product {
             shelveId = null,
             addToCartRules = addToCartRules,
             description = this.fullDescription,
-            strikethroughPrice = if (advantage?.isDiscount == true) null else oldPrice
+            strikethroughPrice = oldPrice
     )
 }
 

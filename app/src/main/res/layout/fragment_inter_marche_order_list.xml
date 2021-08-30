@@ -22,13 +22,6 @@
             android:orientation="vertical">
 
 
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                style="@style/AppTheme.Progress.Horizontal"
-                visible="@{model.isLoading}"
-                android:indeterminate="true"
-                app:layout_anchor="@id/toolbar"
-                app:layout_anchorGravity="bottom"/>
-
             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:id="@+id/swipe_refresh_orders"
                 onRefreshListener="@{() -> model.refreshData()}"

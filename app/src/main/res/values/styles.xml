@@ -166,14 +166,27 @@
         <item name="android:gravity">center</item>
     </style>
 
-    <style name="AppTheme.TextAppearence.ProductCell.ProductOrigin" parent="AppTheme">
-        <item name="android:textColor">@android:color/black</item>
-        <item name="android:fontFamily">@font/opensans</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:gravity">left</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">end</item>
-    </style>
+	<style name="AppTheme.TextAppearence.ProductCell.ProductOrigin" parent="AppTheme">
+		<item name="android:textColor">@android:color/black</item>
+		<item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textSize">18sp</item>
+		<item name="android:gravity">left</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:ellipsize">end</item>
+	</style>
+
+	<style name="AppTheme.TextAppearence.ProductCell.ProductOriginMKP" parent="AppTheme">
+		<item name="android:textColor">@android:color/black</item>
+		<item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textSize">15sp</item>
+		<item name="android:gravity">left</item>
+		<item name="android:maxLines">1</item>
+		<item name="android:ellipsize">end</item>
+	</style>
+
+	<style name="AppTheme.TextAppearence.ProductCell.ProductOriginMKP.State" parent="AppTheme.TextAppearence.ProductCell.ProductOriginMKP">
+		<item name="android:textStyle">bold</item>
+	</style>
 
     <style name="AppTheme.TextAppearence.ProductCell.ProductCategory" parent="AppTheme">
         <item name="android:textColor">@android:color/black</item>
@@ -1061,5 +1074,4 @@
         <item name="android:background">@color/white_unavailable</item>
         <item name="android:text">@string/search_product_unavailable</item>
     </style>
-
 </resources>

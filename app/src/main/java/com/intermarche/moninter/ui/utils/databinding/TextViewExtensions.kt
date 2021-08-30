@@ -23,6 +23,7 @@ import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
@@ -115,7 +116,8 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
     try {
         val drawables = listOf(start, top, end, bottom).map {
             if (it != null)
-                view.context.getDrawable(it) else null
+//                view.context.getDrawable(it) else null
+            AppCompatResources.getDrawable(view.context, it) else null
         }
         drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
                  totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
@@ -219,6 +221,15 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
     }
     if (specialMention != null && specialMention) {
         priceText = "$priceText*"
+    }
+    view.wording = priceText
+}
+
+@BindingAdapter("setPriceWithFormat")
+fun setPriceWithFormat(view: TextView, price: Double?) {
+    var priceText: String = ""
+    if (price != null) {
+        priceText = if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(Locale.FRANCE, currency = currency, price = price)
     }
     view.wording = priceText
 }

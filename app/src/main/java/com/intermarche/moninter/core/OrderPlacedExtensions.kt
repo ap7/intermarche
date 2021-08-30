@@ -1,5 +1,7 @@
 package com.intermarche.moninter.core
 
+import android.graphics.drawable.Drawable
+import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
@@ -18,6 +20,7 @@ import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
 import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
+import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteItmOrderColor
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteItmOrderLabel
@@ -66,6 +69,23 @@ fun ORDER_STATUS.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?
     ABORTED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(ABORTED) ?: resources.getString(R.string.order_status_refused)
 }
 
+fun ORDER_STATUS.shouldShowDateIndicative() : Boolean = when (this) {
+    CREATION_IN_PROGRESS -> false
+    PENDING  -> false
+    VALIDATED -> true
+    PREPARATION_IN_PROGRESS -> true
+    PREPARED -> true
+    DELIVERY_IN_PROGRESS -> true
+    DELIVERED -> false
+    REFUSED -> false
+    CANCELED -> false
+    CLOSED -> false
+    REFUNDED -> false
+    INCIDENT_OPEN -> false
+    UNKNOWN -> false
+    ABORTED -> false
+}
+
 fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
     return when (this) {
         CREATION_IN_PROGRESS -> resources.getString(R.string.order_cretion_in_progress_info)
@@ -73,3 +93,5 @@ fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
         else -> ""
     }
 }
+
+

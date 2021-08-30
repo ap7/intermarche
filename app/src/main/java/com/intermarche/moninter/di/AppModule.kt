@@ -188,6 +188,8 @@ import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewMod
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
+import com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel
+import com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModelFactoryBuilder
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
@@ -403,11 +405,11 @@ class AppModule(private val application: Application) {
                                     shoppingCart: ShoppingCart, userSession: UserSession,
                                     tagContext: TagContext): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
-                                    orderPlacedRepository = ordersPlacedRepository,
-                                    userStoresManager = userStoresManager,
-                                    shoppingCart = shoppingCart,
-                                    userSession = userSession,
-                                    tagContext = tagContext)
+                orderPlacedRepository = ordersPlacedRepository,
+                userStoresManager = userStoresManager,
+                shoppingCart = shoppingCart,
+                userSession = userSession,
+                tagContext = tagContext)
     }
 
     @Provides
@@ -1186,4 +1188,9 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun providePasswordRestRequestViewModelFactoryBuilder(restPasswordUseCase: ResetPasswordUseCase, emailActivationService: EmailActivationService): PasswordResetRequestViewModelFactoryBuilder = PasswordResetRequestViewModelFactoryBuilder(restPasswordUseCase, emailActivationService)
+
+    @Provides
+    @Singleton
+    fun provideMKPOrderDetailViewModelFactoryBuilder(shoppingCart: ShoppingCart,userSession: UserSession): MKPOrderDetailViewModelFactoryBuilder = MKPOrderDetailViewModelFactoryBuilder(shoppingCart,userSession)
+
 }

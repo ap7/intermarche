@@ -1,6 +1,7 @@
 package com.intermarche.moninter.system
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 
@@ -14,4 +15,5 @@ class AndroidResources(private val context: Context) {
     fun getColor(resId: Int): Int = ContextCompat.getColor(context, resId)
     fun getDimension(resId: Int): Int = resources.getDimensionPixelSize(resId)
     fun getFloat(resId: Int): Float = ResourcesCompat.getFloat(resources, resId)
+    fun getDrawable(resId: Int): Drawable = resources.getDrawable(resId)
 }

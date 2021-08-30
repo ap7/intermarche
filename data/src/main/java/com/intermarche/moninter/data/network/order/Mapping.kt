@@ -5,20 +5,13 @@ import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPla
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.firstWord
+import com.intermarche.moninter.domain.account.*
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.order.ORDER_STATUS
-import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.*
 import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
-import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
-import com.intermarche.moninter.domain.order.OrderPlacedPageResult
-import com.intermarche.moninter.domain.order.OrderPlacedSlot
-import com.intermarche.moninter.domain.order.OrderPlacedV2
-import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
-import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -83,6 +76,8 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
     )
 }
 
+
+
 internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return TimeSlot(ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone(),
@@ -133,7 +128,12 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
             ShippingDetails(label = selectedShippingTypeName,
                             price = selectedShippingTypePrice,
                             shippingTypeEnum = selectedShippingTypeId,
-                            leadTimeToShipDate = it)
+                            leadTimeToShipDate = it,
+                            packageTrackingNumber = packageTrackingNumber,
+                            urlTracking = urlTracking,
+                            carrier = carrier,
+                            selectedShippingTypeName = selectedShippingTypeName,
+                            totalDeliveryTime = totalDeliveryTime)
         }
     } else {
         null
@@ -154,6 +154,9 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
         if (createdDate != null && seller != null && items != null && status != null && amount != null) {
             val createdDateFormatted = createdDate.toZonedDateTime()
             val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted)
+            val billingAddress = this.billingAddressJson?.toDomain("billing")
+            val shippingAddress = this.shippingAddressJson?.toDomain("shipping")
+
             if (shippingDetails != null) {
                 OrderPlacedV2Created(id = id,
                                      seller = CartSeller(id = seller.id, name = seller.name),
@@ -161,7 +164,10 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
                                      amount = amount,
                                      createdDate = createdDateFormatted,
                                      status = statusParsed,
-                                     shippingDetails = shippingDetails)
+                                     shippingDetails = shippingDetails,
+                                     items = items.map { it.toItemMKP() },
+                                     billingAddress = billingAddress,
+                                     shippingAddress = shippingAddress)
             } else {
                 null
             }
@@ -171,5 +177,29 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
     }
 }
 
+internal fun OrderPlacedV2Json.ItemJson.toItemMKP(): OrderPlacedV2Created.Item {
+    return OrderPlacedV2Created.Item(
+            id = id,
+            itemParentId = itemParentId,
+            quantity = quantity,
+            initialPrice = initialPrice,
+            price = price,
+            label = label,
+            picture = picture,
+            brandName = brandName,
+            amount = amount,
+            status = status
+    )
+}
+
 fun OrderPlacedSlotJson.toDomain() = OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(), endDate = endDate.toZonedDateTime())
+
+fun Neo9OrderAddressJson.toDomain(label : String): UserAddress? {
+
+        return UserAddress(id = 1,
+                label = label,
+                isMainAddress = false,
+                addressInfo = UserAddressInfo(mainAddress = street1, zipCode = zipCode?: "",digiCode = digicode, country = Account.Country(countryIsoCode?: "" , label), cityName = city?: ""),
+                userInfo = UserInfo(firstName = firstname?: "", lastName = lastname?: "", mobilePhoneNumber = mobile, homePhoneNumber = phone))
+}
 

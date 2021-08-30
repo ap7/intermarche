@@ -16,8 +16,6 @@ android {
     defaultConfig {
         minSdkVersion min_sdk_version
         targetSdkVersion target_sdk_version
-        versionCode 1
-        versionName "1.0"
 
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                 appScheme            : "${app_scheme}",

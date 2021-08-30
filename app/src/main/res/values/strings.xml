@@ -554,7 +554,8 @@
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
 
     <!-- Orders history -->
-    <string name="order_details_activity_title">Commande du %s</string>
+	<string name="order_details_activity_title">Commande du %s</string>
+	<string name="mk_order_details_activity_title">Commande Nº%s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
     <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
     <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
@@ -1076,8 +1077,8 @@
     <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>
 
     <plurals name="shopping_cart_item_count">
-        <item quantity="one">%d produit</item>
-        <item quantity="other">%d produits</item>
+        <item quantity="one">%1$d produit</item>
+        <item quantity="other">%1$d produits</item>
     </plurals>
 
     <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$d.</string>
@@ -1721,7 +1722,8 @@
     <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
-    <string name="market_place_delivery">Livraison à partir %s</string>
+	<string name="market_place_delivery">Livraison à partir %s</string>
+	<string name="market_place_delivery_projection">Livraison à partir du %s</string>
     <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_new_title">NEUF</string>
     <string name="marketplace_state_new_description">Désigne les produits sortie d\’usine.</string>
@@ -2208,7 +2210,7 @@
     <string name="stickers_highlight_countdown_red">La distribution des vignettes est terminée, vous ne pouvez plus cumuler de vignettes. Toutefois, il est encore possible d’obtenir des produits à collectionner contre vos vignettes, dans les magasins participants.</string>
 
     <!--order mkp-->
-    <string name="seller_order_title">Vendu et expedié par</string>
+    <string name="seller_order_title">Vendue et expediée par</string>
     <string name="order_cretion_in_progress_info"><![CDATA[
     <i>Votre commande a bien été prise en compte. <font color="#EF1033">Les informations ne sont toutefois pas encore disponibles.</font></i>
     ]]></string>
@@ -2381,6 +2383,33 @@
 
     <string name="email_not_activited_error_message">Votre compte n’a pas encore été activé. Cliquez ici pour bénéficier de tous les avantages de votre compte.</string>
     <string name="email_not_activited_error_action">Activer</string>
+
+	<!--MKP details page-->
+	<string name="mkp_detail_title_one_section">Mode de livraison</string>
+	<string name="mkp_detail_title_two_section">Adresse de livraison</string>
+	<string name="mkp_detail_title_three_section">Paiement en ligne</string>
+	<string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
+	<string name="mkp_detail_follow_parcel">Suivre ce colis</string>
+	<string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
+	<string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
+	<string name="mkp_detail_status_item">État :</string>
+	<string name="mkp_detail_delivery_time">Livraison à partir du %s</string>
+	<string name="mkp_detail_delivery_info">Aucune info concernant la livraison</string>
+	<string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
+	<string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
+	<string name="mkp_detail_name">%s %s</string>
+	<string name="mkp_detail_productnb_price">%s - %s</string>
+	<string name="status_command_pending">Enregistrée</string>
+	<string name="status_command_validated">Confirmée</string>
+	<string name="status_command_preparation_in_progress">En préparation</string>
+	<string name="status_command_prepoared">Préparée</string>
+	<string name="status_command_delivery_in_progess">En chemin</string>
+	<string name="status_command_delivered">Livrée</string>
+	<string name="status_command_canceled">Annulée</string>
+	<string name="status_command_close">Terminée</string>
+	<string name="status_command_refunded">Remboursée</string>
+	<string name="status_command_incipent_open">Contacter le vendeur</string>
+
     <string name="new_password_screen_title">Nouveau mot de passe</string>
     <string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
     <string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>

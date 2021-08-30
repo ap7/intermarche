@@ -5,6 +5,7 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.toOriginalString
 import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
@@ -39,6 +40,12 @@ fun RemoteOrderStatusConfig.getRemoteItmOrderLabel(status: OrderPlaced.Status): 
 }
 
 fun RemoteOrderStatusConfig.getRemoteItmOrderColor(status: OrderPlaced.Status): Int? {
+    return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toOriginalString() }?.color?.let {
+        Color.parseColor("#${it}")
+    }
+}
+
+fun RemoteOrderStatusConfig.getRemoteItmOrderColor(status: OrderPlacedV2Created.Status): Int? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toOriginalString() }?.color?.let {
         Color.parseColor("#${it}")
     }

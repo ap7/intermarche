@@ -180,7 +180,8 @@
         <activity android:name=".ui.order.OrderBarcodeActivity"
             android:screenOrientation="sensorLandscape"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-        <activity android:name=".ui.order.OrderDetailActivity" />
+		<activity android:name=".ui.order.OrderDetailActivity" />
+		<activity android:name=".ui.marketplace.MKPOrderDetailActivity" />
         <activity android:name=".ui.product.families.view.ProductFamiliesActivity"
             android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"
             android:theme="@style/AppTheme.NavigableActivity" />

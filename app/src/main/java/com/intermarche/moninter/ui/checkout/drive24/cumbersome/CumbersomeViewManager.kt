@@ -89,5 +89,6 @@ fun ShoppingCart.Item.toReadOnlyProduct(locale: Locale = Locale.getDefault(), lo
                              locale = locale,
                              currency = localCurrency,
                              resources = resources,
-                             quantityIncrementCount = quantityIncrementCount)
+                             quantityIncrementCount = quantityIncrementCount,
+                             status = "")
 }

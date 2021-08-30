@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.account.ordersList
 
 import android.content.Context
+import android.view.View
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.plurals
@@ -15,7 +17,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, private val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, val clickOnMkpCommand
+: MutableLiveData<OrderPlacedV2Created>, private val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_layout, override val variable: Int = BR.model) : AutobindedViewModel {
     val deliveryIcon = orderPlaced.shippingDetails?.shippingTypeEnum?.toImageResource() ?: 0
     val itemsCount = arrayOf(orderPlaced.itemCount)
     val isShippingFree = orderPlaced.shippingDetails?.price == 0.0
@@ -26,12 +29,19 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, p
     val orderLeadTimeDate = orderPlaced.shippingDetails?.leadTimeToShipDate ?: ""
     val orderShippingMode = orderPlaced.shippingDetails?.label ?: ""
     val productCountTextRes: Int = plurals.op_cart_header_product_number
-    fun getStatusText(context: Context) : String {
+    fun getStatusText(context: Context): String {
         return orderPlaced.status.toStatusLabel(remoteOrderStatusConfig, AndroidResources(context))
     }
-    val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status) ?: orderPlaced.status.color
+
+    val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status)
+            ?: orderPlaced.status.color
     val seller = orderPlaced.seller.name
     val shippingVisible = orderPlaced.shippingDetails != null
+
+
+    fun onClick(view: View) {
+        clickOnMkpCommand.value = orderPlaced
+    }
 }
 
 class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlacedV2MinimInfo, val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_creation_in_progress_layout, override val variable: Int = BR.model) : AutobindedViewModel {
@@ -39,10 +49,13 @@ class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlaced
     fun getStatusText(context: Context): String {
         return orderPlaced.status.toStatusLabel(remoteOrderStatusConfig, AndroidResources(context))
     }
-    fun getExtraWording(context: Context):String {
+
+    fun getExtraWording(context: Context): String {
         return orderPlaced.status.extraWording(AndroidResources(context))
     }
-    val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status) ?: orderPlaced.status.color
+
+    val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status)
+            ?: orderPlaced.status.color
 
 }
 

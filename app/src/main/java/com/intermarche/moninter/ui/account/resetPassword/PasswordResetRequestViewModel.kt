@@ -26,7 +26,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class PasswordResetRequestViewModelFactoryBuilder(private val resetPasswordUseCase: ResetPasswordUseCase, private val emailActivationService: EmailActivationService) {
+class PasswordResetRequestViewModelFactoryBuilder (private val resetPasswordUseCase: ResetPasswordUseCase, private val emailActivationService: EmailActivationService) {
     fun build(email: String): Factory {
         return object : Factory {
             override fun <T : ViewModel?> create(modelClass: Class<T>): T {
@@ -120,7 +120,6 @@ sealed class TypeEventPasswordResetRequest {
     class EmailNewActivationSuccess(val email: String) : TypeEventPasswordResetRequest()
     class ErrorMessageEvent(val messageRes: Int) : TypeEventPasswordResetRequest()
     object HideKeyBord : TypeEventPasswordResetRequest()
-
 }
 
 

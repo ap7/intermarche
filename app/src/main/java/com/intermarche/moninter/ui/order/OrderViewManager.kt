@@ -125,7 +125,8 @@ fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: An
                              locale = locale,
                              currency = currency,
                              resources = resources,
-                             quantityIncrementCount = quantityIncrementCount)
+                             quantityIncrementCount = quantityIncrementCount,
+                             status = "")
 }
 
 

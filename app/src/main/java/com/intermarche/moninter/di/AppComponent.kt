@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
+import com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
@@ -152,6 +153,7 @@ interface AppComponent {
     fun inject(activity: TimeSlotsActivity)
     fun inject(activity: SelectShippingAddressActivity)
     fun inject(activity: OrderDetailActivity)
+    fun inject(activity: MKPOrderDetailActivity)
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
     fun inject(activity: SmartConsoPrefencesRecapActivity)

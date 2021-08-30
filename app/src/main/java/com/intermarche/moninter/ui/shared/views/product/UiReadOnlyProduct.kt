@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.widget.ImageView
+import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
@@ -21,7 +23,8 @@ data class UiReadOnlyProduct(val imageUrl: String?,
                              val locale: Locale,
                              val currency: Currency,
                              val resources: AndroidResources,
-                             val quantityIncrementCount: Int? = null) : MixedDelegate.Item {
+                             val quantityIncrementCount: Int? = null,
+                             var status: String?) : MixedDelegate.Item {
     override val viewType = R.id.type_read_only_product_item
 
     val conditioning = product?.conditioning

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.st
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.Store

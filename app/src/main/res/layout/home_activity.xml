@@ -298,7 +298,8 @@
                         <androidx.cardview.widget.CardView android:id="@+id/home_pending_order_container"
                             style="@style/AppTheme.CardView.commandeHome"
                             app:cardElevation="@dimen/value_2dp"
-                            app:cardPreventCornerOverlap="true">
+                            app:cardPreventCornerOverlap="true"
+                            android:visibility="gone">
 
                             <include layout="@layout/home_pending_order" />
                         </androidx.cardview.widget.CardView>
@@ -309,9 +310,7 @@
                             android:layout_height="wrap_content"
                             android:clipToPadding="false"
                             android:orientation="vertical"
-                            android:paddingTop="@dimen/value_4dp"
-                            visible="@{!model.loyaltyHomeViewModel.hideLoyalty}"
-                            android:paddingBottom="@dimen/value_4dp">
+                            visible="@{!model.loyaltyHomeViewModel.hideLoyalty}">
 
                             <androidx.cardview.widget.CardView android:id="@+id/home_loyalty"
                                 style="@style/AppTheme.CardView.LoyalityCard"

@@ -518,9 +518,15 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                                                       }
                                                                       val uiPendingOrder = it.first
                                                                       val loyaltyState = it.second
-                                                                      if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(
-                                                                              uiPendingOrder.get()
-                                                                      ) else pendingOrderViewManager.hide()
+                                                                      if (uiPendingOrder.isPresent) {
+                                                                          home_pending_order_container.show()
+                                                                          pendingOrderViewManager.bindOrder(
+                                                                                  uiPendingOrder.get()
+                                                                          )
+                                                                      } else {
+                                                                          pendingOrderViewManager.hide()
+                                                                          home_pending_order_container.go()
+                                                                      }
 
 
                                                                   }, {

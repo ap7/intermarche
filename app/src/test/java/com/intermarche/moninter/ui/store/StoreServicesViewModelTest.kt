@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.st
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.store.StoreServicesViewModel
 import org.junit.Test
 
 class StoreServicesViewModelTest {

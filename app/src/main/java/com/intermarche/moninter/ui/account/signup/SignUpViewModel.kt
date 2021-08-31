@@ -34,7 +34,7 @@ class SignUpViewModel(private val accountService: AccountService,
         fun onCountryChanged(country: Country)
     }
 
-    private val onChangeCountry: ((Country?) -> Unit)? = { country ->
+    private val onChangeCountry: (Country?) -> Unit = { country ->
         country?.let {
             listener?.onCountryChanged(it)
         }
@@ -76,16 +76,17 @@ class SignUpViewModel(private val accountService: AccountService,
             .toMaybe()
             .onErrorComplete()
 
-    fun validateCredentials(): Completable {
+    fun validateCredentials(captchaToken: String?): Completable {
         val account = AccountRequestBuilder.createAccountRequest {
             email = form.email
             password = form.password
         }
-        return accountService.validateFields(account).onErrorResumeNext(this::handleError)
+        return accountService.validateFields(account, captchaToken)
+                .onErrorResumeNext(this::handleError)
     }
 
-    // TODO migrate to private when activity minds its business
-    internal fun createAccount(isMinimum: Boolean = false): Completable {
+
+    internal fun createAccount(): Completable {
         val account = AccountRequestBuilder.createAccountRequest {
             storeId = form.storeId
             isPro = form.isPro
@@ -126,8 +127,8 @@ class SignUpViewModel(private val accountService: AccountService,
                 communication = form.optoutCommunications?.not() ?: true
             }
         }
-
-        return accountService.createAccount(account).onErrorResumeNext(this::handleError)
+        return accountService.createAccount(account)
+                .onErrorResumeNext(this::handleError)
     }
 
     private fun handleError(t: Throwable): Completable {

@@ -11,18 +11,12 @@ import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
 import io.reactivex.Single
-import retrofit2.http.Body
-import retrofit2.http.DELETE
-import retrofit2.http.GET
-import retrofit2.http.POST
-import retrofit2.http.PUT
-import retrofit2.http.Path
-import retrofit2.http.Query
+import retrofit2.http.*
 
 interface AccountApi {
 
-    @POST("gestiondecompte/v1/moncompte/validation")
-    fun validateFields(@Body fields: AccountJson): Completable
+    @POST("gestiondecompte/v2/moncompte/validation")
+    fun validateFields(@Body fields: AccountJson, @Header(CAPTCHA_HEADER_KEY) captchaToken: String?): Completable
 
     @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Body account: AccountJson): Completable
@@ -88,5 +82,8 @@ interface AccountApi {
     @POST("registration/v1/users/validate_password")
     fun requestNewPassword(@Body requestJson: NewPasswordRequestJson): Completable
 }
+
+const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"
+
 
 

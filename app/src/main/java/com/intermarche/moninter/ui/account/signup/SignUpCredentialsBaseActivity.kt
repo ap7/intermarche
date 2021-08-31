@@ -251,18 +251,22 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         if (viewModel.form.storeId == null) {
             handleError(StoreNotSelectedException())
         } else if (formValidator.validateForm()) {
-            disposable += viewModel.validateCredentials()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { progressButton.startAnimation() }
-                    .doFinally { progressButton.revertAnimation() }
-                    .subscribe({
-                                   tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
-                                   onValidationCallback()
-                               },
-                               { error -> handleError(error) })
+            checkRecpatcha {
+                disposable += viewModel.validateCredentials(it)
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .doOnSubscribe { progressButton.startAnimation() }
+                        .doFinally { progressButton.revertAnimation() }
+                        .subscribe({
+                            tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
+                            onValidationCallback()
+                        },
+                                { error -> handleError(error) })
+            }
         }
     }
+
+
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()

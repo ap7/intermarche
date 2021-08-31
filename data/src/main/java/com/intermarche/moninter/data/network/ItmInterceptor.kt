@@ -27,12 +27,13 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val TRACE_ID = "X-Red-TraceId"
         const val TRACKING_CODE = "X-ITM-TRACKING-CODE"
         const val ERROR = "X-Red-Error"
+
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
 
     }
 
-    var trackingCodeHeader : String? = null
+    var trackingCodeHeader: String? = null
     var shouldReturnResponse = false
 
     init {
@@ -45,8 +46,6 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     var isRefreshing = false
-
-
 
 
     override fun intercept(chain: Chain): Response {

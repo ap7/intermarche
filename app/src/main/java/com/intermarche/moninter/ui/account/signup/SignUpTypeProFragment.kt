@@ -8,10 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.Observer
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
@@ -21,7 +19,6 @@ import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

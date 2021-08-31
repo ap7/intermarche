@@ -30,53 +30,54 @@ class SignUpViewModelTest {
     @JvmField
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     private lateinit var viewModel: SignUpViewModel
 
     @Before
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
-                                    storesManager,
-                                    FullFormModel(null, listOf(), listOf()),
-                                    true)
+                storesManager,
+                FullFormModel(null, listOf(), listOf()),
+                true)
     }
 
     @Test
     fun should_complete_when_no_errors() {
-        given(mockedAccountService.validateFields(any())).willReturn(Completable.complete())
+        given(mockedAccountService.validateFields(any(), any())).willReturn(Completable.complete())
         val observer = TestObserver<Unit>()
-        viewModel.validateCredentials().subscribe(observer)
+        viewModel.validateCredentials(any()).subscribe(observer)
         observer.assertComplete()
     }
 
     @Test
     fun should_fail_if_email_already_exists() {
-        given(mockedAccountService.validateFields(any())).willReturn(
+        given(mockedAccountService.validateFields(any(), any())).willReturn(
                 Completable.error(FieldValidationException(code = "EMAIL_ALREADY_USED"))
         )
         val observer = TestObserver<Unit>()
-        viewModel.validateCredentials().subscribe(observer)
+        viewModel.validateCredentials(any()).subscribe(observer)
         observer.assertError(EmailAlreadyExistException::class.java)
     }
 
     @Test
     fun should_fail_if_account_is_inactive() {
-        given(mockedAccountService.validateFields(any())).willReturn(
+        given(mockedAccountService.validateFields(any(), any())).willReturn(
                 Completable.error(FieldValidationException(code = "erreur.compte.inactif"))
         )
         val observer = TestObserver<Unit>()
-        viewModel.validateCredentials().subscribe(observer)
+        viewModel.validateCredentials(any()).subscribe(observer)
         observer.assertError(InactiveAccountException::class.java)
     }
 
 
     @Test
     fun should_handle_unexpected_error() {
-        given(mockedAccountService.validateFields(any())).willReturn(Completable.error(Exception()))
+        given(mockedAccountService.validateFields(any(), any())).willReturn(Completable.error(Exception()))
 
         val observer = TestObserver<Unit>()
-        viewModel.validateCredentials().subscribe(observer)
+        viewModel.validateCredentials(any()).subscribe(observer)
         observer.assertError(UnexpectedAccountException::class.java)
         observer.assertErrorMessage(null)
     }

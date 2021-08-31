@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.account.management.address.AccountAddressesAc
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypePartMinimumFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
@@ -28,7 +27,6 @@ interface SignUpComponent {
     fun inject(activity: SignUpTypeActivity)
 
     fun inject(fragment: SignUpTypeProFragment)
-    fun inject(fragment: SignUpTypePartMinimumFragment)
     fun inject(fragment: SignUpTypePartFragment)
 
     fun inject(activity: LoyaltyStoreActivity)

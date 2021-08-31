@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.account.management
 
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
-import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.ApiException
@@ -53,11 +52,11 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.updateAccount(accountId, accountRequest.toJson())
                 .onErrorResumeNext(::wrapUpdateError)
                 .andThen(accountApi.getAccount(accountId)
-                                 .doOnSuccess { accountJson ->
-                                     if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
-                                     onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
-                                 }
-                                 .ignoreElement())
+                        .doOnSuccess { accountJson ->
+                            if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
+                            onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
+                        }
+                        .ignoreElement())
     }
 
 
@@ -86,8 +85,8 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return Completable.error(throwable)
     }
 
-    override fun validateFields(account: AccountRequest): Completable {
-        return accountApi.validateFields(account.toJson()).onErrorResumeNext(this::handleError)
+    override fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable {
+        return accountApi.validateFields(account.toJson(),recaptchaToken).onErrorResumeNext(this::handleError)
     }
 
     override fun delete(accountId: String): Completable {

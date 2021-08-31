@@ -197,6 +197,10 @@ class DeliveryMethodsMainViewModel(
 
     fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) {
         retryStepOne(itemsToDelete = items, accessMode = selectedTimeSlot.value?.first) {
+            if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
+                actionNavigate.pushEvent(MKPPackagesSeller(doFinish = true))
+                return@retryStepOne
+            }
             val accessMode = selectedTimeSlot.value?.first
             val timeSlot = selectedSlot
             if (timeSlot != null && accessMode != null) {
@@ -228,7 +232,7 @@ class DeliveryMethodsMainViewModel(
             DeliveryServiceProviders
         } else if (FeatureFlippingConfig.isMkpV2Enabled()) {
             if (chooseDeliveryUseCase.hasMkpDeliveries) {
-                MKPPackagesSeller
+                MKPPackagesSeller()
             } else {
                 RecapAddress
             }
@@ -256,7 +260,7 @@ class DeliveryMethodsMainViewModel(
 
 sealed class DeliveryMethodsRedirections {
     object DeliveryServiceProviders : DeliveryMethodsRedirections()
-    object MKPPackagesSeller : DeliveryMethodsRedirections()
+    class MKPPackagesSeller(val doFinish : Boolean = false) : DeliveryMethodsRedirections()
     class CheckoutRecap(val showMessageDelete: Boolean) : DeliveryMethodsRedirections()
     object RecapAddress : DeliveryMethodsRedirections()
     object PopupBag: DeliveryMethodsRedirections()

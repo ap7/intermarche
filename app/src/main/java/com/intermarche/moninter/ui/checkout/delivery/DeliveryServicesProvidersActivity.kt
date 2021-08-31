@@ -12,7 +12,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
@@ -84,6 +83,6 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
                     CheckoutRecapActivity.createIntent(this, false)
                 }
         }
-        goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
+        goTo(intent)
     }
 }

@@ -207,7 +207,7 @@ class RecapAddressViewModel(
     }
 
     fun isAddressRestrictedToCurrentStore(): Boolean {
-        return recapUseCase.isAddressRestrictedToCurrentStore
+        return checkoutAddressesUseCase.isEditAddressRestrictedToStore()
     }
 
 

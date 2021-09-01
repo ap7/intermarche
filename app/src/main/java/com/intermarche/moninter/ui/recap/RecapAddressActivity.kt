@@ -15,8 +15,6 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
@@ -38,7 +36,8 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     @Inject
     override lateinit var viewModel: CheckoutViewModel
 
-    @Inject lateinit var viewModelFactory: RecapAddressViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: RecapAddressViewModelFactory
     lateinit var recapAddressViewModel: RecapAddressViewModel
 
     private val bindings by bind<ActivityRecapAddressBinding>(R.id.recap_address_activity)
@@ -49,6 +48,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         fun createIntent(source: Context) = source.intentFor<RecapAddressActivity>()
 
         private const val CODE_SHIPPING_ADDRESS = 123
+        private const val CODE_CREATE_SHIPPING_ADDRESS = 122
         private const val CODE_BILLING_ADDRESS = 124
         private const val PAYMENT_REQUEST_CODE = 1602
 
@@ -111,10 +111,10 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
         } ?: run {
             goTo(AccountEditShippingAddressActivity.createIntent(this,
-                                                                 userAddress,
-                                                                 markAsFavorite = true,
-                                                                 restrictToCurrentStore = true),
-                 CODE_SHIPPING_ADDRESS)
+                    userAddress,
+                    markAsFavorite = true,
+                    restrictToCurrentStore = true),
+                    CODE_CREATE_SHIPPING_ADDRESS)
         }
     }
 
@@ -124,12 +124,19 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {
-            if (requestCode == CODE_SHIPPING_ADDRESS) {
-                recapAddressViewModel.updateShippingAddress(
-                    data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
-                    data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS))
-            } else if (requestCode == CODE_BILLING_ADDRESS){
-                recapAddressViewModel.updateBillingData()
+            when (requestCode) {
+                CODE_CREATE_SHIPPING_ADDRESS -> {
+                    recapAddressViewModel.updateShippingAddress(true,null)
+                }
+                CODE_SHIPPING_ADDRESS -> {
+                    recapAddressViewModel.updateShippingAddress(
+                            data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
+                            data?.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS))
+                }
+                CODE_BILLING_ADDRESS -> {
+                    recapAddressViewModel.updateBillingData()
+
+                }
             }
         }
         super.onActivityResult(requestCode, resultCode, data)

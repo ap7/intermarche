@@ -25,10 +25,12 @@ class CheckoutAddressesUseCase(
     fun isShippingMode(): Boolean {
         //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
         return data.chosenAccessMode == Store.AccessMode.SHIPPING
-                || data.pickedPackages.values.any { packages ->
-            packages.any {
-                it.pickedShippingType?.let { it.type != ShippingTypeEnum.RETPDV } ?: false
-            }
+                || isMkpShippingMode()
+    }
+
+    private fun isMkpShippingMode() = data.pickedPackages.values.any { packages ->
+        packages.any {
+            it.pickedShippingType?.let { shippingType -> shippingType.type != ShippingTypeEnum.RETPDV } ?: false
         }
     }
 
@@ -37,6 +39,10 @@ class CheckoutAddressesUseCase(
                 || data.pickedPackages.values.any { packages ->
             packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
         }
+    }
+
+    fun isEditAddressRestrictedToStore(): Boolean {
+        return  data.chosenAccessMode == Store.AccessMode.SHIPPING
     }
 
     fun getStore(): Store? {

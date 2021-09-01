@@ -114,7 +114,7 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     private val shippingListener = object : Listener {
         override fun onCreateAddress(templateAddress: UserAddress?) {
             startActivityForResult(
-                    AccountEditShippingAddressActivity.createIntent(requireContext(), templateAddress, markAsFavorite = true, restrictToCurrentStore = true),
+                    AccountEditShippingAddressActivity.createIntent(requireContext(), templateAddress, markAsFavorite = true, restrictToCurrentStore = shippingViewModel.isEditAddressRestrictedToStore()),
                     ADDRESS_PICKER_REQUEST_CODE
             )
         }

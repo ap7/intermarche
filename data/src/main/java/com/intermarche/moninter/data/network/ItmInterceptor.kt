@@ -62,7 +62,6 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             if (firstToken == null) {
                 reporter.reportError("Token is null\nrcId:${onlinePreferences.getAuthProfile()?.accountId}\napi:${chain.request().url()}")
                 Timber.e("Fake Response")
-                tokenProvider.signOut()
                 return Response.Builder()
                         .addHeader("content-type", "text")
                         .body(ResponseBody.create(MediaType.parse("text"), "test"))

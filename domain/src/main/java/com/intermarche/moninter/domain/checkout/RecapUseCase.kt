@@ -36,9 +36,4 @@ class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
         }
 
     val account = userProfile.getAccount()
-
-    val isAddressRestrictedToCurrentStore: Boolean
-        get() {
-            return checkoutInfosRepository.checkoutData.getMethod()?.accessMode == SHIPPING
-        }
 }

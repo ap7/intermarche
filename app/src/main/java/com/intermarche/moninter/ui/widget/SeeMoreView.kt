@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.widget
 
 import android.content.Context
+import android.content.res.Resources
+import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.View
@@ -67,11 +69,17 @@ class SeeMoreView : LinearLayout {
 
         orientation = VERTICAL
 
-        val font = ResourcesCompat.getFont(context, R.font.opensans);
+        val font: Typeface? = try {
+            ResourcesCompat.getFont(context, R.font.opensans)
+        } catch (e: Resources.NotFoundException) {
+            null
+        }
 
         //Setup Message Style
         messageView = TextView(context)
-        messageView.typeface = font
+        if (font != null) {
+            messageView.typeface = font
+        }
         messageView.setTextColor(ContextCompat.getColor(context, R.color.black))
         messageView.maxLines = DEFAULT_MAX_LINES
 

@@ -54,6 +54,8 @@ class CheckoutShippingAddressViewModel(
     val emptyState = ObservableField<EmptyStateViewModel>()
     val goToCartObserver = MutableLiveData<Unit>()
 
+
+    fun  isEditAddressRestrictedToStore() = checkoutAddressesUseCase.isEditAddressRestrictedToStore()
     /**
      * Force address changed (manual user operation)
      */

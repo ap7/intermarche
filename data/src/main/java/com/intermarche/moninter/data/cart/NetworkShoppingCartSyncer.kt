@@ -61,7 +61,6 @@ import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepository,
                                 private val storeManager: UserStoresManager,
@@ -71,28 +70,29 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 private val onlinePreferences: OnlinePreferences,
                                 private val checkoutApi: CheckoutApi,
                                 private val checkoutTunnelApi: CheckoutTunnelApi,
-                                private val debounceTimeMillis: Long = 1000,
                                 private val gson: Gson) : ShoppingCartSyncer() {
 
 
     private val needsUpdate = PublishSubject.create<Unit>()
+    private var needRsync = false
+
+    private var syncInProgress = false
 
     override val valorizationNeeded: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
     override val needReLoggingNeed: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
 
     override fun initialize() {
         compositeDisposable.clear()
-
-        // Synchronize data upon 'notifyChange' events
-        // Debounce every 700ms
-        // Cancel ongoing syncs when too long and a new one was sent later
         compositeDisposable += needsUpdate
-                .debounce(debounceTimeMillis, MILLISECONDS)
                 .switchMapSingle { processSync() }
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.computation())
-                .subscribe({}, {
+                .subscribe({
+                    checkForRsync()
+                }, {
                     Timber.e(it)
+                    checkForRsync()
+
                 })
 
         // Schedule an update when network is up again
@@ -103,8 +103,21 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 })
     }
 
+    private fun checkForRsync() {
+        syncInProgress = false
+        if (needRsync) {
+            notifyChange()
+            needRsync = false
+        }
+    }
+
     override fun notifyChange() {
-        needsUpdate.onNext(Unit)
+        if (!syncInProgress) {
+            syncInProgress = true
+            needsUpdate.onNext(Unit)
+        } else {
+            needRsync = true
+        }
     }
 
     override fun clearData(cartType: CartType): Completable {

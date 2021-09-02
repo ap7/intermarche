@@ -26,16 +26,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.inOrder
-import com.intermarche.moninter.utils.kapture
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -80,7 +71,7 @@ class NetworkShoppingCartSyncerTest {
     private val store = StoreData.Domain().store
 
     private val syncer by lazy {
-        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, cartApi, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock(), checkoutTunnelApi = mock(), gson = mock())
+        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, cartApi, networkInfoStream, onlinePreferences, checkoutApi = mock(), checkoutTunnelApi = mock(), gson = mock())
     }
 
     private val networkState = PublishSubject.create<Boolean>()
@@ -241,7 +232,7 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1))
+        given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.timer(200, MILLISECONDS).map { (shoppingCartData.json.responseCart1) })
 
         // When
         syncer.notifyChange()
@@ -249,10 +240,9 @@ class NetworkShoppingCartSyncerTest {
         syncer.notifyChange()
         syncer.notifyChange()
         syncer.notifyChange()
-        Thread.sleep(200)
-
+        Thread.sleep(400)
         // Then
-        verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat {
+        verify(shoppingCartAPI, twice()).synchronize(eq(store.id), any(), argThat {
             it.events.size == 2
         }, eq(listCatalog))
 
@@ -263,12 +253,12 @@ class NetworkShoppingCartSyncerTest {
                 ArgumentMatchers.isNull()
         )
 
-        verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
+        verify(shoppingCartRepository, atMost(2)).getElementsForSync(true)
     }
 
 
     @Test
-    fun should_abort_previous_sync_when_starting_new_one_is_not_connected() {
+    fun should_abort_sync_when_one_is_going_on() {
         // Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events1 = listOf(
@@ -303,29 +293,18 @@ class NetworkShoppingCartSyncerTest {
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
             }, eq(listCatalog))
 
-            // ! This one will be aborted ! (so never())
-            verify(shoppingCartRepository, never()).setSnapshotAfterSync(
-                    eq(events1),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
+
 
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId2" }
             }, eq(listCatalog))
 
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(
-                    eq(events2),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
+
         }
     }
 
     @Test
-    fun should_abort_previous_sync_when_starting_new_one_is_connected() {
+    fun should_reschedule_for_sync_when_a_previous_sync_finished() {
         // Given
         val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
         val events1 = listOf(
@@ -351,9 +330,8 @@ class NetworkShoppingCartSyncerTest {
 
         // When
         syncer.notifyChange()
-        Thread.sleep(400)
         syncer.notifyChange()
-        Thread.sleep(800)
+        Thread.sleep(1000)
 
         // Then
         inOrder(shoppingCartAPI, shoppingCartRepository) {
@@ -361,24 +339,12 @@ class NetworkShoppingCartSyncerTest {
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
             }, eq(listCatalog))
 
-            // ! This one will be aborted ! (so never())
-            verify(shoppingCartRepository, never()).setSnapshotAfterSync(
-                    eq(events1),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
 
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJson && it.productId == "productId2" }
             }, eq(listCatalog))
 
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(
-                    eq(events2),
-                    argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
+
         }
     }
 
@@ -427,12 +393,12 @@ class NetworkShoppingCartSyncerTest {
                 .assertValue { it is FilledSynchronizedItems && it.items.size == shoppingCartData.json.responseCart1.products.size }
 
         verify(shoppingCartAPI, once()).synchronize(eq(store.id),
-                                                    argThat { actions ->
-                                                        actions.contains("VALORISATION") && actions.contains("ANIMATIONS")
-                                                    },
-                                                    argThat { request ->
-                                                        request.events.size == 2 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
-                                                    }, eq(listCatalog))
+                argThat { actions ->
+                    actions.contains("VALORISATION") && actions.contains("ANIMATIONS")
+                },
+                argThat { request ->
+                    request.events.size == 2 && request.events[0].let { it is QuantityEventJson && it.productId == "productId1" }
+                }, eq(listCatalog))
         verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
     }
 

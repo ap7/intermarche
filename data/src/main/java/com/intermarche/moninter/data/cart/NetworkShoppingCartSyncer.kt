@@ -208,8 +208,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 }
                                 it
                             }
-                            .doOnSuccess {
-                                cartRepository.setSnapshotAfterSync(
+                            .flatMap {
+                                cartRepository.setSnapshotAfterSyncBlock(
                                         validatedItems = events,
                                         synchronizedItems = it,
                                         isUserConnected = isUserConnected,
@@ -239,7 +239,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 .map { it.toSynchronizedItems() }
                     }
                             .map {
-                                cartRepository.setSnapshotAfterSync(
+                                cartRepository.setSnapshotAfterSyncBlock(
                                         validatedItems = events,
                                         synchronizedItems = it,
                                         isUserConnected = isUserConnected,
@@ -259,7 +259,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, false, isUserConnected)
                             .map {
-                                cartRepository.setSnapshotAfterSync(
+                                cartRepository.setSnapshotAfterSyncBlock(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
@@ -279,7 +279,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepositoryV2(cartSnapshot, events, false, isUserConnected)
                             .map {
-                                cartRepository.setSnapshotAfterSync(
+                                cartRepository.setSnapshotAfterSyncBlock(
                                         validatedItems = events,
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,

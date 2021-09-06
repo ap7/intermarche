@@ -108,6 +108,7 @@ interface SyncingCartRepository {
      * @param synchronizedItems the contents of the snapshot
      */
     fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null)
+    fun setSnapshotAfterSyncBlock(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null): Single<SynchronizedItems>
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

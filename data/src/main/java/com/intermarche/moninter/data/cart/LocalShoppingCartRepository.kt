@@ -777,6 +777,43 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 })
     }
 
+    override fun setSnapshotAfterSyncBlock(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?): Single<SynchronizedItems> {
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
+            is Empty -> tuple(emptyList<DaoCartEvent>(),
+                    null,
+                    false,
+                    null,
+                    null,
+                    false)
+            is FilledSynchronizedItems -> {
+                val eventsV2 = getNewSnapshotEventsV2(synchronizedItems)
+                tuple(if (FeatureFlippingConfig.isMkpV2Enabled()) eventsV2 else synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
+                        synchronizedItems.lastSynchronizedDateTime,
+                        synchronizedItems.acceptsSubstitution,
+                        synchronizedItems.amount,
+                        synchronizedItems.detailPaniers,
+                        synchronizedItems.isPresentAlcoholProduct
+                )
+            }
+        }
+
+        return dao.replaceSnapshot(
+                validatedEventIds = validatedItems.map { it.id },
+                newEvents = newEvents,
+                lastSnapshotDate = lastSnapshotDate,
+                substitutionStatus = isSubstitutable,
+                snapshotPrice = snapshotPrice,
+                isUserConnected = isUserConnected,
+                detailsPaniers = detailsPanier,
+                cartId = cartId,
+                isPresentAlcoholProduct = isPresentAlcoholProduct)
+                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
+                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
+                .subscribeOn(ItmSchedulers.computation())
+                .toSingleDefault(synchronizedItems)
+
+    }
+
     private fun getNewSnapshotEventsV2(synchronizedItems: FilledSynchronizedItems): List<DaoCartEvent> {
         val events = mutableListOf<DaoCartEvent>()
         synchronizedItems.carts?.map { it.items.map { item -> events.add(item.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime)) } }

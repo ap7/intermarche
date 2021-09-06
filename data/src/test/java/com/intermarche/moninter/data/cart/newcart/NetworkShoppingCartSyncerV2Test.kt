@@ -32,16 +32,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.inOrder
-import com.intermarche.moninter.utils.kapture
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -183,7 +174,7 @@ class NetworkShoppingCartSyncerV2Test {
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
-        given(cartApi.synchronizeCart(any(), any(), any(), any())).willReturn(Single.just(shoppingCartData.responseCart1))
+        given(cartApi.synchronizeCart(any(), any(), any(), any())).willReturn(Single.timer(500,MILLISECONDS).map {shoppingCartData.responseCart1})
 
         // When
         syncer.notifyChange()
@@ -191,21 +182,14 @@ class NetworkShoppingCartSyncerV2Test {
         syncer.notifyChange()
         syncer.notifyChange()
         syncer.notifyChange()
-        Thread.sleep(200)
+        Thread.sleep(1000)
 
         // Then
-        verify(cartApi, once()).synchronizeCart(eq(store.id), any(), argThat {
+        verify(cartApi, twice()).synchronizeCart(eq(store.id), any(), argThat {
             it.events.size == 2
         }, any())
 
-        verify(shoppingCartRepository, once()).setSnapshotAfterSync(
-                eq(events),
-                argThat<FilledSynchronizedItems> { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems },
-                any(),
-                ArgumentMatchers.isNull()
-        )
-
-        verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
+        verify(shoppingCartRepository, atMost(2)).getElementsForSync(true)
     }
 
     @Test
@@ -245,23 +229,11 @@ class NetworkShoppingCartSyncerV2Test {
             }, any())
 
             // ! This one will be aborted ! (so never())
-            verify(shoppingCartRepository, never()).setSnapshotAfterSync(
-                    eq(events1),
-                    argThat<FilledSynchronizedItems> { it.carts?.get(0)?.items?.size == shoppingCartData.responseCart1.carts?.get(0)?.products?.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
 
             verify(cartApi, once()).synchronizeCart(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJsonV2 && it.itemId == "itemId2" }
             }, any())
 
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(
-                    eq(events2),
-                    argThat<FilledSynchronizedItems> { it.carts?.get(0)?.items?.size == shoppingCartData.responseCart1.carts?.get(0)?.products?.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
         }
     }
 
@@ -302,24 +274,12 @@ class NetworkShoppingCartSyncerV2Test {
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJsonV2 && it.itemId == "itemId1" }
             }, any())
 
-            // ! This one will be aborted ! (so never())
-            verify(shoppingCartRepository, never()).setSnapshotAfterSync(
-                    eq(events1),
-                    argThat<FilledSynchronizedItems> { it.carts?.get(0)?.items?.size == shoppingCartData.responseCart1.carts?.get(0)?.products?.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
+
 
             verify(cartApi, once()).synchronizeCart(eq(store.id), any(), argThat { request ->
                 request.events.size == 1 && request.events[0].let { it is QuantityEventJsonV2 && it.itemId == "itemId2" }
             }, any())
 
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(
-                    eq(events2),
-                    argThat<FilledSynchronizedItems> { it.carts?.get(0)?.items?.size == shoppingCartData.responseCart1.carts?.get(0)?.products?.size },
-                    any(),
-                    ArgumentMatchers.isNull()
-            )
         }
     }
 

@@ -129,7 +129,7 @@ class NetworkShoppingCartSyncerV2Test {
         assertThat(event.itemParentId).isEqualTo("")
         assertThat(event.catalog).isEqualTo(PDV)
 
-        verify(shoppingCartRepository).setSnapshotAfterSync(
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems },
                 eq(true),
@@ -311,9 +311,11 @@ class NetworkShoppingCartSyncerV2Test {
                 valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount, totalLoyaltyBenefit, "SUCCESS", "SUCCESS", emptyList()))))
 
         //When
+        syncer.testing = true
         val test = syncer.forceSyncNow(true).test()
 
         //Then
+
         test.assertNoErrors()
                 .assertValue { it is FilledSynchronizedItems && it.totalDiscount == totalDiscount }
                 .assertValue { it is FilledSynchronizedItems && it.totalLoyaltyCardBenefit == totalLoyaltyBenefit }
@@ -347,7 +349,7 @@ class NetworkShoppingCartSyncerV2Test {
 
         // Then
         verify(cartApi).synchronizeCart(any(), any(), any(), any())
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -367,7 +369,7 @@ class NetworkShoppingCartSyncerV2Test {
 
         // Then
         verify(cartApi).synchronizeCart(any(), any(), any(), any())
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -435,7 +437,7 @@ class NetworkShoppingCartSyncerV2Test {
         inOrder(cartApi, shoppingCartRepository) {
             verify(cartApi).clearSellerCart(eq("accountId"), any())
             verify(cartApi).synchronizeCart(eq(store.id), any(), captor.kapture(), any())
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
+            verify(shoppingCartRepository).setSnapshotAfterSyncBlock(eq(events), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
         }
         assertThat(captor.value.events).hasSize(2)
         assertThat(captor.value.events[0]).isInstanceOf(QuantityEventJsonV2::class.java)
@@ -467,7 +469,7 @@ class NetworkShoppingCartSyncerV2Test {
         // Then
         inOrder(shoppingCartRepository, cartApi) {
             verify(cartApi, once()).synchronizeCart(eq(store.id), any(), argThat { it.events.size == 2 }, any())
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+            verify(shoppingCartRepository, once()).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
             verify(cartApi, never()).clearSellerCart(any(), any())
         }
     }

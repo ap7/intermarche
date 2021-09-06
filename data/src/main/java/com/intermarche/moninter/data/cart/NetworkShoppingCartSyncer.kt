@@ -77,6 +77,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     private var needRsync = false
 
     private var syncInProgress = false
+    var testing = false
 
     override val valorizationNeeded: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
     override val needReLoggingNeed: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
@@ -161,8 +162,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
                 .flatMapObservable {
                     Observable.just(Deliveries(itmDeliveryMethods = it.getTimeSlots(),
-                                               mkpDeliveryMethods = it.getMkpPackages(),
-                                               defaultPaymentTypes = it.defaultPayments))
+                            mkpDeliveryMethods = it.getMkpPackages(),
+                            defaultPaymentTypes = it.defaultPayments))
                 }
                 .doOnError { error ->
                     if (error is ShoppingCartConflictFoundException) {
@@ -183,7 +184,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
      * *********************************************/
 
     // Use a Single<Unit> because RX does not support switchMapCompletable()
-    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value?: false)
+    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value ?: false)
             .map { Unit }
             .onErrorReturn {
                 Unit
@@ -209,12 +210,16 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 it
                             }
                             .flatMap {
-                                cartRepository.setSnapshotAfterSyncBlock(
-                                        validatedItems = events,
-                                        synchronizedItems = it,
-                                        isUserConnected = isUserConnected,
-                                        cartId = it.cartId
-                                )
+                                if (!testing) {
+                                    cartRepository.setSnapshotAfterSyncBlock(
+                                            validatedItems = events,
+                                            synchronizedItems = it,
+                                            isUserConnected = isUserConnected,
+                                            cartId = it.cartId
+                                    )
+                                } else {
+                                    Single.just(it)
+                                }
                             }
                 }
     }

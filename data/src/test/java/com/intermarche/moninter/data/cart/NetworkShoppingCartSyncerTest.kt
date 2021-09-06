@@ -122,7 +122,7 @@ class NetworkShoppingCartSyncerTest {
         assertThat(captor.value.shoppingCart).isNotNull()
         assertThat(captor.value.shoppingCart!!.products).hasSize(1)
 
-        verify(shoppingCartRepository).setSnapshotAfterSync(
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
                 eq(true),
@@ -160,7 +160,7 @@ class NetworkShoppingCartSyncerTest {
         assertThat(event.privateData).isEqualTo("privateData")
         assertThat(captor.value.shoppingCart).isNull()
 
-        verify(shoppingCartRepository).setSnapshotAfterSync(
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
                 eq(false),
@@ -246,7 +246,7 @@ class NetworkShoppingCartSyncerTest {
             it.events.size == 2
         }, eq(listCatalog))
 
-        verify(shoppingCartRepository, once()).setSnapshotAfterSync(
+        verify(shoppingCartRepository, once()).setSnapshotAfterSyncBlock(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
                 any(),
@@ -383,7 +383,9 @@ class NetworkShoppingCartSyncerTest {
         given(shoppingCartAPI.synchronize(any(), any(), any(), eq(listCatalog))).willReturn(Single.just(shoppingCartData.json.responseCart1.copy(
                 valorization = ValorizationJson(totalDiscount, "SUCCESS", totalLoyaltyBenefit, "SUCCESS", emptyList()))))
 
+
         //When
+        syncer.testing = true
         val test = syncer.forceSyncNow(true).test()
 
         //Then
@@ -421,7 +423,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(shoppingCartAPI).synchronize(any(), any(), any(), eq(listCatalog))
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -441,7 +443,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(shoppingCartAPI).synchronize(any(), any(), any(), eq(listCatalog))
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -482,7 +484,7 @@ class NetworkShoppingCartSyncerTest {
         inOrder(shoppingCartAPI, shoppingCartRepository) {
             verify(shoppingCartAPI).clear(eq("accountId"))
             verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture(), eq(listCatalog))
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
+            verify(shoppingCartRepository).setSnapshotAfterSyncBlock(eq(events), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
         }
         assertThat(captor.value.events).hasSize(1)
         assertThat(captor.value.shoppingCart).isNull()
@@ -540,7 +542,7 @@ class NetworkShoppingCartSyncerTest {
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 2 }, eq(listCatalog))
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
+            verify(shoppingCartRepository, once()).setSnapshotAfterSyncBlock(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
             verify(shoppingCartAPI, never()).clear(any())
         }
     }

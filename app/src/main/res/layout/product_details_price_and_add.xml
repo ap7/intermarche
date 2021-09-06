@@ -123,7 +123,8 @@
             android:transitionName="@string/shared_elt_origin_price"
             app:layout_constraintEnd_toEndOf="@+id/product_details_price"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="5,45 €" />
+            tools:text="5,45 €"
+            />
 
         <!-- Price / Unit -->
         <TextView android:id="@+id/product_details_quantity_price"

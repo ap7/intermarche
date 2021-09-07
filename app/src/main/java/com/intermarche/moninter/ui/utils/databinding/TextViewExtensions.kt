@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -105,7 +106,7 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
     }
 }
 
-@BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes",
+ @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes",
                 "drawableTint", "drawableTintRes",
                 "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
                 "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
@@ -116,7 +117,6 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
     try {
         val drawables = listOf(start, top, end, bottom).map {
             if (it != null)
-//                view.context.getDrawable(it) else null
             AppCompatResources.getDrawable(view.context, it) else null
         }
         drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,

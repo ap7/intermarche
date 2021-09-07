@@ -115,13 +115,20 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             }
                             productDetails?.let {
                                 val layoutParamsProductDetails = productDetails.layoutParams as? MarginLayoutParams
-                                layoutParamsProductDetails?.setMargins(0, if (slideOffset >= 0) (-initialProductCellHeight!! * slideOffset).toInt() else 0, 0, 0)
+                                layoutParamsProductDetails?.setMargins(0, (-initialProductCellHeight!! * correctSlideOffset(slideOffset)).toInt(), 0, 0)
                                 it.layoutParams = layoutParamsProductDetails
                             }
 
                         }
                     }
 
+                    private fun correctSlideOffset(slideOffset: Float): Float {
+                        return if (slideOffset > 1.0f)
+                            1.0f
+                        else {
+                            if (slideOffset < 0.0) 0.0F else slideOffset
+                        }
+                    }
 
                     override fun onStateChanged(bottomSheet: View, newState: Int) {
                         //Here listen all of action bottomsheet

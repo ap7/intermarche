@@ -419,7 +419,7 @@
 
 					<androidx.constraintlayout.widget.ConstraintLayout
 						android:layout_width="match_parent"
-						android:layout_marginTop="@dimen/value_40dp"
+						android:layout_marginTop="@dimen/value_32dp"
 						android:paddingBottom="@dimen/value_24dp"
 						android:layout_height="wrap_content">
 
@@ -427,13 +427,13 @@
 							android:id="@+id/text_innit_incentive"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
-							android:layout_marginTop="@dimen/value_32dp"
 							android:fontFamily="@font/intermarche_bold"
 							android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
 							android:text="@string/personalize_smartconso_incentive"
 							android:textColor="@color/black"
 							android:textSize="17sp"
 							android:textStyle="bold"
+							app:layout_constraintTop_toTopOf="parent"
 							app:layout_constraintLeft_toLeftOf="parent"
 							app:layout_constraintRight_toRightOf="parent"/>
 

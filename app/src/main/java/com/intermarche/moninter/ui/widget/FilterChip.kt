@@ -33,8 +33,6 @@ class FilterChip : LinearLayout {
 
     private lateinit var chipText: TextView
     private lateinit var chipDeleteImage: ImageView
-    private var chipColor: Int = context.getColorCompat(R.color.filter_brand)
-    private var chipStrokeWidth: Int = context.convertDpToPixel(1)
 
     private fun init() {
         inflate(R.layout.chip_view, true)
@@ -50,25 +48,6 @@ class FilterChip : LinearLayout {
 
     fun setText(text: CharSequence) {
         chipText.wording = text
-    }
-
-    fun setChipColor(@ColorRes color: Int) {
-        chipColor = context.getColorCompat(color)
-        (background as GradientDrawable).apply {
-            setStroke(chipStrokeWidth, chipColor)
-        }
-        chipDeleteImage.drawable?.tint(chipColor)
-    }
-
-    fun setStrokeWidth(@Dimension width: Int) {
-        (background as GradientDrawable).apply {
-            chipStrokeWidth = width
-            setStroke(width, chipColor)
-        }
-    }
-
-    fun setMaxTextViewWidth(@Dimension width: Int) {
-        chipText.maxWidth = width
     }
 
     fun setOnDeleteClicked(onClick: () -> Unit) {

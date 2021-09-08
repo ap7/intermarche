@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="@dimen/value_40dp"
+
     tools:background="@drawable/bg_chip"
     tools:orientation="horizontal"
     tools:parentTag="android.widget.LinearLayout">
@@ -30,5 +31,5 @@
         android:contentDescription="@string/delete"
         android:focusable="true"
         android:padding="@dimen/value_8dp"
-        android:src="@drawable/ic_close_chips"/>
+		android:src="@drawable/ic_close_chips"/>
 </merge>

@@ -298,7 +298,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 fun Query.Filter.toChipView(view: View, onFilterDelete: ((filter: Query.Filter) -> Unit)?): FilterChip {
     return FilterChip(view.context).apply {
         setText(name)
-        setChipColor(type.toColor())
-        setOnDeleteClicked { onFilterDelete!!(this@toChipView) }
+        setOnDeleteClicked { onFilterDelete?.invoke(this@toChipView) }
     }
 }

@@ -12,7 +12,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.NestedScrollView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
@@ -20,15 +19,12 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
-import com.getkeepsafe.taptargetview.TapTargetView
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.databinding.BottomViewUnavailableBinding
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -40,15 +36,10 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs.ALTERNATE
 import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.databinding.BOTTOM_ANIMATION_APPEAR
-import com.intermarche.moninter.ui.utils.databinding.BOTTOM_ANIMATION_DISAPPEAR
-import com.intermarche.moninter.ui.widget.HighlightFeatureListener
-import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.*
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import timber.log.Timber
@@ -62,9 +53,6 @@ open class ProductDetailsFragment : BaseFragment() {
     open val viewModel: ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
 
     private var isScrollToNutritionTableEnabled = false
-
-    //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
-    private var highLightFeatureProductCanBeDisplayed = false
 
     //Used while showing highlights to block the tabbar display
     private var blockTabBarDisplay = false
@@ -134,11 +122,9 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     lateinit var binding: ProductDetailsFragmentBinding
-    lateinit var bottomViewBinding: BottomViewUnavailableBinding
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(inflater, R.layout.product_details_fragment, container, false)
-        bottomViewBinding = DataBindingUtil.inflate(inflater, R.layout.bottom_view_unavailable, container, false)
         binding.model = viewModel
         if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
@@ -268,19 +254,6 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         })
 
-        viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { trackingInfos ->
-            if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
-                viewModel.unavailableBottomViewModel.showView()
-                (activity as? BaseActivity)?.let { safeActivity ->
-                    tagManager.tagEvent(safeActivity, appellant = getString(trackingInfos.first), eventLabel = trackingInfos.second, eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                }
-            }
-        })
-
-        viewModel.unavailableBottomViewModel.ctaClicked.observe(viewLifecycleOwner, Observer {
-            openFormInFragment(viewModel.getUsabillaUnavailableKey(), R.id.container_usabilla_fp, screenshotUsabilla)
-        })
-
         viewModel.onShowStatePopup.observe(viewLifecycleOwner, Observer {
             activity?.let {
                 val alertDialogBuilder = AlertDialog.Builder(it)
@@ -388,7 +361,6 @@ open class ProductDetailsFragment : BaseFragment() {
 
                 binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
                 binding.scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
-                    dismissUnavaibleBottomViewIfPossible()
                     updateScrollTabValue(scrollY)
                 }
                 lastTabList = list
@@ -416,9 +388,4 @@ open class ProductDetailsFragment : BaseFragment() {
 
     }
 
-    private fun dismissUnavaibleBottomViewIfPossible() {
-        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.animatedViewVisibility.get() == BOTTOM_ANIMATION_APPEAR && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
-            viewModel.unavailableBottomViewModel.hideView()
-        }
-    }
 }

@@ -6,9 +6,6 @@ import com.usabilla.sdk.ubform.Usabilla
 
 const val USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT: String = "back_questionnaire_innit"
 
-const val USABILLA_FORM_CLICK_PRODUCT_UNAVAILABLE: String = "602a98c1db7a9040ad7ed46b"
-const val USABILLA_FORM_CLICK_PRODUCT_NO_STOCK: String = "602e2f76c91e021a9c4eb03e"
-
 const val USABILLA_FORM_ID_SES_SURVEY = "5f3fac3cd2746374e260094b"
 
 const val USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY = "5f75954937010176bf327b4e"

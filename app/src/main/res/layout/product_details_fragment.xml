@@ -49,7 +49,6 @@
                         bind:productUnavailable="@{model.productUnavailable}"
                         bind:model="@{model}"
                         bind:featureFlippingScan="@{model.isScanExtendedEnabled}"
-                        bind:featureFlippingCta="@{model.isScanExtendedCTAEnabled}"
                         bind:typeInfo="@{model.productInfoUnavailableType}" />
 
                     <View style="@style/separatorHorizontal" />
@@ -360,15 +359,6 @@
                 android:id="@+id/container_usabilla_fp"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-
-            <include layout="@layout/bottom_view_unavailable"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                tools:visibility="gone"
-                bind:viewModel="@{model.unavailableBottomViewModel}" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

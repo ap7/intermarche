@@ -211,12 +211,6 @@
       "isEnabled": true
     },
     {
-      "id": "scan_extended_unavailable_cta",
-      "name": "scan étendu CTA",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "scan_extended_v_2",
       "name": "scan étendu v2",
       "description": "",

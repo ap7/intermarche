@@ -559,12 +559,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideSharedPreferencesUnavailableRepository(application: Application): SharedPreferencesUnavailableRepository {
-        return SharedPreferencesUnavailableRepository(application)
-    }
-
-    @Provides
-    @Singleton
     fun provideLoyaltyCache(gson: Gson, diskLruCache: DiskLruCache): Cache<LoyaltyState> {
         return LRUPersistentCache(gson = gson,
                                   type = LoyaltyState::class.java,

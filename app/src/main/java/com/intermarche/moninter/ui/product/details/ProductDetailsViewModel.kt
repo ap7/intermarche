@@ -28,7 +28,6 @@ import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -63,8 +62,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.system.USABILLA_FORM_CLICK_PRODUCT_NO_STOCK
-import com.intermarche.moninter.system.USABILLA_FORM_CLICK_PRODUCT_UNAVAILABLE
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -92,7 +89,6 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
-import com.intermarche.moninter.ui.utils.BottomViewUnavailableModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
@@ -117,7 +113,6 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val productDetailsInteractor: GetProductDetailsInteractor,
                                      private val scoreLevelsRepository: ScoreLevelsRepository,
                                      private val dynamicPositionsRepository: DynamicPositionsRepository,
-                                     private val unavailableRepository: SharedPreferencesUnavailableRepository,
                                      private val remoteParamsUseCase: RemoteParamsUseCase) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, cartInitialQuantityLabel: String = "", stoFormat: StoFormat?, openedFrom: OpenedFrom? = null): ProductDetailsViewModel {
 
@@ -126,7 +121,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, cartInitialQuantityLabel = cartInitialQuantityLabel, unavailableRepository = unavailableRepository, stoFormat = stoFormat, openedFrom = openedFrom, remoteParamsUseCase = remoteParamsUseCase)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, cartInitialQuantityLabel = cartInitialQuantityLabel, stoFormat = stoFormat, openedFrom = openedFrom, remoteParamsUseCase = remoteParamsUseCase)
     }
 }
 
@@ -142,7 +137,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    private val scoreLevelsRepository: ScoreLevelsRepository,
                                    private val dynamicPositionsRepository: DynamicPositionsRepository,
                                    cartInitialQuantityLabel: String = "",
-                                   unavailableRepository: SharedPreferencesUnavailableRepository,
                                    val stoFormat: StoFormat?,
                                    private val openedFrom: OpenedFrom?,
                                    remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver, TransitionListener {
@@ -154,7 +148,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productInfoUnavailableType = ((productDetails?.product)
             ?: product).productInfoUnavailableType
     val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
-    val isScanExtendedCTAEnabled = FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()
     val onLabelClicked: MutableLiveData<Pair<Int, Int>> = MutableLiveData()
     val onSimilarOfferUpdated: MutableLiveData<String> = MutableLiveData()
     val onExpendLabels: MutableLiveData<Boolean> = MutableLiveData()
@@ -164,7 +157,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onDetailSellerClick: MutableLiveData<String> = MutableLiveData()
     val onEcoTaxClick: MutableLiveData<Unit> = MutableLiveData()
-    val onProductUnavailableClicked: MutableLiveData<Pair<Int, String>> = MutableLiveData()
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onLotProductCompositionClick: MutableLiveData<Product> = MutableLiveData()
@@ -176,7 +168,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         product.addToCartRules?.addToCart ?: true
     })
     val priceVisibility: ObservableBoolean = ObservableBoolean(!(product.idProduit.isBlank() && product.addToCartRules?.addToCart == false))
-    val unavailableBottomViewModel = BottomViewUnavailableModel(productUnavailable, productInfoUnavailableType, unavailableRepository)
     val isNoAlimentaryLegalMentionVisible = ObservableBoolean(false)
 
     val imageUrlEnergyClass = ObservableField<String?>()
@@ -430,19 +421,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         onEcoTaxClick.value = Unit
     }
 
-    fun unavailableClick() {
-        onProductUnavailableClicked.value = Pair(R.string.interaction_unavailable_product, productDetails?.product?.idProduit
-                ?: "")
-    }
-
-    fun unavailableFindClick() {
-        onProductUnavailableClicked.value = Pair(R.string.interaction_find_product, getProductCategory())
-    }
-
-    fun unavailableAskClick() {
-        onProductUnavailableClicked.value = Pair(R.string.interaction_ask_product, getProductCategory())
-    }
-
     fun onInnitTopClicked() {
         innitTopClickedObservable.value = true
     }
@@ -612,20 +590,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         if (productAlternatives.get()?.showIncentiveBlock == true) tagManager.sendAlternativeProductsInteraction()
     }
 
-    fun getProductCategory(): String {
-        return productDetails?.idTypeStockage ?: ""
-    }
-
-    fun getUsabillaUnavailableKey(): String {
-        return when (((productDetails?.product)
-                ?: product).productInfoUnavailableType) {
-            PRODUCT_NOT_SOLD_IN_PDV ->
-                USABILLA_FORM_CLICK_PRODUCT_UNAVAILABLE
-            PRODUCT_STOCK_ZERO -> USABILLA_FORM_CLICK_PRODUCT_NO_STOCK
-            null -> ""
-        }
-    }
-
     private fun onFinishedFlashSaleCountDown() {
         countDownTimerFlashSale = null
         removeFlashSaleFromShoppingCart(productId = product.getIdProduct())
@@ -771,7 +735,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
-        unavailableBottomViewModel.displayIfNeeded()
     }
 
     // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean

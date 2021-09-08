@@ -400,6 +400,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
+    fun onQuestionnaireSESUpdated(answered: Boolean, hasOptin: Boolean = true) {
+        userProperties[USER_QUEST_OPTIN] = if (!hasOptin) null else answered.toFormattedIntGa()
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
     fun onLoyaltyStoreRemoved() {
         userProperties.remove(USER_FID_STORE_ID_ITM_KEY)
         updateUserPropertiesListener?.onUpdateUserProperties()
@@ -543,6 +548,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PAGE_FILTER_KEY = "page_filter"
         const val PAGE_SORT_KEY = "page_sort"
         const val USER_SES_OPTIN = "user_ses_optin"
+        const val USER_QUEST_OPTIN = "user_questionnaire_optin"
         const val THEMATIQUE_NAME_KEY = "thematique_name"
         const val MOBILE_LANDING_KEY = "mobile_landing_key"
         const val CONSUMPTION_TYPE_KEY = "consumption_type"

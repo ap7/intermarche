@@ -132,6 +132,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                     this.setCancelable(false)
                     this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
                         tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
+                        tagContext.onQuestionnaireSESUpdated(false, false)
                         dialogInterface.dismiss()
                         viewModel.deleteSmartConsoPreferences(true)
                     }
@@ -240,6 +241,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                         tagManager.tagScreenView(this@SmartConsoPrefencesRecapActivity, appellant = getString(R.string.screen_reset_ses))
                         tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_reset), getString(R.string.event_label_reset))
                         dialogInterface.dismiss()
+                        tagContext.onQuestionnaireSESUpdated(false, true)
                         viewModel.deleteSmartConsoPreferences(false)
                     }
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->

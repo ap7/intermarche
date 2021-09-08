@@ -178,6 +178,11 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         }
     }
 
+    override fun onStop() {
+        tagContext.onQuestionnaireSESUpdated(!viewModel.shouldDisplayAlertExit())
+        super.onStop()
+    }
+
     private fun refreshAfterFiltersChange() {
         recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
         recyclerViewQuestions.adapter?.notifyDataSetChanged()

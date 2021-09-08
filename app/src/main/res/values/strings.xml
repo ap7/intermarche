@@ -2254,7 +2254,7 @@
     <string name="conso_mieux_reports_date_explanation">* Votre écran "Mes produits avec Score Innit" est actualisé le lendemain de toutes modifications de vos préférences.</string>
     <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
-    <string name="conso_mieux_reports_shopping">Accéder aux rayons</string>
+	<string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
     <string name="conso_mieux_saved">Mes € économisés</string>
     <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
     <string name="conso_mieux_savings_part_ri">Remises immédiates</string>

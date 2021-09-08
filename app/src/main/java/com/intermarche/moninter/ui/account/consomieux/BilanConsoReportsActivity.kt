@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -50,7 +51,7 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                         goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
                     }
                     SavingsRedirection.SHOPPING -> {
-                        goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT))
+                        goTo(ProductUniversesActivity.createIntent(this, contextType = Type.ACCOUNT))
                     }
                 }
             }

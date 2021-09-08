@@ -465,10 +465,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val productDetailsInfoVisibility = ObservableBoolean(false)
     val ecoTaxPrice = ObservableField<Double>()
 
-    //Brand Section
-    val brandImageUrl = ObservableField<String>()
-    val brandImageVisibility = ObservableBoolean(false)
-
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
     val lotProductsViewModelList = ObservableArrayList<ProductItemViewModel>()
@@ -770,10 +766,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
         })
         infoNutritionVisibility.set(productDetails.informations != null || productDetails.origin != null || productDetails.nutrition != null)
-        productDetails.productBrandImage?.let {
-            brandImageVisibility.set(true)
-            brandImageUrl.set(it)
-        }
 
         showPictograms(productDetails.product.pictograms)
 

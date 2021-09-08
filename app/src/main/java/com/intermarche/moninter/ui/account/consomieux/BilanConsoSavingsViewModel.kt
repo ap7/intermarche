@@ -33,7 +33,7 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
     init {
         dateSelected.value = BilanConsoDateSelected.CURRENT_YEAR
     }
-    
+
     val totalSaved = ObservableString("")
     val loyaltySaved = ObservableString("-")
     val loyaltyAmount = ObservableDouble(0.0)
@@ -71,7 +71,7 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
                             immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
                             totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                             checkTrackingsInfos()
-                            isEcommerce()
+                            getEcommerceStatus()
                         }, {
                             Timber.e(it)
                             emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(

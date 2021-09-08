@@ -43,7 +43,7 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
 
     // Buttons
     val availableQuestionsButton = ObservableString("")
-    val availableQuestionsAlpha = ObservableFloat(getAvailableQuestionsAlpha())
+    val availableQuestionsAlpha = ObservableFloat(getAvailableQuestionsAlphaValue())
 
     val validateLiveData = MutableLiveData<Boolean>()
 
@@ -115,7 +115,7 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
 
     fun getAvailableQuestions(context: Context): String = context.resources.getQuantityString(R.plurals.score_filter_button_questions_filtered, getAvailableQuestions(), getAvailableQuestions())
 
-    private fun getAvailableQuestionsAlpha() = if (getAvailableQuestions() == 0) 0.5f else 1f
+    private fun getAvailableQuestionsAlphaValue() = if (getAvailableQuestions() == 0) 0.5f else 1f
 
     private fun getAvailableQuestions() = smartConsoPreferencesQuestionnaire.getAvailableQuestions(actualFilters).size
 
@@ -145,7 +145,7 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
                 }
             }
             availableQuestionsButton.set(getAvailableQuestions(button.context))
-            availableQuestionsAlpha.set(getAvailableQuestionsAlpha())
+            availableQuestionsAlpha.set(getAvailableQuestionsAlphaValue())
         }
     }
 

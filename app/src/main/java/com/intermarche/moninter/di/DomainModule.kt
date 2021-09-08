@@ -84,6 +84,8 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
+import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
@@ -544,6 +546,22 @@ class DomainModule {
             scoreLevelsRepository,
             smartConsoPreferencesRepository,
             questionnairePreferencesRepository
+    )
+
+    @Provides
+    @Singleton
+    fun provideScanHistoryUseCase(
+            scanRepository: ScanHistoryRepository,
+            productRepository: ProductDetailsRepository,
+            scoreLevelsRepository: ScoreLevelsRepository,
+            storesManager: UserStoresManager,
+            userProfile: UserProfile
+    ) = ScanHistoryUseCase(
+            scanRepository,
+            productRepository,
+            scoreLevelsRepository,
+            storesManager,
+            userProfile
     )
 
     @Provides

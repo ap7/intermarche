@@ -41,7 +41,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
     val skipEnabled = ObservableBoolean(isSkipQuestionEnabled())
     val validateEnabled = ObservableBoolean(getEnableValueForButton())
     val validateAlpha = ObservableFloat(getAlphaValueForButton())
-    val validateMessage = ObservableInt(getValidateMessage())
+    val validateMessage = ObservableInt(getValidationMessage())
 
     val screenWidth = screenSize.widthPixels
     val screenHeight = screenSize.heightPixels
@@ -266,7 +266,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
 
         validateAlpha.set(getAlphaValueForButton())
         validateEnabled.set(getEnableValueForButton())
-        validateMessage.set(getValidateMessage())
+        validateMessage.set(getValidationMessage())
         skipEnabled.set(isSkipQuestionEnabled())
     }
 
@@ -278,7 +278,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
         return smartConsoPreferencesQuestionEntry.hasTemporaryAnswer()
     }
 
-    private fun getValidateMessage(): Int {
+    private fun getValidationMessage(): Int {
         return if (smartConsoPreferencesQuestionEntry.hasAnswer()) R.string.smart_conso_modify else R.string.smart_conso_validate
     }
     //endregion

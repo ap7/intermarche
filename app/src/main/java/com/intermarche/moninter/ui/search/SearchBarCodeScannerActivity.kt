@@ -3,7 +3,10 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
+import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
@@ -15,9 +18,11 @@ import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -116,6 +121,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
             if (productDetails != null) {
                 lastEanScanned = ""
                 if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
+                    barCodeviewModel.storeEan(it.first)
                     showScanResult(ProductQuickViewFragment.newInstance(productDetails))
                 } else {
                     goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
@@ -208,6 +214,12 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
     }
 
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        val inflater: MenuInflater = menuInflater
+        inflater.inflate(R.menu.scan_menu, menu)
+        return true
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {
@@ -216,6 +228,8 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
             } else {
                 super.onBackPressed()
             }
+        } else if (item.itemId == R.id.scan_history) {
+            goTo(ScanHistoryActivity.createIntent(this))
         }
         return true
     }

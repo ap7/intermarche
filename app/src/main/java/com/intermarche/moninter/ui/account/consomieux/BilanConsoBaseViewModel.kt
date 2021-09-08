@@ -79,7 +79,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         }
     }
 
-    protected fun isEcommerce() {
+    protected fun getEcommerceStatus() {
         storesManager?.let { store ->
             disposable += observeSearchType(store)
                     .subscribeOn(ItmSchedulers.io())

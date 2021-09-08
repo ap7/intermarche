@@ -111,7 +111,7 @@ fun loadLeftDrawable(button: Button, url: String) {
 }
 
 private class LeftDrawableTarget(private val button: Button) : SimpleTarget<Drawable>() {
-    override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
+    override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
         button.drawableLeft = resource
     }
 }

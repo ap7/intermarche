@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnChangePdv
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignInClick
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
+import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.utils.getViewModel
@@ -59,6 +60,7 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
                 }
                 OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
                 LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
+                FavouriteCallback.LaunchScanHistoryActivity -> goTo(ScanHistoryActivity.createIntent(this))
             }
         })
     }

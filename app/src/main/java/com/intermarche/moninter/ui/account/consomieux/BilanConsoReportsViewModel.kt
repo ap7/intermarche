@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.consomieux
 
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -81,7 +80,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                                     ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
                         }))
             }
-            isEcommerce()
+            getEcommerceStatus()
         }
     }
 

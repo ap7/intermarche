@@ -47,6 +47,10 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
         _callback.value = LaunchFavouriteProductsActivity
     }
 
+    fun onScanHistoryProductsClick() {
+        _callback.value = FavouriteCallback.LaunchScanHistoryActivity
+    }
+
     fun onFavouriteListsClick() {
         _callback.value = LaunchFavouriteListsActivity
     }
@@ -127,6 +131,7 @@ class FavouriteViewModelFactory(val storesManager: UserStoresManager, val userSe
 
 sealed class FavouriteCallback {
     object LaunchFavouriteProductsActivity : FavouriteCallback()
+    object LaunchScanHistoryActivity : FavouriteCallback()
     object LaunchFavouriteListsActivity : FavouriteCallback()
     object LaunchMemoActivity : FavouriteCallback()
     object OnChangePdv : FavouriteCallback()

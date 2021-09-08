@@ -76,6 +76,7 @@ import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivi
 import com.intermarche.moninter.ui.prospectus.view.*
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
+import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
@@ -136,6 +137,7 @@ interface AppComponent {
     fun inject(activity: AccountOrdersActivity)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
+    fun inject(activity: ScanHistoryActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)

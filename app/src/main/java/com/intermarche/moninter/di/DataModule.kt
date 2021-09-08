@@ -93,6 +93,7 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.category.RawProductCategories
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository
 import com.intermarche.moninter.data.network.product.recommendation.RecommendationRepositoryImp
+import com.intermarche.moninter.data.network.product.scan.ScanHistoryRepositoryImp
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
@@ -119,6 +120,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
+import com.intermarche.moninter.data.scan.ScanHistoryDao
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
@@ -164,6 +166,7 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
@@ -451,6 +454,12 @@ class DataModule {
     }
 
     @Provides
+    @Singleton
+    fun provideScanHistoryRepository(scanHistoryDao: ScanHistoryDao): ScanHistoryRepository {
+        return ScanHistoryRepositoryImp(scanHistoryDao)
+    }
+
+    @Provides
     fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>, scoreLevelsRepository: ScoreLevelsRepository): ProductSearchRepository {
         return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct, scoreLevelsRepository)
     }
@@ -708,6 +717,12 @@ class DataModule {
     @Singleton
     fun provideFireBaseTagManager(firebaseAnalytics: FirebaseAnalytics, dmpTagUseCase: DmpTagUseCase, context: Context): FireBaseTagManager {
         return FireBaseTagManager(firebaseAnalytics, dmpTagUseCase, context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideScanHistoryDao(context: Context): ScanHistoryDao {
+        return ScanHistoryDao(context)
     }
 
     @Provides

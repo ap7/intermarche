@@ -201,7 +201,7 @@ private fun loadIntoBackground(view: View, url: String?): Boolean {
 }
 
 private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(view.width, view.height) {
-    override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
+    override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
         view.background = resource
     }
 }

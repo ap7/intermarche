@@ -330,8 +330,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     }
 
-    private fun getBenefitUi() = benefits.map { it.toUiBenefit(resources, Locale.getDefault(), currency) }
-    private fun getBenefitConditions() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
+    private fun getBenefitUiList() = benefits.map { it.toUiBenefit(resources, Locale.getDefault(), currency) }
+    private fun getBenefitConditionsList() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
 
 
     /* ****************************************
@@ -519,9 +519,9 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         hasBenefit.set(benefits.isNotEmpty())
 
         benefitConditions.clear()
-        benefitConditions.addAll(getBenefitConditions())
+        benefitConditions.addAll(getBenefitConditionsList())
         benefitUi.clear()
-        benefitUi.addAll(getBenefitUi())
+        benefitUi.addAll(getBenefitUiList())
     }
 
 

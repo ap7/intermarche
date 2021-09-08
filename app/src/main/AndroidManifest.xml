@@ -295,6 +295,10 @@
         <activity android:name=".ui.search.SearchBarCodeScannerActivity"
             android:label="@string/scan_bar_title"
             android:parentActivityName=".ui.search.view.SearchActivity" />
+        <activity android:name=".ui.scan.ScanHistoryActivity"
+            android:label="@string/scan_history_title"
+            android:parentActivityName=".ui.search.SearchBarCodeScannerActivity"
+			android:theme="@style/AppTheme.NavigableActivity" />
         <activity android:name=".ui.SignOutActivity" />
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity" />
         <activity android:name="com.queue_it.androidsdk.QueueActivity" />

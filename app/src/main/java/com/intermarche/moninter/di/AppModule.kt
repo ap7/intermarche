@@ -92,6 +92,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
@@ -207,6 +208,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFa
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
+import com.intermarche.moninter.ui.scan.ScanHistoryViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
@@ -776,6 +778,24 @@ class AppModule(private val application: Application) {
         return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager,paramsUseCase = paramsUseCase)
     }
 
+    @Provides
+    fun provideScanHistoryViewModelFactory(
+            useCase: ScanHistoryUseCase,
+            shoppingCart: ShoppingCart,
+            resources: AndroidResources,
+            userSession: UserSession,
+            tagContext: TagContext,
+            remoteParamsUseCase: RemoteParamsUseCase): ScanHistoryViewModelFactory {
+        return ScanHistoryViewModelFactory(
+            useCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        )
+    }
+
 
     @Provides
     @Singleton
@@ -918,8 +938,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase): BarCodeViewModeSearchFactory {
-        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase = remoteParamsUseCase)
+    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase, scanHistoryUseCase: ScanHistoryUseCase): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase = remoteParamsUseCase, scanHistoryUseCase = scanHistoryUseCase)
     }
 
     @Provides

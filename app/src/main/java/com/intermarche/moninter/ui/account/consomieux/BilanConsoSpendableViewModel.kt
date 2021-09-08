@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.consomieux
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableFloat
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
@@ -72,7 +71,7 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                         emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                                 ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
                     })
-            isEcommerce()
+            getEcommerceStatus()
         }
     }
 

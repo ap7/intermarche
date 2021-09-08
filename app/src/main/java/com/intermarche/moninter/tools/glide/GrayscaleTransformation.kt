@@ -15,11 +15,11 @@ import java.security.MessageDigest
 
 class GrayscaleTransformation(private val bitmapPool: BitmapPool) : Transformation<Bitmap> {
 
-    override fun updateDiskCacheKey(messageDigest: MessageDigest?) {}
+    override fun updateDiskCacheKey(messageDigest: MessageDigest) { }
 
     constructor(context: Context) : this(Glide.get(context).bitmapPool)
 
-    override fun transform(context: Context?, resource: Resource<Bitmap>, outWidth: Int, outHeight: Int): Resource<Bitmap>? {
+    override fun transform(context: Context, resource: Resource<Bitmap>, outWidth: Int, outHeight: Int): Resource<Bitmap> {
         val source = resource.get()
 
         val width = source.width
@@ -38,7 +38,11 @@ class GrayscaleTransformation(private val bitmapPool: BitmapPool) : Transformati
         paint.colorFilter = ColorMatrixColorFilter(saturation)
         canvas.drawBitmap(source, 0f, 0f, paint)
 
-        return BitmapResource.obtain(bitmap, bitmapPool)
-    }
+        val newResource: Resource<Bitmap>? = BitmapResource.obtain(bitmap, bitmapPool)
 
+        newResource?.let {
+            return newResource
+        }
+        return resource
+    }
 }

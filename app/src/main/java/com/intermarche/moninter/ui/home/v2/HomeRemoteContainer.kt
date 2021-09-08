@@ -105,7 +105,7 @@ fun setImageUrlStart(textView: TextView, imageUrl: String) {
     Glide.with(textView.getContext())
             .load(imageUrl)
             .into(object : SimpleTarget<Drawable>(100, 100) {
-                override fun onResourceReady(resource: Drawable?, transition: Transition<in Drawable>?) {
+                override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
                     textView.setCompoundDrawablesWithIntrinsicBounds(resource, null, null, null)
 
                 }

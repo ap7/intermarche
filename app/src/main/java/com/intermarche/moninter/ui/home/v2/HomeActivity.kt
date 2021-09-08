@@ -11,6 +11,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.ui.unit.ExperimentalUnitApi
 import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
@@ -25,9 +27,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.databinding.HomeRemoteConfigCardLayoutBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
@@ -38,8 +40,6 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
-import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
@@ -52,7 +52,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ShortcutFactory
@@ -69,15 +68,13 @@ import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
-import com.intermarche.moninter.ui.home.view.PendingOrderViewManager
+import com.intermarche.moninter.ui.home.view.PendingOrderSection
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -89,6 +86,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
@@ -100,12 +98,9 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.Optional
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.BiFunction
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.home_activity.*
-import kotlinx.android.synthetic.main.home_pending_order.*
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
@@ -182,11 +177,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
                                 ::showProspectus,
                                 { viewModel.retryProspectusesLoad() })
-    }
-
-    private val pendingOrderViewManager by lazy {
-        PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
-                                { goTo(OrderDetailActivity.createIntent(this, it)) })
     }
 
     val disposables = CompositeDisposable()
@@ -337,8 +327,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
         handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
-        home_pending_order_title.wording = getString(R.string.my_order_home_title)
-
         bindings.homeGalleriesViewModel = viewModel.homeGalleries.apply {
             listener = this@HomeActivity
             this@HomeActivity.lifecycle.addObserver(this)
@@ -414,6 +402,8 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         }
     }
 
+    @ExperimentalUnitApi
+    @ExperimentalMaterialApi
     override fun onResume() {
         super.onResume()
         manageInAppBatch()
@@ -517,15 +507,15 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                                                           tagManager.sendStickersBalances(stickersBalances)
                                                                       }
                                                                       val uiPendingOrder = it.first
-                                                                      val loyaltyState = it.second
                                                                       if (uiPendingOrder.isPresent) {
-                                                                          home_pending_order_container.show()
-                                                                          pendingOrderViewManager.bindOrder(
-                                                                                  uiPendingOrder.get()
-                                                                          )
+                                                                          home_pending_order_compose.setContent {
+                                                                              PendingOrderSection(orderInfo = uiPendingOrder.get(), onOrderClick = {orderPlaced ->
+                                                                                  goTo(OrderDetailActivity.createIntent(this, orderPlaced))
+                                                                              })
+                                                                          }
+                                                                          home_pending_order_compose.show()
                                                                       } else {
-                                                                          pendingOrderViewManager.hide()
-                                                                          home_pending_order_container.go()
+                                                                          home_pending_order_compose.go()
                                                                       }
 
 
@@ -643,8 +633,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
                 }
                 COMMANDES -> {
-                    rearrangeItemView(R.id.home_pending_order_container, index)
-
+                    rearrangeItemView(R.id.home_pending_order_compose, index)
                 }
                 LOYALTY -> {
                     rearrangeItemView(R.id.home_loyalty_container, index)

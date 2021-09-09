@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home.v2
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -87,6 +88,7 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
@@ -201,7 +203,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     override val bindings by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -335,6 +336,27 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         viewModel.loyaltyHomeViewModel.onLoyaltyClicked.observe(this, Observer {
             goTo(LoyaltyActivity.createIntent(this@HomeActivity))
         })
+
+        lifeTimeDisposables += viewModel.observeSearchType()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .distinctUntilChanged()
+                .subscribe({
+                    bindings.stuffContainer.searchType = it
+
+                    if (FeatureFlippingConfig.isScanExtendedEnabled()) {
+                        viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
+                        viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
+                        viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
+
+                    } else {
+                        viewModel.scanOnly.set(false)
+                        viewModel.searchTextMode.set(it.isTextAvailable)
+                        viewModel.searchAvailable.set(it.isTextAvailable)
+
+                    }
+                },
+                        { error -> Timber.w(error) })
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -438,28 +460,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
 
 
-
-        disposables += viewModel.observeSearchType()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               bindings.stuffContainer.searchType = it
-
-                               if (FeatureFlippingConfig.isScanExtendedEnabled()) {
-                                   viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
-                                   viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
-                                   viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
-
-                               } else {
-                                   viewModel.scanOnly.set(false)
-                                   viewModel.searchTextMode.set(it.isTextAvailable)
-                                   viewModel.searchAvailable.set(it.isTextAvailable)
-
-                               }
-
-
-                           },
-                           { error -> Timber.w(error) })
 
 
         disposables += viewModel.observeProspectuses()

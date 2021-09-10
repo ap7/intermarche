@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetR
 import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.HideKeyBord
 import com.intermarche.moninter.ui.account.resetPassword.TypeEventPasswordResetRequest.ResetPassWordSuccess
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.android.isEmailValid
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -47,19 +48,21 @@ class PasswordResetRequestViewModelFactoryBuilder (private val resetPasswordUseC
 
 }
 
-class PasswordResetRequestViewModel(private val email: String, private val resetPasswordUseCase: ResetPasswordUseCase, private val emailActivationService: EmailActivationService) : ViewModel() {
+class PasswordResetRequestViewModel(email: String, private val resetPasswordUseCase: ResetPasswordUseCase, private val emailActivationService: EmailActivationService) : ViewModel() {
     val compositeDisposable = CompositeDisposable()
+    var shouldShowError = false
     val emailField: ObservableString = ObservableString(email)
             .apply {
                 addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
                     override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                         onChange()
+                        if (!shouldShowError) shouldShowError = true
                     }
 
                 })
             }
     val isValid: ObservableField<Boolean?> = ObservableField(email.isEmailValid().value)
-    val error: ObservableInt = ObservableInt(email.isEmailValid().message)
+    val error: ObservableInt = ObservableInt(if (!shouldShowError) Either.OK.message else email.isEmailValid().message)
     val isLoading: ObservableBoolean = ObservableBoolean(false)
     private val _onEvent: MutableLiveData<TypeEventPasswordResetRequest> = MutableLiveData()
     val onEvent: LiveData<TypeEventPasswordResetRequest> = _onEvent

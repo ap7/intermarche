@@ -27,7 +27,10 @@ interface OrdersPlacedApi {
 
 
     @POST("commandes/v1/customers/{customerId}/orders/fetch")
-    fun fetchPlacedOrderPage(@Path("customerId")accountId: String,
-                             @Body request :OrderPlacedPageRequest):Single<OrderPlacedPageResponseJson>
+    fun fetchPlacedOrderPage(@Path("customerId") accountId: String,
+                             @Body request: OrderPlacedPageRequest): Single<OrderPlacedPageResponseJson>
+
+    @GET("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}")
+    fun fetchMkpOrderDetailsOrderPage(@Path("customerId") accountId: String, @Path("subOrderId") subOrderId: String): Single<OrderPlacedV2Json>
 
 }

@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -51,7 +50,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         setTitleInToolbar(getString(R.string.mk_order_details_activity_title, viewModel.order.id))
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
-
         viewModel.onEvent.observe(this, {
             when (it) {
                 is TypeEventMKPOrderDetail.AskToDisplayParcelForOrder -> openWebViewForParcel(it.url)
@@ -59,6 +57,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
             }
         })
     }
+
 
     fun openWebViewForParcel(url: String) {
         openCustomTab(url)

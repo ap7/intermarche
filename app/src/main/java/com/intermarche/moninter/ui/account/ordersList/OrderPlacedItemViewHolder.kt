@@ -40,7 +40,9 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, v
 
 
     fun onClick(view: View) {
-        clickOnMkpCommand.value = orderPlaced
+        if (orderPlaced.status.hasMoreDataToShow) {
+            clickOnMkpCommand.value = orderPlaced
+        }
     }
 }
 

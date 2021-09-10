@@ -1,38 +1,46 @@
 package com.intermarche.moninter.ui.marketplace
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.widget.TextView
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.shouldShowDateIndicative
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Single
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 import java.util.*
 
 
-class MKPOrderDetailViewModelFactoryBuilder(private val shoppingCart: ShoppingCart, private val userSession: UserSession) {
+class MKPOrderDetailViewModelFactoryBuilder(private val shoppingCart: ShoppingCart, private val userSession: UserSession, private val orderPlacedPagUseCase: OrderPlacedPageUseCase) {
     fun build(order: OrderPlacedV2Created, tagContext: TagContext): Factory {
         return object : Factory {
             override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-                return MKPOrderDetailViewModel(shoppingCart, userSession, tagContext, order) as T
+                return MKPOrderDetailViewModel(shoppingCart, userSession, tagContext, order, orderPlacedPagUseCase) as T
             }
 
         }
@@ -42,16 +50,19 @@ class MKPOrderDetailViewModelFactoryBuilder(private val shoppingCart: ShoppingCa
 
 class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
                               userSession: UserSession,
-                              override val tagContext: TagContext, val order: OrderPlacedV2Created)
+                              override val tagContext: TagContext, val order: OrderPlacedV2Created, private val orderPlacedPagUseCase: OrderPlacedPageUseCase)
     : QuantityUpdateViewModel(shoppingCart,
         userSession = userSession,
         tagContext) {
     val listItemsBoughtMKP = ObservableArrayList<AutobindedViewModel>()
+    private val disposablesMkpOrderDetails = CompositeDisposable()
 
+    fun getItemDecoration(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     init {
         initPackages()
     }
+
 
     private fun initPackages() {
         listItemsBoughtMKP.apply {
@@ -59,13 +70,26 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
                 MKPOrderItemViewHolder(it)
             })
         }
+
+        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(order.id)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ it ->
+                    it.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
+                }, {
+                    Timber.e(it)
+                }
+                )
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        disposablesMkpOrderDetails.clear()
     }
 
     val statusOrderMkp = order.toOriginalStringFr()
 
     val whereToDeliver = order.getWhereToDeliver()
-
-    val shouldShowParcel = order.getIfShouldShowFollowParcel()
 
     val customerName = order.getCustomerName()
 
@@ -83,7 +107,7 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
 
     val whichIconStatus = order.whichIconForStatus()
 
-    val urlTrackingForParcel = order.getUrlForParcel()
+    var urlTrackingForParcel: ObservableString = ObservableString(order.getUrlForParcel())
 
     var titleWhereToDeliverSection = order.getTitleForWhereToDeliver()
 
@@ -93,7 +117,7 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
     val onEvent: LiveData<TypeEventMKPOrderDetail> = _onEvent
 
     fun openWebForParcelUrl() {
-        _onEvent.value = TypeEventMKPOrderDetail.AskToDisplayParcelForOrder(urlTrackingForParcel)
+        _onEvent.value = TypeEventMKPOrderDetail.AskToDisplayParcelForOrder(urlTrackingForParcel.get())
     }
 
     fun makeTheSameOrderAgain() {
@@ -126,8 +150,8 @@ fun getCartDetails(txtView: TextView, order: OrderPlacedV2Created) {
 @BindingAdapter("getDeliveryFees")
 fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
     if (order.shippingDetails?.price != null) {
-        return if (order.shippingDetails?.price.toString().isBlank()) {
-            txtView.text = txtView.resources.getString(R.string.mkp_detail_delivery_fees_free)
+        return if (order.shippingDetails?.price.toString().isBlank() || order.shippingDetails?.price == 0.0) {
+            txtView.text = ""
         } else {
             txtView.text = txtView.resources.getString(R.string.mkp_detail_delivery_fees, PriceFormatter.format(Locale.getDefault(), currency, order.shippingDetails?.price!!))
         }

@@ -28,5 +28,4 @@ class NetworkOrdersPlacedRepository(private val ordersPlacedApi: OrdersPlacedApi
     override fun cancelOrder(accountId: String, orderNumber: String): Completable {
         return ordersPlacedApi.cancelOrder(accountId, orderNumber)
     }
-
 }

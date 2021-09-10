@@ -11,6 +11,8 @@
 
 		<import type="android.view.View" />
 
+		<import type="android.text.TextUtils" />
+
 		<import type="androidx.databinding.adapters.Converters" />
 	</data>
 
@@ -106,7 +108,7 @@
 				<TextView
 					android:id="@+id/order_delivery_follow"
 					style="@style/AppTheme.TextAppearance.Red"
-					visible="@{viewModel.shouldShowParcel}"
+					visible="@{TextUtils.isEmpty(viewModel.urlTrackingForParcel) ? false : true}"
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:onClick="@{()->viewModel.openWebForParcelUrl()}"
@@ -298,6 +300,7 @@
 					android:id="@+id/mkp_order_details_list"
 					autobind="@{viewModel.listItemsBoughtMKP}"
 					layoutManager="@{viewModel.getLayoutManager(context)}"
+					itemDecoration="@{viewModel.getItemDecoration(context)}"
 					android:layout_width="match_parent"
 					android:layout_height="0dp"
 					app:layout_constraintStart_toStartOf="@id/guideline_left"

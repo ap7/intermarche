@@ -22,9 +22,11 @@ interface OrdersPlacedRepository {
 
 interface PagedOrderPlacedRepository{
     fun getNextPage(accountId: String,
-                    nextPage:Int,
-                    size:Int=100,
+                    nextPage: Int,
+                    size: Int = 100,
                     catalogTypes: List<CatalogType>,
-                    orderStatus: List<String>?):Single<OrderPlacedPageResult>
+                    orderStatus: List<String>?): Single<OrderPlacedPageResult>
+
+    fun getOrderInfos(customerID: String, subOrderId: String): Single<OrderPlacedV2Created>
 }
 

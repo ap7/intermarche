@@ -1,18 +1,13 @@
 package com.intermarche.moninter.ui.marketplace
 
-import android.text.Spannable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
-import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.ZonedDateTime
-import java.util.*
 
 fun OrderPlacedV2Created.getUrlForParcel(): String {
     val shippingDetails = this.shippingDetails
@@ -24,12 +19,6 @@ fun OrderPlacedV2Created.getUrlForParcel(): String {
     }
     return ""
 }
-
-
-fun OrderPlacedV2Created.getStoreLabel(): String? {
-    return seller.name
-}
-
 
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     val dateCreation = this.createdDate
@@ -103,11 +92,6 @@ fun OrderPlacedV2Created.Item.toCartProduct(): Product {
 
 }
 
-
-internal fun OrderPlacedV2Created.toCreationDateTimeLabel(): String {
-    return DateFormatter.formatItemPatternFrTag(createdDate)
-}
-
 fun OrderPlacedV2Created.Item.getQuantityLabel(): String {
     return quantity.toString()
 }
@@ -115,11 +99,6 @@ fun OrderPlacedV2Created.Item.getQuantityLabel(): String {
 val OrderPlacedV2Created.Item.decorateLabel
         : CharSequence
     get() = decorateLabel(label, brandName)
-
-fun OrderPlacedV2Created.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency)
-        : Spannable {
-    return decoratePrice(price, locale, currency, resources, null)
-}
 
 fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
     ORDER_STATUS.PENDING -> R.string.status_command_pending
@@ -145,7 +124,7 @@ fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
     ORDER_STATUS.REFUSED -> R.drawable.ic_commande_enregistree
     ORDER_STATUS.CLOSED -> R.drawable.ic_order_cancelled
     ORDER_STATUS.REFUNDED -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.INCIDENT_OPEN -> R.drawable.ic_commande_enregistree
+    ORDER_STATUS.INCIDENT_OPEN -> R.drawable.ic_order_cancelled
     ORDER_STATUS.UNKNOWN -> R.drawable.ic_commande_enregistree
     ORDER_STATUS.ABORTED -> R.drawable.ic_commande_enregistree
     else -> R.drawable.ic_order_cancelled

@@ -22,7 +22,7 @@ data class ShippingDetails(
         val shippingTypeEnum: ShippingTypeEnum,
         val leadTimeToShipDate: String,
         val packageTrackingNumber: String?,
-        val urlTracking: String?,
+        var urlTracking: String?,
         val carrier: String?,
         val selectedShippingTypeName: String?,
         val totalDeliveryTime: Int

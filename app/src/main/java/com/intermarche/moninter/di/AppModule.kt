@@ -1209,6 +1209,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideMKPOrderDetailViewModelFactoryBuilder(shoppingCart: ShoppingCart,userSession: UserSession): MKPOrderDetailViewModelFactoryBuilder = MKPOrderDetailViewModelFactoryBuilder(shoppingCart,userSession)
+    fun provideMKPOrderDetailViewModelFactoryBuilder(shoppingCart: ShoppingCart, userSession: UserSession, orderPlacedPageUseCase: OrderPlacedPageUseCase): MKPOrderDetailViewModelFactoryBuilder = MKPOrderDetailViewModelFactoryBuilder(shoppingCart, userSession, orderPlacedPageUseCase)
 
 }

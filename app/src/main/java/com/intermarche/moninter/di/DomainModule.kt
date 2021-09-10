@@ -88,6 +88,7 @@ import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.recommendation.RecommendationParamsRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
@@ -683,8 +684,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRecommendationUseCase(recommendationRepository: RecommendationRepository, userStoresManager: UserStoresManager): RecommendationUseCase {
-        return RecommendationUseCase(userStoresManager, recommendationRepository)
+    fun provideRecommendationUseCase(recommendationRepository: RecommendationRepository, userStoresManager: UserStoresManager, recommendationParamsRepository: RecommendationParamsRepository): RecommendationUseCase {
+        return RecommendationUseCase(userStoresManager, recommendationRepository, recommendationParamsRepository = recommendationParamsRepository)
     }
 
     @Provides

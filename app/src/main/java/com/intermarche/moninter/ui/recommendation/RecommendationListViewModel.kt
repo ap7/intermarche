@@ -79,6 +79,7 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
 
     fun bindRecommendation(productsList: List<Product>, recommendationScope: RecommendationScope, cartItems: Collection<Item> = shoppingCart.getItems(ALL)) {
         scope = recommendationScope
+        if (scope == CART) recommendationUseCase.updateShouldShowCartRecommendation(false)
         this.productsList = productsList
         if (recommendationScope == CART) {
             viewModels.add(CartRecommendationHelpViewModel())

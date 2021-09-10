@@ -92,6 +92,7 @@ import com.intermarche.moninter.data.network.product.category.NetworkProductCate
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.category.RawProductCategories
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository
+import com.intermarche.moninter.data.network.product.recommendation.RecommendationParamsRepositoryImp
 import com.intermarche.moninter.data.network.product.recommendation.RecommendationRepositoryImp
 import com.intermarche.moninter.data.network.product.scan.ScanHistoryRepositoryImp
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
@@ -168,6 +169,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.recommendation.RecommendationParamsRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
@@ -970,4 +972,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideResetPasswordRepository(accountApi: AccountApi, gson: Gson): ResetPasswordRepository = ResetPasswordRepositoryImp(accountApi, gson)
+
+    @Provides
+    @Singleton
+    fun provideRecommendationParamsRepository():RecommendationParamsRepository= RecommendationParamsRepositoryImp()
 }

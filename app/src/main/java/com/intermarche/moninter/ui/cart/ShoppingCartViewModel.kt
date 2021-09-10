@@ -158,7 +158,7 @@ class ShoppingCartViewModel(
 
 
     fun getCartItemsRecommendable(): List<String> {
-        return shoppingCart.getItems(ITM).map { it.product.idProduit }
+        return shoppingCart.getItems(ALL).mapNotNull { it.product.itemId }
     }
 
     private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: Optional<MutableMap<String, PreOrderStatus>>):

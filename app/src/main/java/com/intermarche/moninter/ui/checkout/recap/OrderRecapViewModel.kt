@@ -56,6 +56,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.toUiCartBenefits
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.PARTIAL
@@ -86,7 +87,8 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                           val itmReductionsUseCase: UseItmReductionsUseCase,
                           private val recapUseCase: RecapUseCase,
                           val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-                          userProfile: UserProfile) : ViewModel(), LifecycleObserver {
+                          userProfile: UserProfile,
+                          recommendationUseCase: RecommendationUseCase) : ViewModel(), LifecycleObserver {
 
     private val disposables = CompositeDisposable()
     val orderRecapViewHoldersList = ObservableArrayList<AutobindedViewModel>()
@@ -144,6 +146,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                                        })
             )
         }
+        recommendationUseCase.updateShouldShowCartRecommendation(true)
     }
 
     private fun prepareViews() {
@@ -283,7 +286,8 @@ class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: Invalidat
                                  val itmReductionsUseCase: UseItmReductionsUseCase,
                                  val recapUseCase: RecapUseCase,
                                  val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-                                 val userProfile: UserProfile) : Factory {
+                                 val userProfile: UserProfile,
+                                 val recommendationUseCase: RecommendationUseCase) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(invalidateCacheAfterOrderUseCase,
                                    adsFactory,
@@ -298,7 +302,8 @@ class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: Invalidat
                                    itmReductionsUseCase,
                                    recapUseCase,
                                    checkoutAddressesUseCase,
-                                   userProfile) as T
+                                   userProfile,
+                                   recommendationUseCase) as T
     }
 }
 

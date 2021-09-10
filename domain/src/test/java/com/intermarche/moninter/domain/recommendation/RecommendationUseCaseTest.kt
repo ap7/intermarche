@@ -7,6 +7,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito.any
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
@@ -14,14 +15,20 @@ import java.lang.Exception
 
 @RunWith(MockitoJUnitRunner::class)
 class RecommendationUseCaseTest {
-    @Mock lateinit var userStoresManager: UserStoresManager
-    @Mock lateinit var recommendationRepository: RecommendationRepository
+    @Mock
+    lateinit var userStoresManager: UserStoresManager
+
+    @Mock
+    lateinit var recommendationRepository: RecommendationRepository
+
+    @Mock
+    lateinit var recommendationParamsRepository: RecommendationParamsRepository
 
     lateinit var useCase: RecommendationUseCase
 
     @Before
     fun setup() {
-        useCase = RecommendationUseCase(userStoresManager, recommendationRepository)
+        useCase = RecommendationUseCase(userStoresManager, recommendationRepository, recommendationParamsRepository)
     }
 
     @Test
@@ -54,6 +61,18 @@ class RecommendationUseCaseTest {
         // Then
         res.assertError(error)
 
+    }
+
+    @Test
+    fun should_not_get_recommendation_cart_when_user_have_seen_it_before() {
+        //given
+        given(recommendationParamsRepository.isShouldShowCartRecommendation()).willReturn(false)
+        //when
+        val res = useCase.getRecommendationByProduct(any(), scope = RecommendationScope.CART).test()
+        //Then
+        res.assertOf {
+            it.values().isEmpty()
+        }
     }
 
 }

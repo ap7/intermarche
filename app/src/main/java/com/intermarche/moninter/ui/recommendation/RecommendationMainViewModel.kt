@@ -37,7 +37,7 @@ open class RecommendationMainViewModel(
         override val tagContext: TagContext,
         private val androidResources: AndroidResources,
         val isReplaceScope: Boolean) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
-    val productId = product?.idProduit
+    val productId = product?.itemId
     val toReplaceItemViewModel = product?.let {
         ProductItemViewModel(
                 it.toCellModel(item = shoppingCart.get(it.getIdProduct()), locale = Locale.getDefault(), resources = androidResources),

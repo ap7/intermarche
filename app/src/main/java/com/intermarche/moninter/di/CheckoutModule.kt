@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -260,7 +261,8 @@ class CheckoutModule {
                                           itmReductionsUseCase: UseItmReductionsUseCase,
                                           recapUseCase: RecapUseCase,
                                           addressesUseCase: CheckoutAddressesUseCase,
-                                          userProfile: UserProfile) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
+                                          userProfile: UserProfile,
+                                          recommendationUseCase: RecommendationUseCase) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
                                                                                                  adsFactory,
                                                                                                  orderRecapUseCase,
                                                                                                  shoppingCartSummary,
@@ -273,7 +275,8 @@ class CheckoutModule {
                                                                                                  itmReductionsUseCase,
                                                                                                  recapUseCase,
                                                                                                  addressesUseCase,
-                                                                                                 userProfile)
+                                                                                                 userProfile,
+                                                                                                 recommendationUseCase)
 
 
     @Provides

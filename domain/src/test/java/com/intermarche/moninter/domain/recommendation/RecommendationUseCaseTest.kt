@@ -68,7 +68,8 @@ class RecommendationUseCaseTest {
         //given
         given(recommendationParamsRepository.isShouldShowCartRecommendation()).willReturn(false)
         //when
-        val res = useCase.getRecommendationByProduct(any(), scope = RecommendationScope.CART).test()
+        val productId = "productId"
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope = RecommendationScope.CART).test()
         //Then
         res.assertOf {
             it.values().isEmpty()

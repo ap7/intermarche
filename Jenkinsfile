@@ -9,7 +9,7 @@ JobTypes JOB_TYPE = JobTypes.AUTO
 pipeline {
     agent {
         docker {
-            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder:latest'
+            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
             registryUrl 'https://registry-red.mousquetaires.com'
             registryCredentialsId 'docker-stime-registry-credentials'
             args '-u root'
@@ -258,6 +258,7 @@ def flutterTask(jobType, latestReleaseBranch) {
                 branch: flutterBranch
         )
 
+        sh """flutter doctor"""
         sh """flutter pub get"""
     }
 }

@@ -285,6 +285,11 @@
       "id": "show_recap_packages",
       "name": "récap-colis visible",
       "isEnabled": false
+    },
+    {
+      "id": "tech_filter_button",
+      "name": "filtres v2",
+      "isEnabled": false
     }
   ]
 }

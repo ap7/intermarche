@@ -10,7 +10,7 @@ import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_shop_categories_fragment), ProductListViewManager.Callbacks {
+class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_families_fragment), ProductListViewManager.Callbacks {
 
     @Inject override lateinit var viewModelFactory: ProductListViewModelShopFactory
 

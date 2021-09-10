@@ -78,11 +78,6 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     override val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val searchView by lazy {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@ShopActivity)) }
-        }
-    }
     private val noEcommerceViewHolder = NoEcommerceViewHolder {
         goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
     }

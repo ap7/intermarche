@@ -2422,5 +2422,7 @@
     <string name="new_password_token_invalid_title">Oups !</string>
     <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
     <string name="request_new_token_pwd">Envoyer le lien</string>
+	<!--filters-->
+    <string name="filter_fab_button_text">Affiner (%s)</string>
 </resources>
 

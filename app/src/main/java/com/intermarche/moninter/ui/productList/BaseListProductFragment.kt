@@ -7,17 +7,22 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
-import androidx.lifecycle.Observer
+import androidx.core.view.isGone
+import androidx.core.view.isVisible
+import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.NavigableActivity
@@ -35,10 +40,8 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -60,6 +63,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
 
     private lateinit var recyclerView: EmptyRecyclerView
+    private lateinit var fabFilter: ExtendedFloatingActionButton
     protected lateinit var productListViewManager: ProductListViewManager
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
@@ -91,9 +95,35 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
+        val headerView =  view.findViewById<View>(R.id.product_list_header)
+        if (!isReplace) {
+            if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+                fabFilter = view.findViewById(R.id.fab_fitter)
+                fabFilter.setOnClickListener {
+                    //TODO to change when new filters screen is available
+                    delegate?.showFilters(lastFilledFilterData)
+                }
+                recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                        super.onScrolled(recyclerView, dx, dy)
+                        if (dy != 0 && fabFilter.isExtended) {
+                            fabFilter.shrink()
+                        }
+                    }
+
+                    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                        super.onScrollStateChanged(recyclerView, newState)
+                        if (newState == RecyclerView.SCROLL_STATE_IDLE && !fabFilter.isExtended) {
+                            fabFilter.extend()
+                        }
+                    }
+                })
+
+             }
+        }
         productListViewManager = ProductListViewManager(recyclerView,
                                                         view.findViewById(R.id.product_list_emptyview),
-                                                        view.findViewById(R.id.product_list_header),
+                                                        headerView,
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
                                                         filterEnabled = true,
@@ -103,11 +133,12 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext,
                                                         tagManager = tagManager)
-        viewModel.alertUserToConnect.observe(viewLifecycleOwner, Observer {
+        viewModel.alertUserToConnect.observe(viewLifecycleOwner, {
             if (it == true) {
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
             }
         })
+
 
     }
 
@@ -137,8 +168,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                when {
                                    state.loading -> onLoading()
                                    state.success -> {
-                                       lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                                        onSuccess(state.asSuccess().data)
+                                       lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+
                                    }
                                    state.error -> onError(state.asError().throwable)
                                }
@@ -146,7 +178,26 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.productList()")
                            })
+
         setCategory()
+        disposables += lastFilledFilterData.subscribe({ state ->
+            if (state is State.Success) {
+                val availableFilters = state.data.first.flatMap { it.filters }
+                if (::fabFilter.isInitialized) {
+                    if (availableFilters.isNotEmpty()) {
+                        fabFilter.text = MonInterApplication.getStringI18N(R.string.filter_fab_button_text, availableFilters.count { it.isSelected })
+                        if (fabFilter.isGone) {
+                            fabFilter.show()
+                            fabFilter.extend()
+                        }
+                    } else if (fabFilter.isVisible) {
+                            fabFilter.hide()
+                        }
+                    }
+                }
+        }, {
+
+        })
         if (shouldAddLuckyCart()) setupBanner()
     }
 

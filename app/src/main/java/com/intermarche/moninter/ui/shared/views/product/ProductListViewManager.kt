@@ -18,6 +18,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
@@ -229,57 +230,53 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         private val filterChipsView by view.bindView<View>(R.id.product_list_header_filter_chips)
         private val filterChipsListView by view.bindView<LinearLayout>(R.id.product_list_header_filter_chips_list)
         private val separatorView by view.bindView<View>(R.id.product_list_header_separator)
+        private val filterContainerView by view.bindView<View>(R.id.filter_container_legacy)
 
         fun bind(resultsCount: Int,
                  totalFilterCount: Int,
                  selectedFilters: List<Query.Filter>) {
             view.show()
-            countView.wording = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
-            val shouldShowSortView = resultsCount >= 2 && onSortClick != null
-            val shouldShowFilterView = totalFilterCount > 0 && onFilterClick != null
-            if (shouldShowSortView) {
-                sortView.apply {
-                    show()
-                    setOnClickListener { onSortClick!!() }
-                }
+            if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+                filterContainerView.go()
+                bindFilterChips(selectedFilters = selectedFilters)
             } else {
-                sortView.apply {
-                    go()
-                    removeOnClickListener()
-                }
-            }
-            if (shouldShowFilterView) {
-                filterLabelView.apply {
-                    show()
-                    setOnClickListener { onFilterClick!!() }
-                }
-                filterCountView.apply {
-                    if (selectedFilters.isEmpty()) {
-                        go()
-                    } else {
-                        wording = "${selectedFilters.size}"
+                countView.wording = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
+                val shouldShowSortView = resultsCount >= 2 && onSortClick != null
+                val shouldShowFilterView = totalFilterCount > 0 && onFilterClick != null
+                if (shouldShowSortView) {
+                    sortView.apply {
                         show()
+                        setOnClickListener { onSortClick!!() }
+                    }
+                } else {
+                    sortView.apply {
+                        go()
+                        removeOnClickListener()
                     }
                 }
-
-                filterChipsView.apply {
-                    if (selectedFilters.isEmpty()) {
-                        go()
-                    } else {
+                if (shouldShowFilterView) {
+                    filterLabelView.apply {
                         show()
-                        if (filterChipsListView.childCount > 0) filterChipsListView.removeAllViews()
-                        filterChipsListView.apply {
-                            selectedFilters.forEach { insertChip(it) }
+                        setOnClickListener { onFilterClick!!() }
+                    }
+                    filterCountView.apply {
+                        if (selectedFilters.isEmpty()) {
+                            go()
+                        } else {
+                            wording = "${selectedFilters.size}"
+                            show()
                         }
+                        bindFilterChips(selectedFilters)
+                    }
+                } else {
+                    filterLabelView.apply {
+                        go()
+                        removeOnClickListener()
                     }
                 }
-            } else {
-                filterLabelView.apply {
-                    go()
-                    removeOnClickListener()
-                }
+                separatorView.apply { if (shouldShowFilterView && shouldShowSortView) show() else go() }
             }
-            separatorView.apply { if (shouldShowFilterView && shouldShowSortView) show() else go() }
+
         }
 
         private fun LinearLayout.insertChip(filter: Query.Filter) {
@@ -292,6 +289,22 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun hide() {
             view.go()
         }
+
+        private fun bindFilterChips(selectedFilters: List<Query.Filter>) {
+            filterChipsView.apply {
+                if (selectedFilters.isEmpty()) {
+                    go()
+                } else {
+                    show()
+                    if (filterChipsListView.childCount > 0) filterChipsListView.removeAllViews()
+                    filterChipsListView.apply {
+                        selectedFilters.forEach { insertChip(it) }
+                    }
+                }
+            }
+
+        }
+
     }
 }
 

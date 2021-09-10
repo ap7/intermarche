@@ -9,7 +9,7 @@ JobTypes JOB_TYPE = JobTypes.AUTO
 pipeline {
     agent {
         docker {
-            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder:1.0'
+            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder:latest'
             registryUrl 'https://registry-red.mousquetaires.com'
             registryCredentialsId 'docker-stime-registry-credentials'
             args '-u root'
@@ -252,8 +252,6 @@ def flutterTask(jobType, latestReleaseBranch) {
     }
     sh"""git submodule update --remote"""
     dir("flutter") {
-        sh """flutter upgrade"""
-        sh """flutter downgrade v2.2.3"""
         git(
                 url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
                 credentialsId: 'gitlab-red-auth',

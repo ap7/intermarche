@@ -33,15 +33,7 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.Vendors.AB_Tasty
-import com.intermarche.moninter.app.Vendors.Capital_Data
-import com.intermarche.moninter.app.Vendors.Content_Square
-import com.intermarche.moninter.app.Vendors.Criteo
-import com.intermarche.moninter.app.Vendors.DMP
-import com.intermarche.moninter.app.Vendors.FaceBook
-import com.intermarche.moninter.app.Vendors.Google
-import com.intermarche.moninter.app.Vendors.GoogleAnalytics
-import com.intermarche.moninter.app.Vendors.Lucky_cart
+import com.intermarche.moninter.app.Vendors.*
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
@@ -302,6 +294,11 @@ class MonInterApplication : BuildTypeApplication() {
                         DidomiFeatureFlipping.dmpEnabled = true
                     }
                 }
+                CONTENTPERSONALIZED->{
+                    checkVendorAndInit(it.idDidomi){
+                        DidomiFeatureFlipping.contentPersonalizedEnabled = true
+                    }
+                }
             }
         }
     }
@@ -529,7 +526,8 @@ enum class Vendors(val idDidomi: String) {
     Capital_Data("c:capitalda-pHwaTZQJ"),
     AB_Tasty("c:abtasty-iGwQfEXM"),
     Adjust("c:adjustad4-B7mnaLDj"),
-    DMP("284")
+    DMP("284"),
+    CONTENTPERSONALIZED("select_personalized_content")
 }
 
 class ITMTokenReceiver : BroadcastReceiver() {

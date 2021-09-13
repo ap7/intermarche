@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -95,7 +96,7 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
     }
 
     fun setRecommendationByProductId(productId: String, recommendationScope: RecommendationScope) {
-        disposable += recommendationUseCase.getRecommendationByProduct(listOf(productId), recommendationScope)
+        disposable += recommendationUseCase.getRecommendationByProduct(listOf(productId), recommendationScope, DidomiFeatureFlipping.contentPersonalizedEnabled)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { loading.set(true) }

@@ -45,6 +45,7 @@ open class RecommendationMainViewModel(
                 resources = androidResources,
                 listener = null,
                 isUserConnected = userSession.isSignedIn(),
+                showSimilarProducts = false,
                 readOnly = isReplaceScope)
     }
 }

@@ -16,6 +16,7 @@ object DidomiFeatureFlipping {
     var dmpEnabled by Delegates.observable(!(FeatureFlippingConfig.isDidomiEnabled()), { _, oldValue, newValue ->
         if (oldValue != newValue) dmpEnabledListener?.invoke(newValue)
     })
+    var contentPersonalizedEnabled = false
 
     var contentSquareEnableListener: ((Boolean) -> Unit)? = null
     var googleAnalyticsEnableListener: ((Boolean) -> Unit)? = null

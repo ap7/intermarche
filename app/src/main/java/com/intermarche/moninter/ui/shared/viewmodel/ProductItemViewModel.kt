@@ -43,6 +43,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
                                 val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
                                 val priceVisibility: ObservableBoolean = ObservableBoolean(false),
                                 val grayImage: Boolean = false,
+                                val showSimilarProducts: Boolean = true,
                                 val isProductReplace: Boolean = false
 ) : AutobindedViewModel, BaseObservable() {
 
@@ -86,7 +87,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
     val productScoreInnit = cellModel.product.getScoreInnit()
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
-    val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() // TODO: is there a flag in product ?
+    val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() && showSimilarProducts
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
     val readOnlyQuantityVisible = readOnly
 

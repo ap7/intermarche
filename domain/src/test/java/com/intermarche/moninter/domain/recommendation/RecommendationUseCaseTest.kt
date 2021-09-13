@@ -38,10 +38,10 @@ class RecommendationUseCaseTest {
         val productId = "productId"
         val scope = RecommendationScope.PRODUCT
         val value = emptyList<Product>()
-        given(recommendationRepository.getRecommendationByProduct(listOf(productId), scope, dummyStore.id)).willReturn(Single.just(value))
+        given(recommendationRepository.getRecommendationByProduct(listOf(productId), scope, dummyStore.id, true)).willReturn(Single.just(value))
 
         // When
-        val res = useCase.getRecommendationByProduct(listOf(productId), scope).test()
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope, true).test()
 
         // Then
         res.assertValue(value)
@@ -56,7 +56,7 @@ class RecommendationUseCaseTest {
         given(userStoresManager.getStoreOrError()).willReturn(Single.error(error))
 
         // When
-        val res = useCase.getRecommendationByProduct(listOf(productId), scope).test()
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope, true).test()
 
         // Then
         res.assertError(error)
@@ -69,7 +69,7 @@ class RecommendationUseCaseTest {
         given(recommendationParamsRepository.isShouldShowCartRecommendation()).willReturn(false)
         //when
         val productId = "productId"
-        val res = useCase.getRecommendationByProduct(listOf(productId), scope = RecommendationScope.CART).test()
+        val res = useCase.getRecommendationByProduct(listOf(productId), scope = RecommendationScope.CART, true).test()
         //Then
         res.assertOf {
             it.values().isEmpty()

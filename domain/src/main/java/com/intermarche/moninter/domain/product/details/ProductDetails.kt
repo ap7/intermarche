@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JO
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Calendar
 
@@ -180,25 +181,23 @@ fun ProductInfo.isNull(): Boolean {
 
 @Parcelize
 data class FlashSale(
-        val startCalendar: Calendar?,
-        val endCalendar: Calendar?,
+        val startCalendar: ZonedDateTime?,
+        val endCalendar: ZonedDateTime?,
         val type: TYPE_FLASH_SALE?
 ) : Parcelable {
 
-    fun isValid(expirationDate: Calendar?): Boolean {
-        val now = Calendar.getInstance()
-        Timber.e(expirationDate.toString())
-        Timber.e(endCalendar.toString())
-        Timber.e(startCalendar.toString())
+    fun isValid(expirationDate: ZonedDateTime?): Boolean {
+        val now = ZonedDateTime.now()
         if (expirationDate == null || endCalendar == null || startCalendar == null) return false
-        if (now.after(expirationDate)) return false
+        if (now.isAfter(expirationDate)) return false
         return when (type) {
             PLUSIEURS_JOURS -> true
-            CHAQUE_JOUR -> endCalendar.after(now) && startCalendar.before(now)
-            PLUSIEURS_HEURES -> endCalendar.after(now) && startCalendar.before(now)
+            CHAQUE_JOUR -> endCalendar.isAfter(now) && startCalendar.isAfter(now)
+            PLUSIEURS_HEURES -> endCalendar.isAfter(now) && startCalendar.isBefore(now)
             null -> false
         }
     }
+
 }
 
 

@@ -448,11 +448,10 @@ class ProductListAdapter(private val context: Context,
         }
 
         fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
-            val endFlashSale = flashSale.endCalendar
+            val endFlashSale = flashSale.endCalendar?.toCalendar()
             val now = Calendar.getInstance()
-            val flashSaleBenefitExpirationDate = exprationDate?.toCalendar()
-            if (flashSale.isValid(flashSaleBenefitExpirationDate)) {
-                val endDateInMillis = if (flashSale.type == PLUSIEURS_JOURS) flashSaleBenefitExpirationDate?.timeInMillis else endFlashSale?.timeInMillis
+            if (flashSale.isValid(exprationDate)) {
+                val endDateInMillis = if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis else endFlashSale?.timeInMillis
                 if (endDateInMillis == null) {
                     hide.invoke()
                     return null

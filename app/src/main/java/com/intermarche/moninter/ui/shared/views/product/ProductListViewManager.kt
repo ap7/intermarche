@@ -100,7 +100,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 .filterNot {
                     it.product.benefits.firstOrNull()?.let { benefit ->
                         benefit.flashSale?.let { flashSale ->
-                            !flashSale.isValid(benefit.expirationDate?.toCalendar())
+                            !flashSale.isValid(benefit.expirationDate)
                         } ?: false
                     } ?: false
                 }

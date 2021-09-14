@@ -106,15 +106,12 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                 recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                     override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                         super.onScrolled(recyclerView, dx, dy)
-                        if (dy != 0 && fabFilter.isExtended) {
+                        if (dy > 0 && fabFilter.isExtended) {
                             fabFilter.shrink()
-                        }
-                    }
-
-                    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                        super.onScrollStateChanged(recyclerView, newState)
-                        if (newState == RecyclerView.SCROLL_STATE_IDLE && !fabFilter.isExtended) {
-                            fabFilter.extend()
+                        } else {
+                            if (dy < 0 && !fabFilter.isExtended) {
+                                fabFilter.extend()
+                            }
                         }
                     }
                 })

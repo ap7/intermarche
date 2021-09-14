@@ -10,7 +10,8 @@
         tools:layout_width="@dimen/benefit_text_left_width_immediate_reduction"
         tools:text="3,50 €" />
 
-    <TextView android:id="@+id/benefit_right"
+    <com.apptentive.android.sdk.view.AutoResizeTextView
+        android:id="@+id/benefit_right"
         style="@style/AppTheme.Benefit.Text.Right"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

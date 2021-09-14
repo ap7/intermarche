@@ -77,7 +77,7 @@ class UrlEnvConfig private constructor(
 
         val PREPROD = wsConfig(baseUrl = "https://ppr-api.intermarche.com",
                                appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
-                               appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
+                               appProspectusApiBaseUrl = "https://api-out-preprod-intermarche.e-catalogues.pro/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                                termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",

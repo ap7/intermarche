@@ -89,17 +89,12 @@ open class ProductQuickViewViewModel(
         private val resources: AndroidResources,
         val productDetails: ProductDetails) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
     val priceVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
-    val isFromZoom: Boolean = productDetails.isFromZoom
 
-
-    val productQuickViewVisibility: ObservableBoolean = ObservableBoolean(true)
     private val compositeSubscription = CompositeDisposable()
 
     val brand = productDetails.product.brand
     var ecommerce = false
-    val alphaProductDetails: ObservableFloat = ObservableFloat(0F).apply {
-
-    }
+    val alphaProductDetails: ObservableFloat = ObservableFloat(0F)
     private val mentionProspectusVisibility = (productDetails.product.addToCartRules?.addToCart == false)
     private val addToCartVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.product.idProduit.isBlank()) {
         false
@@ -111,12 +106,6 @@ open class ProductQuickViewViewModel(
 
 
     init {
-        alphaProductDetails.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                productQuickViewVisibility.set(alphaProductDetails.get() <= 1.0)
-            }
-
-        })
         compositeSubscription += shoppingCart.observeItems(ALL)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
@@ -128,8 +117,7 @@ open class ProductQuickViewViewModel(
                                            isUserConnected = userSession.isSignedIn(),
                                            mentionProspectusVisibility = mentionProspectusVisibility,
                                            addToCartVisibility = addToCartVisibility,
-                                           priceVisibility = priceVisibility,
-                                           grayImage = isFromZoom)
+                                           priceVisibility = priceVisibility)
                                    viewHolder.updateShoppingListAvailability(ecommerce)
                                    productQuickView.set(viewHolder)
                                    onTrackingProductReady.value = when (viewHolder.productInfoUnavailableType) {

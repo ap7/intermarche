@@ -42,7 +42,6 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
                                 val mentionProspectusVisibility: Boolean = false,
                                 val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
                                 val priceVisibility: ObservableBoolean = ObservableBoolean(false),
-                                val grayImage: Boolean = false,
                                 val showSimilarProducts: Boolean = true,
                                 val isProductReplace: Boolean = false
 ) : AutobindedViewModel, BaseObservable() {
@@ -50,7 +49,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     //================================================
     // Exposed data
     //================================================
-    var isAvailable = cellModel.product.productInfoUnavailableType == null && !grayImage
+    var isAvailable = cellModel.product.productInfoUnavailableType == null
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
@@ -93,7 +92,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = if (isAvailable) R.color.black else R.color.text_light_shade
-    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && !grayImage)
+    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
 
 
     init {
@@ -128,7 +127,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
 
     fun updateShoppingListAvailability(ecommerce: Boolean) {
-        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && !grayImage)
+        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
     }
 
     fun onCheckedChanged(checked: Boolean) {

@@ -116,7 +116,7 @@
                 tools:visibility="visible" />
 
 
-            <ImageView gray="@{model.grayImage}"
+            <ImageView
                 imageUrl="@{model.imageUrl}"
                 onError="@{@drawable/ic_product_error}"
                 placeholder="@{@drawable/bg_product_placeholder}"

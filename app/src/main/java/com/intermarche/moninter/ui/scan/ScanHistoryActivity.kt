@@ -8,7 +8,7 @@ import com.intermarche.moninter.databinding.ScanHistoryActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.compose.ScanHistoryCellProductList
+import com.intermarche.moninter.ui.compose.ScanHistoryActivityList
 import com.intermarche.moninter.ui.compose.ScanHistoryCellProductListener
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -38,20 +38,12 @@ class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_histor
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
-
-
-        viewModel.listCellProductsScanned.observe(this, {
-            bindings.composeScanHistory.setContent {
-                ScanHistoryCellProductList(it, viewModel.isUserSignedIn(), false, this)
-            }
-        })
-
         onStartRequest()
     }
 
     private fun onStartRequest() {
         bindings.composeScanHistory.setContent {
-            ScanHistoryCellProductList(viewModel.listCellProductsScanned.value , viewModel.isUserSignedIn(), true, this)
+            ScanHistoryActivityList(viewModel, this)
         }
         viewModel.getAllProductDetailsFromLastScanned()
     }

@@ -44,13 +44,18 @@ class ScanHistoryViewModel(
     private val compositeDisposable = CompositeDisposable()
 
     val listCellProductsScanned = MutableLiveData<List<CellProductModel>>()
+    val loading = MutableLiveData<Boolean>(true)
     var listProductDetails: ArrayList<ProductDetails>? = null
 
     fun getAllProductDetailsFromLastScanned() {
         scanHistoryUseCase
             .getScannedProducts()?.apply {
                 compositeDisposable += this.subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread()).subscribe({ listProducts ->
+                    .observeOn(ItmSchedulers.mainThread())
+                        .doFinally {
+                            loading.value = false
+                        }
+                        .subscribe({ listProducts ->
                         listProductDetails = arrayListOf()
                         listProductDetails?.addAll(listProducts.filterNotNull())
                         updateCellList()

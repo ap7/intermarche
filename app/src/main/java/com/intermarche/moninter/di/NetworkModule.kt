@@ -401,7 +401,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideBilanConsoApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): BilanConsoApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.smartConsoPrefrencesUrl, gsonConverterFactory).create(BilanConsoApi::class.java)
+        return buildRetrofit(okHttpClient, urlEnvConfig.bilanConsoBaseUrl, gsonConverterFactory).create(BilanConsoApi::class.java)
     }
 
     @Provides

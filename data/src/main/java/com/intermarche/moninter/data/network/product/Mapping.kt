@@ -96,6 +96,7 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                            ?: emptyList(),
                    standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel),
                    customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel),
+                   hasAlternatives = hasAlternatives,
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage,
                    isRecommended = isRecommended,

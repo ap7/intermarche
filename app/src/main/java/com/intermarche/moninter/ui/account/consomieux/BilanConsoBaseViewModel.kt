@@ -47,7 +47,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     val dateSelected = MutableLiveData(BilanConsoDateSelected.CURRENT_MONTH)
     var lastDateRequested: BilanConsoDateSelected? = null
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    @OnLifecycleEvent(Lifecycle.Event.ON_START)
     abstract fun loadInfos()
 
     override fun onCleared() {

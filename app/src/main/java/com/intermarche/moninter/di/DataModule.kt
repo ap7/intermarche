@@ -33,6 +33,7 @@ import com.intermarche.moninter.data.cart.*
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.incidents.IncidentsRepositoryImp
 import com.intermarche.moninter.data.local.*
+import com.intermarche.moninter.data.local.bilanconso.ProductsByScoreDao
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.memo.MemoDao
 import com.intermarche.moninter.data.local.memo.MemoDatabase
@@ -451,8 +452,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBilanConsoReportsRepository(api: BilanConsoApi): BilanConsoReportsRepository {
-        return BilanConsoReportsRepositoryImp(api)
+    fun provideBilanConsoReportsRepository(api: BilanConsoApi, dao: ProductsByScoreDao): BilanConsoReportsRepository {
+        return BilanConsoReportsRepositoryImp(api, dao)
     }
 
     @Provides
@@ -719,6 +720,12 @@ class DataModule {
     @Singleton
     fun provideScanHistoryDao(context: Context): ScanHistoryDao {
         return ScanHistoryDao(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductsByScoreDao(context: Context): ProductsByScoreDao {
+        return ProductsByScoreDao(context)
     }
 
     @Provides

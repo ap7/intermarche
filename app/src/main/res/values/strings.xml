@@ -2335,7 +2335,12 @@
     <string name="conso_mieux_date_since">Depuis le %1$s</string>
     <string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 
-    <!--memo-->
+	<!-- Reports Products By Score-->
+	<string name="products_by_score_header_explanation">Lorem Ipsum explications écran</string>
+	<string name="products_by_score_explanation_validate">OK J\'ai compris</string>
+
+
+	<!--memo-->
     <string name="favourite_activity_memo_title">Mes memos de courses</string>
     <string name="memo_label_activity">Mes mémos</string>
     <string name="favourite_activity_memo_count">Mémos (%s)</string>

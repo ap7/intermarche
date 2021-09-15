@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewHolder
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.fromTimestampToDayMonthYear
 import timber.log.Timber
@@ -34,7 +35,7 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
 
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, BilanConsoReportEntry>>>()
     val scoreSelectedList = ObservableArrayList<AutobindedViewModel>()
-
+    val scoreClicked = MutableLiveData<Pair<ScoreLevel, BilanConsoDateSelected>>()
     var currentReports: BilanConsoReports? = null
     var ordersByScore = listOf<Pair<ScoreLevel, BilanConsoReportEntry>>()
 
@@ -111,4 +112,19 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
     }
 
     fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+
+
+    fun onItemClick(model: AutobindedViewModel?) {
+        (model as? BilanConsoProductsScoreViewHolder)?.let { item ->
+            scoreClicked.value = Pair(item.scoreLevel, dateSelected.value
+                    ?: BilanConsoDateSelected.CURRENT_MONTH)
+        }
+    }
+
+    fun getReportEntryFromScoreLevel(scoreLevel: ScoreLevel): BilanConsoReportEntry? {
+        return ordersSorted.value?.firstOrNull {
+            it.first == scoreLevel
+        }?.second
+    }
+
 }

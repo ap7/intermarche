@@ -160,6 +160,7 @@
 			<androidx.recyclerview.widget.RecyclerView
 				android:id="@id/recycler_view"
 				autobind="@{model.scoreSelectedList}"
+				onItemClick="@{model::onItemClick}"
 				layoutManager="@{model.getLayoutManager(context)}"
 				android:layout_width="@dimen/value_0dp"
 				android:layout_height="wrap_content"

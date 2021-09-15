@@ -50,6 +50,7 @@ val previewProduct1 = Product(
     idProduitNtf = "",
     category = "CAT 2",
     isMarketPlace = false,
+        hasAlternatives = true,
     addToCartRules = AddToCartRules(true, true, true, true, true),
     standardProductScoreInnit = ProductScoreInnit(
         23f,
@@ -242,7 +243,7 @@ val previewProduct4 = Product(
     isMarketPlace = false,
     addToCartRules = AddToCartRules(true, true, true, true, true),
     standardProductScoreInnit = ProductScoreInnit(
-        23f,
+        -1f,
         "bad",
         ScoreLevel("#FFBD24", null, null, null, null, null)
     )

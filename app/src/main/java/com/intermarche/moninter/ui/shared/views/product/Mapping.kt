@@ -6,18 +6,8 @@ import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
-import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.Delivery
-import com.intermarche.moninter.domain.product.GoodDealBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
-import com.intermarche.moninter.domain.product.benefit
-import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.*
@@ -128,6 +118,25 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                             offerId = marketPlace?.offerId,
                             marketPlaceDelivery = getDeliveryLabel(resources))
 }
+
+fun Product.toHistoryCellModel(quantityOrdered: Int, locale: Locale, resources: AndroidResources): CellProductModel {
+    return CellProductModel(this,
+                            quantity = quantityOrdered,
+                            quantityLabel = formatQuantity(quantityOrdered, locale),
+                            description = decorateLabel,
+                            price = decoratePrice(resources, locale),
+                            priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
+                            pricePerUnit = toPricePerUnitLabel(locale),
+                            benefit = benefit?.toUiBenefit(resources, locale, currency),
+                            benefitDescription = benefit?.toDescription(locale),
+                            pictogramsToQuickView = pictosToQuickView(),
+                            importantPictoViewModel = chooseImportantPictoAsViewModel(),
+                            productOrigin = productOrigin.formatOrigin(),
+                            marketPlaceSeller = marketPlace?.seller?.name,
+                            offerId = marketPlace?.offerId,
+                            marketPlaceDelivery = getDeliveryLabel(resources))
+}
+
 fun String?.formatOrigin():String{
     return this?.let {
         if (this=="-"){

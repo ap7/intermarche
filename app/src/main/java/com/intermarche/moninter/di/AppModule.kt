@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
+import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
@@ -142,6 +143,7 @@ import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.consomieux.*
+import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
@@ -785,6 +787,24 @@ class AppModule(private val application: Application) {
             tagContext: TagContext,
             remoteParamsUseCase: RemoteParamsUseCase): ScanHistoryViewModelFactory {
         return ScanHistoryViewModelFactory(
+            useCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        )
+    }
+
+    @Provides
+    fun provideProductsByScoreViewModelFactory(
+            useCase: ProductsByScoreUseCase,
+            shoppingCart: ShoppingCart,
+            resources: AndroidResources,
+            userSession: UserSession,
+            tagContext: TagContext,
+            remoteParamsUseCase: RemoteParamsUseCase): BilanConsoProductByScoreViewModelFactory {
+        return BilanConsoProductByScoreViewModelFactory(
             useCase,
             shoppingCart,
             resources,

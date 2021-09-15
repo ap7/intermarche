@@ -53,6 +53,7 @@ data class Product(
         val productsLotList: List<Product>? = emptyList(),
         @Transient override val standardProductScoreInnit: ProductScoreInnit? = null,
         @Transient override val customProductScoreInnit: ProductScoreInnit? = null,
+        val hasAlternatives: Boolean? = null,
         val libelleGrammage: String? = null,
         val weightUnit: Int? = null,
         @Transient val provider: String? = null,
@@ -104,6 +105,7 @@ data class Product(
 
     @Parcelize
     data class Collector(val collectorLabel: String, val collectorIcon: String, val collectorPoint: Int) : Parcelable
+
 }
 
 

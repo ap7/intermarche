@@ -6,6 +6,7 @@ import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.*
+import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.*
@@ -138,6 +139,7 @@ interface AppComponent {
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: ScanHistoryActivity)
+    fun inject(activity: BilanConsoProductByScoreActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)

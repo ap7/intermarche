@@ -39,11 +39,8 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
+import com.intermarche.moninter.domain.bilanconso.*
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
-import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
-import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -547,6 +544,20 @@ class DomainModule {
             scoreLevelsRepository,
             smartConsoPreferencesRepository,
             questionnairePreferencesRepository
+    )
+
+    @Provides
+    @Singleton
+    fun provideProductsByScoreUseCase(
+            repository: BilanConsoReportsRepository,
+            userProfile: UserProfile,
+            scoreLevelsRepository: ScoreLevelsRepository,
+            storesManager: UserStoresManager
+    ) = ProductsByScoreUseCase(
+            repository,
+            userProfile,
+            scoreLevelsRepository,
+            storesManager
     )
 
     @Provides

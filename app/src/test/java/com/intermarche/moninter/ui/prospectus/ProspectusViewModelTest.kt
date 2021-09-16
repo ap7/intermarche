@@ -129,7 +129,7 @@ class ProspectusViewModelTest {
         viewModel.refreshData()
 
         // Then
-        verify(productsViewModel).refreshData(any())
+        verify(productsViewModel).manageProductsList(any())
     }
 
     @Test

@@ -229,13 +229,8 @@ class ProspectusViewModel(val title: String,
     private fun showProspectus(prospectus: Prospectus) {
         Timber.d("FLUTTER showProspectus")
         prospectusProducts = prospectus.prospectusProducts?.products ?: emptyList()
-        prospectus.prospectusProducts?.let {
-            Timber.d("ProspectusProducts $it")
-            Timber.d(Gson().toJson(it))
-
-        }
         _onProspectus.value = prospectus
-        productsViewModel.refreshData(prospectus.prospectusProducts)
+        productsViewModel.manageProductsList(prospectus.prospectusProducts)
 
         isLoading.set(false)
         emptyState.set(null)

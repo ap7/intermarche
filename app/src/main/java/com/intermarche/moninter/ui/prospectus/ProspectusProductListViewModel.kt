@@ -49,12 +49,14 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
 
     private val compositeDisposable = CompositeDisposable()
 
-    fun refreshData(prospectusProducts: ProspectusProducts? = null) {
-        if (prospectusProducts != null) {
-            onResult(prospectusProducts)
-        } else {
-            loadProductsAndFilters()
-        }
+    fun refreshData() {
+        loadProductsAndFilters()
+    }
+
+    fun manageProductsList(prospectusProducts: ProspectusProducts?) {
+        prospectusProducts?.let {
+            onResult(it)
+        } ?: onError(Throwable("no prospectus products for list"))
     }
 
     private fun onFiltersChange(brands: Set<String>, universes: Set<ProspectusUniverse>) {

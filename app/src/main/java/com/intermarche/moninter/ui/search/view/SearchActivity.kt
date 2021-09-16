@@ -6,18 +6,24 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.core.view.isGone
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
@@ -29,6 +35,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
@@ -167,6 +174,26 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         var showScan = true
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
+        }
+
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            bindings.fabFitter.setOnClickListener {
+                onFilterClick()
+            }
+
+            bindings.searchRecyclerview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+                    if (dy > 0 && bindings.fabFitter.isExtended) {
+                        bindings.fabFitter.shrink()
+                    } else {
+                        if (dy < 0 && !bindings.fabFitter.isExtended) {
+                            bindings.fabFitter.extend()
+                        }
+                    }
+                }
+            })
+
         }
 
         searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
@@ -404,6 +431,24 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         } else {
             blockReload = false
         }
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            disposables += searchViewManager.lastFilledFilterData.subscribe({ state ->
+                if (state is State.Success) {
+                    val availableFilters = state.data.first.flatMap { it.filters }
+                    if (availableFilters.isNotEmpty()) {
+                        bindings.fabFitter.text = MonInterApplication.getStringI18N(
+                            R.string.filter_fab_button_text,
+                            availableFilters.count { it.isSelected })
+                        if (bindings.fabFitter.isGone) {
+                            bindings.fabFitter.show()
+                            bindings.fabFitter.extend()
+                        }
+                    } else if (bindings.fabFitter.isVisible) {
+                        bindings.fabFitter.hide()
+                    }
+                }
+            }, {})
+        }
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -640,7 +685,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onFilterClick() {
-        searchViewManager.onFilterClick()
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            //TODO to change when new filters screen is available
+            //FiltersFragment.show(viewModel, supportFragmentManager)
+            Toast.makeText(this, "Open Filters fragments!!", Toast.LENGTH_SHORT).show()
+        } else {
+            searchViewManager.onFilterClick()
+        }
     }
 
     override fun onNextPageRequested() {

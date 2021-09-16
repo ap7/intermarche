@@ -9,10 +9,12 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -50,6 +52,7 @@ class SearchViewManager(rootView: View,
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
     private val progressBar by rootView.bindView<ProgressBar>(R.id.search_progressbar)
+    private val fabFilter by rootView.bindView<ExtendedFloatingActionButton>(R.id.fab_fitter)
 
     var isSearchMode = true
     var searchTerms = ""
@@ -69,7 +72,7 @@ class SearchViewManager(rootView: View,
 
     private lateinit var filterDrawerManager: FilterDrawerManager
 
-    private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
+    val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private val noStoreView by unsafeLazy {
@@ -80,7 +83,6 @@ class SearchViewManager(rootView: View,
 
     init {
         searchButton.setOnClickListener { setSearchMode() }
-
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms

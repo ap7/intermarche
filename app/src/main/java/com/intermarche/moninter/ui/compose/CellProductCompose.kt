@@ -7,7 +7,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -35,68 +34,11 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.compose.LoadImage
 import com.intermarche.moninter.utils.*
 
-interface CellProductActionListener {
-    fun onTileClicked(cellProductModel: CellProductModel)
-    fun onRetry()
-    fun onShoppingListClicked(cellProductModel: CellProductModel)
-    fun onAddToCartClicked(cellProductModel: CellProductModel)
-    fun onAddToCartQuantityClicked(cellProductModel: CellProductModel)
-    fun onAlternativesClicked(cellProductModel: CellProductModel)
-}
-
-/**
- * @see CellProductComposePreview (not linkable since debug package)
- * for preview with meaningful data
- */
-
-@Composable
-fun LoadingProductList(loading: Boolean = true) {
-    val showLoading by remember { mutableStateOf(loading) }
-    if (showLoading) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(DP_2)
-        ) {
-            LinearProgressIndicator(
-                color = colorResource(id = R.color.accent),
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
-}
-
-@Composable
-fun EmptyStateCellList() {
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .background(colorResource(id = R.color.background_grey))
-            .padding(vertical = DP_12, horizontal = DP_12)
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.img_no_product),
-            contentDescription = ""
-        )
-        Spacer(modifier = Modifier.height(DP_16))
-        Text(
-            text = stringResource(id = R.string.product_scan_not_found),
-            fontFamily = RegularOpen,
-            fontSize = 13.sp
-
-        )
-        Spacer(modifier = Modifier.height(DP_16))
-    }
-}
-
 @Composable
 fun CellProduct(
     cellModel: CellProductModel,
     isUserConnected: Boolean,
-    listener: CellProductActionListener,
+    listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     cartRendering: CellProductCartRendering = CellProductCartRendering.CART
 ) {
@@ -104,7 +46,7 @@ fun CellProduct(
         modifier = Modifier
             .background(Color.White)
             .fillMaxWidth()
-            .clickable { listener.onTileClicked(cellModel) }
+            .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
     ) {
         ConstraintLayout(modifier = Modifier.fillMaxWidth()) {
             val (cart, image, textContent, catRef) = createRefs()
@@ -440,7 +382,7 @@ fun CreateCartContent(
     cellModel: CellProductModel,
     cart: ConstrainedLayoutReference,
     barrier: ConstraintLayoutBaseScope.HorizontalAnchor,
-    listener: CellProductActionListener,
+    listener: (CellProductActions, CellProductModel) -> Unit,
     cartRendering: CellProductCartRendering
 ) {
     val redItmCart = colorResource(id = R.color.intermarche_basket_red)
@@ -463,13 +405,14 @@ fun CreateCartContent(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = CenterVertically,
                         modifier = modifierCart
-                            .alpha(alphaCart)
-                            .background(Color.White)
-                            .border(
-                                2.dp,
-                                color = redItmCart,
-                                RoundedCornerShape(6.dp)
-                            )
+                                .alpha(alphaCart)
+                                .background(Color.White)
+                                .clickable { listener.invoke(CellProductActions.ADD_CART_QUANTITY, cellModel) }
+                                .border(
+                                        2.dp,
+                                        color = redItmCart,
+                                        RoundedCornerShape(6.dp)
+                                )
                     ) {
                         Text(
                             text = cellModel.quantityLabel,
@@ -482,9 +425,8 @@ fun CreateCartContent(
                             painter = painterResource(id = R.drawable.ic_up_down),
                             contentDescription = "",
                             modifier = Modifier
-                                .clickable { listener.onAddToCartQuantityClicked(cellModel) }
-                                .width(10.dp)
-                                .height(25.dp)
+                                    .width(10.dp)
+                                    .height(25.dp)
                         )
                     }
                 } else {
@@ -493,15 +435,15 @@ fun CreateCartContent(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = CenterVertically,
                         modifier = modifierCart
-                            .alpha(alphaCart)
-                            .background(redItmCart)
+                                .alpha(alphaCart)
+                                .clickable { listener.invoke(CellProductActions.ADD_CART, cellModel) }
+                                .background(redItmCart)
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_cart_add),
                             contentDescription = "",
                             modifier = Modifier
-                                .clickable { listener.onAddToCartClicked(cellModel) }
-                                .size(25.dp))
+                                    .size(25.dp))
                     }
                 }
             }
@@ -518,7 +460,7 @@ fun CreateCartContent(
                         painter = painterResource(id = R.drawable.ic_substitution),
                         contentDescription = "",
                         modifier = Modifier
-                            .clickable { listener.onAlternativesClicked(cellModel) }
+                            .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }
                             .size(25.dp))
                 }
 
@@ -630,7 +572,7 @@ fun CreateOverflowContent(
     cellModel: CellProductModel,
     modifier: Modifier,
     userConnected: Boolean,
-    listener: CellProductActionListener,
+    listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>>
 ) {
     var showMenu by remember { mutableStateOf(false) }
@@ -641,7 +583,7 @@ fun CreateOverflowContent(
             0,
             Pair(
                 stringResource(id = R.string.scan_history_add_list),
-                { listener.onShoppingListClicked(cellModel) })
+                { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) })
         )
     }
     overflowActions.addAll(listActionsOverflow)
@@ -692,5 +634,13 @@ enum class CellProductCartRendering {
     ALTERNATIVES,
     ALTERNATIVES_HISTORY,
     HISTORY
+}
 
+enum class CellProductActions {
+    PRODUCT,
+    SHOPPING_LIST,
+    ADD_CART,
+    ADD_CART_QUANTITY,
+    ALTERNATIVES,
+    DELETE
 }

@@ -9,9 +9,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.android.toSpannable
 
-// Preview Data for CellProductCompose classes, to help debugging the view
-// Ignore
-
 val previewProduct1 = Product(
     idProduit = "3571492480009",
     brand = "labeyrie",
@@ -271,3 +268,5 @@ val previewCell4 = CellProductModel(
     null,
     null
 )
+
+val listenerCell: (actions: CellProductActions, cellProductModel: CellProductModel?) -> Unit = { action, cell -> }

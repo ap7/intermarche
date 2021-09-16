@@ -25,17 +25,14 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.DP_12
 import com.intermarche.moninter.utils.boldOpen
 
-interface ScanHistoryCellProductListener : CellProductActionListener {
-    fun onDeleteClicked(cellProductModel: CellProductModel)
-    fun onDeleteAll()
-}
-
 @Composable
-fun ScanHistoryActivityList(viewmodel: ScanHistoryViewModel, listener: ScanHistoryCellProductListener) {
+fun ScanHistoryActivityList(viewmodel: ScanHistoryViewModel,
+                            listenerDelete: () -> Unit,
+                            listener: (CellProductActions, CellProductModel) -> Unit) {
     val listProductsState = viewmodel.listCellProductsScanned.observeAsState()
     val loadingState = viewmodel.loading.observeAsState()
 
-    ScanHistoryList(listProducts = listProductsState.value, isUserConnected = viewmodel.isUserSignedIn(), loading = loadingState.value ?: true, listener = listener)
+    ScanHistoryList(listProducts = listProductsState.value, isUserConnected = viewmodel.isUserSignedIn(), loading = loadingState.value ?: true, listenerDelete = listenerDelete, listener = listener)
 }
 
 
@@ -44,24 +41,25 @@ fun ScanHistoryList(
     listProducts: List<CellProductModel>?,
     isUserConnected: Boolean,
     loading: Boolean,
-    listener: ScanHistoryCellProductListener
+    listenerDelete: () -> Unit,
+    listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     if (loading) {
-        LoadingProductList(loading)
+        HorizontalLoadingBar()
     }
 
     listProducts?.let {
         if (it.isNotEmpty()) {
             LazyColumn {
                 item {
-                    CreateScanHistoryHeader(listProducts, listener)
+                    CreateScanHistoryHeader(listProducts, listenerDelete)
                 }
                 items(listProducts) { product ->
                     // Actions available in overflow
                     val listItemsMenu = arrayListOf<Pair<String, () -> Unit>>()
                     listItemsMenu.add(
                         Pair(stringResource(id = R.string.scan_history_delete), {
-                            listener.onDeleteClicked(product)
+                            listener.invoke(CellProductActions.DELETE, product)
                         })
                     )
 
@@ -76,7 +74,7 @@ fun ScanHistoryList(
             }
         } else {
             MaterialTheme(colors = lightColors(colorResource(id = R.color.accent))) {
-                EmptyStateCellList()
+                EmptyState()
             }
         }
     }
@@ -85,13 +83,13 @@ fun ScanHistoryList(
 @Composable
 fun CreateScanHistoryHeader(
     listProducts: List<CellProductModel>,
-    listener: ScanHistoryCellProductListener
+    listenerDelete: () -> Unit
 ) {
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .background(colorResource(id = R.color.background_grey))
-            .padding(DP_12)
+                .fillMaxWidth()
+                .background(colorResource(id = R.color.background_grey))
+                .padding(DP_12)
     ) {
         Text(
             text = stringResource(id = R.string.scan_history_nb_products, listProducts.size),
@@ -108,7 +106,7 @@ fun CreateScanHistoryHeader(
             modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .clickable {
-                        listener.onDeleteAll()
+                        listenerDelete.invoke()
                     }
         )
     }
@@ -118,28 +116,17 @@ fun CreateScanHistoryHeader(
 @Preview
 @Composable
 fun PreviewLoading() {
-    ScanHistoryList(listProducts = null, false, true, previewListener)
+    ScanHistoryList(listProducts = null, false, true, {},  listenerCell)
 }
 
 @Preview
 @Composable
 fun PreviewEmpty() {
-    ScanHistoryList(listProducts = arrayListOf(), false, false, previewListener)
+    ScanHistoryList(listProducts = arrayListOf(), false, false, {}, listenerCell)
 }
 
 @Preview
 @Composable
 fun PreviewProductTiles() {
-    ScanHistoryList(listProducts = arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), false, false, previewListener)
-}
-
-val previewListener = object : ScanHistoryCellProductListener {
-    override fun onTileClicked(cellProductModel: CellProductModel) {}
-    override fun onDeleteClicked(cellProductModel: CellProductModel) {}
-    override fun onDeleteAll() {}
-    override fun onRetry() {}
-    override fun onShoppingListClicked(cellProductModel: CellProductModel) {}
-    override fun onAddToCartClicked(cellProductModel: CellProductModel) {}
-    override fun onAddToCartQuantityClicked(cellProductModel: CellProductModel) {}
-    override fun onAlternativesClicked(cellProductModel: CellProductModel) {}
+    ScanHistoryList(listProducts = arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), false, false, {}, listenerCell)
 }

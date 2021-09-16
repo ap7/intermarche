@@ -8,8 +8,8 @@ import com.intermarche.moninter.databinding.ScanHistoryActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.compose.ScanHistoryActivityList
-import com.intermarche.moninter.ui.compose.ScanHistoryCellProductListener
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -22,7 +22,7 @@ import javax.inject.Inject
 
 
 class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_history_activity),
-    QuantityPickerDialog.OnDialogInteractionListener, ScanHistoryCellProductListener {
+        QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<ScanHistoryActivity>()
@@ -43,38 +43,22 @@ class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_histor
 
     private fun onStartRequest() {
         bindings.composeScanHistory.setContent {
-            ScanHistoryActivityList(viewModel, this)
+            ScanHistoryActivityList(viewModel, listenerDeleteAll, listenerCellActions)
         }
         viewModel.getAllProductDetailsFromLastScanned()
     }
 
     override fun onQuantityItemPicked(
-        product: Product,
-        newQuantity: Int,
-        oldQuantity: Int,
-        offerId: String?
+            product: Product,
+            newQuantity: Int,
+            oldQuantity: Int,
+            offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         viewModel.updateCellList()
     }
 
-    override fun onTileClicked(cellProductModel: CellProductModel) {
-        startActivity(
-            ProductDetailsActivity.createIntent(
-                this,
-                cellProductModel.product,
-                null, null,
-                null, null,
-                "", null
-            )
-        )
-    }
-
-    override fun onDeleteClicked(cellProductModel: CellProductModel) {
-        viewModel.deleteEan(cellProductModel.product.idProduit)
-    }
-
-    override fun onDeleteAll() {
+    private val listenerDeleteAll: () -> Unit = {
         showAlertDialog {
             setIcon(R.drawable.img_delete)
             setMessage(getString(R.string.scan_history_delete_confirm))
@@ -88,40 +72,52 @@ class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_histor
         }
     }
 
-    override fun onRetry() {
-        onStartRequest()
-    }
+    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
+        when (action) {
+            CellProductActions.PRODUCT -> {
+                startActivity(
+                        ProductDetailsActivity.createIntent(
+                                this,
+                                cellProductModel.product,
+                                null, null,
+                                null, null,
+                                "", null
+                        )
+                )
+            }
+            CellProductActions.SHOPPING_LIST -> {
+                tagManager.sendAddToSHoppingListInteractionEvent(
+                        this@ScanHistoryActivity,
+                        cellProductModel.product.idProduit
+                )
+                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                        product = cellProductModel.product,
+                        fragmentManager = supportFragmentManager
+                )
+            }
+            CellProductActions.ADD_CART -> {
+                addToShoppingCart(
+                        cellProductModel.product,
+                        tagManager = tagManager,
+                        action = { quantity ->
+                            viewModel.updateItemQuantity(cellProductModel.product, quantity)
+                            viewModel.updateCellList()
+                        })
+            }
+            CellProductActions.ADD_CART_QUANTITY -> {
+                QuantityPickerDialog.show(
+                        activity = this@ScanHistoryActivity,
+                        product = cellProductModel.product,
+                        quantityIncrementCount = cellProductModel.quantity,
+                        offerId = null, stoFormat = null
+                )
+            }
+            CellProductActions.DELETE -> {
+                viewModel.deleteEan(cellProductModel.product.idProduit)
+            }
+            else -> {
 
-    override fun onShoppingListClicked(cellProductModel: CellProductModel) {
-        tagManager.sendAddToSHoppingListInteractionEvent(
-            this@ScanHistoryActivity,
-            cellProductModel.product.idProduit
-        )
-        ChooseBetweenShoppingListsDialogFragment.newInstance(
-            product = cellProductModel.product,
-            fragmentManager = supportFragmentManager
-        )
-    }
-
-    override fun onAddToCartClicked(cellProductModel: CellProductModel) {
-        addToShoppingCart(
-            cellProductModel.product,
-            tagManager = tagManager,
-            action = { quantity ->
-                viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                viewModel.updateCellList()
-            })
-    }
-
-    override fun onAddToCartQuantityClicked(cellProductModel: CellProductModel) {
-        QuantityPickerDialog.show(
-            activity = this@ScanHistoryActivity,
-            product = cellProductModel.product,
-            quantityIncrementCount = cellProductModel.quantity,
-            offerId = null, stoFormat = null
-        )
-    }
-
-    override fun onAlternativesClicked(cellProductModel: CellProductModel) {
+            }
+        }
     }
 }

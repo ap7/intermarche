@@ -16,4 +16,3 @@ val boldIntermarche = FontFamily(Font(R.font.intermarche_bold))
 val RegularIntermarche = FontFamily(Font(R.font.intermarche_regular))
 val boldOpen = FontFamily(Font(R.font.opensans_bold))
 val RegularOpen = FontFamily(Font(R.font.opensans_regular))
-

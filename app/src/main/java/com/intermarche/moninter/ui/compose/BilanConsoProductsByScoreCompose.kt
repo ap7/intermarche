@@ -26,14 +26,12 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.DP_12
 import com.intermarche.moninter.utils.boldOpen
 
-interface ProductsByScoreCellProductListener : CellProductActionListener {
-    fun onUnderstoodMessage()
-}
-
 @Composable
 fun ProductsByScoreActivityList(
         viewmodel: BilanConsoProductByScoreViewModel,
-        listener: ProductsByScoreCellProductListener) {
+        listenerMessage: () -> Unit,
+        listener: (CellProductActions, CellProductModel) -> Unit
+) {
 
     val loadingState = viewmodel.loading.observeAsState()
     val displayHeaderState = viewmodel.displayHeader.observeAsState()
@@ -44,14 +42,20 @@ fun ProductsByScoreActivityList(
             displayHeaderState.value ?: false,
             listProductsState.value,
             viewmodel.isUserSignedIn(),
+            listenerMessage,
             listener)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ProductsByScoreList(loading: Boolean, displayHeader: Boolean, listProducts: List<CellProductModel>?, isUserConnected: Boolean, listener: ProductsByScoreCellProductListener) {
+fun ProductsByScoreList(loading: Boolean,
+                        displayHeader: Boolean,
+                        listProducts: List<CellProductModel>?,
+                        isUserConnected: Boolean,
+                        listenerMessage: () -> Unit,
+                        listener: (CellProductActions, CellProductModel) -> Unit) {
     if (loading) {
-        LoadingProductList(loading)
+        HorizontalLoadingBar()
     }
 
     listProducts?.let {
@@ -59,7 +63,7 @@ fun ProductsByScoreList(loading: Boolean, displayHeader: Boolean, listProducts: 
             LazyColumn {
                 if (displayHeader) {
                     stickyHeader {
-                        CreateProductsByScoreHeader(listener)
+                        CreateProductsByScoreHeader(listenerMessage)
                     }
                 }
                 items(listProducts) { product ->
@@ -74,7 +78,7 @@ fun ProductsByScoreList(loading: Boolean, displayHeader: Boolean, listProducts: 
             }
         } else {
             MaterialTheme(colors = lightColors(colorResource(id = R.color.accent))) {
-                EmptyStateCellList()
+                EmptyState()
             }
         }
     }
@@ -82,7 +86,7 @@ fun ProductsByScoreList(loading: Boolean, displayHeader: Boolean, listProducts: 
 
 @Composable
 fun CreateProductsByScoreHeader(
-        listener: ProductsByScoreCellProductListener
+        listenerMessage: () -> Unit,
 ) {
     Column(
             modifier = Modifier
@@ -105,7 +109,7 @@ fun CreateProductsByScoreHeader(
                 modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            listener.onUnderstoodMessage()
+                            listenerMessage.invoke()
                         }
         )
     }
@@ -114,45 +118,35 @@ fun CreateProductsByScoreHeader(
 @Preview
 @Composable
 fun previewProductScoreLoadingHeader() {
-    ProductsByScoreList(true, true, null, true,  listener = previewProductScoreListener)
+    ProductsByScoreList(true, true, null, true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadingNoHeader() {
-    ProductsByScoreList(true, false, null, true,  listener = previewProductScoreListener)
+    ProductsByScoreList(true, false, null, true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsHeader() {
-    ProductsByScoreList(false, true, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true,  listener = previewProductScoreListener)
+    ProductsByScoreList(false, true, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsNoHeader() {
-    ProductsByScoreList(false, false, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true,  listener = previewProductScoreListener)
+    ProductsByScoreList(false, false, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedNoProductsNoHeader() {
-    ProductsByScoreList(false, false, arrayListOf(), true,  listener = previewProductScoreListener)
+    ProductsByScoreList(false, false, arrayListOf(), true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedNoProductsHeader() {
-    ProductsByScoreList(false, true, arrayListOf(), true,  listener = previewProductScoreListener)
-}
-
-val previewProductScoreListener = object : ProductsByScoreCellProductListener {
-    override fun onUnderstoodMessage() {}
-    override fun onTileClicked(cellProductModel: CellProductModel) {}
-    override fun onRetry() {}
-    override fun onShoppingListClicked(cellProductModel: CellProductModel) {}
-    override fun onAddToCartClicked(cellProductModel: CellProductModel) {}
-    override fun onAddToCartQuantityClicked(cellProductModel: CellProductModel) {}
-    override fun onAlternativesClicked(cellProductModel: CellProductModel) {}
+    ProductsByScoreList(false, true, arrayListOf(), true, {}, listener = listenerCell)
 }

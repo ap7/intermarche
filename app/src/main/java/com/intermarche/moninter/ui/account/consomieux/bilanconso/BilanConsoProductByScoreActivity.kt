@@ -10,8 +10,8 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
+import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.compose.ProductsByScoreActivityList
-import com.intermarche.moninter.ui.compose.ProductsByScoreCellProductListener
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -20,7 +20,7 @@ import com.intermarche.moninter.utils.intentFor
 import java.util.*
 import javax.inject.Inject
 
-class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_products_score_activity, Type.ACCOUNT), ProductsByScoreCellProductListener {
+class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_products_score_activity, Type.ACCOUNT) {
 
     companion object {
         const val SCORE_KEY_PARAM = "score_param"
@@ -60,51 +60,43 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
             setTitleInToolbar(it.labelHeader ?: "")
             bindings.composeProductsScore.setContent {
-                ProductsByScoreActivityList(viewModel, this)
+                ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerCellActions)
             }
             viewModel.getProductsByScore(it, (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected), (intent.getParcelableExtra(PRODUCTS_KEY_PARAM)))
         }
     }
 
-    override fun onUnderstoodMessage() {
+    private val listenerDeleteAll: () -> Unit = {
         viewModel.updateExplanationState()
     }
 
-    override fun onTileClicked(cellProductModel: CellProductModel) {
-        startActivity(
-                ProductDetailsActivity.createIntent(
-                        this,
-                        cellProductModel.product,
-                        null, null,
-                        null, null,
-                        "", null
+    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
+        when (action) {
+            CellProductActions.PRODUCT -> {
+                startActivity(
+                        ProductDetailsActivity.createIntent(
+                                this,
+                                cellProductModel.product,
+                                null, null,
+                                null, null,
+                                "", null
+                        )
                 )
-        )
-    }
+            }
+            CellProductActions.SHOPPING_LIST -> {
+                tagManager.sendAddToSHoppingListInteractionEvent(
+                        this@BilanConsoProductByScoreActivity,
+                        cellProductModel.product.idProduit
+                )
+                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                        product = cellProductModel.product,
+                        fragmentManager = supportFragmentManager
+                )
+            }
 
-    override fun onRetry() {
-    }
+            else -> {
 
-    override fun onShoppingListClicked(cellProductModel: CellProductModel) {
-        tagManager.sendAddToSHoppingListInteractionEvent(
-                this@BilanConsoProductByScoreActivity,
-                cellProductModel.product.idProduit
-        )
-        ChooseBetweenShoppingListsDialogFragment.newInstance(
-                product = cellProductModel.product,
-                fragmentManager = supportFragmentManager
-        )
-    }
-
-    override fun onAddToCartClicked(cellProductModel: CellProductModel) {
-
-    }
-
-    override fun onAddToCartQuantityClicked(cellProductModel: CellProductModel) {
-
-    }
-
-    override fun onAlternativesClicked(cellProductModel: CellProductModel) {
-        //here
+            }
+        }
     }
 }

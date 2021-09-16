@@ -11,7 +11,6 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -153,7 +152,8 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Column {
-                    Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid), fontFamily = RegularOpen, color = Color.Black, fontSize = 12.sp)
+                    Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid), color = Color.Black, fontSize = 13.sp)
+                    Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid_desc), fontFamily = RegularOpen, color = Color.Black, fontSize = 10.sp)
                     Text(text = stringResource(id = R.string.loyalty_visits_show_more), fontFamily = boldOpen, color = Color.Black, fontSize = 12.sp, modifier = Modifier.align(Alignment.End))
                 }
             }

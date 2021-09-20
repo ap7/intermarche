@@ -46,7 +46,6 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
 
     val pieChartVisible = ObservableBoolean(true)
     val updatedTextVisible = ObservableBoolean(false)
-    val updatedTextValue = ObservableString("")
 
     val gaugePercentGuideline = ObservableFloat(0f)
     val matchingGaugePercent = ObservableString("")
@@ -62,13 +61,12 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         this.currentReports?.let { safeReport ->
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
-            if (FeatureFlippingConfig.isBilanConsoDetailsUpdateEnabled()) {
-                safeReport.updatedDate?.let {
-                    updatedTextVisible.set(!safeReport.isUpToDate)
-                    updatedTextValue.set(it.fromTimestampToDayMonthYear())
-                }
-            }
             if (currentTab == ReportsNavigationTabs.SCORE) {
+                if (FeatureFlippingConfig.isBilanConsoDetailsUpdateEnabled()) {
+                    safeReport.updatedDate?.let {
+                        updatedTextVisible.set(!safeReport.isUpToDate)
+                    }
+                }
                 disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
                     if (mapOrdersScore.isEmpty()) {
                         backgroundColorID.set(R.color.white)

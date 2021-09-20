@@ -112,12 +112,11 @@
 				android:fontFamily="@font/opensans_italic"
 				android:gravity="center"
 				android:onClick="@{()->modelActivity.onClickCenterPie()}"
-				android:text="@{String.format(@string/conso_mieux_reports_date_last_update, model.updatedTextValue)}"
+				android:text="@string/conso_mieux_reports_date_last_update"
 				android:textSize="@dimen/value_10sp"
 				app:layout_constraintEnd_toEndOf="@id/text_type_selected"
 				app:layout_constraintStart_toStartOf="@id/text_type_selected"
-				app:layout_constraintTop_toBottomOf="@id/text_type_selected"
-				tools:text="dernière maj le 12/07/2021" />
+				app:layout_constraintTop_toBottomOf="@id/text_type_selected" />
 
 			<ImageView
 				android:id="@+id/pie_question"

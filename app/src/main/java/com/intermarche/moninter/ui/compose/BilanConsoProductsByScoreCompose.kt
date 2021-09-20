@@ -130,13 +130,13 @@ fun previewProductScoreLoadingNoHeader() {
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsHeader() {
-    ProductsByScoreList(false, true, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true, {}, listener = listenerCell)
+    ProductsByScoreList(false, true, listPreviewCells, true, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsNoHeader() {
-    ProductsByScoreList(false, false, arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), true, {}, listener = listenerCell)
+    ProductsByScoreList(false, false, listPreviewCells, true, {}, listener = listenerCell)
 }
 
 @Preview

@@ -128,5 +128,5 @@ fun PreviewEmpty() {
 @Preview
 @Composable
 fun PreviewProductTiles() {
-    ScanHistoryList(listProducts = arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4), false, false, {}, listenerCell)
+    ScanHistoryList(listProducts = listPreviewCells, false, false, {}, listenerCell)
 }

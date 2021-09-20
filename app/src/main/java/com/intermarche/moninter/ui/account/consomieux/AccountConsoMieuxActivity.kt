@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountConsomieuxActivityBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_BILANCONSO
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
@@ -57,7 +58,9 @@ class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_
     }
 
     private fun loadUsabillaConsomieux() {
-        loadUsabilla(USABILLA_FORM_ID_BILANCONSO, getString(R.string.usabilla_button_consomieux_title))
+        if (FeatureFlippingConfig.isIntercalaireConsomieuxEnabled()) {
+            loadUsabilla(USABILLA_FORM_ID_BILANCONSO, getString(R.string.usabilla_button_consomieux_title))
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

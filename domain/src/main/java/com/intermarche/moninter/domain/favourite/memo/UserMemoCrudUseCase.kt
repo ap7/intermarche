@@ -13,8 +13,8 @@ class UserMemoCrudUseCase(private val memoRepository: UserMemoRepository) {
         return memoRepository.insertUserMemo(memoItem)
                 .subscribeOn(ItmSchedulers.io())
     }
-    fun removeUserMemo(memoItem: MemoItem): Completable {
-        return memoRepository.removeUserMemo(memoItem)
+    fun removeUserMemos(memoItems: List<MemoItem>): Completable {
+        return memoRepository.removeUserMemo(memoItems)
                 .subscribeOn(ItmSchedulers.io())
     }
     fun insertUserMemo(accountId: String, value: String): Completable {

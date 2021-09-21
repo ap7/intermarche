@@ -27,12 +27,17 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
     lateinit var viewModelViewModelFactory: GroceryMemoViewModelViewModelFactory
     val viewModel by viewModels<GroceryMemoViewModel> { viewModelViewModelFactory }
     override val bindings: ActivityGroceryMemoBinding by bind(R.id.grocery_memo_root)
+
+    /**
+     * Help to swipe to the left or the right to edit or delete memo item.
+     */
     private val itemTouchHelper by lazy {
-        ItemTouchHelper(SwipeLeftRightCallbacks(context = this, leftImageRes = R.drawable.ic_trash_white, rightImageRes = R.drawable.ic_edit, onLeftSwipe = {
-            viewModel.dispatchUserIntent(UserIntent.DeleteMemo(it))
-        }, onRightSwipe = {
-            viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it))
-        }))
+        ItemTouchHelper(SwipeLeftRightCallbacks(context = this,
+            leftImageRes = R.drawable.ic_trash_white,
+            rightImageRes = R.drawable.ic_edit,
+            onLeftSwipe = { viewModel.dispatchUserIntent(UserIntent.DeleteMemo(it)) },
+            onRightSwipe = { viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it)) })
+        )
 
     }
 
@@ -48,7 +53,7 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
         viewModel.event.observe(this, Observer {
             it.action(this)
         })
-        itemTouchHelper.attachToRecyclerView(bindings.itmes)
+        itemTouchHelper.attachToRecyclerView(bindings.items)
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -69,7 +74,7 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
                 }
             }
             itemTouchHelper.attachToRecyclerView(null)
-            itemTouchHelper.attachToRecyclerView(bindings.itmes)
+            itemTouchHelper.attachToRecyclerView(bindings.items)
 
         }
     }

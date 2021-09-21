@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.favourite.memo
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -31,6 +32,7 @@ class GroceryMemoViewModelViewModelFactory(private val userProfile: UserProfile,
 class GroceryMemoViewModel(private val userProfile: UserProfile, private val userMemoCrudUseCase: UserMemoCrudUseCase) : ViewModel() {
     private val _state = MutableLiveData<State>()
     val state: LiveData<State> = _state
+
     private val _event = MutableLiveData<UserEvent>()
     val event: LiveData<UserEvent> = _event
 
@@ -67,23 +69,23 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
                         _state.value = State.LoadingState(_state.value?.items ?: emptyList())
                     }
                     .subscribe({ list ->
-                                   _state.value = MemoState(list)
+                        _state.value = MemoState(list)
 
-                               }, {
+                    }, {
 
-                               })
+                    })
         }
     }
 
     @SuppressLint("CheckResult")
-    private fun deleteItem(memoItem: MemoItem) {
-        userMemoCrudUseCase.removeUserMemo(memoItem)
+    private fun deleteItem(memoItems : List<MemoItem>) {
+        userMemoCrudUseCase.removeUserMemos(memoItems)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
 
-                           }, {
+                }, {
 
-                           })
+                })
     }
 
 
@@ -109,14 +111,39 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
 
     }
 
-    fun onSelectedAllClicked() {
+     fun onSelectedAllClicked(@Suppress("UNUSED_PARAMETER") view: View) {
+        _state.value?.selectAllChecked?.get()?.let {
+            if (it) selectAllItemMemo() else unselectAllItemMemo()
+        }
+    }
+
+   private fun selectAllItemMemo() {
         _state.value?.items?.filter { !it.isSelected.get() && !it.done.get() }?.forEach {
             it.isSelected.set(true)
         }
     }
 
+    /**
+     *  For each item that is selected and not done, cancel its selection
+     */
+    private fun unselectAllItemMemo() {
+        _state.value?.items?.filter { it.isSelected.get() && !it.done.get() }?.forEach {
+            it.isSelected.set(false)
+        }
+    }
+
     fun onEditedClicked() {
         _event.value = UserEvent.MemoInputRequest(null)
+    }
+
+    fun onDeletedAllMemoSelected(@Suppress("UNUSED_PARAMETER") view: View) {
+        state.value?.items?.toMutableList()?.let {
+            listViewHolder ->
+            val itemSelected = listViewHolder.filter { item-> item.isSelected.get() }
+            deleteItem(itemSelected.map { it.memoItem })
+            val timeStampsSelected = itemSelected.map { it.memoItem.timeStamp }
+            _state.value = MemoState(listViewHolder.filter { it.memoItem.timeStamp !in timeStampsSelected  })
+        }
     }
 
     fun dispatchUserIntent(userIntent: UserIntent) {
@@ -145,7 +172,7 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
             is UserIntent.DeleteMemo -> {
                 state.value?.items?.toMutableList()?.let {
                     val item = it[userIntent.position].memoItem
-                    deleteItem(item)
+                    deleteItem(listOf(item))
                     it.removeAt(userIntent.position)
                     _state.value = MemoState(it)
                 }

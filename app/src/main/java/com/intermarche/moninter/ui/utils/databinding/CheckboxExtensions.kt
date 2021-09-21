@@ -11,7 +11,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
 
-
 @BindingAdapter("checkboxTint", "checkboxCustomDrawable", requireAll = false)
 fun setCheckboxTint(checkBox: CheckBox, checkboxTint: Int, checkboxCustomDrawable: Int?) {
     val iconFull: Drawable?
@@ -36,13 +35,11 @@ fun setCheckboxTint(checkBox: CheckBox, checkboxTint: Int, checkboxCustomDrawabl
     checkBox.buttonDrawable = stateListDrawable
 }
 
-
 @BindingAdapter("isStrikeThrough", "originalText", requireAll = true)
-fun isStrikeThrough(checkBox: CheckBox, isStrikeThrough: Boolean, originalText: String) {
+fun isStrikeThrough(itemTextView: TextView, isStrikeThrough: Boolean, originalText: String) {
     if (isStrikeThrough) {
-        checkBox.text = originalText.toSpannable().withStrikethrough()
+        itemTextView.text = originalText.toSpannable().withStrikethrough()
     } else {
-        checkBox.text = originalText.toSpannable()
+        itemTextView.text = originalText.toSpannable()
     }
-
 }

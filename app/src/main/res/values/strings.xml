@@ -968,7 +968,7 @@
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fermé • Ouvre à %s</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre à %s]]></string>
     <string name="store_locator_cell_closed_will_open_next_days_msg">Fermé • Ouvre %s à %s</string>
-    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
     <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Ouvert</font> jusqu\'à %s</b>]]></string>
@@ -2362,13 +2362,15 @@
 	<!--memo-->
     <string name="favourite_activity_memo_title">Mes memos de courses</string>
     <string name="memo_label_activity">Mes mémos</string>
-    <string name="favourite_activity_memo_count">Mémos (%s)</string>
+    <string name="favourite_activity_memo_count">Mes Mémos (%s)</string>
     <string name="favourite_activity_memo_description">Consulter ou saisir un nouveau mémo</string>
     <string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
     <string name="memo_query_hint">Ajouter un mémo…</string>
     <string name="memo_redirection">Consulter (%s)</string>
+    <string name="memo_delete">Supprimer (%s)</string>
     <string name="memo_search_label">Rechercher un produit</string>
     <string name="memo_select_all">Tout sélectionner</string>
+    <string name="memo_un_select_all">Désélectionner tout</string>
 
     <!-- PDM generator -->
     <string name="generate_pdm_title">générateur PDM</string>
@@ -2446,7 +2448,10 @@
     <string name="new_password_token_invalid_title">Oups !</string>
     <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
     <string name="request_new_token_pwd">Envoyer le lien</string>
+	<string name="memo_text">Item memo</string>
+
 	<!--filters-->
     <string name="filter_fab_button_text">Affiner (%s)</string>
+
 </resources>
 

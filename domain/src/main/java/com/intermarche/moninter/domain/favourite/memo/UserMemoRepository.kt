@@ -7,5 +7,5 @@ interface UserMemoRepository {
 
     fun getAllUserMemo(accountId: String): Single<List<MemoItem>>
     fun insertUserMemo(memoItem: MemoItem): Completable
-    fun removeUserMemo(memoItem: MemoItem): Completable
+    fun removeUserMemo(memoItems: List<MemoItem>): Completable
 }

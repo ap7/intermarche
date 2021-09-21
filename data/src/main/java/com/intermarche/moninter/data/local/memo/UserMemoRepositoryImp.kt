@@ -19,7 +19,7 @@ class UserMemoRepositoryImp(private val userMemoDao: MemoDao) : UserMemoReposito
         return userMemoDao.insertMemo(memoItem.toEntity())
     }
 
-    override fun removeUserMemo(memoItem: MemoItem): Completable {
-        return userMemoDao.removeMemo(memoItem.toEntity())
+    override fun removeUserMemo(memoItems: List<MemoItem>): Completable {
+        return userMemoDao.removeMemo(*memoItems.map { it.toEntity() }.toTypedArray())
     }
 }

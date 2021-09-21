@@ -81,6 +81,10 @@
 		android:fontFamily="@font/opensans_semibold"
 		android:layout_gravity="center_horizontal|bottom"
 		android:layout_marginBottom="@dimen/value_16dp"
-		android:layout_height="wrap_content"/>
+		android:textSize="14sp"
+		app:iconSize="16dp"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:layout_height="wrap_content" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

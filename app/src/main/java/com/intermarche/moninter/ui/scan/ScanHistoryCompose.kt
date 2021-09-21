@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
@@ -22,8 +20,11 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.scan.ScanHistoryViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.utils.DP_12
-import com.intermarche.moninter.utils.boldOpen
+import com.intermarche.moninter.ui.shared.composable.DP_12
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.EmptyState
+import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 
 @Composable
 fun ScanHistoryActivityList(viewmodel: ScanHistoryViewModel,
@@ -73,7 +74,7 @@ fun ScanHistoryList(
                 }
             }
         } else {
-            MaterialTheme(colors = lightColors(colorResource(id = R.color.accent))) {
+            MonInterTheme {
                 EmptyState()
             }
         }
@@ -87,9 +88,9 @@ fun CreateScanHistoryHeader(
 ) {
     Box(
         modifier = Modifier
-                .fillMaxWidth()
-                .background(colorResource(id = R.color.background_grey))
-                .padding(DP_12)
+            .fillMaxWidth()
+            .background(colorResource(id = R.color.background_grey))
+            .padding(DP_12)
     ) {
         Text(
             text = stringResource(id = R.string.scan_history_nb_products, listProducts.size),
@@ -104,10 +105,10 @@ fun CreateScanHistoryHeader(
             fontFamily = boldOpen,
             fontSize = 14.sp,
             modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .clickable {
-                        listenerDelete.invoke()
-                    }
+                .align(Alignment.CenterEnd)
+                .clickable {
+                    listenerDelete.invoke()
+                }
         )
     }
 }

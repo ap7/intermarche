@@ -29,10 +29,10 @@ import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
+import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.utils.compose.LoadImage
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.ui.shared.composable.LoadImage
 
 @Composable
 fun CellProduct(

@@ -26,9 +26,9 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.utils.RegularOpen
-import com.intermarche.moninter.utils.boldIntermarche
-import com.intermarche.moninter.utils.boldOpen
+import com.intermarche.moninter.ui.shared.composable.RegularOpen
+import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 
 @Composable
 fun VisitLoyaltyItem(selected: Boolean, index: Int) {
@@ -43,7 +43,8 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
                     modifier = Modifier.padding(4.dp, 0.dp)) {
                 Text(text = "$index.",
                         color = Color.White,
-                        fontFamily = boldIntermarche)
+                        fontFamily = boldIntermarche
+                )
                 Image(painter = painterResource(id = R.drawable.ic_cadis),
                         contentDescription = "",
                         colorFilter = ColorFilter.tint(
@@ -60,7 +61,8 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
                 modifier = Modifier.padding(4.dp, 0.dp)) {
             Text(text = "$index.",
                     color = Color.Black,
-                    fontFamily = boldIntermarche)
+                    fontFamily = boldIntermarche
+            )
             Image(painter = painterResource(id = R.drawable.ic_cadis),
                     contentDescription = "",
                     colorFilter = ColorFilter.tint(

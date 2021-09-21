@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.utils.compose
+package com.intermarche.moninter.ui.shared.composable
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable

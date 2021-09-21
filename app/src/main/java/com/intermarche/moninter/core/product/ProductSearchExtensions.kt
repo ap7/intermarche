@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
@@ -13,10 +14,10 @@ import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 /**
  * For now, consider that the unique identifier of a filter is its id.
  */
-private val Query.Filter.uniqueIdentifier: Int
+private val Filter.uniqueIdentifier: Int
     get() = this.id
 
-fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>): List<UiFilterGroup> = map { uiFilterGroup ->
+fun List<UiFilterGroup>.applySelections(selectedFilters: List<Filter>): List<UiFilterGroup> = map { uiFilterGroup ->
     uiFilterGroup.copy(filters = uiFilterGroup.computeGroupWithSelection(selectedFilters.filter { it.type == uiFilterGroup.type }))
 }
 
@@ -43,9 +44,10 @@ fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it
 
 data class ProductListResult(val products: List<CellProductModel>,
                              val filters: List<UiFilterGroup>,
+                             val availableFilters: List<Filter>,
                              val totalProductCount: Int,
                              val lastPageIndex: Int,
-                             val totPageCount:Int,
+                             val totPageCount: Int,
                              val recalculatedTotalItemCount: Int = totalProductCount,
                              val containsAlcohol: Boolean)
 

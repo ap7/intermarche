@@ -73,6 +73,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -686,9 +687,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onFilterClick() {
         if (FeatureFlippingConfig.isFilterButtonEnabled()) {
-            //TODO to change when new filters screen is available
-            //FiltersFragment.show(viewModel, supportFragmentManager)
-            Toast.makeText(this, "Open Filters fragments!!", Toast.LENGTH_SHORT).show()
+            FiltersFragment.show(viewModel, supportFragmentManager)
         } else {
             searchViewManager.onFilterClick()
         }

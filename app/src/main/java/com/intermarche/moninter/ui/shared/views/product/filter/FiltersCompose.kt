@@ -1,0 +1,178 @@
+package com.intermarche.moninter.ui.shared.views.product.filter
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.search.Query
+import androidx.compose.material.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.shared.composable.*
+import com.intermarche.moninter.ui.shared.composable.FlowLayout
+
+@Composable
+fun FiltersScreen(viewModel: FiltersViewModel) {
+    val state = viewModel.state.observeAsState()
+    FiltersView(state = state.value?: FiltersViewModel.State.Init, actions = viewModel::submitAction)
+}
+
+@Composable
+fun FiltersView(
+    state: FiltersViewModel.State,
+    actions: (FiltersViewModel.Action) -> Unit
+    ) {
+    MonInterTheme {
+    Scaffold(
+        topBar = { TopAppBarBack(title = stringResource(R.string.productsfilters_title),
+                onBack = { actions(FiltersViewModel.Action.Back) }) },
+        bottomBar = {
+            BottomAppBar(
+                elevation = 4.dp,
+                backgroundColor = Color.White,
+                modifier = Modifier.height(72.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .height(72.dp)
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    SecondaryButton(
+                        label = stringResource(R.string.productsfilters_footer_clear),
+                        onClick = { actions(FiltersViewModel.Action.ClearFilters) },
+                        enabled = state.hasSelectedFilter
+                    )
+                    PrimaryButton(
+                        label = quantityStringResource(
+                            R.plurals.productsfilters_footer_ok,
+                            if (state is FiltersViewModel.State.Ready) state.productCount else 2,
+                            if (state is FiltersViewModel.State.Ready) state.productCount.toString() else ""
+                        ),
+                        onClick = { actions(FiltersViewModel.Action.ShowProducts) },
+                        enabled = state is FiltersViewModel.State.Ready,
+                        modifier = Modifier
+                            .padding(start = 16.dp)
+                            .weight(1f)
+                    )
+                }
+            }
+            }) { paddingValues ->
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    LazyColumn {
+                        items(state.filters) { filterGroup ->
+                            FilterGroup(filterGroup, actions)
+                            Divider(color = Color.Black)
+                        }
+                    }
+                    when(state) {
+                        is FiltersViewModel.State.Init, is  FiltersViewModel.State.Loading -> Loader()
+                        is FiltersViewModel.State.Error -> EmptyState(
+                            imageRef = R.drawable.img_warning_connect,
+                            titleRef = R.string.error_no_network_title,
+                            primaryActionLabelRef = R.string.retry,
+                            onClickPrimaryAction = { actions(FiltersViewModel.Action.Retry)}
+                            )
+                        else -> {}
+                    }
+                }
+            }
+        }
+    }
+
+
+@Composable
+fun FilterGroup(
+    filterGroup: ChipsGroupModel,
+    actions: (FiltersViewModel.Action) -> Unit
+) {
+    ToggleSection(
+        label = filterGroup.label,
+        expanded = filterGroup.expanded,
+        onExpand = { actions(FiltersViewModel.Action.ExpandGroup(filterGroup)) },
+        content = { expanded ->
+        if (expanded) {
+            FlowLayout(
+                horizontalSpacing = DP_8,
+                verticalSpacing = DP_8,
+                modifier = Modifier.padding(horizontal = DP_16,)
+            ) {
+                filterGroup.filters.forEach { filterViewModel ->
+                    Chips(
+                        filterViewModel.label,
+                        { actions(FiltersViewModel.Action.ToggleFilter(filterViewModel)) },
+                        filterViewModel.state
+                    )
+                }
+            }
+        } else {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(DP_8),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                modifier = Modifier.padding(bottom = DP_8)
+            ) {
+                items(filterGroup.filters) { filterViewModel ->
+                    Chips(
+                        filterViewModel.label,
+                        { actions(FiltersViewModel.Action.ToggleFilter(item = filterViewModel)) },
+                        filterViewModel.state
+                    )
+                }
+            }
+        }
+    })
+}
+
+
+
+
+@Preview
+@Composable
+private fun FiltersGroupCollapsed() {
+    FilterGroup(filterGroup = filterGroup, actions = {})
+}
+
+@Preview
+@Composable
+private fun FiltersGroupExpanded() {
+    FilterGroup(filterGroup = filterGroup, actions = {})
+}
+
+
+
+@Preview
+@Composable
+private fun FiltersScreenInit() {
+    FiltersView(FiltersViewModel.State.Init, {})
+}
+
+@Preview
+@Composable
+private fun FiltersScreenPreview() {
+
+}
+
+
+private val filter = Query.Filter(
+    id = 2315,
+    type = Query.Filter.Type.CRITERIA,
+    name = "Bio de terroirs",
+    productCount = 3
+)
+
+private val filterViewModel = FilterChipsModel(filter, filter.name, ChipsState.ENABLED)
+
+private val filterGroup = ChipsGroupModel(
+    "Propriétés",
+    Query.Filter.Type.CRITERIA,
+    false,
+    listOf(filterViewModel, filterViewModel, filterViewModel)
+    )
+
+

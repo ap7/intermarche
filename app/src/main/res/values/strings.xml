@@ -755,6 +755,23 @@
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE REMISE]]></string>
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
+
+    <!-- Filters -->
+    <string name="productsfilters_sort_title">Trier par</string>
+    <string name="productsfilters_sort_default">Pertinence</string>
+    <string name="productsfilters_sort_price_asc">Prix croissant</string>
+    <string name="productsfilters_sort_price_desc">Prix décroissant</string>
+    <string name="productsfilters_sort_price_cap_asc">Prix KG/L croissant</string>
+    <string name="productsfilters_sort_price_cap_desc">Prix KG/L décroissant</string>
+    <string name="productsfilters_title">Affiner</string>
+    <string name="productsfilters_filter_label">%1$s (%2$d)</string>
+    <string name="productsfilters_footer_clear">Tout effacer</string>
+    <plurals name="productsfilters_footer_ok">
+        <item quantity="one">Voir le produit</item>
+        <item quantity="other">Voir les %s produits</item>
+    </plurals>
+
+
     <!-- Search -->
     <string name="scan_bar_title">Scannez un code-barres</string>
     <string name="scan_history_title">Historique du scan</string>

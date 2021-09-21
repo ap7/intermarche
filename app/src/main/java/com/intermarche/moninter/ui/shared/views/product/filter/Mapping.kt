@@ -32,7 +32,7 @@ fun Query.Filter.toUiModel() = UiFilter(
         desc = "$name ($productCount)"
 )
 
-private fun Query.Filter.Type.toName(mode: Mode): Int = when (this) {
+fun Query.Filter.Type.toName(mode: Mode): Int = when (this) {
     Query.Filter.Type.BRAND -> R.string.search_filter_group_brands
     Query.Filter.Type.PROMO -> R.string.search_filter_group_promos
     Query.Filter.Type.CATEGORY -> if (mode == Mode.SEARCH) R.string.search_filter_group_universes else R.string.search_filter_group_subfamilies

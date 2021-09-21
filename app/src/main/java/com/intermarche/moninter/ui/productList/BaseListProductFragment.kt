@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -100,9 +101,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
             if (FeatureFlippingConfig.isFilterButtonEnabled()) {
                 fabFilter = view.findViewById(R.id.fab_fitter)
                 fabFilter.setOnClickListener {
-                    //TODO to change when new filters screen is available
-                    delegate?.showFilters(lastFilledFilterData)
-                }
+                    FiltersFragment.show(viewModel, parentFragmentManager)
+                 }
                 recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                     override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                         super.onScrolled(recyclerView, dx, dy)
@@ -167,7 +167,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                    state.success -> {
                                        onSuccess(state.asSuccess().data)
                                        lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-
                                    }
                                    state.error -> onError(state.asError().throwable)
                                }

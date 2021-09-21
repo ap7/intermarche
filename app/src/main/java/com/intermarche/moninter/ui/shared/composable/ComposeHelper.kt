@@ -1,9 +1,14 @@
-package com.intermarche.moninter.utils
+package com.intermarche.moninter.ui.shared.composable
 
+import androidx.annotation.PluralsRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+
+
 
 val DP_2 = 2.dp
 val DP_4 = 4.dp
@@ -16,3 +21,8 @@ val boldIntermarche = FontFamily(Font(R.font.intermarche_bold))
 val RegularIntermarche = FontFamily(Font(R.font.intermarche_regular))
 val boldOpen = FontFamily(Font(R.font.opensans_bold))
 val RegularOpen = FontFamily(Font(R.font.opensans_regular))
+
+@Composable
+fun quantityStringResource(@PluralsRes id: Int, quantity: Int, vararg formatArgs: Any): String {
+    return LocalContext.current.resources.getQuantityString(id, quantity, *formatArgs)
+}

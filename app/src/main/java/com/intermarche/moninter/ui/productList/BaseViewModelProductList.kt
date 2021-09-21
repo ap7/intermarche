@@ -4,23 +4,15 @@ import android.os.Bundle
 import androidx.annotation.VisibleForTesting
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.core.product.ProductListResult
-import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.core.product.applySelections
-import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.core.product.*
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.product.search.removeFilter
-import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -39,7 +31,7 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
+import java.util.*
 
 open class BaseViewModelProductList(productListRepository: BaseProductListRepository,
                                     override val shoppingCart: ShoppingCart,
@@ -58,6 +50,10 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
      */
 
     private val withSearchCache = ObservableBoolean(true)
+
+    var selectedFilters = mutableSetOf<Query.Filter>()
+
+    var allFilters: List<Query.Filter>? = null
 
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
@@ -90,12 +86,25 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                 productList.products
                                         .combineWithShoppingCart(shoppingCart, locale, resources)
                                         .map { products ->
+                                            allFilters = if (allFilters == null) {
+                                                productList.filters
+                                            } else {
+                                                allFilters?.map { filter ->
+                                                    val productCount = productList.filters
+                                                        .firstOrNull { filter.id == it.id }
+                                                        ?.productCount ?: 0
+                                                        filter.copy(productCount = productCount)
+                                                    }
+                                                }
+                                            // Clear selected filters which becomes unavailables with the current selection.
+                                            selectedFilters = productList.filters.filter { it in selectedFilters }.toMutableSet()
                                             ProductListResult(products = products,
-                                                              filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
-                                                              totalProductCount = productList.totalCount,
-                                                              lastPageIndex = productList.lastPageIndex,
-                                                              containsAlcohol = productList.containsAlcohol,
-                                                              totPageCount = productList.totalPageCount
+                                                    filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
+                                                    availableFilters = productList.filters,
+                                                    totalProductCount = productList.totalCount,
+                                                    lastPageIndex = productList.lastPageIndex,
+                                                    containsAlcohol = productList.containsAlcohol,
+                                                    totPageCount = productList.totalPageCount
                                             )
                                         }
                             }
@@ -125,7 +134,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
-             currentQueryParams = QueryParamsProducts(categoryId = categoryId)
+            currentQueryParams = QueryParamsProducts(categoryId = categoryId)
             queryParams.accept(currentQueryParams)
         } else {
             if (currentQueryParams is QueryParamsProducts && categoryId != currentQueryParams.categoryId) {
@@ -174,6 +183,30 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         queryParams.accept(currentQueryParams)
     }
 
+    fun updateFilters() {
+        withSearchCache.set(false)
+
+        val currentQueryParams = queryParams.value
+        currentQueryParams.page = 1
+        currentQueryParams.filters = selectedFilters.toList()
+
+        queryParams.accept(currentQueryParams)
+    }
+
+    fun toggleFilter(filter: Query.Filter, selected: Boolean) {
+        if (selected) {
+            selectedFilters.add(filter)
+        } else {
+            selectedFilters.remove(filter)
+        }
+        updateFilters()
+    }
+
+    fun clearFilters() {
+        selectedFilters.clear()
+        updateFilters()
+    }
+
     fun retry(): Unit = retry.accept(Unit)
 
     fun nextPage() {
@@ -183,18 +216,15 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
     fun removeFilter(filter: Query.Filter) {
-        withSearchCache.set(false)
-        val currentQueryParams = queryParams.value
-        currentQueryParams.filters = queryParams.value.filters.removeFilter(filter)
-        currentQueryParams.page = 1
-        queryParams.accept(currentQueryParams)
+        selectedFilters.remove(filter)
+        updateFilters()
     }
 
 
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)
         putString(AdsFactory.KEY_PAGE,
-                  if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
+                if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
     })?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
             ?: Single.error(Throwable("Lucky not need here"))
 }

@@ -38,8 +38,8 @@ import com.intermarche.moninter.domain.order.OrderPlaced.StoreInfo
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.ui.home.UiPendingOrder
-import com.intermarche.moninter.utils.boldIntermarche
-import com.intermarche.moninter.utils.boldOpen
+import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.utils.now
 import java.util.Currency
 
@@ -74,7 +74,8 @@ fun PendingOrderSection(orderInfo: UiPendingOrder, onOrderClick: (OrderPlaced) -
                            width = Dimension.fillToConstraints
                        }) {
                     Text(text = stringResource(id = string.my_order_home_title),
-                         fontFamily = boldIntermarche)
+                         fontFamily = boldIntermarche
+                    )
                     Text(text = orderInfo.pickUpDateTime)
                 }
                 Box(modifier = Modifier
@@ -89,7 +90,8 @@ fun PendingOrderSection(orderInfo: UiPendingOrder, onOrderClick: (OrderPlaced) -
                     contentAlignment = Alignment.Center) {
                     Text(text = orderInfo.status,
                          style = TextStyle(color = Color.White,
-                                           fontFamily = boldOpen),
+                                           fontFamily = boldOpen
+                         ),
                          maxLines = 3,
                          textAlign = TextAlign.Center,
                          fontSize = TextUnit(11.0F, TextUnitType.Sp))

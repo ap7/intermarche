@@ -45,6 +45,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     )
 
     companion object {
+        const val INSTRUCTIONS_REQUEST_CODE = 1601
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
         const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
         const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
@@ -171,15 +172,15 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private fun navigate(redirection: DeliveryMethodsRedirections) {
         when (redirection) {
             is DeliveryServiceProviders ->
-                goTo(DeliveryServicesProvidersActivity.createIntent(this))
+                goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             is MKPPackagesSeller -> {
                 if (redirection.doFinish) {
                     finish()
-                }
-                goTo(PackagesSellerActivity.createIntent(this))
+                    goTo(PackagesSellerActivity.createIntent(this))
+                } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             }
-            is CheckoutRecap -> goTo(CheckoutRecapActivity.createIntent(this, redirection.showMessageDelete))
-            is RecapAddress -> goTo(RecapAddressActivity.createIntent(this))
+            is CheckoutRecap -> goTo(CheckoutRecapActivity.createIntent(this, redirection.showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+            is RecapAddress -> goTo(RecapAddressActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             is DeliveryMethodsRedirections.PopupBag ->
                 OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
             is DeliveryMethodsRedirections.ClosedShelf -> {

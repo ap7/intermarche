@@ -83,6 +83,6 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
                     CheckoutRecapActivity.createIntent(this, false)
                 }
         }
-        goTo(intent)
+        goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
     }
 }

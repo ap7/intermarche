@@ -113,7 +113,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
             goTo(AccountEditShippingAddressActivity.createIntent(this,
                     userAddress,
                     markAsFavorite = true,
-                    restrictToCurrentStore = true),
+                    restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore()),
                     CODE_CREATE_SHIPPING_ADDRESS)
         }
     }

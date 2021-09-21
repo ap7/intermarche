@@ -77,6 +77,7 @@ ext {
     firebase_crashlytics = "18.2.0"
     firebase_messaging_version = "22.0.0"
     firebase_storage_version = "20.0.0"
+    firebase_iid_version = "21.1.0"
     fresco_version = "0.12.0"
     glide_version = "4.12.0"
     google_places_version = "2.4.0"

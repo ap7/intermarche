@@ -33,6 +33,7 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.Purposes.CONTENT_PERSONALIZED
 import com.intermarche.moninter.app.Vendors.*
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
@@ -118,6 +119,7 @@ class MonInterApplication : BuildTypeApplication() {
     var isUsabillaInitialized: Boolean = false
 
     val vendors = enumValues<Vendors>()
+    val purposes = enumValues<Purposes>()
 
     private val tokenReceiver = ITMTokenReceiver()
 
@@ -175,8 +177,8 @@ class MonInterApplication : BuildTypeApplication() {
                         null,
                         false)
                 Didomi.getInstance().onReady {
-                    loadVendors()
-
+                    addDidomiConsentListener()
+                    loadVendorsAndPurposes()
                 }
             } catch (e: Exception) {
                 Timber.e("Error while initializing the Didomi SDK ${e.message}")
@@ -232,55 +234,64 @@ class MonInterApplication : BuildTypeApplication() {
 
     }
 
-    private fun loadVendors() {
+    private fun addDidomiConsentListener() {
+        Didomi.getInstance().addEventListener(object : EventListener() {
+            override fun consentChanged(event: ConsentChangedEvent?) {
+                super.consentChanged(event)
+                loadVendorsAndPurposes()
+            }
+        })
+    }
+
+    private fun loadVendorsAndPurposes() {
         PreferenceManager.getDefaultSharedPreferences(this).getString("IABTCF_TCString", null);
         vendors.forEach {
             when (it) {
                 Criteo -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.criteoSdkManager.initCriteo()
                     }
                 }
                 Lucky_cart -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
                         appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
                     }
 
                 }
                 GoogleAnalytics -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.googleAnalyticsEnabled = true
                     }
 
                 }
                 FaceBook -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
 
                     }
 
                 }
                 Content_Square -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.contentSquareEnabled = true
 
                     }
 
                 }
                 Capital_Data -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
 
                     }
 
                 }
                 AB_Tasty -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
 
                     }
 
                 }
-                Vendors.Adjust -> {
-                    checkVendorAndInit(it.idDidomi) {
+                Adjust -> {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.initAdjust()
                         DidomiFeatureFlipping.adjustEnabled = true
                     }
@@ -290,12 +301,16 @@ class MonInterApplication : BuildTypeApplication() {
 
                 }
                 DMP -> {
-                    checkVendorAndInit(it.idDidomi) {
+                    checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.dmpEnabled = true
                     }
                 }
-                CONTENTPERSONALIZED->{
-                    checkVendorAndInit(it.idDidomi){
+            }
+        }
+        purposes.forEach {
+            when(it) {
+                CONTENT_PERSONALIZED-> {
+                    checkDidomiConsentAndInit(it.idDidomi, isForPurpose = true) {
                         DidomiFeatureFlipping.contentPersonalizedEnabled = true
                     }
                 }
@@ -303,17 +318,10 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    private fun checkVendorAndInit(idDidomi: String, initVendorBlock: () -> Unit) {
-        val status: Boolean? = Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
+    private fun checkDidomiConsentAndInit(idDidomi: String, isForPurpose : Boolean = false, initConsent: () -> Unit) {
+        val status: Boolean? = if (isForPurpose) Didomi.getInstance().getUserConsentStatusForPurpose(idDidomi) else Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
         if (status == true) {
-            initVendorBlock.invoke()
-        } else {
-            Didomi.getInstance().addEventListener(object : EventListener() {
-                override fun consentChanged(event: ConsentChangedEvent?) {
-                    super.consentChanged(event)
-                    loadVendors()
-                }
-            })
+            initConsent.invoke()
         }
     }
 
@@ -526,8 +534,11 @@ enum class Vendors(val idDidomi: String) {
     Capital_Data("c:capitalda-pHwaTZQJ"),
     AB_Tasty("c:abtasty-iGwQfEXM"),
     Adjust("c:adjustad4-B7mnaLDj"),
-    DMP("284"),
-    CONTENTPERSONALIZED("select_personalized_content")
+    DMP("284")
+}
+
+enum class Purposes(val idDidomi: String) {
+    CONTENT_PERSONALIZED("select_personalized_content")
 }
 
 class ITMTokenReceiver : BroadcastReceiver() {

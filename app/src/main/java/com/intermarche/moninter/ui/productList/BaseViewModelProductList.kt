@@ -174,13 +174,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
     fun setFilters(filters: List<UiFilterGroup>): Unit {
-        withSearchCache.set(false)
-
-        val currentQueryParams = queryParams.value
-        currentQueryParams.page = 1
-        currentQueryParams.filters = filters.toSelectedFilters()
-
-        queryParams.accept(currentQueryParams)
+        selectedFilters = filters.toSelectedFilters().toMutableSet()
+        updateFilters()
     }
 
     fun updateFilters() {

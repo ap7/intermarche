@@ -35,13 +35,11 @@ class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_fam
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
         private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
-        private val ARG_CONTEXT_TYPE = "x-context-type"
         private val ARG_FAMILY_ID = "x-family-id"
 
-        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory, familyId: Int? = null, contextType: Type = Type.SHELVES) = source.intentFor<ProductFamiliesActivity>().apply {
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory, familyId: Int? = null) = source.intentFor<ProductFamiliesActivity>().apply {
             putExtra(ARG_SHELF_CATEGORY, category)
             putExtra(ARG_UNIVERSE_CATEGORY, universe)
-            putExtra(ARG_CONTEXT_TYPE, contextType)
             familyId?.let {
                 putExtra(ARG_FAMILY_ID, familyId)
             }
@@ -72,7 +70,6 @@ class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_fam
     /* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         getViewModel {

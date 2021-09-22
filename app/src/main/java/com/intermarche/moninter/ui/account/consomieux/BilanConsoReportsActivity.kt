@@ -51,7 +51,7 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                         goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
                     }
                     SavingsRedirection.SHOPPING -> {
-                        goTo(ProductUniversesActivity.createIntent(this, contextType = Type.ACCOUNT))
+                        goTo(ProductUniversesActivity.createIntent(this))
                     }
                 }
             }

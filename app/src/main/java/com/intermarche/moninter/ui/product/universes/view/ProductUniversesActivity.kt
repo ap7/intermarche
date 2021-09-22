@@ -16,7 +16,6 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -26,11 +25,7 @@ import javax.inject.Inject
 class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
 
     companion object {
-        private const val ARG_CONTEXT_TYPE = "x-context-type"
-
-        fun createIntent(source: Activity, contextType: Type = Type.SHELVES) = source.intentFor<ProductUniversesActivity>().apply {
-            putExtra(ARG_CONTEXT_TYPE, contextType)
-        }
+        fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
     }
 
     @Inject
@@ -44,7 +39,6 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
     /* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         bindings.model=viewModel
@@ -59,7 +53,7 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
                 tagContext.updatePageCategory(it)
                 tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
                 tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon), eventLabel = it.name)
-                goTo(ProductShelvesActivity.createIntent(this, it, type))
+                goTo(ProductShelvesActivity.createIntent(this, it))
             }
 
         })

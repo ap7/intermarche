@@ -24,11 +24,9 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
 
     companion object {
         private const val ARG_CATEGORY = "x-category"
-        private const val ARG_CONTEXT_TYPE = "x-context-type"
 
-        fun createIntent(source: Activity, category: ProductCategory, contextType: Type = Type.SHELVES) = source.intentFor<ProductShelvesActivity>().apply {
+        fun createIntent(source: Activity, category: ProductCategory) = source.intentFor<ProductShelvesActivity>().apply {
             putExtra(ARG_CATEGORY, category)
-            putExtra(ARG_CONTEXT_TYPE, contextType)
         }
     }
 
@@ -41,7 +39,7 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
             tagContext.updatePageSubCategory(uiCategory.name)
             tagManager.trackScreenCriteo(StoProductsListPage, 0, univers = parentCategory.name, shelf = uiCategory.name)
             tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon_details), eventLabel = uiCategory.name)
-            goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory, contextType = type))
+            goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory))
         }
     }
 
@@ -55,7 +53,6 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
     /* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         parentCategory = intent.extras?.getParcelable(ARG_CATEGORY)!!

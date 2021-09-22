@@ -166,7 +166,11 @@ class FiltersViewModel(
                     filter in parentViewModel.selectedFilters -> ChipsState.SELECTED
                     else -> ChipsState.ENABLED
                 }
-                FilterChipsModel(filter, getStringI18N(R.string.productsfilters_filter_label, filter.name, filter.productCount), state = stateChips)
+                FilterChipsModel(
+                    filter,
+                    if (stateChips == ChipsState.DISABLED) filter.name
+                    else getStringI18N(R.string.productsfilters_filter_label, filter.name, filter.productCount),
+                    state = stateChips)
                 }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
             ChipsGroupModel(

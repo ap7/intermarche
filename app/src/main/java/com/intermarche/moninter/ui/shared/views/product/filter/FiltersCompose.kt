@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import androidx.compose.material.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.shared.composable.*
@@ -63,12 +64,14 @@ fun FiltersView(
             }
             }) { paddingValues ->
                 Box(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
                 ) {
                     LazyColumn {
                         items(state.filters) { filterGroup ->
                             FilterGroup(filterGroup, actions)
-                            Divider(color = Color.Black)
+                            Divider(color = colorResource(id = R.color.grey_separator))
                         }
                     }
                     when(state) {

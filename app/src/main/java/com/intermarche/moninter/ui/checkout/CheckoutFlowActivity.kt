@@ -28,6 +28,7 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
 
     companion object {
         const val LEAVE_FLOW_RESULT_CODE = 700
+        const val USE_CASHBACK_PARAM = "USE_CASHBACK"
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -121,6 +122,10 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
             })
 
         }
+    }
+
+    fun displayCashbackAlertDialog() {
+        showBusinessExceptionDialog(getString(R.string.payment_cashback_alert_title), getString(R.string.payment_cashback_alert_message))
     }
 
 }

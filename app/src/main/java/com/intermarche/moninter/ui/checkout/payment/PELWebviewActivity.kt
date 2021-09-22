@@ -34,8 +34,9 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String) = source.intentFor<PELWebViewActivity>().apply {
+        fun createIntent(source: Activity, url: String, useCashback : Boolean = false) = source.intentFor<PELWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
+            putExtra(USE_CASHBACK_PARAM, useCashback)
         }
     }
 
@@ -100,6 +101,7 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
             }
         }
         webView.loadUrl(url)
+        if (intent.getBooleanExtra(USE_CASHBACK_PARAM, false)) displayCashbackAlertDialog()
     }
 
 

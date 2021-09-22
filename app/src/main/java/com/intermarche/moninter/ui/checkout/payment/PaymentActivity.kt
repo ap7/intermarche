@@ -6,13 +6,10 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
-import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import androidx.activity.viewModels
-import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.Observer
@@ -37,7 +34,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
@@ -49,7 +45,6 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -126,7 +121,7 @@ class PaymentActivity : CheckoutFlowActivity(
                     goTo(OrderRecapActivity.createIntent(this))
                 }
                 PaymentViewModel.ActivityType.PAYLINE_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
-                    goTo(PELWebViewActivity.createIntent(this, it),
+                    goTo(PELWebViewActivity.createIntent(this, it, paymentViewModel.isCashbackUsed()),
                          ONLINE_PAYMENT_REQUEST_CODE)
                 }
 

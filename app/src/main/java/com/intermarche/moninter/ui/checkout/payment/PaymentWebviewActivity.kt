@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout.payment
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -9,25 +8,20 @@ import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 
@@ -121,11 +115,6 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
         if (intent.getBooleanExtra(USE_CASHBACK_PARAM, false)) displayCashbackAlertDialog()
     }
 
-
-    private fun displayCashbackAlertDialog() {
-        showBusinessExceptionDialog(getString(R.string.payment_cashback_alert_title), getString(R.string.payment_cashback_alert_message))
-    }
-
     private fun logPayBoxException() {
         crashlyticsExceptionReporter.reportException(PayBoxNotFatalException())
     }
@@ -141,4 +130,3 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
 
 private const val URL_PARAM = "URL"
-private const val USE_CASHBACK_PARAM = "USE_CASHBACK"

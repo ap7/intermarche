@@ -81,7 +81,7 @@ interface UserShoppingCartRepository {
      */
     fun clearBasketItm(isUserConnected: Boolean)
 
-    fun clearSellerCart(isUserConnected: Boolean, sellerId: String)
+    fun clearSellerCart(isUserConnected: Boolean, sellerId: String) : Completable
 
     fun getTotalItems(): Int
 

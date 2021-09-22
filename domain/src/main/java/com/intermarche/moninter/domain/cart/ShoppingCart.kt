@@ -216,11 +216,14 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
-    fun clearSellerCart(cartSellerId: String) {
+    fun clearSellerCart(cartSellerId: String): Completable {
         if (cartSellerId == ITM_SELLER_ID) {
             lotListProducts?.clear()
         }
-        shoppingCartRepository.clearSellerCart(isUserConnected = userSession.isSignedIn(), sellerId = cartSellerId)
+        return shoppingCartRepository.clearSellerCart(isUserConnected = userSession.isSignedIn(), sellerId = cartSellerId)
+                .andThen {
+                    syncCart()
+                }
     }
 
     private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) = shoppingCartRepository

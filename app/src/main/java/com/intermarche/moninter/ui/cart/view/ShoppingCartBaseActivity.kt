@@ -310,7 +310,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             setTitle(getString(R.string.clear_cart_dialog_title, sellerName))
             setMessage(R.string.op_shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
-                viewModel.clearShoppingCart(sellerId)
+                disposables += viewModel.clearShoppingCart(sellerId)
+                        .subscribe({}, {
+                            Timber.e(it)
+                        })
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }

@@ -499,7 +499,7 @@ class LocalShoppingCartRepositoryV2Test {
 
         // When
         val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID)
+        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()
@@ -521,7 +521,7 @@ class LocalShoppingCartRepositoryV2Test {
 
         // When
         val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID)
+        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()
@@ -543,7 +543,7 @@ class LocalShoppingCartRepositoryV2Test {
 
         // When
         val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID)
+        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()

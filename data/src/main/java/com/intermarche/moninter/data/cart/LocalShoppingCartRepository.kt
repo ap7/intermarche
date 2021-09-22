@@ -34,7 +34,6 @@ import com.intermarche.moninter.domain.product.getChosenOffer
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
@@ -46,6 +45,7 @@ import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -899,41 +899,36 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event with it's sellerId on the stack of events.
      */
-    override fun clearSellerCart(isUserConnected: Boolean, sellerId: String) {
-        if (!isUserConnected) {
-            compositeDisposable += Completable.create { emitter ->
+    override fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable {
+        return if (!isUserConnected) {
+            Completable.create { emitter ->
                 dao.removeSellerEvents(sellerId)
                 cartV2.remove(sellerId)
                 onChange.onNext(empty())
                 emitter.onComplete()
             }
                     .subscribeOn(ItmSchedulers.computation())
-                    .subscribe({}, {
-                        Timber.e(it)
-                    })
         } else {
             clearOnlineCart(sellerId)
         }
 
     }
 
-    private fun clearOnlineCart(sellerId: String) {
+    private fun clearOnlineCart(sellerId: String): Completable {
         val accountId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        compositeDisposable += cartApi.clearSellerCart(accountId = accountId, sellerId = sellerId)
+        return cartApi.clearSellerCart(accountId = accountId, sellerId = sellerId)
                 .doOnError {
                     dao.removeSellerEvents(sellerId)
                     dao.insertEvent(clearEvent(System.currentTimeMillis(), sellerId))
+                }
+                .doOnComplete {
+                    dao.removeSellerEvents(sellerId)
                 }
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {
                     cartV2.remove(sellerId)
                     onChange.onNext(empty())
                 }
-                .subscribe({
-                               dao.removeSellerEvents(sellerId)
-                           }, {
-                               Timber.e(it)
-                           })
     }
 
     override fun getTotalItems(): Int {

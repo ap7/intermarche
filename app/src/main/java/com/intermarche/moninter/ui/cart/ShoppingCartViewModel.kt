@@ -151,9 +151,10 @@ class ShoppingCartViewModel(
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus()
-        ) { sellerToItems, universes, eCommerceStatus ->
-            FourUple(eCommerceStatus, shoppingCart.isPresentAlcoholProduct(), mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
+                observeStoreEcommerceStatus(),
+                shoppingCart.alcoholPresentObservable().distinctUntilChanged()
+        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent ->
+            FourUple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
         }
     }
 
@@ -300,9 +301,9 @@ class ShoppingCartViewModel(
         }
     }
 
-    fun clearShoppingCart(sellerId: String) {
+    fun clearShoppingCart(sellerId: String): Completable {
         clearLiveData.postValue(shoppingCart.getItems(sellerId).toList())
-        shoppingCart.clearSellerCart(sellerId)
+        return shoppingCart.clearSellerCart(sellerId)
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {

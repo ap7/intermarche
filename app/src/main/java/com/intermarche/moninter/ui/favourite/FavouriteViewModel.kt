@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteProductsActivity
@@ -40,6 +41,8 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
 
 
     val layoutVisibility = ObservableBoolean(false)
+
+    val scanHistoryVisibility = ObservableBoolean(FeatureFlippingConfig.isHistoriqueDeScanEnabled())
 
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
 

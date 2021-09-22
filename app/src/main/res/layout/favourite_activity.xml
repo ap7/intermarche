@@ -281,6 +281,7 @@
 					android:layout_height="@dimen/value_72dp"
 					android:background="?android:attr/selectableItemBackground"
 					android:clickable="true"
+					visible="@{model.scanHistoryVisibility}"
 					android:focusable="true"
 					android:onClick="@{() -> model.onScanHistoryProductsClick()}"
 					app:layout_constraintEnd_toEndOf="parent"
@@ -315,7 +316,7 @@
 						android:layout_width="0dp"
 						android:layout_height="wrap_content"
 						android:layout_marginStart="@dimen/value_16dp"
-						android:text="@string/scan_history_title"
+						android:text="@string/scan_history_message"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintStart_toEndOf="@+id/favourite_scan_image"
 						app:layout_constraintTop_toBottomOf="@+id/favourite_scan_title" />

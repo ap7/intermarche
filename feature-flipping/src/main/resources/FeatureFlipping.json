@@ -276,8 +276,8 @@
       "description": "",
       "isEnabled": true
     },{
-      "id": "bilan_conso_details_update",
-      "name": "Bilan Conso - Date dernière MàJ",
+      "id": "mise_a_jour_des_donnees_consomieux",
+      "name": "Mise à jour des données ConsoMieux",
       "description": "",
       "isEnabled": false
     },
@@ -295,6 +295,12 @@
       "id": "intercalaire_consomieux",
       "name": "Intercalaire ConsoMieux",
       "isEnabled": false
+    },
+    {
+      "id": "historique_de_scan",
+      "name": "Historique de scan",
+      "isEnabled": false
     }
+
   ]
 }

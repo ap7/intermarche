@@ -216,7 +216,9 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         val inflater: MenuInflater = menuInflater
-        inflater.inflate(R.menu.scan_menu, menu)
+        if (FeatureFlippingConfig.isHistoriqueDeScanEnabled()) {
+            inflater.inflate(R.menu.scan_menu, menu)
+        }
         return true
     }
 

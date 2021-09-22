@@ -62,7 +62,7 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
             if (currentTab == ReportsNavigationTabs.SCORE) {
-                if (FeatureFlippingConfig.isBilanConsoDetailsUpdateEnabled()) {
+                if (FeatureFlippingConfig.isMiseAJourDesDonneesConsomieuxEnabled()) {
                     safeReport.updatedDate?.let {
                         updatedTextVisible.set(!safeReport.isUpToDate)
                     }

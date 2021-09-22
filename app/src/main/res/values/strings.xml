@@ -774,7 +774,8 @@
 
     <!-- Search -->
     <string name="scan_bar_title">Scannez un code-barres</string>
-    <string name="scan_history_title">Historique du scan</string>
+    <string name="scan_history_title">Mon historique de scan</string>
+    <string name="scan_history_message">Voir les produits scannés</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>
@@ -2053,12 +2054,12 @@
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history">Historique</string>
-	<string name="scan_history_delete">Supprimer de l\'historique</string>
+	<string name="scan_history_delete">Supprimer de mon historique</string>
 	<string name="scan_history_delete_confirm">Voulez vous supprimer l\'intégralité de vos produits scannés</string>
 	<string name="scan_history_empty">Vider l\'historique</string>
 	<string name="scan_history_nb_products">%1$s produits</string>
 	<string name="scan_history_no_products">Aucun produit disponible</string>
-	<string name="scan_history_add_list">Ajouter à la liste</string>
+	<string name="scan_history_add_list">Ajouter à une liste de courses</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cookies">Politique des données personnelles</string>

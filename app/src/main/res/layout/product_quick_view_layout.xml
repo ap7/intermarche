@@ -70,6 +70,7 @@
                 android:id="@+id/product_details_fragment"
                 android:alpha="@{model.alphaProductDetails}"
                 android:layout_width="match_parent"
+				visible="false"
                 android:layout_height="match_parent" />
         </LinearLayout>
 

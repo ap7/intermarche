@@ -15,6 +15,7 @@ class ScanProductDetailsFragment : ProductDetailsFragment() {
 
     companion object {
         const val PRODUCT_DETAILS_EXTRA = "product_details"
+        const val TAG = "scan_product_detail_tag"
         fun newInstance(productDetails: ProductDetails): ScanProductDetailsFragment {
             val bundle = Bundle()
             bundle.putParcelable(PRODUCT_DETAILS_EXTRA, productDetails)

@@ -91,18 +91,26 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
         binding.model = viewModel
         binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
-        viewModel.productDetails.let {
-            val productDetailsFragment = ScanProductDetailsFragment.newInstance(it)
-            childFragmentManager.beginTransaction()
-                    .add(R.id.product_details_fragment, productDetailsFragment)
-                    .commit()
-        }
         dialog?.setOnShowListener {
             (it as? BottomSheetDialog)?.behavior?.let { bottomSheetBehavior ->
                 bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
                 previousState = STATE_COLLAPSED
                 bottomSheetBehavior.peekHeight = 0
-                binding.scanResultRoot.viewTreeObserver.addOnGlobalLayoutListener { bottomSheetBehavior.peekHeight = binding.scanResultRoot[0].bottom }
+                binding.scanResultRoot.viewTreeObserver.addOnGlobalLayoutListener {
+                    val heightQuickView = binding.scanResultRoot[0].bottom
+                    bottomSheetBehavior.peekHeight = heightQuickView
+                    if (heightQuickView > 0 && childFragmentManager.findFragmentByTag(ScanProductDetailsFragment.TAG) == null) {
+                        // We add the product detail fragment to the BottomSheet only once the quickview finished settling
+                        // This avoids the graphical glitch where the peek view is defined shortly after the fragment transaction,
+                        // and where the whole screen blinks (Bottomsheet is first full screen because of the product details fragment,
+                        // then on a second time the cell quickview is used to define the peek height, thus blinking)
+                        val productDetailsFragment = ScanProductDetailsFragment.newInstance(viewModel.productDetails)
+                        childFragmentManager.beginTransaction()
+                                .add(R.id.product_details_fragment, productDetailsFragment, ScanProductDetailsFragment.TAG)
+                                .commit()
+                        binding.productDetailsFragment.show(false)
+                    }
+                }
 
                 bottomSheetBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
                     override fun onSlide(bottomSheet: View, slideOffset: Float) {
@@ -210,7 +218,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             topToBottom = binding.quickView.drag.id
         }
     }
-
     override fun onDismiss(dialog: DialogInterface) {
         (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(BottomSheetBehavior.STATE_HIDDEN)
         super.onCancel(dialog)

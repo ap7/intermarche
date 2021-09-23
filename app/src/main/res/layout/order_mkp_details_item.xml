@@ -160,7 +160,7 @@
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:layout_marginStart="@dimen/value_16dp"
-					android:text="@{viewModel.customerName}"
+					text="@{viewModel.shouldShowUserName ? viewModel.customerName : @string/mkp_detail_where_delivery_pdv_intermarche}"
 					app:layout_constraintEnd_toEndOf="@id/guideline_right"
 					app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
 					app:layout_constraintTop_toBottomOf="@id/order_detail_store_label" />

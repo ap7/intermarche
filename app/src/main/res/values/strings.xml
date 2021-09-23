@@ -755,27 +755,9 @@
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE REMISE]]></string>
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
-
-    <!-- Filters -->
-    <string name="productsfilters_sort_title">Trier par</string>
-    <string name="productsfilters_sort_default">Pertinence</string>
-    <string name="productsfilters_sort_price_asc">Prix croissant</string>
-    <string name="productsfilters_sort_price_desc">Prix décroissant</string>
-    <string name="productsfilters_sort_price_cap_asc">Prix KG/L croissant</string>
-    <string name="productsfilters_sort_price_cap_desc">Prix KG/L décroissant</string>
-    <string name="productsfilters_title">Affiner</string>
-    <string name="productsfilters_filter_label">%1$s (%2$d)</string>
-    <string name="productsfilters_footer_clear">Tout effacer</string>
-    <plurals name="productsfilters_footer_ok">
-        <item quantity="one">Voir le produit</item>
-        <item quantity="other">Voir les %s produits</item>
-    </plurals>
-
-
     <!-- Search -->
     <string name="scan_bar_title">Scannez un code-barres</string>
-    <string name="scan_history_title">Mon historique de scan</string>
-    <string name="scan_history_message">Voir les produits scannés</string>
+    <string name="scan_history_title">Historique du scan</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>
@@ -969,7 +951,7 @@
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fermé • Ouvre à %s</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre à %s]]></string>
     <string name="store_locator_cell_closed_will_open_next_days_msg">Fermé • Ouvre %s à %s</string>
-    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
     <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Ouvert</font> jusqu\'à %s</b>]]></string>
@@ -2054,12 +2036,12 @@
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history">Historique</string>
-	<string name="scan_history_delete">Supprimer de mon historique</string>
+	<string name="scan_history_delete">Supprimer de l\'historique</string>
 	<string name="scan_history_delete_confirm">Voulez vous supprimer l\'intégralité de vos produits scannés</string>
 	<string name="scan_history_empty">Vider l\'historique</string>
 	<string name="scan_history_nb_products">%1$s produits</string>
 	<string name="scan_history_no_products">Aucun produit disponible</string>
-	<string name="scan_history_add_list">Ajouter à une liste de courses</string>
+	<string name="scan_history_add_list">Ajouter à la liste</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
@@ -2270,8 +2252,8 @@
     <string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
     <string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
     <string name="conso_mieux_savings_alert_pdv">Pour l’instant, les économies que vous avez réalisées dans votre magasin habituel ne sont pas comprises dans le total affiché.​</string>
-    <string name="conso_mieux_reports_date_last_update">Mise à jour en cours*</string>
-    <string name="conso_mieux_reports_date_explanation">* Vos données sont actualisées le lendemain de toutes modifications de vos préférences.</string>
+    <string name="conso_mieux_reports_date_last_update">Dernière mise à jour le %1$s</string>
+    <string name="conso_mieux_reports_date_explanation">* Votre écran "Mes produits avec Score Innit" est actualisé le lendemain de toutes modifications de vos préférences.</string>
     <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
 	<string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
@@ -2359,22 +2341,17 @@
 	<string name="products_by_score_header_explanation">Lorem Ipsum explications écran</string>
 	<string name="products_by_score_explanation_validate">OK J\'ai compris</string>
 
-	<!-- Product Alternatives -->
-	<string name="alternatives_product_title">Produits de remplacement</string>
-	<string name="alternatives_product_subtitle">Produits alternatifs</string>
 
 	<!--memo-->
     <string name="favourite_activity_memo_title">Mes memos de courses</string>
     <string name="memo_label_activity">Mes mémos</string>
-    <string name="favourite_activity_memo_count">Mes Mémos (%s)</string>
+    <string name="favourite_activity_memo_count">Mémos (%s)</string>
     <string name="favourite_activity_memo_description">Consulter ou saisir un nouveau mémo</string>
     <string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
     <string name="memo_query_hint">Ajouter un mémo…</string>
     <string name="memo_redirection">Consulter (%s)</string>
-    <string name="memo_delete">Supprimer (%s)</string>
     <string name="memo_search_label">Rechercher un produit</string>
     <string name="memo_select_all">Tout sélectionner</string>
-    <string name="memo_un_select_all">Désélectionner tout</string>
 
     <!-- PDM generator -->
     <string name="generate_pdm_title">générateur PDM</string>
@@ -2432,30 +2409,27 @@
 	<string name="mkp_detail_delivery_time">Livraison à partir du %s</string>
 	<string name="mkp_detail_delivery_info">Aucune info concernant la livraison</string>
 	<string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
+	<string name="mkp_detail_where_delivery_pdv_intermarche">Chez Intermarché</string>
 	<string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
 	<string name="mkp_detail_name">%s %s</string>
 	<string name="mkp_detail_productnb_price">%s - %s</string>
 	<string name="status_command_pending">Enregistrée</string>
 	<string name="status_command_validated">Confirmée</string>
 	<string name="status_command_preparation_in_progress">En préparation</string>
-	<string name="status_command_prepoared">Préparée</string>
+	<string name="status_command_prepared">En préparation</string>
 	<string name="status_command_delivery_in_progess">En chemin</string>
 	<string name="status_command_delivered">Livrée</string>
 	<string name="status_command_canceled">Annulée</string>
 	<string name="status_command_close">Terminée</string>
 	<string name="status_command_refunded">Remboursée</string>
-	<string name="status_command_incipent_open">Contacter le vendeur</string>
-
-    <string name="new_password_screen_title">Nouveau mot de passe</string>
-    <string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
-    <string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
-    <string name="new_password_token_invalid_title">Oups !</string>
-    <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
-    <string name="request_new_token_pwd">Envoyer le lien</string>
-	<string name="memo_text">Item memo</string>
-
+	<string name="status_command_incipent_open">Contactez votre magasin</string>
+	<string name="new_password_screen_title">Nouveau mot de passe</string>
+	<string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
+	<string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
+	<string name="new_password_token_invalid_title">Oups !</string>
+	<string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
+	<string name="request_new_token_pwd">Envoyer le lien</string>
 	<!--filters-->
-    <string name="filter_fab_button_text">Affiner (%s)</string>
-
+	<string name="filter_fab_button_text">Affiner (%s)</string>
 </resources>
 

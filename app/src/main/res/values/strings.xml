@@ -2433,6 +2433,7 @@
 	<string name="mkp_detail_delivery_info">Aucune info concernant la livraison</string>
 	<string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
 	<string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
+	<string name="mkp_detail_where_delivery_pdv_intermarche">Chez Intermarché</string>
 	<string name="mkp_detail_name">%s %s</string>
 	<string name="mkp_detail_productnb_price">%s - %s</string>
 	<string name="status_command_pending">Enregistrée</string>
@@ -2444,18 +2445,18 @@
 	<string name="status_command_canceled">Annulée</string>
 	<string name="status_command_close">Terminée</string>
 	<string name="status_command_refunded">Remboursée</string>
-	<string name="status_command_incipent_open">Contacter le vendeur</string>
+	<string name="status_command_incipent_open">Contactez votre magasin</string>
 
-    <string name="new_password_screen_title">Nouveau mot de passe</string>
-    <string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
-    <string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
-    <string name="new_password_token_invalid_title">Oups !</string>
-    <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
-    <string name="request_new_token_pwd">Envoyer le lien</string>
+	<string name="new_password_screen_title">Nouveau mot de passe</string>
+	<string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
+	<string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
+	<string name="new_password_token_invalid_title">Oups !</string>
+	<string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
+	<string name="request_new_token_pwd">Envoyer le lien</string>
 	<string name="memo_text">Item memo</string>
 
 	<!--filters-->
-    <string name="filter_fab_button_text">Affiner (%s)</string>
+	<string name="filter_fab_button_text">Affiner (%s)</string>
 
 </resources>
 

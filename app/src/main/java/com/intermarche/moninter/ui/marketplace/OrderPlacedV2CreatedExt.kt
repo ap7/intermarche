@@ -41,6 +41,10 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
             totalPriceLabel = this.price)
 }
 
+fun OrderPlacedV2Created.shouldShowCustomerName(): Boolean {
+    return this.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
+}
+
 fun OrderPlacedV2Created.Item.toCartProduct(): Product {
     return Product(
             imageUrl = picture,

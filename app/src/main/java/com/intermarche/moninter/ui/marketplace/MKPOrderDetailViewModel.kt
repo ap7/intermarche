@@ -103,6 +103,8 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
 
     val dateParcelPrevision = order.toDatePrevision()
 
+    val shouldShowUserName = order.shouldShowCustomerName()
+
     val shouldShowDateIndicative = order.status.shouldShowDateIndicative()
 
     val whichIconStatus = order.whichIconForStatus()

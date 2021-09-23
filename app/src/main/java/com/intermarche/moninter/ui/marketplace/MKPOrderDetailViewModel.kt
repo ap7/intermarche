@@ -93,8 +93,6 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
 
     val customerName = order.getCustomerName()
 
-    val shouldShowUserName = order.shouldShowCustomerName()
-
     val customerAddress = order.getCustomerAddress()
 
     val sellerName = order.seller.name

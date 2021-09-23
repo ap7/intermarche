@@ -104,7 +104,7 @@ fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
     ORDER_STATUS.PENDING -> R.string.status_command_pending
     ORDER_STATUS.VALIDATED -> R.string.status_command_validated
     ORDER_STATUS.PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
-    ORDER_STATUS.PREPARED -> R.string.status_command_prepared
+    ORDER_STATUS.PREPARED -> R.string.status_command_prepoared
     ORDER_STATUS.DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
     ORDER_STATUS.DELIVERED -> R.string.status_command_delivered
     ORDER_STATUS.CANCELED -> R.string.status_command_canceled
@@ -130,6 +130,10 @@ fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
     else -> R.drawable.ic_order_cancelled
 }
 
+fun OrderPlacedV2Created.getIfShouldShowFollowParcel(): Boolean {
+    return (this.shippingDetails?.urlTracking !== null && this.shippingDetails?.urlTracking !== "")
+}
+
 fun OrderPlacedV2Created.getIfShouldShowDeliveryFees(): Boolean {
     return this.shippingDetails?.price != null
 }
@@ -150,11 +154,6 @@ fun OrderPlacedV2Created.getCustomerName(): String {
     }
     return ""
 }
-
-fun OrderPlacedV2Created.shouldShowCustomerName(): Boolean {
-    return this.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
-}
-
 
 fun OrderPlacedV2Created.getCustomerAddress(): String {
     val mainAddress = this.shippingAddress?.addressInfo?.mainAddress

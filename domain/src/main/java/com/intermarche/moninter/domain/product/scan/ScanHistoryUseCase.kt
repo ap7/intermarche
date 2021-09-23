@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.product.details.handleEan8IfNeeded
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
@@ -50,16 +51,6 @@ class ScanHistoryUseCase(val scanRepository: ScanHistoryRepository,
                                 }
                             }
                 }
-    }
-
-    private fun handleEan8IfNeeded(ean: String): String {
-        if (ean.length == 8) {
-            // If the ean of the scanned product is on 8 digits,
-            // we need to manually add 5 zeros at the start of the ean to transform it to an EAN13
-            // This way the endpoint will recognise it
-            return "00000$ean"
-        }
-        return ean
     }
 
     fun storeEan(ean: String) {

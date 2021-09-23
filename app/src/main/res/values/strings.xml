@@ -2359,6 +2359,9 @@
 	<string name="products_by_score_header_explanation">Lorem Ipsum explications écran</string>
 	<string name="products_by_score_explanation_validate">OK J\'ai compris</string>
 
+	<!-- Product Alternatives -->
+	<string name="alternatives_product_title">Produits de remplacement</string>
+	<string name="alternatives_product_subtitle">Produits alternatifs</string>
 
 	<!--memo-->
     <string name="favourite_activity_memo_title">Mes memos de courses</string>

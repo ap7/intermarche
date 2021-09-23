@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.compose
+package com.intermarche.moninter.ui.scan
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,7 +18,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.scan.ScanHistoryViewModel
+import com.intermarche.moninter.ui.compose.CellProduct
+import com.intermarche.moninter.ui.compose.CellProductActions
+import com.intermarche.moninter.ui.compose.listPreviewCells
+import com.intermarche.moninter.ui.compose.listenerCell
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.composable.DP_12
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
@@ -45,6 +48,7 @@ fun ScanHistoryList(
     listenerDelete: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
+    MonInterTheme {
     if (loading) {
         HorizontalLoadingBar()
     }
@@ -74,10 +78,9 @@ fun ScanHistoryList(
                 }
             }
         } else {
-            MonInterTheme {
-                EmptyState()
-            }
+            EmptyState()
         }
+    }
     }
 }
 
@@ -88,9 +91,9 @@ fun CreateScanHistoryHeader(
 ) {
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .background(colorResource(id = R.color.background_grey))
-            .padding(DP_12)
+                .fillMaxWidth()
+                .background(colorResource(id = R.color.background_grey))
+                .padding(DP_12)
     ) {
         Text(
             text = stringResource(id = R.string.scan_history_nb_products, listProducts.size),
@@ -105,10 +108,10 @@ fun CreateScanHistoryHeader(
             fontFamily = boldOpen,
             fontSize = 14.sp,
             modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .clickable {
-                    listenerDelete.invoke()
-                }
+                    .align(Alignment.CenterEnd)
+                    .clickable {
+                        listenerDelete.invoke()
+                    }
         )
     }
 }

@@ -578,6 +578,20 @@ class DomainModule {
 
     @Provides
     @Singleton
+    fun provideAlternativesProductsUseCase(
+            productRepository: ProductDetailsRepository,
+            scoreLevelsRepository: ScoreLevelsRepository,
+            storesManager: UserStoresManager,
+            userProfile: UserProfile
+    ) = AlternativesProductUseCase(
+            productRepository,
+            scoreLevelsRepository,
+            storesManager,
+            userProfile
+    )
+
+    @Provides
+    @Singleton
     fun provideAutoCompleteUseCase(productSearchRepository: ProductSearchRepository) =
             AutoCompleteUseCase(productSearchRepository)
 

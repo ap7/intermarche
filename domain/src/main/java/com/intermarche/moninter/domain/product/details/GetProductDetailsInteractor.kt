@@ -41,16 +41,6 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 }
     }
 
-    private fun handleEan8IfNeeded(ean: String): String {
-        if (ean.length == 8) {
-            // If the ean of the scanned product is on 8 digits,
-            // we need to manually add 5 zeros at the start of the ean to transform it to an EAN13
-            // This way the endpoint will recognise it
-            return "00000$ean"
-        }
-        return ean
-    }
-
     fun getStoreId(): Single<String> {
         return storesManager.getStoreOrError()
                 .map {
@@ -63,3 +53,14 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
     }
 
 }
+
+fun handleEan8IfNeeded(ean: String): String {
+    if (ean.length == 8) {
+        // If the ean of the scanned product is on 8 digits,
+        // we need to manually add 5 zeros at the start of the ean to transform it to an EAN13
+        // This way the endpoint will recognise it
+        return "00000$ean"
+    }
+    return ean
+}
+

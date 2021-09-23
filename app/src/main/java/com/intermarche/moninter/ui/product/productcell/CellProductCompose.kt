@@ -457,7 +457,7 @@ fun CreateCartContent(
                         .background(redItmCart)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.ic_substitution),
+                        painter = painterResource(id = R.drawable.ic_alternatives),
                         contentDescription = "",
                         modifier = Modifier
                             .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }

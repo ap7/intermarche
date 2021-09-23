@@ -90,6 +90,10 @@ class BilanConsoProductByScoreViewModel(
         displayHeader.value = false
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
+    }
 }
 
 

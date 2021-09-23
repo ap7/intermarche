@@ -302,6 +302,9 @@
      <activity android:name=".ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity"
             android:parentActivityName=".ui.account.consomieux.BilanConsoReportsActivity"
 			android:theme="@style/AppTheme.SmartConso" />
+		<activity android:name=".ui.account.consomieux.bilanconso.AlternativesProductActivity"
+			android:label="@string/alternatives_product_subtitle"
+			android:theme="@style/AppTheme.SmartConso" />
         <activity android:name=".ui.SignOutActivity" />
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity" />
         <activity android:name="com.queue_it.androidsdk.QueueActivity" />

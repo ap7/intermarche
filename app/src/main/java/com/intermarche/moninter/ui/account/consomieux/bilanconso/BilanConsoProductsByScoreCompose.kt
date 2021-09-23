@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.compose
+package com.intermarche.moninter.ui.account.consomieux.bilanconso
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModel
+import com.intermarche.moninter.ui.compose.*
 import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
@@ -51,6 +51,7 @@ fun ProductsByScoreList(loading: Boolean,
                         isUserConnected: Boolean,
                         listenerMessage: () -> Unit,
                         listener: (CellProductActions, CellProductModel) -> Unit) {
+    MonInterTheme {
     if (loading) {
         HorizontalLoadingBar()
     }
@@ -74,10 +75,9 @@ fun ProductsByScoreList(loading: Boolean,
                 }
             }
         } else {
-            MonInterTheme {
-                EmptyState()
-            }
+            EmptyState()
         }
+    }
     }
 }
 
@@ -87,9 +87,9 @@ fun CreateProductsByScoreHeader(
 ) {
     Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .background(colorResource(id = R.color.background_grey))
-                .padding(DP_12)
+                    .fillMaxWidth()
+                    .background(colorResource(id = R.color.background_grey))
+                    .padding(DP_12)
     ) {
         Text(
                 text = stringResource(id = R.string.products_by_score_header_explanation),
@@ -104,10 +104,10 @@ fun CreateProductsByScoreHeader(
                 fontFamily = boldOpen,
                 fontSize = 14.sp,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        listenerMessage.invoke()
-                    }
+                        .fillMaxWidth()
+                        .clickable {
+                            listenerMessage.invoke()
+                        }
         )
     }
 }

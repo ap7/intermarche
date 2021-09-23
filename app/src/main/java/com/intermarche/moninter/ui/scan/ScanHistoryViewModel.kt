@@ -44,7 +44,7 @@ class ScanHistoryViewModel(
     private val compositeDisposable = CompositeDisposable()
 
     val listCellProductsScanned = MutableLiveData<List<CellProductModel>>()
-    val loading = MutableLiveData<Boolean>(true)
+    val loading = MutableLiveData(true)
     var listProductDetails: ArrayList<ProductDetails>? = null
 
     fun getAllProductDetailsFromLastScanned() {
@@ -86,6 +86,11 @@ class ScanHistoryViewModel(
     fun deleteAllEans() {
         scanHistoryUseCase.resetEans()
         getAllProductDetailsFromLastScanned()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
     }
 }
 

@@ -136,6 +136,10 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                 }
             }
             bindings.fabFilter.visibility = View.VISIBLE
+
+            viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
+                viewManager.setTabTitle(categotyId, productsCount)
+            }
         }
 
         viewModel.bannerImageRedirectionUrlObserver.observe(this, Observer {

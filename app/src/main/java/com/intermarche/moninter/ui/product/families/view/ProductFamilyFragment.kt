@@ -14,10 +14,13 @@ import com.intermarche.moninter.domain.product.category.SimplifiedProductCategor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
+import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
@@ -49,6 +52,8 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
     override val luckyCartPosition: Int = 5
     override val luckyCartRepeatAfter: Int = 30
 
+    private val activityViewModel: ProductFamiliesViewModel? by lazy { (activity as ProductFamiliesActivity?)?.viewModel }
+
 
     /* ***************** */
     /*     Life cycle    */
@@ -79,6 +84,19 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        activityViewModel?.let { activityViewModel ->
+            activityViewModel.currentCategoryProductsCount.addSource(viewModel.totalProductsCount) {
+                activityViewModel.currentCategoryProductsCount.value = family.id to it
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
+    }
 
     override fun getIdLuckyCart(): String = shelf.id.toString()
     @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory

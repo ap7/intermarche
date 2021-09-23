@@ -11,6 +11,7 @@ import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
@@ -84,6 +85,12 @@ class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_fam
         title = shelf.name
         tagManager.sendShelfVisited(shelf.name)
         tagContext.updateListName(shelf.name)
+
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
+                viewManager.setTabTitle(categotyId, productsCount)
+            }
+        }
     }
 
     override fun onResume() {

@@ -72,6 +72,9 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
             activityViewModel.filtersFabState.addSource(viewModel.filtersFabState) {
                 activityViewModel.filtersFabState.value = it
             }
+            activityViewModel.currentCategoryProductsCount.addSource(viewModel.totalProductsCount) {
+                activityViewModel.currentCategoryProductsCount.value = parentCategoryId to it
+            }
         }
         viewModel.onFiltersFabExpanded(true)
     }
@@ -79,5 +82,6 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
     override fun onPause() {
         super.onPause()
         activityViewModel?.filtersFabState?.removeSource(viewModel.filtersFabState)
+        activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
     }
 }

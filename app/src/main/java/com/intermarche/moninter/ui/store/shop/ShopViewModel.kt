@@ -47,6 +47,7 @@ class ShopViewModel(
     val bannerImageRedirectionUrlObserver = MutableLiveData<String>()
 
     val filtersFabState = MediatorLiveData<Pair<Int, Boolean>>()
+    val currentCategoryProductsCount = MediatorLiveData<Pair<String, Int>>()
 
     fun observeShop(
             shopId: String,

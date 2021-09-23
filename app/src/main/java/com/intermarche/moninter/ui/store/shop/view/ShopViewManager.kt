@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager.Companion.SHOP_TRACK_UNIVERS
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesViewManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -61,6 +62,15 @@ class ShopViewManager(private val view: View,
 
     }
 
+    fun setTabTitle(categoryId: String, productsCount: Int) {
+        adapter?.shop?.categories?.find { it.id == categoryId }?.let { category ->
+            adapter?.shop?.categories?.indexOf(category)?.let { index ->
+                tabs.getTabAt(index)?.text =
+                    ProductFamiliesViewManager.buildTabTitle(category.title, productsCount)
+            }
+        }
+    }
+
     /* ***************** */
     /*   Pager Adapter   */
     /* ***************** */
@@ -77,7 +87,10 @@ class ShopViewManager(private val view: View,
 
         override fun getCount() = shop.categories.size
 
-        override fun getPageTitle(position: Int): String = context.resources.getString(R.string.product_list_families_title, shop.categories[position].title, shop.categories[position].productsCount)
+        override fun getPageTitle(position: Int): String =
+            ProductFamiliesViewManager.buildTabTitle(
+                shop.categories[position].title,
+                shop.categories[position].productsCount)
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ShopCategoryFragment

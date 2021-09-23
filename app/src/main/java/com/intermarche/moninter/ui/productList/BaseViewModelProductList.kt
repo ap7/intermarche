@@ -59,6 +59,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     val filtersFabState = MutableLiveData<Pair<Int, Boolean>>(0 to true)
 
+    val totalProductsCount = MutableLiveData<Int>()
 
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
@@ -106,6 +107,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                             val selectedFiltersCount = if (productList.filters.isEmpty()) -1
                                                 else selectedFilters.size
                                             filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
+                                            totalProductsCount.postValue(productList.totalCount)
                                             ProductListResult(products = products,
                                                     filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
                                                     availableFilters = productList.filters,

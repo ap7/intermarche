@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.families
 
 
+import androidx.lifecycle.MediatorLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -20,6 +21,7 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
                                userSession: UserSession,
                                tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
+    val currentCategoryProductsCount = MediatorLiveData<Pair<Int, Int>>()
 
     val compositeDisposable = CompositeDisposable()
 

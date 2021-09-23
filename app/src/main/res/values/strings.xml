@@ -2301,14 +2301,14 @@
     <string name="conso_mieux_reports_tab_bio">Bio</string>
     <string name="conso_mieux_reports_tab_bio_desc">Produits bio</string>
     <string name="conso_mieux_reports_tab_environment">Environnement</string>
-    <string name="conso_mieux_reports_tab_environment_desc">Produits bons pour la planète</string>
+    <string name="conso_mieux_reports_tab_environment_desc">Produits à impact environnemental réduit</string>
     <string name="conso_mieux_reports_tab_animal">Bien être animal</string>
-    <string name="conso_mieux_reports_tab_animal_desc">Produits bons pour les animaux</string>
+    <string name="conso_mieux_reports_tab_animal_desc">Produits respectueux du bien-être animal</string>
     <string name="conso_mieux_reports_tab_fair_trade">Commerce Equitable</string>
-    <string name="conso_mieux_reports_tab_fair_trade_desc">Produits équitables</string>
+    <string name="conso_mieux_reports_tab_fair_trade_desc">Produits issus du commerce équitable</string>
     <string name="conso_mieux_reports_tab_additives">Sans additifs</string>
     <string name="conso_mieux_reports_tab_additives_desc">Produits sans additifs</string>
-    <string name="conso_mieux_reports_tab_other_desc">Autre</string>
+    <string name="conso_mieux_reports_tab_other_desc">Autres produits</string>
 
     <string name="conso_mieux_reports_tab_dialog_2_title">Ok, mais quels produits sont affichés ici ?</string>
 

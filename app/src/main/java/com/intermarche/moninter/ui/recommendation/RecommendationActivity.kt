@@ -78,7 +78,10 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
                 .commit()
         toolbar?.setNavigationOnClickListener { finish() }
 
-
+        viewModel.addToShoppingListLiveData.observe(this, {
+            tagManager.sendAddToSHoppingListInteractionEvent(this, productUnavailable.idProduit)
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product = productUnavailable, fragmentManager = supportFragmentManager)
+        })
     }
 
 

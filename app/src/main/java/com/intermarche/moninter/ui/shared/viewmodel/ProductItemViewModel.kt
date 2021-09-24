@@ -91,7 +91,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val readOnlyQuantityVisible = readOnly
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
-    val textColorRes = if (isAvailable) R.color.black else R.color.text_light_shade
+    val textColorRes = R.color.black
     var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
 
 
@@ -169,6 +169,9 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     }
 
     fun onProductClicked(view: View) {
+        if (!isAvailable) {
+            return
+        }
         listener?.onShowDetails(this, view as ViewGroup, stoFormat)
     }
 

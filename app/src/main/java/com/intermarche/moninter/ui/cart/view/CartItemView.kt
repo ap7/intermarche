@@ -76,7 +76,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
             descriptionView.apply {
                 wording = description
-                isEnabled = isAvailable
             }
             conditioningView.wording = conditioning
             volumeView.apply {
@@ -92,10 +91,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             productRegulationPicto.apply {
                 cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
-                    if (isAvailable)
-                        loadUrl(it.imageUrl)
-                    else
-                        loadUrl(it.imageUrl, ImageOption.disabled())
+                    loadUrl(it.imageUrl)
                     show()
                 } ?: go()
             }

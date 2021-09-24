@@ -215,7 +215,6 @@
 
                 <ImageView android:id="@+id/cart_item_product_quality_picto"
                     style="@style/productCellQualityPictoStyle"
-                    gray="@{!model.isAvailable}"
                     imageUrl="@{model.regulationPictoUrl}"
                     visible="@{model.regulationPictoVisibility}"
                     android:layout_marginEnd="@dimen/value_8dp"

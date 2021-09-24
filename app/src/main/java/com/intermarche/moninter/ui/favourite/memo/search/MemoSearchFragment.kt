@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.favourite.memo.search
 
 import android.os.Bundle
+import android.view.View
+import androidx.compose.ui.platform.ComposeView
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
@@ -8,10 +11,13 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
+import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.utils.injector
@@ -45,6 +51,19 @@ class MemoSearchFragment : BaseListProductFragment<MemoSearchListViewModelFactor
 
     override fun injectViewModel() {
         injector.appComponent().inject(this)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
+            fabFilter.setContent {
+                FABFiltersComponent(state = viewModel.filtersFabState) {
+                    FiltersFragment.show(viewModel, parentFragmentManager)
+                }
+            }
+            fabFilter.visibility = View.VISIBLE
+        }
     }
 
     override fun getIdLuckyCart(): String {

@@ -2,17 +2,22 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
+import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
@@ -20,7 +25,6 @@ import timber.log.Timber
 import javax.inject.Inject
 
 class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
-
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -57,20 +61,28 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
             universeName = getString(ARG_UNIVERSE_CATEGORY)!!
         }
-
     }
-
-
-    override fun getIdLuckyCart(): String = shelf.id.toString()
-    @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
-    val sharedViewModel by activityViewModels<ButterflyViewModel>()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sharedViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
+            fabFilter.setContent {
+                FABFiltersComponent(state = viewModel.filtersFabState) {
+                    FiltersFragment.show(viewModel, parentFragmentManager)
+                }
+            }
+            fabFilter.visibility = View.VISIBLE
+        }
     }
+
+
+    override fun getIdLuckyCart(): String = shelf.id.toString()
+    @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
+    val sharedViewModel by activityViewModels<ButterflyViewModel>()
 
     override fun injectViewModel() {
         injector.appComponent().inject(this)

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.shop
 
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -45,6 +46,7 @@ class ShopViewModel(
     private var bannerImageRedirectionUrl: String? = null
     val bannerImageRedirectionUrlObserver = MutableLiveData<String>()
 
+    val filtersFabState = MediatorLiveData<Pair<Int, Boolean>>()
 
     fun observeShop(
             shopId: String,

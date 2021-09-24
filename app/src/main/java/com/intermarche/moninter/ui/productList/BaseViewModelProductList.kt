@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.productList
 import android.os.Bundle
 import androidx.annotation.VisibleForTesting
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.*
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
@@ -31,6 +32,7 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import java.util.*
 
 open class BaseViewModelProductList(productListRepository: BaseProductListRepository,
@@ -54,6 +56,9 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     var selectedFilters = mutableSetOf<Query.Filter>()
 
     var allFilters: List<Query.Filter>? = null
+
+    val filtersFabState = MutableLiveData<Pair<Int, Boolean>>(0 to true)
+
 
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
@@ -95,9 +100,12 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                                         ?.productCount ?: 0
                                                         filter.copy(productCount = productCount)
                                                     }
-                                                }
+                                            }
                                             // Clear selected filters which becomes unavailables with the current selection.
                                             selectedFilters = productList.filters.filter { it in selectedFilters }.toMutableSet()
+                                            val selectedFiltersCount = if (productList.filters.isEmpty()) -1
+                                                else selectedFilters.size
+                                            filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
                                             ProductListResult(products = products,
                                                     filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
                                                     availableFilters = productList.filters,
@@ -110,6 +118,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                             }
                             .mapStateWithRetry(retry)
                 }
+                .doOnError { Timber.e(it)}
                 .subscribe(productListSubject)
     }
 
@@ -215,6 +224,9 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         updateFilters()
     }
 
+    fun onFiltersFabExpanded(expanded: Boolean) {
+        filtersFabState.value = (filtersFabState.value?.first?: 0) to expanded
+    }
 
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)

@@ -167,4 +167,5 @@
 	<!--loyalty_optim-->
 	<color name="loyalty_divider">#ececec</color>
 
+    <color name="black_eighty">#cc000000</color>
 </resources>

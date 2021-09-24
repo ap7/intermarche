@@ -16,7 +16,6 @@ import com.intermarche.moninter.tools.criteo.CriteoSdkManager.Companion.SHOP_TRA
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
-import timber.log.Timber
 
 class ShopViewManager(private val view: View,
                       private val supportFragmentManager: FragmentManager,
@@ -27,6 +26,7 @@ class ShopViewManager(private val view: View,
     private var adapter: PagerAdapter? = null
     val currentFragment: ShopCategoryFragment?
         get() = adapter?.currentFragment
+
 
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)

@@ -7,15 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -24,25 +20,18 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.getViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -63,8 +52,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
 
-    private lateinit var recyclerView: EmptyRecyclerView
-    private lateinit var fabFilter: ExtendedFloatingActionButton
+    protected lateinit var recyclerView: EmptyRecyclerView
     protected lateinit var productListViewManager: ProductListViewManager
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
@@ -97,27 +85,16 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         val headerView =  view.findViewById<View>(R.id.product_list_header)
-        if (!isReplace) {
-            if (FeatureFlippingConfig.isFilterButtonEnabled()) {
-                fabFilter = view.findViewById(R.id.fab_fitter)
-                fabFilter.setOnClickListener {
-                    FiltersFragment.show(viewModel, parentFragmentManager)
-                 }
-                recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                        super.onScrolled(recyclerView, dx, dy)
-                        if (dy > 0 && fabFilter.isExtended) {
-                            fabFilter.shrink()
-                        } else {
-                            if (dy < 0 && !fabFilter.isExtended) {
-                                fabFilter.extend()
-                            }
-                        }
-                    }
-                })
 
-             }
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+                    viewModel.onFiltersFabExpanded(dy <= 0)
+                }
+            })
         }
+
         productListViewManager = ProductListViewManager(recyclerView,
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         headerView,
@@ -135,8 +112,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
             }
         })
-
-
     }
 
     private fun setupBanner() {
@@ -176,24 +151,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                            })
 
         setCategory()
-        disposables += lastFilledFilterData.subscribe({ state ->
-            if (state is State.Success) {
-                val availableFilters = state.data.first.flatMap { it.filters }
-                if (::fabFilter.isInitialized) {
-                    if (availableFilters.isNotEmpty()) {
-                        fabFilter.text = MonInterApplication.getStringI18N(R.string.filter_fab_button_text, availableFilters.count { it.isSelected })
-                        if (fabFilter.isGone) {
-                            fabFilter.show()
-                            fabFilter.extend()
-                        }
-                    } else if (fabFilter.isVisible) {
-                            fabFilter.hide()
-                        }
-                    }
-                }
-        }, {
-
-        })
         if (shouldAddLuckyCart()) setupBanner()
     }
 

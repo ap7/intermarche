@@ -72,6 +72,7 @@ import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
@@ -178,23 +179,21 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         }
 
         if (FeatureFlippingConfig.isFilterButtonEnabled()) {
-            bindings.fabFitter.setOnClickListener {
-                onFilterClick()
+            bindings.fabFilter.setContent {
+                FABFiltersComponent(
+                    state = viewModel.filtersFabState
+                ) {
+                    FiltersFragment.show(viewModel, supportFragmentManager)
+                }
             }
+            bindings.fabFilter.visibility = View.VISIBLE
 
             bindings.searchRecyclerview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)
-                    if (dy > 0 && bindings.fabFitter.isExtended) {
-                        bindings.fabFitter.shrink()
-                    } else {
-                        if (dy < 0 && !bindings.fabFitter.isExtended) {
-                            bindings.fabFitter.extend()
-                        }
-                    }
+                    viewModel.onFiltersFabExpanded(dy <= 0)
                 }
             })
-
         }
 
         searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
@@ -432,24 +431,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         } else {
             blockReload = false
         }
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
-            disposables += searchViewManager.lastFilledFilterData.subscribe({ state ->
-                if (state is State.Success) {
-                    val availableFilters = state.data.first.flatMap { it.filters }
-                    if (availableFilters.isNotEmpty()) {
-                        bindings.fabFitter.text = MonInterApplication.getStringI18N(
-                            R.string.filter_fab_button_text,
-                            availableFilters.count { it.isSelected })
-                        if (bindings.fabFitter.isGone) {
-                            bindings.fabFitter.show()
-                            bindings.fabFitter.extend()
-                        }
-                    } else if (bindings.fabFitter.isVisible) {
-                        bindings.fabFitter.hide()
-                    }
-                }
-            }, {})
-        }
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -686,11 +667,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onFilterClick() {
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
-            FiltersFragment.show(viewModel, supportFragmentManager)
-        } else {
-            searchViewManager.onFilterClick()
-        }
+        searchViewManager.onFilterClick()
     }
 
     override fun onNextPageRequested() {

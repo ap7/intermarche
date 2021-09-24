@@ -1,20 +1,23 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.BottomAppBar
+import androidx.compose.material.Divider
+import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
-import androidx.compose.material.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.*
-import com.intermarche.moninter.ui.shared.composable.FlowLayout
 
 @Composable
 fun FiltersScreen(viewModel: FiltersViewModel) {
@@ -177,5 +180,3 @@ private val filterGroup = ChipsGroupModel(
     false,
     listOf(filterViewModel, filterViewModel, filterViewModel)
     )
-
-

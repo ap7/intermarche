@@ -20,6 +20,7 @@ val DP_24 = 24.dp
 val boldIntermarche = FontFamily(Font(R.font.intermarche_bold))
 val RegularIntermarche = FontFamily(Font(R.font.intermarche_regular))
 val boldOpen = FontFamily(Font(R.font.opensans_bold))
+val semiboldOpen = FontFamily(Font(R.font.opensans_semibold))
 val RegularOpen = FontFamily(Font(R.font.opensans_regular))
 
 @Composable

@@ -6,13 +6,15 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
+import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_families_fragment), ProductListViewManager.Callbacks {
+class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_shop_categories_fragment), ProductListViewManager.Callbacks {
 
     @Inject override lateinit var viewModelFactory: ProductListViewModelShopFactory
+    private val activityViewModel: ShopViewModel? by lazy { (activity as ShopActivity?)?.viewModel }
 
     companion object {
         private const val ARG_SHOP = "x-shop"
@@ -62,5 +64,20 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
             parentShopId = getString(ARG_SHOP)!!
             parentCategoryId = getString(ARG_CATEGORY)!!
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        activityViewModel?.let { activityViewModel ->
+            activityViewModel.filtersFabState.addSource(viewModel.filtersFabState) {
+                activityViewModel.filtersFabState.value = it
+            }
+        }
+        viewModel.onFiltersFabExpanded(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        activityViewModel?.filtersFabState?.removeSource(viewModel.filtersFabState)
     }
 }

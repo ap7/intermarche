@@ -126,8 +126,7 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:nestedScrollingEnabled="true"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
+                />
         </LinearLayout>
 
         <include
@@ -153,5 +152,13 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/fab_filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:visibility="gone"
+            tools:visibility="visible"
+            />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

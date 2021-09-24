@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -95,11 +96,14 @@ fun CreateScanHistoryHeader(
                 .background(colorResource(id = R.color.background_grey))
                 .padding(DP_12)
     ) {
+        val resources = LocalContext.current.resources
+        val text = resources.getQuantityString(
+                R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
+        )
         Text(
-            text = stringResource(id = R.string.scan_history_nb_products, listProducts.size),
-            fontFamily = boldOpen,
+            text = text,
             color = colorResource(id = R.color.intermarche_grey),
-            fontSize = 12.sp,
+            fontSize = 14.sp,
             modifier = Modifier.align(Alignment.CenterStart)
         )
         Text(

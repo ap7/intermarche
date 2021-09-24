@@ -228,7 +228,11 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
                 goTo(HomeActivity.createIntent(this))
                 finish()
             } else {
-                super.onBackPressed()
+                if (supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) != null) {
+                   dismissBottomSheet()
+                } else {
+                    super.onBackPressed()
+                }
             }
         } else if (item.itemId == R.id.scan_history) {
             goTo(ScanHistoryActivity.createIntent(this))

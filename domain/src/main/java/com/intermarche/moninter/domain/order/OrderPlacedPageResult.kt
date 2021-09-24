@@ -21,6 +21,7 @@ data class ShippingDetails(
         val price: Double,
         val shippingTypeEnum: ShippingTypeEnum,
         val leadTimeToShipDate: String,
+        val leadTimeToShip: Int?,
         val packageTrackingNumber: String?,
         var urlTracking: String?,
         val carrier: String?,

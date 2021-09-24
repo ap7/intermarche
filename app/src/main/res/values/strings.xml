@@ -2441,7 +2441,7 @@
 	<string name="status_command_pending">Enregistrée</string>
 	<string name="status_command_validated">Confirmée</string>
 	<string name="status_command_preparation_in_progress">En préparation</string>
-	<string name="status_command_prepoared">Préparée</string>
+	<string name="status_command_prepared">En préparation</string>
 	<string name="status_command_delivery_in_progess">En chemin</string>
 	<string name="status_command_delivered">Livrée</string>
 	<string name="status_command_canceled">Annulée</string>

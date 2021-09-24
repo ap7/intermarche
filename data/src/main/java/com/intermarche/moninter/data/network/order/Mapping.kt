@@ -126,14 +126,15 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
     return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && (leadTimeToShip != null || totalDeliveryTime != null) && selectedShippingTypeName != null) {
         formatDeliveryDatePackages(if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip, true, createdDate.toCalendar())?.let {
             ShippingDetails(label = selectedShippingTypeName,
-                            price = selectedShippingTypePrice,
-                            shippingTypeEnum = selectedShippingTypeId,
-                            leadTimeToShipDate = it,
-                            packageTrackingNumber = packageTrackingNumber,
-                            urlTracking = urlTracking,
-                            carrier = carrier,
-                            selectedShippingTypeName = selectedShippingTypeName,
-                            totalDeliveryTime = totalDeliveryTime)
+                    price = selectedShippingTypePrice,
+                    shippingTypeEnum = selectedShippingTypeId,
+                    leadTimeToShipDate = it,
+                    packageTrackingNumber = packageTrackingNumber,
+                    urlTracking = urlTracking,
+                    carrier = carrier,
+                    selectedShippingTypeName = selectedShippingTypeName,
+                    totalDeliveryTime = totalDeliveryTime,
+                    leadTimeToShip = leadTimeToShip)
         }
     } else {
         null

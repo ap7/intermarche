@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.ZonedDateTime
 
 fun OrderPlacedV2Created.getUrlForParcel(): String {
@@ -22,8 +23,13 @@ fun OrderPlacedV2Created.getUrlForParcel(): String {
 
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     val dateCreation = this.createdDate
-    val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
-    return nbDaysBeforeDelivery?.let { dateCreation.plusDays(it.toLong()) }
+    return if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
+        val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
+        nbDaysBeforeDelivery?.let { dateCreation.plusDays(it.toLong()) }
+    } else {
+        val leadTimeToShipDate = this.shippingDetails?.leadTimeToShip
+        leadTimeToShipDate?.let { dateCreation.plusDays(it.toLong()) }
+    }
 }
 
 fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> = items.map { it.toProduct() }
@@ -108,7 +114,7 @@ fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
     ORDER_STATUS.PENDING -> R.string.status_command_pending
     ORDER_STATUS.VALIDATED -> R.string.status_command_validated
     ORDER_STATUS.PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
-    ORDER_STATUS.PREPARED -> R.string.status_command_prepoared
+    ORDER_STATUS.PREPARED -> R.string.status_command_prepared
     ORDER_STATUS.DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
     ORDER_STATUS.DELIVERED -> R.string.status_command_delivered
     ORDER_STATUS.CANCELED -> R.string.status_command_canceled

@@ -116,21 +116,17 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
 
 
 fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int, inCart: Boolean = false): Spannable? {
-    if (discount != null) {
-        val initialPrice = computeInitialPrice(quantity, inCart)
-        if (initialPrice == 0.0) {
-            return null
-        }
-        return PriceFormatter.format(locale, currency, initialPrice).toSpannable().withStrikethrough()
-    } else {
-        return strikethroughPrice?.let {
-            PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
+    return strikethroughPrice?.let {
+        PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
+    } ?: kotlin.run {
+        return discount?.let {
+            val initialPrice = computeInitialPrice(quantity, inCart)
+            if (initialPrice == 0.0) {
+                null
+            } else PriceFormatter.format(locale, currency, initialPrice).toSpannable().withStrikethrough()
         }
     }
 }
-
-fun Product.importantPictos(): List<Product.Pictogram> =
-        pictograms.filter { it.idCategory == Product.Pictogram.CategoryType.FIFTY_YEARS.id }
 
 fun Product.pictosToQuickView(): List<Product.Pictogram> =
         pictograms.filter { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }.take(NBR_PICTO_SHOWN)// Can display Only 3 images (layout

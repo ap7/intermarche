@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -190,7 +191,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
             activity?.let { context ->
                 productLocal?.let {
-                    goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+                    goTo(ProductDetailsActivity.createIntent(context, productLocal, from = if (productLocal.addToCartRules != null) FROM_PROSPECTUS else null))
                 }
             }
         })

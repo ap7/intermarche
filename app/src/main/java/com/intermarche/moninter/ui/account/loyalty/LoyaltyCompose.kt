@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -148,8 +149,8 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         parent
                     }
                     .padding(16.dp)) {
-                Row {
-                    Text(text = "$discount%", fontFamily = boldIntermarche, fontSize = 52.sp, color = Color.Black)
+                Row (modifier = Modifier.align(Alignment.CenterVertically)) {
+                    Text(text = "$discount%", fontFamily = boldIntermarche, fontSize = 55.sp, color = Color.Black)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = stringResource(id = R.string.loyalty_discounts_description), fontFamily = boldIntermarche, fontSize = 13.sp, color = Color.Black, modifier = Modifier.align(Alignment.CenterVertically))
                 }
@@ -195,4 +196,11 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
         }
     }
 
+}
+
+@ExperimentalMaterialApi
+@Composable
+@Preview
+fun DiscountLoyaltyPreview() {
+    DiscountLoyalty(10, {})
 }

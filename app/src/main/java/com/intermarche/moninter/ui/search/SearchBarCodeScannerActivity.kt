@@ -150,6 +150,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     }
 
     private fun displayFragmentError() {
+        allowScanning = false
         val fragment = ScanEmptyFragment.newInstance(barcode = "")
         showScanResult(fragment)
         updateCornersColor(CornerStatus.ORANGE)
@@ -180,9 +181,10 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
         compositeDisposable += processProductDetailFromResponse(getProductDetailsFromEan())
     }
 
-    fun onErrorRetry() {
-        compositeDisposable.clear()
+    private fun onErrorRetry() {
+        allowScanning = true
         compositeDisposable += processProductDetailFromResponse(getProductDetailsFromLastEan())
+        updateCornersColor(CornerStatus.GREEN)
     }
 
     override fun onDestroy() {

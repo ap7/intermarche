@@ -97,8 +97,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                             } else {
                                                 allFilters?.map { filter ->
                                                     val productCount = productList.filters
-                                                        .firstOrNull { filter.id == it.id }
-                                                        ?.productCount ?: 0
+                                                        .firstOrNull { filter == it }?.productCount ?: 0
+
                                                         filter.copy(productCount = productCount)
                                                     }
                                             }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.favourite.memo.search
 
 import android.os.Bundle
 import android.view.View
+import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
@@ -53,6 +54,7 @@ class MemoSearchFragment : BaseListProductFragment<MemoSearchListViewModelFactor
         injector.appComponent().inject(this)
     }
 
+    @ExperimentalAnimationApi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (FeatureFlippingConfig.isFilterButtonEnabled()) {

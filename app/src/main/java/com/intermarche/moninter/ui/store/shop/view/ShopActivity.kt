@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.platform.ComposeView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.lifecycle.Observer
@@ -113,6 +114,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     /*     Life cycle    */
     /* ***************** */
 
+    @ExperimentalAnimationApi
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
         (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }

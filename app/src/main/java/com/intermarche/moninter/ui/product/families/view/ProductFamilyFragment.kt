@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
+import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
@@ -68,6 +69,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         }
     }
 
+    @ExperimentalAnimationApi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sharedViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->

@@ -3,19 +3,16 @@ package com.intermarche.moninter.ui.widget
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.Button
 import android.widget.TextView
 import androidx.annotation.LayoutRes
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.Adapter
-import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
-import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import androidx.recyclerview.widget.RecyclerView.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.ERROR
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.FINISHED
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.IDLE
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.LOADING
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.*
+import com.intermarche.moninter.utils.convertDpToPixel
 
 /**
  * Recycler adapter that adds paging capabilities.
@@ -29,7 +26,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
     companion object {
         const val TYPE_LOADER_HOLDER: Int = 498732312 // Random Int, to avoid collision with other adapter view types
         const val TYPE_ERROR_HOLDER: Int = 213237894 // Random Int, to be replaced by dynamic value if necessary
-        const val TYPE_NO_HOLDER: Int = 0 // Empty
+        const val TYPE_END_HOLDER: Int = TYPE_LOADER_HOLDER + 1
     }
 
     private val observerAdapter = RelayAdapterObserver(adapter = this, defaultOnCountChangeBehavior = { onDelegateAdapterCountChanged() })
@@ -53,8 +50,6 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
                 oldLayoutType == newType -> {
                     // Nothing changed
                 }
-                oldLayoutType == TYPE_NO_HOLDER -> notifyItemInserted(adapter.itemCount)
-                newType == TYPE_NO_HOLDER -> notifyItemRemoved(adapter.itemCount)
                 else -> notifyItemChanged(adapter.itemCount)
             }
         }
@@ -69,12 +64,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
 
 
     override fun getItemCount(): Int {
-        val itemCount = adapter.itemCount
-        return if (itemCount < maxItems || currentState == ERROR) {
-            itemCount + 1 // Add a loader or error view at bottom
-        } else {
-            itemCount
-        }
+        return adapter.itemCount + 1
     }
 
     override fun getItemViewType(position: Int): Int =
@@ -88,6 +78,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
             when (viewType) {
                 TYPE_LOADER_HOLDER -> createLoadingHolder(parent)
                 TYPE_ERROR_HOLDER -> createErrorHolder(parent)
+                TYPE_END_HOLDER -> createEndHolder(parent)
                 else -> adapter.onCreateViewHolder(parent, viewType)
             }
 
@@ -105,10 +96,16 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
                            })
     }
 
+    private fun createEndHolder(parent: ViewGroup): ViewHolder {
+        val view = View(parent.context)
+        view.layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, view.context.convertDpToPixel(64))
+        return EndHolder(view)
+    }
+
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) =
             when (holder) {
-                is LoadingHolder -> {
+                is LoadingHolder, is EndHolder -> {
                 } // DO nothing
                 is ErrorHolder -> {
                     holder.setErrorMessage(currentErrorMessage)
@@ -152,7 +149,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         IDLE(TYPE_LOADER_HOLDER),
         LOADING(TYPE_LOADER_HOLDER),
         ERROR(TYPE_ERROR_HOLDER),
-        FINISHED(TYPE_NO_HOLDER)
+        FINISHED(TYPE_END_HOLDER)
     }
 }
 
@@ -212,3 +209,5 @@ class ErrorHolder(itemView: View, onRetry: (ErrorHolder) -> Unit) : ViewHolder(i
         errorTextView.wording = message
     }
 }
+
+class EndHolder(itemView: View) :  RecyclerView.ViewHolder(itemView)

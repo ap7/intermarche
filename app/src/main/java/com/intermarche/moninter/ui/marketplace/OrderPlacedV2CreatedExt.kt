@@ -32,6 +32,18 @@ fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     }
 }
 
+
+fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
+    if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
+        return this.shippingDetails?.totalDeliveryTime != 0
+    } else {
+        this.shippingDetails?.leadTimeToShip.let {
+            return this.shippingDetails?.leadTimeToShip != 0
+        }
+    }
+    return false
+}
+
 fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> = items.map { it.toProduct() }
 
 fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {

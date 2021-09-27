@@ -50,7 +50,7 @@ class MKPOrderDetailViewModelFactoryBuilder(private val shoppingCart: ShoppingCa
 
 class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
                               userSession: UserSession,
-                              override val tagContext: TagContext, val order: OrderPlacedV2Created, private val orderPlacedPagUseCase: OrderPlacedPageUseCase)
+                              override val tagContext: TagContext, var order: OrderPlacedV2Created, private val orderPlacedPagUseCase: OrderPlacedPageUseCase)
     : QuantityUpdateViewModel(shoppingCart,
         userSession = userSession,
         tagContext) {
@@ -105,7 +105,7 @@ class MKPOrderDetailViewModel(override val shoppingCart: ShoppingCart,
 
     val shouldShowUserName = order.shouldShowCustomerName()
 
-    val shouldShowDateIndicative = order.status.shouldShowDateIndicative()
+    val shouldShowDateIndicative = order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative()
 
     val whichIconStatus = order.whichIconForStatus()
 

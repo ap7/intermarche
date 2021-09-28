@@ -12,27 +12,31 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
 import java.util.*
 
-
+const val whiteSmallBoldBenefitTextSpan ="<span style=\"font-size: 13px;color:white;font-weight:bold\">"
+const val whiteXSmallBoldBenefitTextSpan ="<span style=\"font-size: 9px;color:white;font-weight:bold\">"
+const val whiteXXSmallBoldBenefitTextSpan ="<span style=\"font-size: 8px;color:white;font-weight:bold\">"
+const val yellowXSmallBoldBenefitTextSpan ="<span style=\"color:#fff35f;font-weight:bold;font-size: 9px;\">"
+const val endSpan=" </span>"
 fun Benefit.toFlutter(resources: AndroidResources,
                       locale: Locale,
                       currency: Currency): BenefitUiFlutter {
     return when (this) {
         is ImmediateReduction -> BenefitUiFlutter(
                 background = resources.getString(R.color.benefit_immediate_reduction),
-                leftText = toLeftText(resources, locale, currency),
-                rightText = getStringI18N(R.string.benefit_immediate_reduction_text))
+                leftText = "$whiteSmallBoldBenefitTextSpan${toLeftText(resources, locale, currency)}$endSpan",
+                rightText = "$whiteXSmallBoldBenefitTextSpan${getStringI18N(R.string.benefit_immediate_reduction_text)}$endSpan")
 
         is LoyaltyCardBenefit -> BenefitUiFlutter(background = resources.getString(R.color.benefit_loyalty_card),
-                                                  leftText = toLeftText(resources, locale, currency),
-                                                  rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()))
+                                                  leftText = "$whiteSmallBoldBenefitTextSpan${toLeftText(resources, locale, currency)}$endSpan",
+                                                  rightText = "$whiteXXSmallBoldBenefitTextSpan${getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt())}$endSpan")
 
         is BundleDiscount -> BenefitUiFlutter(background = resources.getString(R.color.benefit_bundle_discount),
-                                              leftText = toLeftText(resources, locale, currency).toString(),
-                                              rightText = toRightText(resources).toString())
+                                              leftText = toLeftText(resources, locale, currency,true),
+                                              rightText = toRightText(resources,true))
 
         is CurrentlyBenefit, is GoodDealBenefit -> BenefitUiFlutter(background = null,
                                                                     leftText = null,
-                                                                    rightText = resources.getString(R.string.benefit_currently_text_right_no_html))
+                                                                    rightText = resources.getString(R.string.benefit_currently_text_right_flutter))
         else -> throw IllegalArgumentException("Unknown benefit $this")
     }
 }
@@ -41,20 +45,20 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                         locale: Locale,
                         currency: Currency): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
-                                       leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toSpannable(),
+                                       leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
+                                       rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toHtmlSpanned(),
                                        endIcon = R.drawable.ic_bri_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
 
     is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card),
-                                       leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()).toSpannable(),
+                                       leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
+                                       rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()).toHtmlSpanned(),
                                        endIcon = R.drawable.ic_loyalty_card_benefit_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
 
     is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount),
-                                   leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                   rightText = toRightText(resources),
+                                   leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
+                                   rightText = toRightText(resources,false).toHtmlSpanned(),
                                    endIcon = R.drawable.ic_bundle_end,
                                    leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount))
 
@@ -78,18 +82,25 @@ private fun toLeftText(type: BenefitType, value: Double, resources: AndroidResou
     BenefitType.AMOUNT -> PriceFormatter.format(locale, currency, value, round = true)
 }
 
-private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = when (type) {
-    BundleDiscount.Type.PERCENTAGE -> "-" + resources.getString(R.string.benefit_percentage_format, (value
-            ?: amount).toInt())
-    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, (value ?: amount), round = true)}"
-    BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_unit_format, paidUnits, freeUnits).toHtmlSpanned()
+private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency, isFlutter: Boolean = false) = when (type) {
+    BundleDiscount.Type.PERCENTAGE -> "${if(isFlutter) whiteSmallBoldBenefitTextSpan else ""}-" + resources.getString(R.string.benefit_percentage_format, (value
+            ?: amount).toInt()) + (if (isFlutter) endSpan else "")
+    BundleDiscount.Type.AMOUNT -> "${if(isFlutter) whiteSmallBoldBenefitTextSpan else ""}-${PriceFormatter.format(locale, currency, (value ?: amount), round = true)}${if (isFlutter) endSpan else ""}"
+    BundleDiscount.Type.UNIT -> resources.getString(if (isFlutter) R.string.benefit_unit_format_flutter else R.string.benefit_unit_format, paidUnits, freeUnits)
 }
 
-private fun BundleDiscount.toRightText(resources: AndroidResources) = when (type) {
+private fun BundleDiscount.toRightText(resources: AndroidResources, isFlutter: Boolean = false) = when (type) {
     BundleDiscount.Type.PERCENTAGE,
-    BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_text, "$bundleSize").toHtmlSpanned()
-    BundleDiscount.Type.UNIT -> resources.getPluralString(R.plurals.benefit_bundle_discount_unit_text, freeUnits).toSpannable()
-            .withColor(resources.getColor(R.color.benefit_bundle_discount_highlight_text))
+    BundleDiscount.Type.AMOUNT -> resources.getString(if (isFlutter) R.string.benefit_bundle_discount_text_flutter else  R.string.benefit_bundle_discount_text, "$bundleSize")
+    BundleDiscount.Type.UNIT ->{
+        val resourcesString  = resources.getPluralString(R.plurals.benefit_bundle_discount_unit_text, freeUnits)
+        if (isFlutter){
+            "$yellowXSmallBoldBenefitTextSpan${resourcesString}$endSpan"
+        }else{
+            "<font color=\"#fff35f\">$resourcesString</font>"
+        }
+    }
 }
+
 
 

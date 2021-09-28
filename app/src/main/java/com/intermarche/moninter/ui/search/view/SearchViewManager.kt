@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
+import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
@@ -52,7 +53,7 @@ class SearchViewManager(rootView: View,
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
     private val progressBar by rootView.bindView<ProgressBar>(R.id.search_progressbar)
-    private val fabFilter by rootView.bindView<ExtendedFloatingActionButton>(R.id.fab_fitter)
+    private val fabFilter by rootView.bindView<ComposeView>(R.id.fab_filter)
 
     var isSearchMode = true
     var searchTerms = ""
@@ -107,6 +108,7 @@ class SearchViewManager(rootView: View,
         shoppingCartView.go()
         searchButton.go()
         completionLayout.show(true)
+        fabFilter.go()
     }
 
     fun updateResultMode(currentTerms: String) {
@@ -119,6 +121,10 @@ class SearchViewManager(rootView: View,
         searchTermsView.show()
         shoppingCartView.show()
         searchButton.show()
+        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            fabFilter.show()
+        }
+
     }
 
     fun clearContent() {

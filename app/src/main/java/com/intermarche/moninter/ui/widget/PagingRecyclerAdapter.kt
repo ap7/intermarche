@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.widget
 
+import android.content.Context
+import android.graphics.Rect
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,6 +9,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.Button
 import android.widget.TextView
 import androidx.annotation.LayoutRes
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.*
 import com.intermarche.moninter.R
@@ -99,6 +102,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
     private fun createEndHolder(parent: ViewGroup): ViewHolder {
         val view = View(parent.context)
         view.layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, view.context.convertDpToPixel(64))
+        view.setBackgroundResource(R.color.white)
         return EndHolder(view)
     }
 
@@ -211,3 +215,21 @@ class ErrorHolder(itemView: View, onRetry: (ErrorHolder) -> Unit) : ViewHolder(i
 }
 
 class EndHolder(itemView: View) :  RecyclerView.ViewHolder(itemView)
+
+class UntilLastItemDividerItemDecoration(context: Context, orientation: Int): DividerItemDecoration(context, orientation) {
+    override fun getItemOffsets(
+        outRect: Rect,
+        view: View,
+        parent: RecyclerView,
+        state: RecyclerView.State
+    ) {
+        super.getItemOffsets(outRect, view, parent, state)
+        val position = parent.getChildAdapterPosition(view)
+        // hide the divider for the last child
+        if (position >= state.itemCount - 1) {
+            outRect.setEmpty()
+        } else {
+            super.getItemOffsets(outRect, view, parent, state)
+        }
+    }
+}

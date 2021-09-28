@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -26,6 +29,7 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
+import com.intermarche.moninter.ui.widget.UntilLastItemDividerItemDecoration
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
@@ -78,7 +82,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     init {
         recyclerView.apply {
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
-            addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            addItemDecoration(UntilLastItemDividerItemDecoration(context, DividerItemDecoration.VERTICAL))
         }
     }
 

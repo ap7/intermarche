@@ -188,7 +188,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     FiltersFragment.show(viewModel, supportFragmentManager)
                 }
             }
-            bindings.fabFilter.visibility = View.VISIBLE
 
             bindings.searchRecyclerview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {

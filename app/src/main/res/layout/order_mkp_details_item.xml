@@ -54,7 +54,7 @@
 					android:id="@+id/order_detail_status"
 					style="@style/AppTheme.TextAppearance.White"
 					drawableStartRes="@{viewModel.whichIconStatus}"
-					text="@{viewModel.statusOrderMkp}"
+					android:text="@{viewModel.statusOrderMkp}"
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
 					android:layout_marginBottom="@dimen/value_16dp"

@@ -4,7 +4,20 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
-import com.intermarche.moninter.domain.order.ORDER_STATUS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERY_IN_PROGRESS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.INCIDENT_OPEN
+import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
+import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUNDED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUSED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
+import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -34,14 +47,13 @@ fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
 
 
 fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
-    if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
-        return this.shippingDetails?.totalDeliveryTime != 0
+    return if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
+        this.shippingDetails?.totalDeliveryTime != 0
     } else {
-        this.shippingDetails?.leadTimeToShip.let {
-            return this.shippingDetails?.leadTimeToShip != 0
-        }
+        this.shippingDetails?.leadTimeToShip?.let {
+            it != 0
+        } ?: false
     }
-    return false
 }
 
 fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> = items.map { it.toProduct() }
@@ -122,37 +134,27 @@ val OrderPlacedV2Created.Item.decorateLabel
     get() = decorateLabel(label, brandName)
 
 fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
-    ORDER_STATUS.PENDING -> R.string.status_command_pending
-    ORDER_STATUS.VALIDATED -> R.string.status_command_validated
-    ORDER_STATUS.PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
-    ORDER_STATUS.PREPARED -> R.string.status_command_prepared
-    ORDER_STATUS.DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
-    ORDER_STATUS.DELIVERED -> R.string.status_command_delivered
-    ORDER_STATUS.CANCELED -> R.string.status_command_canceled
-    ORDER_STATUS.CLOSED -> R.string.status_command_close
-    ORDER_STATUS.REFUNDED -> R.string.status_command_refunded
-    ORDER_STATUS.INCIDENT_OPEN -> R.string.status_command_incipent_open
+    PENDING -> R.string.status_command_pending
+    VALIDATED -> R.string.status_command_validated
+    PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
+    PREPARED -> R.string.status_command_prepared
+    DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
+    DELIVERED -> R.string.status_command_delivered
+    CANCELED -> R.string.status_command_canceled
+    CLOSED -> R.string.status_command_close
+    REFUNDED -> R.string.status_command_refunded
+    INCIDENT_OPEN -> R.string.status_command_incipent_open
     else -> 0
 }
 
 fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
-    ORDER_STATUS.CREATION_IN_PROGRESS -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.PENDING -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.VALIDATED -> R.drawable.ic_livree_prete
-    ORDER_STATUS.PREPARATION_IN_PROGRESS -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.DELIVERY_IN_PROGRESS -> R.drawable.ic_en_cours
-    ORDER_STATUS.DELIVERED -> R.drawable.ic_livree_prete
-    ORDER_STATUS.REFUSED -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.CLOSED -> R.drawable.ic_order_cancelled
-    ORDER_STATUS.REFUNDED -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.INCIDENT_OPEN -> R.drawable.ic_order_cancelled
-    ORDER_STATUS.UNKNOWN -> R.drawable.ic_commande_enregistree
-    ORDER_STATUS.ABORTED -> R.drawable.ic_commande_enregistree
-    else -> R.drawable.ic_order_cancelled
-}
-
-fun OrderPlacedV2Created.getIfShouldShowFollowParcel(): Boolean {
-    return (this.shippingDetails?.urlTracking !== null && this.shippingDetails?.urlTracking !== "")
+    PENDING, VALIDATED -> R.drawable.ic_commande_enregistree
+    PREPARATION_IN_PROGRESS, PREPARED, CREATION_IN_PROGRESS -> R.drawable.ic_en_cours
+    DELIVERY_IN_PROGRESS -> R.drawable.ic_delivery_white
+    DELIVERED, CLOSED, REFUNDED -> R.drawable.ic_livree_prete
+    CANCELED, REFUSED, ABORTED -> R.drawable.ic_order_cancelled
+    INCIDENT_OPEN -> R.drawable.ic_alerte
+    UNKNOWN -> R.drawable.ic_commande_enregistree
 }
 
 fun OrderPlacedV2Created.getIfShouldShowDeliveryFees(): Boolean {
@@ -186,10 +188,7 @@ fun OrderPlacedV2Created.getCustomerAddress(): String {
 fun OrderPlacedV2Created.getTitleForWhereToDeliver(): Int {
     when (this.shippingDetails?.shippingTypeEnum) {
         ShippingTypeEnum.RETPDV -> return R.string.mkp_detail_where_delivery_pdv
-        ShippingTypeEnum.EXP -> return R.string.mkp_detail_where_delivery_customer
-        ShippingTypeEnum.PDOM -> return R.string.mkp_detail_where_delivery_customer
-        ShippingTypeEnum.ETG -> return R.string.mkp_detail_where_delivery_customer
-        ShippingTypeEnum.STD -> return R.string.mkp_detail_where_delivery_customer
+        ShippingTypeEnum.EXP, ShippingTypeEnum.PDOM, ShippingTypeEnum.ETG, ShippingTypeEnum.STD -> return R.string.mkp_detail_where_delivery_customer
     }
     return 0
 }

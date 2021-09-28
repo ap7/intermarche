@@ -627,7 +627,7 @@
     <string name="order_status_canceled_2">Annulée</string>
     <string name="order_status_closed">Terminée</string>
     <string name="order_status_refunded">Remboursée</string>
-    <string name="order_status_incident_open">Contactez votre magasin</string>
+    <string name="order_status_incident_open">Contactez le service client</string>
 
 
     <!-- Payment -->

@@ -188,7 +188,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun alcoholPresentObservable(): Observable<Boolean> = shoppingCartRepository.changes.map {
         shoppingCartRepository.isPresentAlcoholProduct
-    }
+    }.startWith(shoppingCartRepository.isPresentAlcoholProduct)
 
     fun getSellerCount(): Int {
         return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.count()

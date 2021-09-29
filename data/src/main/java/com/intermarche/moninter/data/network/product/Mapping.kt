@@ -2,30 +2,13 @@ package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson.ItemInfoJson
 import com.intermarche.moninter.data.network.product.details.toDomain
-import com.intermarche.moninter.domain.product.AdditiveDetail
-import com.intermarche.moninter.domain.product.AdditiveDetailLevel
-import com.intermarche.moninter.domain.product.AdditiveDetailName
-import com.intermarche.moninter.domain.product.AdditiveDetailSource
-import com.intermarche.moninter.domain.product.AdditiveDetailType
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.GoodDealBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
-import com.intermarche.moninter.domain.product.ProductMarketPlace
-import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.filterOut
-import com.intermarche.moninter.domain.product.hasBenefit
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
@@ -103,7 +86,9 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    provider = provider,
                    strikethroughPrice = null,
                    category = category,
-                   trackingCode = trackingCode)
+                   tracking = tracking?.toDomain()?: trackingCode?.let {
+                       Tracking(type = "PREDIGGO", code = it)
+                   })
 }
 
 fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<ScoreLevel>): List<Product> {
@@ -262,3 +247,6 @@ val BENEFIT_TYPE_AMOUNT = listOf("DEVISE", "CURRENCY")
 val BENEFIT_TYPE_UNIT = listOf("UNITE", "UNIT")
 
 
+private fun TrackingJson.toDomain(): Tracking? {
+    return if (code != null && type != null) Tracking(type = type, code = code) else null
+}

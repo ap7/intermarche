@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.network.product.details.FlashSaleJson
 import com.intermarche.moninter.data.network.product.details.ProductScoreInnitJson
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
-
 import com.intermarche.moninter.domain.product.Vendeur
 import kotlinx.parcelize.Parcelize
 
@@ -60,7 +59,9 @@ data class ProductJson(
         @SerializedName("hasAlternativeProducts") val hasAlternatives: Boolean? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null,
         @SerializedName("categorie") val category: String? = null,
-        @SerializedName("trackingCode") val trackingCode: String? = null) : Parcelable {
+        @Deprecated("20210929 - replaced by tracking field en structure ECITM-16852")
+        @SerializedName("trackingCode") val trackingCode: String? = null,
+        @SerializedName("tracking") val tracking: TrackingJson? = null) : Parcelable {
 
     @Parcelize
     data class ProductTypeJson(val code: String, val value: String) : Parcelable
@@ -122,4 +123,9 @@ enum class CatalogProduct(value: String) {
     MKP(value = "MKP"),
     PDV(value = "PDV")
 }
+
+@Parcelize
+data class TrackingJson(
+    @SerializedName("code") val code: String?,
+    @SerializedName("type") val type: String?): Parcelable
 

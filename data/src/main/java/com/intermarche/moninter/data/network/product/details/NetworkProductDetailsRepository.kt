@@ -13,6 +13,7 @@ import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.toAdditiveDetailResponse
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.utils.Optional
@@ -20,25 +21,29 @@ import io.reactivex.Single
 
 class NetworkProductDetailsRepository(private val productSearchApi: ProductSearchApi, val itmInterceptor: ItmInterceptor) : ProductDetailsRepository {
 
-    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean,scoreLevels:List<ScoreLevel>,considerStock:Boolean, trackingCode : String?): Single<Optional<ProductDetails>> {
+    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean, scoreLevels:List<ScoreLevel>, considerStock:Boolean, tracking: Tracking?): Single<Optional<ProductDetails>> {
         return if (considerStock) {
-            productSearchApi.scan(productId, storeId, listOf(CATEGORISATION.toString(),
-                                                             INFORMATIONS.toString(),
-                                                             NUTRISCORE.toString(),
-                                                             NUTRITION.toString(),
-                                                             PRIX.toString(),
-                                                             ORIGINE.toString(),
-                                                             FEATURES.toString()).joinToString())
+            productSearchApi.scan(productId, storeId,
+                listOf(
+                    CATEGORISATION.toString(),
+                    INFORMATIONS.toString(),
+                    NUTRISCORE.toString(),
+                    NUTRITION.toString(),
+                    PRIX.toString(),
+                    ORIGINE.toString(),
+                    FEATURES.toString()).joinToString())
         } else {
-            itmInterceptor.trackingCodeHeader = trackingCode
-            productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
-                                                                       INFORMATIONS.toString(),
-                                                                       NUTRISCORE.toString(),
-                                                                       NUTRITION.toString(),
-                                                                       PRIX.toString(),
-                                                                       ORIGINE.toString(),
-                                                                       FEATURES.toString()),
-                                            if (isMarketPlace) Catalogue.MKP.value else null)
+            itmInterceptor.trackingHeader = tracking
+            productSearchApi.productDetails(storeId, productId,
+                listOf(
+                    CATEGORISATION.toString(),
+                    INFORMATIONS.toString(),
+                    NUTRISCORE.toString(),
+                    NUTRITION.toString(),
+                    PRIX.toString(),
+                    ORIGINE.toString(),
+                    FEATURES.toString()),
+                if (isMarketPlace) Catalogue.MKP.value else null)
         }
                 .map { Optional(it.toDomain(scoreLevels)) }
 

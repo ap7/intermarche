@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
@@ -25,6 +26,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val SESSION_ID_HEADER = "X-ITM-SESSION-ID"
         const val DEVICE_ID_HEADER = "X-ITM-DEVICE-FP"
         const val TRACE_ID = "X-Red-TraceId"
+        const val TRACKING_TYPE = "X-ITM-TRACKING-TYPE"
         const val TRACKING_CODE = "X-ITM-TRACKING-CODE"
         const val ERROR = "X-Red-Error"
 
@@ -33,7 +35,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     }
 
-    var trackingCodeHeader: String? = null
+    var trackingHeader: Tracking? = null
     var shouldReturnResponse = false
 
     init {
@@ -123,9 +125,10 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                         uniqueIdGenerator.deviceIdentifier?.let {
                             addHeader(DEVICE_ID_HEADER, it)
                         }
-                        trackingCodeHeader?.let {
-                            addHeader(TRACKING_CODE, it)
-                            trackingCodeHeader = null
+                        trackingHeader?.let {
+                            addHeader(TRACKING_CODE, it.code)
+                            addHeader(TRACKING_TYPE, it.type)
+                            trackingHeader = null
                         }
                         accessToken?.let {
                             addHeader("Authorization", "Bearer $it")

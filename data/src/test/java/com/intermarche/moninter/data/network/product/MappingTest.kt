@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
@@ -374,4 +375,34 @@ class MappingTest {
         assertThat(discount.unitAmount).isEqualTo(0.77)
     }
 
+
+    @Test
+    fun shoul_parse_tracking_struct_present() {
+        // Given
+        val productJson = data.json.product.copy(
+            trackingCode = "code_old",
+            tracking = TrackingJson(code = "code_new", type = "NEW_TYPE"))
+
+        // When
+        val product = productJson.toProduct()
+
+        // Then
+        assertEquals(product.tracking?.code, "code_new")
+        assertEquals(product.tracking?.type, "NEW_TYPE")
+    }
+
+    @Test
+    fun shoul_parse_tracking_deprecated_trackingCode_field() {
+        // Given
+        val productJson = data.json.product.copy(
+            trackingCode = "code_old",
+            tracking = null)
+
+        // When
+        val product = productJson.toProduct()
+
+        // Then
+        assertEquals(product.tracking?.code, "code_old")
+        assertEquals(product.tracking?.type, "PREDIGGO")
+    }
 }

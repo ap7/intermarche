@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.product.details
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
@@ -14,14 +15,14 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                                   private val scoreLevelsRepository: ScoreLevelsRepository) {
 
     fun get(product: Product): Single<ProductDetails> {
-        return getProductById(productId = product.idProduit, isMarketPlace = product.marketPlace != null, trackingCode = product.trackingCode)
+        return getProductById(productId = product.idProduit, isMarketPlace = product.marketPlace != null, tracking = product.tracking)
                 .map {
                     it.get()
                 }
     }
 
 
-    fun getProductById(productId: String, isMarketPlace: Boolean = false, fromScan: Boolean = false, trackingCode: String? = null): Single<Optional<ProductDetails>> {
+    fun getProductById(productId: String, isMarketPlace: Boolean = false, fromScan: Boolean = false, tracking: Tracking? = null): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn {
                     Timber.e(it)
@@ -35,7 +36,7 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                                         isMarketPlace = isMarketPlace,
                                         scoreLevels = scoreLevels,
                                         considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false,
-                                        trackingCode = trackingCode
+                                        tracking = tracking
                                 )
                             }
                 }

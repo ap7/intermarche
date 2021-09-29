@@ -109,8 +109,7 @@ fun OrderPlacedV2Created.Item.toCartProduct(): Product {
             isRecommended = false,
             provider = null,
             strikethroughPrice = null,
-            category = null,
-            trackingCode = null)
+            category = null)
 
 }
 

@@ -61,7 +61,7 @@ data class Product(
         val category: String? = null,
         @Transient val addToCartRules: AddToCartRules? = null,
         @Transient val description: String? = null,
-        val trackingCode : String? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
+        val tracking : Tracking? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,
@@ -201,3 +201,9 @@ fun Product.getIdProduct(offerId: String? = null): String =
 
 const val ITM_SELLER_ID = "ITM"
 const val ITM_SELLER_NAME = "Intermarché"
+
+@Parcelize
+data class Tracking(
+    val type: String,
+    val code: String
+): Parcelable

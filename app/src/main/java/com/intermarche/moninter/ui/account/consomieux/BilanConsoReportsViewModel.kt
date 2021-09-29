@@ -77,7 +77,13 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                         }, {
                             Timber.e(it)
                             emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
-                                    ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
+                                    ActionViewModel(actionRes = R.string.retry,
+                                            onClick = {
+                                                lastDateRequested = null
+                                                loadInfos()
+                                                      },
+                                            isPrimary = true,
+                                            overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
                         }))
             }
             getEcommerceStatus()

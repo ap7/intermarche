@@ -47,13 +47,20 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
+
+        viewModel.listCellProductsByScore.observe(this, { listProducts ->
+            intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
+                setTitleInToolbar(it.labelHeader + " (${listProducts.size})")
+            }
+        })
+
         startRequest()
     }
 
     private fun startRequest() {
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
             val reportEntry = intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
-            setTitleInToolbar("${it.labelHeader} (${reportEntry?.products?.size})")
+            setTitleInToolbar("${it.labelHeader} (${reportEntry?.totalQuantity})")
             bindings.composeProductsScore.setContent {
                 ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerCellActions)
             }

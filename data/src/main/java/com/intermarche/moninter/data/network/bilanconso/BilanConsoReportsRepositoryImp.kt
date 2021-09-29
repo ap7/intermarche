@@ -24,7 +24,7 @@ class BilanConsoReportsRepositoryImp(private val bilanConsoApi: BilanConsoApi, p
     }
 
     override fun getProductsByScoreAndMonths(accountId: String, pdvId: String, scoreLevels: List<ScoreLevel>, scoreKey: String, previousMonths: Int): Single<List<Product>> {
-        return bilanConsoApi.getProductsByScore(accountId = accountId, pdvId = pdvId, scoreKey = scoreKey.uppercase(), previousMonths = previousMonths, year = null)
+        return bilanConsoApi.getProductsByScore(accountId = accountId, pdvId = pdvId, scoreKey = scoreKey, previousMonths = previousMonths, year = null)
                 .flatMap { products ->
                     Single.just(products.map {
                         it.toProduct(scoreLevels)
@@ -33,7 +33,7 @@ class BilanConsoReportsRepositoryImp(private val bilanConsoApi: BilanConsoApi, p
     }
 
     override fun getProductsByScoreAndYear(accountId: String, pdvId: String, scoreLevels: List<ScoreLevel>, scoreKey: String, year: Int): Single<List<Product>> {
-        return bilanConsoApi.getProductsByScore(accountId = accountId, pdvId = pdvId, scoreKey = scoreKey.uppercase(), previousMonths = null, year = year)
+        return bilanConsoApi.getProductsByScore(accountId = accountId, pdvId = pdvId, scoreKey = scoreKey, previousMonths = null, year = year)
                 .flatMap { products ->
                     Single.just(products.map {
                         it.toProduct(scoreLevels)

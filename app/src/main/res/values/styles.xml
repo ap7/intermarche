@@ -424,7 +424,7 @@
 
     <style name="AppTheme.Benefit.Text.OneText">
         <item name="android:textSize">13sp</item>
-    </style>
+	</style>
 
     <style name="AppTheme.Benefit.Text.Right.prospectus">
         <item name="android:layout_width">wrap_content</item>

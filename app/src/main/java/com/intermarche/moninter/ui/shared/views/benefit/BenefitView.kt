@@ -5,11 +5,13 @@ import android.os.Build
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.ViewGroup.LayoutParams
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import com.apptentive.android.sdk.view.AutoResizeTextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.Benefit
@@ -31,6 +33,7 @@ open class BenefitView : LinearLayout {
 
     private val leftView by bindView<TextView>(R.id.benefit_left)
     private val rightView by bindView<TextView>(R.id.benefit_right)
+    private val oneTextView by bindView<TextView>(R.id.one_text)
     private fun bindBenefitBackground(benefit: UiBenefit) {
         if (Build.VERSION.SDK_INT > 21) {
             backgroundTintList = benefit.backgroundTint.toColorStateList()
@@ -42,19 +45,23 @@ open class BenefitView : LinearLayout {
     open fun bindBenefit(benefit: UiBenefit) {
         bindBenefitBackground(benefit)
         if (benefit.leftText == null) {
+            rightView.go()
             leftView.go()
+            oneTextView.show()
+            oneTextView.wording = benefit.rightText
             updateWidth(true)
-            changeStyleRightView(true)
-        } else {
+         } else {
             leftView.show()
-            updateWidth(false)
-            changeStyleRightView(false)
+            rightView.show()
+            oneTextView.go()
             leftView.apply {
                 wording = benefit.leftText
                 layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
             }
+            rightView.wording = benefit.rightText
+            updateWidth(false)
         }
-        rightView.wording = benefit.rightText
+
     }
 
     private fun updateWidth(oneText: Boolean) {
@@ -66,15 +73,6 @@ open class BenefitView : LinearLayout {
         }
         this.layoutParams = updateLayoutParams
         requestLayout()
-    }
-
-    private fun changeStyleRightView(oneText: Boolean) {
-        if (VERSION.SDK_INT >= VERSION_CODES.M) {
-            rightView.setTextAppearance( if (oneText) R.style.AppTheme_Benefit_Text_OneText else R.style.AppTheme_Benefit_Text_Right)
-        } else {
-            rightView.setTextAppearance(rightView.context,if (oneText) R.style.AppTheme_Benefit_Text_OneText else R.style.AppTheme_Benefit_Text_Right)
-        }
-
     }
 }
 

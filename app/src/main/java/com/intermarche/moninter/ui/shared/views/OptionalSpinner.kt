@@ -98,6 +98,11 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
             if (oldSelection != null && newValues != null && withOldValueManagement) {
                 spinner.setSelection(newValues.indexOfFirst { it.first == oldSelection })
             }
+            newValues.let {
+                if (newValues?.size == 1) {
+                    spinner.setSelection(1)
+                }
+            }
         }
 
     var selectedValue: Any?

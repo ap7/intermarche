@@ -41,10 +41,13 @@ class PaymentMethodViewModel(
     }
 
     var selectedPaymentType: DeliveryMethod.PaymentOption.Type? = null
-        get() = field
         set(value) {
-            field = value
-            onPaymentSelection(value)
+            field = if (paymentOptions.size == 1) {
+                paymentOptions.first().first
+            } else {
+                value
+            }
+            onPaymentSelection(field)
         }
 
     val paymentCards: List<PaymentCardViewModel>? = paymentMethodUseCase.getPaymentCards()?.map {
@@ -71,12 +74,12 @@ class PaymentMethodViewModel(
     fun validate(): Boolean {
         if (!formValidator.validateForm() ||selectedPaymentType == null) return false
 
-        if (isCardSelectionError()) {
+        return if (isCardSelectionError()) {
             cardErrorVisible.set(true)
             parentViewModel.scrollToPaymentMethod()
-            return false
+            false
         } else {
-            return true
+            true
         }
     }
 

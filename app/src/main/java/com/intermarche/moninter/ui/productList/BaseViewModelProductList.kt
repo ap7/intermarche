@@ -109,7 +109,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                             filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
                                             totalProductsCount.postValue(productList.totalCount)
                                             ProductListResult(products = products,
-                                                    filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
+                                                    filters = productList.filters.toUiModel(modeFilter).applySelections(selectedFilters.toList()),
                                                     availableFilters = productList.filters,
                                                     totalProductCount = productList.totalCount,
                                                     lastPageIndex = productList.lastPageIndex,

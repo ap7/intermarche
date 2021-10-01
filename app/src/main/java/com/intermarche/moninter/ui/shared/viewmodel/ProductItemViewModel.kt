@@ -92,7 +92,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = R.color.black
-    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
+    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
 
     init {
         countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
@@ -126,7 +126,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
 
     fun updateShoppingListAvailability(ecommerce: Boolean) {
-        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace)
+        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
     }
 
     fun onCheckedChanged(checked: Boolean) {

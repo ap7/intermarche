@@ -58,7 +58,7 @@
 			android:layout_height="wrap_content"
 			android:layout_marginHorizontal="@dimen/value_16sp"
 			android:fontFamily="@font/opensans_bold"
-			android:text="@{@string/conso_mieux_reportsproducts(model.entry.totalQuantity)}"
+			android:text="@{model.getQuantityProducts()}"
 			app:layout_constraintBottom_toBottomOf="@id/image_circle"
 			app:layout_constraintRight_toRightOf="parent"
 			app:layout_constraintTop_toTopOf="@id/image_circle"

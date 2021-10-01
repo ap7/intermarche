@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.consomieux
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getQuantityStringI18N
 import com.intermarche.moninter.domain.product.AVOIDABLE_KEY
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
@@ -25,6 +26,10 @@ class BilanConsoProductsScoreViewHolder(val quantity: Int,
            }
         }
     }
+
+    fun getQuantityProducts() = getQuantityStringI18N(
+            R.plurals.product_list_header_results_nbr, quantity, quantity
+    )
 
     val avoidablePictoVisibility = ObservableBoolean(scoreLevel.key == AVOIDABLE_KEY)
 

@@ -42,6 +42,7 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
     private val viewModel by viewModels<BilanConsoProductByScoreViewModel> { factory }
 
     val bindings by bind<BilanConsoProductsScoreActivityBinding>(R.id.bilan_conso_products_score_layout)
+    var scoreTitle: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -53,7 +54,8 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
     private fun startRequest() {
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
             val reportEntry = intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
-            setTitleInToolbar("${it.labelHeader} (${reportEntry?.products?.size})")
+            scoreTitle = it.labelHeader ?: ""
+            setTitleInToolbar("$scoreTitle (${reportEntry?.products?.size})")
             bindings.composeProductsScore.setContent {
                 ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerCellActions)
             }
@@ -89,7 +91,7 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
                 )
             }
             CellProductActions.ALTERNATIVES -> {
-                goTo(AlternativesProductActivity.createIntent(this, AlternativesProductSource.INNIT, cellProductModel.product))
+                goTo(AlternativesProductActivity.createIntent(this, AlternativesProductSource.INNIT, cellProductModel.product, scoreTitle))
             }
             else -> {
             }

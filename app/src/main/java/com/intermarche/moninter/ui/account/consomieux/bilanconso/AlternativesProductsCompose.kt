@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.compose.*
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.RegularIntermarche
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -31,6 +32,7 @@ fun AlternativesActivityProductList(
     AlternativesCellProductList(
             mainProduct = viewModel.mainProduct,
             listProducts = viewModel.listCellProductsAlternatives,
+            isUserConnected = viewModel.isUserSignedIn(),
             loading = loading.value ?: true,
             listener = listener)
 }
@@ -49,8 +51,7 @@ fun AlternativesCellProductList(
             CellProduct(
                     cellModel = mainProduct,
                     isUserConnected = isUserConnected,
-                    listener = listener,
-                    cartRendering = CellProductCartRendering.NONE
+                    listener = listener
             )
         }
         item {
@@ -85,9 +86,9 @@ private fun HeaderAlternatives() {
                 .background(color = colorResource(id = R.color.light_grey))
     ) {
         Text(
-            text = stringResource(id = R.string.alternatives_product_subtitle),
-            fontSize = 16.sp,
-            fontFamily = RegularIntermarche,
+            text = stringResource(id = R.string.alternatives_product_subtitle).uppercase(),
+            fontSize = 11.sp,
+            fontFamily = boldOpen,
             modifier = Modifier.padding(6.dp)
         )
     }

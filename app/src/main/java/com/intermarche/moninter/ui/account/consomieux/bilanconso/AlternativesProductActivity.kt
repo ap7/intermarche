@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -20,16 +21,18 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AlternativesProductActivity : BaseShoppingCartToolbarActivity(R.layout.alternatives_product_activity),
+class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layout.alternatives_product_activity, Type.ACCOUNT),
         QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
         private const val SOURCE_PRODUCT_KEY = "source_products"
         private const val ORIGIN_PRODUCT_KEY = "origin_product"
+        private const val TITLE_PAGE = "title_page"
 
-        fun createIntent(source: Activity, sourceProducts: AlternativesProductSource, originProduct: Product) = source.intentFor<AlternativesProductActivity>().apply {
+        fun createIntent(source: Activity, sourceProducts: AlternativesProductSource, originProduct: Product, title: String) = source.intentFor<AlternativesProductActivity>().apply {
             putExtra(SOURCE_PRODUCT_KEY, sourceProducts)
             putExtra(ORIGIN_PRODUCT_KEY, originProduct)
+            putExtra(TITLE_PAGE, title)
         }
     }
 
@@ -51,6 +54,7 @@ class AlternativesProductActivity : BaseShoppingCartToolbarActivity(R.layout.alt
         bindings.composeAlternativesProduct.setContent {
             AlternativesActivityProductList(viewModel, listenerCellActions)
         }
+        setTitleInToolbar(intent.getStringExtra(TITLE_PAGE) ?: "")
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

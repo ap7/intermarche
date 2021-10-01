@@ -40,7 +40,8 @@ fun CellProduct(
     isUserConnected: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CART
+    cartRendering: CellProductCartRendering = CellProductCartRendering.CART,
+    showPromos: Boolean = true
 ) {
     Row(
         modifier = Modifier
@@ -87,7 +88,7 @@ fun CellProduct(
                     start.linkTo(image.end, margin = DP_4)
                     width = Dimension.fillToConstraints
                 }
-            CreateBasicProductInfos(cellModel, textModifier)
+            CreateBasicProductInfos(cellModel, textModifier, showPromos)
 
             // Barrier used to detect the lowest view available, to anchor the cart on it
             val bottomBarrier = createBottomBarrier(textContent, image, catRef)
@@ -279,8 +280,9 @@ fun CreateInnitContent(
 
 @Composable
 fun CreateBasicProductInfos(
-    cellModel: CellProductModel,
-    modifier: Modifier
+        cellModel: CellProductModel,
+        modifier: Modifier,
+        showPromos: Boolean
 ) {
     val colorText =
         if (cellModel.product.isAvailable) colorResource(id = R.color.black)
@@ -322,8 +324,10 @@ fun CreateBasicProductInfos(
         CreatePictos(cellModel)
         Spacer(modifier = Modifier.height(DP_8))
 
-        // PRODUCT BENEFITS
-        CreateBenefits(cellModel.benefit)
+        if (showPromos) {
+            // PRODUCT BENEFITS
+            CreateBenefits(cellModel.benefit)
+        }
     }
 }
 

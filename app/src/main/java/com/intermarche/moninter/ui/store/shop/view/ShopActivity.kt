@@ -12,6 +12,7 @@ import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
@@ -133,7 +134,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
                     state = viewModel.filtersFabState
                 ) {
                     viewManager.currentFragment?.viewModel?.let {
-                        FiltersFragment.show(it, supportFragmentManager)
+                        FiltersFragment.show(it as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
                     }
                 }
             }

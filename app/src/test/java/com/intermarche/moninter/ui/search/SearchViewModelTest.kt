@@ -201,7 +201,7 @@ class SearchViewModelTest {
         val observer = searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
         // When
-        searchViewModel.setFilters(uiSelectedFilters)
+        searchViewModel.setFilters()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -434,7 +434,7 @@ class SearchViewModelTest {
         }
         val observer = searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
-        searchViewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        searchViewModel.setFilters()
         // When
         searchViewModel.removeFilter(filterData.ui.filter41.filter)
         // Then

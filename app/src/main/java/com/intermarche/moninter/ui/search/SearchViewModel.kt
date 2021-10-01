@@ -56,7 +56,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       tagContext: TagContext,
                       private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                       override val remoteParamsUseCase: RemoteParamsUseCase,
-                      modeFilter: Mode) : BaseViewModelProductList(productListRepository = productSearchRepository,
+                      modeFilter: Mode) : BaseViewModelProductList<kotlin.Any?>(productListRepository = productSearchRepository,
                                                                    shoppingCart = shoppingCart,
                                                                    storesManager = storesManager,
                                                                    userSession = userSession,
@@ -107,7 +107,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                     productSearchRepository.getProductByQuery(it.id, Query(query))
                 }
                 .subscribeOn(ItmSchedulers.io())
-                .map { it.filters.filter { filter -> filters.contains(filter.id) } }
+                .map { it.filters.filter { filter -> filters.contains(filter.id.toIntOrNull()) } }
     }
 
 

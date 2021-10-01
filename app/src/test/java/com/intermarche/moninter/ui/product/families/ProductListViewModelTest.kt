@@ -18,7 +18,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
@@ -170,7 +169,7 @@ class ProductListViewModelTest {
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
-        viewModel.setFilters(listOf(mock()))
+        viewModel.setFilters()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -231,7 +230,7 @@ class ProductListViewModelTest {
 
         // When
         viewModel.nextPage()
-        viewModel.setFilters(Data().ui.allInSearch.apply { first().filters.first().isSelected = true })
+        viewModel.setFilters()
 
         // Then
         observer.assertValueCount(6)
@@ -257,7 +256,7 @@ class ProductListViewModelTest {
         val observer1 = viewModel.productList.test()
         viewModel.setCategory(category)
         viewModel.nextPage()
-        viewModel.setFilters(Data().ui.allInSearch.apply { first().filters.first().isSelected = true })
+        viewModel.setFilters()
 
         // When
         val observer2 = viewModel.productList.test()
@@ -359,7 +358,7 @@ class ProductListViewModelTest {
         }
         val observer = viewModel.productList.test()
         viewModel.setCategory(category)
-        viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        viewModel.setFilters()
         // When
         viewModel.removeFilter(filterData.ui.filter41.filter)
         // Then

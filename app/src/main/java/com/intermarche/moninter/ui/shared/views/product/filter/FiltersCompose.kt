@@ -166,13 +166,14 @@ private fun FiltersScreenPreview() {
 
 
 private val filter = Query.Filter(
-    id = 2315,
+    id = "2315",
     type = Query.Filter.Type.CRITERIA,
     name = "Bio de terroirs",
-    productCount = 3
+    productCount = 3,
+    state = Query.FilterState.ENABLED
 )
 
-private val filterViewModel = FilterChipsModel(filter, filter.name, ChipsState.ENABLED)
+private val filterViewModel = FilterChipsModel(filter, filter.name, Query.FilterState.ENABLED)
 
 private val filterGroup = ChipsGroupModel(
     "Propriétés",

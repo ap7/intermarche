@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import java.util.Locale
 
 abstract class ProductListViewModelFactory() {
-    abstract fun supply(): BaseViewModelProductList
+    abstract fun supply(): BaseViewModelProductList<Any?>
 }
 
 class ProductListViewModelShopFactory(private val shopRepository: ShopRepository,
@@ -27,7 +27,7 @@ class ProductListViewModelShopFactory(private val shopRepository: ShopRepository
                                       private val storesManager: UserStoresManager,
                                       val adsFactory: AdsFactory,
                                       val remoteParamsUseCase: RemoteParamsUseCase) : ProductListViewModelFactory() {
-    override fun supply(): BaseViewModelProductList {
+    override fun supply(): BaseViewModelProductList<Any?> {
         return BaseViewModelProductList(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 }

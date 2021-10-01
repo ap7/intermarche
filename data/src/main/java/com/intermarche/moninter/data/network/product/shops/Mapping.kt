@@ -48,7 +48,7 @@ fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPa
 
 
 
-private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id,
+private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id.toString(),
                                                               type = type.toFilterType(),
                                                               name = name,
                                                               productCount = productCount)

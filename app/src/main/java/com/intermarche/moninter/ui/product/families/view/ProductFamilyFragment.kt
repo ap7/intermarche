@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
@@ -79,7 +81,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
             val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
             fabFilter.setContent {
                 FABFiltersComponent(state = viewModel.filtersFabState) {
-                    FiltersFragment.show(viewModel, parentFragmentManager)
+                    FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, parentFragmentManager)
                 }
             }
             fabFilter.visibility = View.VISIBLE

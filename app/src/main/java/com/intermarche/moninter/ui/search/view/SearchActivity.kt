@@ -6,26 +6,21 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.product.ProductListResult
+import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -73,6 +68,7 @@ import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
@@ -185,7 +181,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 FABFiltersComponent(
                     state = viewModel.filtersFabState
                 ) {
-                    FiltersFragment.show(viewModel, supportFragmentManager)
+                    FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
                 }
             }
 

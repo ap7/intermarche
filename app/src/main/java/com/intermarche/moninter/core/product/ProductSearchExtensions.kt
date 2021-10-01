@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
@@ -14,7 +13,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 /**
  * For now, consider that the unique identifier of a filter is its id.
  */
-private val Filter.uniqueIdentifier: Int
+private val Filter.uniqueIdentifier: String
     get() = this.id
 
 fun List<UiFilterGroup>.applySelections(selectedFilters: List<Filter>): List<UiFilterGroup> = map { uiFilterGroup ->
@@ -42,14 +41,17 @@ private fun UiFilterGroup.computeGroupWithSelection(selectedFilters: List<Filter
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }
 
+sealed class ProductListResultBase(open val availableFilters: List<Filter>,
+                                   open val totalProductCount: Int)
+
 data class ProductListResult(val products: List<CellProductModel>,
                              val filters: List<UiFilterGroup>,
-                             val availableFilters: List<Filter>,
-                             val totalProductCount: Int,
+                             override val availableFilters: List<Filter>,
+                             override val totalProductCount: Int,
                              val lastPageIndex: Int,
                              val totPageCount: Int,
                              val recalculatedTotalItemCount: Int = totalProductCount,
-                             val containsAlcohol: Boolean)
+                             val containsAlcohol: Boolean) : ProductListResultBase(availableFilters = availableFilters, totalProductCount = totalProductCount)
 
 fun ProductList.addPage(newPage: ProductList,
                         exceptionReporter: ExceptionReporter?): ProductList {

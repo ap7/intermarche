@@ -11,14 +11,15 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 
-class FiltersFragment(private val parentViewModel: BaseViewModelProductList): DialogFragment() {
+class FiltersFragment(private val parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>): DialogFragment() {
 
     companion object {
         const val FRAGMENT_TAG = "filters"
-        fun show(parentViewModel: BaseViewModelProductList, fragmentManager: FragmentManager) {
+        fun show(parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>, fragmentManager: FragmentManager) {
             val fragment = FiltersFragment(parentViewModel)
             fragment.show(fragmentManager, FRAGMENT_TAG)
         }

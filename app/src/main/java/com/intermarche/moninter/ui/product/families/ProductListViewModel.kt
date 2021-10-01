@@ -27,7 +27,7 @@ class ProductListViewModel(val productSearchRepository: ProductSearchRepository,
                            tagContext: TagContext,
                            adsFactory: AdsFactory,
                            modeFilter: Mode,
-                           remoteParamsUseCase: RemoteParamsUseCase) : BaseViewModelProductList(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory, modeFilter, remoteParamsUseCase = remoteParamsUseCase) {
+                           remoteParamsUseCase: RemoteParamsUseCase) : BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory, modeFilter, remoteParamsUseCase = remoteParamsUseCase) {
 
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -47,7 +47,7 @@ class ProductListViewModelFamilyFactory(private val productSearchRepository: Pro
                                         private val storesManager: UserStoresManager,
                                         val adsFactory: AdsFactory,
                                         private val remoteParamsUseCase: RemoteParamsUseCase) : ProductListViewModelFactory() {
-    override fun supply(): BaseViewModelProductList {
+    override fun supply(): BaseViewModelProductList<Any?> {
         return ProductListViewModel(productSearchRepository, shoppingCart, locale, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, storesManager = storesManager, adsFactory = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 }

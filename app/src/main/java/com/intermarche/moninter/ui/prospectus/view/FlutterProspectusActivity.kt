@@ -11,13 +11,17 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.product.ProductListResultBase
+import com.intermarche.moninter.core.product.ProspectusProductListResult
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -32,6 +36,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -63,6 +69,7 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
     // Lifecycle
     //================================================
 
+    @SuppressLint("CheckResult")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -96,6 +103,18 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                 displaySnackbar(string.alert_to_connect_add_to_cart)
             }
         })
+
+        viewModel.prospectusProductsListUpdate.observe(this, {
+            val products = mutableListOf<ProspectusProduct>()
+            val gson = Gson()
+            it.products.forEach { product ->
+                val advantage = product.advantage
+                products.add(product.copy(advantage = null, benefitUi = advantage?.toFlutter(AndroidResources(this), Locale.getDefault(), currency)))
+            }
+            val prospectusJsonElement = gson.toJson(it.copy(products.toList()))
+            prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
+        })
+
 
         val flutterFragment = supportFragmentManager
                 .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
@@ -156,6 +175,9 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                     CLOSE_METHOD -> {
                         onBackPressed()
                     }
+                    CLICK_FILTER_METHOD->{
+                        FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
+                    }
                 }
             }
             userSessionChannel.setMethodCallHandler { call, result ->
@@ -201,9 +223,11 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         const val CHANNEL_CART = "com.intermarche.fluttermodule/cart"
         const val CHANNEL_USER_SESSION = "com.intermarche.fluttermodule/userSession"
         const val SET_DATA_METHOD = "setData"
+        const val UP_DATE_LIST ="updateList"
         const val REST_DATA_METHOD = "resetData"
         const val CLICK_PRODUCT_METHOD = "clickProduct"
         const val CLICK_ZOOM_METHOD = "clickZoom"
+        const val CLICK_FILTER_METHOD = "clickFilter"
         const val ADD_TO_SHOPPING_LIST = "addToShoppingList"
         const val IS_USER_SIGN_IN_METHOD = "isUserSignIn"
         const val ADD_TO_CART_METHOD = "addToCart"

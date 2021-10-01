@@ -49,7 +49,7 @@ class ShopProductListViewModelTest {
     private val locale: Locale = Locale.FRANCE
     private val shoppingCart: ShoppingCart = mock()
     private val shopRepository: ShopRepository = mock()
-    private lateinit var viewModel: BaseViewModelProductList
+    private lateinit var viewModel: BaseViewModelProductList<Any?>
     private lateinit var resources: AndroidResources
     private lateinit var adsFactory: AdsFactory
     private lateinit var storesManager: UserStoresManager
@@ -155,7 +155,7 @@ class ShopProductListViewModelTest {
         viewModel.setCategory(shop.shopId, "12")
 
         // When
-        viewModel.setFilters(listOf(mock()))
+        viewModel.setFilters()
 
         // Then
         observer.assertNotComplete()
@@ -231,7 +231,7 @@ class ShopProductListViewModelTest {
         }
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
-        viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        viewModel.setFilters()
         // When
         viewModel.removeFilter(filterData.ui.filter41.filter)
         // Then

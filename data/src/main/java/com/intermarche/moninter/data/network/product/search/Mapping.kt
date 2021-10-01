@@ -7,10 +7,7 @@ import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 
@@ -41,6 +38,7 @@ internal fun Query.Filter.Type.toJson(): Int = when (this) {
     CRITERIA -> 2
     PROMO -> 3
     CATEGORY -> 4
+    UNIVERSE -> 5
 }
 
 internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
@@ -48,10 +46,11 @@ internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
     2 -> CRITERIA
     3 -> PROMO
     4 -> CATEGORY
+    5 -> UNIVERSE
     else -> throw IllegalArgumentException("Unknown value $this")
 }
 
-internal fun Query.Filter.toJson() = ProductSearchFilterJson(id, type.toJson(), name, productCount)
+internal fun Query.Filter.toJson() = ProductSearchFilterJson(id.toIntOrNull()?:0, type.toJson(), name, productCount?:0)
 
 internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<ScoreLevel> = emptyList()) = ProductList(metadata.totalProductCount,
                                                                                                                     metadata.currentPage,
@@ -61,4 +60,4 @@ internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<Score
                                                                                                                     metadata.resultsPerPage,
                                                                                                                     isPresentAlcoholProduct)
 
-internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id, type.toFilterType(), name, productCount)
+internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id.toString(), type.toFilterType(), name, productCount)

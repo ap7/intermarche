@@ -27,18 +27,24 @@ data class Query(val text: String? = null,
         DESCENDING("descending")
     }
 
+    enum class FilterState(val order :Int) {
+        ENABLED(1), DISABLED(2), SELECTED(0)
+    }
+
     @Parcelize
-    data class Filter(val id: Int,
+    data class Filter(val id: String,
                       val type: Type,
                       val name: String,
-                      val productCount: Int,
+                      val productCount: Int?,
+                      var state: FilterState= FilterState.ENABLED,
                       var lastUpdateTimeStamp: Long = 0) : Parcelable {
 
         enum class Type(val value: String, val tagName: String) {
             BRAND("brand", "marques"),
             CRITERIA("criteria", "criteres"),
             PROMO("promo", "promos"),
-            CATEGORY("category", "categories")
+            CATEGORY("category", "categories"),
+            UNIVERSE("universe","univers")
         }
 
         override fun equals(other: Any?): Boolean {
@@ -55,12 +61,14 @@ data class Query(val text: String? = null,
         }
 
         override fun hashCode(): Int {
-            var result = id
+            var result = id.hashCode()
             result = 31 * result + type.hashCode()
             result = 31 * result + name.hashCode()
+            result = 31 * result + (productCount ?: 0)
+            result = 31 * result + state.hashCode()
+            result = 31 * result + lastUpdateTimeStamp.hashCode()
             return result
         }
-
 
     }
 

@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.views.product.filter.ChipsState
+import com.intermarche.moninter.domain.product.search.Query
 
 @Composable
 fun MonInterTheme(content: @Composable () -> Unit) {
@@ -95,12 +95,12 @@ fun TopAppBarBack(
 
 
 @Composable
-fun Chips(label: String, onClick: (Boolean) -> Unit, state: ChipsState) {
+fun Chips(label: String, onClick: (Boolean) -> Unit, state: Query.FilterState) {
     val color = colorResource(id =
     when(state) {
-        ChipsState.SELECTED -> R.color.red_itm
-        ChipsState.ENABLED -> R.color.black
-        ChipsState.DISABLED -> R.color.light_border
+        Query.FilterState.SELECTED -> R.color.red_itm
+        Query.FilterState.ENABLED -> R.color.black
+        Query.FilterState.DISABLED -> R.color.light_border
     })
 
     Surface(
@@ -108,9 +108,9 @@ fun Chips(label: String, onClick: (Boolean) -> Unit, state: ChipsState) {
         border = BorderStroke(1.dp, color),
         modifier = Modifier.clickable(
             onClick = {
-                onClick.invoke(state == ChipsState.ENABLED)
+                onClick.invoke(state == Query.FilterState.ENABLED)
             },
-            enabled = state != ChipsState.DISABLED)
+            enabled = state != Query.FilterState.DISABLED)
             .height(32.dp)
     ) {
         Text(

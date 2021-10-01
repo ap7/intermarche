@@ -54,6 +54,7 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
     }
 
     fun manageProductsList(prospectusProducts: ProspectusProducts?) {
+
         prospectusProducts?.let {
             onResult(it)
         } ?: onError(Throwable("no prospectus products for list"))
@@ -125,3 +126,5 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
 class ProspectusProductHeaderViewModel(universe: String?, count: Int, override val layout: Int = R.layout.prospectus_product_header, override val variable: Int = BR.model) : AutobindedViewModel {
     val title: String = universe?.let { "$universe ($count)" } ?: ""
 }
+
+

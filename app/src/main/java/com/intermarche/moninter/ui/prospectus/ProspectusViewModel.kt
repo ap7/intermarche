@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.prospectus
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsProperties.Selected
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -15,6 +16,10 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.product.ProductListResult
+import com.intermarche.moninter.core.product.ProspectusProductListResult
+import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.core.product.toResult
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -22,17 +27,14 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.store.prospectus.Prospectus
+import com.intermarche.moninter.domain.store.prospectus.*
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
-import com.intermarche.moninter.domain.store.prospectus.toProduct
-import com.intermarche.moninter.domain.store.prospectus.toProductDetails
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
@@ -40,13 +42,18 @@ import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 
@@ -59,7 +66,7 @@ class ProspectusViewModel(val title: String,
                           shoppingCart: ShoppingCart,
                           userSession: UserSession,
                           tagContext: TagContext,
-                          override val remoteParamsUseCase: RemoteParamsUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
+                          override val remoteParamsUseCase: RemoteParamsUseCase) : BaseParentFiltersViewModel<ProspectusProductListResult>(shoppingCart, userSession, tagContext, remoteParamsUseCase, modeFilter = com.intermarche.moninter.ui.shared.views.product.filter.Mode.PROSPECTUS), LifecycleObserver {
 
     /* *********************************************
      * Exposed pagination
@@ -98,6 +105,8 @@ class ProspectusViewModel(val title: String,
     val onProspectus: LiveData<Prospectus> = _onProspectus
     var prospectusProducts: List<ProspectusProduct> = emptyList()
     private val _onCartChanged: MutableLiveData<String> = MutableLiveData()
+    private val _onProspectusProductsListUpdate: MutableLiveData<FlutterProspectusProductUpdateData> = MutableLiveData()
+    val prospectusProductsListUpdate: LiveData<FlutterProspectusProductUpdateData> = _onProspectusProductsListUpdate
     val onCartChanged: LiveData<String> = _onCartChanged
     /* *********************************************
      * Listener
@@ -122,6 +131,7 @@ class ProspectusViewModel(val title: String,
     // LifeCycle
     //================================================
     private val disposables = CompositeDisposable()
+    private var prospectusRequest: Disposable? = null
 
     init {
         productsViewModel.filtersViewModel.listener = object : ProspectusProductFiltersViewModel.Listener {
@@ -145,11 +155,11 @@ class ProspectusViewModel(val title: String,
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               _onCartChanged.value = Gson().toJson(it)
-                           }, {
+                    _onCartChanged.value = Gson().toJson(it)
+                }, {
 
-                           })
-        disposables += userStoresManager.observeStoreStatus()
+                })
+        prospectusRequest = userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus ->
                     when (storeStatus) {
                         is StorePresent -> prospectusProviderUseCase.getProspectus(storeStatus.store.id, id)
@@ -170,10 +180,18 @@ class ProspectusViewModel(val title: String,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               showProspectus(it)
-                           }, {
-                               onError(it)
-                           })
+                    it.prospectusProducts?.toResult()?.let {
+                        allFilters = it.availableFilters
+                        productListSubject.onNext(State.Success(it))
+                    }
+                    showProspectus(it)
+                }, {
+                    productListSubject.onNext(State.Error(it))
+                })
+    }
+
+    fun getProspectus(brands: Set<String>, universes: Set<Int>) {
+
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
@@ -257,7 +275,7 @@ class ProspectusViewModel(val title: String,
     private fun onError(throwable: Throwable) {
         isLoading.set(false)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(false),
-                                           actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData, isPrimary = false))))
+                actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData, isPrimary = false))))
     }
 
     //================================================
@@ -335,13 +353,53 @@ class ProspectusViewModel(val title: String,
         }
     }
 
-    fun getProductDetailsByEan(ean: String): Single<Optional<ProductDetails>> {
-        return getProductDetailsInteractor.getProductById(ean)
-                .subscribeOn(ItmSchedulers.io())
-                .onErrorReturn {
-                    Timber.e(it)
-                    Optional(null)
+    val productListSubject = BehaviorSubject.create<State<ProspectusProductListResult>>()
+
+    override val productList: Observable<State<ProspectusProductListResult>> = productListSubject
+
+    override fun setSort(sort: Sort) {
+
+    }
+
+
+    override fun updateFilters() {
+        prospectusRequest?.dispose()
+        prospectusRequest = userStoresManager.observeStoreStatus()
+                .flatMapSingle { storeStatus ->
+                    val brands = allFilters?.filter { it.state == Query.FilterState.SELECTED && it.type == Query.Filter.Type.BRAND }?.map { it.name }?.toList()
+                            ?: emptyList()
+                    val universes = allFilters?.filter { it.state == Query.FilterState.SELECTED && it.type == Query.Filter.Type.UNIVERSE }?.map { it.id.toInt() }?.toList()
+                            ?: emptyList()
+                    when (storeStatus) {
+
+                        is StorePresent -> prospectusProviderUseCase.getProspectusProductsAndFilters(storeStatus.store.id, id, forceLoad = true, brands = brands, universes = universes)
+                        else -> throw StoreNotSelectedException()
+                    }
                 }
+                .map { products ->
+                    val result = products.toResult()
+                    allFilters?.map {
+                        it.state = if (it !in result.availableFilters) Query.FilterState.DISABLED else if (it.state == Query.FilterState.SELECTED) Query.FilterState.SELECTED else Query.FilterState.ENABLED
+                        it
+                    }
+                    result
+
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    productListSubject.onNext(State.Loading())
+                }
+                .subscribe({
+                    productListSubject.onNext(State.Success(it))
+                    _onProspectusProductsListUpdate.value = FlutterProspectusProductUpdateData(products = it.prospectusProducts, filterSelected = getSelectedFilters().map { it.name })
+                }, {
+                    productListSubject.onNext(State.Error(it))
+                })
+    }
+
+    override fun retry() {
+
     }
 }
 
@@ -372,15 +430,15 @@ class ProspectusViewModelFactory(private val prospectusProviderUseCase: Prospect
                                  private val tagContext: TagContext,
                                  private val remoteParamsUseCase: RemoteParamsUseCase) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
-                                                                                 title = prospectusTitle,
-                                                                                 prospectusProviderUseCase = prospectusProviderUseCase,
-                                                                                 userStoresManager = userStoresManager,
-                                                                                 getProductDetailsInteractor = getProductDetailsInteractor,
-                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager),
-                                                                                 shoppingCart = shoppingCart,
-                                                                                 userSession = userSession,
-                                                                                 tagContext = tagContext,
-                                                                                 remoteParamsUseCase = remoteParamsUseCase)
+            title = prospectusTitle,
+            prospectusProviderUseCase = prospectusProviderUseCase,
+            userStoresManager = userStoresManager,
+            getProductDetailsInteractor = getProductDetailsInteractor,
+            productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager),
+            shoppingCart = shoppingCart,
+            userSession = userSession,
+            tagContext = tagContext,
+            remoteParamsUseCase = remoteParamsUseCase)
 }
 
 

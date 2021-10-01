@@ -1,7 +1,5 @@
 package com.intermarche.moninter.domain.store.prospectus
 
-import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 
 class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepository) {
@@ -18,3 +16,5 @@ class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepo
         return prospectusRepository.getProspectusProductsAndFilters(prospectusId, forceLoad, query, universes, brands, storeId = storeId)
     }
 }
+
+

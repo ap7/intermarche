@@ -22,8 +22,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
@@ -35,7 +35,7 @@ import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.*
 
-open class BaseViewModelProductList(productListRepository: BaseProductListRepository,
+open class BaseViewModelProductList<T>(productListRepository: BaseProductListRepository,
                                     override val shoppingCart: ShoppingCart,
                                     private val locale: Locale,
                                     private val resources: AndroidResources,
@@ -44,8 +44,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                     tagContext: TagContext,
                                     private val storesManager: UserStoresManager,
                                     val adsFactory: AdsFactory?,
-                                    val modeFilter: Mode,
-                                    override val remoteParamsUseCase: RemoteParamsUseCase? = null) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase) {
+                                    modeFilter: Mode,
+                                    override val remoteParamsUseCase: RemoteParamsUseCase? = null) : BaseParentFiltersViewModel<ProductListResult>(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase, modeFilter = modeFilter) {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
@@ -53,17 +53,13 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     private val withSearchCache = ObservableBoolean(true)
 
-    var selectedFilters = mutableSetOf<Query.Filter>()
-
-    var allFilters: List<Query.Filter>? = null
-
-    val filtersFabState = MutableLiveData<Pair<Int, Boolean>>(0 to true)
+    val filtersFabState = MutableLiveData(0 to true)
 
     val totalProductsCount = MutableLiveData<Int>()
 
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
-    val productList: Observable<State<ProductListResult>> = productListSubject
+    override val productList: Observable<State<ProductListResult>> = productListSubject
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
 
@@ -93,17 +89,20 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                         .combineWithShoppingCart(shoppingCart, locale, resources)
                                         .map { products ->
                                             allFilters = if (allFilters == null) {
-                                                productList.filters
+                                                productList.filters.map {
+                                                    it.copy(state = Query.FilterState.ENABLED)
+                                                }
                                             } else {
+
                                                 allFilters?.map { filter ->
                                                     val productCount = productList.filters
                                                         .firstOrNull { filter == it }?.productCount ?: 0
-
-                                                        filter.copy(productCount = productCount)
+                                                        val isEnabled = filter in productList.filters
+                                                        filter.copy(productCount = productCount,state = if (!isEnabled) Query.FilterState.DISABLED else if (filter.state==Query.FilterState.SELECTED) Query.FilterState.SELECTED else Query.FilterState.ENABLED )
                                                     }
                                             }
                                             // Clear selected filters which becomes unavailables with the current selection.
-                                            selectedFilters = productList.filters.filter { it in selectedFilters }.toMutableSet()
+                                            val selectedFilters = productList.filters.filter { it in allFilters?.filter { filter -> filter.state==Query.FilterState.SELECTED }?: emptyList() }.toMutableSet()
                                             val selectedFiltersCount = if (productList.filters.isEmpty()) -1
                                                 else selectedFilters.size
                                             filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
@@ -175,7 +174,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
 
-    fun setSort(sort: Sort) {
+    override fun setSort(sort: Sort) {
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
         currentQueryParams.sort = sort
@@ -185,35 +184,21 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
     fun setFilters(filters: List<UiFilterGroup>): Unit {
-        selectedFilters = filters.toSelectedFilters().toMutableSet()
         updateFilters()
     }
 
-    fun updateFilters() {
+    override fun updateFilters() {
         withSearchCache.set(false)
 
         val currentQueryParams = queryParams.value
         currentQueryParams.page = 1
-        currentQueryParams.filters = selectedFilters.toList()
+        currentQueryParams.filters = getSelectedFilters()
 
         queryParams.accept(currentQueryParams)
     }
 
-    fun toggleFilter(filter: Query.Filter, selected: Boolean) {
-        if (selected) {
-            selectedFilters.add(filter)
-        } else {
-            selectedFilters.remove(filter)
-        }
-        updateFilters()
-    }
 
-    fun clearFilters() {
-        selectedFilters.clear()
-        updateFilters()
-    }
-
-    fun retry(): Unit = retry.accept(Unit)
+    override fun retry(): Unit = retry.accept(Unit)
 
     fun nextPage() {
         val currentQueryParams = queryParams.value
@@ -222,8 +207,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
     fun removeFilter(filter: Query.Filter) {
-        selectedFilters.remove(filter)
-        updateFilters()
+        toggleFilter(filter,false)
     }
 
     fun onFiltersFabExpanded(expanded: Boolean) {

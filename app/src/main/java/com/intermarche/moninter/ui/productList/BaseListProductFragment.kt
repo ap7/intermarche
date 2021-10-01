@@ -259,7 +259,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     fun applyFilters(filters: List<UiFilterGroup>) {
         sendScreenTag()
         productListViewManager.onLoading()
-        viewModel.setFilters(filters)
+        viewModel.setFilters(filters = filters)
     }
 
     /* ***************** */

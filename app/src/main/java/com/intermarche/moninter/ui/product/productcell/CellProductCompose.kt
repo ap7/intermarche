@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.compose
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
@@ -12,27 +14,59 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.*
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
-import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.composable.LoadImage
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.*
+import kotlin.collections.ArrayList
+
+@Preview
+@Composable
+fun PreviewLists() {
+    ListCellProducts(listProducts = listPreviewCells, isUserConnected = true, listener = listenerCell)
+}
+
+@Composable
+fun ListCellProducts(
+        listProducts: List<CellProductModel>,
+        isUserConnected: Boolean,
+        listener: (CellProductActions, CellProductModel) -> Unit
+) {
+    LazyColumn {
+        items(listProducts) { product ->
+            CellProduct(
+                    cellModel = product,
+                    isUserConnected = isUserConnected,
+                    listener = listener,
+                    cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY
+            )
+            Divider(color = colorResource(id = R.color.light_grey))
+        }
+    }
+}
 
 @Composable
 fun CellProduct(
@@ -45,12 +79,12 @@ fun CellProduct(
 ) {
     Row(
         modifier = Modifier
-            .background(Color.White)
-            .fillMaxWidth()
-            .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
+                .background(Color.White)
+                .fillMaxWidth()
+                .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
     ) {
         ConstraintLayout(modifier = Modifier.fillMaxWidth()) {
-            val (cart, image, textContent, catRef) = createRefs()
+            val (image, textContent, catRef) = createRefs()
 
             // PRODUCT IMAGE
             CreateImageProduct(this, cellModel, image)
@@ -81,24 +115,24 @@ fun CellProduct(
             // PRODUCT LABEL BRAND CONDITIONING ORIGIN
             // FURTHER CALLS PICTOS AND BENEFITS
             val textModifier = Modifier
-                .padding(bottom = DP_4)
-                .constrainAs(textContent) {
-                    top.linkTo(parent.top, margin = DP_8)
-                    end.linkTo(cart.start, margin = DP_4)
-                    start.linkTo(image.end, margin = DP_4)
-                    width = Dimension.fillToConstraints
-                }
+                    .padding(bottom = DP_4)
+                    .constrainAs(textContent) {
+                        top.linkTo(parent.top, margin = DP_8)
+                        end.linkTo(parent.end, margin = 48.dp)
+                        start.linkTo(image.end, margin = DP_4)
+                        width = Dimension.fillToConstraints
+                    }
             CreateBasicProductInfos(cellModel, textModifier, showPromos)
 
             // Barrier used to detect the lowest view available, to anchor the cart on it
             val bottomBarrier = createBottomBarrier(textContent, image, catRef)
 
             val boxModifier = Modifier
-                .constrainAs(createRef()) {
-                    top.linkTo(parent.top, margin = DP_8)
-                    end.linkTo(parent.end, margin = DP_8)
-                }
-                .fillMaxWidth()
+                    .constrainAs(createRef()) {
+                        top.linkTo(parent.top, margin = DP_8)
+                        end.linkTo(parent.end, margin = DP_8)
+                    }
+                    .fillMaxWidth()
 
             // OVERFLOW WITH SHOPPING LIST AND ITEM DELETION
             CreateOverflowContent(
@@ -110,16 +144,11 @@ fun CellProduct(
             )
 
             // CART MANAGER
-            CreateCartContent(this, cellModel, cart, bottomBarrier, listener, cartRendering)
-
-            // QUANTITY ORDERED
-            if (shouldDisplayHistory(cartRendering)) {
-                CreateQuantityOrderedContent(this, cellModel.quantityLabel, cart)
-            }
+            CreateCartContent(this, cellModel, bottomBarrier, listener, cartRendering)
 
             // BASE PRICE, ACTUAL PRICE, UNIT PRICE
             if (cartRendering != CellProductCartRendering.ALTERNATIVES_HISTORY) {
-                CreatePriceContent(this, cellModel, cart, bottomBarrier)
+                CreatePriceContent(this, cellModel, bottomBarrier)
             }
         }
     }
@@ -165,7 +194,8 @@ fun CreateImageProduct(
         LoadImage(
             modifier = modifierPicture,
             url = cellModel.product.imageUrl,
-            R.drawable.bg_product_placeholder
+            placeholderRes = R.drawable.bg_product_placeholder,
+                errorRes = R.drawable.ic_product_error
         )
 
         if (!cellModel.product.isAvailable) {
@@ -325,9 +355,10 @@ fun CreateBasicProductInfos(
         Spacer(modifier = Modifier.height(DP_8))
 
         if (showPromos) {
-            // PRODUCT BENEFITS
-            CreateBenefits(cellModel.benefit)
+           // PRODUCT BENEFITS
+            CreateBenefits(cellModel)
         }
+
     }
 }
 
@@ -340,7 +371,6 @@ fun CreatePictos(cellModel: CellProductModel) {
         LoadImage(
             modifier = modifierPicto,
             url = it,
-            R.drawable.ic_qualification_placeholder,
             grayScale = !cellModel.product.isAvailable
         )
     } ?: run {
@@ -349,31 +379,107 @@ fun CreatePictos(cellModel: CellProductModel) {
 }
 
 @Composable
-fun CreateBenefits(benefit: UiBenefit?) {
-    ConstraintLayout {
-        benefit?.let { benefit ->
-            Card(backgroundColor = Color(benefit.backgroundTint), elevation = 0.dp) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    modifier = Modifier
+fun CreateBenefits(cellModel: CellProductModel) {
+    cellModel.benefit?.let { benefit ->
+        Card(backgroundColor = Color(benefit.backgroundTint), elevation = 0.dp) {
+            CreateBenefitText(cellProductModel = cellModel)
+        }
+    }
+}
+
+@Composable
+fun CreateBenefitText(cellProductModel: CellProductModel) {
+    val unsafeBenefit = cellProductModel.product.benefit
+    unsafeBenefit?.let { benefit ->
+        Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
                         .width(96.dp)
                         .height(40.dp)
                         .padding(horizontal = 4.dp)
-                ) {
-                    Text(
-                        text = benefit.leftText.toString().uppercase(),
-                        textAlign = TextAlign.Center,
-                        color = Color.White,
-                        fontFamily = boldIntermarche,
+        ) {
+            when (benefit) {
+                is ImmediateReduction -> {
+                    AutoSizeText(
+                            text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
+                            color = Color.White, fontFamily = boldIntermarche,
+                            modifier = Modifier.weight(3f)
                     )
-                    Text(
-                        text = benefit.rightText.toString().uppercase(),
-                        color = Color.White,
-                        textAlign = TextAlign.Center,
-                        fontSize = 9.sp,
-                        fontFamily = boldIntermarche,
+                    AutoSizeText(
+                            text = stringResource(id = R.string.benefit_immediate_reduction_text),
+                            color = Color.White, fontFamily = boldIntermarche,
+                            modifier = Modifier.weight(3f)
                     )
+                }
+                is LoyaltyCardBenefit -> {
+                    AutoSizeText(
+                            text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
+                            color = Color.White, fontFamily = boldIntermarche,
+                            modifier = Modifier.weight(3f)
+                    )
+                    AutoSizeText(
+                            text = "en avantage\ncarte".uppercase(),
+                            color = Color.White, fontFamily = boldIntermarche,
+                            modifier = Modifier.weight(4f)
+                    )
+                }
+                is BundleDiscount -> {
+                    val bundleTextColor = colorResource(id = R.color.benefit_bundle_discount_highlight_text)
+                    val textamount = buildAnnotatedString {
+                        withStyle(style = SpanStyle(color = Color.White)) {
+                            append("SUR LE\n")
+                        }
+                        withStyle(style = SpanStyle(color = bundleTextColor)) {
+                            append("${benefit.bundleSize}ÈME")
+                        }
+                    }
+
+                    when (benefit.type) {
+                        BundleDiscount.Type.AMOUNT -> {
+                            AutoSizeText(
+                                    text = PriceFormatter.format(Locale.getDefault(), currency, benefit.value ?: benefit.amount, round = true),
+                                    color = Color.White, fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                            AutoSizeText(
+                                    text = textamount,
+                                    fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                        }
+                        BundleDiscount.Type.PERCENTAGE -> {
+                            AutoSizeText(
+                                    text = "-${benefit.value ?: benefit.amount}%",
+                                    color = Color.White, fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                            AutoSizeText(
+                                    text = textamount,
+                                    fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                        }
+                        BundleDiscount.Type.UNIT -> {
+                            val leftText = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White)) {
+                                    append("${benefit.paidUnits}+")
+                                }
+                                withStyle(style = SpanStyle(color = bundleTextColor)) {
+                                    append(benefit.freeUnits.toString())
+                                }
+                            }
+                            AutoSizeText(
+                                    text = leftText,
+                                    fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                            AutoSizeText(
+                                    text = LocalContext.current.resources.getQuantityString(R.plurals.benefit_bundle_discount_unit_text, benefit.freeUnits),
+                                    color = Color.White, fontFamily = boldIntermarche,
+                                    modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -381,10 +487,15 @@ fun CreateBenefits(benefit: UiBenefit?) {
 }
 
 @Composable
+private fun FormatBenefitLefText(type: BenefitType, value: Double): String = when (type) {
+    BenefitType.PERCENTAGE -> stringResource(id = R.string.benefit_percentage_format, "${value.toInt()}")
+    BenefitType.AMOUNT -> PriceFormatter.format(Locale.getDefault(), currency, value, round = true)
+}
+
+@Composable
 fun CreateCartContent(
     constraintLayoutScope: ConstraintLayoutScope,
     cellModel: CellProductModel,
-    cart: ConstrainedLayoutReference,
     barrier: ConstraintLayoutBaseScope.HorizontalAnchor,
     listener: (CellProductActions, CellProductModel) -> Unit,
     cartRendering: CellProductCartRendering
@@ -392,122 +503,108 @@ fun CreateCartContent(
     val redItmCart = colorResource(id = R.color.intermarche_basket_red)
 
     constraintLayoutScope.apply {
-        val modifierCart = Modifier
-            .size(44.dp)
-            .clip(RoundedCornerShape(6.dp))
-            .constrainAs(cart) {
-                bottom.linkTo(barrier, margin = DP_4)
-                end.linkTo(parent.end, margin = DP_4)
-            }
 
-        when (cartRendering) {
-            CellProductCartRendering.CART -> {
-                val alphaCart = if (cellModel.product.isAvailable) 1.0f else 0.0f
-                if (cellModel.quantity > 0) {
-                    // Quantity picker case
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = CenterVertically,
-                        modifier = modifierCart
-                                .alpha(alphaCart)
-                                .background(Color.White)
-                                .clickable { listener.invoke(CellProductActions.ADD_CART_QUANTITY, cellModel) }
-                                .border(
-                                        2.dp,
-                                        color = redItmCart,
-                                        RoundedCornerShape(6.dp)
-                                )
-                    ) {
-                        Text(
-                            text = cellModel.quantityLabel,
-                            color = redItmCart,
-                            fontSize = 14.sp,
-                            textAlign = TextAlign.End,
-                            fontFamily = RegularOpen
-                        )
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_up_down),
-                            contentDescription = "",
-                            modifier = Modifier
-                                    .width(10.dp)
-                                    .height(25.dp)
-                        )
-                    }
-                } else {
-                    // Regular add to cart
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = CenterVertically,
-                        modifier = modifierCart
-                                .alpha(alphaCart)
-                                .clickable { listener.invoke(CellProductActions.ADD_CART, cellModel) }
-                                .background(redItmCart)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_cart_add),
-                            contentDescription = "",
-                            modifier = Modifier
-                                    .size(25.dp))
-                    }
-                }
-            }
-            CellProductCartRendering.ALTERNATIVES_HISTORY,
-            CellProductCartRendering.ALTERNATIVES -> {
-                Row(
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = CenterVertically,
-                    modifier = modifierCart
-                        .alpha(if (cellModel.product.hasAlternatives == true) 1.0f else 0.0f)
-                        .background(redItmCart)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_alternatives),
-                        contentDescription = "",
-                        modifier = Modifier
-                            .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }
-                            .size(25.dp))
-                }
-
-            }
-            else -> {
-                Row(
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = CenterVertically,
-                    modifier = modifierCart
-                        .alpha(0.0f)
-                ) { }
-            }
-        }
-    }
-}
-
-@Composable
-fun CreateQuantityOrderedContent(
-    constraintLayoutScope: ConstraintLayoutScope,
-    quantity: String,
-    cart: ConstrainedLayoutReference
-) {
-    constraintLayoutScope.apply {
-        Column(
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
+        Row(
+                modifier = Modifier
                 .constrainAs(createRef()) {
-                    end.linkTo(cart.start, margin = 8.dp)
-                    bottom.linkTo(cart.bottom)
-                    top.linkTo(cart.top)
-                }
-                .size(44.dp)
-                .border(1.dp, color = Color.Black, RoundedCornerShape(6.dp))
-                .padding(2.dp)) {
-            Text(
-                text = quantity,
-                textAlign = TextAlign.Center,
-                fontFamily = RegularIntermarche,
-                fontSize = 14.sp,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+                    bottom.linkTo(barrier, margin = DP_4)
+                    end.linkTo(parent.end, margin = DP_4)
+                },
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val modifierCart = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(6.dp))
 
+            // QUANTITY ORDERED
+            if (shouldDisplayHistory(cartRendering)) {
+                Column(
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                                .size(44.dp)
+                                .border(1.dp, color = Color.Black, RoundedCornerShape(6.dp))) {
+                    Text(
+                            text = cellModel.quantityLabel,
+                            textAlign = TextAlign.Center,
+                            fontFamily = boldIntermarche,
+                            fontSize = 14.sp,
+                            modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+
+            when (cartRendering) {
+                CellProductCartRendering.CART -> {
+                    if (cellModel.product.isAvailable) {
+                        if (cellModel.quantity > 0) {
+                            // Quantity picker case
+                            Row(
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                    verticalAlignment = CenterVertically,
+                                    modifier = modifierCart
+                                            .background(Color.White)
+                                            .clickable { listener.invoke(CellProductActions.ADD_CART_QUANTITY, cellModel) }
+                                            .border(
+                                                    2.dp,
+                                                    color = redItmCart,
+                                                    RoundedCornerShape(6.dp)
+                                            )
+                            ) {
+                                Text(
+                                        text = cellModel.quantityLabel,
+                                        color = redItmCart,
+                                        fontSize = 14.sp,
+                                        textAlign = TextAlign.End,
+                                        fontFamily = RegularOpen
+                                )
+                                Image(
+                                        painter = painterResource(id = R.drawable.ic_up_down),
+                                        contentDescription = "",
+                                        modifier = Modifier
+                                                .width(10.dp)
+                                                .height(25.dp)
+                                )
+                            }
+                        } else {
+                            // Regular add to cart
+                            Row(
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                    verticalAlignment = CenterVertically,
+                                    modifier = modifierCart
+                                            .clickable { listener.invoke(CellProductActions.ADD_CART, cellModel) }
+                                            .background(redItmCart)
+                            ) {
+                                Image(
+                                        painter = painterResource(id = R.drawable.ic_cart_add),
+                                        contentDescription = "",
+                                        modifier = Modifier
+                                                .size(25.dp))
+                            }
+                        }
+                    }
+                }
+                CellProductCartRendering.ALTERNATIVES_HISTORY,
+                CellProductCartRendering.ALTERNATIVES -> {
+                    if (cellModel.product.hasAlternatives == true) {
+                        Row(
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = CenterVertically,
+                                modifier = modifierCart
+                                        .alpha(if (cellModel.product.hasAlternatives == true) 1.0f else 0.0f)
+                                        .background(redItmCart)
+                        ) {
+                            Image(
+                                    painter = painterResource(id = R.drawable.ic_alternatives),
+                                    contentDescription = "",
+                                    modifier = Modifier
+                                            .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }
+                                            .size(25.dp))
+                        }
+                    }
+                }
+                else -> {
+                }
+            }
+        }
     }
 }
 
@@ -515,7 +612,6 @@ fun CreateQuantityOrderedContent(
 fun CreatePriceContent(
     constraintLayoutScope: ConstraintLayoutScope,
     cellModel: CellProductModel,
-    cart: ConstrainedLayoutReference,
     barrier: ConstraintLayoutBaseScope.HorizontalAnchor
 ) {
     val redItmCart = colorResource(id = R.color.intermarche_basket_red)
@@ -526,7 +622,7 @@ fun CreatePriceContent(
                 modifier = Modifier
                     .constrainAs(createRef()) {
                         bottom.linkTo(barrier, margin = DP_4)
-                        end.linkTo(cart.start, margin = DP_8)
+                        end.linkTo(parent.end, margin = 54.dp)
                     },
                 horizontalAlignment = Alignment.End
             ) {
@@ -552,11 +648,12 @@ fun CreatePriceContent(
                     }
                 }
                 if (cellModel.product.isAvailable) {
+                    val colorPrice = if (cellModel.product.hasBenefit) redItmCart else Color.Black
                     Text(
                         text = cellModel.price.toString(),
                         fontSize = 18.sp,
-                        color = redItmCart,
-                        fontFamily = RegularIntermarche
+                        color = colorPrice,
+                        fontFamily = boldIntermarche
                     )
                 }
                 if (cellModel.pricePerUnit != null && cellModel.product.isAvailable) {

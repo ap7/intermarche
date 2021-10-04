@@ -26,7 +26,7 @@ val previewProduct1 = Product(
         priceUnitLabel = "€/Kilo",
         isCumbersome = false,
         privateData = "private data",
-        benefits = emptyList(),
+        benefits = arrayListOf(),
         universeId = 12,
         pictograms = arrayListOf(
                 Product.Pictogram(
@@ -269,6 +269,24 @@ val previewCell4 = CellProductModel(
         null
 )
 
-val listPreviewCells = arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4)
+val previewCell5 = CellProductModel(
+        previewProduct1,
+        1,
+        "1",
+        "Description",
+        "12$",
+        null,
+        null,
+      null,
+        null,
+        null,
+        arrayListOf(),
+        "",
+        null,
+        null,
+        null
+)
+
+val listPreviewCells = arrayListOf(previewCell1, previewCell2, previewCell3, previewCell4, previewCell5)
 
 val listenerCell: (actions: CellProductActions, cellProductModel: CellProductModel?) -> Unit = { action, cell -> }

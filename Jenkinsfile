@@ -36,14 +36,8 @@ pipeline {
             steps {
                 script {
                     setupGit()
+                    flutterTask()
 
-                    String latestReleaseBranch = getLatestReleaseBranch()
-
-                    JOB_TYPE = getJobType(latestReleaseBranch)
-
-                    if (JOB_TYPE != JobTypes.DEBUG) {
-                        flutterTask(JOB_TYPE, latestReleaseBranch)
-                    }
                 }
             }
         }
@@ -188,7 +182,7 @@ def setupGit() {
                      usernameVariable: 'GITLAB_USERNAME',
                      passwordVariable: 'GITLAB_PASSWORD'
              ]]) {
-        sh """git remote set-url origin https://$GITLAB_USERNAME:$GITLAB_PASSWORD@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
+        sh """git remote set-url origin git@gitlab-ecommerce.intermarche.com:red/mobile/app-android-moninter.git/"""
     }
 
     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
@@ -245,17 +239,13 @@ def getJobType(latestReleaseBranch) {
     return jobType
 }
 
-def flutterTask(jobType, latestReleaseBranch) {
-    String flutterBranch = "develop"
-    if (jobType == JobTypes.RC || jobType == JobTypes.CT) {
-        flutterBranch = latestReleaseBranch
-    }
+def flutterTask() {
     sh"""git submodule update --remote"""
     dir("flutter") {
         git(
-                url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
+                url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
                 credentialsId: 'gitlab-red-auth',
-                branch: flutterBranch
+                branch: scm.branches[0].name
         )
 
         sh """flutter doctor"""

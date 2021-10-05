@@ -458,8 +458,11 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideScanHistoryRepository(scanHistoryDao: ScanHistoryDao): ScanHistoryRepository {
-        return ScanHistoryRepositoryImp(scanHistoryDao)
+    fun provideScanHistoryRepository(
+            scanHistoryDao: ScanHistoryDao,
+            productSearchApi: ProductSearchApi,
+            scoreLevelsRepository: ScoreLevelsRepository): ScanHistoryRepository {
+        return ScanHistoryRepositoryImp(scanHistoryDao, productSearchApi, scoreLevelsRepository)
     }
 
     @Provides

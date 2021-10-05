@@ -49,7 +49,7 @@ class ScanHistoryViewModel(
 
     fun getAllProductDetailsFromLastScanned() {
         scanHistoryUseCase
-            .getScannedProducts()?.apply {
+            .getScannedProductsDetails()?.apply {
                 compositeDisposable += this.subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                         .doFinally {
@@ -57,7 +57,7 @@ class ScanHistoryViewModel(
                         }
                         .subscribe({ listProducts ->
                         listProductDetails = arrayListOf()
-                        listProductDetails?.addAll(listProducts.filterNotNull())
+                        listProductDetails?.addAll(listProducts)
                         updateCellList()
                     }, {
                         Timber.d("Error while fetching scanned products")

@@ -4,6 +4,8 @@ import com.intermarche.moninter.data.network.product.AdditiveDetailResponseJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
 import com.intermarche.moninter.data.network.product.recommendation.RecommendationRequestJson
+import com.intermarche.moninter.data.network.product.scan.ScanHistoryRequestJson
+import com.intermarche.moninter.data.network.product.scan.ScanHistoryResponseJson
 import com.intermarche.moninter.data.network.product.shops.ShopGaleriesJson
 import com.intermarche.moninter.data.network.product.shops.ShopGalleryJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
@@ -73,6 +75,9 @@ interface ProductSearchApi {
 
     @POST("produits/v3/stores/{storeId}/products/recommendations")
     fun getRecommendation(@Path("storeId") storeId: String, @Body body: RecommendationRequestJson): Single<List<ProductJson>>
+
+    @POST("produits/v3/stores/{storeId}/products/byEans")
+    fun getProductsByEan(@Path("storeId") storeId: String, @Body body: ScanHistoryRequestJson): Single<ScanHistoryResponseJson>
 
 
 }

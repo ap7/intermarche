@@ -7,17 +7,25 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.activity.viewModels
+import androidx.databinding.library.baseAdapters.BR
+import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.AlternativesProductActivityBinding
+import com.intermarche.moninter.databinding.ScanBarcodeActivityBinding
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -25,19 +33,24 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
+import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.ui.shared.logic.SearchType
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 
-class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInteractionListener {
+class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_barcode_activity), OnDialogInteractionListener {
+
+    @Inject lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
+    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }
+    val bindings by bind<ScanBarcodeActivityBinding>(R.id.scan_product_layout)
+
     val disposables: CompositeDisposable = CompositeDisposable()
     var lastEanScanned = ""
     var allowScanning = true
@@ -62,6 +75,16 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
         initToolbar()
         displayUpAsBack(true)
         showTitle(true)
+        this.lifecycle.addObserver(shoppingCartToolbarViewModel)
+        bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
+        if (FeatureFlippingConfig.isHistoriqueDeScanEnabled()) {
+            bindings.historyScan.show()
+            bindings.historyScan.setOnClickListener {
+                goTo(ScanHistoryActivity.createIntent(this))
+            }
+        } else {
+            bindings.historyScan.go()
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -216,14 +239,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        val inflater: MenuInflater = menuInflater
-        if (FeatureFlippingConfig.isHistoriqueDeScanEnabled()) {
-            inflater.inflate(R.menu.scan_menu, menu)
-        }
-        return true
-    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {
@@ -236,8 +251,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
                     super.onBackPressed()
                 }
             }
-        } else if (item.itemId == R.id.scan_history) {
-            goTo(ScanHistoryActivity.createIntent(this))
         }
         return true
     }

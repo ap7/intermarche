@@ -44,7 +44,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import javax.inject.Inject
 
-abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_association_barcode_activity) {
+abstract class BaseBarCodeScannerActivity(private val layoutID: Int = R.layout.loyalty_association_barcode_activity) : BaseActivity(layoutId = layoutID) {
     companion object {
         const val EXTRA_BARCODE = "EXTRA_BARCODE"
         private const val CAMERA_PERMISSION_REQUEST_CODE = 1

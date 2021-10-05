@@ -187,6 +187,7 @@ class ProspectusViewModel(val title: String,
                     showProspectus(it)
                 }, {
                     productListSubject.onNext(State.Error(it))
+                    onError(it)
                 })
     }
 
@@ -395,6 +396,7 @@ class ProspectusViewModel(val title: String,
                     _onProspectusProductsListUpdate.value = FlutterProspectusProductUpdateData(products = it.prospectusProducts, filterSelected = getSelectedFilters().map { it.name })
                 }, {
                     productListSubject.onNext(State.Error(it))
+                    onError(it)
                 })
     }
 

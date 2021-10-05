@@ -13,12 +13,12 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterDat
 
 class ProductSearchExtensionsKtTest {
 
-    val b1 = Query.Filter(1, BRAND, "b1", 10)
-    val b2 = Query.Filter(2, BRAND, "b2", 11)
-    val b3 = Query.Filter(3, BRAND, "b3", 12)
-    val c1 = Query.Filter(4, CATEGORY, "c1", 13)
-    val c2 = Query.Filter(5, CATEGORY, "c2", 14)
-    val c3 = Query.Filter(6, CATEGORY, "c3", 15)
+    val b1 = Query.Filter("1", BRAND, "b1", 10)
+    val b2 = Query.Filter("2", BRAND, "b2", 11)
+    val b3 = Query.Filter("3", BRAND, "b3", 12)
+    val c1 = Query.Filter("4", CATEGORY, "c1", 13)
+    val c2 = Query.Filter("5", CATEGORY, "c2", 14)
+    val c3 = Query.Filter("6", CATEGORY, "c3", 15)
 
     private val filterData = FilterData()
 

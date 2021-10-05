@@ -22,6 +22,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

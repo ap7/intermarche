@@ -24,7 +24,7 @@ class Data {
     }
 
     class Domain(productData: productData) {
-        val filter = Query.Filter(3, Query.Filter.Type.BRAND, "name", 2)
+        val filter = Query.Filter("3", Query.Filter.Type.BRAND, "name", 2)
         val productList = ProductList(1,
                                       3,
                                       4,

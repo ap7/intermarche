@@ -183,7 +183,7 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
         queryParams.accept(currentQueryParams)
     }
 
-    fun setFilters(filters: List<UiFilterGroup>): Unit {
+    fun setFilters(filters: List<UiFilterGroup>? = null): Unit {
         updateFilters()
     }
 

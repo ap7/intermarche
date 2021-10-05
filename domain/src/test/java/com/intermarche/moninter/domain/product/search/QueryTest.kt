@@ -26,7 +26,7 @@ class QueryTest {
         val filters = filtersData.all
         assertThat(filters.size).isEqualTo(8)
         //when
-        val exoticFilter = Query.Filter(9999, Query.Filter.Type.PROMO, "nom9999", 9999)
+        val exoticFilter = Query.Filter("9999", Query.Filter.Type.PROMO, "nom9999", 9999)
         val newFilters = filters.removeFilter(exoticFilter)
         //then
         assertThat(newFilters.size).isEqualTo(8)

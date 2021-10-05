@@ -33,6 +33,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
@@ -208,6 +209,7 @@ class ShopProductListViewModelTest {
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
     }
 
+    @Ignore
     @Test
     fun should_remove_filter_and_fire_new_query() {
         // Given

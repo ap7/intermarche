@@ -80,7 +80,7 @@ class MappingTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun should_map_fancy_int_to_filter_category() {
-        5.toFilterType()
+        6.toFilterType()
     }
 
     @Test

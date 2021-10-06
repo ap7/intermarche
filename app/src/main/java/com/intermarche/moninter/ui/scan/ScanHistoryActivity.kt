@@ -64,7 +64,7 @@ class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_histor
             setNegativeButton(getString(R.string.cancel)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
-            setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
+            setPositiveButton(getString(R.string.delete_notification)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
                 viewModel.deleteAllEans()
             }

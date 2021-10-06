@@ -2054,8 +2054,8 @@
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history">Historique</string>
 	<string name="scan_history_delete">Supprimer de mon historique</string>
-	<string name="scan_history_delete_confirm">Voulez vous supprimer l\'intégralité de vos produits scannés</string>
-	<string name="scan_history_empty">Vider l\'historique</string>
+	<string name="scan_history_delete_confirm">Voulez-vous vraiment supprimer l\'historique ?</string>
+	<string name="scan_history_empty">Supprimer l\'historique</string>
 	<string name="scan_history_nb_products">%1$s produits</string>
 	<string name="scan_history_no_products">Aucun produit disponible</string>
 	<string name="scan_history_add_list">Ajouter à une liste de courses</string>

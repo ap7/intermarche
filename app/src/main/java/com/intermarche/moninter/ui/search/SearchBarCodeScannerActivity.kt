@@ -239,6 +239,12 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
     }
 
+    fun onErrorSheetDismissed() {
+        if (!allowScanning) {
+            onErrorRetry()
+        }
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             if (isTaskRoot) {

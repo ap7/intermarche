@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -61,9 +60,6 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.scan_no_result_view, container, false)
         binding.model = viewModel
-        (dialog as? BottomSheetDialog)?.behavior?.apply {
-            isHideable = false
-        }
         return binding.root
     }
 
@@ -71,6 +67,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
         super.onDismiss(dialog)
         (activity as? SearchBarCodeScannerActivity)?.apply {
             updateCornersColor(CornerStatus.RED)
+            onErrorSheetDismissed()
         }
     }
 }

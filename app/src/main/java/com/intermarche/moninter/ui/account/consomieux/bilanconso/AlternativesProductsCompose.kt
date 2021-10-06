@@ -86,7 +86,7 @@ private fun HeaderAlternatives() {
                 .background(color = colorResource(id = R.color.light_grey))
     ) {
         Text(
-            text = stringResource(id = R.string.alternatives_product_subtitle).uppercase(),
+            text = stringResource(id = R.string.alternatives_product_subtitle),
             fontSize = 11.sp,
             fontFamily = boldOpen,
             modifier = Modifier.padding(6.dp)

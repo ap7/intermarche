@@ -589,6 +589,7 @@ fun CreateCartContent(
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = CenterVertically,
                                 modifier = modifierCart
+                                        .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }
                                         .alpha(if (cellModel.product.hasAlternatives == true) 1.0f else 0.0f)
                                         .background(redItmCart)
                         ) {
@@ -596,7 +597,6 @@ fun CreateCartContent(
                                     painter = painterResource(id = R.drawable.ic_alternatives),
                                     contentDescription = "",
                                     modifier = Modifier
-                                            .clickable { listener.invoke(CellProductActions.ALTERNATIVES, cellModel) }
                                             .size(25.dp))
                         }
                     }

@@ -662,7 +662,6 @@
     <string name="payment_type_online">Paiement en ligne</string>
     <string name="payment_type_pickup">Paiement à la réception</string>
     <string name="payment_type_delivery">Paiement à la livraison</string>
-    <string name="payment_validation_error_msg">Merci de choisir votre carte de paiement avant de confirmer votre commande.</string>
     <string name="payment_validation_error_ok">@string/ok</string>
     <string name="payment_validation_error_title">Cette fonctionnalité en cours de création. Patience\u00a0;)</string>
     <string name="payment_billing_address">Votre adresse de facturation</string>

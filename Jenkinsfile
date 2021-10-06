@@ -36,7 +36,12 @@ pipeline {
             steps {
                 script {
                     setupGit()
-                    flutterTask()
+
+                    JOB_TYPE = getJobType()
+
+                    if (JOB_TYPE != JobTypes.DEBUG) {
+                        flutterTask()
+                    }
 
                 }
             }
@@ -188,7 +193,7 @@ def setupGit() {
     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
 }
 
-def getJobType(latestReleaseBranch) {
+def getJobType() {
     String causeDescriptionBranchEvent = "Push event to branch"
     String causeDescriptionCron = "Started by timer"
     def jobType = JobTypes.AUTO
@@ -204,6 +209,7 @@ def getJobType(latestReleaseBranch) {
     def userId = causes.iterator().next().userId
 
     if (causeDescription == causeDescriptionCron) {
+        String latestReleaseBranch = getLatestReleaseBranch()
         def buildToCheck = currentBuild.getPreviousSuccessfulBuild()
         def okForCTBuild = false
         if (buildToCheck != null && buildToCheck.getBuildCauses().iterator().next().shortDescription != causeDescriptionCron) {

@@ -33,9 +33,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.safetynet.SafetyNet
-import com.google.android.gms.tasks.OnFailureListener
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -1022,18 +1020,20 @@ abstract class BaseActivity(
     }
 
     fun checkRecpatcha(actionAfterRecpatcha: (token: String?) -> Unit) {
-        SafetyNet.getClient(this).verifyWithRecaptcha(BuildConfig.SAFETYNET_KEY)
-            .addOnSuccessListener(this) { response ->
-                // Indicates communication with reCAPTCHA service was
-                // successful.
-                val userResponseToken = response.tokenResult
-                actionAfterRecpatcha(userResponseToken)
+        if (FeatureFlippingConfig.isRecaptchaEnabled()) {
+            SafetyNet.getClient(this).verifyWithRecaptcha(BuildConfig.SAFETYNET_KEY)
+                    .addOnSuccessListener(this) { response ->
+                        // Indicates communication with reCAPTCHA service was
+                        // successful.
+                        val userResponseToken = response.tokenResult
+                        actionAfterRecpatcha(userResponseToken)
 
-            }
-            .addOnFailureListener(this) { e ->
-                Timber.e(e.toString())
-                actionAfterRecpatcha(null)
-            }
+                    }
+                    .addOnFailureListener(this) { e ->
+                        Timber.e(e.toString())
+                        actionAfterRecpatcha(null)
+                    }
+        } else actionAfterRecpatcha(null)
     }
 }
 

@@ -300,7 +300,11 @@
       "id": "historique_de_scan",
       "name": "Historique de scan",
       "isEnabled": false
+    },
+    {
+      "id": "reCaptcha",
+      "name": "captcha création de compte",
+      "isEnabled": false
     }
-
   ]
 }

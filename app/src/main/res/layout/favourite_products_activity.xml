@@ -110,17 +110,17 @@
                     bind:model="@{model.headerListViewModel}"
                     tools:visibility="gone"/>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/usual_products_lists"
-                    autobind="@{model.productsViewModel}"
-                    itemDecoration="@{model.itemDecoration}"
-                    visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/headerContainer"
-                    android:clipChildren="false"
-                    android:transitionGroup="false"
-                    tools:listitem="@layout/product_list_item"/>
+				<androidx.recyclerview.widget.RecyclerView
+					android:id="@+id/usual_products_lists"
+					autobind="@{model.productsViewModel}"
+					itemDecoration="@{model.itemDecoration}"
+					visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_below="@+id/headerContainer"
+					android:clipChildren="false"
+					android:transitionGroup="false"
+					tools:listitem="@layout/product_list_item" />
             </RelativeLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

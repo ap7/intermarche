@@ -5,6 +5,7 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getQuantityStr
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.store.prospectus.BenefitUiFlutter
+import com.intermarche.moninter.domain.store.prospectus.FlutterMultiFontColor
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -12,31 +13,27 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
 import java.util.*
 
-const val whiteSmallBoldBenefitTextSpan ="<span style=\"font-size: 13px;color:white;font-weight:bold\">"
-const val whiteXSmallBoldBenefitTextSpan ="<span style=\"font-size: 9px;color:white;font-weight:bold\">"
-const val whiteXXSmallBoldBenefitTextSpan ="<span style=\"font-size: 8px;color:white;font-weight:bold\">"
-const val yellowXSmallBoldBenefitTextSpan ="<span style=\"color:#fff35f;font-weight:bold;font-size: 9px;\">"
-const val endSpan=" </span>"
+
 fun Benefit.toFlutter(resources: AndroidResources,
                       locale: Locale,
                       currency: Currency): BenefitUiFlutter {
     return when (this) {
         is ImmediateReduction -> BenefitUiFlutter(
                 background = resources.getString(R.color.benefit_immediate_reduction),
-                leftText = "$whiteSmallBoldBenefitTextSpan${toLeftText(resources, locale, currency)}$endSpan",
-                rightText = "$whiteXSmallBoldBenefitTextSpan${getStringI18N(R.string.benefit_immediate_reduction_text)}$endSpan")
+                leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
+                rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toFlutterMultiFontColor(10.0))
 
         is LoyaltyCardBenefit -> BenefitUiFlutter(background = resources.getString(R.color.benefit_loyalty_card),
-                                                  leftText = "$whiteSmallBoldBenefitTextSpan${toLeftText(resources, locale, currency)}$endSpan",
-                                                  rightText = "$whiteXXSmallBoldBenefitTextSpan${getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt())}$endSpan")
+                                                  leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
+                                                  rightText = getQuantityStringI18N(R.plurals.benefit_loyalty_card_text, amount.toInt()).toFlutterMultiFontColor(10.0))
 
         is BundleDiscount -> BenefitUiFlutter(background = resources.getString(R.color.benefit_bundle_discount),
-                                              leftText = toLeftText(resources, locale, currency,true),
-                                              rightText = toRightText(resources,true))
+                                              leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
+                                              rightText = toRightText(resources).toFlutterMultiFontColor(10.0))
 
         is CurrentlyBenefit, is GoodDealBenefit -> BenefitUiFlutter(background = null,
                                                                     leftText = null,
-                                                                    rightText = resources.getString(R.string.benefit_currently_text_right_flutter))
+                                                                    rightText = resources.getString(R.string.benefit_currently_text_right).replace("<b>","").replace("</b>","").trim().toFlutterMultiFontColor(15.0))
         else -> throw IllegalArgumentException("Unknown benefit $this")
     }
 }
@@ -69,10 +66,11 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
     else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 
-fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency) = "${toLeftText(resources, locale, currency)} ${toRightText(resources)}".replace("\n", " ")
+fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency) = "${toLeftText(resources, locale, currency).toHtmlSpanned()} ${toRightText(resources).toHtmlSpanned()}".replace("\n", " ")
 
 private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, (value
         ?: amount), resources, locale, currency)
+
 
 private fun LoyaltyCardBenefit.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, (value
         ?: amount), resources, locale, currency)
@@ -82,25 +80,60 @@ private fun toLeftText(type: BenefitType, value: Double, resources: AndroidResou
     BenefitType.AMOUNT -> PriceFormatter.format(locale, currency, value, round = true)
 }
 
-private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency, isFlutter: Boolean = false) = when (type) {
-    BundleDiscount.Type.PERCENTAGE -> "${if(isFlutter) whiteSmallBoldBenefitTextSpan else ""}-" + resources.getString(R.string.benefit_percentage_format, (value
-            ?: amount).toInt()) + (if (isFlutter) endSpan else "")
-    BundleDiscount.Type.AMOUNT -> "${if(isFlutter) whiteSmallBoldBenefitTextSpan else ""}-${PriceFormatter.format(locale, currency, (value ?: amount), round = true)}${if (isFlutter) endSpan else ""}"
-    BundleDiscount.Type.UNIT -> resources.getString(if (isFlutter) R.string.benefit_unit_format_flutter else R.string.benefit_unit_format, paidUnits, freeUnits)
+private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = when (type) {
+    BundleDiscount.Type.PERCENTAGE -> "-" + resources.getString(R.string.benefit_percentage_format, (value
+            ?: amount).toInt())
+    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, (value ?: amount), round = true)}"
+    BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_unit_format, paidUnits, freeUnits)
 }
 
 private fun BundleDiscount.toRightText(resources: AndroidResources, isFlutter: Boolean = false) = when (type) {
     BundleDiscount.Type.PERCENTAGE,
-    BundleDiscount.Type.AMOUNT -> resources.getString(if (isFlutter) R.string.benefit_bundle_discount_text_flutter else  R.string.benefit_bundle_discount_text, "$bundleSize")
-    BundleDiscount.Type.UNIT ->{
-        val resourcesString  = resources.getPluralString(R.plurals.benefit_bundle_discount_unit_text, freeUnits)
-        if (isFlutter){
-            "$yellowXSmallBoldBenefitTextSpan${resourcesString}$endSpan"
-        }else{
-            "<font color=\"#fff35f\">$resourcesString</font>"
-        }
-    }
+    BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_text, "$bundleSize")
+    BundleDiscount.Type.UNIT -> if (freeUnits == 1) resources.getString(R.string.benefit_bundle_discount_unit_text) else resources.getString(R.string.benefit_bundle_discount_unit_plurals_text)
 }
 
 
 
+
+fun String.toFlutterMultiFontColor(defaultTextSize: Double=13.0,defaultTextColor:String="#FFFFFF"): List<FlutterMultiFontColor> {
+    val htmlClean = this.replace("<br />","\n").replace("<br/>","\n")
+    var i = 0
+    var currentString = StringBuilder("")
+    val arrayListStrings = ArrayList<FlutterMultiFontColor>()
+    while (i < htmlClean.length) {
+
+        if (i == (htmlClean.length - 1)) {
+            currentString.append(htmlClean[i].toString())
+
+            arrayListStrings.add(FlutterMultiFontColor(text=currentString.toString(),textColor = defaultTextColor,textSize = defaultTextSize))
+            i++
+        } else {
+            if (htmlClean.substring(i, i + 2) != "<f" || i == (htmlClean.length - 1)) {
+                currentString.append(htmlClean[i].toString())
+
+                i++
+            } else {
+                arrayListStrings.add(FlutterMultiFontColor(text=currentString.toString(),textColor = defaultTextColor,textSize = defaultTextSize))
+
+                val fontTag = htmlClean.substring(i)
+                val endTag = fontTag.indexOf(">")
+                val end = fontTag.indexOf("</font>")
+                var color: String? = null
+                try {
+                    println("substring = ${fontTag}")
+                    val indexOfcolor = fontTag.indexOf("color") + "color=\"".length
+                    color = fontTag.substring(indexOfcolor, endTag)
+                } catch (e: StringIndexOutOfBoundsException) {
+
+                }
+
+                arrayListStrings.add(FlutterMultiFontColor(text = fontTag.substring(endTag + 1, end), textSize = defaultTextSize, textColor = color
+                        ?: "#FFFFFF"))
+                i += end + "</font>".length
+                currentString = StringBuilder("")
+            }
+        }
+    }
+    return arrayListStrings.map { it.copy(text = it.text) }.toList()
+}

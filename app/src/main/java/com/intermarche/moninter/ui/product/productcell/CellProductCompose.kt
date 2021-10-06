@@ -474,7 +474,7 @@ fun CreateBenefitText(cellProductModel: CellProductModel) {
                                     modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
-                                    text = LocalContext.current.resources.getQuantityString(R.plurals.benefit_bundle_discount_unit_text, benefit.freeUnits),
+                                    text = if (benefit.freeUnits >1) LocalContext.current.resources.getString(R.string.benefit_bundle_discount_unit_text) else LocalContext.current.resources.getString(R.string.benefit_bundle_discount_unit_plurals_text),
                                     color = Color.White, fontFamily = boldIntermarche,
                                     modifier = Modifier.weight(1f)
                             )

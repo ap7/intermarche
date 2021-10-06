@@ -105,6 +105,8 @@ data class ProspectusProducts(val products: List<ProspectusProduct>, val filters
 
 
 @Parcelize
-data class BenefitUiFlutter(val leftText: String?, val rightText: String, val background: String?) : Parcelable
+data class BenefitUiFlutter(val leftText: List<FlutterMultiFontColor>?, val rightText: List<FlutterMultiFontColor>, val background: String?) : Parcelable
+@Parcelize
+data class  FlutterMultiFontColor(val text:String,val textColor:String,val textSize:Double):Parcelable
 
 data class FlutterProspectusProductUpdateData(val products: List<ProspectusProduct>, val filterSelected: List<String>)

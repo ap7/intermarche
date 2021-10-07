@@ -103,9 +103,7 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
                                             }
                                             // Clear selected filters which becomes unavailables with the current selection.
                                             val selectedFilters = productList.filters.filter { it in allFilters?.filter { filter -> filter.state==Query.FilterState.SELECTED }?: emptyList() }.toMutableSet()
-                                            val selectedFiltersCount = if (productList.filters.isEmpty()) -1
-                                                else selectedFilters.size
-                                            filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
+                                            filtersFabState.postValue(selectedFilters.size to (filtersFabState.value?.second?: true))
                                             totalProductsCount.postValue(productList.totalCount)
                                             ProductListResult(products = products,
                                                     filters = productList.filters.toUiModel(modeFilter).applySelections(selectedFilters.toList()),
@@ -184,6 +182,14 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
     }
 
     fun setFilters(filters: List<UiFilterGroup>? = null): Unit {
+        val selectedFilters = filters?.toSelectedFilters() ?: emptyList()
+        allFilters?.forEach { filter ->
+            when {
+                filter in selectedFilters -> filter.state = Query.FilterState.SELECTED
+                filter.state == Query.FilterState.SELECTED -> filter.state = Query.FilterState.ENABLED
+                else -> {}
+            }
+        }
         updateFilters()
     }
 

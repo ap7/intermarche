@@ -176,7 +176,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
 
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             bindings.fabFilter.setContent {
                 FABFiltersComponent(
                     state = viewModel.filtersFabState

@@ -86,7 +86,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         val headerView =  view.findViewById<View>(R.id.product_list_header)
 
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)

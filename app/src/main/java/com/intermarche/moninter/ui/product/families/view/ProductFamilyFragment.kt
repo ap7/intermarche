@@ -77,7 +77,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         sharedViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
             fabFilter.setContent {
                 FABFiltersComponent(state = viewModel.filtersFabState) {

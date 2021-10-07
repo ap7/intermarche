@@ -86,7 +86,7 @@ class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_fam
         tagManager.sendShelfVisited(shelf.name)
         tagContext.updateListName(shelf.name)
 
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
                 viewManager.setTabTitle(categotyId, productsCount)
             }

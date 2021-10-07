@@ -240,7 +240,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                  totalFilterCount: Int,
                  selectedFilters: List<Query.Filter>) {
             view.show()
-            if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+            if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
                 filterContainerView.go()
                 bindFilterChips(selectedFilters = selectedFilters)
             } else {

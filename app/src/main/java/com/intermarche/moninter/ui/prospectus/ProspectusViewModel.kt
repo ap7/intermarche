@@ -34,6 +34,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
@@ -167,11 +168,11 @@ class ProspectusViewModel(val title: String,
                                     prospectusProviderUseCase.getProspectusProductsAndFilters(storeStatus.store.id, id)
                                             .map { prospectusProducts ->
                                                 prospectus.prospectusProducts = prospectusProducts
-                                                prospectus
+                                                prospectus.copy(hasFilter = FeatureFlippingConfig.isFilterUiV2Enabled() && (prospectusProducts.filters.brands.isNotEmpty() || prospectusProducts.filters.universes.isNotEmpty()) )
                                             }.onErrorReturn {
                                                 Timber.e("${it}")
                                                 prospectus.prospectusProducts = null
-                                                prospectus
+                                                prospectus.copy(hasFilter = false)
                                             }
                                 }
                         else -> throw StoreNotSelectedException()

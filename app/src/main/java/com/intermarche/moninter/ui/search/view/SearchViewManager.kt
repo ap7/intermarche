@@ -121,7 +121,7 @@ class SearchViewManager(rootView: View,
         searchTermsView.show()
         shoppingCartView.show()
         searchButton.show()
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             fabFilter.show()
         }
 

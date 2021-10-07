@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class Prospectus(val pages: List<ProspectusPage>, @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null) : Parcelable {
+data class Prospectus(val pages: List<ProspectusPage>, @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null,@SerializedName("hasFilter") val hasFilter : Boolean = false) : Parcelable {
     @Parcelize
     data class ProspectusPage(
             val pageImageUrl: String,

@@ -128,7 +128,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        if (FeatureFlippingConfig.isFilterButtonEnabled()) {
+        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
             bindings.fabFilter.setContent {
                 FABFiltersComponent(
                     state = viewModel.filtersFabState

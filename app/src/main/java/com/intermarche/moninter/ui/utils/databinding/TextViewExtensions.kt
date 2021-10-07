@@ -2,10 +2,7 @@ package com.intermarche.moninter.ui.utils.databinding
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Typeface
+import android.graphics.*
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build.VERSION
@@ -19,14 +16,17 @@ import android.text.style.ImageSpan
 import android.text.style.URLSpan
 import android.util.TypedValue
 import android.view.MotionEvent
+import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
@@ -305,6 +305,11 @@ fun setOnEditorActionListener(view: EditText, listener: () -> Unit) {
         listener.invoke()
         false
     }
+}
+
+@BindingAdapter("backgroundParsedColorRes")
+fun setTextViewBackgroundColor(view: TextView, colorCode: Int) {
+    view.setBackgroundColor(colorCode)
 }
 
 

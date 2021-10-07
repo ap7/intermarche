@@ -7,6 +7,7 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.plurals
 import com.intermarche.moninter.core.extraWording
+import com.intermarche.moninter.core.shouldShowDateIndicative
 import com.intermarche.moninter.core.toImageResource
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteMkpOrderColor
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.marketplace.isDataAvailableToShowDateIndicative
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
@@ -36,7 +38,7 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, v
     val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status)
             ?: orderPlaced.status.color
     val seller = orderPlaced.seller.name
-    val shippingVisible = orderPlaced.shippingDetails != null
+    val shippingVisible = orderPlaced.status.shouldShowDateIndicative() && orderPlaced.isDataAvailableToShowDateIndicative()
 
 
     fun onClick(view: View) {

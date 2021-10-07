@@ -2433,6 +2433,9 @@
 	<string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
 	<string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
 	<string name="mkp_detail_where_delivery_pdv_intermarche">Chez Intermarché</string>
+	<string name="mkp_status_command_incipent_open">Contactez le service client</string>
+
+
 	<string name="mkp_detail_name">%s %s</string>
 	<string name="mkp_detail_productnb_price">%s - %s</string>
 	<string name="status_command_pending">Enregistrée</string>

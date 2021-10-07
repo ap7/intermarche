@@ -1,16 +1,22 @@
 package com.intermarche.moninter.ui.account.ordersList
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FragmentAccountOrderdsListWithMarketPlaceBinding
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -30,13 +36,31 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?): View {
-        binding = DataBindingUtil.inflate(inflater,R.layout.fragment_account_orderds_list_with_market_place, container, false)
-        binding.model=viewModel
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_account_orderds_list_with_market_place, container, false)
+        binding.model = viewModel
         viewModel.getNextPage()
         viewModel.clickForOrder.observe(viewLifecycleOwner, {
-            goTo(MKPOrderDetailActivity.createIntent(requireActivity(), it))
+            goTo(MKPOrderDetailActivity.createIntent(requireActivity(), it), MKPOrderDetailActivity.DETAIL_REQUEST_CODE)
         })
         return binding.root
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == MKPOrderDetailActivity.DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            if (data?.hasExtra(MKPOrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
+                activity?.displaySnackbar(getString(R.string.order_relaunch_poduct_successfully_added),
+                        Snackbar.LENGTH_LONG, SnackbarType.ERROR)?.apply {
+                    setAction(getString(R.string.order_details_see_cart)) {
+                        dismiss()
+                        if (isAdded) {
+                            goTo(ShoppingCartActivity.createIntent(requireActivity()))
+                        }
+                    }
+                    show()
+                }
+            }
+        }
     }
 
     companion object {

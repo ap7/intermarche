@@ -161,16 +161,16 @@ data class SimilarOffer(
         val bestOffer: Boolean,
         val itemId: String? = null,
         val itemParentId: String? = null,
-        val delivery: Delivery?,
+        val delivery: Delivery?= null,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
         @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
         @SerializedName("price") val amount: Double?,
-        val state: String?,
+        val state: String?= null,
         val seller: Vendeur?,
-        val prixBarre: Double?,
+        val prixBarre: Double?= null,
         val quantity: Int = 0,
-        val stock: Int?,
-        @SerializedName("avantages") val benefits: List<Benefit>?,
+        val stock: Int?= null,
+        @SerializedName("avantages") val benefits: List<Benefit>?= null,
         @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null
 ) : Parcelable
 

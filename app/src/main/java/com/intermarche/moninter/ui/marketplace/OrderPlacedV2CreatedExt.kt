@@ -20,6 +20,9 @@ import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
 import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.ZonedDateTime
 
@@ -75,7 +78,7 @@ fun OrderPlacedV2Created.shouldShowCustomerName(): Boolean {
     return this.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
 }
 
-fun OrderPlacedV2Created.Item.toCartProduct(): Product {
+fun OrderPlacedV2Created.Item.toCartProduct(seller:Vendeur): Product {
     return Product(
             imageUrl = picture,
             idProduit = this.id,
@@ -109,7 +112,7 @@ fun OrderPlacedV2Created.Item.toCartProduct(): Product {
             isAvailableInStore = null,
             collector = null,
             offers = null,
-            marketPlace = null,
+            marketPlace = ProductMarketPlace(offerId = this.id, seller = seller, state = null, benefits = null, delivery = null, offers = listOf(SimilarOffer(true, itemId = this.id, itemParentId = this.itemParentId, offerId = this.id, seller = seller, delivery = null, benefits = emptyList(), state = null, amount = null, price = price))),
             typeLot = null,
             lotItemQuantity = null,
             lotId = null,
@@ -143,7 +146,7 @@ fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
     CANCELED -> R.string.status_command_canceled
     CLOSED -> R.string.status_command_close
     REFUNDED -> R.string.status_command_refunded
-    INCIDENT_OPEN -> R.string.status_command_incipent_open
+    INCIDENT_OPEN -> R.string.mkp_status_command_incipent_open
     else -> 0
 }
 

@@ -13,7 +13,6 @@
 
 		<import type="android.text.TextUtils" />
 
-		<import type="androidx.databinding.adapters.Converters" />
 	</data>
 
 	<androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -58,7 +57,7 @@
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
 					android:layout_marginBottom="@dimen/value_16dp"
-					android:background="@{Converters.convertColorToDrawable(viewModel.colorBackgroundTop)}"
+					backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
 					android:drawablePadding="@dimen/value_16dp"
 					android:gravity="center_vertical"
 					android:padding="@dimen/value_16dp"
@@ -74,7 +73,7 @@
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
 					android:layout_marginBottom="@dimen/value_16dp"
-					android:background="@{Converters.convertColorToDrawable(viewModel.colorBackgroundTop)}"
+					backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
 					android:paddingLeft="55dp"
 					android:paddingBottom="10dp"
 					android:visibility="@{viewModel.shouldShowDateIndicative ? View.VISIBLE : View.GONE}"

@@ -9,12 +9,16 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import io.reactivex.CompletableObserver
+import io.reactivex.disposables.Disposable
 import javax.inject.Inject
 
 
@@ -22,6 +26,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     companion object {
         const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
         const val EXTRA_KEY_MKP = "EXTRA_ORDER"
+        const val DETAIL_REQUEST_CODE = 1002
         fun createIntent(source: Context, order: OrderPlacedV2Created): Intent {
             return Intent(source, MKPOrderDetailActivity::class.java)
                     .apply {
@@ -79,23 +84,39 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     }
 
     private fun addProductsToCart() {
-        viewModel.order.items.map {
-            it.toCartProduct().let { prod ->
-                viewModel.updateItemQuantity(prod, viewModel.order.itemCount, withSync = false)
-                tagManager.sendAddToCartECom(product = prod, newQuantity = viewModel.order.itemCount, oldQuantity = 0, context = this, form = TagManager.ADD_TO_CART_FROM.HISTORIC)
+        viewModel.order.items.forEachIndexed { index, item ->
+            item.toCartProduct(Vendeur(viewModel.order.seller.id, viewModel.order.seller.name, null, null)).let { prod ->
+                viewModel.updateItemQuantity(prod, item.quantity, offerId = prod.itemId, withSync = false, observer = object : CompletableObserver {
+                    override fun onSubscribe(d: Disposable) {
+
+                    }
+
+                    override fun onComplete() {
+                        tagManager.sendAddToCartECom(product = prod, newQuantity = item.quantity, oldQuantity = 0, context = this@MKPOrderDetailActivity, form = TagManager.ADD_TO_CART_FROM.HISTORIC)
+                        if (index == (viewModel.order.items.size - 1)) {
+                            viewModel.syncCart()
+                            close()
+                        }
+                    }
+
+                    override fun onError(e: Throwable) {
+
+                    }
+
+                })
             }
+
         }
-        synchronizeCart()
+
+
     }
 
 
-    private fun synchronizeCart() {
+    private fun close() {
         //Inform previous activity to display snackBar for cart redirection
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(EXTRA_SYNC_CART_RESULT, true)
         })
-        //Sync Cart
-        viewModel.syncCart()
         finish()
     }
 

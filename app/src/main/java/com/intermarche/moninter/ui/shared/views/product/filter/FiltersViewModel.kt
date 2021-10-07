@@ -26,6 +26,7 @@ import timber.log.Timber
 abstract class BaseParentFiltersViewModel<T : ProductListResultBase>(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, override val remoteParamsUseCase: RemoteParamsUseCase?, val modeFilter: Mode) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase) {
     val compositeDisposable = CompositeDisposable()
     var allFilters: List<Query.Filter>? = null
+    var currentSort: Sort = Sort.DEFAULT
 
     abstract val productList: Observable<State<T>>
     fun getSelectedFilters(): List<Query.Filter> {
@@ -82,7 +83,6 @@ abstract class BaseParentFiltersViewModel<T : ProductListResultBase>(shoppingCar
 
 class FiltersViewModel : ViewModel() {
     private var expandedGroups = mutableMapOf<Query.Filter.Type?, Boolean>()
-    private var currentSort = Sort.DEFAULT
 
     sealed class Action {
         data class Init(val parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>) : Action()
@@ -150,7 +150,6 @@ class FiltersViewModel : ViewModel() {
                         when (val item = userAction.item) {
                             is SortChipsModel -> {
                                 if (item.state != Query.FilterState.SELECTED) {
-                                    currentSort = item.sort
                                     parentViewModel.setSort(item.sort)
                                 }
                             }
@@ -226,7 +225,7 @@ class FiltersViewModel : ViewModel() {
                             Sort.PRICE_ASCENDING, Sort.PRICE_DESCENDING,
                             Sort.PRICE_PER_KILO_ASCENDING, Sort.PRICE_PER_KILO_DESCENDING).map {
                         SortChipsModel(it, it.toLabel(),
-                                if (it == currentSort) Query.FilterState.SELECTED else Query.FilterState.ENABLED)
+                                if (it == parentViewModel.currentSort) Query.FilterState.SELECTED else Query.FilterState.ENABLED)
                     }.sortedBy { filterViewModel -> filterViewModel.state.order }
             )
             mutableListFilterGroupViewModel.add(sortGroup)

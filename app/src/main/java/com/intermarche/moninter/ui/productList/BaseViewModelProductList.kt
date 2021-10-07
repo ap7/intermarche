@@ -173,6 +173,7 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
 
 
     override fun setSort(sort: Sort) {
+        currentSort = sort
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
         currentQueryParams.sort = sort

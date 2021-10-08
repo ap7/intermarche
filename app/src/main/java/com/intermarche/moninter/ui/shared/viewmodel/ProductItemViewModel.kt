@@ -120,7 +120,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
 
     fun onAddToShoppingListCLick() {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            listener.onAddToFavouriteListClick(cellModel.product)
+            listener.onAddToFavouriteListClick(cellModel.product, stoFormat)
         }
     }
 

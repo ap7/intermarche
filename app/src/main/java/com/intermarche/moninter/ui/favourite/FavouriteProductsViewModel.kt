@@ -107,7 +107,7 @@ class FavouriteProductsViewModel(
     interface ProductRegularListener : BaseProductsListListener {
         fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat? = null)
-        fun onAddToFavouriteListClick(product: Product)
+        fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat? = null)
         fun onRecommendationClick(product: Product)
 
     }

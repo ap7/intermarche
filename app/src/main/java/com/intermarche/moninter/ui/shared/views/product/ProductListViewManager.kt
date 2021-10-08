@@ -1,8 +1,5 @@
 package com.intermarche.moninter.ui.shared.views.product
 
-import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -24,20 +21,12 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
 import com.intermarche.moninter.ui.widget.UntilLastItemDividerItemDecoration
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.removeOnClickListener
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.toCalendar
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: View,

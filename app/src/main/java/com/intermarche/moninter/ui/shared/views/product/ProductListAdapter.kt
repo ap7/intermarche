@@ -141,9 +141,10 @@ class ProductListAdapter(private val context: Context,
                 if (model is CellProductModel) {
                     val viewModel = ProductItemViewModel(
                             cellModel = model,
-                            listener = addOnProductClickListener(itemClickListener = itemCallBacks, position = position, stoFormat = null, tagManager = tagManager),
+                            listener = addOnProductClickListener(itemClickListener = itemCallBacks, position = position, tagManager = tagManager),
                             resources = AndroidResources(context),
                             isUserConnected = isUserConnected,
+                            stoFormat=null,
                             isProductReplace = isProductReplace)
                     (holder as GenericAutobindedViewHolder).data = viewModel
                 }
@@ -285,7 +286,8 @@ class ProductListAdapter(private val context: Context,
                     val productItemViewModel = ProductItemViewModel(
                             cellModel = cellModel,
                             resources = AndroidResources(context),
-                            listener = addOnProductClickListener(itemClickListener, position = this.adapterPosition, stoFormat = butterFlyModel?.stoButterfly, tagManager = tagManager),
+                            listener = addOnProductClickListener(itemClickListener, position = this.adapterPosition, tagManager = tagManager),
+                            stoFormat = butterFlyModel?.stoButterfly,
                             isUserConnected = isUserConnected)
                     productItemBinding.model = productItemViewModel
                     productItemBinding.root.show()
@@ -416,7 +418,7 @@ class ProductListAdapter(private val context: Context,
 
     companion object {
         const val CRITEO_BANNER_POSITION = 3
-        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, position: Int, stoFormat: StoFormat? = null, tagManager: TagManager): FavouriteProductsViewModel.ProductRegularListener {
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, position: Int, tagManager: TagManager): FavouriteProductsViewModel.ProductRegularListener {
             return object : FavouriteProductsViewModel.ProductRegularListener {
 
 
@@ -435,7 +437,7 @@ class ProductListAdapter(private val context: Context,
 
                 }
 
-                override fun onAddToFavouriteListClick(product: Product) {
+                override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
                     itemClickListener?.onAddToShoppingListClick(product)
                     tagManager.sendAddToListCriteo(stoFormat, product)
 

@@ -67,7 +67,7 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
                 ?: 0, null)
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
         onAddToShoppingListClick.value = AddToShoppingList(product, null)
     }
 

@@ -216,7 +216,7 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
         //Nothing to do
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
         tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }

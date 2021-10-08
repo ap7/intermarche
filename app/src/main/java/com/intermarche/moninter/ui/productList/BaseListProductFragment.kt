@@ -220,7 +220,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         }
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
         requireActivity().let {
             tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
         }

@@ -307,7 +307,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 QuantityPickerDialog.show(activity = this@SearchActivity, product = model.product, quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(productId = model.product.getIdProduct()), offerId = null, stoFormat = stoFormat)
             }
 
-            override fun onAddToFavouriteListClick(product: Product) {
+            override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
                 tagManager.sendAddToSHoppingListInteractionEvent(this@SearchActivity, product.idProduit)
                 ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
             }
@@ -688,7 +688,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         startActivity(ProductDetailsActivity.createIntent(this, productItemViewModel.cellModel.product, FROM_SEARCH, stoFormat = stoFormat), activityOptions.toBundle())
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
         tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }

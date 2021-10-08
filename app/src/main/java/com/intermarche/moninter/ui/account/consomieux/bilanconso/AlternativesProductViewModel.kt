@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.account.consomieux.bilanconso
 
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -47,13 +45,13 @@ class AlternativesProductViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
-    lateinit var mainProduct: CellProductModel
-    val listCellProductsAlternatives = mutableStateListOf<CellProductModel>()
+    val mainProduct = MutableLiveData<CellProductModel>()
+    val listCellProductsAlternatives = MutableLiveData<List<CellProductModel>?>()
     val loading = MutableLiveData(true)
 
     fun getAlternativesFromProduct(product: Product?, source: AlternativesProductSource?) {
         product?.let {
-            mainProduct = createCellModel(it)
+            mainProduct.value = createCellModel(it)
             getProperAlternativesSource(it, source)
         }
     }
@@ -61,29 +59,41 @@ class AlternativesProductViewModel(
     private fun getProperAlternativesSource(product: Product, source: AlternativesProductSource?) {
         val request = useCase.getAlternatives(source, product.idProduit)
 
-        listCellProductsAlternatives.clear()
         request?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
-                ?.doFinally {
+                ?.doOnSubscribe {
+                    loading.value = true
+                }
+               ?.doFinally {
                     loading.value = false
                 }
                 ?.subscribe({
-                    listCellProductsAlternatives.addAll(it.map { alternative ->
+                    listCellProductsAlternatives.value = it.map { alternative ->
                         createCellModel(alternative)
-                    })
+                    }
                 }, {
                     Timber.e("Error while fetching alternatives")
+                    listCellProductsAlternatives.value = null
                 })?.let {
                     compositeDisposable += it
                 }
     }
 
     fun updateCellModel(eanProduct: String) {
-        listCellProductsAlternatives.indexOfFirst {
-            it.product.idProduit == eanProduct
-        }.takeIf {
-            it != -1
-        }?.let { indexUpdated ->
-            listCellProductsAlternatives[indexUpdated] = createCellModel(listCellProductsAlternatives[indexUpdated].product)
+        if (mainProduct.value?.product?.idProduit == eanProduct) {
+            mainProduct.value?.let {
+                mainProduct.value = createCellModel(it.product)
+            }
+        } else {
+            listCellProductsAlternatives.value?.toMutableList()?.let { list ->
+                list.indexOfFirst {
+                    it.product.idProduit == eanProduct
+                }.takeIf {
+                    it != -1
+                }?.let { indexUpdated ->
+                    list[indexUpdated] = createCellModel(list[indexUpdated].product)
+                    listCellProductsAlternatives.value = list.toList()
+                }
+            }
         }
     }
 

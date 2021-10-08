@@ -44,7 +44,7 @@ class BilanConsoProductByScoreViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
-    val listCellProductsByScore = MutableLiveData<List<CellProductModel>>()
+    val listCellProductsByScore = MutableLiveData<List<CellProductModel>?>()
     val loading = MutableLiveData(true)
     val displayHeader = MutableLiveData(!useCase.getWarningMessageDisplayState())
 
@@ -63,7 +63,8 @@ class BilanConsoProductByScoreViewModel(
             }
         }
 
-        compositeDisposable += listProductsRequest.doFinally { loading.value = false }.subscribe({ listProducts ->
+        compositeDisposable += listProductsRequest.doOnSubscribe { loading.value = true }.doFinally { loading.value = false }
+                .subscribe({ listProducts ->
             listCellProductsByScore.value = listProducts.map { detail ->
                 detail.toHistoryCellModel(
                     findQuantityFromReport(reportEntry, detail.idProduit),
@@ -73,7 +74,7 @@ class BilanConsoProductByScoreViewModel(
             }
         }, {
             Timber.d("Error while fetching products by score")
-            listCellProductsByScore.value = arrayListOf()
+            listCellProductsByScore.value = null
         })
     }
 

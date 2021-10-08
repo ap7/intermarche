@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 fun ProductsByScoreActivityList(
         viewmodel: BilanConsoProductByScoreViewModel,
         listenerMessage: () -> Unit,
+        listenerRetry: () -> Unit,
         listener: (CellProductActions, CellProductModel) -> Unit
 ) {
 
@@ -40,6 +41,7 @@ fun ProductsByScoreActivityList(
             listProductsState.value,
             viewmodel.isUserSignedIn(),
             listenerMessage,
+            listenerRetry,
             listener)
 }
 
@@ -50,6 +52,7 @@ fun ProductsByScoreList(loading: Boolean,
                         listProducts: List<CellProductModel>?,
                         isUserConnected: Boolean,
                         listenerMessage: () -> Unit,
+                        listenerRetry: () -> Unit,
                         listener: (CellProductActions, CellProductModel) -> Unit) {
     MonInterTheme {
     if (loading) {
@@ -77,6 +80,10 @@ fun ProductsByScoreList(loading: Boolean,
             }
         } else {
             EmptyState()
+        }
+    } ?: kotlin.run {
+        if (!loading) {
+            ErrorState(onClickPrimaryAction = listenerRetry)
         }
     }
     }
@@ -116,35 +123,41 @@ fun CreateProductsByScoreHeader(
 @Preview
 @Composable
 fun previewProductScoreLoadingHeader() {
-    ProductsByScoreList(true, true, null, true, {}, listener = listenerCell)
+    ProductsByScoreList(true, true, null, true, {}, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadingNoHeader() {
-    ProductsByScoreList(true, false, null, true, {}, listener = listenerCell)
+    ProductsByScoreList(true, false, null, true, {}, {}, listener = listenerCell)
+}
+
+@Preview
+@Composable
+fun previewProductScoreError() {
+    ProductsByScoreList(false, false, null, true, {}, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsHeader() {
-    ProductsByScoreList(false, true, listPreviewCells, true, {}, listener = listenerCell)
+    ProductsByScoreList(false, true, listPreviewCells, true, {}, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedProductsNoHeader() {
-    ProductsByScoreList(false, false, listPreviewCells, true, {}, listener = listenerCell)
+    ProductsByScoreList(false, false, listPreviewCells, true, {}, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedNoProductsNoHeader() {
-    ProductsByScoreList(false, false, arrayListOf(), true, {}, listener = listenerCell)
+    ProductsByScoreList(false, false, arrayListOf(), true, {}, {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
 fun previewProductScoreLoadedNoProductsHeader() {
-    ProductsByScoreList(false, true, arrayListOf(), true, {}, listener = listenerCell)
+    ProductsByScoreList(false, true, arrayListOf(), true, {}, {}, listener = listenerCell)
 }

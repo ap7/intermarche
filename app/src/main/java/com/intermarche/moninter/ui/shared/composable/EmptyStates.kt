@@ -54,18 +54,35 @@ fun EmptyState(
                 label = stringResource(it),
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 24.dp))
+                        .fillMaxWidth()
+                        .padding(top = 24.dp))
         }
     }
+}
+
+@Composable
+fun ErrorState(
+    titleRef: Int = R.string.title_inactivity_tunel_popup,
+    descRef: Int = R.string.payment_validation_error_retry,
+    imageRef: Int = R.drawable.img_error_email,
+    primaryActionLabelRef: Int = R.string.retry,
+    onClickPrimaryAction: (() -> Unit)
+) {
+    EmptyState(
+            titleRef,
+            descRef,
+            imageRef,
+            primaryActionLabelRef,
+            onClickPrimaryAction
+    )
 }
 
 @Composable
 fun HorizontalLoadingBar() {
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .height(DP_2)
+                .fillMaxWidth()
+                .height(DP_2)
     ) {
         LinearProgressIndicator(
             color = colorResource(id = R.color.accent),

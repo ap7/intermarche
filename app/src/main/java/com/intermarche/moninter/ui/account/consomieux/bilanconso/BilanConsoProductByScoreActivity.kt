@@ -48,22 +48,26 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
+        bindings.composeProductsScore.setContent {
+            ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerRetry, listenerCellActions)
+        }
         startRequest()
     }
 
     private fun startRequest() {
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
             val reportEntry = intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
-            scoreTitle = it.labelHeader ?: ""
-            setTitleInToolbar("$scoreTitle (${reportEntry?.products?.size})")
-            bindings.composeProductsScore.setContent {
-                ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerCellActions)
-            }
+            setTitleInToolbar("${it.labelHeader} (${reportEntry?.products?.size})")
             viewModel.getProductsByScore(it, (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected), reportEntry)
         }
     }
 
+    private val listenerRetry: () -> Unit = {
+        startRequest()
+    }
+
     private val listenerDeleteAll: () -> Unit = {
+
         viewModel.updateExplanationState()
     }
 

@@ -17,42 +17,47 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.compose.*
-import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.RegularIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
 fun AlternativesActivityProductList(
         viewModel: AlternativesProductViewModel,
+        listenerRetry: () -> Unit,
         listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     val loading = viewModel.loading.observeAsState()
+    val mainProduct = viewModel.mainProduct.observeAsState()
+    val listProducts = viewModel.listCellProductsAlternatives.observeAsState()
+
     AlternativesCellProductList(
-            mainProduct = viewModel.mainProduct,
-            listProducts = viewModel.listCellProductsAlternatives,
+            mainProduct = mainProduct.value,
+            listProducts = listProducts.value,
             isUserConnected = viewModel.isUserSignedIn(),
             loading = loading.value ?: true,
+            listenerRetry = listenerRetry,
             listener = listener)
 }
 
 @Composable
 fun AlternativesCellProductList(
-        mainProduct: CellProductModel,
-        listProducts: List<CellProductModel>,
+        mainProduct: CellProductModel?,
+        listProducts: List<CellProductModel>?,
         isUserConnected: Boolean = false,
         loading: Boolean,
+        listenerRetry: () -> Unit,
         listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     MonInterTheme {
     LazyColumn {
-        item {
-            CellProduct(
-                    cellModel = mainProduct,
-                    isUserConnected = isUserConnected,
-                    listener = listener
-            )
+        mainProduct?.let {
+            item {
+                CellProduct(
+                        cellModel = it,
+                        isUserConnected = isUserConnected,
+                        listener = listener
+                )
+            }
         }
         item {
             HeaderAlternatives()
@@ -63,13 +68,21 @@ fun AlternativesCellProductList(
             }
         }
 
-        items(listProducts) { product ->
-            CellProduct(
-                    cellModel = product,
-                    isUserConnected = isUserConnected,
-                    listener = listener
-            )
-            Divider(color = colorResource(id = R.color.light_grey))
+        listProducts?.let {
+            items(listProducts) { product ->
+                CellProduct(
+                        cellModel = product,
+                        isUserConnected = isUserConnected,
+                        listener = listener
+                )
+                Divider(color = colorResource(id = R.color.light_grey))
+            }
+        } ?: kotlin.run {
+            if (!loading) {
+                item {
+                    ErrorState(onClickPrimaryAction = listenerRetry)
+                }
+            }
         }
     }
     }
@@ -96,12 +109,24 @@ private fun HeaderAlternatives() {
 
 @Preview
 @Composable
-fun previewComposeAlternates1() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = arrayListOf(previewCell1, previewCell2), loading = false, listener = listenerCell)
+fun previewComposeAlternatesLoading() {
+    AlternativesCellProductList(mainProduct = previewCell1, listProducts = null, loading = true, listenerRetry = {}, listener = listenerCell)
 }
 
 @Preview
 @Composable
-fun previewComposeAlternates2() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = arrayListOf(), loading = true, listener = listenerCell)
+fun previewComposeAlternatesError() {
+    AlternativesCellProductList(mainProduct = previewCell1, listProducts = null, loading = false, listenerRetry = {}, listener = listenerCell)
+}
+
+@Preview
+@Composable
+fun previewComposeAlternatesLoaded() {
+    AlternativesCellProductList(mainProduct = previewCell1, listProducts = listPreviewCells, loading = false, listenerRetry = {}, listener = listenerCell)
+}
+
+@Preview
+@Composable
+fun previewComposeAlternatesEmpty() {
+    AlternativesCellProductList(mainProduct = previewCell1, listProducts = arrayListOf(), loading = true, listenerRetry = {}, listener = listenerCell)
 }

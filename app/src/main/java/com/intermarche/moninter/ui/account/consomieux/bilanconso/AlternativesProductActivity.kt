@@ -9,7 +9,6 @@ import com.intermarche.moninter.databinding.AlternativesProductActivityBinding
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -46,15 +45,15 @@ class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layou
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
+        bindings.composeAlternativesProduct.setContent {
+            AlternativesActivityProductList(viewModel, listenerRetry, listenerCellActions)
+        }
+        setTitleInToolbar(intent.getStringExtra(TITLE_PAGE) ?: "")
         onStartRequest()
     }
 
     private fun onStartRequest() {
         viewModel.getAlternativesFromProduct(intent.getParcelableExtra(ORIGIN_PRODUCT_KEY), (intent.getSerializableExtra(SOURCE_PRODUCT_KEY) as? AlternativesProductSource))
-        bindings.composeAlternativesProduct.setContent {
-            AlternativesActivityProductList(viewModel, listenerCellActions)
-        }
-        setTitleInToolbar(intent.getStringExtra(TITLE_PAGE) ?: "")
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -71,6 +70,10 @@ class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layou
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         viewModel.updateCellModel(product.idProduit)
+    }
+
+    private val listenerRetry: () -> Unit = {
+        onStartRequest()
     }
 
     private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->

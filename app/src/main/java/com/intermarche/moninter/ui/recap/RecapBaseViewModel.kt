@@ -22,7 +22,7 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : Vi
 
     //Actions
     //action next's value: if true : keep current activity alive else finish it.
-    var actionNext = LiveEvent<Boolean>()
+    var actionNext = LiveEvent<Unit>()
     var actionEditShippingAddress = LiveEvent<UserAddress?>()
     var actionEditBillingAddress = LiveEvent<BillingAddress?>()
 
@@ -31,7 +31,7 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : Vi
 
     var cartFooterViewModel = CartFooterViewModel(price, count, savings, MutableLiveData(string.op_cart_footer_next), isValid, isLoading) {
         saveRecap()
-        actionNext.pushEvent(true)
+        actionNext.pushEvent(Unit)
     }
 
     abstract fun saveRecap()

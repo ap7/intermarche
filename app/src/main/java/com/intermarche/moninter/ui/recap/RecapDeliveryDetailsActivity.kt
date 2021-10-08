@@ -3,14 +3,12 @@ package com.intermarche.moninter.ui.recap
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -66,9 +64,6 @@ class RecapDeliveryDetailsActivity : CheckoutFlowActivity(R.layout.activity_reca
     private fun setupActions() {
         recapDeliveryViewModel.actionNext.observe(this, EventObserver {
             onNext()
-            if (!it) {
-                finish()
-            }
         })
     }
 

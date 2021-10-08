@@ -21,7 +21,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.BackpressureStrategy
 
 class DeliveryServicesProvidersViewModel(
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        val chooseDeliveryUseCase: ChooseDeliveryUseCase,
         totalCommandUseCase: TotalCommandUseCase): ViewModel() {
     private val selectedDeliveryProviderId: MutableLiveData<String> = MutableLiveData()
     val items = MediatorLiveData<List<AutobindedViewModel>>()

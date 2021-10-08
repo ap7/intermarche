@@ -91,6 +91,12 @@ class ChooseDeliveryUseCase(
 
     fun getPickedPackages() = data.pickedPackages
 
+    fun isRecapForOneCart() : Boolean {
+        val itmMethod = getSelectedMethod()
+        val mkpPackages = getPickedPackages()
+        return itmMethod == null && mkpPackages.size == 1 || itmMethod != null && mkpPackages.isEmpty()
+    }
+
     fun zipWithCartItems(sellerId: String, packageItems: List<SynchronizedItems.Delivery.Package.PackageItem>): List<Pair<SynchronizedItems.Delivery.Package.PackageItem, ShoppingCart.Item>> {
         val cartItems = shoppingCart.getItems(sellerId = sellerId)
         return packageItems.mapNotNull { packageItem ->

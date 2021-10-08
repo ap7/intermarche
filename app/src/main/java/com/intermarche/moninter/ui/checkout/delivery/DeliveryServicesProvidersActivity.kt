@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.ui.recap.RecapAddressActivity
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -78,7 +79,11 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
                 if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    RecapDeliveryDetailsActivity.createIntent(this)
+                    if (deliveryServicesProvidersViewModel.chooseDeliveryUseCase.isRecapForOneCart()){
+                        RecapAddressActivity.createIntent(this)
+                    } else {
+                        RecapDeliveryDetailsActivity.createIntent(this)
+                    }
                 } else {
                     CheckoutRecapActivity.createIntent(this, false)
                 }

@@ -50,7 +50,14 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 is NextSellerRedirection -> {
                     navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
                 }
-                RecapDelivery -> goTo(RecapDeliveryDetailsActivity.createIntent(this), 1)
+                RecapDelivery -> {
+                    val intent = if (mainViewModel.chooseDeliveryUseCase.isRecapForOneCart()){
+                        RecapAddressActivity.createIntent(this)
+                    } else {
+                        RecapDeliveryDetailsActivity.createIntent(this)
+                    }
+                    goTo(intent, 1)
+                }
                 RecapAddress -> goTo(RecapAddressActivity.createIntent(this), 1)
                 Finish -> finish()
             }

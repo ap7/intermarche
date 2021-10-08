@@ -25,11 +25,6 @@ class RecapDeliveryViewModel(
 
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
 
-        if (itmMethod == null && mkpPackages.size == 1 || itmMethod != null && mkpPackages.isEmpty()){
-            actionNext.pushEvent(false)
-            return
-        }
-
         if (itmMethod != null) {
             deliveryRecap.add(RecapDeliveryItemItm(
                     chooseDeliveryUseCase.getSelectedSlot(),

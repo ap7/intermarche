@@ -66,6 +66,7 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Test
@@ -493,7 +494,7 @@ class CheckoutViewModelTest {
         given(FeatureFlippingConfig.isMkpV2Enabled()).willReturn(true)
 
         given(shoppingCart.getSnapShotCartTotalPrice()).willReturn(45.0)
-        given(shoppingCart.lastValorisationForCartsV2).willReturn(empty())
+        given(shoppingCart.lastValorisationForCartsV2).willReturn(BehaviorSubject.create())
         val viewModel = checkoutViewModel()
 
         //then

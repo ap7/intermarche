@@ -152,9 +152,10 @@ class ShoppingCartViewModel(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.alcoholPresentObservable().distinctUntilChanged()
-        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent ->
-            FourUple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
+                shoppingCart.alcoholPresentObservable().distinctUntilChanged(),
+                shoppingCart.lastValorisationForCartsV2.distinctUntilChanged()
+        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent, lastValorisation ->
+            FourUple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, lastValorisation), shoppingCart.countUniqueMkp > 0)
         }
     }
 
@@ -163,7 +164,7 @@ class ShoppingCartViewModel(
         return shoppingCart.getItems(ALL).mapNotNull { it.product.itemId }
     }
 
-    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: Optional<MutableMap<String, PreOrderStatus>>):
+    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: MutableMap<String, PreOrderStatus>):
             Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
@@ -172,10 +173,7 @@ class ShoppingCartViewModel(
 
         //Manage every seller cart
         sellerToItems.forEach { entry ->
-            var preOrderStatus: PreOrderStatus? = null
-            if (allPreOrderStatus.isPresent) {
-                preOrderStatus = allPreOrderStatus.get()[entry.key.id]
-            }
+            val preOrderStatus: PreOrderStatus? = allPreOrderStatus[entry.key.id]
             val uiBenefits = getBenefitsFromStatus(Optional(preOrderStatus))?.also { uiCartBenefits ->
                 uiSellerCartBenefits[entry.key.id] = uiCartBenefits
             }

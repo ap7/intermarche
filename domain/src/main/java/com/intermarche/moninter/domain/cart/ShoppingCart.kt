@@ -30,6 +30,7 @@ import io.reactivex.CompletableObserver
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
+import io.reactivex.subjects.BehaviorSubject
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 
@@ -178,7 +179,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 
     var lastGlobalCartValorisationV2: PreOrderStatus? = null
-    var lastValorisationForCartsV2: Optional<MutableMap<String, PreOrderStatus>> = empty()
+    var lastValorisationForCartsV2 = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
 
 
     var detailsPaniers: DetailsPaniers? = null
@@ -460,7 +461,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }
             }
         }
-        lastValorisationForCartsV2 = some(cartsValorizations)
+        lastValorisationForCartsV2.onNext(cartsValorizations)
     }
 
     fun syncBlocking(): Completable {

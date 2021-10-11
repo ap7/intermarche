@@ -26,11 +26,9 @@ import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.details.Additive
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
+import com.intermarche.moninter.domain.product.details.*
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
-import com.intermarche.moninter.domain.product.details.isAvoidableScore
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
@@ -56,6 +54,9 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
     val barsColors: ObservableField<IntArray> = ObservableField()
     val indicatorColor: ObservableField<Int?> = ObservableField()
 
+    val ecoScoreSmallImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreSmallImage()}")
+    val ecoScoreImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreImage()}")
+    val ecoScoreVisibility :ObservableBoolean = ObservableBoolean(productScoreInnit.ecoScore != null)
     val avoidablesVisibility :ObservableBoolean = ObservableBoolean(false)
     val avoidables: ObservableField<String> = ObservableField("").apply {
         addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {

@@ -166,6 +166,12 @@
                         <include layout="@layout/product_details_nutriscore"
                             bind:model="@{model.productNutriscore}" />
 
+                        <include layout="@layout/product_details_ecoscore"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="@dimen/value_16dp"
+							bind:model="@{model.scoreInnitViewModel.value}" />
+
                         <include layout="@layout/product_score_innit_section"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

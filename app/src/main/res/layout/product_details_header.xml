@@ -193,21 +193,29 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <ImageView
-                android:id="@+id/product_details_nutrition_level_image"
-                drawableRes="@{modelNutriscore.nutriScoreFirstTabImage}"
-                android:layout_width="@dimen/value_112dp"
-                android:layout_height="@dimen/value_56dp"
-                visible="@{modelNutriscore.hasNutriscore}"
-                android:contentDescription="@null"
-                android:layout_marginStart="@dimen/value_32dp"
-                android:scaleType="centerCrop"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:src="@drawable/ic_nutri_score_a" />
+			<ImageView
+				android:id="@+id/product_details_nutrition_level_image"
+				drawableRes="@{modelNutriscore.nutriScoreFirstTabImage}"
+				visible="@{modelNutriscore.hasNutriscore}"
+				android:layout_width="@dimen/value_112dp"
+				android:layout_height="@dimen/value_56dp"
+				android:layout_marginStart="@dimen/value_32dp"
+				android:contentDescription="@null"
+				android:scaleType="centerCrop"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				tools:src="@drawable/ic_nutri_score_a" />
 
-        </LinearLayout>
+			<ImageView
+				android:id="@+id/product_details_ecoscore_level_image"
+				imageUrl="@{modelInnit.ecoScoreSmallImageUrl}"
+				visible="@{modelInnit.ecoScoreVisibility}"
+				android:layout_width="70dp"
+				android:layout_height="40dp"
+				android:layout_marginStart="@dimen/value_32dp"
+				android:contentDescription="@null" />
+		</LinearLayout>
         <LinearLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/no_alimentary_legal_mention_container"

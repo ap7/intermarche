@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.product.ScoreInnitViewModel" />
+	</data>
+
+	<LinearLayout
+		visible="@{model.ecoScoreVisibility}"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center_vertical"
+		android:orientation="vertical">
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginTop="@dimen/value_12dp"
+			android:background="@color/stroke_score_color" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_12dp"
+			android:gravity="center_vertical"
+			android:orientation="horizontal">
+
+			<ImageView
+				imageUrl="@{model.ecoScoreImageUrl}"
+				android:layout_width="@dimen/value_112dp"
+				android:layout_height="80dp"
+				android:contentDescription="@null" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="@dimen/value_8dp"
+				android:layout_marginEnd="@dimen/value_16dp"
+				android:contentDescription="@null"
+				android:text="@string/score_innit_eco_score_explanation" />
+
+		</LinearLayout>
+	</LinearLayout>
+</layout>

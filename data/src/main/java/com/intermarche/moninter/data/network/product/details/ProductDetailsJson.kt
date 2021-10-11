@@ -154,6 +154,7 @@ data class ProductOriginJson(@SerializedName("paysElevage") val raisedAt: String
 @Parcelize
 data class ProductScoreInnitJson(@SerializedName("fit") val fit: Float?,
                                  @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
+                                 @SerializedName("ecoScore") val ecoScore: String?,
                                  @SerializedName("default", alternate = ["innit"]) val default: Float?,
                                  @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
                                  @SerializedName("labels") val labelsJson: ProductInnitLabelsJson? = null,

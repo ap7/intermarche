@@ -1980,6 +1980,8 @@
     <string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
     <string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
 
+	<string name="score_innit_eco_score_explanation">L\'Eco-Score indique l\'impact environnemental du produit, de sa production au recyclage de l\'emballage. Les produits sont classés de A (impact le - élevé), à E (impact le + élevé).\nCe score est affiché à titre expérimental.</string>
+
     <string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
     <string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
 

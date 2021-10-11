@@ -132,7 +132,7 @@ enum class ORIGIN_INFO_KEY(val isHighlighted: Boolean) {
 }
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>? = null) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>? = null, val ecoScore: String? = null) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -161,6 +161,9 @@ data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreL
 fun ProductScoreInnit.isAvoidableScore(): Boolean {
     return (score < 0f)
 }
+
+fun ProductScoreInnit.getEcoScoreSmallImage() = "smallEcoScore$ecoScore.png"
+fun ProductScoreInnit.getEcoScoreImage() = "ecoScore$ecoScore.png"
 
 @Parcelize
 data class ProductInnitQualification(val key: Int, val details: String?) : Parcelable

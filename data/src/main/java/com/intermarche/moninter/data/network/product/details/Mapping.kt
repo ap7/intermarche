@@ -176,7 +176,9 @@ fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()
                               avoidables = labelsJson?.avoidables?.mapNotNull { it.toProductInnitQualification() },
                               isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                                       ?: false,
-                              productInnitQualifications = if (qualificationList.isNotEmpty()) qualificationList else null)
+                              productInnitQualifications = if (qualificationList.isNotEmpty()) qualificationList else null,
+                                ecoScore = ecoScore)
+
         }
     }
 }

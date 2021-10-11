@@ -133,7 +133,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
      * *********************************************/
     val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
 
-        override fun onAddToFavouriteListClick(product: Product) {
+        override fun onAddToFavouriteListClick(product: Product,stoFormat: StoFormat?) {
             tagManager.sendAddToSHoppingListInteractionEvent(this@FavouriteProductsActivity, product.idProduit)
             ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
         }

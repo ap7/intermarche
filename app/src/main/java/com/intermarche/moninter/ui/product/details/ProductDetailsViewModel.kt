@@ -534,18 +534,18 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 productAlternativesContentVisibility.set(true)
                 productAlternatives.set(
                         AlternativeViewModel(productDetails.alternativesProducts,
-                                             shoppingCart,
-                                             resources,
-                                             dynamicPositionsRepository = dynamicPositionsRepository,
-                                             onIncentiveBlockSmartConsoClicked = {
-                                                 sendAlternativeProductInteraction()
-                                                 goMobileLandingInnit.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
-                                             },
-                                             productListener = object : ProductRegularListener {
-                                                 override fun onAddToFavouriteListClick(product: Product) {
-                                                     sendAlternativeProductInteraction()
-                                                     onAddToShoppingListClick.value = AddToShoppingList(product, null)
-                                                 }
+                                shoppingCart,
+                                resources,
+                                dynamicPositionsRepository = dynamicPositionsRepository,
+                                onIncentiveBlockSmartConsoClicked = {
+                                    sendAlternativeProductInteraction()
+                                    goMobileLandingInnit.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
+                                },
+                                productListener = object : ProductRegularListener {
+                                    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+                                        sendAlternativeProductInteraction()
+                                        onAddToShoppingListClick.value = AddToShoppingList(product, null)
+                                    }
 
                                                  override fun onRecommendationClick(product: Product) {
 

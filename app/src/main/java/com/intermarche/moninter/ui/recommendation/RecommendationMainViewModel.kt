@@ -62,7 +62,7 @@ open class RecommendationMainViewModel(
                     override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
                     }
 
-                    override fun onAddToFavouriteListClick(product: Product) {
+                    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
                         _addToShoppingListLiveData.postValue(Unit)
                     }
 

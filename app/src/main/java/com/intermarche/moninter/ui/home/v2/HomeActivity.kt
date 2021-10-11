@@ -260,7 +260,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
                             }
 
-                            override fun onAddToFavouriteListClick(product: Product) {/*Unused*/
+                            override fun onAddToFavouriteListClick(product: Product,stoFormat: StoFormat?) {/*Unused*/
                             }
 
                             override fun onRecommendationClick(product: Product) {

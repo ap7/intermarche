@@ -173,7 +173,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
     }
 
     private fun displayFragmentError() {
-        allowScanning = false
         val fragment = ScanEmptyFragment.newInstance(barcode = "")
         showScanResult(fragment)
         updateCornersColor(CornerStatus.ORANGE)
@@ -237,12 +236,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
             displayUpAsBack(true)
         }
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
-    }
-
-    fun onErrorSheetDismissed() {
-        if (!allowScanning) {
-            onErrorRetry()
-        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

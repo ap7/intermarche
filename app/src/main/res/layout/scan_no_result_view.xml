@@ -13,9 +13,18 @@
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
+		android:paddingBottom="@dimen/value_20dp"
 		android:paddingHorizontal="@dimen/value_8dp"
-		android:paddingVertical="@dimen/value_20dp">
+		android:paddingTop="@dimen/value_8dp">
 
+		<FrameLayout android:id="@+id/drag"
+			android:layout_width="@dimen/value_40dp"
+			android:layout_height="5dp"
+			android:layout_gravity="center_horizontal"
+			android:background="@drawable/shape_drag_buttom_sheet"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
 		<androidx.constraintlayout.widget.Group
 			android:id="@+id/group_unknown"
@@ -60,6 +69,7 @@
 			android:rotationY="180"
 			android:src="@drawable/ic_rect_camera_red"
 			android:layout_marginLeft="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_16dp"
 			app:tint="@color/black"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent" />
@@ -81,6 +91,7 @@
 			android:layout_width="@dimen/value_16dp"
 			android:layout_height="@dimen/value_16dp"
 			android:src="@drawable/ic_rect_camera_red"
+			android:layout_marginTop="@dimen/value_16dp"
 			app:tint="@color/black"
 			app:layout_constraintEnd_toEndOf="@id/barcode"
 			app:layout_constraintTop_toTopOf="parent" />
@@ -114,6 +125,7 @@
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_marginStart="@dimen/value_16dp"
+			android:layout_marginTop="@dimen/value_16dp"
 			android:fontFamily="@font/opensans_bold"
 			android:text="@{model.textTitle}"
 			android:textColor="@color/black"

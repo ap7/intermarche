@@ -235,10 +235,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_poc_emerch",
+      "id": "poc_emerch",
       "name": "POC E-merch",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_T2S_flux_indispo",
@@ -304,7 +304,7 @@
     {
       "id": "reCaptcha",
       "name": "captcha création de compte",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

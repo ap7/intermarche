@@ -99,7 +99,7 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
 
 
     override fun onAllItemsLoaded() {
-        disposables += homeView.observePendingOrders()
+        disposables += homeView.observeLastOrder()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({

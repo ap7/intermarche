@@ -46,7 +46,8 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
         isCancelable = isCancelable,
         items = items.map { it.toItem() },
         currency = Currency.getInstance(currency),
-        invoiceUrl = invoiceUrl)
+        invoiceUrl = invoiceUrl,
+        cancellationDateTime = cancellationDateTime)
 
 fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
         storeId = storeId,

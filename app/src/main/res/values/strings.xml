@@ -379,6 +379,9 @@
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive">À retirer le %s</string>
     <string name="home_pending_order_info_livraison">En livraison le %s</string>
+    <string name="home_canceled_order_info">Annulée le %s</string>
+    <string name="home_created_order_info">Créée le %s</string>
+    <string name="home_delivered_order_info">Livrée le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>

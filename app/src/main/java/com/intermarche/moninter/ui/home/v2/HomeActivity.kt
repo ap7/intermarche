@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.home.v2
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -75,7 +74,7 @@ import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
-import com.intermarche.moninter.ui.home.view.PendingOrderSection
+import com.intermarche.moninter.ui.home.view.LastOrderSection
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -88,7 +87,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
@@ -502,14 +500,14 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
 
 
-        disposables += viewModel.loyaltyPendingOrderZip.subscribe({
+        disposables += viewModel.loyaltyLastOrderZip.subscribe({
                                                                       it.second?.infos?.stickersBalances?.let { stickersBalances ->
                                                                           tagManager.sendStickersBalances(stickersBalances)
                                                                       }
-                                                                      val uiPendingOrder = it.first
-                                                                      if (uiPendingOrder.isPresent) {
+                                                                      val uiLastOrder = it.first
+                                                                      if (uiLastOrder.isPresent) {
                                                                           home_pending_order_compose.setContent {
-                                                                              PendingOrderSection(orderInfo = uiPendingOrder.get(), onOrderClick = {orderPlaced ->
+                                                                              LastOrderSection(orderInfo = uiLastOrder.get(), onOrderClick = { orderPlaced ->
                                                                                   goTo(OrderDetailActivity.createIntent(this, orderPlaced))
                                                                               })
                                                                           }

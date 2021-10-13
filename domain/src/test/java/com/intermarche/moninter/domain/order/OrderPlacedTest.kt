@@ -25,49 +25,6 @@ class OrderPlacedTest {
     }
 
     @Test
-    fun should_nearest_order_be_one_with_nearest_pickup_date() {
-        val start1 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS)
-        val start2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 10, 30), ZONE_ID_PARIS)
-        val start3 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 14, 30), ZONE_ID_PARIS)
-
-        val order1 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start1))
-
-        val order2 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start2))
-
-        val order3 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start3))
-
-        val orders = listOf(order3, order2, order1)
-
-        Truth.assertThat(orders.nearestPickupTimeOrder()).isEqualTo(order1)
-    }
-
-    @Test
-    fun should_nearest_order_be_most_recently_created_when_same_time_slot() {
-        val startDateTimeForTwoOrders = ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS)
-        val start2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 11, 30), ZONE_ID_PARIS)
-
-
-        val creationDate1 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS)
-        val creationDate2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 11, 30), ZONE_ID_PARIS)
-        val creationDate3 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 17, 30), ZONE_ID_PARIS)
-
-        val order1 = orderPlaced.copy(creationDateTime = creationDate1, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = startDateTimeForTwoOrders))
-
-        val order2 = orderPlaced.copy(creationDateTime = creationDate2, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start2))
-
-        val order3 = orderPlaced.copy(creationDateTime = creationDate3, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = startDateTimeForTwoOrders))
-
-        val orders = listOf<OrderPlaced>(order1, order2, order3)
-
-        Truth.assertThat(orders.nearestPickupTimeOrder()).isEqualTo(order3)
-    }
-
-    @Test
-    fun should_nearest_pickup_time_order_be_null_when_orders_empty() {
-        Truth.assertThat(listOf<OrderPlaced>().nearestPickupTimeOrder()).isNull()
-    }
-
-    @Test
     fun should_delegate_pickup_time_order() {
         val start = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
         val order = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start))

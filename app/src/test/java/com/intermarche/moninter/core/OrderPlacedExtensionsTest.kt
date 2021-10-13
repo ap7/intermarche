@@ -26,7 +26,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Enregistrée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Enregistrée")
     }
 
     @Test
@@ -34,7 +34,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Confirmée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Confirmée")
     }
 
     @Test
@@ -42,7 +42,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("En préparation")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En préparation")
     }
 
     @Test
@@ -50,7 +50,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.READY)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Préparée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Préparée")
     }
 
     @Test
@@ -58,7 +58,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("En livraison")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En livraison")
     }
 
     @Test
@@ -66,7 +66,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Livrée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Livrée")
     }
 
     @Test
@@ -74,7 +74,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.DENIED)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Refusée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Refusée")
     }
 
     @Test
@@ -82,7 +82,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CANCELED)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Annulée")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Annulée")
     }
 
     @Test
@@ -90,7 +90,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
-        Truth.assertThat(order.toStatusLabel(androidResources, null)).isEqualTo("Contactez votre magasin")
+        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Contactez votre magasin")
     }
 
     @Test

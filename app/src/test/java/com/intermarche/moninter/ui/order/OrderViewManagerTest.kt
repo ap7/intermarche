@@ -6,6 +6,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.utils.mock
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -21,6 +24,11 @@ class OrderViewManagerTest {
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val order = data.domain.orders[0]
     private val defaultLocale = Locale.FRANCE
+
+    @Before
+    fun setUp() {
+        WordingServiceImp.wordingRepository = mock()
+    }
 
     @Test
     fun should_map_order_details_recap() {

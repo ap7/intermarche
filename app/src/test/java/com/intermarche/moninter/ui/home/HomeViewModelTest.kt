@@ -52,6 +52,7 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
@@ -123,6 +124,7 @@ class HomeViewModelTest {
         FeatureFlippingLocal.init(mockPrefs)
         productData = productData()
         storeData = storeData()
+        WordingServiceImp.wordingRepository = mock()
         orderData = orderData()
         shoppingCart = mock()
         adsFactory = mock()
@@ -306,7 +308,7 @@ class HomeViewModelTest {
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
             .willReturn(Single.just(orderData.domain.orders))
         // Then
-        viewModel.observePendingOrders()
+        viewModel.observeLastOrder()
             .test()
             .assertNoErrors()
             .assertValueCount(1)
@@ -319,7 +321,7 @@ class HomeViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // When
-        viewModel.observePendingOrders()
+        viewModel.observeLastOrder()
             .test()
             // Then
             .assertValue(Optional())
@@ -332,7 +334,7 @@ class HomeViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
         // When
-        viewModel.observePendingOrders()
+        viewModel.observeLastOrder()
             .test()
             // Then
             .assertValue(Optional())
@@ -348,7 +350,7 @@ class HomeViewModelTest {
             .willReturn(Single.just(orderData.domain.orders))
 
         // When
-        val testObserver = viewModel.observePendingOrders().test()
+        val testObserver = viewModel.observeLastOrder().test()
         viewModel.retryPendingOrders()
 
         // Then

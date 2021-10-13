@@ -32,7 +32,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.*
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -74,7 +73,6 @@ import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.functions.BiFunction
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
@@ -112,7 +110,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
-    private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
+    private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
     private val storeRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
@@ -167,27 +165,29 @@ class HomeViewModel(shoppingCart: ShoppingCart,
             }
 
 
-    fun observePendingOrders(): Observable<Optional<UiPendingOrder>> {
-        return pendingOrdersRetry.flatMap {
+    fun observeLastOrder(): Observable<Optional<UiLastOrder>> {
+        return lastOrderRetry.flatMap {
             if (userSession.isSignedIn()) {
                 orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
                                                    withOnGoing = true,
+                                                   withFulfilled = true,
                                                    withProductDetails = true,
                                                    withStoreDetails = true,
-                                                   resultCount = 999,
+                                                   withBillingAddress = false,
+                                                   resultCount = 1,
                                                    storeId = userLocalStoreRepository.getLocalStore()?.id
                                                            ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .flatMap { orderList ->
-                            orderList.nearestPickupTimeOrder()?.let { order ->
-                                Single.create<Optional<UiPendingOrder>> {
-                                    it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName, remoteOrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig)))
+                            orderList.firstOrNull()?.let { order ->
+                                Single.create<Optional<UiLastOrder>> {
+                                    it.onSuccess(Optional(order.toUiLastOrder(androidResources, userProfile.getAccount()?.firstName, remoteOrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig)))
                                 }
                             }
-                                    ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+                                    ?: Single.create<Optional<UiLastOrder>> { it.onSuccess(Optional()) }
                         }
             } else {
-                Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+                Single.create<Optional<UiLastOrder>> { it.onSuccess(Optional()) }
             }
                     .toObservable()
         }
@@ -224,7 +224,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
         }.doOnSubscribe { loyaltyRetry.onNext(false) }
     }
 
-    val pendingOrdersMaybe = observePendingOrders()
+    private val lastOrderMaybe = observeLastOrder()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .onErrorReturn {
@@ -241,20 +241,20 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                 LoyaltyState(null, NOT_CONNECTED)
             }
 
-    val loyaltyPendingOrderZip = Observable.zip(pendingOrdersMaybe,
-                                                loyaltyMaybe,
-                                                remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable(),
-                                                { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
+    val loyaltyLastOrderZip = Observable.zip(lastOrderMaybe,
+                                             loyaltyMaybe,
+                                             remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable(),
+                                             { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
                                                     Triple(uiPendingOrder, loyaltyState, nbToBonus)
                                                 }
     ).doOnNext {
-        val uiPendingOrder = it.first
+        val lastOrder = it.first
         val loyaltyState = it.second
         loyaltyHomeViewModel.numberVisitToBonus = it.third
         if (FeatureFlippingConfig.isOptimFidEnabled()) {
             loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
         } else {
-            loyaltyHomeViewModel.handleLoyaltyStateLegacy(loyaltyState, userFirstName, !uiPendingOrder.isPresent)
+            loyaltyHomeViewModel.handleLoyaltyStateLegacy(loyaltyState, userFirstName, !lastOrder.isPresent)
         }
     }
 
@@ -299,7 +299,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
     fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
-    fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
+    fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
     fun retryStoreLoad(): Unit = storeRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)

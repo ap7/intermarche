@@ -24,7 +24,8 @@ data class OrderPlaced(
         val isCancelable: Boolean,
         val items: List<Item>,
         val currency: Currency,
-        val invoiceUrl: String?) : Parcelable {
+        val invoiceUrl: String?,
+        val cancellationDateTime : ZonedDateTime? = null) : Parcelable {
 
     @Parcelize
     data class Item(val isProductReplacementOn: Boolean,

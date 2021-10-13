@@ -169,7 +169,7 @@ class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources,
                                            resources.getPluralString(R.plurals.account_orders_item_count, order.itemCount, order.itemCount),
                                            PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable))
     val orderStoreName = order.getStoreLabel(resources)
-    val orderStatus = order.toStatusLabel(resources, remoteOrderStatusConfig)
+    val orderStatus = order.toStatusLabel(remoteOrderStatusConfig)
     val orderStatusColor = order.toStatusColorRes(resources, remoteOrderStatusConfig)
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()
 

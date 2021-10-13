@@ -25,7 +25,8 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("totalBri") val totalBri: Double,
             @SerializedName("totalBonsAchat") val totalBonsAchat: Double,
             @SerializedName("totalCodeReduction") val totalCodeReduction: Double,
-            @SerializedName("urlFacture") val invoiceUrl: String?) {
+            @SerializedName("urlFacture") val invoiceUrl: String?,
+            @SerializedName("dateAnnulation") val cancellationDateTime: ZonedDateTime? = null) {
 
         data class TimeSlotJson(@SerializedName("date") val date: String,
                                 @SerializedName("heureDebut") val start: String,

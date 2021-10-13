@@ -95,7 +95,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                                       remoteOrderStatusConfig: RemoteOrderStatusConfig? = null) =
         UiOrderDetailsRecap(recapItem = this,
                             orderNumber = orderNumber,
-                            statusLabel = toStatusLabel(resources, remoteOrderStatusConfig),
+                            statusLabel = toStatusLabel(remoteOrderStatusConfig),
                             statusColorRes = toStatusColorRes(resources, remoteOrderStatusConfig),
                             pickUpDateTime = toPickUpDateTimeLabel(locale),
                             accessModeLabel = deliveryMethod.toLabel(resources),

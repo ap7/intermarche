@@ -564,7 +564,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
                                                  override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
                                                      sendAlternativeProductInteraction()
-                                                     onShowDetails.value = product
+                                                     onShowDetails.value = productItemViewModel.cellModel.product
                                                  }
 
                                              },

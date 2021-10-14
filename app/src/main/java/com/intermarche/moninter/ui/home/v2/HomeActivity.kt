@@ -11,8 +11,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.ui.unit.ExperimentalUnitApi
 import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
@@ -64,6 +62,7 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
@@ -71,11 +70,13 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductR
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
+import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeStoreLayout
 import com.intermarche.moninter.ui.home.view.LastOrderSection
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
+import com.intermarche.moninter.ui.home.view.RedoOrderCompose
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
@@ -422,8 +423,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         }
     }
 
-    @ExperimentalUnitApi
-    @ExperimentalMaterialApi
     override fun onResume() {
         super.onResume()
         manageInAppBatch()
@@ -501,29 +500,30 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
 
         disposables += viewModel.loyaltyLastOrderZip.subscribe({
-                                                                      it.second?.infos?.stickersBalances?.let { stickersBalances ->
-                                                                          tagManager.sendStickersBalances(stickersBalances)
-                                                                      }
-                                                                      val uiLastOrder = it.first
-                                                                      if (uiLastOrder.isPresent) {
-                                                                          home_pending_order_compose.setContent {
-                                                                              LastOrderSection(orderInfo = uiLastOrder.get(), onOrderClick = { orderPlaced ->
-                                                                                  goTo(OrderDetailActivity.createIntent(this, orderPlaced))
-                                                                              })
-                                                                          }
-                                                                          home_pending_order_compose.show()
-                                                                      } else {
-                                                                          home_pending_order_compose.go()
-                                                                      }
+                                                                   it.second?.infos?.stickersBalances?.let { stickersBalances ->
+                                                                       tagManager.sendStickersBalances(stickersBalances)
+                                                                   }
+                                                                   val uiLastOrder = it.first
+                                                                   if (uiLastOrder.isPresent) {
+                                                                       disposables += viewModel.remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
+                                                                               .subscribeOn(ItmSchedulers.io())
+                                                                               .observeOn(ItmSchedulers.mainThread())
+                                                                               .subscribe({ daysNumber ->
+                                                                                              showLastOrderCompose(uiLastOrder.get(), daysNumber)
+                                                                                          }, {
+                                                                                              showLastOrderCompose(uiLastOrder.get(), 7)
+                                                                                          })
 
-
-                                                                  }, {
-                                                                      Timber.e(it.toString())
-                                                                      CrashlyticsExceptionReporter.reportNotFatalException(
-                                                                              it,
-                                                                              "${HomeActivity::class.java.simpleName}OnResume"
-                                                                      )
-                                                                  })
+                                                                   } else {
+                                                                       home_last_order_compose.go()
+                                                                   }
+                                                               }, {
+                                                                   Timber.e(it.toString())
+                                                                   CrashlyticsExceptionReporter.reportNotFatalException(
+                                                                           it,
+                                                                           "${HomeActivity::class.java.simpleName}OnResume"
+                                                                   )
+                                                               })
 
         val welcomeMsg = viewModel.getWelcomeMsg(
                 viewModel.userFirstName,
@@ -531,6 +531,21 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 Calendar.getInstance()
         )
         bindings.txtUserName.wording = welcomeMsg
+    }
+
+    private fun showLastOrderCompose(uiLastOrder: UiLastOrder, numberOfDays: Long) {
+        home_last_order_compose.setContent {
+            if (FeatureFlippingConfig.isRepasserCommandeEnabled() && viewModel.doShowRedoOrderSection(uiLastOrder.order, numberOfDays)) {
+                RedoOrderCompose {
+                    goTo(AccountOrdersListWithMarketPlaceActivity.createIntent(this))
+                }
+            } else {
+                LastOrderSection(orderInfo = uiLastOrder, onOrderClick = { orderPlaced ->
+                    goTo(OrderDetailActivity.createIntent(this, orderPlaced))
+                })
+            }
+        }
+        home_last_order_compose.show()
     }
 
     override fun syncWithRemoteConfig(error: Throwable?) {
@@ -631,7 +646,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
                 }
                 COMMANDES -> {
-                    rearrangeItemView(R.id.home_pending_order_compose, index)
+                    rearrangeItemView(R.id.home_last_order_compose, index)
                 }
                 LOYALTY -> {
                     rearrangeItemView(R.id.home_loyalty_container, index)

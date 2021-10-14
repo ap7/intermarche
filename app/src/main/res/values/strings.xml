@@ -1773,8 +1773,11 @@
     <string name="label_search_scan_only_product">Scannez un produit…</string>
     <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
-    <string name="my_order_home_title_customisation">Ma commande en cours</string>
+    <string name="my_order_home_title_customisation">Mes commandes</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
+    <string name="home_redo_order_title_first_part">Nouveau</string>
+    <string name="home_redo_order_title_second_part">Courses minute</string>
+    <string name="home_redo_order_action">Repasser commande</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>

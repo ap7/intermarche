@@ -294,7 +294,7 @@
                         </androidx.cardview.widget.CardView>
 
                         <androidx.compose.ui.platform.ComposeView
-                            android:id="@+id/home_pending_order_compose"
+                            android:id="@+id/home_last_order_compose"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"/>
 

@@ -305,6 +305,12 @@
       "id": "reCaptcha",
       "name": "captcha création de compte",
       "isEnabled": true
+    },
+    {
+      "id": "repasser_commande",
+      "name": "Repasser commande",
+      "description": "gestion de l'affichage du repasser commande sur la home",
+      "isEnabled": true
     }
   ]
 }

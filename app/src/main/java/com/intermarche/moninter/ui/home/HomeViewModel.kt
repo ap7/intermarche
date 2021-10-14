@@ -28,9 +28,17 @@ import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.incidents.StatusIncidents.CLOSED
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.*
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.CANCELED
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.CONTACT_STORE
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
@@ -49,7 +57,12 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
-import com.intermarche.moninter.domain.store.user.*
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -255,6 +268,16 @@ class HomeViewModel(shoppingCart: ShoppingCart,
             loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
         } else {
             loyaltyHomeViewModel.handleLoyaltyStateLegacy(loyaltyState, userFirstName, !lastOrder.isPresent)
+        }
+    }
+
+    fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
+        val nowDate = ZonedDateTime.now()
+        return when (orderPlaced.status) {
+            DELIVERED -> nowDate.isAfter(orderPlaced.deliveryDateTime?.plusDays(numberOfDays))
+            CANCELED -> nowDate.isAfter(orderPlaced.cancellationDateTime?.plusDays(numberOfDays))
+            DENIED, CONTACT_STORE -> nowDate.isAfter((orderPlaced.cancellationDateTime ?: orderPlaced.creationDateTime).plusDays(numberOfDays))
+            else -> false
         }
     }
 

@@ -60,8 +60,7 @@ fun ListCellProducts(
             CellProduct(
                     cellModel = product,
                     isUserConnected = isUserConnected,
-                    listener = listener,
-                    cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY
+                    listener = listener
             )
             Divider(color = colorResource(id = R.color.light_grey))
         }
@@ -656,13 +655,17 @@ fun CreatePriceContent(
                         fontFamily = boldIntermarche
                     )
                 }
-                if (cellModel.pricePerUnit != null && cellModel.product.isAvailable) {
-                    Text(
-                        text = cellModel.pricePerUnit.toString(),
-                        fontSize = 10.sp,
-                        fontFamily = RegularIntermarche
-                    )
+                val alpha = if (cellModel.pricePerUnit != null && cellModel.product.isAvailable) {
+                    1.0f
+                } else {
+                    0.0f
                 }
+                Text(
+                    text = cellModel.pricePerUnit?.toString() ?: "",
+                    fontSize = 10.sp,
+                    fontFamily = RegularIntermarche,
+                    modifier = Modifier.alpha(alpha)
+                )
             }
         }
     }

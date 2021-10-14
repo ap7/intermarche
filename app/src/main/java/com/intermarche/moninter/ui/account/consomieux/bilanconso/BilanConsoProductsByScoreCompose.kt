@@ -101,7 +101,6 @@ fun CreateProductsByScoreHeader(
     ) {
         Text(
                 text = stringResource(id = R.string.products_by_score_header_explanation),
-                fontFamily = boldOpen,
                 color = colorResource(id = R.color.intermarche_grey),
                 fontSize = 12.sp,
         )

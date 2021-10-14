@@ -49,42 +49,43 @@ fun AlternativesCellProductList(
         listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     MonInterTheme {
-    LazyColumn {
-        mainProduct?.let {
-            item {
-                CellProduct(
-                        cellModel = it,
-                        isUserConnected = isUserConnected,
-                        listener = listener
-                )
-            }
-        }
-        item {
-            HeaderAlternatives()
-        }
-        if (loading) {
-            item {
-                HorizontalLoadingBar()
-            }
-        }
-
-        listProducts?.let {
-            items(listProducts) { product ->
-                CellProduct(
-                        cellModel = product,
-                        isUserConnected = isUserConnected,
-                        listener = listener
-                )
-                Divider(color = colorResource(id = R.color.light_grey))
-            }
-        } ?: kotlin.run {
-            if (!loading) {
+        Column(modifier = Modifier.fillMaxHeight()) {
+            LazyColumn {
+                mainProduct?.let {
+                    item {
+                        CellProduct(
+                            cellModel = it,
+                            isUserConnected = isUserConnected,
+                            listener = listener
+                        )
+                    }
+                }
                 item {
+                    HeaderAlternatives()
+                }
+                if (loading) {
+                    item {
+                        HorizontalLoadingBar()
+                    }
+                }
+
+                listProducts?.let {
+                    items(listProducts) { product ->
+                        CellProduct(
+                            cellModel = product,
+                            isUserConnected = isUserConnected,
+                            listener = listener
+                        )
+                        Divider(color = colorResource(id = R.color.light_grey))
+                    }
+                }
+            }
+            if (!loading && listProducts == null) {
+                Column(modifier = Modifier.fillMaxHeight()) {
                     ErrorState(onClickPrimaryAction = listenerRetry)
                 }
             }
         }
-    }
     }
 }
 

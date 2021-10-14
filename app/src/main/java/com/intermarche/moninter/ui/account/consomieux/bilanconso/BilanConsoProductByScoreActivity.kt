@@ -57,6 +57,7 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
     private fun startRequest() {
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
             val reportEntry = intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
+            scoreTitle = it.labelHeader ?: ""
             setTitleInToolbar("${it.labelHeader} (${reportEntry?.products?.size})")
             viewModel.getProductsByScore(it, (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected), reportEntry)
         }

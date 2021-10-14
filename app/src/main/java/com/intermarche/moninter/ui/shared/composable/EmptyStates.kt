@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -46,6 +47,7 @@ fun EmptyState(
             Text(
                 text = stringResource(id = it),
                 style = MaterialTheme.typography.body1,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = DP_16)
             )
         }
@@ -55,7 +57,7 @@ fun EmptyState(
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp))
+                        .padding(top = 24.dp, start = 24.dp, end = 24.dp))
         }
     }
 }
@@ -63,8 +65,8 @@ fun EmptyState(
 @Composable
 fun ErrorState(
     titleRef: Int = R.string.title_inactivity_tunel_popup,
-    descRef: Int = R.string.payment_validation_error_retry,
-    imageRef: Int = R.drawable.img_error_email,
+    descRef: Int = R.string.error_operation_failed,
+    imageRef: Int = R.drawable.img_warning_connect,
     primaryActionLabelRef: Int = R.string.retry,
     onClickPrimaryAction: (() -> Unit)
 ) {
@@ -118,6 +120,16 @@ private fun display() {
                 Loader()
             }
             Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun displayError() {
+    MonInterTheme {
+        Column {
+            ErrorState(onClickPrimaryAction = {})
         }
     }
 }

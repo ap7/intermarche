@@ -2364,7 +2364,7 @@
 
 	<!-- Reports Products By Score-->
 	<string name="products_by_score_header_explanation">Découvrez nos recommandations de produits mieux notés (dont 1 moins cher) !\nPour cela, cliquez sur le bouton rouge à double flèche.\n</string>
-	<string name="products_by_score_explanation_validate">OK J\'ai compris</string>
+	<string name="products_by_score_explanation_validate">J\'ai compris</string>
 
 	<!-- Product Alternatives -->
 	<string name="alternatives_product_title">Produits de remplacement</string>

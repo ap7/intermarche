@@ -257,6 +257,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val innitTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val ecoScoreTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
     val goToPreferencesNutritionInnitListingObservable: MutableLiveData<Boolean> = MutableLiveData()
     val liveDataCanDisplayHighlights: MutableLiveData<Boolean> = MutableLiveData()
@@ -423,6 +424,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun onInnitTopClicked() {
         innitTopClickedObservable.value = true
+    }
+
+    fun onEcoscoreTopClicked() {
+        ecoScoreTopClickedObservable.value = true
     }
 
     /* ****************************************
@@ -680,7 +685,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             bindBenefits(productDetails.product.benefitList)
         }
 
-        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null || !product.description.isNullOrBlank())
+        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null || !product.description.isNullOrBlank() || productDetails.getScoreInnit() != null)
 
         if (countDownTimerFlashSale == null) {
             countDownTimerFlashSale = productDetails.product.benefits.firstOrNull { it.flashSale != null }?.getCountDownTimerFlashSale(flashSaleViewModel, resources = resources, product = productDetails.product, onFinished = {

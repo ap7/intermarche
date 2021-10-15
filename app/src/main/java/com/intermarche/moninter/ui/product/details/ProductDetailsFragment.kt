@@ -19,6 +19,7 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
+import com.github.mikephil.charting.utils.Utils
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
@@ -83,9 +84,14 @@ open class ProductDetailsFragment : BaseFragment() {
         unsafeTab?.let { tab ->
             val selectedTab = viewModel.getTabFromIndex(tab.position)
             selectedTab?.let {
-                binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(it.viewAnchor) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height)
+                scrollToTopOfView(it.viewAnchor)
             }
         }
+    }
+
+    fun scrollToTopOfView(view: View?) {
+        val offset = if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(48) ?: 0
+        binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset)
     }
 
     private fun updateScrollTabValue(scrollY: Int) {
@@ -141,7 +147,10 @@ open class ProductDetailsFragment : BaseFragment() {
             onLabelClicked(it.first, it.second)
         })
         viewModel.innitTopClickedObservable.observe(viewLifecycleOwner, Observer {
-            scrollToView(binding.root.findViewById(R.id.score_container), true)
+            scrollToTopOfView(binding.root.findViewById(R.id.score_container))
+        })
+        viewModel.ecoScoreTopClickedObservable.observe(viewLifecycleOwner, Observer {
+            scrollToTopOfView(binding.root.findViewById(R.id.container_ecoscore))
         })
         viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer { expanded ->
             if (expanded) {

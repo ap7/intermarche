@@ -53,6 +53,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
 
     val disposables: CompositeDisposable = CompositeDisposable()
     var lastEanScanned = ""
+    var lastBottomshetState: Int = -1
     var allowScanning = true
 
     companion object {
@@ -236,6 +237,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
             displayUpAsBack(true)
         }
         allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
+        lastBottomshetState = state
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -244,13 +246,22 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
                 goTo(HomeActivity.createIntent(this))
                 finish()
             } else {
-                if (supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) != null) {
-                   dismissBottomSheet()
-                } else {
-                    super.onBackPressed()
-                }
+                    onBackPressed()
             }
         }
         return true
+    }
+
+    override fun onBackPressed() {
+        val bottomSheet = supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) as ProductQuickViewFragment?
+        if (bottomSheet != null) {
+            when (lastBottomshetState) {
+                BottomSheetBehavior.STATE_EXPANDED -> bottomSheet.collapseBottomSheet()
+                BottomSheetBehavior.STATE_HIDDEN -> super.onBackPressed()
+                else -> dismissBottomSheet()
+            }
+        } else {
+            super.onBackPressed()
+        }
     }
 }

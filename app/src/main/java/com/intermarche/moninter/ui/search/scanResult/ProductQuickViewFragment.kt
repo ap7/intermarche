@@ -1,12 +1,11 @@
 package com.intermarche.moninter.ui.search.scanResult
 
+import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.MenuItem
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.view.ViewGroup.MarginLayoutParams
+import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.get
 import androidx.core.view.updateLayoutParams
@@ -32,6 +31,7 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.*
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductQuickViewFragment : BottomSheetDialogFragment() {
@@ -88,12 +88,14 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     }
 
     var initialProductCellHeight: Int? = null
+    var behavior: BottomSheetBehavior<FrameLayout>? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
         binding.model = viewModel
         binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
         dialog?.setOnShowListener {
             (it as? BottomSheetDialog)?.behavior?.let { bottomSheetBehavior ->
+                behavior = bottomSheetBehavior
                 bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
                 previousState = STATE_COLLAPSED
                 bottomSheetBehavior.peekHeight = 0
@@ -219,6 +221,20 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             topToBottom = binding.quickView.drag.id
         }
     }
+
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        // Since the BottomSheet intercepts all the back pressed signals, we need to override the Dialog creation here
+        return object : BottomSheetDialog(requireContext(), theme) {
+            override fun onBackPressed() {
+                if (behavior.state == STATE_EXPANDED) {
+                    collapseBottomSheet()
+                } else {
+                    super.onBackPressed()
+                }
+            }
+        }
+    }
+
     override fun onDismiss(dialog: DialogInterface) {
         (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(BottomSheetBehavior.STATE_HIDDEN)
         super.onCancel(dialog)
@@ -230,6 +246,11 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             true
         } else super.onOptionsItemSelected(item)
     }
+
+    fun collapseBottomSheet() {
+        behavior?.state = STATE_COLLAPSED
+    }
+
 }
 
 

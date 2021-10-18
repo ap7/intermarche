@@ -41,9 +41,9 @@ fun captureSelectedValue(view: Spinner): Any = view.selectedItem
 
 @InverseBindingAdapter(attribute = "selectedReportDate")
 fun getSelectedDate(spinner: Spinner): BilanConsoDateSelected {
-    return BilanConsoDateSelected.values().first {
+    return BilanConsoDateSelected.values().firstOrNull {
         (spinner.selectedItem as String) == spinner.context.getString(it.wording)
-    }
+    } ?: BilanConsoDateSelected.LAST_YEAR
 }
 
 fun setSpinnerListener(spinner: Spinner, listener: InverseBindingListener) {

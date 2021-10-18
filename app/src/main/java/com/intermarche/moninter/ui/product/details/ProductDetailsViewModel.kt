@@ -685,7 +685,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             bindBenefits(productDetails.product.benefitList)
         }
 
-        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null || !product.description.isNullOrBlank() || productDetails.getScoreInnit() != null)
+        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null || !product.description.isNullOrBlank() || productDetails.getScoreInnit() != null || productDetails.informations != null)
 
         if (countDownTimerFlashSale == null) {
             countDownTimerFlashSale = productDetails.product.benefits.firstOrNull { it.flashSale != null }?.getCountDownTimerFlashSale(flashSaleViewModel, resources = resources, product = productDetails.product, onFinished = {

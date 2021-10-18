@@ -760,8 +760,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             ProductDetailsActivity.NavigationTabs.INFOS -> tab.shouldBeDisplayed = productInfoSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.NUTRITION -> tab.shouldBeDisplayed = productNutritionSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed = productAlternativesSectionVisibility.get()
-            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == true
-            ProductDetailsActivity.NavigationTabs.INDEXES -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false
+            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false
+            ProductDetailsActivity.NavigationTabs.INDEXES -> tab.shouldBeDisplayed = productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false && !(scoreInnitViewModel.get()?.isPresent ?: true)
             ProductDetailsActivity.NavigationTabs.SELLER -> tab.shouldBeDisplayed = hasMarketPlaceSeller
             ProductDetailsActivity.NavigationTabs.OFFERS -> {
                 tab.shouldBeDisplayed = hasSimilarOffer.get()

@@ -29,6 +29,7 @@ fun AlternativesActivityProductList(
     val loading = viewModel.loading.observeAsState()
     val mainProduct = viewModel.mainProduct.observeAsState()
     val listProducts = viewModel.listCellProductsAlternatives.observeAsState()
+    val error = viewModel.error.observeAsState()
 
     AlternativesCellProductList(
             mainProduct = mainProduct.value,
@@ -36,7 +37,8 @@ fun AlternativesActivityProductList(
             isUserConnected = viewModel.isUserSignedIn(),
             loading = loading.value ?: true,
             listenerRetry = listenerRetry,
-            listener = listener)
+            listener = listener,
+            throwable = error.value)
 }
 
 @Composable
@@ -46,7 +48,8 @@ fun AlternativesCellProductList(
         isUserConnected: Boolean = false,
         loading: Boolean,
         listenerRetry: () -> Unit,
-        listener: (CellProductActions, CellProductModel) -> Unit
+        listener: (CellProductActions, CellProductModel) -> Unit,
+        throwable: Throwable? = null
 ) {
     MonInterTheme {
         Column(modifier = Modifier.fillMaxHeight()) {
@@ -82,7 +85,7 @@ fun AlternativesCellProductList(
             }
             if (!loading && listProducts == null) {
                 Column(modifier = Modifier.fillMaxHeight()) {
-                    ErrorState(onClickPrimaryAction = listenerRetry)
+                    ErrorState(onClickPrimaryAction = listenerRetry, throwable = throwable)
                 }
             }
         }

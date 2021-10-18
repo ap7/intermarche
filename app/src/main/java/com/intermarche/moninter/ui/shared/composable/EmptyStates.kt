@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.NetworkUnavailableException
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
 fun EmptyState(
@@ -41,6 +43,7 @@ fun EmptyState(
         Text(
             text = stringResource(id = titleRef),
             style = MaterialTheme.typography.h4,
+            textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = DP_16)
         )
         descRef?.let {
@@ -57,7 +60,8 @@ fun EmptyState(
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp, start = 24.dp, end = 24.dp))
+                        .height(70.dp)
+                        .padding(top = 24.dp, start = 64.dp, end = 64.dp))
         }
     }
 }
@@ -65,13 +69,14 @@ fun EmptyState(
 @Composable
 fun ErrorState(
     titleRef: Int = R.string.title_inactivity_tunel_popup,
-    descRef: Int = R.string.error_operation_failed,
+    descRef: Int? = null,
     imageRef: Int = R.drawable.img_warning_connect,
     primaryActionLabelRef: Int = R.string.retry,
-    onClickPrimaryAction: (() -> Unit)
+    onClickPrimaryAction: (() -> Unit),
+    throwable: Throwable? = null,
 ) {
     EmptyState(
-            titleRef,
+            throwable?.toCommonErrorStringRes() ?: titleRef,
             descRef,
             imageRef,
             primaryActionLabelRef,
@@ -129,7 +134,7 @@ private fun display() {
 private fun displayError() {
     MonInterTheme {
         Column {
-            ErrorState(onClickPrimaryAction = {})
+            ErrorState(descRef = null, onClickPrimaryAction = {}, throwable = NetworkUnavailableException(""))
         }
     }
 }

@@ -34,6 +34,7 @@ fun ProductsByScoreActivityList(
     val loadingState = viewmodel.loading.observeAsState()
     val displayHeaderState = viewmodel.displayHeader.observeAsState()
     val listProductsState = viewmodel.listCellProductsByScore.observeAsState()
+    val error = viewmodel.error.observeAsState()
 
     ProductsByScoreList(
             loadingState.value ?: true,
@@ -42,7 +43,8 @@ fun ProductsByScoreActivityList(
             viewmodel.isUserSignedIn(),
             listenerMessage,
             listenerRetry,
-            listener)
+            listener,
+            error.value)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -53,7 +55,8 @@ fun ProductsByScoreList(loading: Boolean,
                         isUserConnected: Boolean,
                         listenerMessage: () -> Unit,
                         listenerRetry: () -> Unit,
-                        listener: (CellProductActions, CellProductModel) -> Unit) {
+                        listener: (CellProductActions, CellProductModel) -> Unit,
+                        throwable: Throwable? = null) {
     MonInterTheme {
     if (loading) {
         HorizontalLoadingBar()
@@ -83,7 +86,7 @@ fun ProductsByScoreList(loading: Boolean,
         }
     } ?: kotlin.run {
         if (!loading) {
-            ErrorState(onClickPrimaryAction = listenerRetry)
+            ErrorState(onClickPrimaryAction = listenerRetry, throwable = throwable)
         }
     }
     }

@@ -48,6 +48,7 @@ class AlternativesProductViewModel(
     val mainProduct = MutableLiveData<CellProductModel>()
     val listCellProductsAlternatives = MutableLiveData<List<CellProductModel>?>()
     val loading = MutableLiveData(true)
+    val error = MutableLiveData<Throwable?>()
 
     fun getAlternativesFromProduct(product: Product?, source: AlternativesProductSource?) {
         product?.let {
@@ -73,6 +74,7 @@ class AlternativesProductViewModel(
                 }, {
                     Timber.e("Error while fetching alternatives")
                     listCellProductsAlternatives.value = null
+                    error.value = it
                 })?.let {
                     compositeDisposable += it
                 }

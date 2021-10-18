@@ -48,6 +48,8 @@ class BilanConsoProductByScoreViewModel(
     val loading = MutableLiveData(true)
     val displayHeader = MutableLiveData(!useCase.getWarningMessageDisplayState())
 
+    val error = MutableLiveData<Throwable?>()
+
     fun getProductsByScore(scoreLevel: ScoreLevel, date: BilanConsoDateSelected, reportEntry: BilanConsoReportEntry?) {
         val listProductsRequest = when (date) {
             BilanConsoDateSelected.CURRENT_MONTH,
@@ -73,8 +75,8 @@ class BilanConsoProductByScoreViewModel(
                 )
             }
         }, {
-            Timber.d("Error while fetching products by score")
             listCellProductsByScore.value = null
+            error.value = it
         })
     }
 

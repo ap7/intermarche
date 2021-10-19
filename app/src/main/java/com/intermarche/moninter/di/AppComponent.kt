@@ -51,6 +51,7 @@ import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
 import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchActivity
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchFragment
+import com.intermarche.moninter.ui.favourite.ocr.OCRActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -281,4 +282,5 @@ interface AppComponent {
     fun inject(activity: EmailConfirmationResetPasswordActivity)
     fun inject(activity: NewPasswordActivity)
     fun inject(activity: NewPasswordConfirmationActivity)
+    fun inject(activity: OCRActivity)
 }

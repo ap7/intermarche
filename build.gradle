@@ -119,6 +119,7 @@ ext {
     lifecycle_viewmodel_compose_version="1.0.0-alpha07"
     constraintlayout_compose_version="1.0.0-beta02"
     safetynet_version="17.0.1"
+    mlkit_version="16.6.0"
 
     // Test
     androidx_arch_test_version = "2.1.0"

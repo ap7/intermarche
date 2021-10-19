@@ -311,6 +311,12 @@
       "name": "Repasser commande",
       "description": "gestion de l'affichage du repasser commande sur la home",
       "isEnabled": true
+    },
+    {
+      "id": "ocr",
+      "name": "Intégration OCR",
+      "description": "Ajout de mémos à partir d'une liste de course papier scanner",
+      "isEnabled": true
     }
   ]
 }

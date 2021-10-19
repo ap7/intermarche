@@ -14,8 +14,10 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.favourite.memo.*
+import com.intermarche.moninter.domain.favourite.memo.MemoItem
+import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.memo.State.MemoState
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -30,6 +32,8 @@ class GroceryMemoViewModelViewModelFactory(private val userProfile: UserProfile,
 }
 
 class GroceryMemoViewModel(private val userProfile: UserProfile, private val userMemoCrudUseCase: UserMemoCrudUseCase) : ViewModel() {
+    val isFeatFlipplingIsEnabled = FeatureFlippingConfig.isOcrEnabled()
+
     private val _state = MutableLiveData<State>()
     val state: LiveData<State> = _state
 
@@ -208,6 +212,9 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
 
     }
 
+    fun onOCRClicked() {
+        _event.value = UserEvent.OCRRequest()
+    }
     override fun onCleared() {
         compositeDisposable.clear()
         super.onCleared()

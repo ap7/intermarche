@@ -2464,6 +2464,21 @@
 	<string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
 	<string name="request_new_token_pwd">Envoyer le lien</string>
 	<string name="memo_text">Item memo</string>
+	<!-- OCR -->
+	<string name="ocr_bar_title">Scannez votre liste de courses</string>
+	<string name="ocr_permission_required">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
+	<string name="ocr_permission_refused">L\'accès à la caméra est refusé.</string>
+	<string name="ocr_permission_granted">L\'application peux accéder à la caméra de votre téléphone.</string>
+ 	<string name="hello_blank_fragment">Hello blank fragment</string>
+	<string name="no_text_found">Aucun texte trouvé</string>
+	<string name="retake_picture">Reprendre</string>
+	<string name="use_picture">Utiliser</string>
+	<string name="capture_image">Prendre une photos</string>
+	<string name="ocr_text">Ocr Text</string>
+	<string name="add_to_memo">Ajouter à votre liste de course</string>
+	<string name="ocr_permission_granted_text">Permission accordée</string>
+	<string name="ocr_permission_granted_requested_text">Permission Demandée</string>
+	<string name="ocr_permission_granted_refused_text">Permission refusée</string>
 
 </resources>
 

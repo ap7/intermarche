@@ -43,43 +43,97 @@
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent" />
 
+
 		<CheckBox
 			android:id="@+id/memo_select_all"
 			visible="@{model.state.selectedAllVisible}"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
+			android:layout_marginStart="16dp"
+			android:layout_marginTop="8dp"
 			android:checked="@={model.state.selectAllChecked}"
 			android:onClick="@{model::onSelectedAllClicked}"
 			android:text="@{model.state.selectAllChecked ?@string/memo_un_select_all:@string/memo_select_all}"
-			android:layout_marginTop="@dimen/contentsquare_value_8dp"
-			app:layout_constraintStart_toStartOf="@+id/editText"
-			app:layout_constraintTop_toBottomOf="@+id/editText" />
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/memo_container" />
 
-
-		<TextView android:id="@+id/editText"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:minHeight="42dp"
-			android:layout_marginBottom="@dimen/value_16dp"
-			android:layout_marginHorizontal="@dimen/value_8dp"
-			android:gravity="center_vertical"
-			android:paddingHorizontal="@dimen/value_8dp"
-			android:onClick="@{()->model.onEditedClicked()}"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:background="@drawable/rectangle_white_rounded"
-			android:elevation="@dimen/value_4dp"
-			app:iconifiedByDefault="false"
-			android:textColor="@color/grey_shade"
+		<androidx.cardview.widget.CardView
+			android:id="@+id/memo_container"
+			style="@style/card_view_search_app_bar_home"
+			android:layout_marginTop="8dp"
 			android:clickable="true"
 			android:focusable="true"
-			app:layout_constraintEnd_toEndOf="parent"
+			app:cardCornerRadius="@dimen/value_8dp"
+			app:cardElevation="@dimen/value_4dp"
+			app:layout_constraintEnd_toStartOf="@+id/app_bar_layout"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/app_bar_layout"
-			app:queryBackground="@color/transparent"
-			android:text="@string/memo_query_hint"
-			app:searchHintIcon="@null"
-			app:searchIcon="@null"
-			app:submitBackground="@color/transparent" />
+			app:layout_constraintTop_toBottomOf="@+id/app_bar_layout">
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:layout_width="match_parent"
+				android:layout_height="match_parent">
+
+				<FrameLayout
+					android:id="@+id/separator_scan"
+					visible="@{model.isFeatFlipplingIsEnabled}"
+					android:layout_width="@dimen/value_1dp"
+					android:layout_height="@dimen/value_0dp"
+					android:layout_marginTop="@dimen/value_4dp"
+					android:layout_marginBottom="@dimen/value_4dp"
+					android:background="@color/grey_border"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintHorizontal_bias="0.825"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
+
+				<ImageButton
+					android:id="@+id/iconOCR"
+					style="@style/scan_icon_home"
+					android:onClick="@{() -> model.onOCRClicked()}"
+					visible="@{model.isFeatFlipplingIsEnabled}"
+					android:src="@drawable/ic_scan_search"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toEndOf="@+id/separator_scan"
+					app:layout_constraintTop_toTopOf="parent" />
+
+				<ImageView
+					android:id="@+id/imageView8"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="@dimen/value_16dp"
+					android:src="@drawable/ic_add"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+					android:onClick="@{()->model.onEditedClicked()}" />
+
+				<TextView
+					android:id="@+id/editText"
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_marginStart="@dimen/value_16dp"
+					android:clickable="true"
+					android:focusable="true"
+					android:gravity="center_vertical"
+					android:onClick="@{()->model.onEditedClicked()}"
+					android:text="@string/memo_query_hint"
+					android:textColor="@color/grey_shade"
+					app:iconifiedByDefault="false"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintEnd_toStartOf="@id/separator_scan"
+					app:layout_constraintHorizontal_bias="0.0"
+					app:layout_constraintStart_toEndOf="@+id/imageView8"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintVertical_bias="0.0"
+					app:queryBackground="@color/transparent"
+					app:searchHintIcon="@null"
+					app:searchIcon="@null" />
+			</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+		</androidx.cardview.widget.CardView>
 
 		<androidx.recyclerview.widget.RecyclerView
 			android:id="@+id/items"

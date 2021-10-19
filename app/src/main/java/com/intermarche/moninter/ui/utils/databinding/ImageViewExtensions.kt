@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.PorterDuff
@@ -75,5 +76,11 @@ fun setColorFilter(imageView: ImageView, color: Int) {
 @BindingAdapter("android:contentDescription")
 fun setContentDescriptionRes(imageView: ImageView, resId: Int) {
     imageView.contentDescription = imageView.resources.getString(resId)
+}
+
+@BindingAdapter("bitmap")
+fun setBitmap(imageView: ImageView, bitmap: Bitmap?) {
+    if(bitmap == null) return
+    imageView.setImageBitmap(bitmap)
 }
 

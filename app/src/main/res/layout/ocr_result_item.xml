@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.favourite.ocr.ResultOcrItemViewHolder" />
+	</data>
+	<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="16dp"
+		android:hint="@string/ocr_text"
+		android:text="@{model.text}"
+		android:checked="@={model.checked}">
+	</CheckBox>
+</layout>

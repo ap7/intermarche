@@ -76,6 +76,7 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -722,4 +723,11 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository): ResetPasswordUseCase = ResetPasswordUseCase(resetPasswordRepository)
+
+    @Provides // No singleton, as this usecase store a local state of the current prospectus.
+    fun provideProspectusProductsUseCase(
+        userLocalStoreRepository: UserLocalStoreRepository,
+        prospectusRepository: ProspectusRepository): ProspectusProductsUseCase {
+        return ProspectusProductsUseCase(userLocalStoreRepository, prospectusRepository)
+    }
 }

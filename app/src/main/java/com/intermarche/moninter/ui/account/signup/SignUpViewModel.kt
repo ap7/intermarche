@@ -155,4 +155,3 @@ class SignUpViewModel(private val accountService: AccountService,
 class EmailAlreadyExistException : Exception()
 class InactiveAccountException : Exception()
 class UnexpectedAccountException(message: String? = null) : Exception(message)
-class StoreNotSelectedException : Exception()

@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.store.prospectus.Data.Json
 import com.intermarche.moninter.data.network.store.prospectus.HomeProspectusResponseJson.HomeProspectusJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -416,7 +417,23 @@ class NetworkProspectusRepositoryTest {
 
         FeatureFlippingLocal.isTesting = true
         val p1 = Data.Domain().prospectusProduct1
-        val products = listOf(p1).toProducts()
+        val products = ProspectusProducts(
+            products = listOf(p1),
+            filters = listOf(
+                Query.Filter(
+                    id = "brand-Labeyrie",
+                    type = Query.Filter.Type.BRAND,
+                    name = "Labeyrie",
+                    productCount = null,
+                    state = Query.FilterState.ENABLED,
+                    lastUpdateTimeStamp = 0),
+                Query.Filter(
+                    id = "53",
+                    type = Query.Filter.Type.UNIVERSE,
+                    name = "Saumon fumé",
+                    productCount = null,
+                    state = Query.FilterState.ENABLED,
+                    lastUpdateTimeStamp = 0)))
         given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponseFFOn)
 
         // When
@@ -554,13 +571,6 @@ class NetworkProspectusRepositoryTest {
         assertThat(keyCaptor.allValues.distinct()).hasSize(5) // All key values for cache should be different
     }
 }
-
-private fun List<ProspectusProduct>.toProducts(): ProspectusProducts = ProspectusProducts(this, ProspectusFilters(
-        brands = this.mapNotNull { it.brand }.distinct(),
-        universes = this.map {
-            ProspectusUniverse(it.universeId ?: 0, it.universe ?: "")
-        }.distinct()
-))
 
 private fun List<ProspectusProductJson>.toResponse(): ProspectusProductListResponseJson = ProspectusProductListResponseJson(
         products = this,

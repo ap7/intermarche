@@ -1,31 +1,42 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.Text
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.product.ProductListResultBase
-import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.productList.BaseViewModelProductList
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
 
-class FiltersFragment(private val parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>): DialogFragment() {
+class FiltersFragment(
+    private val viewModelFactory: FiltersViewModelFactory
+    ): DialogFragment() {
+
+    @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var tagContext: TagContext
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        injector.appComponent().inject(this)
+    }
 
     companion object {
         const val FRAGMENT_TAG = "filters"
-        fun show(parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>, fragmentManager: FragmentManager) {
-            val fragment = FiltersFragment(parentViewModel)
+        fun show(viewModelFactory: FiltersViewModelFactory, fragmentManager: FragmentManager) {
+            val fragment = FiltersFragment(viewModelFactory)
             fragment.show(fragmentManager, FRAGMENT_TAG)
         }
     }
 
-    private val viewModel by viewModels<FiltersViewModel>()
+    private val viewModel by viewModels<FiltersViewModel> { viewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,8 +61,10 @@ class FiltersFragment(private val parentViewModel: BaseParentFiltersViewModel<Pr
         viewModel.singleEvent.observe(this) {
             when(it) {
                 FiltersViewModel.SingleEvent.Close -> dismiss()
+                FiltersViewModel.SingleEvent.TagSendFilterButtonPressed ->
+                    tagManager.sendFilterButtonPressed()
             }
         }
-        viewModel.submitAction(FiltersViewModel.Action.Init(parentViewModel))
+        viewModel.submitAction(FiltersViewModel.Action.Init)
     }
 }

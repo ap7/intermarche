@@ -287,11 +287,6 @@
       "isEnabled": false
     },
     {
-      "id": "filter_ui_v2",
-      "name": "filtres v2",
-      "isEnabled": false
-    },
-    {
       "id": "intercalaire_consomieux",
       "name": "Intercalaire ConsoMieux",
       "isEnabled": false

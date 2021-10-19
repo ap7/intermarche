@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponse
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson.ProspectusZoomJson
 import com.intermarche.moninter.data.network.toDomain
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -40,10 +41,23 @@ internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUr
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {
     val products = this.products.map { it.toProspectusProduct() }
-    val filters = ProspectusFilters(this.marks, this.universes.map {
-        ProspectusUniverse(it.id ?: 0, it.name ?: "")
+
+    val filterList = mutableListOf<Query.Filter>()
+    filterList.addAll(this.marks.mapIndexed { index, name ->
+        Query.Filter(id = "brand-${name}", type = Query.Filter.Type.BRAND, name = name,productCount = null,
+                Query.FilterState.ENABLED)
     })
-    return ProspectusProducts(products, filters)
+
+    filterList.addAll(this.universes.mapIndexed{ index, prospectusUniverseJson ->
+        Query.Filter(
+            id = "${prospectusUniverseJson.id ?: 0}",
+            Query.Filter.Type.UNIVERSE,
+            name = prospectusUniverseJson.name ?: "",
+            productCount = null,
+            state = Query.FilterState.ENABLED)
+    })
+
+   return ProspectusProducts(products, filterList)
 }
 
 

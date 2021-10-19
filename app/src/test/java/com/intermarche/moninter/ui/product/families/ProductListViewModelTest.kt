@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.product.families
 
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -19,18 +19,11 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
-import com.intermarche.moninter.ui.shared.views.product.filter.clone
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.times
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
@@ -38,12 +31,9 @@ import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.threeten.bp.DayOfWeek.MONDAY
-import org.threeten.bp.DayOfWeek.TUESDAY
-import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.DayOfWeek.*
 import org.threeten.bp.LocalTime
-import java.util.Locale
-import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
+import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -170,7 +160,7 @@ class ProductListViewModelTest {
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
-        viewModel.setFilters(listOf(mock()))
+        viewModel.clearFilters()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -213,68 +203,6 @@ class ProductListViewModelTest {
                 .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
-    }
-
-    @Ignore
-    @Test
-    fun should_reinitialize_pages_when_filters_change() {
-        // Given
-        val product1 = product
-        val product2 = product.copy(idProduit = "anotherOne")
-        val filteredProduct1 = product.copy(idProduit = "filteredOne")
-
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList(), containsAlcohol = false)))
-
-        val observer = viewModel.productList.test()
-        viewModel.setCategory(category)
-
-        // When
-        viewModel.nextPage()
-        viewModel.setFilters(FilterData().ui.allInSearch.apply { first().filters.first().isSelected = true })
-
-        // Then
-        observer.assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
-    }
-
-    @Ignore
-    @Test
-    fun should_retrieve_existing_list_when_resubscribe_after_filter() {
-        // Given
-        val product1 = product
-        val product2 = product.copy(idProduit = "anotherOne")
-        val filteredProduct1 = product.copy(idProduit = "filteredOne")
-
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList(), containsAlcohol = false)))
-
-        val observer1 = viewModel.productList.test()
-        viewModel.setCategory(category)
-        viewModel.nextPage()
-        viewModel.setFilters(FilterData().ui.allInSearch.apply { first().filters.first().isSelected = true })
-
-        // When
-        val observer2 = viewModel.productList.test()
-
-        // Then
-        observer1.assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
-
-        observer2.assertValueCount(1)
-                .assertValueAt(0) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
     }
 
     @Test
@@ -336,45 +264,6 @@ class ProductListViewModelTest {
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
         verify(repository, times(3)).getProductByQuery(any(), any(), any())
-    }
-
-    @Ignore
-    @Test
-    fun should_remove_filter_and_fire_new_query() {
-        // Given
-        val filterData = FilterData()
-        val uiFiltersAvailable = filterData.ui.allInFamilies
-        val uiFiltersWithTwoFiltersSelected = uiFiltersAvailable.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter11.name, filterData.ui.filter41.name)) it.isSelected = true } }
-        }
-        val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
-            forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
-        }
-        given(repository.getProductByQuery(any(), any(), any())).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = filterData.domain.all,
-                                              containsAlcohol = false))
-            }
-        }
-        val observer = viewModel.productList.test()
-        viewModel.setCategory(category)
-        viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
-        // When
-        viewModel.removeFilter(filterData.ui.filter41.filter)
-        // Then
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.filters == uiFiltersAvailable }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
     }
 
 }

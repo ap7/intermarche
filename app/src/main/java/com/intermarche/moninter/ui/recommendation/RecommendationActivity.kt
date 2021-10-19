@@ -24,7 +24,6 @@ import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -107,12 +106,6 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
     override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat, isProductReplace = true)
 
-    }
-
-    override fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>) {
-    }
-
-    override fun showSort() {
     }
 
     override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {

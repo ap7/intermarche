@@ -20,8 +20,6 @@ import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
-import com.intermarche.moninter.core.product.ProductListResultBase
-import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -31,25 +29,18 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -64,29 +55,19 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.addView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.inputMethodManager
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -176,22 +157,18 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
 
-        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
-            bindings.fabFilter.setContent {
-                FABFiltersComponent(
-                    state = viewModel.filtersFabState
-                ) {
-                    FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
-                }
+        bindings.fabFilter.setContent {
+            FABFiltersComponent(state = viewModel.filtersFabState) {
+                FiltersFragment.show(viewModel.getFiltersViewModelFactory(), supportFragmentManager)
             }
-
-            bindings.searchRecyclerview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                    super.onScrolled(recyclerView, dx, dy)
-                    viewModel.onFiltersFabExpanded(dy <= 0)
-                }
-            })
         }
+
+        bindings.searchRecyclerview.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                viewModel.onFiltersFabExpanded(dy <= 0)
+            }
+        })
 
         searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
 
@@ -251,25 +228,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 return true
             }
         })
-
-        navigationDrawerContentView.addView(R.layout.search_sort)
-        searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
-            onSortChangedListener = {
-                tagContext.updatePageSort(it)
-                tagManager.tagScreenView(this@SearchActivity, screenName)
-                searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
-                viewModel.setSort(it)
-            }
-        })
-
-        searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
-                                                              navigationDrawerContentView,
-                                                              onFiltersSelectionUpdate = {
-                                                                  tagContext.updatePageFilter(it)
-                                                                  tagManager.tagScreenView(this, screenName)
-                                                                  viewModel.setFilters(it)
-                                                              },
-                                                              onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
 
@@ -394,16 +352,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
                                    snackbars.forEach { it.dismiss() }
-                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
-
                                    when {
                                        state.success -> state.asSuccess().data.let { productList ->
                                            tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
                                            tagManager.trackScreenCriteo(StoSearchPage)
-                                           val selectedFilters = productList.filters.toSelectedFilters()
+                                           val selectedFilters = viewModel.filters?.filter { it.state == Query.FilterState.SELECTED } ?: emptyList()
                                            tagFilters(selectedFilters)
                                            searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                                     filterCount = productList.filters.size,
                                                                      selectedFilters = selectedFilters,
                                                                      items = productList.products,
                                                                      recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
@@ -434,6 +389,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .subscribe(searchViewManager::updateCartView, Timber::w)
 
         autocompleteViewModel.listener = this
+
+        tagContext.updatePageSort(viewModel.currentSort)
+        tagContext.updatePageFilter(viewModel.getSelectedFilters())
+        tagManager.tagScreenView(this, screenName)
     }
 
     private fun handleError(error: State.Error<ProductListResult>) {
@@ -530,9 +489,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             search_last_layout.go()
 
         }
-        if (searchViewManager.isSortDrawerOpen()) searchViewManager.closeSortDrawer()
-        else if (searchViewManager.isFilterDrawerOpen()) searchViewManager.closeFilterDrawer()
-        else if (searchViewManager.shouldDisplayResultMode) setResultsMode(searchViewManager.searchTerms, forceReload = false)
+        if (searchViewManager.shouldDisplayResultMode) setResultsMode(searchViewManager.searchTerms, forceReload = false)
         else super.onBackPressed()
     }
 
@@ -659,14 +616,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         tagManager.sendQuickViewOpenedFromSearch(product)
     }
 
-    override fun onSortClick() {
-        searchViewManager.openSortDrawer()
-    }
-
-    override fun onFilterClick() {
-        searchViewManager.onFilterClick()
-    }
-
     override fun onNextPageRequested() {
         viewModel.nextPage()
     }
@@ -696,8 +645,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
     }
-
-    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
 
     override fun sendScreenTag() {
         //Send Tag Manually

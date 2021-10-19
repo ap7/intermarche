@@ -1,0 +1,71 @@
+package com.intermarche.moninter.domain.product
+
+import android.os.Parcelable
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.utils.RequestState
+import io.reactivex.Completable
+import io.reactivex.Observable
+import kotlinx.parcelize.Parcelize
+
+@Parcelize
+data class ProductsFilters(
+    val filters: List<Query.Filter>,
+    val totalProductCount: Int): Parcelable
+
+enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {
+    DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.DESCENDING),
+    PRICE_ASCENDING(1, Query.SortCriteria.PRICE, Query.SortOrder.ASCENDING),
+    PRICE_DESCENDING(2, Query.SortCriteria.PRICE, Query.SortOrder.DESCENDING),
+    PRICE_PER_KILO_ASCENDING(3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.ASCENDING),
+    PRICE_PER_KILO_DESCENDING(4, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING)
+}
+
+
+interface FiltrableProductListUseCase {
+    val filtersState: Observable<RequestState<ProductsFilters>>
+    var filters: List<Query.Filter>
+    val currentSort: Sort
+
+    val isSortable: Boolean
+
+    fun updateFilters(): Completable
+    fun setSort(sort: Sort)
+    fun retry(): Completable {
+        return updateFilters()
+    }
+
+    fun getSelectedFilters(): List<Query.Filter> {
+        return filters.filter { it.state == Query.FilterState.SELECTED }
+    }
+
+    fun updateFiltersWithResponse(availableFilters: List<Query.Filter>): List<Query.Filter> {
+        return filters.map { filter ->
+            val newFilter = availableFilters.find { filter == it }
+            filter.copy(
+                state = when {
+                    newFilter == null -> Query.FilterState.DISABLED
+                    filter.state == Query.FilterState.SELECTED -> Query.FilterState.SELECTED
+                    else -> Query.FilterState.ENABLED
+                },
+                productCount = newFilter?.productCount
+            )
+        }
+    }
+
+    fun toggleFilter(filter: Query.Filter): Completable {
+        filters.find { it == filter }?.let {
+            it.state = when (it.state) {
+                Query.FilterState.ENABLED -> Query.FilterState.SELECTED
+                Query.FilterState.SELECTED -> Query.FilterState.ENABLED
+                else -> it.state
+            }
+        }
+        return updateFilters()
+    }
+
+    fun clearFilters(): Completable {
+        filters.forEach { it.state = Query.FilterState.ENABLED }
+        return updateFilters()
+    }
+
+}

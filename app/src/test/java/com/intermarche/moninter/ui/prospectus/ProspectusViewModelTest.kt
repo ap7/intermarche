@@ -7,9 +7,11 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -33,8 +35,7 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusViewModelTest {
 
-    @Mock private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
-    @Mock private lateinit var userStoresManager: UserStoresManager
+    @Mock private lateinit var prospectusProductsUseCase: ProspectusProductsUseCase
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
     @Mock private lateinit var shoppingCart: ShoppingCart
@@ -47,14 +48,14 @@ class ProspectusViewModelTest {
         ItmSchedulers.initForTests()
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
-        given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = shoppingCart, getProductDetailsInteractor = mock(),remoteParamsUseCase = mock())
+        given(prospectusProductsUseCase.state).willReturn(Observable.just(RequestState.Success(domain.prospectusProducts)))
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345,  productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = shoppingCart, getProductDetailsInteractor = mock(),remoteParamsUseCase = mock(), prospectusProductsUseCase = prospectusProductsUseCase)
     }
 
     @Test
     fun should_get_errorState_when_repository_failed_to_fetch_data() {
         // Given
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.error(RuntimeException("Error response.")))
+        given(prospectusProductsUseCase.getProspectusAndInitFilters(any())).willReturn(Single.error(RuntimeException("Error response.")))
 
         // When
         viewModel.refreshData()
@@ -69,9 +70,7 @@ class ProspectusViewModelTest {
     @Test
     fun should_get_prospectus_pages_and_thumbnails_when_fetch_data_succeeded() {
         // Given
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
-
+        given(prospectusProductsUseCase.getProspectusAndInitFilters(any())).willReturn(Single.just(domain.prospectus.copy(prospectusProducts = domain.prospectusProducts)))
         // When
         viewModel.refreshData()
 
@@ -87,8 +86,7 @@ class ProspectusViewModelTest {
     fun should_update_text_when_unique_pagination_changes() {
         // Given
         val countPages = domain.prospectus.pages.count()
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+        given(prospectusProductsUseCase.getProspectusAndInitFilters(any())).willReturn(Single.just(domain.prospectus.copy(prospectusProducts = domain.prospectusProducts)))
 
         // When
         viewModel.refreshData()
@@ -104,8 +102,8 @@ class ProspectusViewModelTest {
     fun should_update_text_when_multiple_items_pagination_change() {
         // Given
         val countPages = domain.prospectus.pages.count()
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+        given(prospectusProductsUseCase.getProspectusAndInitFilters(any())).willReturn(Single.just(domain.prospectus.copy(prospectusProducts = domain.prospectusProducts)))
+
         // When
         viewModel.refreshData()
         viewModel.firstPageShown = 10
@@ -121,10 +119,7 @@ class ProspectusViewModelTest {
     @Test
     fun should_call_refresh_subModel_lifecycle_when_viewModel_refreshed() {
         // Given
-        given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(com.intermarche.moninter.ui.store.Data().domain.store)))
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
-
+        given(prospectusProductsUseCase.getProspectusAndInitFilters(any())).willReturn(Single.just(domain.prospectus.copy(prospectusProducts = domain.prospectusProducts)))
 
         // When
         viewModel.refreshData()

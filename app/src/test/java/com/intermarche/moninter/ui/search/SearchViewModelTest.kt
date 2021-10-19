@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.search
 import android.content.SharedPreferences
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -24,7 +24,6 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
-import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -176,42 +175,6 @@ class SearchViewModelTest {
                 .assertValueAt(3) { it.asSuccess().data.products[0].product.idProduit == priceAscList2[0].idProduit }
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.products[0].product.idProduit == capDescList3[0].idProduit }
-    }
-
-    @Ignore
-    @Test
-    fun should_compute_search_when_new_filters_are_set() {
-        // Given
-        val filters = filterData.domain.all
-        val uiFilters = filterData.ui.allInSearch
-        val uiSelectedFilters = uiFilters.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter12.name, filterData.ui.filter41.name)) it.isSelected = true } }
-        }
-        val expected = uiFilters.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter12.name, filterData.ui.filter41.name)) it.isSelected = true } }
-        }
-        given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = filters,
-                                              containsAlcohol = false))
-            }
-        }
-        val observer = searchViewModel.productListSubject.test()
-        searchViewModel.setSearchQuery("query", emptyList())
-        // When
-        searchViewModel.setFilters()
-        // Then
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(4)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.filters == uiFilters }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.filters == expected }
     }
 
     @Test
@@ -412,44 +375,6 @@ class SearchViewModelTest {
             verifyNoMoreInteractions()
         }
         verify(errorReporter, never()).reportError(any())
-    }
-
-    @Ignore
-    @Test
-    fun should_remove_filter_and_fire_new_query() {
-        // Given
-        val uiFiltersAvailable = filterData.ui.allInSearch
-        val uiFiltersWithTwoFiltersSelected = uiFiltersAvailable.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter11.name, filterData.ui.filter41.name)) it.isSelected = true } }
-        }
-        val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
-            forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
-        }
-        given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = filterData.domain.all,
-                                              containsAlcohol = false))
-            }
-        }
-        val observer = searchViewModel.productListSubject.test()
-        searchViewModel.setSearchQuery("query", emptyList())
-        searchViewModel.setFilters()
-        // When
-        searchViewModel.removeFilter(filterData.ui.filter41.filter)
-        // Then
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.filters == uiFiltersAvailable }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
     }
 
     @Test

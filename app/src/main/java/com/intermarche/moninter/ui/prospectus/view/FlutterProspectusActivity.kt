@@ -11,17 +11,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.product.ProductListResultBase
-import com.intermarche.moninter.core.product.ProspectusProductListResult
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -36,8 +32,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -46,8 +42,11 @@ import com.intermarche.moninter.utils.intentFor
 import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
-import java.util.Locale
+import java.util.*
 import javax.inject.Inject
+import kotlin.collections.forEach
+import kotlin.collections.mutableListOf
+import kotlin.collections.toList
 
 
 class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutter_prospectus_activity), OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
@@ -175,8 +174,8 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                     CLOSE_METHOD -> {
                         onBackPressed()
                     }
-                    CLICK_FILTER_METHOD->{
-                        FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
+                    CLICK_FILTER_METHOD -> {
+                        FiltersFragment.show(viewModel.getFiltersViewModelFactory(), supportFragmentManager)
                     }
                 }
             }

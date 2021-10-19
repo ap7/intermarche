@@ -19,6 +19,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupEmailActivityBinding
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind

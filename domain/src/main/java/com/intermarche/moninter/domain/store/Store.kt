@@ -109,3 +109,5 @@ data class Store(
 
 @Parcelize
 data class StoreNews(val beginDate: ZonedDateTime, val endDate: ZonedDateTime, val isActive: Boolean, val message: String, val highestPriority: Boolean) : Parcelable
+
+class StoreNotSelectedException : Exception()

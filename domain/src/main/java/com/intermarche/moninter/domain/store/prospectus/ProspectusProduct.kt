@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.search.Query
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -101,7 +102,9 @@ data class ProspectusFilters(val brands: List<String>, val universes: List<Prosp
 data class ProspectusUniverse(val id: Int, val name: String) : Parcelable
 
 @Parcelize
-data class ProspectusProducts(val products: List<ProspectusProduct>, val filters: ProspectusFilters) : Parcelable
+data class ProspectusProducts(
+    val products: List<ProspectusProduct>,
+    val filters: List<Query.Filter>): Parcelable
 
 
 @Parcelize

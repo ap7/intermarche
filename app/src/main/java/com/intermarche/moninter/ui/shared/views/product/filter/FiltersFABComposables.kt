@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
-import androidx.compose.runtime.getValue
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateInt
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -13,12 +15,13 @@ import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -30,9 +33,8 @@ import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.semiboldOpen
-import androidx.compose.ui.platform.LocalDensity
 
-@ExperimentalAnimationApi
+
 @Composable
 fun FABFiltersComponent(state: LiveData<Pair<Int, Boolean>>, onClick: () -> Unit) {
     val stateCompose = state.observeAsState()
@@ -43,7 +45,7 @@ fun FABFiltersComponent(state: LiveData<Pair<Int, Boolean>>, onClick: () -> Unit
     }
 }
 
-@ExperimentalAnimationApi
+@OptIn(ExperimentalAnimationApi::class)
 @Composable
 fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
     val collapsedWidth = 40.dp
@@ -106,7 +108,6 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
     }
 }
 
-@ExperimentalAnimationApi
 @Preview
 @Composable
 private fun DisplayFab() {

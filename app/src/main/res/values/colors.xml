@@ -62,10 +62,6 @@
     <color name="map_pin_store">#4b4b4b</color>
 
     <!-- Filters -->
-    <color name="filter_brand">#FF7DABFF</color>
-    <color name="filter_category">#FFC899FF</color>
-    <color name="filter_criteria">#FFEDB96C</color>
-    <color name="filter_promo">#FFED7F7F</color>
     <color name="filter_group">#FF4B4B4B</color>
     <color name="filter_item">#FF000000</color>
     <color name="filter_item_divider">#FFD8D8D8</color>

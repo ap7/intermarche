@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -18,10 +17,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
@@ -49,10 +46,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     private val headerViewManager by unsafeLazy {
         if (headerView == null) null else {
-            val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
-            val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks?.onSortClick() } else null
             val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
-            HeaderViewManager(headerView, onFilterClick, onSortClick, onFilterDelete)
+            HeaderViewManager(headerView, onFilterDelete)
         }
     }
 
@@ -83,7 +78,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
 
     fun setData(totalItemCount: Int,
-                filterCount: Int,
                 selectedFilters: List<Query.Filter>,
                 items: List<CellProductModel>,
                 recalculatedTotalItemCount: Int = totalItemCount,
@@ -109,7 +103,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             headerViewManager?.hide()
             emptyView.show(true)
         } else {
-            if (headerEnabled) headerViewManager?.bind(totalItemCount, filterCount, selectedFilters)
+            if (headerEnabled) headerViewManager?.bind(selectedFilters)
             emptyView.go()
         }
     }
@@ -196,8 +190,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     /* ***************** */
 
     interface Callbacks : FavouriteProductsViewModel.ProductRegularListener {
-        fun onSortClick()
-        fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)
         fun onNextPageRequested()
         fun onRetryRequested()
@@ -212,68 +204,15 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     /* ***************** */
 
     class HeaderViewManager(private val view: View,
-                            private val onFilterClick: (() -> Unit)?,
-                            private val onSortClick: (() -> Unit)?,
                             private val onFilterDelete: ((filter: Query.Filter) -> Unit)?) {
-
-        private val countView by view.bindView<TextView>(R.id.product_list_header_count)
-        private val sortView by view.bindView<View>(R.id.product_list_header_sort)
-        private val filterLabelView by view.bindView<TextView>(R.id.product_list_header_filter_label)
-        private val filterCountView by view.bindView<TextView>(R.id.product_list_header_filter_count)
-        private val filterChipsView by view.bindView<View>(R.id.product_list_header_filter_chips)
         private val filterChipsListView by view.bindView<LinearLayout>(R.id.product_list_header_filter_chips_list)
-        private val separatorView by view.bindView<View>(R.id.product_list_header_separator)
-        private val filterContainerView by view.bindView<View>(R.id.filter_container_legacy)
 
-        fun bind(resultsCount: Int,
-                 totalFilterCount: Int,
-                 selectedFilters: List<Query.Filter>) {
+        fun bind(selectedFilters: List<Query.Filter>) {
             view.show()
-            if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
-                filterContainerView.go()
-                bindFilterChips(selectedFilters = selectedFilters)
-            } else {
-                countView.wording = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
-                val shouldShowSortView = resultsCount >= 2 && onSortClick != null
-                val shouldShowFilterView = totalFilterCount > 0 && onFilterClick != null
-                if (shouldShowSortView) {
-                    sortView.apply {
-                        show()
-                        setOnClickListener { onSortClick!!() }
-                    }
-                } else {
-                    sortView.apply {
-                        go()
-                        removeOnClickListener()
-                    }
-                }
-                if (shouldShowFilterView) {
-                    filterLabelView.apply {
-                        show()
-                        setOnClickListener { onFilterClick!!() }
-                    }
-                    filterCountView.apply {
-                        if (selectedFilters.isEmpty()) {
-                            go()
-                        } else {
-                            wording = "${selectedFilters.size}"
-                            show()
-                        }
-                        bindFilterChips(selectedFilters)
-                    }
-                } else {
-                    filterLabelView.apply {
-                        go()
-                        removeOnClickListener()
-                    }
-                }
-                separatorView.apply { if (shouldShowFilterView && shouldShowSortView) show() else go() }
-            }
-
+            bindFilterChips(selectedFilters = selectedFilters)
         }
 
         private fun LinearLayout.insertChip(filter: Query.Filter) {
-
             val layoutParams = this.layoutParams
             (layoutParams as ViewGroup.MarginLayoutParams).marginEnd = context.convertDpToPixel(8)
             addView(filter.toChipView(view, onFilterDelete), layoutParams)
@@ -284,7 +223,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         }
 
         private fun bindFilterChips(selectedFilters: List<Query.Filter>) {
-            filterChipsView.apply {
+            view.apply {
                 if (selectedFilters.isEmpty()) {
                     go()
                 } else {

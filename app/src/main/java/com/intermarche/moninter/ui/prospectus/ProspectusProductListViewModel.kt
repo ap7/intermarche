@@ -10,13 +10,15 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
+import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -93,7 +95,12 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
         lastProducts.set(prospectusProducts)
         prospectusSortedItems.clear()
 
-        filtersViewModel.filters = prospectusProducts.filters
+        filtersViewModel.filters = ProspectusFilters(
+            brands = prospectusProducts.filters
+                .filter { it.type == Query.Filter.Type.BRAND }.map { it.name},
+            universes = prospectusProducts.filters
+                .filter { it.type == Query.Filter.Type.UNIVERSE }
+                .map { ProspectusUniverse(id = it.id.toInt(), name = it.name) })
 
         if (prospectusProducts.products.isEmpty()) {
             emptyState.set(EmptyStateViewModel(titleRes = R.string.prospectus_products_empty))

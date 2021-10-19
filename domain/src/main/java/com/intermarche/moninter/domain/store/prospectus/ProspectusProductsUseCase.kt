@@ -1,0 +1,99 @@
+package com.intermarche.moninter.domain.store.prospectus
+
+import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
+import com.intermarche.moninter.domain.product.ProductsFilters
+import com.intermarche.moninter.domain.utils.RequestState
+import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.store.StoreNotSelectedException
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Completable
+import io.reactivex.Observable
+import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
+
+class ProspectusProductsUseCase(
+    private val userLocalStoreRepository: UserLocalStoreRepository,
+    private val prospectusRepository: ProspectusRepository
+): FiltrableProductListUseCase {
+
+    override val currentSort: Sort = Sort.DEFAULT
+
+    override var filters: List<Query.Filter> = emptyList()
+    private val stateSubject =
+        BehaviorSubject.createDefault<RequestState<ProspectusProducts>>(RequestState.Loading())
+    val state: Observable<RequestState<ProspectusProducts>> = stateSubject
+
+    override val isSortable: Boolean = false
+
+    override fun setSort(sort: Sort) {}
+
+    override val filtersState: Observable<RequestState<ProductsFilters>> = stateSubject.map {
+        when(it) {
+            is RequestState.Success -> RequestState.Success(
+                ProductsFilters(
+                    filters = it.data.filters,
+                    totalProductCount = it.data.products.size
+                )
+            )
+            is RequestState.Loading -> RequestState.Loading()
+            is RequestState.Error -> RequestState.Error(it.throwable)
+        }
+    }
+
+    var prospectusId: Int = 0
+
+    // Init
+    fun getProspectusAndInitFilters(prospectusId: Int): Single<Prospectus> {
+        this.prospectusId = prospectusId
+        val storeId = userLocalStoreRepository.getLocalStore()?.id ?: run {
+            return Single.error(StoreNotSelectedException())
+        }
+
+        return prospectusRepository.getProspectus(prospectusId, false, storeId)
+            .zipWith(prospectusRepository.getProspectusProductsAndFilters(
+                prospectusId = prospectusId,
+                storeId = storeId,
+                universes = emptyList(),
+                brands = emptyList(),
+                forceLoad = false).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) }, { prospectus, products ->
+                prospectus.prospectusProducts = products
+                prospectus.hasFilter = products.filters.isNotEmpty()
+                filters = products.filters
+                stateSubject.onNext(RequestState.Success(products))
+                prospectus
+            })
+    }
+
+    override fun updateFilters(): Completable {
+        val storeId = userLocalStoreRepository.getLocalStore()?.id ?: run {
+            stateSubject.onNext(RequestState.Error(StoreNotSelectedException()))
+            return Completable.complete()
+            }
+
+        val brands = getSelectedFilters()
+            .filter { it.type == Query.Filter.Type.BRAND }
+            .map { it.name }.toList()
+
+        val universes = getSelectedFilters()
+            .filter { it.type == Query.Filter.Type.UNIVERSE }
+            .map { it.id.toInt() }.toList()
+
+        return prospectusRepository.getProspectusProductsAndFilters(
+            prospectusId = prospectusId,
+            storeId = storeId,
+            universes = universes,
+            brands = brands,
+            forceLoad = true)
+            .map { products ->
+                products.copy(filters = updateFiltersWithResponse(products.filters))
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .doOnSubscribe { stateSubject.onNext(RequestState.Loading()) }
+            .doOnSuccess { stateSubject.onNext(RequestState.Success(it))
+            }
+            .doOnError { stateSubject.onNext(RequestState.Error(it)) }
+            .toCompletable()
+    }
+}

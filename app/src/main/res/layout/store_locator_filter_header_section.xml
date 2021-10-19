@@ -10,7 +10,7 @@
         android:id="@+id/horizantalSeparator"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/filter_item_divider"
+        android:background="@color/comment_separator"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
 

@@ -3,89 +3,27 @@ package com.intermarche.moninter.ui.shared.views.product.filter
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.core.product.ProductListResultBase
-import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
+import com.intermarche.moninter.domain.utils.RequestState
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 
-abstract class BaseParentFiltersViewModel<T : ProductListResultBase>(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, override val remoteParamsUseCase: RemoteParamsUseCase?, val modeFilter: Mode) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase) {
-    val compositeDisposable = CompositeDisposable()
-    var allFilters: List<Query.Filter>? = null
-    var currentSort: Sort = Sort.DEFAULT
-
-    abstract val productList: Observable<State<T>>
-    fun getSelectedFilters(): List<Query.Filter> {
-        return allFilters?.filter { it.state == Query.FilterState.SELECTED }
-                ?: emptyList()
-    }
-
-    abstract fun setSort(sort: Sort)
-    fun clearFilters() {
-        compositeDisposable += Observable.fromCallable {
-            val mutableListFilter = allFilters?.toMutableList()
-            mutableListFilter?.forEach { it.state = Query.FilterState.ENABLED }
-            allFilters = mutableListFilter?.toList()
-        }.subscribeOn(ItmSchedulers.mainThread())
-                .observeOn(ItmSchedulers.io())
-                .subscribe({
-                    updateFilters()
-                }, {
-
-                })
-
-    }
-
-    fun toggleFilter(filter: Query.Filter, selected: Boolean) {
-        compositeDisposable += Observable.fromCallable {
-            val mutableListFilter = allFilters?.toMutableList()
-            mutableListFilter?.indexOf(filter)?.let {
-                Timber.e("filter $it")
-                if (it != -1) {
-                    mutableListFilter[it] = filter.copy(state = if (selected) Query.FilterState.SELECTED else Query.FilterState.ENABLED)
-                }
-                allFilters = mutableListFilter.toList()
-            }
-        }.subscribeOn(ItmSchedulers.mainThread())
-                .observeOn(ItmSchedulers.io())
-                .subscribe({
-                    updateFilters()
-                }, {
-
-                })
-
-
-    }
-
-    abstract fun updateFilters()
-    abstract fun retry()
-
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
-    }
-}
-
-
-class FiltersViewModel : ViewModel() {
+class FiltersViewModel(
+    private val parentViewModel: FiltrableProductListUseCase,
+    private val modeFilter: Mode
+) : ViewModel() {
     private var expandedGroups = mutableMapOf<Query.Filter.Type?, Boolean>()
 
     sealed class Action {
-        data class Init(val parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>) : Action()
+        object Init : Action()
         object ClearFilters : Action()
         object ShowProducts : Action()
         object Back : Action()
@@ -110,14 +48,13 @@ class FiltersViewModel : ViewModel() {
 
     sealed class SingleEvent {
         object Close : SingleEvent()
+        object TagSendFilterButtonPressed : SingleEvent()
     }
 
     private val _state = MutableLiveData<State>(State.Init)
     val state: LiveData<State> = _state
 
     val singleEvent = LiveEvent<SingleEvent>()
-
-    lateinit var parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>
 
     fun submitAction(userAction: Action) {
         if (userAction is Action.Back) {
@@ -127,7 +64,7 @@ class FiltersViewModel : ViewModel() {
         when (currentState) {
             is State.Init -> when (userAction) {
                 is Action.Init -> {
-                    compositeDisposable += actionInit(userAction.parentViewModel)
+                    compositeDisposable += actionInit()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe { _state.value = it }
@@ -158,14 +95,18 @@ class FiltersViewModel : ViewModel() {
                     }
                     is Action.ExpandGroup -> {
                         toggleExpanded(userAction.group)
-                        _state.value = currentState.copy(filters = buildFilters())
+                        _state.value = currentState.copy(filters = buildFilters(parentViewModel.filters))
                     }
 
                     is Action.ClearFilters -> {
-                        parentViewModel.clearFilters()
+                        compositeDisposable += parentViewModel.clearFilters()
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .subscribe()
                     }
 
                     is Action.ShowProducts -> {
+                        singleEvent.pushEvent(SingleEvent.TagSendFilterButtonPressed)
                         singleEvent.pushEvent(SingleEvent.Close)
                     }
 
@@ -176,7 +117,10 @@ class FiltersViewModel : ViewModel() {
             }
             is State.Error -> when (userAction) {
                 is Action.Retry -> {
-                    parentViewModel.retry()
+                    compositeDisposable += parentViewModel.retry()
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe()
                 }
                 else -> {
                     _state.value = State.Error("Internal error")
@@ -187,22 +131,20 @@ class FiltersViewModel : ViewModel() {
 
 
     private val compositeDisposable = CompositeDisposable()
-    private fun actionInit(parentViewModel: BaseParentFiltersViewModel<ProductListResultBase>): Observable<State> {
-        this.parentViewModel = parentViewModel
-        return parentViewModel.productList
+    private fun actionInit(): Observable<State> {
+        return parentViewModel.filtersState
                 .map {
-                    when {
-                        it.success -> {
-                            val productListResult = it.asSuccess().data
+                    when(it) {
+                        is RequestState.Success -> {
+                            val filtersResult = it.data
                             State.Ready(
-                                    filters = buildFilters(),
-                                    hasSelectedFilter = parentViewModel.allFilters?.any { it.state == Query.FilterState.SELECTED }
-                                            ?: false,
-                                    productCount = productListResult.totalProductCount
+                                    filters = buildFilters(filtersResult.filters),
+                                    hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED },
+                                    productCount = filtersResult.totalProductCount
                             )
                         }
-                        it.loading -> State.Loading(_state.value?.filters ?: emptyList())
-                        it.error -> State.Error(it.asError().throwable.message ?: "")
+                        is RequestState.Loading -> State.Loading(_state.value?.filters ?: emptyList())
+                        is RequestState.Error -> State.Error(it.throwable.message ?: "")
                         else -> State.Error("")
                     }
                 }
@@ -214,14 +156,15 @@ class FiltersViewModel : ViewModel() {
 
     }
 
-    private fun buildFilters(): List<ChipsGroupModel> {
+    private fun buildFilters(filters: List<Query.Filter>): List<ChipsGroupModel> {
         val mutableListFilterGroupViewModel = mutableListOf<ChipsGroupModel>()
-        if (parentViewModel.modeFilter != Mode.PROSPECTUS) {
+        if (modeFilter != Mode.PROSPECTUS) {
             val sortGroup = ChipsGroupModel(
                     getStringI18N(R.string.productsfilters_sort_title),
                     null,
                     expanded = expandedGroups[null] ?: false,
-                    filters = listOf(Sort.DEFAULT,
+                    filters = listOf(
+                        Sort.DEFAULT,
                             Sort.PRICE_ASCENDING, Sort.PRICE_DESCENDING,
                             Sort.PRICE_PER_KILO_ASCENDING, Sort.PRICE_PER_KILO_DESCENDING).map {
                         SortChipsModel(it, it.toLabel(),
@@ -230,8 +173,8 @@ class FiltersViewModel : ViewModel() {
             )
             mutableListFilterGroupViewModel.add(sortGroup)
         }
-        val filtersGroup = parentViewModel.allFilters?.groupBy { it.type }?.map { entry ->
-            val filters = entry.value.map { filter ->
+        val filtersGroup = filters.groupBy { it.type }.map { entry ->
+            val filtersModels = entry.value.map { filter ->
                 FilterChipsModel(
                         filter,
                         if (filter.state == Query.FilterState.DISABLED) filter.name
@@ -243,9 +186,9 @@ class FiltersViewModel : ViewModel() {
             }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
             ChipsGroupModel(
-                    label = getStringI18N(entry.key.toName(parentViewModel.modeFilter)),
+                    label = getStringI18N(entry.key.toName(modeFilter)),
                     expanded = expandedGroups[entry.key] ?: false,
-                    filters = filters,
+                    filters = filtersModels,
                     type = entry.key)
         }
         mutableListFilterGroupViewModel.addAll(filtersGroup ?: emptyList())
@@ -253,11 +196,23 @@ class FiltersViewModel : ViewModel() {
     }
 
     private fun toggleFilter(item: FilterChipsModel) {
-        parentViewModel.toggleFilter(item.filter, item.state == Query.FilterState.ENABLED)
+        compositeDisposable += parentViewModel.toggleFilter(item.filter)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe()
     }
 
     private fun toggleExpanded(group: ChipsGroupModel) {
         expandedGroups[group.type] = !group.expanded
+    }
+}
+
+class FiltersViewModelFactory(
+    private val filtrableProductListUseCase: FiltrableProductListUseCase,
+    private val mode: Mode
+    ): ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        return FiltersViewModel(filtrableProductListUseCase, mode) as T
     }
 }
 
@@ -277,9 +232,9 @@ class FilterChipsModel(
 ) : ChipsModel(label, state)
 
 class SortChipsModel(
-        val sort: Sort,
-        label: String,
-        state: Query.FilterState
+    val sort: Sort,
+    label: String,
+    state: Query.FilterState
 ) : ChipsModel(label, state)
 
 

@@ -41,7 +41,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartCons
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
-import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
+import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity

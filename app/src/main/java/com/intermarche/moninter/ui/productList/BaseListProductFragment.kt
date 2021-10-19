@@ -7,18 +7,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.product.ProductListResult
-import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -27,15 +25,14 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.*
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutRes val layoutId: Int, val isReplace: Boolean = false) : BaseFragment(), ProductListViewManager.Callbacks {
@@ -47,10 +44,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         }
     }
     private val disposables = CompositeDisposable()
-
-    private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
-    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
-
 
     protected lateinit var recyclerView: EmptyRecyclerView
     protected lateinit var productListViewManager: ProductListViewManager
@@ -86,7 +79,17 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         val headerView =  view.findViewById<View>(R.id.product_list_header)
 
-        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
+        val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
+        if (fabFilter != null) {
+            fabFilter.setContent {
+                FABFiltersComponent(state = viewModel.filtersFabState) {
+                    FiltersFragment.show(
+                        viewModel.getFiltersViewModelFactory(),
+                        parentFragmentManager
+                    )
+                }
+            }
+
             recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)
@@ -136,12 +139,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                                when {
                                    state.loading -> onLoading()
                                    state.success -> {
                                        onSuccess(state.asSuccess().data)
-                                       lastFilledFilterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                                    }
                                    state.error -> onError(state.asError().throwable)
                                }
@@ -167,10 +168,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     /* ***************** */
 
     private fun onSuccess(productListResult: ProductListResult) {
-        tagManager.sendFilterTypesUsage(productListResult.filters.toSelectedFilters().toSet())
+        val selectedFilters = viewModel.getSelectedFilters()
+        tagManager.sendFilterTypesUsage(selectedFilters.toSet())
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
-                                       filterCount = productListResult.filters.size,
-                                       selectedFilters = productListResult.filters.toSelectedFilters(),
+                                       selectedFilters = selectedFilters,
                                        items = productListResult.products,
                                        containsAlcoholBanner = productListResult.containsAlcohol
                                                ?: false)
@@ -228,14 +229,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     }
 
-    override fun onSortClick() {
-        delegate!!.showSort()
-    }
-
-    override fun onFilterClick() {
-        delegate!!.showFilters(lastFilledFilterData)
-    }
-
     override fun onNextPageRequested() {
         viewModel.nextPage()
     }
@@ -253,35 +246,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     }
 
     /* ***************** */
-    /*      Filters      */
-    /* ***************** */
-
-    fun applyFilters(filters: List<UiFilterGroup>) {
-        sendScreenTag()
-        productListViewManager.onLoading()
-        viewModel.setFilters(filters = filters)
-    }
-
-    /* ***************** */
-    /*        Sort       */
-    /* ***************** */
-
-    fun applySort(sort: Sort) {
-        tagContext.updatePageSort(sort)
-        productListViewManager.onLoading()
-        productListViewManager.shouldResetRecyclerPosition.set(true)
-        viewModel.setSort(sort)
-    }
-
-
-    /* ***************** */
     /*      Delegate     */
     /* ***************** */
 
     interface Delegate {
         fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?)
-        fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
-        fun showSort()
         fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?)
     }
 }

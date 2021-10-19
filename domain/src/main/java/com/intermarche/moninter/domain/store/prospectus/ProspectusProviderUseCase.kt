@@ -8,13 +8,7 @@ class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepo
         return prospectusRepository.getHomeProspectuses(storeId, forceLoad)
     }
 
-    fun getProspectus(storeId: String, prospectusId: Int, forceLoad: Boolean = false): Single<Prospectus> {
-        return prospectusRepository.getProspectus(prospectusId, forceLoad,storeId)
-    }
-
     fun getProspectusProductsAndFilters(storeId: String, prospectusId: Int, forceLoad: Boolean = false, query: String? = null, universes: List<Int> = emptyList(), brands: List<String> = emptyList()): Single<ProspectusProducts> {
         return prospectusRepository.getProspectusProductsAndFilters(prospectusId, forceLoad, query, universes, brands, storeId = storeId)
     }
 }
-
-

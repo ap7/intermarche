@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.prospectus
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
@@ -60,7 +60,7 @@ class ProspectusProductListViewModelTest {
 
     @Test
     fun should_get_empty_state_when_prospectus_fetched_nothing() {
-        val prospectusProducts = ProspectusProducts(emptyList(), ProspectusFilters(emptyList(), emptyList()))
+        val prospectusProducts = ProspectusProducts(emptyList(), emptyList())
         given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
         // When
@@ -92,13 +92,22 @@ class ProspectusProductListViewModelTest {
     @Test
     fun should_separate_products_with_headers_when_some_share_the_same_universe() {
         // Given
-        val prospectusProducts = listOf(
+        val prospectusProducts = ProspectusProducts(
+            products = listOf(
                 data.prospectusProduct(10, label = "Marteau", universeId = 1, universe = "Bricolage"),
                 data.prospectusProduct(11, label = "Casque", universeId = 1, universe = "Bricolage"),
                 data.prospectusProduct(20, label = "TV", universeId = 2, universe = "Multimédia"),
                 data.prospectusProduct(21, label = "K7", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(22, label = "CD", universeId = 2, universe = "Multimédia")
-        ).toProducts()
+                data.prospectusProduct(22, label = "CD", universeId = 2, universe = "Multimédia")),
+            filters = listOf(
+                data.universeFilter.copy(id = "1"),
+                data.universeFilter.copy(id = "2"),
+                data.brandFilter.copy(name = "brand_10"),
+                data.brandFilter.copy(name = "brand_11"),
+                data.brandFilter.copy(name = "brand_20"),
+                data.brandFilter.copy(name = "brand_21"),
+                data.brandFilter.copy(name = "brand_22"))
+            )
 
         given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
@@ -126,25 +135,5 @@ class ProspectusProductListViewModelTest {
         assertThat((viewModel.prospectusSortedItems[5] as ProspectusProductViewModel).title).isEqualTo("K7")
         assertThat(viewModel.prospectusSortedItems[6]).isInstanceOf(ProspectusProductViewModel::class.java)
         assertThat((viewModel.prospectusSortedItems[6] as ProspectusProductViewModel).title).isEqualTo("CD")
-    }
-
-    @Test
-    fun should_update_filters_in_viewModel_when_product_response_was_set() {
-        // Given
-        val prospectusProducts = listOf(
-                data.prospectusProduct(10, label = "Marteau", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(11, label = "Casque", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(20, label = "TV", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(21, label = "K7", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(22, label = "CD", universeId = 2, universe = "Multimédia")
-        ).toProducts()
-
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
-
-        // When
-        viewModel.refreshData()
-
-        // Then
-        verify(filtersViewModel).filters = argThat { it?.universes == listOf(ProspectusUniverse(1, "Bricolage"), ProspectusUniverse(2, "Multimédia")) }
     }
 }

@@ -6,28 +6,18 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
-import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
-import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.shared.views.product.filter.BaseParentFiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.store.shop.ShopViewModel
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import timber.log.Timber
 import javax.inject.Inject
 
 class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
@@ -71,21 +61,11 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         }
     }
 
-    @ExperimentalAnimationApi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         sharedViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
-        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
-            val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
-            fabFilter.setContent {
-                FABFiltersComponent(state = viewModel.filtersFabState) {
-                    FiltersFragment.show(viewModel as BaseParentFiltersViewModel<ProductListResultBase>, parentFragmentManager)
-                }
-            }
-            fabFilter.visibility = View.VISIBLE
-        }
     }
 
     override fun onResume() {

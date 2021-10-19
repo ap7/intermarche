@@ -48,9 +48,7 @@ class ProspectusProductsInteractorTest {
 
 }
 
-private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(this.mapNotNull { it.brand }, this.map {
-    ProspectusUniverse(it.universeId ?: 0, it.universe ?: "")
-}))
+private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, emptyList())
 
 private fun prosp(id: Long, ean13: String = "product_$id", label: String = "label", brand: String = "brand", oldPrice: Double? = null, price: Double = 1.0, universeId: Int = 1, universe: String = "Universe", description: String = "description", zoomImageUrl: String? = null, thumbnailUrl: String? = null, origin: String? = null, conditioning: String? = null, benefit: Benefit? = null, mentions: String? = null) = ProspectusProduct(
         id = id,

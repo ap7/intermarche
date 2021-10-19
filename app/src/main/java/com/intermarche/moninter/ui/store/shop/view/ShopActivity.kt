@@ -3,30 +3,23 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
 import android.view.ViewGroup
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.ui.platform.ComposeView
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.core.product.ProductListResultBase
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
@@ -36,23 +29,17 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.*
-import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -87,27 +74,6 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
 
     private var isEcomAvailable: Boolean = true
 
-    private val filterDrawerManager by unsafeLazy {
-        FilterDrawerManager(drawerLayout,
-                            navigationDrawerContentView,
-                            onFiltersSelectionUpdate = {
-                                tagContext.updatePageFilter(it)
-                                tagManager.tagScreenView(this, screenName)
-                                viewManager.currentFragment?.applyFilters(it)
-                            },
-                            onFilterClosed = ::onFilterClosed)
-    }
-
-    private val sortDrawerManager by unsafeLazy {
-        SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
-            onSortChangedListener = { sort ->
-                tagContext.updatePageSort(sort)
-                tagManager.tagScreenView(this@ShopActivity, screenName)
-                viewManager.currentFragment?.applySort(sort)
-            }
-        }
-    }
-
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
     private var shopImageUrl: String? = null
@@ -128,21 +94,16 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        if (FeatureFlippingConfig.isFilterUiV2Enabled()) {
-            bindings.fabFilter.setContent {
-                FABFiltersComponent(
-                    state = viewModel.filtersFabState
-                ) {
-                    viewManager.currentFragment?.viewModel?.let {
-                        FiltersFragment.show(it as BaseParentFiltersViewModel<ProductListResultBase>, supportFragmentManager)
-                    }
+        bindings.fabFilter.setContent {
+            FABFiltersComponent(state = viewModel.filtersFabState) {
+                viewManager.currentFragment?.viewModel?.let {
+                    FiltersFragment.show(it.getFiltersViewModelFactory(), supportFragmentManager)
                 }
             }
-            bindings.fabFilter.visibility = View.VISIBLE
+        }
 
-            viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
-                viewManager.setTabTitle(categotyId, productsCount)
-            }
+        viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
+            viewManager.setTabTitle(categotyId, productsCount)
         }
 
         viewModel.bannerImageRedirectionUrlObserver.observe(this, Observer {
@@ -250,8 +211,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     }
 
     override fun onBackPressed() {
-        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else handleBack()
+        handleBack()
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
@@ -271,21 +231,6 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat)
     }
-
-
-    /* ***************** */
-    /*   Filters & Sort  */
-    /* ***************** */
-
-    override fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>) {
-        filterDrawerManager.bind(data.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
-    }
-
-    override fun showSort() {
-        sortDrawerManager.openDrawer()
-    }
-
-    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
 
     /* ****************************************
      * Details
@@ -309,10 +254,4 @@ class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
     }
-
-    //override fun updateFilterInfo(familyId: Int, productsCount: Int, filtersCount: Int) {
-    //    if (viewManager.isSelectedFamily(familyId)) {
-    //        viewModel.filtersCount.value = filtersCount
-    //    }
-    //}
 }

@@ -89,6 +89,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.GaCheckbox
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -157,6 +158,7 @@ interface AppComponent {
     fun inject(activity: AuthenticationActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)
+    fun inject(fragment: FiltersFragment)
     fun inject(activity: TimeSlotsActivity)
     fun inject(activity: SelectShippingAddressActivity)
     fun inject(activity: OrderDetailActivity)

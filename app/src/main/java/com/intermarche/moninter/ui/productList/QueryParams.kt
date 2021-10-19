@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.productList
 
-import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.ShopCategory
 

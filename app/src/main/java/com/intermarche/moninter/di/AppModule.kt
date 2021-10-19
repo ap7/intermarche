@@ -89,6 +89,7 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -928,8 +929,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase): ProspectusViewModelFactory {
-        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase)
+    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase, prospectusProductsUseCase: ProspectusProductsUseCase): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase, prospectusProductsUseCase)
     }
 
     @Provides

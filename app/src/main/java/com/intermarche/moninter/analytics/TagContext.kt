@@ -40,7 +40,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
-import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -72,7 +72,6 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.security.MessageDigest
@@ -294,31 +293,16 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
 
-    fun updatePageFilter(filterList: List<UiFilterGroup>?) {
-        filterList?.let {
-            val pageFilterValue = mutableListOf<String>()
+    fun updatePageFilter(selectedFilters: List<Query.Filter>?) {
+        val filtersVar = selectedFilters?.groupBy { it.type }?.entries?.map { (filterType, filters) ->
+            "${filterType.tagName}::${filters.joinToString("::") { it.name.toSlugify() }}"
+        }
 
-            Query.Filter.Type.values().map { filterType ->
-                getFilterTagForType(it, filterType)?.let { tag -> pageFilterValue.add(tag) }
-            }
-
-            if (pageFilterValue.isNotEmpty()) {
-                screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString("::")
-            } else {
-                screensVariables.remove(PAGE_FILTER_KEY)
-            }
-
-        } ?: kotlin.run {
+        if (filtersVar.isNullOrEmpty()) {
             screensVariables.remove(PAGE_FILTER_KEY)
+        } else {
+            screensVariables[PAGE_FILTER_KEY] = filtersVar
         }
-    }
-
-    private fun getFilterTagForType(filterList: List<UiFilterGroup>, filterType: Query.Filter.Type): String? {
-        val selectedFilters = filterList.flatMap { filterGroup -> filterGroup.filters.filter { filter -> filter.isSelected && filter.filter.type == filterType } }
-        if (selectedFilters.isNotEmpty()) {
-            return "${filterType.tagName}::" + selectedFilters.joinToString("::") { selectedFilter -> selectedFilter.name.toSlugify() }
-        }
-        return null
     }
 
     fun updatePageFilterProspectus(brands: Set<String>, universes: Set<ProspectusUniverse>) {

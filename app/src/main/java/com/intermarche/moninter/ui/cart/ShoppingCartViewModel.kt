@@ -1,14 +1,11 @@
 package com.intermarche.moninter.ui.cart
 
 import androidx.lifecycle.MutableLiveData
+import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.CommonConflictFoundException
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -41,10 +38,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.utils.FourUple
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.SixUple
-import com.intermarche.moninter.utils.isNullOrEmpty
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
@@ -54,6 +48,7 @@ import io.reactivex.rxkotlin.Observables
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
+import kotlin.collections.toList
 
 class ShoppingCartViewModel(
         override val shoppingCart: ShoppingCart,
@@ -66,12 +61,16 @@ class ShoppingCartViewModel(
         private val onlinePreferences: OnlinePreferences,
         private val androidResources: AndroidResources,
         tagContext: TagContext,
-        private val recommendationUseCase: RecommendationUseCase
+        private val recommendationUseCase: RecommendationUseCase,
+        private val localPreferences: LocalPreferences
 ) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveriesUseCase = getDeliveriesUseCase, locale = locale, userSession = userSession, tagContext = tagContext) {
 
 
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
+
+    private val _snackBarInfoStat :MutableLiveData<SNACK_BAR_INFO_CART> = MutableLiveData()
+    val snackBarInfoStat :MutableLiveData<SNACK_BAR_INFO_CART> = _snackBarInfoStat
 
     var deliveries: Deliveries? = null
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
@@ -93,6 +92,10 @@ class ShoppingCartViewModel(
                 shoppingCart.alcoholPresentObservable().distinctUntilChanged()) { items, universes, eCommerceStatus, isAlcoholPresent ->
             mapToCartUi(items, universes, eCommerceStatus, if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP, carType, isAlcoholPresent)
         }
+    }
+
+    fun updateCartItmSubstition(accepts: Boolean) {
+        shoppingCart.updateCartSubstitution(accepts)
     }
 
     private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType, isAlcoholPresent: Boolean):
@@ -136,27 +139,70 @@ class ShoppingCartViewModel(
         })
 
         return SixUple(items.toUiCart(locale,
-                                      currency,
-                                      androidResources,
-                                      totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                      isUserSignedIn = isUserSignedIn),
-                       universes,
-                       eCommerceStatus,
-                       uiCartBenefits,
-                       animations,
-                       isAlcoholPresent)
+                currency,
+                androidResources,
+                totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
+                isUserSignedIn = isUserSignedIn),
+                universes,
+                eCommerceStatus,
+                uiCartBenefits,
+                animations,
+                isAlcoholPresent)
     }
 
-    fun observeShoppingCartV2(): Observable<FourUple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>, Boolean>> {
+    fun observeShoppingCartV2(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
                 shoppingCart.alcoholPresentObservable().distinctUntilChanged(),
-                shoppingCart.lastValorisationForCartsV2.distinctUntilChanged()
-        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent, lastValorisation ->
-            FourUple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, lastValorisation), shoppingCart.countUniqueMkp > 0)
+                shoppingCart.lastValorisationForCartsV2.distinctUntilChanged(),
+                observeCartAcceptsSubstitution(),
+        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent, lastValorisation, cartAcceptsSubstitionOptionel ->
+            Triple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, lastValorisation, cartAcceptsSubstitionOptionel))
         }
+    }
+
+    private fun observeCartAcceptsSubstitution(): Observable<Optional<Boolean>> {
+        return shoppingCart.cartAcceptsSubstitionObservable()
+                .distinctUntilChanged()
+    }
+
+    private fun observeIsOnlyOnlinePayment(): Observable<Boolean> {
+        return shoppingCart.observeItemsCarts()
+                .map {
+                    shoppingCart.countUniqueMkp > 0
+                }
+    }
+
+
+    fun observeSnackBarState() :Disposable{
+        return Observables.combineLatest(
+                observeIsOnlyOnlinePayment(),
+                observeCartAcceptsSubstitution()
+        ).observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    val isOnlyOnlinePayment = it.first
+                    val isCartAcceptsSubstitution = it.second.safeGet()
+                    if (isOnlyOnlinePayment) {
+                        _snackBarInfoStat.value = SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY
+                    } else {
+                        if (isCartAcceptsSubstitution == true && shouldShowAlertUserSubstitution()) {
+                            _snackBarInfoStat.value = SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED
+                        }else{
+                            _snackBarInfoStat.value = null
+                        }
+                    }
+                }, {
+
+                })
+    }
+    fun shouldShowAlertUserSubstitution(): Boolean {
+        return localPreferences.getNumberOfShowSubstutionAlertUser() < NUMBER_OF_SUBSTITUTION_ALERT_TIMES_MAX
+    }
+
+    fun updateAlertUserSubstitutionTimesCount() {
+        localPreferences.updateNumberOfShowSubstutionAlertUser()
     }
 
 
@@ -164,7 +210,7 @@ class ShoppingCartViewModel(
         return shoppingCart.getItems(ALL).mapNotNull { it.product.itemId }
     }
 
-    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: MutableMap<String, PreOrderStatus>):
+    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: MutableMap<String, PreOrderStatus>, cartAcceptsSubstitionOptionel: Optional<Boolean>):
             Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
@@ -214,11 +260,11 @@ class ShoppingCartViewModel(
                 }
             })
 
-            map.put(entry.key.id, FourUple(entry.value.toUiCartV2(entry.key.name
-                                                                          ?: entry.key.id, locale, currency, androidResources, preOrderStatus?.totalDiscount
-                                                                          ?: 0.0, shoppingCart.getCartPrice(entry.key.id), isUserSignedIn), universes,
-                                           uiBenefits,
-                                           animations))
+            map[entry.key.id] = FourUple(entry.value.toUiCartV2(entry.key.name
+                    ?: entry.key.id, locale, currency, androidResources, preOrderStatus?.totalDiscount
+                    ?: 0.0, shoppingCart.getCartPrice(entry.key.id), isUserSignedIn, cartAcceptsSubstitionOptionel), universes,
+                    uiBenefits,
+                    animations)
         }
 
         return map
@@ -348,12 +394,12 @@ class ShoppingCartViewModel(
                 .observeOn(ItmSchedulers.mainThread())
                 .flatMapObservable { conflictCheck(it) }
                 .map {
-                    deliveries=it
+                    deliveries = it
                     it
                 }
     }
 
-    fun getCartRecommendation():Single<List<Product>>{
+    fun getCartRecommendation(): Single<List<Product>> {
         return recommendationUseCase.getRecommendationByProduct(getCartItemsRecommendable(), CART, DidomiFeatureFlipping.contentPersonalizedEnabled)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -384,16 +430,16 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
         return ShoppingCartSummary(when (carType) {
-                                       MKP -> shoppingCart.totalPriceMkp
-                                       ITM -> shoppingCart.totalPriceItm
-                                       ALL -> shoppingCart.getSnapShotCartTotalPrice()
-                                   },
-                                   when (carType) {
-                                       MKP -> shoppingCart.countUniqueMkp
-                                       ITM -> shoppingCart.countUniqueItm
-                                       ALL -> shoppingCart.getItems(ALL).count()
-                                   },
-                                   if (FeatureFlippingConfig.isMkpV2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get())
+            MKP -> shoppingCart.totalPriceMkp
+            ITM -> shoppingCart.totalPriceItm
+            ALL -> shoppingCart.getSnapShotCartTotalPrice()
+        },
+                when (carType) {
+                    MKP -> shoppingCart.countUniqueMkp
+                    ITM -> shoppingCart.countUniqueItm
+                    ALL -> shoppingCart.getItems(ALL).count()
+                },
+                if (FeatureFlippingConfig.isMkpV2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get())
     }
 
 
@@ -411,5 +457,8 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
 }
 
+const val NUMBER_OF_SUBSTITUTION_ALERT_TIMES_MAX = 3
 
-
+enum class SNACK_BAR_INFO_CART{
+    ONLINE_PAYMENT_ONLY,SUBSTITUION_DEFAULT_ENABLED
+}

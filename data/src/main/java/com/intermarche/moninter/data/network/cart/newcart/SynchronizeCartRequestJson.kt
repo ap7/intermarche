@@ -40,7 +40,7 @@ sealed class EventJsonV2(@SerializedName("type") val type: String) {
     data class CartSubstitutionEventJsonV2(
             @SerializedName("catalog") val catalog: CatalogType?,
             @SerializedName("dateTime") val modificationDate: ZonedDateTime,
-            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
+            @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean?
     ) : EventJsonV2("CART_SUBSTITUTION")
 }
 

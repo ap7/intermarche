@@ -2,12 +2,7 @@ package com.intermarche.moninter.data.cart
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
-import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
-import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
-import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
-import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.data.cart.DaoCartEventType.*
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -494,6 +489,17 @@ class LocalShoppingCartRepositoryTest {
                     && !it.acceptsSubstitution
         })
     }
+
+
+    @Test
+    fun should_insert_new_event_when_cart_sustitution_change(){
+        repository.updateCartSubstitution(true) {
+            verify(dao).insert(argThat {
+                it.type == CART_SUBSTITUTION && it.acceptsSubstitution && it.productId == ""
+            })
+        }
+    }
+
 
     @Test
     fun should_read_substitution_events_when_initialization_contains_SUBSTITUTION() {

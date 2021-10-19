@@ -191,6 +191,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         shoppingCartRepository.isPresentAlcoholProduct
     }.startWith(shoppingCartRepository.isPresentAlcoholProduct)
 
+    fun isCartSubtitutionAccepted() = if (countUniqueItm == 0) empty() else Optional(shoppingCartRepository.snapshot?.acceptSubstitution)
+
+    fun cartAcceptsSubstitionObservable(): Observable<Optional<Boolean>> = shoppingCartRepository.changes.map {
+        isCartSubtitutionAccepted()
+    }.startWith(isCartSubtitutionAccepted())
+
     fun getSellerCount(): Int {
         return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.count()
     }
@@ -226,6 +232,15 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     syncCart()
                 }
     }
+
+    fun updateCartSubstitution(acceptsSubstitution: Boolean, withSync: Boolean = true) {
+        shoppingCartRepository.updateCartSubstitution(acceptsSubstitution) {
+            if (withSync) {
+                syncCart()
+            }
+        }
+    }
+
 
     private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) = shoppingCartRepository
             .getAll(cartType)
@@ -368,10 +383,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     }
 
-    fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {
-        productsIdToSubstitutionStatus.forEach {
-            shoppingCartRepository[it.first]?.let { item ->
-                shoppingCartRepository.updateSubstitution(item.product, it.second)
+    fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>, onSuccess: (() -> Unit)?) {
+        productsIdToSubstitutionStatus.forEachIndexed { index, pair ->
+            shoppingCartRepository.get(pair.first,null)?.let { item ->
+                shoppingCartRepository.updateSubstitution(item.product, pair.second, onSuccess = {
+                    if (index == (productsIdToSubstitutionStatus.size - 1)) onSuccess?.invoke()
+                })
             }
         }
     }

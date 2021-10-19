@@ -21,7 +21,7 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/usual_products_lists"
-            autobind="@{model.productsViewModel}"
+            autobind="@{model.viewModels}"
             itemDecoration="@{model.supplyItemDecoration(context)}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

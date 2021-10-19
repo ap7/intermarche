@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.cart.view.v2
 
 import android.content.Context
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
@@ -11,22 +14,20 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
-import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.*
 import com.intermarche.moninter.ui.cart.view.BaseFilledCartView
 import com.intermarche.moninter.ui.cart.view.CartItemView
 import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.computeUnavailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
-import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
-import com.intermarche.moninter.ui.shared.widget.Binder
-import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
-import com.intermarche.moninter.ui.shared.widget.DatabindingViewHolderDelegate
-import com.intermarche.moninter.ui.shared.widget.MixedDelegate
+import com.intermarche.moninter.ui.shared.widget.*
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
 class FilledCartViewV2(private val view: RecyclerView,
@@ -39,14 +40,14 @@ class FilledCartViewV2(private val view: RecyclerView,
                        deleteUnavailableItems: () -> Unit,
                        onProductClicked: (Product) -> Unit,
                        private val onClearCart: (String, String) -> Unit) : BaseFilledCartView(view,
-                                                                                       modifyItemQuantity,
-                                                                                       deleteItem,
-                                                                                       showProductCategory,
-                                                                                       replaceItem,
-                                                                                       onSubstitutionClicked,
-                                                                                       addCommentClicked,
-                                                                                       deleteUnavailableItems,
-                                                                                       onProductClicked) {
+        modifyItemQuantity,
+        deleteItem,
+        showProductCategory,
+        replaceItem,
+        onSubstitutionClicked,
+        addCommentClicked,
+        deleteUnavailableItems,
+        onProductClicked) {
 
     private val cartAdapter by unsafeLazy {
         ArrayAdapter(MixedDelegate(
@@ -148,12 +149,12 @@ class FilledCartViewV2(private val view: RecyclerView,
                 }
 
                 // Substitution
-                data.uiShoppingCart.uiSubstitution?.let {
-                    if (it.containsAvailableItems && data.sellerId==ITM_SELLER_ID ) {
+                if (data.sellerId == ITM_SELLER_ID) {
+                    (data.uiShoppingCart.uiSubstitution as? UiSubstitution.UiSubstitutionV2)?.let {
                         result.add(it)
                     }
                 }
-                
+
                 // Products per universe
                 data.universes.forEach { universe ->
                     availableItems[universe]?.let { universeItems ->
@@ -185,4 +186,24 @@ class FilledCartViewV2(private val view: RecyclerView,
         }
         return result
     }
+}
+
+class SubstitutionView(override val view: View,
+                       private val onUpdateRequested: () -> Unit) : ViewHolderDelegate<UiSubstitution.UiSubstitutionV2> {
+
+    private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
+    private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
+
+    override fun bindItem(item: UiSubstitution.UiSubstitutionV2) {
+        if (item.userAcceptsGlobalSubstitution) {
+            labelView.wording = view.context.getString(R.string.shopping_cart_list_accepts_substitution)
+        } else {
+            labelView.wording = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
+        }
+        updateButton.show()
+        updateButton.setOnClickListener {
+            onUpdateRequested()
+        }
+    }
+
 }

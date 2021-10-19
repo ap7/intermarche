@@ -17,6 +17,7 @@
         android:focusable="true"
         android:minHeight="@dimen/product_cell_min_height"
         android:onClick="@{() -> model.onProductClick()}"
+		android:alpha="@{model.isSubstitutable &amp;&amp; model.sustitutionEnabled ? 1.0f : 0.5f}"
         tools:context=".ui.cart.view.ShoppingCartActivity">
 
         <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/item_info_layout"
@@ -32,7 +33,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/value_8dp"
-                android:checked="@{model.isChecked}"
+                android:checked="@={model.isChecked}"
+				android:enabled="@{model.isSubstitutable &amp;&amp; model.sustitutionEnabled}"
+				android:alpha="@{model.isSubstitutable &amp;&amp; model.sustitutionEnabled ? 1.0f : 0.5f}"
+				android:onClick="@{()->model.onCheckClick()}"
                 android:clickable="false"
                 android:focusable="false"
                 android:focusableInTouchMode="false"

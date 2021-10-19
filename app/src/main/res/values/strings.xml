@@ -25,7 +25,7 @@
     <string name="save">Enregistrer</string>
     <string name="search">Rechercher</string>
     <string name="validate">Valider</string>
-    <string name="yes">Oui</string>
+	<string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
     <string name="app_version_debug">%s_Version %s</string>
     <string name="percent">%s%%</string>
@@ -1068,8 +1068,10 @@
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
-    <string name="shopping_cart_list_accepts_substitution">J\'autorise le remplacement (%d)</string>
-    <string name="shopping_cart_list_refuses_substitution">Je n\'autorise pas le remplacement</string>
+    <string name="shopping_cart_list_accepts_substitution_legacy">J\'autorise le remplacement (%d)</string>
+    <string name="shopping_cart_list_accepts_substitution">Vous bénéficiez par défaut de notre service de remplacement de produits. </string>
+    <string name="shopping_cart_list_refuses_substitution_legacy">Je n\'autorise pas le remplacement</string>
+    <string name="shopping_cart_list_refuses_substitution">Vous avez désactivé le service de remplacement de produits.</string>
     <string name="shopping_cart_list_not_availble_substitution">Aucun produit n\'est remplaçable</string>
     <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
@@ -1094,6 +1096,7 @@
     <string name="shopping_cart_partenair_access_mode_label">Mode de courses : \n%s</string>
 
     <string name="shopping_cart_payment_online_message">Paiement en ligne uniquement</string>
+    <string name="shopping_cart_substion_enable_message">L’ensemble des produits éligibles au service de remplacement sont sélectionnés par défaut.</string>
 
     <string name="dialog_products_limitation_title">Pas si vite !</string>
     <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
@@ -1134,8 +1137,11 @@
     <string name="substitution_header_action_label">Tout</string>
     <string name="substitution_save_action">@string/save</string>
     <string name="substitution_title">Substitution</string>
-    <string name="substitution_tutorial_message">Par défaut, vous autorisez le remplacement de tous vos produits par des produits équivalents s\'ils ne sont pas disponibles au moment de la préparation de la commande.</string>
-    <string name="substitution_tutorial_title">La substitution c\'est quoi\u00a0?</string>
+    <string name="substitution_tutorial_message">Nous vous proposons de remplacer les produits qui pourraient être indisponibles lors de la préparation de votre commande par des produits de qualité et de valeurs équivalentes ou supérieures.</string>
+    <string name="substitution_tutorial_title">Liste des produits à remplacer</string>
+    <string name="substitution_product_to_replace_title">Autoriser le remplacement de produits.</string>
+	<string name="substitution_product_number_title">(%d produits sélectionnés)</string>
+	<string name="substitution_product_number_title_singular">(%d produit sélectionné)</string>
     <string name="closed_rayon_popup_message_one_product"><![CDATA[
  Un produit du rayon <b>%1s</b> ne pourra pas être livré le <b>%2s</b>.
 <br /><br />Vous pouvez choisir un autre créneau ou supprimer ce produit et conserver le même créneau.

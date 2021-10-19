@@ -64,6 +64,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
             @SerializedName("offerId") val offerId: String?,
             @SerializedName("privateData") val privateData: String? = null
     ) : EventJson(MKP.typeEvent)
+
 }
 
 

@@ -12,12 +12,7 @@ import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.Update
 import com.google.gson.Gson
-import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
-import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
-import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
-import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
-import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
+import com.intermarche.moninter.data.cart.DaoCartEventType.*
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -403,6 +398,22 @@ fun substitutionEvent(productId: String, privateData: String, productJson: Strin
         sellerId = ITM_SELLER_ID
 )
 
+fun substitutionCartEvent(date: Long, acceptsSubstitution: Boolean) = DaoCartEvent(
+        productId = "",
+        privateData = "",
+        productJson = "",
+        quantityDiff = 0,
+        acceptsSubstitution = acceptsSubstitution,
+        amount = null,
+        type = CART_SUBSTITUTION,
+        comment = "",
+        date = date,
+        itemId = if (isMkpV2Enabled()) "" else null,
+        itemParentId = null,
+        catalog = CatalogType.PDV,
+        sellerId = ITM_SELLER_ID
+)
+
 /**
  * Create a clear event.
  */
@@ -445,6 +456,7 @@ enum class DaoCartEventType {
     SUBSTITUTION,
     COMMENT,
     QUANTITY_MKP,
+    CART_SUBSTITUTION,
     CLEAR;
 }
 

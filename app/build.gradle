@@ -42,7 +42,7 @@ def releaseCommits = { ->
     return result.toString().trim()
 }
 
-def customizeFlutterBuildForRCCT = { ->
+def customizeFlutterBuildForRCCT = {  ->
     exec {
         commandLine 'bash', '-c', 'cp ../flutter/custom_build.gradle ../flutter/.android/Flutter/build.gradle'
     }

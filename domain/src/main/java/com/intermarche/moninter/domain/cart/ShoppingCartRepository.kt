@@ -40,6 +40,7 @@ interface UserShoppingCartRepository {
      */
     val isPresentAlcoholProduct: Boolean
 
+
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
      *
@@ -64,11 +65,14 @@ interface UserShoppingCartRepository {
      */
     fun delete(productId: String, offerId: String? = null, onSuccess: (() -> Unit)? = null)
 
+
+    fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
+
+    fun updateCartSubstitution(hasUserAcceptSubstitution: Boolean, onSuccess: (() -> Unit)?)
+
     /**
      * Add products into cart.
      */
-    fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
-
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
     fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean): Item
 
@@ -81,14 +85,14 @@ interface UserShoppingCartRepository {
      */
     fun clearBasketItm(isUserConnected: Boolean)
 
-    fun clearSellerCart(isUserConnected: Boolean, sellerId: String) : Completable
+    fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable
 
     fun getTotalItems(): Int
 
     //Get new cart total items count
     fun getTotalItemsV2(): Int
 
-    fun isStillEventsToProcess() : Single<Boolean>
+    fun isStillEventsToProcess(): Single<Boolean>
 
 }
 

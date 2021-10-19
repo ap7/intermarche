@@ -10,6 +10,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -18,8 +19,10 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -37,15 +40,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.check
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.then
+import com.intermarche.moninter.utils.*
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -62,6 +57,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
+import kotlin.collections.toList
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -79,6 +75,7 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var getDeliveriesUseCase: GetDeliveriesUseCase
     @Mock private lateinit var sharedPreferences: SharedPreferences
+    @Mock private lateinit var localPreferences: LocalPreferences
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -176,7 +173,8 @@ class ShoppingCartViewModelTest {
                                           androidResources = resources,
                                           onlinePreferences = mock(),
                                           tagContext = mock(),
-                                          recommendationUseCase = mock())
+                                          recommendationUseCase = mock(),
+                                          localPreferences = localPreferences)
 
     }
 
@@ -217,6 +215,7 @@ class ShoppingCartViewModelTest {
                               androidResources = resources,
                               onlinePreferences = mock(),
                               tagContext = mock(),
+                              localPreferences=localPreferences,
                               recommendationUseCase = mock())
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -267,7 +266,8 @@ class ShoppingCartViewModelTest {
                                               androidResources = resources,
                                               onlinePreferences = mock(),
                                               tagContext = mock(),
-                                              recommendationUseCase = mock())
+                                              recommendationUseCase = mock(),
+                localPreferences=localPreferences)
         //when
         viewModel.observeAccount().test()
                 //then
@@ -310,7 +310,7 @@ class ShoppingCartViewModelTest {
         val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
                                     items = listOf(uiCart1, uiCart2, uiCart3),
-                                    uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 2))
+                                    uiSubstitution = UiSubstitution.UiSubstitutionLegacy(hasASubstitutableItem = true,2))
 
         // When
         viewModel.observeShoppingCart().test()
@@ -400,7 +400,7 @@ class ShoppingCartViewModelTest {
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
-                            uiSubstitution = UiSubstitution(hasASubstitutableItem = true, numberOfChosenItems = 1, containsAvailableItems = true))
+                            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(hasASubstitutableItem = true, numberOfChosenItems = 1, containsAvailableItems = true))
 
         val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 
@@ -436,7 +436,7 @@ class ShoppingCartViewModelTest {
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
                             items = listOf(),
-                            uiSubstitution = UiSubstitution(hasASubstitutableItem = false, numberOfChosenItems = 0, containsAvailableItems = true))
+                            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(hasASubstitutableItem = false, numberOfChosenItems = 0, containsAvailableItems = true))
 
         val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
 
@@ -492,6 +492,39 @@ class ShoppingCartViewModelTest {
         test.assertError(NotECommerceStoreException)
     }
 
+
+    @Test
+    fun should_get_snack_bar_state_only_payment_online_when_2_condition_satisfied (){
+        given(shoppingCart.observeItemsCarts())
+                .willReturn(Observable.just(mutableMapOf(SynchronizedItems.CartSeller("12", "test") to listOf(Item(productData.product.copy(marketPlace = productData.marketPlace), quantityIncrementCount = 1, acceptsSubstitution = true, seller = SynchronizedItems.CartSeller("12", "test"), offerId = productData.offerId, isSynced = true)))))
+        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(Observable.just(Optional(true)))
+        viewModel.snackBarInfoStat.observeForever {
+            Truth.assertThat(it).isEqualTo(SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY)
+        }
+    }
+    @Test
+    fun should_get_snack_bar_state_cart_susbstition(){
+        given(shoppingCart.observeItemsCarts())
+                .willReturn(Observable.just(mutableMapOf(SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm") to listOf(Item(productData.product, quantityIncrementCount = 1, acceptsSubstitution = true, seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm"), offerId = productData.offerId, isSynced = true)))))
+        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(Observable.just(Optional(true)))
+        given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(0)
+        viewModel.observeSnackBarState()
+        viewModel.snackBarInfoStat.observeForever {
+            Truth.assertThat(it).isEqualTo(SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED)
+        }
+    }
+
+    @Test
+    fun should_get_snack_bar_state_nothing(){
+        given(shoppingCart.observeItemsCarts())
+                .willReturn(Observable.just(mutableMapOf(SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm") to listOf(Item(productData.product, quantityIncrementCount = 1, acceptsSubstitution = true, seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm"), offerId = productData.offerId, isSynced = true)))))
+        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(Observable.just(Optional(false)))
+        given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(4)
+        viewModel.observeSnackBarState()
+        viewModel.snackBarInfoStat.observeForever {
+            Truth.assertThat(it).isNull()
+        }
+    }
 }
 
 private fun ShoppingCart.setupWith(vararg products: Product) {

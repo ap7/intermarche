@@ -27,6 +27,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val GAS_PRICES_ORDER = "gas_prices_order"
         private const val ITM_CACHE_KEY = "ITM_CACHE_KEY"
         private const val USER_SHELVES_DISPLAY_CHOICE = "USER_SHELVES_DISPLAY_CHOICE"
+        private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED = "number_of_time_snack_bar_substitution_showed"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -47,7 +48,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun saveLastVersionCode(version : String) {
+    override fun saveLastVersionCode(version: String) {
         synchronized(this) {
             preferencesStorage.save(LAST_APP_CODE_VERSION, version)
         }
@@ -240,7 +241,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun setUseItmCache(useCache : Boolean) {
+    override fun setUseItmCache(useCache: Boolean) {
         synchronized(this) {
             preferencesStorage.save(ITM_CACHE_KEY, useCache)
         }
@@ -250,6 +251,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         synchronized(this) {
             preferencesStorage.remove(GAS_PRICES_ORDER)
             preferencesStorage.remove(USE_OWN_BAGS)
+            preferencesStorage.remove(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
             HomeCustomisation.items.forEach {
                 preferencesStorage.remove(it.keyLocal.name)
             }
@@ -265,6 +267,19 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun setShelvesDisplayChoice(isGrid: Boolean) {
         synchronized(this) {
             preferencesStorage.save(USER_SHELVES_DISPLAY_CHOICE, isGrid)
+        }
+    }
+
+    override fun updateNumberOfShowSubstutionAlertUser() {
+        synchronized(this) {
+            val lastNumber = preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
+            preferencesStorage.save(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED, lastNumber + 1)
+        }
+    }
+
+    override fun getNumberOfShowSubstutionAlertUser() :Long{
+        synchronized(this) {
+            return preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
         }
     }
 }

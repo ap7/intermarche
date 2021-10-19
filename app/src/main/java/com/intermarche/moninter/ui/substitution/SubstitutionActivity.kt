@@ -20,7 +20,8 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
         fun createIntent(source: Activity) = source.intentFor<SubstitutionActivity>()
     }
 
-    @Inject lateinit var vmFactory: SubstitutionViewModelFactory
+    @Inject
+    lateinit var vmFactory: SubstitutionViewModelFactory
 
     lateinit var viewModel: SubstitutionViewModel
     private val bindings by bind<SubstitutionActivityBinding>(R.id.substitution_activity)
@@ -33,7 +34,9 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
         viewModel = getViewModel { vmFactory.supply() }
         viewModel.observeShoppingCart()
         bindings.model = viewModel
-
+        viewModel.onSustitutionSyncEnd.observe(this,{
+            finish()
+        })
         showTitle(false)
     }
 
@@ -56,7 +59,6 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
         return when (item.itemId) {
             R.id.substitution_menu_cancel -> finish().let { true }
             R.id.substitution_menu_save -> saveSubstitutionStatus().let {
-                finish()
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -64,11 +66,19 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
     }
 
     override fun sendGaEvent() {
-        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_replace_products_deselect_all), eventLabel = tagContext.cartId
-                ?: "")
+        tagManager.tagEvent(
+            context = this,
+            appellant = getString(R.string.interaction_cart_replace_products_deselect_all),
+            eventLabel = tagContext.cartId
+                ?: ""
+        )
     }
 
     private fun saveSubstitutionStatus() = viewModel.saveSubstitutionStatus {
-        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_unavailable_replace), eventLabel = "${it.first}::${it.second}")
+        tagManager.tagEvent(
+            context = this,
+            appellant = getString(R.string.interaction_cart_unavailable_replace),
+            eventLabel = "${it.first}::${it.second}"
+        )
     }
 }

@@ -55,7 +55,6 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
         footerView.setTotalPrice(totalPrice)
 
         footerView.setEconomies(totalEco)
-
     }
 
     override fun showShoppingCartContent() {

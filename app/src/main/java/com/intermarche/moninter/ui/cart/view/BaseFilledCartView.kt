@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.content.Context
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -15,13 +14,10 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.ui.cart.BenefitItemView
+import com.intermarche.moninter.ui.cart.*
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.COLLECTOR
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.DISCOUNT
-import com.intermarche.moninter.ui.cart.UiCartBenefits
-import com.intermarche.moninter.ui.cart.UiCartItem
-import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.view.BaseFilledCartView.HeaderView.Callbacks
 import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
@@ -30,7 +26,6 @@ import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagTextView
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
 abstract class BaseFilledCartView(private val view: RecyclerView,
@@ -128,7 +123,8 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
 
             return when {
                 oldItem is Header && newItem is Header -> oldItem.id == newItem.id
-                oldItem is UiSubstitution && newItem is UiSubstitution -> true
+                oldItem is UiSubstitution.UiSubstitutionV2 && newItem is UiSubstitution.UiSubstitutionV2 -> newItem.userAcceptsGlobalSubstitution == oldItem.userAcceptsGlobalSubstitution
+                oldItem is UiSubstitution.UiSubstitutionLegacy && newItem is UiSubstitution.UiSubstitutionLegacy -> true
                 oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
                 oldItem is UiCartBenefits && newItem is UiCartBenefits -> true
                 oldItem is DatabindingMixedDelegateItem && newItem is DatabindingMixedDelegateItem -> true
@@ -144,34 +140,6 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
         override fun getOldListSize() = oldItems.size
 
         override fun getNewListSize() = newItems.size
-    }
-
-/* ********************* */
-/*      Substitution     */
-/* ********************* */
-
-    class SubstitutionView(override val view: View,
-                           private val onUpdateRequested: () -> Unit) : ViewHolderDelegate<UiSubstitution> {
-
-        private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
-        private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
-
-        override fun bindItem(item: UiSubstitution) {
-            if (!item.hasASubstitutableItem) {
-                updateButton.hide()
-                labelView.wording = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
-            } else {
-                if (item.isAvailable) {
-                    labelView.wording = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.numberOfChosenItems)
-                } else {
-                    labelView.wording = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
-                }
-                updateButton.show()
-                updateButton.setOnClickListener {
-                    onUpdateRequested()
-                }
-            }
-        }
     }
 
 
@@ -228,13 +196,13 @@ fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context,
 
     if (!onlyWallet && uiCartBenefits.totalLoyaltyCardBenefit != null) {
         benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
-                                         context.getString(string.shopping_cart_benefit_loyalty_text),
-                                         drawable.ic_cart_loyalty,
-                                         isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
+                context.getString(string.shopping_cart_benefit_loyalty_text),
+                drawable.ic_cart_loyalty,
+                isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
     }
     benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
-                                     context.getString(string.shopping_cart_benefit_discount_text),
-                                     drawable.ic_cart_wallet))
+            context.getString(string.shopping_cart_benefit_discount_text),
+            drawable.ic_cart_wallet))
     uiCartBenefits.collectors.map {
         benefitsList.add(BenefitItemView(COLLECTOR, it.collectorNumber.toString(), it.collectorLibelle, collectorPictoUrl = it.collectorPictoUrl))
     }

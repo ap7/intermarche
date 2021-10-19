@@ -33,22 +33,13 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.*
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
 import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartEventType.SUBSTITUTION
-import com.intermarche.moninter.domain.cart.CartSnapshot
-import com.intermarche.moninter.domain.cart.CartType
-import com.intermarche.moninter.domain.cart.ElementsForSync
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.cart.SnapshotItem
-import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.cart.SyncingCartRepository
-import com.intermarche.moninter.domain.cart.getMkpPackages
-import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -413,7 +404,7 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
         )
 
         CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
-    }
+     }
 }
 
 private fun CartEvent.toJsonV2(minimumEventDate: ZonedDateTime?): EventJsonV2 {

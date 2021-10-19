@@ -54,4 +54,7 @@ interface LocalPreferences {
     //shelves display choice
     fun isGridDisplayChosen() : Boolean
     fun setShelvesDisplayChoice(isGrid: Boolean)
+
+    fun updateNumberOfShowSubstutionAlertUser()
+    fun getNumberOfShowSubstutionAlertUser():Long
 }

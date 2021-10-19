@@ -9,22 +9,11 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.product.Data
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.computePrice
-import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.toJavaArrayList
+import com.intermarche.moninter.utils.*
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -165,25 +154,30 @@ class ShoppingCartTest {
         //Given
         val product1 = defaultProduct
         val product2 = defaultProduct.copy(idProduit = "product2")
-        given(cartRepository[eq(product1.getIdProduct()), isNull()]).willReturn(Item(
+
+        given(cartRepository.get(product1.getIdProduct(),null)).willReturn(Item(
                 product = product1,
                 quantityIncrementCount = 3,
                 acceptsSubstitution = true,
                 isSynced = false
         ))
-        given(cartRepository[eq(product2.getIdProduct()), isNull()]).willReturn(Item(
+        given(cartRepository.get(product2.getIdProduct(),null)).willReturn(Item(
                 product = product2,
                 quantityIncrementCount = 3,
                 acceptsSubstitution = true,
                 isSynced = false
         ))
+        val onSuccess :()->Unit = {
+
+        }
 
         //When
-        localShoppingCart.updateSubstitutionStatus(listOf(product1.idProduit to false, product2.idProduit to true))
+        localShoppingCart.updateSubstitutionStatus(listOf(product1.idProduit to false, product2.idProduit to true),onSuccess)
 
         //Then
-        verify(cartRepository).updateSubstitution(eq(product1), eq(false), ArgumentMatchers.isNull())
-    }
+
+        verify(cartRepository).updateSubstitution(eq(product2), eq(true),ArgumentMatchers.isNotNull())
+      }
 
     @Test
     fun should_count_distinct_products_in_cart_when_count_unique() {
@@ -436,7 +430,8 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
                 ),
                 price = 175.0,
-                detailsPaniers = null))
+                detailsPaniers = null,
+                acceptSubstitution = true))
         given(cartRepository.getAll(ITM)).willReturn(
                 listOf(
                         defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 2, price = 20.0),
@@ -468,7 +463,8 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = "")
                 ),
                 price = 175.0,
-                detailsPaniers = null))
+                detailsPaniers = null,
+                acceptSubstitution = true))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -491,7 +487,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 1, 100.0, comment = ""),// This price is important
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0, detailsPaniers = null))
+                price = 175.0, detailsPaniers = null,acceptSubstitution = true))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -512,7 +508,8 @@ class ShoppingCartTest {
                         SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
                         SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
                 ),
-                price = 175.0, detailsPaniers = null))
+                price = 175.0, detailsPaniers = null,
+                acceptSubstitution = true))
 
         // When
         val totalPrice = localShoppingCart.totalPriceItm
@@ -521,6 +518,28 @@ class ShoppingCartTest {
         assertThat(totalPrice).isEqualTo(0.0)
     }
 
+    @Test
+    fun should_have_accepts_susbtitution_cart(){
+        given(cartRepository.snapshot).willReturn(
+                CartSnapshot(
+                        lastSyncDate = now(),
+                        syncedItems = listOf(
+                                SnapshotItem("ean1", "privateData", true, 2, 1.0, comment = "", catalog = CatalogType.PDV),
+                        ),
+                        price = 175.0, detailsPaniers = null, acceptSubstitution = true)
+        )
+        given(cartRepository.getAll(ITM)).willReturn(
+                listOf(Item(defaultProduct, 2, false, true, comment = "", seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm")))
+        )
+        Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted().get()).isTrue()
+    }
+    @Test
+    fun should_get_null_accepts_susbtitution_cart_when_all_cart_is_Mkp(){
+        given(cartRepository.getAll(ITM)).willReturn(
+                emptyList()
+        )
+        Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted().safeGet()).isNull()
+    }
     @Test
     fun should_recompute_total_price_when_at_least_1_item_from_snapshot_is_not_present_in_cart() {
         // Given
@@ -531,7 +550,7 @@ class ShoppingCartTest {
                         SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = ""),
                         SnapshotItem("ean3", "privateData", true, 1, 1.0, comment = "")
                 ),
-                price = 175.0, detailsPaniers = null))
+                price = 175.0, detailsPaniers = null,acceptSubstitution = true))
 
         given(cartRepository.getAll(ITM)).willReturn(listOf(
                 defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList()).toItem(quantity = 1, price = 13.0), // 1 item less than in shapshot

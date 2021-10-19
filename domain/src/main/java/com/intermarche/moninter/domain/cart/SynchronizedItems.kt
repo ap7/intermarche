@@ -27,7 +27,7 @@ sealed class SynchronizedItems {
             val items: List<Item>,
             val totalLoyaltyCardBenefit: Double?,
             val totalDiscount: Double?,
-            val acceptsSubstitution: Boolean,
+            val acceptsSubstitution: Boolean, // useless in case of MKP V2
             val amount: Double,
             val animations: List<ShopAnimation>?,
             val collectors: List<Collector> = emptyList(),

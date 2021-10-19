@@ -8,6 +8,7 @@ class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsReposi
         const val REDO_ORDER_DAYS_NUMBER = "redo_order_days_number"
         const val ADD_TO_CART_COUNT_KEY = "add_to_cart_count"
         const val VISIT_COUNT_BEFORE_BONUS_KEY = "loyalty_visits_needed_for_bonus"
+        const val CART_SUBSTITUTION_COUNT_KEY = "cart_substitution_count"
     }
 
 
@@ -32,5 +33,14 @@ class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsReposi
                 }.onErrorReturn {
                     3
                 } else Single.just(3)
+    }
+
+    fun getRemoteCartSubstitutionCount(): Single<Int> {
+        return remoteParamsRepository.getRemoteParams()
+                .map {
+                    it.getInt(CART_SUBSTITUTION_COUNT_KEY)
+                }.onErrorReturn {
+                    3
+                }
     }
 }

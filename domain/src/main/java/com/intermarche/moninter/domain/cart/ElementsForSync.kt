@@ -11,6 +11,7 @@ data class ElementsForSync(
 
 data class CartSnapshot(val lastSyncDate: ZonedDateTime,
                         val syncedItems: List<SnapshotItem>,
+                        val acceptSubstitution: Boolean?=true,
                         val price: Double,
                         val detailsPaniers: DetailsPaniers?)
 

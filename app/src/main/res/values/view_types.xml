@@ -3,6 +3,7 @@
     <item name="type_shopping_cart_item" type="id"/>
     <item name="type_shopping_cart_header" type="id"/>
     <item name="type_shopping_cart_benefits" type="id"/>
+    <item name="type_shopping_cart_substitution_legacy" type="id"/>
     <item name="type_shopping_cart_substitution" type="id"/>
     <item name="type_shopping_cart_header_v2" type="id"/>
 

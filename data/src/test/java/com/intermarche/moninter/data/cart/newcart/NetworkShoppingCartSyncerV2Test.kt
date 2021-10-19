@@ -102,7 +102,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_send_event_to_API_when_notify_change() {
         //Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()),true, 1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = "", itemId = "itemId", itemParentId = "", catalog = PDV))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
@@ -143,7 +143,7 @@ class NetworkShoppingCartSyncerV2Test {
         val lastSyncDate = now().minusSeconds(1) // Last sync was a second ago
         val eventDate = lastSyncDate.minusSeconds(3) // Event date was 3 seconds before it
 
-        val cartSnapshot = CartSnapshot(lastSyncDate, listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(lastSyncDate, listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
 
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, eventDate, QUANTITY, comment = ""))
         given(shoppingCartRepository.getElementsForSync(false)).willReturn(
@@ -165,7 +165,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_group_and_limit_API_calls_when_multiple_calls_happen_at_the_same_time() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "")
@@ -195,7 +195,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_abort_previous_sync_when_starting_new_one_is_not_connected() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events1 = listOf(
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = "", itemId = "itemId1")
         )
@@ -240,7 +240,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_abort_previous_sync_when_starting_new_one_is_connected() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events1 = listOf(
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = "", itemId = "itemId1")
         )
@@ -298,7 +298,7 @@ class NetworkShoppingCartSyncerV2Test {
         //Given
         val totalDiscount = 3.50
         val totalLoyaltyBenefit = 4.08
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(
                 CartEvent(0, "productId1", "privateData1", 1, false, true, now(), QUANTITY, comment = "", itemId = "itemId1"),
                 CartEvent(1, "productId2", "privateData2", 2, false, true, now(), QUANTITY, comment = "", itemId = "itemId2")
@@ -334,7 +334,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_try_a_synchro_when_network_is_up_is_connected() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = "", itemId = "itemId1"))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
@@ -355,7 +355,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_try_a_synchro_when_network_is_up_is_not_connected() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""))
         given(shoppingCartRepository.getElementsForSync(false)).willReturn(
                 Single.just(ElementsForSync(cartSnapshot, events))
@@ -415,7 +415,7 @@ class NetworkShoppingCartSyncerV2Test {
     @Test
     fun should_filter_CLEAR_EVENTS_then_call_other_events() {
         // Given
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(
                 CartEvent(0, "productId", "privateData", 1, false, true, now(), type = QUANTITY, comment = "", itemId = "itemId1", catalog = PDV, sellerId = ITM_SELLER_ID),
                 CartEvent(1, "", "", 1, false, false, now(), type = CLEAR, comment = "", sellerId = ITM_SELLER_ID),
@@ -448,7 +448,7 @@ class NetworkShoppingCartSyncerV2Test {
 
     @Test
     fun should_skip_CLEAR_on_API_when_user_is_not_logged() {
-        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), 1.0, null)
+        val cartSnapshot = CartSnapshot(now().minusDays(1), listOf(productData.puProduct.toSnapshotItem()), true,1.0, null)
         val events = listOf(
                 CartEvent(0, "productId", "privateData", 1, false, true, now(), QUANTITY, comment = ""),
                 CartEvent(1, "", "", 0, false, false, now(), CLEAR, comment = ""),

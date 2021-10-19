@@ -389,7 +389,8 @@ class AppModule(private val application: Application) {
                                      androidResources: AndroidResources,
                                      onlinePreferences: OnlinePreferences,
                                      tagContext: TagContext,
-                                     recommendationUseCase: RecommendationUseCase): ShoppingCartViewModel {
+                                     recommendationUseCase: RecommendationUseCase,
+                                     localPreferences: LocalPreferences): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      userProfile = userProfile,
                                      userSession = userSession,
@@ -400,7 +401,8 @@ class AppModule(private val application: Application) {
                                      androidResources = androidResources,
                                      onlinePreferences = onlinePreferences,
                                      tagContext = tagContext,
-                                     recommendationUseCase = recommendationUseCase)
+                                     recommendationUseCase = recommendationUseCase,
+                                     localPreferences = localPreferences)
     }
 
     @Provides
@@ -724,12 +726,10 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideSubstitutionViewModelFactory(resources: AndroidResources,
                                             shoppingCart: ShoppingCart,
-                                            productCategoryRepository: ProductCategoryRepository,
-                                            productLocalPreferences: ProductLocalPreferences): SubstitutionViewModelFactory {
+                                            productCategoryRepository: ProductCategoryRepository): SubstitutionViewModelFactory {
         return SubstitutionViewModelFactory(resources = resources,
                                             shoppingCart = shoppingCart,
-                                            productCategoryRepository = productCategoryRepository,
-                                            productLocalPreferences = productLocalPreferences)
+                                            productCategoryRepository = productCategoryRepository)
     }
 
     @Provides

@@ -1,39 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
+	<data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.substitution.SubstitutionHeaderViewModel"/>
-    </data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.substitution.SubstitutionHeaderViewModel" />
+	</data>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/light_grey"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="@dimen/value_8dp">
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
 
-        <androidx.appcompat.widget.AppCompatCheckBox
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="@{model.substituteAll}"
-            android:onClickListener="@{(checked) -> model.onSubstitutionClick(checked)}"
-            android:text="@string/substitution_header_action_label"/>
+		<TextView
+			android:id="@+id/titleProductToReplace"
+			style="@style/AppTheme.TextAppearance.Title.H3"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_20dp"
+			android:layout_marginTop="16dp"
+			android:layout_marginEnd="@dimen/value_32dp"
+			android:text="@string/substitution_tutorial_title"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/substitution_header_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_16dp"
-            android:layout_weight="1"
-            android:text="@{model.title}"
-            tools:text="Produits remplaçables (2)"/>
+		<TextView
+			android:id="@+id/explainMessage"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_20dp"
+			android:layout_marginEnd="@dimen/value_32dp"
+			android:layout_marginBottom="@dimen/value_32dp"
+			android:text="@string/substitution_tutorial_message"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintVertical_bias="0.39" />
 
+		<Switch
+			android:id="@+id/switchProductToReplace"
+			style="@style/AppTheme.TextAppearance.Title.H4"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_20dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginEnd="32dp"
+			visible="@{model.authorisedToReplacedVisible}"
+			android:checked="@={model.isAuthorisedToReplacedOn}"
+ 			android:text="@string/substitution_product_to_replace_title"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/explainMessage"
+			tools:ignore="UseSwitchCompatOrMaterialXml" />
 
-    </LinearLayout>
+		<TextView
+			android:id="@+id/productNumber"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_20dp"
+			android:layout_marginEnd="32dp"
+			android:layout_marginBottom="38dp"
+			android:paddingBottom="@dimen/value_10sp"
+			android:text="@{model.productNumber}"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/switchProductToReplace"
+			app:layout_constraintVertical_bias="0.0" />
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:id="@+id/choice_container"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/light_grey"
+			android:padding="15sp"
+			app:layout_constraintBottom_toBottomOf="parent"
+ 			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/productNumber">
+
+			<androidx.appcompat.widget.AppCompatCheckBox
+				android:id="@+id/checkBox"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:checked="@={model.substituteAll}"
+				android:alpha="@{model.isAuthorisedToReplacedOn &amp;&amp; model.hasSubstitutableProduct ? 1.0f : 0.5f}"
+				android:enabled="@{model.isAuthorisedToReplacedOn &amp;&amp; model.hasSubstitutableProduct}"
+				android:onClick="@{()->model.onCheckAllClicked()}"
+				android:text="@string/substitution_header_action_label"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

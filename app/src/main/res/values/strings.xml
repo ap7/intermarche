@@ -1444,7 +1444,7 @@
     <string name="onboarding_step4_title">Vos courses simplifiées</string>
     <string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
 
-    <string name="onboarding_update_new">Nouveau</string>
+    <string name="new_feature_section_title">Nouveau</string>
 
     <string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
     <string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
@@ -1781,9 +1781,8 @@
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Mes commandes</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
-    <string name="home_redo_order_title_first_part">Nouveau</string>
-    <string name="home_redo_order_title_second_part">Courses minute</string>
-    <string name="home_redo_order_action">Repasser commande</string>
+    <string name="home_redo_order_title">Courses minute</string>
+    <string name="home_redo_order_action">Repasser une commande</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>

@@ -236,7 +236,7 @@
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_1dp"
 					android:layout_marginTop="@dimen/value_16dp"
-					android:background="#f0f2f6" />
+					android:background="@color/bluegrey" />
 
 				<TextView
 					textHtml="@{@string/smart_conso_recap_faq_deeplink}"
@@ -253,7 +253,7 @@
 				<FrameLayout
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_1dp"
-					android:background="#f0f2f6" />
+					android:background="@color/bluegrey" />
 
 				<FrameLayout
 					visible="@{model.optinSwitchVisible}"

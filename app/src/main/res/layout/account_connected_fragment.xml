@@ -244,7 +244,7 @@
 				android:fontFamily="@font/opensans_bold"
 				android:paddingHorizontal="@dimen/value_8dp"
 				android:paddingVertical="@dimen/value_4dp"
-				android:text="@string/onboarding_update_new"
+				android:text="@string/new_feature_section_title"
 				android:textColor="@color/white"
 				android:visibility="gone"
 				android:textSize="10sp"

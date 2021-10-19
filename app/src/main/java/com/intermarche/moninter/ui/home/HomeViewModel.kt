@@ -245,6 +245,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                 empty()
             }
 
+    fun isRedoOrderNewFeatureVisible() = userProfile.isRedoOrderNewFeatureVisible()
+
 
     val loyaltyMaybe = observeLoyalty()
             .subscribeOn(ItmSchedulers.io())

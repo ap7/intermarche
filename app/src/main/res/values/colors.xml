@@ -21,6 +21,8 @@
 
     <color name="black_shade">#1A171B</color>
     <color name="intermarche_grey">#4B4B46</color>
+    
+    <color name="bluegrey">#F0F2F6</color>
 
     <color name="universes_item_bg">@color/grey_border</color>
 

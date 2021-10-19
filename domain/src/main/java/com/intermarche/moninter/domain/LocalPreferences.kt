@@ -57,4 +57,8 @@ interface LocalPreferences {
 
     fun updateNumberOfShowSubstutionAlertUser()
     fun getNumberOfShowSubstutionAlertUser():Long
+
+    //Redo Order new Feature
+    fun isRedoOrderNewFeatureVisible() : Boolean
+
 }

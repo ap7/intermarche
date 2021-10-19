@@ -536,7 +536,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     private fun showLastOrderCompose(uiLastOrder: UiLastOrder, numberOfDays: Long) {
         home_last_order_compose.setContent {
             if (FeatureFlippingConfig.isRepasserCommandeEnabled() && viewModel.doShowRedoOrderSection(uiLastOrder.order, numberOfDays)) {
-                RedoOrderCompose {
+                RedoOrderCompose (isNewFeatureSectionVisible = viewModel.isRedoOrderNewFeatureVisible()){
                     goTo(AccountOrdersListWithMarketPlaceActivity.createIntent(this))
                 }
             } else {

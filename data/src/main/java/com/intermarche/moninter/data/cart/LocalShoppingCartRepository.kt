@@ -834,10 +834,18 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 detailsPaniers = detailsPanier,
                 cartId = cartId,
                 isPresentAlcoholProduct = isPresentAlcoholProduct)
-                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
-                .subscribeOn(ItmSchedulers.computation())
                 .toSingleDefault(synchronizedItems)
+                .flatMap {
+                    reloadDataCompletable(isUserConnected,it)
+                            .toSingleDefault(it)
+                            .map {
+                                onChange.onNext(some(it))
+                                it
+                            }
+
+
+                }
+                .subscribeOn(ItmSchedulers.computation())
 
     }
 

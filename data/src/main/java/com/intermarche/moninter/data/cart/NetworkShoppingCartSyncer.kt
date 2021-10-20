@@ -274,13 +274,14 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepositoryV2(cartSnapshot, events, false, isUserConnected)
-                            .map {
+                            .flatMap {shoppingCartJson->
                                 cartRepository.setSnapshotAfterSyncBlock(
                                         validatedItems = events,
-                                        synchronizedItems = it.toSynchronizedItems(),
+                                        synchronizedItems = shoppingCartJson.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
-                                        cartId = it.globalCartId)
-                                it
+                                        cartId = shoppingCartJson.globalCartId).map {
+                                    shoppingCartJson
+                                }
                             }
                 }
     }

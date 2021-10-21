@@ -21,6 +21,7 @@
     <string name="shared_elt_benefit" translatable="false">shared_elt_benefit</string>
     <string name="shared_elt_product_image" translatable="false">shared_elt_product_image</string>
     <string name="shared_elt_volume" translatable="false">shared_elt_volume</string>
+    <string name="shared_elt_unavailable" translatable="false">shared_elt_unavailable</string>
     <string name="shared_elt_description" translatable="false">shared_elt_description</string>
     <string name="shared_elt_packaging" translatable="false">shared_elt_packaging</string>
     <string name="shared_elt_origin_price" translatable="false">shared_elt_origin_price</string>

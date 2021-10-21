@@ -93,7 +93,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                 R.id.search_result_cell_volume,
                 R.id.cart_item_product_quality_picto,
                 R.id.search_result_cell_conditioning,
-
+                R.id.search_result_cell_unavailable_text,
                 R.id.search_result_cell_price,
                 R.id.search_result_cell_origin_price,
                 R.id.search_result_cell_volume_price,

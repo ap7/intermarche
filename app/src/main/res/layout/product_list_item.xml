@@ -22,6 +22,7 @@
         android:clipChildren="false"
         android:clipToPadding="false"
         android:alpha='@{alpha ?? 1.0f}'
+		android:background="@color/white"
         android:onClick="@{model::onProductClicked}"
         visible='@{visible ?? true}'
         android:paddingBottom="@dimen/value_8dp"
@@ -180,6 +181,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 style="@style/unavailable_text_style"
+				android:transitionName="@string/shared_elt_unavailable"
             visible="@{model.productInfoUnavailableType!=null}"
                 app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
                 app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"

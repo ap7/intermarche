@@ -53,8 +53,8 @@ class ProductDetailsImageFragment : BaseFragment() {
                     this.activity?.let { it1 -> ProductImageZoomActivity.createIntent(it1, viewModel.imageUrls.toTypedArray(), viewModel.position) }?.let { it2 -> goTo(it2) }
                 }
             }
-            setGray(view.product_details_image,viewModel.gray)
-        }
+            view.product_details_image.alpha = if (viewModel.gray) 0.5F else 1.0F
+         }
 
         return view
     }

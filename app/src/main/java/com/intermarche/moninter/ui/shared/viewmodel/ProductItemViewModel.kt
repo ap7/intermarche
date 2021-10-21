@@ -168,9 +168,6 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     }
 
     fun onProductClicked(view: View) {
-        if (!isAvailable) {
-            return
-        }
         listener?.onShowDetails(this, view as ViewGroup, stoFormat)
     }
 

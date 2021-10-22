@@ -127,22 +127,6 @@ class ProspectusViewModel(val title: String,
             }
         }
 
-        disposables += prospectusProductsUseCase.state
-                        .observeOn(ItmSchedulers.mainThread())
-            .subscribe {
-                when(it) {
-                    is RequestState.Success -> {
-                        isLoading.set(false)
-                        _onProspectusProductsListUpdate.value = FlutterProspectusProductUpdateData(
-                            products = it.data.products,
-                            filterSelected = it.data.filters
-                                .filter { it.state == Query.FilterState.SELECTED }
-                                .map { it.name })
-                    }
-                    is RequestState.Loading -> { isLoading.set(true ) }
-                    is RequestState.Error -> onError(it.throwable)
-                }
-            }
 
     }
 
@@ -171,6 +155,25 @@ class ProspectusViewModel(val title: String,
                 productListSubject.onNext(State.Error(it))
                 onError(it)
             })
+
+        disposables += prospectusProductsUseCase.state
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe ({
+                    when(it) {
+                        is RequestState.Success -> {
+                            isLoading.set(false)
+                            _onProspectusProductsListUpdate.value = FlutterProspectusProductUpdateData(
+                                    products = it.data.products,
+                                    filterSelected = it.data.filters
+                                            .filter { it.state == Query.FilterState.SELECTED }
+                                            .map { it.name })
+                        }
+                        is RequestState.Loading -> { isLoading.set(true ) }
+                        is RequestState.Error -> onError(it.throwable)
+                    }
+                },{
+                    onError(it)
+                })
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)

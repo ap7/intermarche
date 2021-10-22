@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.prospectus
 
 import android.content.SharedPreferences
+import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -30,9 +32,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
+import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProspectusViewModelTest {
 
     @Mock private lateinit var prospectusProductsUseCase: ProspectusProductsUseCase
@@ -42,10 +48,13 @@ class ProspectusViewModelTest {
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
     @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
+    @Mock private lateinit var sharedPreferences: SharedPreferences
 
     @Before
     fun before() {
+        MockitoAnnotations.openMocks(this)
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(sharedPreferences = sharedPreferences)
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         given(prospectusProductsUseCase.state).willReturn(Observable.just(RequestState.Success(domain.prospectusProducts)))

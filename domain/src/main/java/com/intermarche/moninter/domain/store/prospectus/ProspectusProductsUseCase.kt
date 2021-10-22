@@ -63,7 +63,9 @@ class ProspectusProductsUseCase(
                 filters = products.filters
                 stateSubject.onNext(RequestState.Success(products))
                 prospectus
-            })
+            }).doOnError {
+                    stateSubject.onNext(RequestState.Error(it))
+                 }
     }
 
     override fun updateFilters(): Completable {

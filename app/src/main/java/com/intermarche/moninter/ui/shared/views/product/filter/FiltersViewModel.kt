@@ -102,7 +102,11 @@ class FiltersViewModel(
                         compositeDisposable += parentViewModel.clearFilters()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
-                            .subscribe()
+                            .subscribe({
+
+                            },{
+
+                            })
                     }
 
                     is Action.ShowProducts -> {

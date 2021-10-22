@@ -774,6 +774,7 @@
     </plurals>
     <string name="productsfilters_fab_button_text_zero">Affiner</string>
     <string name="productsfilters_fab_button_text">Affiner (%s)</string>
+    <string name="product_Filter_show_results_button_content_desc">voir les produits</string>
 
 
     <!-- Search -->

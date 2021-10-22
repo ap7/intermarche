@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.*
 
@@ -42,9 +43,9 @@ fun FiltersView(
             ) {
                 Row(
                     modifier = Modifier
-                        .height(72.dp)
-                        .fillMaxWidth()
-                        .padding(16.dp)
+                            .height(72.dp)
+                            .fillMaxWidth()
+                            .padding(16.dp)
                 ) {
                     SecondaryButton(
                         label = stringResource(R.string.productsfilters_footer_clear),
@@ -60,16 +61,17 @@ fun FiltersView(
                         onClick = { actions(FiltersViewModel.Action.ShowProducts) },
                         enabled = state is FiltersViewModel.State.Ready,
                         modifier = Modifier
-                            .padding(start = 16.dp)
-                            .weight(1f)
+                                .padding(start = 16.dp)
+                                .weight(1f),
+                        contentDesc = stringResource(id = string.product_Filter_show_results_button_content_desc)
                     )
                 }
             }
             }) { paddingValues ->
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues)
+                            .fillMaxSize()
+                            .padding(paddingValues)
                 ) {
                     LazyColumn {
                         items(state.filters) { filterGroup ->
@@ -107,11 +109,12 @@ fun FilterGroup(
             FlowLayout(
                 horizontalSpacing = DP_8,
                 verticalSpacing = DP_8,
-                modifier = Modifier.padding(horizontal = DP_16,)
+                modifier = Modifier.padding(horizontal = DP_16)
             ) {
                 filterGroup.filters.forEach { filterViewModel ->
                     Chips(
                         filterViewModel.label,
+                        contentDesc = "${filterGroup.label} ${filterViewModel.label}",
                         { actions(FiltersViewModel.Action.ToggleFilter(filterViewModel)) },
                         filterViewModel.state
                     )
@@ -126,6 +129,7 @@ fun FilterGroup(
                 items(filterGroup.filters) { filterViewModel ->
                     Chips(
                         filterViewModel.label,
+                        contentDesc = "${filterGroup.label} ${filterViewModel.label}",
                         { actions(FiltersViewModel.Action.ToggleFilter(item = filterViewModel)) },
                         filterViewModel.state
                     )

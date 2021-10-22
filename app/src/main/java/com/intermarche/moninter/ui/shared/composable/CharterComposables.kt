@@ -12,6 +12,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -53,13 +55,15 @@ fun PrimaryButton(
     label: String,
     onClick: (() -> Unit)?,
     enabled:Boolean = true,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier,
+    contentDesc : String = label) {
     Button(
         onClick = onClick?: {},
         modifier = modifier,
         enabled = enabled,
         elevation = null) {
-        Text(label)
+        Text(label,
+             modifier = Modifier.semantics { contentDescription = contentDesc })
     }
 }
 
@@ -95,7 +99,7 @@ fun TopAppBarBack(
 
 
 @Composable
-fun Chips(label: String, onClick: (Boolean) -> Unit, state: Query.FilterState) {
+fun Chips(label: String, contentDesc: String = label, onClick: (Boolean) -> Unit, state: Query.FilterState) {
     val color = colorResource(id =
     when(state) {
         Query.FilterState.SELECTED -> R.color.red_itm
@@ -119,7 +123,8 @@ fun Chips(label: String, onClick: (Boolean) -> Unit, state: Query.FilterState) {
             fontSize = 12.sp,
             color = color,
             modifier = Modifier
-                .padding(8.dp)
+                    .padding(8.dp)
+                    .semantics { contentDescription = contentDesc }
         )
     }
 }

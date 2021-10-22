@@ -109,7 +109,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         // then on a second time the cell quickview is used to define the peek height, thus blinking)
                         val productDetailsFragment = ScanProductDetailsFragment.newInstance(viewModel.productDetails)
                         childFragmentManager.beginTransaction()
-                                .add(R.id.product_details_fragment, productDetailsFragment, ScanProductDetailsFragment.TAG)
+                                .replace(R.id.product_details_fragment, productDetailsFragment, ScanProductDetailsFragment.TAG)
                                 .commit()
                         binding.productDetailsFragment.show(false)
                     }

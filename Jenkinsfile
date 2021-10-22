@@ -56,7 +56,7 @@ pipeline {
                 }
             }
             steps {
-                sh './gradlew clean testDebugUnitTest --stacktrace'
+                sh './gradlew clean testDebugUnitTest --stacktrace --info'
             }
         }
         stage('Build') {

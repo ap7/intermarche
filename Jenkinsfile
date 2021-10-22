@@ -1,5 +1,5 @@
 enum JobTypes {
-    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT, DEBUG ; JobTypes() {}
+    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT, DEBUG_SETUP, DEBUG_BUILD; JobTypes() {}
 }
 
 String UPLOAD_COMMAND = ""
@@ -39,7 +39,7 @@ pipeline {
 
                     JOB_TYPE = getJobType()
 
-                    if (JOB_TYPE != JobTypes.DEBUG) {
+                    if (JOB_TYPE != JobTypes.DEBUG_SETUP) {
                         flutterTask()
                     }
 
@@ -61,7 +61,7 @@ pipeline {
         }
         stage('Build') {
             when {
-                expression { JOB_TYPE != JobTypes.DEBUG }
+                expression { JOB_TYPE != JobTypes.DEBUG_SETUP }
             }
             steps {
                 script {
@@ -228,8 +228,10 @@ def getJobType() {
     } else if (causeDescription.contains(causeDescriptionBranchEvent)) {
         if (env.BRANCH_NAME == "develop") {
             jobType = JobTypes.AUTO
-        } else if (env.BRANCH_NAME.contains("tmp") || env.BRANCH_NAME.contains("debug")) {
-            jobType = JobTypes.DEBUG
+        } else if (env.BRANCH_NAME.contains("debug_setup")) {
+            jobType = JobTypes.DEBUG_SETUP
+        } else if (env.BRANCH_NAME.contains("debug_build")) {
+            jobType = JobTypes.DEBUG_BUILD
         } else if (env.BRANCH_NAME.contains("release")) {
             jobType = JobTypes.RC
         }
@@ -248,11 +250,24 @@ def getJobType() {
 def flutterTask() {
     sh"""git submodule update --remote"""
     dir("flutter") {
-        git(
-                url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
-                credentialsId: 'gitlab-red-auth',
-                branch: scm.branches[0].name
-        )
+        try {
+            git(
+                    url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
+                    credentialsId: 'gitlab-red-auth',
+                    branch: scm.branches[0].name
+            )
+        } catch (Exception ignored) {
+            if (env.BRANCH_NAME =~ /^release\/(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/) {
+                // we're trying to build a real release (for example, release/1.0.0) and we forgot to create the flutter branch
+                currentBuild.result = 'FAILURE'
+                error("Please create ${env.BRANCH_NAME} in the Flutter repository!")
+            }
+            git(
+                    url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
+                    credentialsId: 'gitlab-red-auth',
+                    branch: 'develop'
+            )
+        }
 
         sh """flutter doctor"""
         sh """flutter pub get"""

@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersViewModelFactory
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
@@ -59,7 +60,7 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
 
     private val withSearchCache = ObservableBoolean(true)
 
-    val filtersFabState = MutableLiveData(0 to true)
+    val filtersFabState = MutableLiveData<RefineFABState>(RefineFABState.NoRefine)
 
     val totalProductsCount = MutableLiveData<Int>()
 
@@ -120,7 +121,17 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
                                             }
                                             // Clear selected filters which becomes unavailables with the current selection.
                                             val selectedFiltersCount = filters.count {  it.state == Query.FilterState.SELECTED }
-                                            filtersFabState.postValue(selectedFiltersCount to (filtersFabState.value?.second?: true))
+                                            val refineState = if (products.isEmpty()
+                                                || productList.totalCount == 1 && selectedFiltersCount == 0)
+                                                    RefineFABState.NoRefine
+                                                else
+                                                    RefineFABState.RefineAvailable(
+                                                        selectedFiltersCount,
+                                                        (filtersFabState.value as?
+                                                                RefineFABState.RefineAvailable)?.expanded?: true)
+
+                                            filtersFabState.postValue(refineState)
+
                                             totalProductsCount.postValue(productList.totalCount)
                                             ProductListResult(products = products,
                                                     filters = filters,
@@ -224,7 +235,13 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
     }
 
     fun onFiltersFabExpanded(expanded: Boolean) {
-        filtersFabState.value = (filtersFabState.value?.first?: 0) to expanded
+        val currentState = filtersFabState.value?: RefineFABState.NoRefine
+        when(currentState) {
+            is RefineFABState.RefineAvailable -> {
+                filtersFabState.value = currentState.copy(expanded = expanded)
+            }
+            is RefineFABState.NoRefine -> {}
+        }
     }
 
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {

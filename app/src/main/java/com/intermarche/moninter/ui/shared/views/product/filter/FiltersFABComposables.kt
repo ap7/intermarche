@@ -36,11 +36,15 @@ import com.intermarche.moninter.ui.shared.composable.semiboldOpen
 
 
 @Composable
-fun FABFiltersComponent(state: LiveData<Pair<Int, Boolean>>, onClick: () -> Unit) {
-    val stateCompose = state.observeAsState()
-    stateCompose.value?.first?.let {
-        if (it >= 0) {
-            FABFilters(it, stateCompose.value?.second?: false, onClick)
+fun FABFiltersComponent(state: LiveData<RefineFABState>, onClick: () -> Unit) {
+    val value by state.observeAsState()
+
+    value.let { currentState ->
+        when (currentState) {
+            is RefineFABState.RefineAvailable ->
+                FABFilters(currentState.count, currentState.expanded, onClick)
+            is RefineFABState.NoRefine -> {
+            }
         }
     }
 }
@@ -106,6 +110,11 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
             }
         }
     }
+}
+
+sealed class RefineFABState {
+    data class RefineAvailable(val count: Int, val expanded: Boolean): RefineFABState()
+    object NoRefine: RefineFABState()
 }
 
 @Preview

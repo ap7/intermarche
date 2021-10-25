@@ -12,9 +12,9 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepository,
-                                     private val storesManager: UserStoresManager) : StartAppWorker() {
-
+class ProductCategoryRefreshStrategy(
+    private val repository: ProductCategoryRepository,
+    private val storesManager: UserStoresManager) : StartAppWorker() {
 
     override fun work() {
         compositeDisposable += storesManager.observeStoreStatus()

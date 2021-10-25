@@ -192,9 +192,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     lateinit var productUniversesViewModel: HomeUniversesViewModel
 
     @Inject
-    lateinit var exceptionReporter: ExceptionReporter
-
-    @Inject
     lateinit var syncAccountInteractor: SyncAccountInteractor
 
     @Inject

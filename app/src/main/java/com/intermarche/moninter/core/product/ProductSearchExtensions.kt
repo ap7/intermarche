@@ -32,7 +32,8 @@ fun ProductList.addPage(newPage: ProductList,
         newPageIndex == 1 -> newPage
         (newPageIndex == previousPageIndex + 1) && (newPageIndex <= totalPageCount) -> newPage.copy(products = previousProducts + newProducts)
         else -> {
-            exceptionReporter?.reportError("Paging problem, requested $newPageIndex when previous page was $previousPageIndex.")
+            exceptionReporter?.reportException(
+                IndexOutOfBoundsException("Paging problem, requested $newPageIndex when previous page was $previousPageIndex."))
             if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this
         }
     }

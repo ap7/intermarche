@@ -1,3 +1,3 @@
 package com.intermarche.moninter.domain
 
-class NeedReLoggingException() : Throwable("need reLogging")
+class NeedReLoggingException(message: String = "need reLogging") : Throwable(message)

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.local.account
 
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
+import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import net.openid.appauth.AuthState
@@ -74,7 +75,7 @@ class ItmConnectTokenProvider(
                             Timber.e("numberOfFail $numberOfFail")
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                reporter.reportError("Session expirée rcId : $rcId traceId : TODO")
+                                reporter.reportException(NeedReLoggingException("Session expirée rcId : $rcId traceId : $traceId"))
                                 signOut()
                                 return@performActionWithFreshTokens
                             } else {

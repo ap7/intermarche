@@ -71,7 +71,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
                 tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
             }
         } ?: run {
-            CrashlyticsExceptionReporter.reportNotFatalException(Exception("picked delivery method null!\nrcid:${viewModel.onlinePreferences.getAuthProfile()?.accountId}"), "${this::class.java.simpleName}.injectAndInit()")
+            CrashlyticsExceptionReporter.reportNotFatalException(Exception("picked delivery method null!"), "${this::class.java.simpleName}.injectAndInit()")
             finish()
         }
 

@@ -113,7 +113,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnError {
-                    if (it is BadRequestException) exceptionReporter.reportError("error 400 smartconso questionnaire")
+                    if (it is BadRequestException) exceptionReporter.reportException(it, "error 400 smartconso questionnaire")
                     insertAnswersInDb(false, questionnaireAnsweredValue, accountId)
                 }
                 .doAfterSuccess {remotePreferences ->

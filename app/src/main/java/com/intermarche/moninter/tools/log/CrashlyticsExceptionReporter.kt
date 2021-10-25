@@ -7,25 +7,23 @@ import timber.log.Timber
 class CrashlyticsExceptionReporter : ExceptionReporter {
 
     companion object {
-        fun reportNotFatalException(throwable: Throwable, errorTag: String) {
+        fun reportNotFatalException(throwable: Throwable, errorTag: String?) {
             if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
                 Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
             } else {
-                FirebaseCrashlytics.getInstance().recordException(Exception(errorTag, throwable))
+                val instance = FirebaseCrashlytics.getInstance()
+                errorTag?.let { instance.log(it) }
+                instance.recordException(throwable)
             }
         }
     }
 
     override fun reportError(error: String) {
-        reportNotFatalException(Throwable(error),errorTag = "")
+        reportNotFatalException(Throwable(error), null)
     }
 
-    override fun reportException(throwable: Throwable) {
-        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
-            Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
-        } else {
-            FirebaseCrashlytics.getInstance().recordException(throwable)
-        }
+    override fun reportException(throwable: Throwable, log: String?) {
+        reportNotFatalException(throwable, log)
     }
 
 }

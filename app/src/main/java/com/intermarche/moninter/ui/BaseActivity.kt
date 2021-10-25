@@ -54,6 +54,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.*
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
@@ -107,6 +108,7 @@ abstract class BaseActivity(
     @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
     @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
     @Inject lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
+    @Inject lateinit var exceptionReporter: ExceptionReporter
 
 
     lateinit var signOutViewModel: SignOutViewModel
@@ -487,11 +489,17 @@ abstract class BaseActivity(
 
     open fun syncWithRemoteConfig(error: Throwable? = null) {
         if (error != null) {
-            CrashlyticsExceptionReporter.reportNotFatalException(
-                error,
-                "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()"
-            )
+            // Look in the cause, because throwable is always hiden type
+            // com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
+            when(error.cause) {
+                // Means no network, nothing to report.
+                is java.net.SocketTimeoutException,
+                is java.net.UnknownHostException,
+                is javax.net.ssl.SSLHandshakeException -> {}
+                else -> exceptionReporter.reportException(error)
+            }
         }
+
         remoteOrderStatusConfigUseCase.execute()
         WordingServiceImp.syncWording()
         baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
@@ -500,12 +508,7 @@ abstract class BaseActivity(
             }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                       }, {
-                           Timber.e(it)
-                       })
-
-
+            .subscribe({}, { Timber.e(it) })
     }
 
     override fun onStop() {

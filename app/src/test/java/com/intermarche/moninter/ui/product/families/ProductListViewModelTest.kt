@@ -106,7 +106,7 @@ class ProductListViewModelTest {
                 .assertValueCount(2)
                 .assertValueAt(0) { it.loading }
                 .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product) }
-        verify(exceptionReporter, times(1)).reportError(any())
+        verify(exceptionReporter, times(1)).reportException(any(), any())
     }
 
     @Test

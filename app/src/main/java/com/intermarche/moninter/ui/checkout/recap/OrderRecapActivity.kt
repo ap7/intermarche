@@ -69,7 +69,6 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.order_recap_activity else R.layout.order_recap_activity_legacy, false, sendEcomCheckoutProgress = false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var exceptionReporter: ExceptionReporter
 
     @Inject lateinit var orderRecapViewModelFactory: OrderRecapViewModelFactory
     private val recapViewModel by viewModels<OrderRecapViewModel> {

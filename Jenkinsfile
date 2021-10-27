@@ -270,6 +270,7 @@ def flutterTask() {
         }
 
         sh """flutter doctor"""
+        sh """flutter upgrade"""
         sh """flutter pub get"""
     }
 }

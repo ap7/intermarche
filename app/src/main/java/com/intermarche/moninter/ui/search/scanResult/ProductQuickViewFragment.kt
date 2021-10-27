@@ -8,7 +8,6 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.get
-import androidx.core.view.updateLayoutParams
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -216,10 +215,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         })
 
         binding.quickView.productCell.background = null
-        binding.quickView.scoreBorder.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            topToTop = ConstraintLayout.LayoutParams.UNSET
-            topToBottom = binding.quickView.drag.id
-        }
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {

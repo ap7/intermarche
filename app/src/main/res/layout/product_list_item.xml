@@ -20,13 +20,23 @@
         android:layout_height="wrap_content"
         android:paddingEnd="@dimen/value_8dp"
         android:paddingStart="@dimen/zero"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:alpha='@{alpha ?? 1.0f}'
-		android:background="@color/white"
+ 		android:alpha='@{alpha ?? 1.0f}'
         android:onClick="@{model::onProductClicked}"
         visible='@{visible ?? true}'
         android:orientation="vertical">
+		<FrameLayout android:id="@+id/drag"
+			android:layout_width="@dimen/value_40dp"
+			android:layout_height="5dp"
+			android:layout_gravity="center_horizontal"
+			android:layout_marginTop="@dimen/value_8dp"
+			visible="@{dragVisible ?? false}"
+			android:visibility="gone"
+			tools:visibility="visible"
+			android:background="@drawable/shape_drag_buttom_sheet"
+			app:layout_constraintEnd_toEndOf="parent"
+			android:layout_marginBottom="@dimen/value_8dp"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,20 +53,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingBottom="@dimen/value_8dp"
-                tools:ignore="RtlSymmetry">
+				tools:ignore="RtlSymmetry">
 
-                <FrameLayout android:id="@+id/drag"
-                    android:layout_width="@dimen/value_40dp"
-                    android:layout_height="5dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/value_8dp"
-                    visible="@{dragVisible ?? false}"
-                    android:visibility="gone"
-                    android:background="@drawable/shape_drag_buttom_sheet"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginBottom="@dimen/value_8dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+
 
                 <FrameLayout android:id="@+id/cart_buttons_container"
                     android:layout_width="wrap_content"
@@ -360,10 +359,10 @@
                     app:model="@{model.flashSaleViewModel}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@id/drag"
+                    app:layout_constraintTop_toTopOf="parent"
                     tools:visibility="visible" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_container"
@@ -376,7 +375,7 @@
                     android:orientation="vertical"
                     android:paddingEnd="@dimen/value_8dp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/drag">
+                    app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView android:id="@+id/image_circle"
                         resolveScoreSolidColor="@{model.productScoreInnit}"

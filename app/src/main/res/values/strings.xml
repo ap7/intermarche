@@ -1409,7 +1409,7 @@
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
     <string name="loyalty_discount_bottom_part">en avantage carte</string>
     <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
-    <string name="loyalty_discounts_contents_optim_fid">En avantage carte sur les fruits et légumes* de nos marques.</string>
+    <string name="loyalty_discounts_contents_optim_fid">En avantage carte sur les fruits et légumes.</string>
     <string name="loyalty_discounts_contents_optim_fid_desc">*hors fruits et légumes secs, olives et épices.</string>
     <string name="loyalty_discounts_description">TOUS\nLES\nJOURS</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>

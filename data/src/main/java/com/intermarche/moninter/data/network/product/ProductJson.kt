@@ -76,7 +76,7 @@ data class ProductJson(
                            @SerializedName("remise", alternate = ["discount"]) val discount: Double,
                            @SerializedName("dateFin", alternate = ["endDate"]) val endDate: String?,
                            @SerializedName("quantiteLot", alternate = ["bundleQuantity"]) val bundleSize: Int?,
-                           @SerializedName("maxDeclenchement", alternate = ["discountTrigger"]) val maxAllowedCount: Int?,
+                           @SerializedName("maxDeclenchement", alternate = ["triggerMaximum"]) val maxAllowedCount: Int?,
                            @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null,
                            @SerializedName("dateDebut", alternate = ["startDate"]) val startDate: String? = null,
                            @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null) : Parcelable

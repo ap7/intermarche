@@ -96,6 +96,32 @@ class AccountEditShippingAddressViewModelTest {
     }
 
     @Test
+    fun should_not_display_favorite_switch_visibility() {
+        // Given
+        val initialAddress = fullAddress
+
+        // When
+        val viewModel = createViewModel(initialAddress, true)
+
+        //then
+        assertThat(viewModel.favoriteAddressSwitcherVisibility.get()).isEqualTo(false)
+
+    }
+
+    @Test
+    fun should_display_favorite_switch_visibility() {
+        // Given
+        val initialAddress = fullAddress.copy(isMainAddress = false)
+
+        // When
+        val viewModel = createViewModel(initialAddress, false)
+
+        //then
+        assertThat(viewModel.favoriteAddressSwitcherVisibility.get()).isEqualTo(true)
+
+    }
+
+    @Test
     fun should_upsert_through_interactor_when_validation_passes_with_no_modification() {
         // Given
         val initialAddress = fullAddress.copy(id = 12345)
@@ -226,7 +252,7 @@ class AccountEditShippingAddressViewModelTest {
     /* ****************************************
      * Helpers
      * ****************************************/
-    private fun createViewModel(initialAddress: UserAddress? = null) =
-            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository, forceFavorite = false, restrictToStore = false, placeSearch = mock(), locationSource = mock())
+    private fun createViewModel(initialAddress: UserAddress? = null, forceFavorite: Boolean = false) =
+            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository, forceFavorite = forceFavorite, restrictToStore = false, placeSearch = mock(), locationSource = mock())
 
 }

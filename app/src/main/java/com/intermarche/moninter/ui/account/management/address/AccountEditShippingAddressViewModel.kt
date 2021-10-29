@@ -73,6 +73,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
     val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
     val hasElevator = ObservableBoolean(initialAddress?.addressInfo?.hasElevator ?: false)
+    val favoriteAddressSwitcherVisibility = ObservableBoolean(!forceFavorite && !(initialAddress?.isMainAddress ?: false))
     val isFavorite = ObservableBoolean(initialAddress?.isMainAddress ?: false)
     val isFlat = NonNullObservableField(initialAddress?.addressInfo?.isFlat ?: true)
     val label = ObservableString(initialAddress?.label ?: "")

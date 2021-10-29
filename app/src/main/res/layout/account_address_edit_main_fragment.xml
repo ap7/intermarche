@@ -314,7 +314,7 @@
 
         <!-- Favorite -->
         <androidx.appcompat.widget.SwitchCompat
-            visible="@{!model.forceFavorite}"
+            visible="@{model.favoriteAddressSwitcherVisibility}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@={model.isFavorite()}"

@@ -10,7 +10,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.TextView
+import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
@@ -49,6 +49,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.getStoreMessageHome
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
@@ -57,7 +58,6 @@ import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -71,12 +71,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.UiLastOrder
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
-import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
-import com.intermarche.moninter.ui.home.view.HomeStoreLayout
-import com.intermarche.moninter.ui.home.view.LastOrderSection
-import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
-import com.intermarche.moninter.ui.home.view.RedoOrderCompose
+import com.intermarche.moninter.ui.home.view.*
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
@@ -104,6 +99,7 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
 import java.util.*
+import java.util.Optional
 import javax.inject.Inject
 
 class HomeActivity : NavigableShoppingCartToolbarActivity(
@@ -339,7 +335,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 .distinctUntilChanged()
                 .subscribe({
                     bindings.stuffContainer.searchType = it
-
                     if (FeatureFlippingConfig.isScanExtendedEnabled()) {
                         viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
                         viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
@@ -353,6 +348,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                     }
                 },
                         { error -> Timber.w(error) })
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -439,6 +435,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                }
                                Timber.e(it)
                            })
+
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -729,6 +726,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
 
     private fun bindStore(storeStatus: StoreStatus) {
         handleStoreStatus(storeStatus)
+        bindStoreMessage(storeStatus.getStoreMessageHome())
         when (storeStatus) {
             is StorePresent -> {
                 pdvId = storeStatus.store.id
@@ -776,8 +774,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                     viewModel.homeGalleries.onError(it)
                 })
 
-                bindStoreMessage(storeStatus.store)
-                val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
+                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_ECOM
                     manageNextTimeSlot()
@@ -791,26 +788,23 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 checkTgt(storeStatus.store.id)
 
             }
-            else -> bindStoreMessage(null)
+            else -> {
+            }
         }
     }
 
-    private fun bindStoreMessage(store: Store?) {
-        store?.storeNewsList?.firstOrNull()?.let {
-            if (storeMessageContainer != null) {
-                root_scroll.removeView(storeMessageContainer)
-            }
-            if (it.message.isBlank()) {
-                return
-            }
+    private fun bindStoreMessage(message: String?) {
+        if (storeMessageContainer != null) root_scroll.removeView(storeMessageContainer)
+        message?.let {
             storeMessageContainer = inflate(R.layout.home_store_container)
-            storeMessageContainer?.findViewById<TextView>(R.id.home_store_message_text)?.text = it.message
+            (storeMessageContainer as ComposeView).setContent {
+                StoreMessageCompose(it)
+            }
             hasPdvMessage = true
             root_scroll.addView(storeMessageContainer, 1)
         } ?: kotlin.run {
             hasPdvMessage = false
-            if (storeMessageContainer != null) root_scroll.removeView(storeMessageContainer)
-        }
+         }
 
     }
 

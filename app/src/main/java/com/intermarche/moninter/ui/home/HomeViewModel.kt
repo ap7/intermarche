@@ -125,7 +125,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
-    private val storeRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
     val loyaltyHomeViewModel = LoyaltyHomeViewModel()
 
@@ -326,7 +325,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryStoreLoad(): Unit = storeRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)
 
     var previousLuckyCartParams: Bundle? = null
@@ -411,3 +409,4 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     }
 
 }
+

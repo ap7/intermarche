@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate

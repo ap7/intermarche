@@ -39,6 +39,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.StoreNews
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -58,12 +59,7 @@ import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -79,6 +75,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import com.intermarche.moninter.ui.order.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
@@ -563,6 +560,5 @@ class HomeViewModelTest {
         Truth.assertThat(result).isEqualTo("Bonsoir Atef")
 
     }
-
 
 }

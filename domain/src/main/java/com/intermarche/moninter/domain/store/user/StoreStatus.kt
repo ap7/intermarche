@@ -36,3 +36,12 @@ fun StoreStatus.toStoreOrException(): Store = (this as? StorePresent)?.store
  * Exception wrapper
  * *********************************************/
 class StoreStatusException(val storeStatus: StoreStatus) : Exception("Store is not present. User action is expected : $storeStatus")
+
+
+fun StoreStatus.getStoreMessageHome():String?{
+    return if (this is StorePresent) {
+        this.store.storeNewsList?.firstOrNull()?.message
+    } else {
+        null
+    }
+}

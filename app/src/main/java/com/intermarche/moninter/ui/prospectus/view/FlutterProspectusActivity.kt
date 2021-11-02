@@ -78,9 +78,24 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         tagContext.updatePageProspectusName(homeProspectus.name)
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
         bindings.model = viewModel
-        viewModel.onProspectus.observe(this, Observer { prospectus ->
+        viewModel.onProspectus.observe(this, { prospectus ->
+            val flutterFragment = supportFragmentManager
+                .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
+            if (flutterFragment == null) {
+                FlutterFragment.withCachedEngine(MonInterApplication.PROSPECTUS_ENGINE)
+                    .build<FlutterFragment>().apply {
+                        supportFragmentManager
+                            .beginTransaction()
+                            .replace(
+                                R.id.flutter_fragment_container_view,
+                                this,
+                                TAG_FLUTTER_FRAGMENT
+                            )
+                            .commit()
+                    }
+            }
+
             prospectus?.let {
                 val gson = Gson()
                 val products = mutableListOf<ProspectusProduct>()
@@ -115,23 +130,11 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         })
 
 
-        val flutterFragment = supportFragmentManager
-                .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
 
-        // Create and attach a FlutterFragment if one does not exist.
-        if (flutterFragment == null) {
-            FlutterFragment.withCachedEngine(MonInterApplication.PROSPECTUS_ENGINE).build<FlutterFragment>().apply {
-                supportFragmentManager
-                        .beginTransaction()
-                        .add(
-                                R.id.flutter_fragment_container_view,
-                                this,
-                                TAG_FLUTTER_FRAGMENT
-                        )
-                        .commit()
-            }
 
-        }
+
+
+
         configureFlutterEngine()
     }
 

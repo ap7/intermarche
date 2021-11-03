@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.content.Context
 import android.content.res.Resources
-import android.text.Spanned
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -16,34 +15,30 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 
 class DeliveryAlertDialogViewModelFactory(
-        private val context: Context,
         private val mainViewModel: DeliveryMethodsMainViewModel): ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-            return ClosedRayonAlertDialogViewModel(context, mainViewModel) as T
+            return ClosedRayonAlertDialogViewModel(mainViewModel) as T
     }
 }
 
 
 class ClosedRayonAlertDialogViewModel(
-        val context: Context,
         private val mainViewModel: DeliveryMethodsMainViewModel
 ): ViewModel() {
     private val selectedSlot = mainViewModel.selectedSlot
     private val items = mainViewModel.getClosedRayonItems()
 
     val actionDismiss = MutableLiveData<Boolean>()
-    val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-    val itemsViewModel = items.map { DeliveryAlertDialogItemViewModel(it, context.resources) }
+    fun getItemDecoration(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    fun getItemsViewModel(context: Context) = items.map { DeliveryAlertDialogItemViewModel(it, context.resources) }
 
-    val dialogOkButon: String = if (items.size == 1)
+    fun getDialogOkButton(context: Context) = if (items.size == 1)
                                     context.getString(R.string.closed_rayon_popu_ok_one)
                                 else context.getString(R.string.closed_rayon_popu_ok_many)
 
-    val warningMessage: Spanned get() = setupTitle().toHtmlSpanned()
+    fun getWarningMessage(context: Context) = setupTitle(context)
 
-    val labelProductListTitle: String = context.resources.getQuantityString(R.plurals.delivery_slot_picker_dialog_product_title, items.size)
-    val nbrProducts = items.size
-    val productListTitle: String = "$labelProductListTitle ($nbrProducts)"
+    fun getProductListTitle(context: Context) = "${context.resources.getQuantityString(R.plurals.delivery_slot_picker_dialog_product_title, items.size)} (${items.size})"
 
     fun onConfirm() {
         mainViewModel.removeUnavailableItemsAndReselect(items)
@@ -59,9 +54,9 @@ class ClosedRayonAlertDialogViewModel(
             ?.map { it.labelRayon?: "" }
             ?.distinct()?: emptyList()
 
-    fun setupTitle() =
+    fun setupTitle(context: Context) =
             if (items.size == 1) {
-                context.resources.getString(R.string.closed_rayon_popup_message_one_product, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay(), true)
+                context.resources.getString(R.string.closed_rayon_popup_message_one_product, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay())
             } else {
                 if (rayonsLabel.size == 1) {
                     context.resources.getString(R.string.closed_rayon_popup_message_many_products_one_rayon, rayonsLabel[0], if (selectedSlot?.start?.toLocalDate() == null) "" else selectedSlot.start.formatDay())

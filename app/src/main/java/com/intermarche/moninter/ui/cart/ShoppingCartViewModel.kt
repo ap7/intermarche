@@ -319,7 +319,7 @@ class ShoppingCartViewModel(
         })
 
         return if (FeatureFlippingConfig.isMkpV2Enabled())
-            ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
+            ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), errorBody = null, throwable = Throwable("build checkout conflicts"), message = "build checkout conflicts")
         else ValidationShoppingCartConflictFoundException(DeliveryMethods(conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
     }
 

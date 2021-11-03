@@ -86,6 +86,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         binding = DataBindingUtil.bind<DeliveryMethodsActivityBinding>(findViewById(R.id.root))!!
+        binding.viewModel = mainViewModel
         binding.lifecycleOwner = this
         lifecycle.addObserver(mainViewModel)
 
@@ -93,20 +94,18 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun onViewCreated() {
-        mainViewModel.actionNavigate.observe(this, ::navigate)
-        mainViewModel.finishWithResult.observe(this, Observer { (resultCode, intent) ->
-            if (intent != null) {
-                setResult(resultCode, intent)
-            } else {
-                setResult(resultCode)
-            }
-            finish()
-        })
-
-        binding.viewModel = mainViewModel
         mainViewModel.deliveryMethodsViewModel.observe(this, Observer { updateViews(it) })
         mainViewModel.onCumbersomeDeletionEvent.observe(this, Observer {
             leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
+        })
+        mainViewModel.actionNavigate.observe(this, ::navigate)
+        mainViewModel.finishWithResult.observe(this, Observer { (resultCode, synchronizedItems) ->
+            synchronizedItems?.let {
+                val intent = Intent()
+                intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, synchronizedItems)
+                setResult(resultCode, intent)
+            } ?: setResult(resultCode)
+            finish()
         })
     }
 

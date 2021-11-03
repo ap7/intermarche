@@ -3,16 +3,19 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Parcelable
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.cart.EmptyShoppingCartException
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -109,7 +112,7 @@ class DeliveryMethodsMainViewModel(
         savings.value = totalCommandUseCase.savings
     }
 
-    val finishWithResult = MutableLiveData<Pair<Int, Intent?>>()
+    val finishWithResult = MutableLiveData<Pair<Int, FilledSynchronizedItems?>>()
 
     fun resetAccessMode(accessMode: Store.AccessMode) {
         this.accessMode = accessMode
@@ -143,25 +146,29 @@ class DeliveryMethodsMainViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               chooseDeliveryUseCase.refreshDeliveries(it)
-                               resetData()
+                               refreshTimeSlots(it)
                                successCallback?.invoke()
                                progressDeletingVisible.value = false
                            }, { throwable ->
+                               progressDeletingVisible.value = false
                                when (throwable) {
+                                   is ShoppingCartConflictFoundException -> {
+                                       finishWithResult.value = Pair(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE, throwable.synchronizedItems)
+                                   }
                                    is UnauthorizedException ->
                                        Timber.d("Token initialize failed, user will be logged out")
                                    is GetDeliveriesUseCase.MinModeOrderAmountException ->
                                        deselectTimeSlot()
-                                   is EmptyShoppingCartException ->
-                                       finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
                                    else -> {
-                                       val intent = Intent()
-                                       intent.putExtra(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM, throwable)
-                                       finishWithResult.value = Pair(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE, intent)
+                                       finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
                                    }
                                }
                            })
+    }
+
+    private fun refreshTimeSlots(deliveries: Deliveries) {
+        chooseDeliveryUseCase.refreshDeliveries(deliveries)
+        resetData()
     }
 
     fun selectTimeSlot(accessMode: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
@@ -196,7 +203,7 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) {
-        retryStepOne(itemsToDelete = items, accessMode = selectedTimeSlot.value?.first) {
+        retryStepOne(itemsToDelete = items, accessMode = selectedTimeSlot.value?.first, successCallback = {
             if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
                 actionNavigate.pushEvent(MKPPackagesSeller(doFinish = true))
                 return@retryStepOne
@@ -209,7 +216,7 @@ class DeliveryMethodsMainViewModel(
             } else {
                 deselectTimeSlot()
             }
-        }
+        })
     }
 
     fun getOwnBagsItemViewModel(accessMode: Store.AccessMode): OwnBagsItemViewModel {

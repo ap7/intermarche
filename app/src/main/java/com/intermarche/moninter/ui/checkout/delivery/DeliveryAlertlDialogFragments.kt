@@ -25,11 +25,10 @@ class ClosedRayonDialogAlert : DialogFragment() {
 
     lateinit var binding: DeliveryBenefitWarningDialogBinding
 
-    @Inject lateinit var mainViewModelFactory: DeliveryMethodsMainViewModelFactory
     private val mainViewModel: DeliveryMethodsMainViewModel by activityViewModels()
 
     private val viewModel by viewModels<ClosedRayonAlertDialogViewModel> {
-        DeliveryAlertDialogViewModelFactory(requireContext(), mainViewModel)
+        DeliveryAlertDialogViewModelFactory(mainViewModel)
     }
 
 

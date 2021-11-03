@@ -31,8 +31,8 @@ class ClosedRayonAlertDialogViewModelTest {
     lateinit var rayonsLabelsOne: List<String>
     lateinit var rayonsLabelTwo: List<String>
     lateinit var rayonsLabelThree: List<String>
-    lateinit var oneItemList: List<ShoppingCart.Item>
-    lateinit var twoItemList: List<ShoppingCart.Item>
+    lateinit var oneItemList: List<Item>
+    lateinit var twoItemList: List<Item>
 
     var mainViewModel = mock(DeliveryMethodsMainViewModel::class.java)
 
@@ -44,10 +44,10 @@ class ClosedRayonAlertDialogViewModelTest {
         val product = Data().domain.product
         rayonsLabelsOne = listOf<String>("pain")
         rayonsLabelTwo = listOf<String>("pain", "poisson")
-        rayonsLabelThree = listOf<String>("pain", "poisson", "viande")
-        oneItemList = listOf<ShoppingCart.Item>(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true))
-        twoItemList = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                             ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        rayonsLabelThree = listOf("pain", "poisson", "viande")
+        oneItemList = listOf<Item>(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        twoItemList = listOf(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
+                             Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
     }
 
     private fun buildTimeSlot(rayonsLabels: List<String>): DeliveryMethod.TimeSlot {
@@ -78,11 +78,11 @@ class ClosedRayonAlertDialogViewModelTest {
         given(mainViewModel.getClosedRayonItems()).willReturn(oneItemList)
 
         // When
-        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
+        val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         //Then
-        Truth.assertThat(viewModel.setupTitle()).contains("Un produit")
-        Truth.assertThat(viewModel.setupTitle()).contains("du rayon")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("Un produit")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
     }
 
     @Test
@@ -90,11 +90,11 @@ class ClosedRayonAlertDialogViewModelTest {
         // Given
         given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelsOne))
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
-        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
+        val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         //Then
-        Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle()).contains("du rayon")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
     }
 
     @Test
@@ -102,13 +102,13 @@ class ClosedRayonAlertDialogViewModelTest {
         // Given
         given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelTwo))
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
-        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
+        val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
 
         //Then
-        Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle()).contains("des rayon")
-        Truth.assertThat(viewModel.setupTitle()).contains("pain et poisson")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("pain et poisson")
     }
 
     @Test
@@ -116,12 +116,12 @@ class ClosedRayonAlertDialogViewModelTest {
         // Given
         given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelThree))
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
-        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
+        val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         //Then
-        Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle()).contains("des rayon")
-        Truth.assertThat(viewModel.setupTitle()).contains("pain, poisson et viande")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
+        Truth.assertThat(viewModel.setupTitle(context)).contains("pain, poisson et viande")
     }
 
 }

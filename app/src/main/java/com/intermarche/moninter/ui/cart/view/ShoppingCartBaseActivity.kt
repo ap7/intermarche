@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -214,10 +215,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     showCumbersomeSnackbar()
                 } else {
                     if (resultCode == DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE) {
-                        data?.getSerializableExtra(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM)?.let {
-                            if (it is Throwable) {
-                                handleError(it)
-                            }
+                        data?.getParcelableExtra<FilledSynchronizedItems>(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM)?.let {
+                            handleError(ShoppingCartConflictFoundException(synchronizedItems = it, null, Throwable("cart conflict")))
                         }
                     }
                 }

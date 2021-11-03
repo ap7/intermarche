@@ -89,7 +89,8 @@ class ProspectusProductsUseCase(
             brands = brands,
             forceLoad = true)
             .map { products ->
-                products.copy(filters = updateFiltersWithResponse(products.filters))
+                filters = updateFiltersWithResponse(products.filters)
+                products.copy(filters = filters)
             }
             .subscribeOn(ItmSchedulers.io())
             .doOnSubscribe { stateSubject.onNext(RequestState.Loading()) }

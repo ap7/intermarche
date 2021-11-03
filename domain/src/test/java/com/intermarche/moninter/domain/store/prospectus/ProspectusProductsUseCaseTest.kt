@@ -102,9 +102,12 @@ class ProspectusProductsUseCaseTest {
             ProductsFilters(
                 filters = listOf(filter1, filter2),
                 totalProductCount = 2)))
+        assertEquals(listOf(filter1, filter2), useCase.filters)
+
         useCase.state.test().assertValue(RequestState.Success(
             ProspectusProducts(
                 products = Data.prospectusProducts.products,
                 filters = listOf(filter1, filter2))))
+
     }
 }

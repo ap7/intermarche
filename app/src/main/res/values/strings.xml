@@ -2277,7 +2277,7 @@
     <string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
     <string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
     <string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates, des lots de produits et des vignettes lors de vos courses en ligne, ou en magasin avec votre carte de fidélité.</string>
-    <string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne.</string>
+    <string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates, des lots de produits et des vignettes lors de vos courses en ligne.​</string>
     <string name="conso_mieux_savings_cta_card">Faire le plein d’économies​</string>
     <string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
     <string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>

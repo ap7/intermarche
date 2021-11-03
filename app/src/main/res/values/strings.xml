@@ -2114,6 +2114,10 @@
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
     <string name="usabilla_button_title">Votre avis ?</string>
     <string name="usabilla_button_consomieux_title">Qu\'en pensez-vous ?</string>
+	<string name="usabilla_scan_innit_title">Votre avis sur ConsoMieux</string>
+	<string name="usabilla_scan_innit_message">Prenez quelques secondes pour partager votre avis sur ConsoMieux, le service qui vous aide à mieux choisir vos produits.</string>
+	<string name="usabilla_scan_innit_later">Plus tard</string>
+	<string name="usabilla_scan_innit_okay">Donner mon avis</string>
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
     <string name="product_qualification_details_header">Labels et mentions</string>

@@ -29,6 +29,8 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val USER_SHELVES_DISPLAY_CHOICE = "USER_SHELVES_DISPLAY_CHOICE"
         private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED = "number_of_time_snack_bar_substitution_showed"
         private const val REDO_ORDER_NEW_FEATURE_KEY = "REDO_ORDER_NEW_FEATURE_KEY"
+        private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
+        private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -292,5 +294,25 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             }
             return isVisible
         }
+    }
+
+    override fun storeInnitFeedbackLatestDisplayDate(date: Long) {
+        preferencesStorage.save(SCAN_INNIT_FEEDBACK_DATE, date)
+    }
+
+    override fun getInnitFeedbackLatestDisplayDate(): Long {
+        return preferencesStorage.getLong(SCAN_INNIT_FEEDBACK_DATE)
+    }
+
+    override fun increaseInnitFeedbackScanNumber() {
+        preferencesStorage.save(SCAN_INNIT_FEEDBACK_NUMBER, (getInnitFeedbackScanNumber() + 1).toLong())
+    }
+
+    override fun getInnitFeedbackScanNumber(): Int {
+        return preferencesStorage.getLong(SCAN_INNIT_FEEDBACK_NUMBER).toInt()
+    }
+
+    override fun clearInnitFeedbackScanNumber() {
+        preferencesStorage.remove(SCAN_INNIT_FEEDBACK_NUMBER)
     }
 }

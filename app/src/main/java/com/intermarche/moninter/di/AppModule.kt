@@ -94,6 +94,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -860,9 +861,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
-    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources): ProductQuickViewViewModelFactory {
-        return ProductQuickViewViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources)
+    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources, quickViewUseCase: QuickViewUseCase): ProductQuickViewViewModelFactory {
+        return ProductQuickViewViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources, quickViewUseCase)
     }
 
     @Provides

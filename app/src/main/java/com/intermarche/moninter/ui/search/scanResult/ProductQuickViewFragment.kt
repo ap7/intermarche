@@ -20,6 +20,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductQuickViewLayoutBinding
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.USABILLA_FORM_ID_SCAN_INNIT
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
@@ -29,11 +31,11 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.*
-import timber.log.Timber
 import javax.inject.Inject
 
-class ProductQuickViewFragment : BottomSheetDialogFragment() {
+class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.OnShowListener {
     lateinit var binding: ProductQuickViewLayoutBinding
 
     @Inject
@@ -213,13 +215,37 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 }
             }
         })
+        viewModel.shouldAskFeedbackLiveData.observe(viewLifecycleOwner, {
+            if (it) showFeedbackDialog()
+        })
 
         binding.quickView.productCell.background = null
     }
 
+
+    private fun showFeedbackDialog() {
+        if (FeatureFlippingConfig.isUsabillaScanEtenduEnabled()) {
+            (activity as? BaseActivity)?.showAlertDialog {
+                setTitle(R.string.usabilla_scan_innit_title)
+                setMessage(R.string.usabilla_scan_innit_message)
+                setPositiveButton(R.string.usabilla_scan_innit_okay) { dialog, _ ->
+                    viewModel.feedbackAnswered()
+                    (activity as? BaseActivity)?.forceLoadUsabilla(USABILLA_FORM_ID_SCAN_INNIT)
+                    dialog.dismiss()
+                }
+                setNegativeButton(R.string.usabilla_scan_innit_later) { dialog, _ ->
+                    viewModel.feedbackAnswered()
+                    dialog.dismiss() }
+            }
+        }
+    }
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         // Since the BottomSheet intercepts all the back pressed signals, we need to override the Dialog creation here
         return object : BottomSheetDialog(requireContext(), theme) {
+            override fun onCreate(savedInstanceState: Bundle?) {
+                super.onCreate(savedInstanceState)
+                setOnShowListener(this@ProductQuickViewFragment)
+            }
             override fun onBackPressed() {
                 if (behavior.state == STATE_EXPANDED) {
                     collapseBottomSheet()
@@ -244,6 +270,14 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     fun collapseBottomSheet() {
         behavior?.state = STATE_COLLAPSED
+    }
+
+    override fun onShow(dialog: DialogInterface?) {
+        // We wait for the BottomSheet to be fully displayed before triggering any kind of dialogs
+        // Every dialog created before this point will be hidden behind the BottomSheet dim shadow and won't be clickable
+        if (FeatureFlippingConfig.isUsabillaScanEtenduEnabled()) {
+            viewModel.checkFeedbackAvailability()
+        }
     }
 
 }

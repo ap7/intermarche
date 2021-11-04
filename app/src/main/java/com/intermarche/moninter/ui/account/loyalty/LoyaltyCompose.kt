@@ -183,7 +183,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                 Column {
                     Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid), color = Color.Black, fontSize = 13.sp)
                     Text(text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid_desc), fontFamily = RegularOpen, color = Color.Black, fontSize = 10.sp, fontStyle = FontStyle.Italic)
-                    Text(text = stringResource(id = R.string.loyalty_visits_show_more), fontFamily = boldOpen, color = Color.Black, fontSize = 12.sp, modifier = Modifier.align(Alignment.End))
+                    Text(text = stringResource(id = R.string.loyalty_visits_show_more), fontFamily = boldOpen, color = Color.Black, fontSize = 12.sp, modifier = Modifier.align(Alignment.End).padding(top = 10.dp))
                 }
             }
         }

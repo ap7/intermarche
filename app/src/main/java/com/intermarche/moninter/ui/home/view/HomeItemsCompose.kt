@@ -42,7 +42,7 @@ fun StoreMessageCompose(message: String) {
                         .clickable {
                             numberLines = if (numberLines == 1) Int.MAX_VALUE else 1
                         }) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(16.dp)) {
                 Icon(painter = painterResource(id = R.drawable.ic_store_message), contentDescription = null)
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {

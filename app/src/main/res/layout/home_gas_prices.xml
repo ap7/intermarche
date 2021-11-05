@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        visible="@{model.isShown}"
+        visibleRecyclerView="@{model.isShown()}"
         android:paddingTop="@dimen/value_16dp"
         android:paddingBottom="@dimen/value_16dp"
         >

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel" />
+    </data>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/shop_animations"
+        autobind="@{model.animations}"
+        layoutManager="@{model.getAvailableLayoutManager(context)}"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:contentDescription="@string/home_animations_content_desc"
+        android:paddingStart="@dimen/value_4dp"
+        android:paddingEnd="@dimen/value_4dp"
+        xmlns:android="http://schemas.android.com/apk/res/android" />
+</layout>

@@ -14,11 +14,14 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.convertPixelToDp
@@ -27,13 +30,25 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 
-class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remoteAssetsRepo: RemoteAssetsRepo, val onCtaClicked: (uri: Uri) -> Unit) {
+abstract class HomeRemoteContainer(open val remoteRowModel: HomeRemoteRowModel) : AutobindedViewModel
+class HomeRemoteBannerViewModel(override val remoteRowModel: HomeRemoteRowModel, val onCtaClicked: (uri: Uri) -> Unit, override val layout: Int = R.layout.home_remote_config_banner_layout, override val variable: Int = BR.model) : HomeRemoteContainer(remoteRowModel = remoteRowModel) {
+    val compositeDisposable = CompositeDisposable()
+    val imageBackgroundImage: ObservableString = ObservableString("${BuildConfig.CDN_URL}${remoteRowModel.backgroundImage}")
+
+    fun onClick() {
+        remoteRowModel.link?.let {
+            onCtaClicked(Uri.parse(it))
+        }
+    }
+}
+
+class HomeRemoteCardViewModel(override val remoteRowModel: HomeRemoteRowModel, val remoteAssetsRepo: RemoteAssetsRepo, val onCtaClicked: (uri: Uri) -> Unit, override val layout: Int = R.layout.home_remote_config_card_layout, override val variable: Int = BR.model) : HomeRemoteContainer(remoteRowModel = remoteRowModel) {
     val compositeDisposable = CompositeDisposable()
     val titleVisible: ObservableBoolean = ObservableBoolean(!remoteRowModel.title.isNullOrBlank())
     val messageVisible: ObservableBoolean = ObservableBoolean(!remoteRowModel.message.isNullOrBlank())
-    val guidelinePercent : ObservableFloat = ObservableFloat(remoteRowModel.textGuideLine)
+    val guidelinePercent: ObservableFloat = ObservableFloat(remoteRowModel.textGuideLine)
     val buttonHorizontalBias: ObservableFloat = ObservableFloat(getHorizntalBiasByKey(remoteRowModel.buttonPosition
-            ?: "end"))
+                                                                                              ?: "end"))
     val buttonColorTint: ObservableField<Int?> = ObservableField(remoteRowModel.buttonColor?.toColor())
 
     val cardBackgroundColor: ObservableInt = ObservableInt(remoteRowModel.backgroundColor.toColor(Color.WHITE))
@@ -54,6 +69,7 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
 
     }
     val ctaVisible = ObservableBoolean(!remoteRowModel.cta.isNullOrBlank())
+
     init {
         strokeColor.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
@@ -68,11 +84,11 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
                 .observeOn(ItmSchedulers.mainThread())
                 .map { it.toString() }
                 .subscribe({
-                    observableString.set(it)
-                }, {
-                    Timber.e(it.toString())
+                               observableString.set(it)
+                           }, {
+                               Timber.e(it.toString())
 
-                })
+                           })
     }
 
     fun onClick() {

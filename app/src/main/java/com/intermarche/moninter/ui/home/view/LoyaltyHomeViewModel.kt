@@ -4,20 +4,26 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getCurrentMonthLabel
 import com.intermarche.moninter.app.MonInterApplication.Companion.getQuantityStringI18N
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.domain.home.KeyHomeItems
+import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CANCELED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.home.HomeItemViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import org.threeten.bp.LocalDate
 
 
-class LoyaltyHomeViewModel() {
+class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layout, override val variable: Int = BR.model, override val keyCustomisation: KeyHomeItems = LOYALTY) : HomeItemViewModel {
     val hasLoyalty: ObservableBoolean = ObservableBoolean(false)
     val hideLoyalty: ObservableBoolean = ObservableBoolean(true)
 
@@ -108,7 +114,7 @@ class LoyaltyHomeViewModel() {
                         when (visitsInProgress) {
                             0, 1, 2 -> {
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title))
-                                loyaltyDescription.set(getQuantityStringI18N(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress),remainingVisits(visitsInProgress)))
+                                loyaltyDescription.set(getQuantityStringI18N(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress)))
                                 loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 5))
                             }
                             3 -> {

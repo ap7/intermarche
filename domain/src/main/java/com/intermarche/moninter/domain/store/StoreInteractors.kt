@@ -65,6 +65,7 @@ class StoreNextTimeSlotInteractor(private val storeRepository: StoreRepository, 
 
     fun execute(retryEvent: Observable<Unit> = Observable.empty()): Observable<List<NextTimeSlot>> {
         return storesManager.observeStoreStatus()
+                .distinctUntilChanged()
                 .replayWhen(retryEvent)
                 .flatMapSingle { (status, force) ->
                     when (status) {

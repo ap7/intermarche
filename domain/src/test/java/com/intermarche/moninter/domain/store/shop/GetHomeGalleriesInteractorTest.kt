@@ -14,11 +14,13 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.never
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
 
@@ -51,7 +53,7 @@ class GetHomeGalleriesInteractorTest {
     }
 
     @Test
-    fun should_return_error_for_empty_state_when_store_is_not_present() {
+    fun should_dont_call_repo_when_store_is_not_present() {
         //Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(Throwable())))
 
@@ -59,9 +61,8 @@ class GetHomeGalleriesInteractorTest {
         val test = interactor.execute(true).test()
 
         //Then
-        test.assertError {
-            it is Throwable
-        }
+        Mockito.verify(shopRepository, never()).getHomeShops(any(), any())
+
     }
 
     val galleries = HomeGalleries(

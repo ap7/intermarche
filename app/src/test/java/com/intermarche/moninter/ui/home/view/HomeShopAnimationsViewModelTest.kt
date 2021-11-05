@@ -45,7 +45,6 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == animation1
                     && viewModel.layout == layoutId
         }
-        Truth.assertThat(model.orientation).isEqualTo(LinearLayout.HORIZONTAL)
 
     }
 
@@ -72,7 +71,6 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == animation2
                     && viewModel.layout == layoutId
         }
-        Truth.assertThat(model.orientation).isEqualTo(LinearLayout.HORIZONTAL)
     }
 
     @Test
@@ -100,7 +98,6 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == animation2
                     && viewModel.layout == layoutId
         }
-        Truth.assertThat(model.orientation).isEqualTo(LinearLayout.HORIZONTAL)
     }
 
     @Test
@@ -135,7 +132,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)),id = 12)
+                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)), id = 12)
         val animations = listOf(shopAnimation)
 
         //When
@@ -178,7 +175,7 @@ class HomeShopAnimationsViewModelTest {
                 order = 1,
                 images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
                                 ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)),isJackpotGame = false,consentChecked = false,id = 1)
+                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)), isJackpotGame = false, consentChecked = false, id = 1)
         val animations = listOf(shopAnimation)
 
         //When

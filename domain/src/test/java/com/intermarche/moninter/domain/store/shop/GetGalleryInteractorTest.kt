@@ -60,7 +60,7 @@ class GetGalleryInteractorTest {
 
         //Then
         test.assertError {
-            it is Throwable
+            true
         }
     }
 

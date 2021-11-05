@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.*
 import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
+import androidx.recyclerview.widget.RecyclerView.LayoutParams
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
 import androidx.recyclerview.widget.RecyclerView.State
 import androidx.recyclerview.widget.RecyclerView.VERTICAL
@@ -241,6 +242,13 @@ fun addSOnScrollListener(view: RecyclerView, onScrollListener: OnScrollListener?
         view.addOnScrollListener(it)
 
     }
+}
+
+@BindingAdapter("visibleRecyclerView")
+fun setVisibleRecyclerView(view: View, visibleRecyclerView: Boolean) {
+    val layoutParams = view.layoutParams
+    layoutParams.height = if (visibleRecyclerView) LayoutParams.WRAP_CONTENT else 0
+    view.layoutParams = layoutParams
 }
 
 @BindingAdapter("itemTouchHelper", "attachItemTouchHelper")

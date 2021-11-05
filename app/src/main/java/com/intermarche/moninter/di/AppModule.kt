@@ -1008,7 +1008,10 @@ class AppModule(private val application: Application) {
                              gasStationUseCase: GasStationUseCase,
                              getDynamicUiUseCase: GetDynamicUiUseCase,
                              remoteParamsUseCase: RemoteParamsUseCase,
-                             incidentsUseCase: IncidentsUseCase): HomeViewModel {
+                             incidentsUseCase: IncidentsUseCase,
+                             productSearchRepository: ProductSearchRepository,
+                             tagManager: TagManager,
+                             getUniversesUseCase: GetUniversesUseCase): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -1034,7 +1037,10 @@ class AppModule(private val application: Application) {
                              gasStationUseCase = gasStationUseCase,
                              getDynamicUiUseCase = getDynamicUiUseCase,
                              remoteParamsUseCase = remoteParamsUseCase,
-                             incidentsUseCase = incidentsUseCase)
+                             incidentsUseCase = incidentsUseCase,
+                             productSearchRepository = productSearchRepository,
+                             tagManager = tagManager,
+                             getUniversesUseCase =getUniversesUseCase )
     }
 
     @Provides

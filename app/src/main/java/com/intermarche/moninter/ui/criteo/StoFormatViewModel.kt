@@ -1,16 +1,15 @@
 package com.intermarche.moninter.ui.criteo
 
 import androidx.lifecycle.Lifecycle.Event.ON_CREATE
+import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
 import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
 import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.models.StoButtonContent
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -20,7 +19,6 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.criteo.CriteoProductFetched
-import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -31,8 +29,8 @@ import timber.log.Timber
 abstract class StoFormatViewModel(
         private val shoppingCart: ShoppingCart,
         private val storesManager: UserStoresManager,
-        private val productSearchRepository: ProductSearchRepository,
-        private val tagManager: TagManager) : ViewModel(), LifecycleObserver, StoFormatsListener {
+        private val productSearchRepository: ProductSearchRepository
+) : LifecycleObserver, StoFormatsListener {
     val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(ON_CREATE)
@@ -62,10 +60,12 @@ abstract class StoFormatViewModel(
         StoEventCommunicator.removeStoFormatsListener(this)
     }
 
-    override fun onCleared() {
-        super.onCleared()
+    @OnLifecycleEvent(ON_DESTROY)
+    open fun onDestroy() {
         compositeDisposable.clear()
     }
+
+
 
     fun mapProductToButton(listButtonContent: List<StoButtonContent>): Observable<StoButtonContentModel> {
         var safeStore: Store? = null

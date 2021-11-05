@@ -38,7 +38,6 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val LON_KEY = "lon"
         const val STORE_ID_KEY = "store_id"
         const val SHOP_TRACK_UNIVERS = "BOUTIQUE"
-        const val DEBOUNCE_SEARCH_QUERY_DELAY = 1000L
     }
 
     val stoTracker = StoTracker.getInstance(applicationContext).apply {

@@ -11,20 +11,12 @@
         <variable name="vouchersViewModel"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel" />
 
-        <variable name="homeGalleriesViewModel"
-            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
+
 
 
         <variable name="onSearch" type="android.view.View.OnClickListener" />
 
-        <variable name="shopAnimationsViewModel"
-            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel" />
 
-        <variable name="productUniversesViewModel"
-            type="com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel" />
-
-        <variable name="flagshipViewModel"
-            type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
 
         <variable name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
@@ -275,9 +267,13 @@
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 
+
+
                 <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:clipToOutline="false"
                     android:scrollbars="none"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -293,107 +289,14 @@
                             <include layout="@layout/home_store" />
                         </androidx.cardview.widget.CardView>
 
-                        <androidx.compose.ui.platform.ComposeView
-                            android:id="@+id/home_last_order_compose"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-
-                        <!-- Loyalty -->
-                        <FrameLayout android:id="@+id/home_loyalty_container"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:clipToPadding="false"
-                            android:orientation="vertical"
-                            visible="@{!model.loyaltyHomeViewModel.hideLoyalty}">
-
-                            <androidx.cardview.widget.CardView android:id="@+id/home_loyalty"
-                                style="@style/AppTheme.CardView.LoyalityCard"
-                                android:minHeight="@dimen/min_width_loyality_card"
-                                app:cardElevation="@dimen/value_2dp"
-                                app:cardUseCompatPadding="true"
-                                visible="@{model.loyaltyHomeViewModel.hasLoyalty}"
-                                tools:visibility="visible">
-
-                                <include layout="@layout/home_loyalty"
-                                    android:layout_width="match_parent"
-                                    bind:model="@{model.loyaltyHomeViewModel}"
-                                    android:layout_height="match_parent" />
-                            </androidx.cardview.widget.CardView>
-
-                            <androidx.cardview.widget.CardView android:id="@+id/home_no_loyalty"
-                                style="@style/AppTheme.CardView.welcomeCardHome"
-                                app:cardElevation="@dimen/value_2dp"
-                                app:cardUseCompatPadding="true"
-                                visible="@{!model.loyaltyHomeViewModel.hasLoyalty}"
-                                tools:visibility="gone">
-
-                                <include layout="@layout/home_no_loyalty" />
-                            </androidx.cardview.widget.CardView>
-                        </FrameLayout>
-
-                        <!-- Gas prices -->
-                        <include android:id="@+id/home_gas_prices"
-                            layout="@layout/home_gas_prices"
-                            model="@{model.gasPricesViewModel}"
+                        <androidx.compose.ui.platform.ComposeView android:id="@+id/home_last_order_compose"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
 
-                        <include android:id="@+id/home_prospectuses"
-                            layout="@layout/home_prospectus" />
-
-                        <include android:id="@+id/flagship"
-                            layout="@layout/flagship_layout"
-                            bind:model="@{flagshipViewModel}" />
-
-                        <LinearLayout android:id="@+id/products_categories"
-                            visible="@{!productUniversesViewModel.homeUniverseItemViewModels.isEmpty()}"
-                            whenNotVisible='@{"gone"}'
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingTop="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_16dp"
-                            android:visibility="gone"
-                            tools:visibility="visible">
-
-                            <TextView style="@style/AppTheme.TextAppearance.Title.H3"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/value_8dp"
-                                android:layout_marginEnd="@dimen/value_8dp"
-                                android:gravity="start"
-                                android:text="@string/home_univers_title" />
-
-                            <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_univers"
-                                autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
-                                layoutManager="@{productUniversesViewModel.getLayoutManager(context)}"
-                                onItemClick="@{productUniversesViewModel::onItemClick}"
-                                android:paddingStart="@dimen/value_4dp"
-                                android:paddingEnd="@dimen/value_4dp"
-                                android:layout_width="wrap_content"
-                                android:layout_height="@dimen/height_home_category"
-                                android:layout_marginTop="@dimen/value_16dp"
-                                android:contentDescription="@string/home_universes_content_desc"
-                                android:orientation="horizontal" />
-                        </LinearLayout>
-
-
-                        <include android:id="@+id/home_galleries"
-                            layout="@layout/home_galleries"
-                            bind:model="@{homeGalleriesViewModel}" />
-
-
-                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/shop_animations"
-                            autobind="@{shopAnimationsViewModel.animations}"
-                            layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
-                            visible="@{shopAnimationsViewModel != null}"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/value_16dp"
-                            android:layout_marginBottom="@dimen/value_16dp"
-                            android:contentDescription="@string/home_animations_content_desc"
-                            android:paddingStart="@dimen/value_4dp"
-                            android:paddingEnd="@dimen/value_4dp" />
+                        <androidx.recyclerview.widget.RecyclerView android:layout_width="match_parent"
+                            autobind="@{model.viewModelItems}"
+                            android:nestedScrollingEnabled="true"
+                            android:layout_height="match_parent" />
 
                         <FrameLayout android:id="@+id/luckyCartBanner"
                             android:layout_width="match_parent"
@@ -406,11 +309,13 @@
 
                         <include android:id="@+id/home_tgtg"
                             layout="@layout/tgtg_layout"
+                            bind:model="@{model.homeTgTgViewModel}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginEnd="@dimen/value_8dp"
                             android:layout_marginBottom="@dimen/value_24dp"
+                            tools:visibility="visible"
                             android:visibility="gone" />
 
 

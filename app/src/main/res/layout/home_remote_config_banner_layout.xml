@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel" />
+    </data>
+
+    <FrameLayout android:layout_width="match_parent" android:id="@+id/root"
+        android:layout_height="wrap_content" android:padding="@dimen/value_8dp">
+
+
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            app:cardCornerRadius="@dimen/value_4dp"
+            android:onClick="@{()->model.onClick()}"
+            android:foreground="?selectableItemBackground"
+            android:layout_height="wrap_content">
+
+            <ImageView android:layout_width="match_parent"
+                android:importantForAccessibility="2"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                visible="@{model.imageBackgroundImage!=null}"
+                imageUrl="@{model.imageBackgroundImage}"
+                android:foreground="?attr/selectableItemBackground"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null" />
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+
+</layout>

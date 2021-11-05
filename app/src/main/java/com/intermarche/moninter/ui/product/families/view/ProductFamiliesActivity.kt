@@ -3,10 +3,12 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.ViewGroup
+import androidx.lifecycle.ViewModel
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -30,6 +32,10 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
+
+
+
+
 
 class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES) {
 
@@ -97,21 +103,21 @@ class ProductFamiliesActivity : BaseProductFamiliesActivity(R.layout.product_fam
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ categories ->
-                    if (categories.isNotEmpty()) {
-                        viewManager.setFamilies(categories, familyId)
-                        if (familyId != null) {
-                            intent.removeExtra(ARG_FAMILY_ID)
-                            familyId = null
-                        }
-                        tagManager.sendFinishDisplayProductsByCategory()
-                    } else {
-                        tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
-                    }
-                },
-                        { t ->
-                            tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
-                            Timber.e(t)
-                        })
+                               if (categories.isNotEmpty()) {
+                                   viewManager.setFamilies(categories, familyId)
+                                   if (familyId != null) {
+                                       intent.removeExtra(ARG_FAMILY_ID)
+                                       familyId = null
+                                   }
+                                   tagManager.sendFinishDisplayProductsByCategory()
+                               } else {
+                                   tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
+                               }
+                           },
+                           { t ->
+                               tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
+                               Timber.e(t)
+                           })
 
         viewManager.getCurrentFamily()?.let {
             tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name)

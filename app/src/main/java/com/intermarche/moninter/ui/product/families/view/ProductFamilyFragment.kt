@@ -2,20 +2,15 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
-import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
-import com.intermarche.moninter.ui.criteo.ButterflyViewModel
+import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -54,6 +49,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycle.addObserver(sharedViewModel.butterflyViewModel)
         requiredArguments {
             family = getParcelable(ARG_FAMILY_CATEGORY)!!
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
@@ -63,7 +59,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        sharedViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
+        sharedViewModel.butterflyViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
     }
@@ -84,7 +80,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun getIdLuckyCart(): String = shelf.id.toString()
     @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
-    val sharedViewModel by activityViewModels<ButterflyViewModel>()
+    val sharedViewModel by activityViewModels<ButterFlyViewModelContainer>()
 
     override fun injectViewModel() {
         injector.appComponent().inject(this)

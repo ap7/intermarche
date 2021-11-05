@@ -11,11 +11,9 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityHomeCustomisationBinding
-import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -25,6 +23,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.activity_home_customisation.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -99,17 +98,6 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
 
 
     override fun onAllItemsLoaded() {
-        disposables += homeView.observeLastOrder()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               viewModel.updateIsDisabledNowItem(!it.isPresent, COMMANDES)
-
-                           }, {
-                               viewModel.updateIsDisabledNowItem(true, COMMANDES)
-                               Timber.e(it.toString())
-
-                           })
         disposables += homeView.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

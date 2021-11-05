@@ -28,10 +28,13 @@ class GetHomeGalleriesInteractor(private val shopRepository: ShopRepository,
                                  private val storesManager: UserStoresManager) {
     fun execute(force: Boolean = false): Observable<HomeGalleries> {
         return storesManager.observeStoreStatus()
+                .filter {
+                    it is StorePresent
+                }
                 .flatMapSingle {
                     return@flatMapSingle when (it) {
                         is StorePresent -> shopRepository.getShopGalleries(it.store.id, force)
-                        else -> Single.error(Throwable("A store should be present at that Point"))
+                        else -> Single.just(HomeGalleries(null,null))
                     }
                 }
     }

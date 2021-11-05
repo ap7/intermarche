@@ -16,7 +16,7 @@
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_16dp"
         android:paddingTop="@dimen/value_16dp"
-        android:visibility="@{!model.homeGalleryList.isEmpty() ? View.VISIBLE: View.GONE}"
+        visibleRecyclerView="@{!model.homeGalleryList.isEmpty}"
         tools:context=".ui.home.HomeActivity">
 
         <!-- Title -->

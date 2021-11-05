@@ -1,49 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<layout>
 
-<com.intermarche.moninter.ui.widget.GATagConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/value_152dp"
-    android:layout_height="@dimen/value_208dp"
-    android:layout_margin="@dimen/value_8dp"
-    android:foreground="@drawable/rectangle_with_grey_stroke_and_radius"
-    android:gravity="center_horizontal"
-    app:eventName="@string/interaction_home_prospectus"
-    android:orientation="vertical">
+    <data>
 
-    <ImageView
-        android:id="@+id/home_prospectuses_item_thumbnail"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.home.view.ProspectusHomeItemViewModel" />
+    </data>
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:background="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+    <com.intermarche.moninter.ui.widget.GATagConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="@dimen/value_152dp"
+        android:layout_height="@dimen/value_208dp"
+        android:layout_margin="@dimen/value_8dp"
+        android:onClick="@{()->model.onClick()}"
+        android:foreground="@drawable/rectangle_with_grey_stroke_and_radius"
+        android:gravity="center_horizontal"
+        app:eventName="@string/interaction_home_prospectus"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/home_prospectuses_item_validity"
-            style="@style/prospectuese_itm_validity_style"
-            tools:text="Du 30/09 au 06/04/2018"
-            android:layout_alignParentTop="true"
-            android:layout_centerHorizontal="true"
-            />
+        <ImageView android:id="@+id/home_prospectuses_item_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            imageUrl="@{model.uiHomeProspectus.thumbnailUrl}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/home_prospectuses_item_name"
-            style="@style/home_prospectuses_item_name_style"
-            android:layout_below="@+id/home_prospectuses_item_validity"
-            android:layout_centerHorizontal="true"
-            tools:text="Les 4 semaines les moins chères de France"/>
-    </RelativeLayout>
-</com.intermarche.moninter.ui.widget.GATagConstraintLayout>
+        <RelativeLayout android:layout_width="match_parent"
+            android:layout_height="@dimen/value_72dp"
+            android:background="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView android:id="@+id/home_prospectuses_item_validity"
+                style="@style/prospectuese_itm_validity_style"
+                android:text="@{model.uiHomeProspectus.validity}"
+                tools:text="Du 30/09 au 06/04/2018"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true" />
+
+            <TextView android:id="@+id/home_prospectuses_item_name"
+                style="@style/home_prospectuses_item_name_style"
+                android:text="@{model.uiHomeProspectus.name}"
+                android:layout_below="@+id/home_prospectuses_item_validity"
+                android:layout_centerHorizontal="true"
+                tools:text="Les 4 semaines les moins chères de France" />
+        </RelativeLayout>
+    </com.intermarche.moninter.ui.widget.GATagConstraintLayout>
+</layout>

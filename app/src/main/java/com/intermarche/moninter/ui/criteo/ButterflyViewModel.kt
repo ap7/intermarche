@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.criteo
 
 
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagManager
@@ -20,8 +19,8 @@ import timber.log.Timber
 class ButterflyViewModel(shoppingCart: ShoppingCart,
                          storesManager: UserStoresManager,
                          productSearchRepository: ProductSearchRepository,
-                         val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository, tagManager) {
-    val stoFormat = MutableLiveData<ButterFlyModel>()
+                         val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
+    val stoFormat = MutableLiveData<ButterFlyModel?>()
 
 
     override fun handleSotFormatsReceived(formats: MutableList<StoFormat>?) {

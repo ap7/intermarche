@@ -118,15 +118,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun saveHomeCustomisationPreferences() {
-        HomeCustomisation.items.forEach {
-            if (it.isEnabled) {
-                preferencesStorage.save(it.keyLocal.name, 1)
-            } else {
-                preferencesStorage.remove(it.keyLocal.name)
-            }
-        }
-    }
+
 
     override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
         if (preferencesStorage.contains(key.name)) {
@@ -137,19 +129,15 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     }
 
-    override fun getHomeCustomisationPreferences() {
-        HomeCustomisation.items.forEach {
-            it.isEnabled = preferencesStorage.contains(it.keyLocal.name)
-        }
-    }
+
 
     override fun initHomeCustomisationPreferences() {
         val currentVersion = preferencesStorage.getLong(VERSION_HOME_CUSTOMISATION_KEY)
         if (currentVersion != VERSION_HOME_CUSTOMISATION.toLong()) {
             val newVersion = 1L
             HomeCustomisation.items.forEach {
-                preferencesStorage.remove(it.keyLocal.name)
-                preferencesStorage.save(it.keyLocal.name, 1)
+                preferencesStorage.remove(it.name)
+                preferencesStorage.save(it.name, 1)
             }
             preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, newVersion)
         }
@@ -157,7 +145,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun reorderHomeCustomisationreferences() {
         HomeCustomisation.items.forEach {
-            preferencesStorage.remove(it.keyLocal.name)
+            preferencesStorage.remove(it.name)
         }
         preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, 0)
         initHomeCustomisationPreferences()
@@ -256,7 +244,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             preferencesStorage.remove(USE_OWN_BAGS)
             preferencesStorage.remove(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
             HomeCustomisation.items.forEach {
-                preferencesStorage.remove(it.keyLocal.name)
+                preferencesStorage.remove(it.name)
             }
         }
     }

@@ -155,7 +155,10 @@ class HomeViewModelTest {
                                   gasStationUseCase = mock(),
                                   getDynamicUiUseCase = getDynamicUiUseCase,
                                   remoteParamsUseCase = remoteParamsUseCase,
-                                  incidentsUseCase = incidentsUseCase)
+                                  incidentsUseCase = incidentsUseCase,
+                                  tagManager = mock(),
+                                  getUniversesUseCase = mock(),
+                                  productSearchRepository = mock())
     }
 
     @Test
@@ -167,12 +170,12 @@ class HomeViewModelTest {
         given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
-            .test()
-            .assertNoErrors()
-            .assertNotComplete()
-            .assertValueCount(2)
-            .assertValueAt(0) { value -> value.loading }
-            .assertValueAt(1) { value -> value.error }
+                .test()
+                .assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.error }
     }
 
     @Test
@@ -185,11 +188,11 @@ class HomeViewModelTest {
 
         // Then
         viewModel.observeProspectuses()
-            .test()
-            .assertNoErrors()
-            .assertValueCount(2)
-            .assertValueAt(0) { value -> value.loading == true }
-            .assertValueAt(1) { value -> value.success == true }
+                .test()
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading == true }
+                .assertValueAt(1) { value -> value.success == true }
     }
 
     @Test
@@ -201,22 +204,22 @@ class HomeViewModelTest {
         given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(Single.just(emptyList()))
 
         val test = viewModel.observeProspectuses()
-            .test()
+                .test()
 
         test
-            .assertNoErrors()
-            .assertNotComplete()
-            .assertValueCount(1)
-            .assertValueAt(0) { it.error }
+                .assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.error }
 
         // When
         storeStatusSubject.onNext(StorePresent(store))
 
         // Then
         test.assertNoErrors()
-            .assertValueCount(3)
-            .assertValueAt(1) { it.loading }
-            .assertValueAt(2) { it.success }
+                .assertValueCount(3)
+                .assertValueAt(1) { it.loading }
+                .assertValueAt(2) { it.success }
 
     }
 
@@ -224,8 +227,8 @@ class HomeViewModelTest {
     fun should_retry_prospectuses() {
         // Given
         `when`(prospectusProviderUseCase.getHomeProspectuses(any(), any()))
-            .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
-            .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
+                .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
+                .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
@@ -235,11 +238,11 @@ class HomeViewModelTest {
         viewModel.retryProspectusesLoad()
         // Then
         observable.assertNoErrors()
-            .assertValueCount(4)
-            .assertValueAt(0) { value -> value.loading == true }
-            .assertValueAt(1) { value -> value.error == true }
-            .assertValueAt(2) { value -> value.loading == true }
-            .assertValueAt(3) { value -> value.success == true }
+                .assertValueCount(4)
+                .assertValueAt(0) { value -> value.loading == true }
+                .assertValueAt(1) { value -> value.error == true }
+                .assertValueAt(2) { value -> value.loading == true }
+                .assertValueAt(3) { value -> value.success == true }
 
     }
 
@@ -251,9 +254,9 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
         viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(TEXT_AND_SCAN)
+                .test()
+                .assertValueCount(1)
+                .assertValue(TEXT_AND_SCAN)
     }
 
     @Test
@@ -264,9 +267,9 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
         viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(TEXT_AND_SCAN)
+                .test()
+                .assertValueCount(1)
+                .assertValue(TEXT_AND_SCAN)
     }
 
     @Test
@@ -277,9 +280,9 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
         viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(SCAN_ONLY)
+                .test()
+                .assertValueCount(1)
+                .assertValue(SCAN_ONLY)
     }
 
     @Test
@@ -290,9 +293,9 @@ class HomeViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
         viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(NOT_AVAILABLE)
+                .test()
+                .assertValueCount(1)
+                .assertValue(NOT_AVAILABLE)
     }
 
 
@@ -303,12 +306,12 @@ class HomeViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-            .willReturn(Single.just(orderData.domain.orders))
+                .willReturn(Single.just(orderData.domain.orders))
         // Then
         viewModel.observeLastOrder()
-            .test()
-            .assertNoErrors()
-            .assertValueCount(1)
+                .test()
+                .assertNoErrors()
+                .assertValueCount(1)
     }
 
     @Test
@@ -319,9 +322,9 @@ class HomeViewModelTest {
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // When
         viewModel.observeLastOrder()
-            .test()
-            // Then
-            .assertValue(Optional())
+                .test()
+                // Then
+                .assertValue(Optional())
     }
 
     @Test
@@ -332,9 +335,9 @@ class HomeViewModelTest {
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
         // When
         viewModel.observeLastOrder()
-            .test()
-            // Then
-            .assertValue(Optional())
+                .test()
+                // Then
+                .assertValue(Optional())
     }
 
     @Test
@@ -344,7 +347,7 @@ class HomeViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-            .willReturn(Single.just(orderData.domain.orders))
+                .willReturn(Single.just(orderData.domain.orders))
 
         // When
         val testObserver = viewModel.observeLastOrder().test()
@@ -353,8 +356,8 @@ class HomeViewModelTest {
         // Then
 
         testObserver.assertNoErrors()
-            .assertValueCount(2)
-            .assertNoErrors()
+                .assertValueCount(2)
+                .assertNoErrors()
 
     }
 
@@ -380,10 +383,10 @@ class HomeViewModelTest {
 
         // When
         viewModel.observeLoyalty()
-            .test()
-            // Then
-            .assertValue { loyaltyState -> loyaltyState.status == OK }
-            .assertNoErrors()
+                .test()
+                // Then
+                .assertValue { loyaltyState -> loyaltyState.status == OK }
+                .assertNoErrors()
         verify(getVouchersInteractor).getUserVouchers(any())
     }
 
@@ -395,10 +398,10 @@ class HomeViewModelTest {
 
         // When
         viewModel.observeLoyalty()
-            .test()
-            // Then
-            .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
-            .assertNoErrors()
+                .test()
+                // Then
+                .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
+                .assertNoErrors()
         verifyZeroInteractions(getVouchersInteractor)
     }
 
@@ -407,10 +410,10 @@ class HomeViewModelTest {
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional()))
 
         viewModel.observeLoyalty()
-            .test()
-            // Then
-            .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
-            .assertNoErrors()
+                .test()
+                // Then
+                .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
+                .assertNoErrors()
         verifyZeroInteractions(getVouchersInteractor)
     }
 
@@ -421,9 +424,9 @@ class HomeViewModelTest {
 
         // When
         viewModel.observeLoyalty()
-            .test()
-            // Then
-            .assertValue { loyaltyState -> loyaltyState.status == INELIGIBLE }
+                .test()
+                // Then
+                .assertValue { loyaltyState -> loyaltyState.status == INELIGIBLE }
     }
 
     @Test
@@ -438,7 +441,7 @@ class HomeViewModelTest {
 
         // Then
         testObserver.assertNoErrors()
-            .assertValueCount(2)
+                .assertValueCount(2)
     }
 
     /* *****************************************************
@@ -451,13 +454,13 @@ class HomeViewModelTest {
         storeStatusSubject.onNext(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE, null)))))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
-            title = "title",
-            text = "text",
-            footerText = "footer",
-            order = 1,
-            images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
-                            ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-            actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 13)
+                title = "title",
+                text = "text",
+                footerText = "footer",
+                order = 1,
+                images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
+                                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 13)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 
@@ -466,8 +469,8 @@ class HomeViewModelTest {
 
         //Then
         test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it == animations }
+                .assertValueCount(1)
+                .assertValueAt(0) { it == animations }
 
 
     }
@@ -485,8 +488,8 @@ class HomeViewModelTest {
 
         //Then
         test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it == emptyList<ShopAnimation>() }
+                .assertValueCount(1)
+                .assertValueAt(0) { it == emptyList<ShopAnimation>() }
     }
 
     @Test
@@ -496,13 +499,13 @@ class HomeViewModelTest {
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         val shopAnimation = ShopAnimation(
-            title = "title",
-            text = "text",
-            footerText = "footer",
-            order = 1,
-            images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
-                            ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
-            actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 2)
+                title = "title",
+                text = "text",
+                footerText = "footer",
+                order = 1,
+                images = listOf(ShopAnimationImage(url = "urlBackground", type = BACKGROUND),
+                                ShopAnimationImage(url = "urlForeground", type = FOREGROUND)),
+                actions = listOf(ShopAnimationAction(type = URL, text = "text du lien", value = "URL CTA")), id = 2)
         val animations = listOf(shopAnimation)
         given(shopAnimationsRepository.getHomeShopAnimations(eq(store.id), any())).willReturn(Single.just(animations))
 
@@ -512,7 +515,7 @@ class HomeViewModelTest {
         viewModel.retryShopAnimationsLoad()
         //Then
         test.assertNoErrors()
-            .assertValueCount(2)
+                .assertValueCount(2)
     }
 
     @Test
@@ -527,8 +530,8 @@ class HomeViewModelTest {
 
         //Then
         test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it == emptyList<ShopAnimation>() }
+                .assertValueCount(1)
+                .assertValueAt(0) { it == emptyList<ShopAnimation>() }
         verify(shopAnimationsRepository, never()).getHomeShopAnimations(any(), any())
     }
 

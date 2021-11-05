@@ -13,6 +13,7 @@ import com.criteo.storetailsdk.view.StoFormatOptionType.VIDEO
 import com.criteo.storetailsdk.view.models.StoButtonContent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.criteo.storetailsdk.view.models.StoFormatCustom
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -26,25 +27,28 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.convertDpToPixel
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 import java.lang.Exception
 import java.util.Locale
 
-class FlagshipViewModel(private val shoppingCart: ShoppingCart,
-                        storesManager: UserStoresManager,
-                        productSearchRepository: ProductSearchRepository,
-                        private val resources: AndroidResources,
-                        private val productListener: ProductRegularListener,
-                        private val flagShipBannerClickListener: FlagShipBannerClickListener?,
-                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository, tagManager) {
+open class FlagshipViewModel(
+        private val shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository,
+        private val resources: AndroidResources,
+        private val productListener: ProductRegularListener,
+        private val flagShipBannerClickListener: FlagShipBannerClickListener?,
+        private val tagManager: TagManager, override val layout: Int = R.layout.flagship_layout, override val variable: Int = BR.model,
+) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository), AutobindedViewModel {
     val productsViewModelList = ObservableArrayList<ProductItemViewModel>()
     val productsList = mutableListOf<Product>()
     var visible: ObservableBoolean = ObservableBoolean(false)
     var stoFormatCustom: StoFormatCustom? = null
-
     var optionValue: String? = null
     var optionType: String? = null
     val banner = ObservableString("")
@@ -53,18 +57,19 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
         productsViewModelList.clear()
         productsViewModelList.addAll(productsList.map {
             ProductItemViewModel(cellModel = it.toCellModel(item = items.firstOrNull { item -> it.idProduit == item.product.idProduit },
-                    locale = Locale.FRANCE,
-                    resources = resources,
-                    lotListProducts = shoppingCart.lotListProducts),
-                    expandedViews = mutableSetOf(),
-                    resources = resources,
-                    layout = R.layout.flagship_product_item,
-                    isMatchParent = productsList.size < 3,
-                    stoFormat = stoFormatCustom,
-                    listener = productListener)
+                                                            locale = Locale.FRANCE,
+                                                            resources = resources,
+                                                            lotListProducts = shoppingCart.lotListProducts),
+                                 expandedViews = mutableSetOf(),
+                                 resources = resources,
+                                 layout = R.layout.flagship_product_item,
+                                 isMatchParent = productsList.size < 3,
+                                 stoFormat = stoFormatCustom,
+                                 listener = productListener)
         })
 
     }
+
 
     fun onBannerClick() {
         var optionVal = ""
@@ -123,7 +128,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                     optionValue = stoFormat.values["option_redirection_url"] as String?
                     optionType = stoFormat.values["option"] as String?
                     if (stoButtonContents is List<*>) {
-                        mapProductToButton(buildStoButtonContents(stoButtonContents))
+                        compositeDisposable += mapProductToButton(buildStoButtonContents(stoButtonContents))
                                 .toSortedList { button1, button2 ->
                                     button1.stoButtonContent.position.compareTo(button2.stoButtonContent.position)
                                 }
@@ -138,12 +143,12 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                     productsList.addAll(filtedList.mapNotNull { it.product })
                                     filtedList.map {
                                         ProductItemViewModel(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources, lotListProducts = shoppingCart.lotListProducts),
-                                                expandedViews = mutableSetOf(),
-                                                resources = resources,
-                                                layout = R.layout.flagship_product_item,
-                                                isMatchParent = filtedList.size < 3,
-                                                listener = productListener,
-                                                stoFormat = stoFormat
+                                                             expandedViews = mutableSetOf(),
+                                                             resources = resources,
+                                                             layout = R.layout.flagship_product_item,
+                                                             isMatchParent = filtedList.size < 3,
+                                                             listener = productListener,
+                                                             stoFormat = stoFormat
                                         )
                                     }
                                 }
@@ -213,6 +218,8 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
             }
         })
     }
+
+
 
 
 }

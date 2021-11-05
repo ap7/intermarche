@@ -12,9 +12,7 @@ interface LocalPreferences {
     fun saveTimeStartTunnel(startTime: Long)
     fun getTimeStartTunnel(): Long
     fun removeTimeStartTunnel()
-    fun saveHomeCustomisationPreferences()
     fun updateHomeCustomisationPreferences(key: KeyHomeItems)
-    fun getHomeCustomisationPreferences()
     fun initHomeCustomisationPreferences()
     fun reorderHomeCustomisationreferences()
     fun rearrangeHomeCustomisationPreferences(keys:List<KeyHomeItems>)

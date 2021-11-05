@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.home
 
-import androidx.annotation.VisibleForTesting
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel

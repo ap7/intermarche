@@ -3,7 +3,7 @@
 	<data>
 		<variable
 			name="model"
-			type="com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel" />
+			type="com.intermarche.moninter.ui.home.view.HomeAlcoholLawViewModel" />
 	</data>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

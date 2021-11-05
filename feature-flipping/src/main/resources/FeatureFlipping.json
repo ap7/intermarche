@@ -184,7 +184,7 @@
       "id": "prospectus_itm",
       "name": "prospectus lot2",
       "description": "Utilise l'API services ITM pour récupérer les infos prospectus",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "queueit",
@@ -238,7 +238,7 @@
       "id": "poc_emerch",
       "name": "POC E-merch",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_T2S_flux_indispo",

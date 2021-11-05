@@ -21,6 +21,7 @@
         android:paddingEnd="@dimen/value_8dp"
         android:paddingStart="@dimen/zero"
  		android:alpha='@{alpha ?? 1.0f}'
+		android:background="@color/white"
         android:onClick="@{model::onProductClicked}"
         visible='@{visible ?? true}'
         android:orientation="vertical">

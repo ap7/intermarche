@@ -38,8 +38,8 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
         super.onCreate(savedInstanceState)
         swipeRefresh = findViewById(R.id.swipe_refresh_cart)
         swipeRefresh.setOnRefreshListener(::refreshData)
-        viewModel.snackBarInfoStat.observe(this,{
-            when(it){
+        viewModel.snackBarInfoStat.observe(this, {
+            when (it) {
                 SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY -> displaySnackbar(messageResId = R.string.shopping_cart_payment_online_message, actionResId = R.string.ok, duration = Snackbar.LENGTH_INDEFINITE, snackbarType = SnackbarType.NORMAL, view = getSnackBarContainer()) {
                 }
                 SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED -> {
@@ -48,7 +48,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                     }
                     viewModel.updateAlertUserSubstitutionTimesCount()
                 }
-                null->{
+                null -> {
 
                 }
             }
@@ -60,38 +60,38 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
     override fun onCreateShoppingCartView(): BaseShoppingCartView {
         return rootView.let { rootView ->
             ShoppingCartViewV2(FilledCartViewV2(rootView.findViewById(R.id.filled_view),
-                    { showQuantityPicker(it) },
-                    ::onDeleteProduct,
-                    { showProductCategory(it) },
-                    ::replaceProduct,
-                    ::onSubstitutionClicked,
-                    ::onCommentClicked,
-                    deleteUnavailableItems = ::onDeleteUnavailableItems,
-                    onProductClicked = {
-                        //In the case where the user add the product from product details
-                        if (recommendationsSet) {
-                            reCallStep1AfterRecommendation = true
-                        }
-                        goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
-                    },
-                    onClearCart = { sellerId, sellerName ->
-                        showClearCartConfirmDialog(sellerId, sellerName)
-                    }),
-                    EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
-                    NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
-                    shopping_cart_v2_footer.apply {
-                        setLifecycleOwner(this@ShoppingCartActivityV2)
-                        setNextText(R.string.op_cart_footer_validate) {
-                            if (recommendationsSet) {
-                                nextStepAfterRecommendation()
-                            } else {
-                                validateUserStatus()
-                            }
-                        }
-                    },
-                    onStateChange = {
-                        invalidateOptionsMenu()
-                    })
+                                                { showQuantityPicker(it) },
+                                                ::onDeleteProduct,
+                                                { showProductCategory(it) },
+                                                ::replaceProduct,
+                                                ::onSubstitutionClicked,
+                                                ::onCommentClicked,
+                                                deleteUnavailableItems = ::onDeleteUnavailableItems,
+                                                onProductClicked = {
+                                                    //In the case where the user add the product from product details
+                                                    if (recommendationsSet) {
+                                                        reCallStep1AfterRecommendation = true
+                                                    }
+                                                    goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
+                                                },
+                                                onClearCart = { sellerId, sellerName ->
+                                                    showClearCartConfirmDialog(sellerId, sellerName)
+                                                }),
+                               EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
+                               NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
+                               shopping_cart_v2_footer.apply {
+                                   setLifecycleOwner(this@ShoppingCartActivityV2)
+                                   setNextText(R.string.op_cart_footer_validate) {
+                                       if (recommendationsSet) {
+                                           nextStepAfterRecommendation()
+                                       } else {
+                                           validateUserStatus()
+                                       }
+                                   }
+                               },
+                               onStateChange = {
+                                   invalidateOptionsMenu()
+                               })
         }
 
 
@@ -139,28 +139,29 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    val sellerCartViewData = mutableListOf<SellerCartViewData>()
-                    it.third.forEach { entry ->
-                        val shoppingCart = entry.value.a
-                        val universes = entry.value.b
-                        val benefits = entry.value.c
-                        val animations = entry.value.d
-                        if (entry.key == ITM_SELLER_ID) {
-                            sellerCartViewData.add(0, SellerCartViewData(entry.key, ITM_SELLER_NAME, shoppingCart, universes, benefits, animations))
-                        } else {
-                            sellerCartViewData.add(SellerCartViewData(entry.key, shoppingCart.sellerName, shoppingCart, universes, benefits, animations))
-                        }
-                    }
+                               val sellerCartViewData = mutableListOf<SellerCartViewData>()
+                               it.third.forEach { entry ->
+                                   val shoppingCart = entry.value.a
+                                   val universes = entry.value.b
+                                   val benefits = entry.value.c
+                                   val animations = entry.value.d
+                                   if (entry.key == ITM_SELLER_ID) {
+                                       sellerCartViewData.add(0, SellerCartViewData(entry.key, ITM_SELLER_NAME, shoppingCart, universes, benefits, animations))
+                                   } else {
+                                       sellerCartViewData.add(SellerCartViewData(entry.key, shoppingCart.sellerName, shoppingCart, universes, benefits, animations))
+                                   }
+                               }
 
 
-                    isEcommerceAvailable = it.first
-                    (shoppingCartView as ShoppingCartViewV2).setData(isEcommerceAvailable, it.second, sellerCartViewData)
+                               isEcommerceAvailable = it.first
+                               (shoppingCartView as ShoppingCartViewV2).setData(isEcommerceAvailable, it.second, sellerCartViewData)
 
-                },
-                        {
-                            Timber.e(it.toString())
-                        })
-        disposables += viewModel.observeSnackBarState()
+                               disposables += viewModel.observeSnackBarState()
+                           },
+                           {
+                               Timber.e(it.toString())
+                           })
+
 
     }
 

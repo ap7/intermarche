@@ -13,6 +13,9 @@ import com.intermarche.moninter.domain.home.KeyHomeItems
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
@@ -31,7 +34,7 @@ import timber.log.Timber
 class HomeUniversesViewModel(
         private val getUniverses: GetUniversesUseCase,
         private val getDynamicUiUseCase: GetDynamicUiUseCase, override val layout: Int = R.layout.home_universes_layout, override val variable: Int = BR.productUniversesViewModel,
-        override val keyCustomisation: KeyHomeItems = RAYONS
+        override val keyCustomisation: KeyHomeItems = RAYONS,
 ) : HomeItemViewModel {
 
     val actionGoToUniverse = LiveEvent<ProductCategory>()
@@ -50,29 +53,43 @@ class HomeUniversesViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .flatMap {
                     val listOfItem: MutableList<Any> = mutableListOf()
-                    val promoGallery = it.first
-                    if (promoGallery is Gallery) {
-                        listOfItem.add(promoGallery)
-                    }
-                    listOfItem.addAll(it.second)
-                    Observable.fromIterable(listOfItem)
-                            .concatMap { homeItem ->
-                                when (homeItem) {
-                                    is Gallery -> buildGalleryViewModel(homeItem)
-                                    is ProductCategory -> buildProductCategoryViewModel(homeItem)
-                                    else -> throw TypeCastException()
-                                }
+                    when (it) {
+                        NoEcommerceStoreResult -> Observable.just(emptyList())
+                        is StoreStatusExceptionResult -> {
+                            Observable.just(emptyList())
+                        }
+                        is SuccessResult -> {
+                            val promoGallery = it.promotionShop
+                            if (promoGallery is Gallery) {
+                                listOfItem.add(promoGallery)
                             }
-                            .toList()
+                            listOfItem.addAll(it.productCategories)
+
+                            Observable.fromIterable(listOfItem)
+                                    .concatMap { homeItem ->
+                                        when (homeItem) {
+                                            is Gallery -> buildGalleryViewModel(homeItem)
+                                            is ProductCategory -> buildProductCategoryViewModel(homeItem)
+                                            else -> throw TypeCastException()
+                                        }
+                                    }.toList().toObservable()
+                        }
+                    }
+
+
+                }
+                .onErrorReturn { t: Throwable ->
+                    Timber.e("onErrorReturn ${t.toString()}")
+                    emptyList<HomeUniverseItemViewHolder>()
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
 
                                homeUniverseItemViewModels.clear()
                                homeUniverseItemViewModels.addAll(it)
-                           }, {
+                           }, { t ->
                                homeUniverseItemViewModels.clear()
-                               Timber.e(it.toString())
+                               Timber.e(t.toString())
                            })
     }
 

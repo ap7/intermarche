@@ -1,6 +1,9 @@
 package com.intermarche.moninter.domain.product.category
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -68,7 +71,7 @@ class GetUniversesUseCaseTest {
         // When
         observable.onNext(listOf())
         // Then
-        observer.assertError { it is StoreStatusException }
+        observer.assertValue { it is StoreStatusExceptionResult }
         then(categoryRepository).should(never()).refresh(any(), any())
     }
 
@@ -87,7 +90,7 @@ class GetUniversesUseCaseTest {
         // Then
         observer.assertNoErrors()
                 .assertValueCount(1)
-                .assertValue { it.second.size == 1 }
+                .assertValue { (it as SuccessResult).productCategories.size == 1 }
         then(categoryRepository).should(once()).refresh(any(), any())
     }
 
@@ -105,7 +108,7 @@ class GetUniversesUseCaseTest {
         // Then
         observer.assertNoErrors()
                 .assertValueCount(1)
-                .assertValue { it.second == emptyList<ProductCategory>() }
+                .assertValue { (it as SuccessResult).productCategories == emptyList<ProductCategory>() }
         then(categoryRepository).should(once()).refresh(any(), any())
     }
 
@@ -125,8 +128,9 @@ class GetUniversesUseCaseTest {
         //Then
         observer.assertNoErrors()
                 .assertValueCount(1)
-                .check(0) { (_, _, failedToRefresh) ->
-                    assertThat(failedToRefresh).isFalse()
+                .check(0) {
+                    assertThat(it is SuccessResult)
+                    assertThat((it as SuccessResult).failedToLoad).isFalse()
                 }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
         then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
@@ -149,8 +153,8 @@ class GetUniversesUseCaseTest {
         //Then
         observer.assertNoErrors()
                 .assertValueCount(1)
-                .check(0) { (_, _, failedToRefresh) ->
-                    assertThat(failedToRefresh).isTrue()
+                .check(0) {
+                    assert(it is SuccessResult && it.failedToLoad)
                 }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
         then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
@@ -167,8 +171,8 @@ class GetUniversesUseCaseTest {
         // When
         val observer = useCase.execute().test()
         // Then
-        observer.assertValueCount(0)
-                .assertError { it is NotECommerceStoreException }
+        observer.assertValueCount(1)
+                .assertValue { it is NoEcommerceStoreResult }
     }
 }
 

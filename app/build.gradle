@@ -327,7 +327,6 @@ dependencies {
     implementation(project(':flutter'))
     implementation "com.google.firebase:firebase-iid:$firebase_iid_version"
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
-    implementation "com.google.mlkit:vision-common:$mlkit_version"
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
@@ -411,7 +410,7 @@ dependencies {
     implementation "com.google.android.material:compose-theme-adapter:$compose_version"
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
 
-    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:17.0.0'
+    implementation "com.google.mlkit:text-recognition:$mlkit_version"
 
 
 

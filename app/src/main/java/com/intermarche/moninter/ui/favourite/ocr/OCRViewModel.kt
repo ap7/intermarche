@@ -92,11 +92,14 @@ class OCRViewModel(userProfile: UserProfile, private val userMemoCrudUseCase: Us
     fun addItemMemo() {
         if (resultOcrListItem.size != 0) {
             for (i in resultOcrListItem.indices) {
-                if(resultOcrListItem[i].checked.get()) {
+                if (resultOcrListItem[i].checked.get()) {
                     val textItemMemoValue = resultOcrListItem[i].text
                     Timber.d("Memo => $textItemMemoValue")
                     accountId?.let {
-                        compositeDisposable += userMemoCrudUseCase.insertUserMemo(it, textItemMemoValue).observeOn(
+                        compositeDisposable += userMemoCrudUseCase.insertUserMemo(
+                            it,
+                            textItemMemoValue
+                        ).observeOn(
                             AndroidSchedulers.mainThread()
                         ).subscribe()
                     }

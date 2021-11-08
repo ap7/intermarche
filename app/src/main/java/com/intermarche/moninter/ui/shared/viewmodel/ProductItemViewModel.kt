@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -53,9 +55,9 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
-    val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl
-            ?: ""
-    val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
+    val regularPictoQuality: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)
+    val regularPictoQualityLocalProducer: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)
+    val numberOfRegularPictoGrams: ObservableInt = ObservableInt(cellModel.product.pictograms.filter { it.idCategory in listOf(Product.Pictogram.CategoryType.QUALITY.id, Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id) }.size)
     val description: CharSequence = cellModel.description
     val brand: String = cellModel.product.brand ?: ""
     val label: String = cellModel.product.label ?: ""
@@ -103,7 +105,6 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
                                           product = cellModel.product,
                                           resources = resources)
         }
-
 
     }
 

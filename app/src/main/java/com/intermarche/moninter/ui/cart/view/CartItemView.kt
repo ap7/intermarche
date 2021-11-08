@@ -38,6 +38,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val imageView = view.findViewById<ImageView>(R.id.cart_item_image)
     private val productOriginView = view.findViewById<TextView>(R.id.cart_item_product_origin)
     private val productRegulationPicto = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
+    private val productRegulationPictoLocalProducer = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto_local_producer)
     private val volumeView = view.findViewById<TextView>(R.id.cart_item_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
@@ -94,6 +95,13 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                     loadUrl(it.imageUrl)
                     show()
                 } ?: go()
+            }
+            productRegulationPictoLocalProducer.apply {
+                cartItem.product.pictograms.firstOrNull {
+                    it.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.let {
+                    loadUrl(it.imageUrl)
+                    show()
+                    } ?: go()
             }
             if (importantPicto == null || !isAvailable) {
                 importantPictoContainer.go()

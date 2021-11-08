@@ -227,19 +227,30 @@
 
                     <ImageView android:id="@+id/cart_item_product_quality_picto"
                         style="@style/productCellQualityPictoStyle"
-                        imageUrl="@{model.regulationPictoUrl}"
-                        visible="@{model.regulationPictoVisibility}"
+                        imageUrl="@{model.regularPictoQuality}"
+                        visible="@{model.regularPictoQuality != null}"
                         android:layout_marginEnd="@dimen/value_8dp"
                         android:contentDescription="@null"
                         android:visibility="gone"
                         app:transitionName="@{@string/shared_elt_important_picto}"
                         tools:visibility="visible" />
 
+					<ImageView android:id="@+id/cart_item_product_quality_picto_2"
+						style="@style/productCellQualityPictoStyle"
+						imageUrl="@{model.regularPictoQualityLocalProducer}"
+						visible="@{model.regularPictoQualityLocalProducer != null}"
+						android:layout_marginEnd="@dimen/value_8dp"
+						android:contentDescription="@null"
+						android:visibility="gone"
+						app:transitionName="@{@string/shared_elt_important_picto}"
+						tools:visibility="visible" />
+
                     <include android:id="@+id/search_result_cell_important_picto"
                         layout="@layout/product_important_picto_view"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:visibility="gone"
+						bind:visible="@{model.numberOfRegularPictoGrams &lt; 2}"
                         bind:model="@{model.cellModel.importantPictoViewModel}"
                         tools:visibility="visible" />
                 </LinearLayout>

@@ -189,6 +189,13 @@
             app:layout_constraintStart_toStartOf="@id/cart_item_image"
             app:layout_constraintTop_toTopOf="@id/cart_item_image" />
 
+		<ImageView android:id="@+id/cart_item_product_quality_picto_local_producer"
+			style="@style/productCellQualityPictoStyle"
+			android:layout_marginEnd="@dimen/value_8dp"
+			android:contentDescription="@null"
+			app:layout_constraintStart_toStartOf="@id/cart_item_image"
+			app:layout_constraintTop_toTopOf="@id/cart_item_image" />
+
         <include android:id="@+id/cart_item_important_picto"
             layout="@layout/product_important_picto_view"
             android:layout_width="wrap_content"

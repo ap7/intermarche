@@ -127,12 +127,22 @@
 				android:id="@+id/cart_item_product_quality_picto"
 				style="@style/productCellQualityPictoStyle"
 				gray="@{!model.isAvailable}"
-				imageUrl="@{model.regulationPictoUrl}"
-				visible="@{model.regulationPictoVisibility}"
+				imageUrl="@{model.regularPictoQuality}"
+				visible="@{model.regularPictoQuality != null}"
 				android:layout_marginTop="@dimen/value_12dp"
 				android:contentDescription="@null"
 				app:layout_constraintStart_toStartOf="@id/score_container"
 				app:layout_constraintTop_toBottomOf="@id/score_container" />
+
+            <ImageView style="@style/productCellQualityPictoStyle"
+                gray="@{!model.isAvailable}"
+                imageUrl="@{model.regularPictoQualityLocalProducer}"
+                visible="@{model.regularPictoQualityLocalProducer != null}"
+                android:contentDescription="@null"
+                android:id="@+id/cart_item_product_quality_picto_local_producer"
+                android:layout_marginTop="2dp"
+                app:layout_constraintStart_toStartOf="@id/score_container"
+                app:layout_constraintTop_toBottomOf="@id/cart_item_product_quality_picto" />
 
 			<TextView
 				android:id="@+id/search_result_cell_volume"

@@ -99,6 +99,7 @@ data class Product(
 
         enum class CategoryType(val id: Int) {
             QUALITY(6),
+            QUALITY_LOCAL_PRODUCER(34),
             FIFTY_YEARS(29)
         }
     }

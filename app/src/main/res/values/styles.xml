@@ -758,9 +758,10 @@
 
     <style name="productCellQualityPictoStyle">
         <item name="android:layout_width">@dimen/value_32dp</item>
-        <item name="android:layout_height">@dimen/value_24dp</item>
+        <item name="android:layout_height">@dimen/value_32dp</item>
         <item name="android:layout_marginBottom">@dimen/value_4dp</item>
-        <item name="android:scaleType">centerCrop</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:adjustViewBounds">true</item>
     </style>
 
     <style name="placeholder_parallax_home">

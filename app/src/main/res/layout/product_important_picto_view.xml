@@ -14,12 +14,15 @@
         <variable
             name="transitionName"
             type="String"/>
+		<variable
+			name="visible"
+			type="Boolean" />
     </data>
 
     <LinearLayout
         android:id="@+id/product_important_picto"
         backgroundRes="@{model.background}"
-        visible="@{model != null}"
+        visible="@{model != null &amp;&amp; visible}"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/product_important_picto_height"
         android:contentDescription="@{model.contentDescription}"

@@ -179,7 +179,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
                     it.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
                     it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(SearchBarCodeScannerActivity.createIntent(activity))
                     it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
-                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
+                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity, uri.lastPathSegment))
                     it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)

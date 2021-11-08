@@ -6,12 +6,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
+import com.intermarche.moninter.ui.feedback.FeedbackActivity.Companion.FEEDBACK_SEGMENT_KEY
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
-import javax.inject.Inject
 
 class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
@@ -33,8 +33,12 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         try {
             //Started from a deep link
             intent.data?.let { uri ->
-                //Only in case of online payment
-                if (uri.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null && (application as MonInterApplication).isAppRunning(this)) {
+                //Only in case of online payment and feedback form openings
+                if (
+                        (uri.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null ||
+                        uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
+                        (application as MonInterApplication).isAppRunning(this)
+                ) {
                     uriToIntentMapper.dispatchData(uri)
                     finishRequest = true
                 } else {

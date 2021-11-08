@@ -317,12 +317,6 @@
       "name": "Intégration OCR",
       "description": "Ajout de mémos à partir d'une liste de course papier scanner",
       "isEnabled": true
-    },
-    {
-      "id": "usabilla_scan_etendu",
-      "name": "Usabilla scan etendu",
-      "description": "Affichage d'Usabilla lorsqu'on scanne un produit Innit",
-      "isEnabled": false
     }
   ]
 }

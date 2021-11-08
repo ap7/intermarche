@@ -263,9 +263,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.On
     override fun onShow(dialog: DialogInterface?) {
         // We wait for the BottomSheet to be fully displayed before triggering any kind of dialogs
         // Every dialog created before this point will be hidden behind the BottomSheet dim shadow and won't be clickable
-        if (FeatureFlippingConfig.isUsabillaScanEtenduEnabled()) {
-            viewModel.checkFeedbackAvailability()
-        }
+        viewModel.checkFeedbackAvailability()
     }
 
 }

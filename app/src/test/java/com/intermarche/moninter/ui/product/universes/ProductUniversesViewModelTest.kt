@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -50,30 +51,31 @@ class ProductUniversesViewModelTest {
         productData = productData()
         storeData = storeData()
         useCase = mock()
-        dynamicUiUseCase= mock()
+        dynamicUiUseCase = mock()
         storesManager = mock()
         given(storesManager.getStoreOrError(any())).willReturn(Single.just(store))
-        viewModel = ProductUniversesViewModel(useCase,dynamicUiUseCase, storesManager, mock())
+        viewModel = ProductUniversesViewModel(useCase, dynamicUiUseCase, storesManager, mock())
     }
 
     @Test
     fun should_observe_universes() {
         // Given
-        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
-        given(useCase.execute(any(), any(), any())).willReturn(single)
-        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        val observable: Observable<GetUniversesUseCaseResult> = Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
+        given(useCase.execute(any(), any(), any())).willReturn(observable)
+        given(dynamicUiUseCase.getCategoryDynamicUi("2", DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
         viewModel.observeCategories()
         // Then
         Truth.assertThat(viewModel.models).hasSize(1)
         Truth.assertThat(viewModel.models[0].name).isEqualTo("name")
 
     }
+
     @Test
-    fun should_remove_empty_view(){
+    fun should_remove_empty_view() {
         // Given
-        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
+        val single: Observable<GetUniversesUseCaseResult> = Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
         given(useCase.execute(any(), any(), any())).willReturn(single)
-        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        given(dynamicUiUseCase.getCategoryDynamicUi("2", DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
         viewModel.empty.set(true)
         viewModel.observeCategories()
 
@@ -84,11 +86,11 @@ class ProductUniversesViewModelTest {
     }
 
     @Test
-    fun should_refesh_after_changeStore(){
+    fun should_refesh_after_changeStore() {
         // Given
-        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
-        given(useCase.execute(any(), any(), any())).willReturn(single)
-        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        val observable: Observable<GetUniversesUseCaseResult> = Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
+        given(useCase.execute(any(), any(), any())).willReturn(observable)
+        given(dynamicUiUseCase.getCategoryDynamicUi("2", DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
         viewModel.noEcommerceViewHolder.onChangeStoreClicked()
         Truth.assertThat(viewModel.forceRefresh).isTrue()
         viewModel.observeCategories()
@@ -103,8 +105,8 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
-        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
-        given(useCase.execute(any(), any(), any())).willReturn(Single.error(NotECommerceStoreException))
+        given(dynamicUiUseCase.getCategoryDynamicUi("2", DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        given(useCase.execute(any(), any(), any())).willReturn(Observable.error(NotECommerceStoreException))
         // When
         viewModel.observeCategories()
 

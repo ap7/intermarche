@@ -224,21 +224,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.On
 
 
     private fun showFeedbackDialog() {
-        if (FeatureFlippingConfig.isUsabillaScanEtenduEnabled()) {
-            (activity as? BaseActivity)?.showAlertDialog {
-                setTitle(R.string.usabilla_scan_innit_title)
-                setMessage(R.string.usabilla_scan_innit_message)
-                setPositiveButton(R.string.usabilla_scan_innit_okay) { dialog, _ ->
-                    viewModel.feedbackAnswered()
-                    (activity as? BaseActivity)?.forceLoadUsabilla(USABILLA_FORM_ID_SCAN_INNIT)
-                    dialog.dismiss()
-                }
-                setNegativeButton(R.string.usabilla_scan_innit_later) { dialog, _ ->
-                    viewModel.feedbackAnswered()
-                    dialog.dismiss() }
-            }
-        }
+        tagManager.logScanSmartConso()
     }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         // Since the BottomSheet intercepts all the back pressed signals, we need to override the Dialog creation here
         return object : BottomSheetDialog(requireContext(), theme) {

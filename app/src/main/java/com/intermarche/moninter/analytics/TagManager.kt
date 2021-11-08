@@ -318,7 +318,12 @@ class TagManager(private val tagLooper: TagLooper,
         withAdjust {
             orderRecap(totalPrice, orderId)
         }
+    }
 
+    fun logScanSmartConso() {
+        withBatch {
+            scanFeedback()
+        }
     }
 
     fun sendOrderConfirmation(orderId: String, totalPrice: Double) {

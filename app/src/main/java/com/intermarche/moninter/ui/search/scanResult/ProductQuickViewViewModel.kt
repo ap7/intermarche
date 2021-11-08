@@ -151,9 +151,6 @@ open class ProductQuickViewViewModel(
         }
     }
 
-    fun feedbackAnswered() {
-        quickViewUseCase.feedbackAnswered()
-    }
 
 }
 

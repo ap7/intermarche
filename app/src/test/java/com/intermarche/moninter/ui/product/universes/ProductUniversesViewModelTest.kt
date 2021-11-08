@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -106,7 +107,7 @@ class ProductUniversesViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         given(dynamicUiUseCase.getCategoryDynamicUi("2", DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
-        given(useCase.execute(any(), any(), any())).willReturn(Observable.error(NotECommerceStoreException))
+        given(useCase.execute(any(), any(), any())).willReturn(Observable.just(NoEcommerceStoreResult))
         // When
         viewModel.observeCategories()
 

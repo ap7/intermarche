@@ -17,14 +17,13 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailedListener, OnAddressResolved {
+class SignUpTypeProFragment : BasePlacesFragment(), FullFormViewModel.Listener, OnConnectionFailedListener, OnAddressResolved {
 
     companion object {
         fun newInstance() = SignUpTypeProFragment()

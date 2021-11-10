@@ -1,16 +1,19 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import io.reactivex.Completable
 
 
-class AccountCompletionViewModel(private val accountService: AccountService,
-                                 private val userProfile: UserProfile,
-                                 val form: FullFormModel) {
+class AccountCompletionViewModel(
+    accountService: AccountService,
+    private val userProfile: UserProfile,
+    form: FullFormModel): FullFormViewModel(accountService, form) {
+
+    override val isCreation: Boolean = false
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -29,49 +32,22 @@ class AccountCompletionViewModel(private val accountService: AccountService,
                 }
                 email = account.email
                 phone = account.cellPhone ?: account.phone
-                optinEmail = account.optins?.email
-                optinShareDetails = account.optins?.shareDetails
-                optinGroupement = account.optins?.groupement
-                optinSms = account.optins?.sms
-                optinMail = account.optins?.mail
+                optinEmailPartner = account.optins?.emailPartner
+                optinSmsPartner = account.optins?.smsPartner
+                optinEmailItm = account.optins?.emailItm
+                optinSmsItm = account.optins?.smsItm
             }
         }
     }
 
-    fun updateAccount(): Completable {
-        val account = AccountRequestBuilder.createAccountRequest {
-
-            loyaltyCardNumber = form.loyaltyCardNumber
-            loyaltyStoreId = form.loyaltyStoreId
-            gender = form.gender
-            firstName = form.firstName
-            lastName = form.lastName
-            birthDate = form.birthDate
-            email = form.email
-            password = form.password
-            address = form.address
-            sublocality = form.sublocality
-            building = form.building
-            postCode = form.postCode
-            city = form.city
-            country = form.country
-
-            form.phone?.let {
-                if (it.isMobilePhone(form.country)) {
-                    cellPhone = it
-                } else {
-                    phone = it
-                }
-            }
-
-            optins {
-                mail = form.optinMail ?: false
-                sms = form.optinSms ?: false
-                email = form.optinEmail ?: false
-                shareDetails = form.optinShareDetails ?: false
-                groupement = form.optinGroupement ?: false
-            }
+    override fun sendRequest(account: AccountRequest): Completable {
+        return userProfile.getAuthProfile()?.accountId?.let { accountId ->
+            accountService.updateAccount(
+                accountId,
+                account.copy(email = null, password = null)
+            )
+        } ?: run {
+            Completable.error(Exception("Erreur interne"))
         }
-        return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 }

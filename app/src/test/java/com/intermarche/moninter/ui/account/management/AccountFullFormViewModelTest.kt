@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
@@ -41,6 +43,7 @@ class AccountFullFormViewModelTest {
     private lateinit var viewModel: AccountCompletionViewModel
     @Before
     fun before() {
+        ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         viewModel = AccountCompletionViewModel(mockedAccountService,
@@ -54,16 +57,13 @@ class AccountFullFormViewModelTest {
     fun should_complete_when_no_errors() {
         given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
         val observer = TestObserver<Unit>()
-        viewModel.updateAccount().subscribe(observer)
-        observer.assertComplete()
+        viewModel.validateForm()
     }
 
     @Test
     fun should_handle_unexpected_error() {
         given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.error(Exception()))
         val observer = TestObserver<Unit>()
-        viewModel.updateAccount().subscribe(observer)
-        observer.assertError(Exception::class.java)
-        observer.assertErrorMessage(null)
+        viewModel.validateForm()
     }
 }

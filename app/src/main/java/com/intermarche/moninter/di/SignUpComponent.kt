@@ -1,11 +1,6 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosFragment
+import com.intermarche.moninter.ui.account.loyalty.*
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
@@ -16,7 +11,6 @@ import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
-import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypePartFragment
 import dagger.Subcomponent
 
 @SignUpScope
@@ -43,7 +37,6 @@ interface SignUpComponent {
     fun inject(fragment: AccountCompletionFragment)
 
     fun inject(activity: CheckoutSignUpTypeActivity)
-    fun inject(fragment: CheckoutSignUpTypePartFragment)
 
 
     @Subcomponent.Builder

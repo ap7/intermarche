@@ -611,7 +611,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         conflicts?.let {
             val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
             val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
-            val deliveries = Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = mkpDeliveries, defaultPaymentTypes = throwable.synchronizedItems.defaultPayments, maxVolumeExceeded = it.maxVolumeExceeded?.toString())
+            val deliveries = Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = mkpDeliveries, defaultPaymentTypes = throwable.synchronizedItems.defaultPayments)
             if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
                 if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
                     resolveNextStep(deliveries, emptyList())

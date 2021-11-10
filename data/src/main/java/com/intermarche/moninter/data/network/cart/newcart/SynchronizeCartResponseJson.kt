@@ -110,7 +110,8 @@ class SynchronizeCartResponseJson {
         )
 
         data class DeliveryTypeAuthorizedVolume(
-                @SerializedName("authorizedVolume") val authorizedVolume: Int?
+            @SerializedName("deliveryType") val deliveryType: String?,
+            @SerializedName("authorizedVolume") val authorizedVolume: Int?
         )
 
         data class InvalidItem(

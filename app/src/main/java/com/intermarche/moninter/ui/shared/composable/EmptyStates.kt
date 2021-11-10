@@ -21,11 +21,43 @@ import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
+fun EmptyState(emptyStateModel: EmptyStateModel) {
+    val title = emptyStateModel.title?:
+        stringResource(emptyStateModel.titleRef?: R.string.error_unexpected)
+    val desc = emptyStateModel.desc?: emptyStateModel.descRef?.let { stringResource(it) }
+    val primaryActionLabel = emptyStateModel.primaryActionLabel?: emptyStateModel.primaryActionLabelRef?.let { stringResource(it)}
+    EmptyState(
+        title = title,
+        desc = desc,
+        imageRef = emptyStateModel.imageRef,
+        primaryActionLabel = primaryActionLabel,
+        onClickPrimaryAction = emptyStateModel.primaryAction
+    )
+}
+
+@Composable
 fun EmptyState(
     titleRef: Int = R.string.product_scan_not_found,
     descRef: Int? = null,
     imageRef: Int = R.drawable.img_no_product,
     primaryActionLabelRef: Int? = null,
+    onClickPrimaryAction: (() -> Unit)? = null
+) {
+    EmptyState(
+        title = stringResource(id = titleRef),
+        desc = descRef?.let { stringResource(it) },
+        imageRef = imageRef,
+        primaryActionLabel = primaryActionLabelRef?.let { stringResource(it) },
+        onClickPrimaryAction = onClickPrimaryAction
+    )
+}
+
+@Composable
+fun EmptyState(
+    title: String,
+    desc: String? = null,
+    imageRef: Int,
+    primaryActionLabel: String? = null,
     onClickPrimaryAction: (() -> Unit)? = null
 ) {
     Column(
@@ -41,27 +73,27 @@ fun EmptyState(
             contentDescription = ""
         )
         Text(
-            text = stringResource(id = titleRef),
+            text = title,
             style = MaterialTheme.typography.h4,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = DP_16)
         )
-        descRef?.let {
+        desc?.let {
             Text(
-                text = stringResource(id = it),
+                text = it,
                 style = MaterialTheme.typography.body1,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = DP_16)
             )
         }
-        primaryActionLabelRef?.let {
+        primaryActionLabel?.let {
             PrimaryButton(
-                label = stringResource(it),
+                label = it,
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
-                        .fillMaxWidth()
-                        .height(70.dp)
-                        .padding(top = 24.dp, start = 64.dp, end = 64.dp))
+                    .fillMaxWidth()
+                    .height(70.dp)
+                    .padding(top = 24.dp))
         }
     }
 }
@@ -88,8 +120,8 @@ fun ErrorState(
 fun HorizontalLoadingBar() {
     Row(
         modifier = Modifier
-                .fillMaxWidth()
-                .height(DP_2)
+            .fillMaxWidth()
+            .height(DP_2)
     ) {
         LinearProgressIndicator(
             color = colorResource(id = R.color.accent),
@@ -110,6 +142,17 @@ fun Loader(modifier: Modifier = Modifier) {
     }
 }
 
+
+data class EmptyStateModel(
+    val titleRef: Int? = null,
+    val title: String? = null,
+    val descRef: Int? = null,
+    val desc: String? = null,
+    val imageRef: Int = R.drawable.img_no_product,
+    val primaryActionLabelRef: Int? = null,
+    val primaryActionLabel: String? = null,
+    val primaryAction: (() -> Unit)? = null
+)
 
 @Preview
 @Composable

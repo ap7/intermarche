@@ -59,14 +59,14 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         detailPaniers = null,
         lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() }
                 ?: emptyList(),
-        carts = carts?.map { it.toDomain() },
+        carts = carts?.map { it.toDomain(metaData) },
         defaultPayments = defaultPayments?.map {
             it.paymentType.toPaymentType()
         },
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
 )
 
-private fun CartJson.toDomain(): Cart = Cart(
+private fun CartJson.toDomain(metadata: ShoppingCartJsonV2.MetaDataJson?): Cart = Cart(
         cartId = cartId,
         lotProductsList = lotProductsList?.map { it.toDomain() } ?: emptyList(),
         animations = animations?.map { it.toDomain() },
@@ -78,12 +78,12 @@ private fun CartJson.toDomain(): Cart = Cart(
         numberItems = numberItems,
         seller = seller.toDomain(cartType == PDV, cartAmount = amount),
         conflict = metaData?.toCheckoutConflicts(),
-        delivery = delivery?.toDomain()
+        delivery = delivery?.toDomain(metadata)
 )
 
-private fun DeliveryJson.toDomain() = Delivery(
+private fun DeliveryJson.toDomain(metadata: ShoppingCartJsonV2.MetaDataJson?) = Delivery(
         catalog = catalog,
-        timeSlots = timeSlots?.toCheckoutMethods(),
+        timeSlots = timeSlots?.toCheckoutMethods(metadata),
         packages = packages?.map { it.toDomain() })
 
 private fun PackageJson.toDomain() = Package(leadTimeToShip = leadTimeToShip,

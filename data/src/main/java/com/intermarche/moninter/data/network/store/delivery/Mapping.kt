@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.cart.toCheckoutConflicts
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.order.toAccessMode
@@ -24,23 +25,25 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
+fun StoreDeliveryJson.toCheckoutMethods(metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson? = null): DeliveryMethods {
     return DeliveryMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,
             deliveryMethods = mutableMapOf<AccessMode, DeliveryMethod>().apply {
-                shipping?.let { put(SHIPPING, it.toDeliveryMethod(SHIPPING)) }
-                drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE)) }
-                drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
-                pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
+                shipping?.let { put(SHIPPING, it.toDeliveryMethod(SHIPPING, metadata)) }
+                drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE, metadata)) }
+                drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24, metadata)) }
+                pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
             }.toMap(),
             shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
             conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
-
     )
 }
 
-internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode): DeliveryMethod {
+internal fun DeliveryMethodJson.toDeliveryMethod(
+    accessMode: AccessMode,
+    metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?
+    ): DeliveryMethod {
     val locationExtraCostAmount = locationExtraCostAmount ?: 0.0
     val hasPositiveLocationExtraCost = hasLocationExtraCost ?: false && locationExtraCostAmount > 0.0
 
@@ -77,7 +80,10 @@ internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode): Delive
             paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
             hasMobileParking = hasMobileParking ?: false,
             isMovingForThePlanet = isMovingForThePlanet ?: false,
-            serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) }
+            serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) },
+            errorMaxVolumeExceeded = metadata?.invalid?.volumeConflict?.firstOrNull()?.
+                deliveryTypeAuthorizedVolume?.find { it.deliveryType == deliveryType }?.
+                authorizedVolume
     )
 }
 
@@ -140,6 +146,7 @@ internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     return NextTimeSlot(timeSlot = timeSlots.toTimeSlot(date),
                         accessMode = deliveryType.toAccessMode())
 }
+
 
 internal fun String?.toServiceStatus(): DeliveryMethod.ServiceStatus = when (this) {
     "ACTIF" -> DeliveryMethod.ServiceStatus.ACTIVE

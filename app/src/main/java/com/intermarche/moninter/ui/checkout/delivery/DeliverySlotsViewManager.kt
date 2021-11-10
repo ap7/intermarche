@@ -1,17 +1,17 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
-import androidx.recyclerview.widget.RecyclerView
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
 open class DeliverySlotsViewManager(private val view: View,
                                     private val timeSlotView: TimeSlotsView,
-                                    protected val emptyView: EmptyDeliveryView) {
+                                    protected val emptyView: View) {
 
     var cumbersomeViewManager: CumbersomeViewManager? = null
 
@@ -24,7 +24,7 @@ open class DeliverySlotsViewManager(private val view: View,
 
     fun showCumbersomeView() {
         slotPickerList.go()
-        emptyView.hide()
+        emptyView.go()
         cumbersomeViewManager?.show()
     }
 

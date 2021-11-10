@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -67,9 +66,7 @@ class GetDeliveriesUseCase(
     @Parcelize
     data class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
                           val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
-                          val defaultPaymentTypes: List<Type>? = null,
-                          val maxVolumeExceeded : String? = null
-    ) : Parcelable
+                          val defaultPaymentTypes: List<Type>? = null) : Parcelable
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
     class NoDeliveryOptionsException : BusinessException()

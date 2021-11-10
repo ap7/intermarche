@@ -138,7 +138,7 @@ class MappingTest {
                                       hasMobileParking = false,
                                       isMovingForThePlanet = false)
         // Then
-        Truth.assertThat(json.toDeliveryMethod(Store.AccessMode.DRIVE24)).isEqualTo(expected)
+        Truth.assertThat(json.toDeliveryMethod(Store.AccessMode.DRIVE24, null)).isEqualTo(expected)
     }
 
     @Test

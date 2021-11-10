@@ -190,6 +190,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                 )
                 ClosedRayonDialogAlert.newInstance().show(supportFragmentManager, "alert")
             }
+            is DeliveryMethodsRedirections.BackToCart -> onBackPressed()
         }
     }
 }

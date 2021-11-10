@@ -2,12 +2,11 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
-import android.os.Parcelable
 import androidx.lifecycle.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
@@ -26,15 +25,19 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.*
+import com.intermarche.moninter.ui.checkout.isAboveMinimumOrder
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
+import com.intermarche.moninter.ui.shared.composable.EmptyStateModel
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.*
 
 /**
  * This viewModel follow the lifecycle of the activity, and stay alive after a retryStepOne
@@ -219,6 +222,37 @@ class DeliveryMethodsMainViewModel(
         })
     }
 
+    fun getInvalidState(accessMode: Store.AccessMode): EmptyStateModel? {
+        val imageRef = when (accessMode) {
+            Store.AccessMode.DRIVE -> R.drawable.img_drive
+            Store.AccessMode.DRIVE24 -> R.drawable.img_drive24
+            Store.AccessMode.PICKUP -> R.drawable.img_pickup
+            Store.AccessMode.SHIPPING -> R.drawable.img_shipping
+        }
+
+        chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
+            if (!deliveryMethod.isAboveMinimumOrder(getCartPrice())) {
+                return EmptyStateModel(
+                    title = getStringI18N(R.string.delivery_empty_state_title,
+                        PriceFormatter.format(price = deliveryMethod.minAmount)),
+                    imageRef = imageRef,
+                    descRef = R.string.delivery_empty_state_msg
+                )
+            } else if (deliveryMethod.errorMaxVolumeExceeded != null) {
+                return EmptyStateModel(
+                    titleRef = R.string.information,
+                    desc = getStringI18N(R.string.payment_max_volume_error_empty_state,
+                        "${deliveryMethod.errorMaxVolumeExceeded} L"),
+                    imageRef = imageRef,
+                    primaryActionLabelRef = R.string.payment_max_volume_cta,
+                    primaryAction = { actionNavigate.pushEvent(BackToCart) }
+                    )
+            }
+        }
+        return null
+    }
+
+
     fun getOwnBagsItemViewModel(accessMode: Store.AccessMode): OwnBagsItemViewModel {
         return OwnBagsItemViewModel(accessMode, ownBagsUseCase)
     }
@@ -272,6 +306,7 @@ sealed class DeliveryMethodsRedirections {
     object RecapAddress : DeliveryMethodsRedirections()
     object PopupBag: DeliveryMethodsRedirections()
     object ClosedShelf: DeliveryMethodsRedirections()
+    object BackToCart: DeliveryMethodsRedirections()
 }
 
 

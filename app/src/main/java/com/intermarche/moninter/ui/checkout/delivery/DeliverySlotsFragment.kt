@@ -4,25 +4,21 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.CheckoutFlowFragment
-import com.intermarche.moninter.ui.checkout.isAvailable
 import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.shared.composable.EmptyState
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
-import io.reactivex.Single
-import timber.log.Timber
-import javax.inject.Inject
 
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
@@ -68,9 +64,9 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         requiredArguments {
             deliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
-            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.getCartPrice()
-                                                                                      ?: 0.0)
-            isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
+            val invalidState = activityViewModel.getInvalidState(deliveryMethod.accessMode)
+
+            isInEmptyState = invalidState != null
             viewManager = DeliverySlotsViewManager(
                 view = view,
                 timeSlotView = TimeSlotsView(
@@ -85,10 +81,17 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     price = activityViewModel.getCartPrice(),
                     bagsItemViewModel = activityViewModel.getOwnBagsItemViewModel(deliveryMethod.accessMode),
                     tagManager = tagManager),
-                emptyView = EmptyDeliveryView(
-                    view.findViewById(R.id.delivery_empty_view),
-                    deliveryMethod.toImage(),
-                    deliveryMethodAvailabilityStatus))
+
+                emptyView = view.findViewById<ComposeView>(R.id.delivery_empty_view).apply {
+                    invalidState?.let {
+                        setContent {
+                            MonInterTheme {
+                                EmptyState(emptyStateModel = it)
+                            }
+                        }
+                    }
+                })
+
             if (isInEmptyState) {
                 viewManager?.showEmptyView()
                 deliveryMethod.let {
@@ -120,11 +123,4 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         requireActivity().injector.checkoutComponent().inject(this)
     }
 
-}
-
-private fun DeliveryMethod.toImage() = when (accessMode) {
-    Store.AccessMode.DRIVE -> R.drawable.img_drive
-    Store.AccessMode.DRIVE24 -> R.drawable.img_drive24
-    Store.AccessMode.PICKUP -> R.drawable.img_pickup
-    Store.AccessMode.SHIPPING -> R.drawable.img_shipping
 }

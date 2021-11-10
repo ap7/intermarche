@@ -46,7 +46,10 @@ data class DeliveryMethod(
         val paymentsList: List<PaymentOption>,
         val hasMobileParking: Boolean,
         val isMovingForThePlanet: Boolean,
-        val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null) : Parcelable {
+        val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
+        // "60L" : when cart volume exceed, then this fiekd contains the maxVolume authorized.
+        val errorMaxVolumeExceeded: Int? = null) : Parcelable {
+
 
     enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }
 

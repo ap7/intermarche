@@ -150,17 +150,7 @@ class CheckoutShippingAddressViewModel(
         if (isLoading.get()){
             return
         }
-        if (!chooseDeliveryUseCase.getMaxVolumeExceeded().isNullOrBlank()) {
-            emptyState.set(EmptyStateViewModel(titleRes = R.string.information,
-                                               isScrollable = true,
-                                               infoRes = R.string.payment_max_volume_error_empty_state,
-                                               infoArgs = arrayOf("${chooseDeliveryUseCase.getMaxVolumeExceeded()} L"),
-            actions = listOf(ActionViewModel(
-                    actionRes = R.string.payment_max_volume_cta,
-                    onClick = { goToCartObserver.postValue(Unit) }
-            ))))
-            return
-        }
+
         emptyState.set(null)
         isLoading.set(true)
         compositeDisposable += checkoutAddressesUseCase.getCandidatesShippingAddresses()

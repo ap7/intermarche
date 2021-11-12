@@ -1,0 +1,15 @@
+<resources>
+	<string name="title_activity_debug_tools" translatable="false">IntermarDebugTools</string>
+
+	<!-- Preference Titles -->
+	<string name="debug_tools_header" translatable="false">DebugTools</string>
+
+	<!-- Sync Preferences -->
+	<string name="flipper_title" translatable="false"> enable Flipper </string>
+	<string name="leakcanary_title" translatable="false"> enable LeakCanary </string>
+	<string name="strict_mode_title" translatable="false"> enable Strict mode </string>
+
+	<string name="leak_canary_display_activity_label" translatable="false">IntermarLeaks</string>
+	<string name="restart_application" translatable="false">RestartApplication</string>
+
+</resources>

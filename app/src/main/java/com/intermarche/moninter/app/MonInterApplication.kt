@@ -44,7 +44,6 @@ import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
@@ -136,7 +135,6 @@ class MonInterApplication : BuildTypeApplication() {
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
-        ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
         FeatureFlippingLocal.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
 

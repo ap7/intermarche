@@ -56,6 +56,7 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionn
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.debugger.DebugNetworkProviderFactory
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -136,11 +137,15 @@ class NetworkModule {
                     chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}").build())
                 }
                 .cache(cache)
-
         if (FeatureFlippingConfig.isDatadomeEnabled()) {
             builder.addInterceptor(dataDomeInterceptor)
             if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
                 builder.addNetworkInterceptor(this@NetworkModule::addDatadomeHeader)
+            }
+        }
+        if (BuildConfig.DEBUG) {
+            DebugNetworkProviderFactory().create().getDebugInterceptorOrNull()?.let {
+                builder.addNetworkInterceptor(it)
             }
         }
 

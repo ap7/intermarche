@@ -325,6 +325,7 @@ dependencies {
     implementation project(':feature-flipping')
     implementation project(':i-annotation')
     implementation(project(':flutter'))
+    implementation(project(':tools:debugger'))
     implementation "com.google.firebase:firebase-iid:$firebase_iid_version"
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')

@@ -5,6 +5,8 @@ import com.intermarche.moninter.di.AppComponent
 import com.intermarche.moninter.di.AppModule
 import com.intermarche.moninter.di.DaggerAppComponent
 import com.intermarche.moninter.di.NetworkModule
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.android.schedulers.AndroidSchedulers
 
 open class BaseApplication : Application() {
 
@@ -14,6 +16,7 @@ open class BaseApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         initializeComponent()
     }
 

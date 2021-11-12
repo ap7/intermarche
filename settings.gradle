@@ -9,3 +9,4 @@ include ':feature-flipping'
 include ':app', ':domain', ':data', ':commons', ':commons-test'
 
 include ':flutter'
+include ':tools:debugger'

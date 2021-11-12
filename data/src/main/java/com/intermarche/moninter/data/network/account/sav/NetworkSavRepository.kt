@@ -9,9 +9,9 @@ import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.domain.sav.SendMessageRequest
 import io.reactivex.Completable
 import io.reactivex.Single
-import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
-import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.InputStream
 
 class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>, val contactFormCache: Cache<Array<ContactFormTheme>>) : SavRepository {
@@ -55,13 +55,11 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
     override fun uploadContactForm(contactFormRequest: SavContactFormRequest, inputStream: InputStream?, filename: String?): Completable {
         var fileToSend: MultipartBody.Part? = null
         inputStream?.let {
-            val requestFile = RequestBody.create(MediaType.parse("multipart/form-data"), inputStream.readBytes())
+            val requestFile = inputStream.readBytes().toRequestBody("multipart/form-data".toMediaTypeOrNull())
             fileToSend = MultipartBody.Part.createFormData("file", filename, requestFile)
         }
         return savApi.uploadContactForm(
-                demand = RequestBody.create(
-                        MediaType.parse("application/json"),
-                        Gson().toJson(contactFormRequest.toJson())),
+                demand = Gson().toJson(contactFormRequest.toJson()).toRequestBody("application/json".toMediaTypeOrNull()),
                 file = fileToSend)
     }
 }

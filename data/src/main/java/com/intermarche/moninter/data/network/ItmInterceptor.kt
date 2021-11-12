@@ -6,11 +6,11 @@ import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
-import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
-import okhttp3.ResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
 import timber.log.Timber
 
 
@@ -53,7 +53,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        if (!tokenProvider.isUserConnected() || baseRequest.url().toString().contains("weborama")) {
+        if (!tokenProvider.isUserConnected() || baseRequest.url.toString().contains("weborama")) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
@@ -63,11 +63,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             firstToken = blockRefresh(false)
             if (firstToken == null) {
 
-                reporter.reportException(ITMConnectAccessTokenIsNull("rcId:${onlinePreferences.getAuthProfile()?.accountId} api:${chain.request().url()}"))
+                reporter.reportException(ITMConnectAccessTokenIsNull("rcId:${onlinePreferences.getAuthProfile()?.accountId} api:${chain.request().url}"))
                 Timber.e("Fake Response")
                 return Response.Builder()
                         .addHeader("content-type", "text")
-                        .body(ResponseBody.create(MediaType.parse("text"), "test"))
+                        .body("test".toResponseBody("text".toMediaTypeOrNull()))
                         .message("")
                         .code(500)
                         .protocol(Protocol.HTTP_1_0)
@@ -80,7 +80,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         // Invoke the chain with this token
         val firstResponse = chain.proceed(ongoingRequest)
-        if (firstResponse.code() !in CODES_NEEDING_REAUTH || shouldReturnResponse) {
+        if (firstResponse.code !in CODES_NEEDING_REAUTH || shouldReturnResponse) {
             shouldReturnResponse = false
             return firstResponse
         }

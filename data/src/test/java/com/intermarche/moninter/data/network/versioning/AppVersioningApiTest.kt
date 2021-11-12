@@ -1,11 +1,9 @@
 package com.intermarche.moninter.data.network.versioning
 
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.TestResourceMockResponseParse.createDefaultMockResponse
 import com.intermarche.moninter.data.utils.MockServer
 import io.reactivex.observers.TestObserver
-import okhttp3.mockwebserver.MockResponse
-import okhttp3.mockwebserver.RecordedRequest
-import okio.Buffer
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -33,7 +31,13 @@ class AppVersioningApiTest {
     @Test
     fun should_parse_synchronize_response() {
         // Given
-        mockServer.setDispatcher { request -> dispatchSynchronize(request, "versioning.json") }
+        mockServer.setDispatcher { request ->
+            createDefaultMockResponse(
+                request = request,
+                fileName = "versioning.json",
+                pathMatcher = "/mobileversions/"
+            )
+        }
         val observer = TestObserver<VersionResponseJson>()
         // When
         api.getInfos("version").subscribe(observer)
@@ -41,14 +45,5 @@ class AppVersioningApiTest {
         observer.assertValueCount(1)
         observer.assertValue { response -> response.application == data.json.optionalUpdate }
         observer.assertComplete()
-    }
-
-    private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
-        request.path.contains("/mobileversions/") -> {
-            AppVersioningApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
-                MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
-            }
-        }
-        else -> MockResponse().setResponseCode(404)
     }
 }

@@ -1,15 +1,12 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.TestResourceMockResponseParse.createDefaultMockResponse
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
-
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
-import okhttp3.mockwebserver.MockResponse
-import okhttp3.mockwebserver.RecordedRequest
-import okio.Buffer
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -39,24 +36,20 @@ class CheckoutApiTest {
     @Test
     fun should_parse_checkout_response() {
         // Given
-        mockServer.setDispatcher { request -> dispatchCheckout(request, "checkout_methods_response.json") }
+        mockServer.setDispatcher { request ->
+            createDefaultMockResponse(
+                request = request,
+                fileName = "checkout_methods_response.json",
+                pathMatcher = "/tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux"
+            )
+        }
         val observer = TestObserver<StoreDeliveryJson>()
         // When
         api.getDeliveryMethods(mock())
-                .subscribe(observer)
+            .subscribe(observer)
         // Then
         observer.assertValueCount(1)
         observer.assertValue { response -> response == data.json.responseCheckout }
         observer.assertComplete()
-    }
-
-
-    private fun dispatchCheckout(request: RecordedRequest, fileName: String) = when {
-        request.path.startsWith("/tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux") -> {
-            CheckoutApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
-                MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
-            }
-        }
-        else -> MockResponse().setResponseCode(404)
     }
 }

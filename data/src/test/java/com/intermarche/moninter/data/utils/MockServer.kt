@@ -11,7 +11,7 @@ class MockServer : ExternalResource() {
     private fun buildMockServer(): MockWebServer {
         System.setProperty("javax.net.ssl.trustStore", "NONE")
         return MockWebServer().apply {
-            setDispatcher(DefaultTestDispatcher())
+            dispatcher = DefaultTestDispatcher()
         }
     }
 
@@ -40,9 +40,9 @@ class MockServer : ExternalResource() {
     }
 
     fun setDispatcher(f: (RecordedRequest) -> MockResponse) {
-        server.setDispatcher(object : Dispatcher() {
+        server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = f(request)
-        })
+        }
     }
 
     fun takeRequest(): RecordedRequest {
@@ -50,9 +50,8 @@ class MockServer : ExternalResource() {
     }
 
     class DefaultTestDispatcher : Dispatcher() {
-        override fun dispatch(request: RecordedRequest?): MockResponse {
+        override fun dispatch(request: RecordedRequest): MockResponse {
             return MockResponse().setResponseCode(200)
         }
-
     }
 }

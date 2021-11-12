@@ -6,6 +6,8 @@
 
     <data>
 
+		<import type="com.intermarche.moninter.R" />
+
         <variable name="model"
             type="com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel" />
 
@@ -21,7 +23,7 @@
         android:paddingEnd="@dimen/value_8dp"
         android:paddingStart="@dimen/zero"
  		android:alpha='@{alpha ?? 1.0f}'
-		android:background="@color/white"
+		app:backgroundResource="@{dragVisible != true ? R.color.white : 0}"
         android:onClick="@{model::onProductClicked}"
         visible='@{visible ?? true}'
         android:orientation="vertical">

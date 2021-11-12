@@ -35,7 +35,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.*
 import javax.inject.Inject
 
-class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.OnShowListener {
+class ProductQuickViewFragment : BottomSheetDialogFragment() {
     lateinit var binding: ProductQuickViewLayoutBinding
 
     @Inject
@@ -173,6 +173,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.On
                     }
                 })
             }
+            viewModel.checkFeedbackAvailability()
         }
         return binding.root
     }
@@ -230,10 +231,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.On
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         // Since the BottomSheet intercepts all the back pressed signals, we need to override the Dialog creation here
         return object : BottomSheetDialog(requireContext(), theme) {
-            override fun onCreate(savedInstanceState: Bundle?) {
-                super.onCreate(savedInstanceState)
-                setOnShowListener(this@ProductQuickViewFragment)
-            }
             override fun onBackPressed() {
                 if (behavior.state == STATE_EXPANDED) {
                     collapseBottomSheet()
@@ -258,12 +255,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment(), DialogInterface.On
 
     fun collapseBottomSheet() {
         behavior?.state = STATE_COLLAPSED
-    }
-
-    override fun onShow(dialog: DialogInterface?) {
-        // We wait for the BottomSheet to be fully displayed before triggering any kind of dialogs
-        // Every dialog created before this point will be hidden behind the BottomSheet dim shadow and won't be clickable
-        viewModel.checkFeedbackAvailability()
     }
 
 }

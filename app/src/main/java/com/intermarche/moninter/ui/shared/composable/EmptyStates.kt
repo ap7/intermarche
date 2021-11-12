@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -21,43 +22,42 @@ import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
-fun EmptyState(emptyStateModel: EmptyStateModel) {
-    val title = emptyStateModel.title?:
-        stringResource(emptyStateModel.titleRef?: R.string.error_unexpected)
-    val desc = emptyStateModel.desc?: emptyStateModel.descRef?.let { stringResource(it) }
-    val primaryActionLabel = emptyStateModel.primaryActionLabel?: emptyStateModel.primaryActionLabelRef?.let { stringResource(it)}
+fun EmptyState(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
+    val title = when {
+        emptyStateModel.errorThrowable != null -> AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
+        emptyStateModel.titleAnnotated != null -> emptyStateModel.titleAnnotated
+        emptyStateModel.title != null -> AnnotatedString(emptyStateModel.title)
+        emptyStateModel.titleRef != null -> AnnotatedString(stringResource(emptyStateModel.titleRef))
+        else -> AnnotatedString(stringResource(R.string.error_unexpected))
+    }
+    val desc = when {
+        emptyStateModel.descAnnotated != null -> emptyStateModel.descAnnotated
+        emptyStateModel.desc != null -> AnnotatedString(emptyStateModel.desc)
+        emptyStateModel.descRef != null -> AnnotatedString(stringResource(emptyStateModel.descRef))
+        else -> null
+    }
+    val primaryActionLabel = when {
+        emptyStateModel.primaryActionLabelAnnotated != null -> emptyStateModel.primaryActionLabelAnnotated
+        emptyStateModel.primaryActionLabel != null -> AnnotatedString(emptyStateModel.primaryActionLabel)
+        emptyStateModel.primaryActionLabelRef != null -> AnnotatedString(stringResource(emptyStateModel.primaryActionLabelRef))
+        else -> null
+    }
+
     EmptyState(
-        title = title,
-        desc = desc,
+        titleAnnotated = title,
+        descAnnotated = desc,
         imageRef = emptyStateModel.imageRef,
-        primaryActionLabel = primaryActionLabel,
+        primaryActionLabelAnnotated = primaryActionLabel,
         onClickPrimaryAction = emptyStateModel.primaryAction
     )
 }
 
 @Composable
 fun EmptyState(
-    titleRef: Int = R.string.product_scan_not_found,
-    descRef: Int? = null,
+    titleAnnotated: AnnotatedString,
+    descAnnotated: AnnotatedString? = null,
     imageRef: Int = R.drawable.img_no_product,
-    primaryActionLabelRef: Int? = null,
-    onClickPrimaryAction: (() -> Unit)? = null
-) {
-    EmptyState(
-        title = stringResource(id = titleRef),
-        desc = descRef?.let { stringResource(it) },
-        imageRef = imageRef,
-        primaryActionLabel = primaryActionLabelRef?.let { stringResource(it) },
-        onClickPrimaryAction = onClickPrimaryAction
-    )
-}
-
-@Composable
-fun EmptyState(
-    title: String,
-    desc: String? = null,
-    imageRef: Int,
-    primaryActionLabel: String? = null,
+    primaryActionLabelAnnotated: AnnotatedString? = null,
     onClickPrimaryAction: (() -> Unit)? = null
 ) {
     Column(
@@ -73,12 +73,12 @@ fun EmptyState(
             contentDescription = ""
         )
         Text(
-            text = title,
+            text = titleAnnotated,
             style = MaterialTheme.typography.h4,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = DP_16)
         )
-        desc?.let {
+        descAnnotated?.let {
             Text(
                 text = it,
                 style = MaterialTheme.typography.body1,
@@ -86,7 +86,7 @@ fun EmptyState(
                 modifier = Modifier.padding(top = DP_16)
             )
         }
-        primaryActionLabel?.let {
+        primaryActionLabelAnnotated?.let {
             PrimaryButton(
                 label = it,
                 onClick = onClickPrimaryAction,
@@ -108,11 +108,14 @@ fun ErrorState(
     throwable: Throwable? = null,
 ) {
     EmptyState(
-            throwable?.toCommonErrorStringRes() ?: titleRef,
-            descRef,
-            imageRef,
-            primaryActionLabelRef,
-            onClickPrimaryAction
+        EmptyStateModel(
+            titleRef = titleRef,
+            descRef = descRef,
+            primaryActionLabelRef = primaryActionLabelRef,
+            imageRef = imageRef,
+            primaryAction = onClickPrimaryAction,
+            errorThrowable = throwable
+        )
     )
 }
 
@@ -146,12 +149,16 @@ fun Loader(modifier: Modifier = Modifier) {
 data class EmptyStateModel(
     val titleRef: Int? = null,
     val title: String? = null,
+    val titleAnnotated: AnnotatedString? = null,
     val descRef: Int? = null,
     val desc: String? = null,
+    val descAnnotated: AnnotatedString? = null,
     val imageRef: Int = R.drawable.img_no_product,
     val primaryActionLabelRef: Int? = null,
     val primaryActionLabel: String? = null,
-    val primaryAction: (() -> Unit)? = null
+    val primaryActionLabelAnnotated: AnnotatedString? = null,
+    val primaryAction: (() -> Unit)? = null,
+    val errorThrowable: Throwable? = null
 )
 
 @Preview

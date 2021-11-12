@@ -14,6 +14,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -52,11 +53,11 @@ fun MonInterTheme(content: @Composable () -> Unit) {
 
 @Composable
 fun PrimaryButton(
-    label: String,
+    label: AnnotatedString,
     onClick: (() -> Unit)?,
     enabled:Boolean = true,
     modifier: Modifier = Modifier,
-    contentDesc : String = label) {
+    contentDesc : String = label.toString()) {
     Button(
         onClick = onClick?: {},
         modifier = modifier,
@@ -65,6 +66,19 @@ fun PrimaryButton(
         Text(label,
              modifier = Modifier.semantics { contentDescription = contentDesc })
     }
+}
+@Composable
+fun PrimaryButton(
+    label: String,
+    onClick: (() -> Unit)?,
+    enabled:Boolean = true,
+    modifier: Modifier = Modifier,
+    contentDesc : String = label) {
+    PrimaryButton(label = AnnotatedString(label),
+            onClick = onClick,
+            enabled = enabled,
+    modifier = modifier,
+    contentDesc = contentDesc)
 }
 
 @Composable

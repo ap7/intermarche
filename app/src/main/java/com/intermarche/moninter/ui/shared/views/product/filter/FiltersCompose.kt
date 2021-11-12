@@ -43,9 +43,9 @@ fun FiltersView(
             ) {
                 Row(
                     modifier = Modifier
-                            .height(72.dp)
-                            .fillMaxWidth()
-                            .padding(16.dp)
+                        .height(72.dp)
+                        .fillMaxWidth()
+                        .padding(16.dp)
                 ) {
                     SecondaryButton(
                         label = stringResource(R.string.productsfilters_footer_clear),
@@ -61,8 +61,8 @@ fun FiltersView(
                         onClick = { actions(FiltersViewModel.Action.ShowProducts) },
                         enabled = state is FiltersViewModel.State.Ready,
                         modifier = Modifier
-                                .padding(start = 16.dp)
-                                .weight(1f),
+                            .padding(start = 16.dp)
+                            .weight(1f),
                         contentDesc = stringResource(id = string.product_Filter_show_results_button_content_desc)
                     )
                 }
@@ -70,8 +70,8 @@ fun FiltersView(
             }) { paddingValues ->
                 Box(
                     modifier = Modifier
-                            .fillMaxSize()
-                            .padding(paddingValues)
+                        .fillMaxSize()
+                        .padding(paddingValues)
                 ) {
                     LazyColumn {
                         items(state.filters) { filterGroup ->
@@ -82,11 +82,13 @@ fun FiltersView(
                     when(state) {
                         is FiltersViewModel.State.Init, is  FiltersViewModel.State.Loading -> Loader()
                         is FiltersViewModel.State.Error -> EmptyState(
-                            imageRef = R.drawable.img_warning_connect,
-                            titleRef = R.string.error_no_network_title,
-                            primaryActionLabelRef = R.string.retry,
-                            onClickPrimaryAction = { actions(FiltersViewModel.Action.Retry)}
+                            EmptyStateModel(
+                                imageRef = R.drawable.img_warning_connect,
+                                titleRef = R.string.error_no_network_title,
+                                primaryActionLabelRef = R.string.retry,
+                                primaryAction = { actions(FiltersViewModel.Action.Retry) }
                             )
+                        )
                         else -> {}
                     }
                 }

@@ -781,6 +781,9 @@
     <string name="scan_bar_title">Scannez un code-barres</string>
     <string name="scan_history_title">Mon historique de scan</string>
     <string name="scan_history_message">Voir les produits scannés</string>
+    <string name="scan_history_empty_title">Votre historique de scan ne contient actuellement aucun produit.</string>
+    <string name="scan_history_empty_message">Pour savoir ce que vous consommez et vous aider à mieux choisir, scannez tous les produits qui vous intéressent. Et ajoutez-les en un clin d’œil à vos listes ou à votre panier.</string>
+    <string name="scan_history_empty_message_bold">scannez tous les produits qui vous intéressent.</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>

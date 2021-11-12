@@ -16,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -79,7 +82,16 @@ fun ScanHistoryList(
                 }
             }
         } else {
-            EmptyState()
+            EmptyState(
+                    AnnotatedString(stringResource(id = R.string.scan_history_empty_title)),
+                    buildAnnotatedString {
+                        val wording = stringResource(id = R.string.scan_history_empty_message)
+                        val boldWording = stringResource(id = R.string.scan_history_empty_message_bold)
+                        append(wording)
+                        addStyle(
+                                SpanStyle(fontFamily = boldOpen), start = wording.indexOf(boldWording), end = wording.indexOf(boldWording) + boldWording.length
+                        )
+                    })
         }
     }
     }

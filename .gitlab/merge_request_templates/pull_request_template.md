@@ -5,10 +5,10 @@
 - [ ] :bug: Fixing a bug.
 - [ ] :ambulance: Critical hotfix.
 - [ ] :sparkles: Introducing new features.
-- [ ] :🏗 Refacto 
-- []  :Making architectural changes.
+- [ ] :building_construction: Refacto
+- [ ] :construction: Making architectural changes.
 -----
-- [X] :white_check_mark: Updating tests.
+- [ ] :white_check_mark: Updating tests.
 - [ ] :construction: Work in progress.
 -----
 - [ ] :chart_with_upwards_trend: Tracking
@@ -52,3 +52,11 @@ Probably none
 ```
 
 -->
+
+
+-----
+## :control_knobs: Code review check list
+
+- [ ] :sparkles: Functional test.
+- [ ] :robot: Unit test`./gradlew test`.
+- [ ] :pill:  detekt pass `./gradlew detekt`.

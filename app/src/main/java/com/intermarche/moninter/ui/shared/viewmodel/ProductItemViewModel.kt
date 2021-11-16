@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
+import timber.log.Timber
 import com.intermarche.moninter.utils.formatCDNImageUrl
 
 open class ProductItemViewModel(

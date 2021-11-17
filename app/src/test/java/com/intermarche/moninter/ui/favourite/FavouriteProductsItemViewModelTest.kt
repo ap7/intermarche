@@ -1,11 +1,13 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.content.SharedPreferences
 import android.os.Build
 import android.view.ViewGroup
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -34,10 +36,13 @@ class FavouriteProductsItemViewModelTest {
                                                                          resources = AndroidResources(RuntimeEnvironment.application))
     private lateinit var viewModel: ProductItemViewModel
     private lateinit var resources: AndroidResources
+    @Mock
+    private lateinit var mockPrefrences  : SharedPreferences
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
+        FeatureFlippingLocal.init(mockPrefrences)
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductItemViewModel(cellModel = productCellModel,
                 listener = listener,
@@ -233,7 +238,6 @@ class FavouriteProductsItemViewModelTest {
         assertThat(viewModel.urlPicto3).isEqualTo("")
         assertThat(viewModel.hasPictogramsShown).isEqualTo(true)
     }
-
 
     @Test
     fun should_fill_url_if_has_2picto_quantity() {

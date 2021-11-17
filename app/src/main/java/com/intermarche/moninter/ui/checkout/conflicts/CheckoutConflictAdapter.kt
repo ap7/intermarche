@@ -10,11 +10,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.formatQuantity
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
 import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
 import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
@@ -24,11 +21,10 @@ import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.setonClickDebounced
 import com.intermarche.moninter.utils.show
-import java.util.Locale
 
 
 class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var callbacks: CheckOutConflictCallbacks)
@@ -209,12 +205,15 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
 
         replaceView?.apply {
             show()
-            setOnClickListener { callbacks.onReplaceClick(item.cartItem) }
+            setonClickDebounced {
+                callbacks.onReplaceClick(item.cartItem)
+            }
         }
     }
-
-
 }
+
+
+
 
 
 class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGroup) :

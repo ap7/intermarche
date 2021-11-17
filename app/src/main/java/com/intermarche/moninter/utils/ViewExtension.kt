@@ -6,19 +6,20 @@ import android.content.res.TypedArray
 import android.graphics.Point
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
+import android.os.SystemClock
 import android.text.Editable
 import android.text.InputFilter
 import android.util.Pair
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
+import android.view.View.OnClickListener
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams
 import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
-import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.RadioButton
@@ -30,6 +31,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.Group
+import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -43,6 +45,8 @@ import java.lang.IllegalArgumentException
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
 inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = unsafeLazy { findViewById<View>(viewId) as T }
+
+const val DEBOUNCE_CLICK = 1000
 
 // View
 fun View.hideKeyboard() {
@@ -412,4 +416,36 @@ fun EditText.setMaxLength(maxLength: Int) {
 fun EditText.setImeOption(option: Int) {
     this.imeOptions = option
     this.context.inputMethodManager.restartInput(this) // refresh action
+}
+
+
+fun View.setonClickDebounced(action: () -> Unit) {
+    this.setOnClickListener(object : OnClickListenerTimeStamped() {
+        override fun onClick(view: View?) {
+            if (checkTimeStamp()) {
+                lastClickTimeStamp = SystemClock.elapsedRealtime()
+                action.invoke()
+            }
+        }
+
+    })
+}
+
+
+abstract class OnClickListenerTimeStamped : OnClickListener {
+    protected var lastClickTimeStamp: Long? = null
+
+    protected fun checkTimeStamp(): Boolean {
+        return lastClickTimeStamp?.let {
+            val clickDiff = SystemClock.elapsedRealtime() - it
+            clickDiff > DEBOUNCE_CLICK
+        } ?: true
+    }
+}
+
+@BindingAdapter("onClickDebounced")
+fun setOnclickDebouncedBinded(view: View, onClickListener: OnClickListener) {
+    view.setonClickDebounced {
+        onClickListener.onClick(view)
+    }
 }

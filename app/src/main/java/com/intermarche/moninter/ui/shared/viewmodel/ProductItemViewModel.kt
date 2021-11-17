@@ -28,29 +28,32 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
+import timber.log.Timber
 
-open class ProductItemViewModel(val cellModel: CellProductModel,
-                                val resources: AndroidResources,
-                                val listener: FavouriteProductsViewModel.BaseProductsListListener?,
-                                val expandedViews: MutableSet<String> = mutableSetOf(),
-                                val isEditable: Boolean = false,
-                                val readOnly: Boolean = false,
-                                private val isUserConnected: Boolean = false,
-                                val checkedStateListener: FavouriteProductsViewModel.FavoriteCheckListener? = null,
-                                val isMatchParent: Boolean = false,
-                                override val layout: Int = R.layout.product_list_item,
-                                override val variable: Int = BR.model,
-                                val stoFormat: StoFormat? = null,
-                                val mentionProspectusVisibility: Boolean = false,
-                                val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
-                                val priceVisibility: ObservableBoolean = ObservableBoolean(false),
-                                val showSimilarProducts: Boolean = true,
-                                val isProductReplace: Boolean = false
+open class ProductItemViewModel(
+        val cellModel: CellProductModel,
+        val resources: AndroidResources,
+        val listener: FavouriteProductsViewModel.BaseProductsListListener?,
+        val expandedViews: MutableSet<String> = mutableSetOf(),
+        val isEditable: Boolean = false,
+        val readOnly: Boolean = false,
+        private val isUserConnected: Boolean = false,
+        val checkedStateListener: FavouriteProductsViewModel.FavoriteCheckListener? = null,
+        val isMatchParent: Boolean = false,
+        override val layout: Int = R.layout.product_list_item,
+        override val variable: Int = BR.model,
+        val stoFormat: StoFormat? = null,
+        val mentionProspectusVisibility: Boolean = false,
+        val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
+        val priceVisibility: ObservableBoolean = ObservableBoolean(false),
+        val showSimilarProducts: Boolean = true,
+        val isProductReplace: Boolean = false,
 ) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data
     //================================================
+
     var isAvailable = cellModel.product.productInfoUnavailableType == null
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
@@ -162,7 +165,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
         }
     }
 
-    fun onRecommendationClick(view: View) {
+    fun onRecommendationClick() {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
             listener.onRecommendationClick(product = cellModel.product)
         }
@@ -171,6 +174,7 @@ open class ProductItemViewModel(val cellModel: CellProductModel,
     fun onProductClicked(view: View) {
         listener?.onShowDetails(this, view as ViewGroup, stoFormat)
     }
+
 
     override fun onCleared() {
         super.onCleared()

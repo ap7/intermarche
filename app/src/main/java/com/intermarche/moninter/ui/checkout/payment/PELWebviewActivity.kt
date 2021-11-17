@@ -4,6 +4,7 @@ package com.intermarche.moninter.ui.checkout.payment
 import android.app.Activity
 import android.net.Uri
 import android.os.Bundle
+import android.view.MenuItem
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -142,6 +143,14 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
         }
 
         finish()
+    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) {
+            onBackPressed()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+
     }
 }
 

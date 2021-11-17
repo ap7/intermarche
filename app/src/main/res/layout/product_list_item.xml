@@ -16,7 +16,7 @@
         <variable name="visible" type="Boolean" />
 
         <variable name="dragVisible" type="Boolean" />
-    </data>
+     </data>
 
     <LinearLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,7 +24,7 @@
         android:paddingStart="@dimen/zero"
  		android:alpha='@{alpha ?? 1.0f}'
 		app:backgroundResource="@{dragVisible != true ? R.color.white : 0}"
-        android:onClick="@{model::onProductClicked}"
+        onClickDebounced="@{model::onProductClicked}"
         visible='@{visible ?? true}'
         android:orientation="vertical">
 		<FrameLayout android:id="@+id/drag"
@@ -473,7 +473,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/pictos"
                     android:background="@drawable/cart_button_shape"
                     android:foreground="?attr/selectableItemBackground"
-                    android:onClick="@{model::onRecommendationClick}">
+                    onClickDebounced="@{()->model.onRecommendationClick()}">
 
                     <TextView android:id="@+id/recommendation_btn_label"
                         visible="@{model.isSimilarProductsLabelVisible}"

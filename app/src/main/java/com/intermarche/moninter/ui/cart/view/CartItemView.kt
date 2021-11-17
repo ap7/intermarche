@@ -13,19 +13,18 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.GATagButtonView
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.setonClickDebounced
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 
@@ -59,7 +58,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
     private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
     private val productCategoryTextView = view.findViewById<TextView>(R.id.cart_product_category)
-
     override fun bindItem(item: UiCartItem) {
 
         item.apply {
@@ -185,7 +183,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 if (!isAvailable) {
                     show()
                 }
-                setOnClickListener { callbacks.onReplaceClick(cartItem) }
+                setonClickDebounced {
+                    callbacks.onReplaceClick(cartItem)
+                }
             }
 
             if (this.cartItem.product.isMarketPlace) {

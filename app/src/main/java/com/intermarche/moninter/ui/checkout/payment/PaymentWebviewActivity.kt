@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.view.MenuItem
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -69,7 +68,6 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
-                        Log.d("testPAYBOX", "isPaymentUrl: ${url.toString()}")
                         tagManager.sendOrderWithPaymentConfirmed()
                         setResult(Activity.RESULT_OK, Intent().apply {
                             putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)

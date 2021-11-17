@@ -33,10 +33,8 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         try {
             //Started from a deep link
             intent.data?.let { uri ->
-                //Only in case of online payment and feedback form openings
-                if (
-                        (uri.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null ||
-                        uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
+                //Only in case of feedback form openings
+                if ((uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
                         (application as MonInterApplication).isAppRunning(this)
                 ) {
                     uriToIntentMapper.dispatchData(uri)

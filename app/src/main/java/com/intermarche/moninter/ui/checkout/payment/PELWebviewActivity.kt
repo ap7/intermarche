@@ -14,7 +14,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.CART_PATH
 import com.intermarche.moninter.databinding.PelWebviewActivityBinding
-import com.intermarche.moninter.system.PAYMENT_VALIDATION
 import com.intermarche.moninter.system.PaymentValidationViewModel
 import com.intermarche.moninter.system.PaymentValidationViewModelFactory
 import com.intermarche.moninter.tools.databinding.bind
@@ -22,6 +21,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -39,6 +39,8 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
             putExtra(URL_PARAM, url)
             putExtra(USE_CASHBACK_PARAM, useCashback)
         }
+
+        private const val PAYMENT_VALIDATION = "/paiement/validation"
     }
 
     private val bindings by bind<PelWebviewActivityBinding>(R.id.pel_webview_activity)
@@ -81,7 +83,7 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
                     && url.host == BuildConfig.APP_HOST) {
                     when {
                         url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true -> {
-                            val token = url.getQueryParameter("token")
+                            val token = url.getQueryParameter(PAYLINE_TOKEN_PARAMETER_NAME)
                             token?.let {
                                 paymentValidationViewModel.validatePayment(it)
                             }?: run {

@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import io.reactivex.Single
 
-class GetRemotePilotPdvUseCase(private val remotePilotPdvRepo: RemotePilotPdvRepo) {
+class GetRemotePilotPdvUseCase {
     companion object {
         /**
          * @param globalFF featureflipping around the whole feature
@@ -14,7 +14,7 @@ class GetRemotePilotPdvUseCase(private val remotePilotPdvRepo: RemotePilotPdvRep
         fun isPilotPdv(
             remotePilotPdvRepo: RemotePilotPdvRepo,
             userLocalStoreRepository: UserLocalStoreRepository,
-            pilotPdvListType: RemotePilotPdvRepo.PilotPdvListType,
+            pilotPdvListType: String,
             globalFF: Boolean,
             pilotEnabledFF: Boolean,
         ): Single<Boolean> {

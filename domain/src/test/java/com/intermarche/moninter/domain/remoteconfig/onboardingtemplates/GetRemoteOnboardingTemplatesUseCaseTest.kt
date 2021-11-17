@@ -4,6 +4,8 @@ import android.content.SharedPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.Data.page1
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -151,7 +153,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("01234")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -177,7 +179,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("12345")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -207,7 +209,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("01234")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -234,7 +236,7 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
         given(userProfile.shouldShowOnboarding()).willReturn(false)
         given(userProfile.getShownOnboardings()).willReturn(emptySet())
 
-        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(listOf("12345")))
+        given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(listOf("12345")))
         val store: Store = mock()
         given(store.id).willReturn("12345")
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -248,5 +250,48 @@ class GetRemoteOnboardingTemplatesUseCaseTest {
             it is GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
                     && it.templatesList == listOf(page)
         }
+    }
+
+    @Test
+    fun should_get_onborading_udapte_when_store_id_condition_fit(){
+        // Given
+        given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(Single.just(Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test")))))
+
+        given(userProfile.shouldShowOnboarding()).willReturn(false)
+        given(remotePilotPdvRepo.getPilotPdvList("test")).willReturn(Single.just(listOf("01309")))
+        val store: Store = mock()
+        given(store.id).willReturn("01309")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
+
+        // When
+        val res = useCase.getAppOnboarding("1234", "7.2.0").test()
+
+        // Then
+        res.assertValue {
+            it is GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
+                    && it.templatesList == listOf(page1.copy(storeIdCondition = "test"))
+        }
+        verify(userProfile).saveLastVersionCode("1234")
+    }
+
+    @Test
+    fun should_get_onborading_udapte_when_store_id_condition_not_fit(){
+        // Given
+        given(remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()).willReturn(Single.just(Data.buildOnboardingTemplates(updatePages = listOf(page1.copy(storeIdCondition = "test")))))
+
+        given(userProfile.shouldShowOnboarding()).willReturn(false)
+        given(remotePilotPdvRepo.getPilotPdvList("test")).willReturn(Single.just(listOf("01308")))
+        val store: Store = mock()
+        given(store.id).willReturn("01309")
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store)
+
+        // When
+        val res = useCase.getAppOnboarding("1234", "7.2.0").test()
+
+        // Then
+        res.assertValue {
+            it is NoOnBoardingToShow
+        }
+        verify(userProfile).saveLastVersionCode("1234")
     }
 }

@@ -28,7 +28,7 @@ class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfil
     }
 
     fun isUserInPdvWithoutUpdatedSavings(): Single<Boolean> {
-        return pdvsPilot.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BILAN_CONSO).map {
+        return pdvsPilot.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BILAN_CONSO.key).map {
             onlinePreferences.getAccount()?.storeId in it
         }
     }

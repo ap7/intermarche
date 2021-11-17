@@ -677,7 +677,7 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideRemotePilotPdvUseCase(remotePilotPdvRepo: RemotePilotPdvRepo): GetRemotePilotPdvUseCase {
-        return GetRemotePilotPdvUseCase(remotePilotPdvRepo)
+        return GetRemotePilotPdvUseCase()
     }
 
     @Provides

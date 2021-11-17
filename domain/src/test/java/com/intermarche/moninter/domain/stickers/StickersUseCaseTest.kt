@@ -63,7 +63,7 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("012345", "112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
         val store: Store = mock()
         given(store.id).willReturn(storeId)
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -81,7 +81,7 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = emptyList<String>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -96,7 +96,7 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
@@ -118,7 +118,7 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
@@ -145,7 +145,7 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
@@ -311,7 +311,7 @@ class StickersUseCaseTest {
                         endDate = null
                 )))
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(Single.just(
             emptyList()))
 
@@ -346,7 +346,7 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(Single.just(pilotList))
 
         val store: Store = mock()
@@ -368,7 +368,7 @@ class StickersUseCaseTest {
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(Single.just(
             emptyList()))
 
@@ -415,7 +415,7 @@ class StickersUseCaseTest {
 
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(Single.just(emptyList()))
 
 

@@ -37,6 +37,7 @@ data class OnboardingTemplatesJson(
         @SerializedName("ga_key_android") val gaScreenName: String? = null,
         @SerializedName("isDelayedDisplay") val isDelayedDisplay: Boolean?,
         @SerializedName("rank") val rank: Int?,
+        @SerializedName("storeIdCondition") val storeIdCondition:String?= null,
         @SerializedName("cta") val firstCta: PageButtonJson? = null,
         @SerializedName("second_cta") val secondCta: PageButtonJson? = null,
         @SerializedName("displayRules") val displayRules: DisplayRuleJson? = null
@@ -55,6 +56,7 @@ data class OnboardingTemplatesJson(
             gaScreenName = gaScreenName,
             isDelayedDisplay = isDelayedDisplay ?: false,
             rank = rank,
+            storeIdCondition = storeIdCondition,
             firstCta = firstCta?.toDomain(),
             secondCta = secondCta?.toDomain(),
             displayRules = displayRules?.toDomain()

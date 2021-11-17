@@ -3,12 +3,11 @@ package com.intermarche.moninter.domain.remoteconfig
 import io.reactivex.Single
 
 interface RemotePilotPdvRepo {
-    fun getPilotPdvList(type: PilotPdvListType): Single<List<String>>
+    fun getPilotPdvList(key: String): Single<List<String>>
 
-    enum class PilotPdvListType {
-        PILOT_CACOM,
-        PILOT_STICKERS,
-        PILOT_BAG_MANAGEMENT,
-        PILOT_BILAN_CONSO
+    enum class PilotPdvListType(val key:String) {
+        PILOT_STICKERS("full_investi"),
+        PILOT_BAG_MANAGEMENT("consigne_sac"),
+        PILOT_BILAN_CONSO("bilan_conso")
     }
 }

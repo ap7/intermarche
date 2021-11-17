@@ -30,6 +30,7 @@ data class OnboardingTemplates(
         val description: String,
         val gaScreenName: String? = null,
         val isDelayedDisplay: Boolean,
+        val storeIdCondition:String?=null,
         val rank: Int,
         val firstCta: PageButton? = null,
         val secondCta: PageButton? = null,

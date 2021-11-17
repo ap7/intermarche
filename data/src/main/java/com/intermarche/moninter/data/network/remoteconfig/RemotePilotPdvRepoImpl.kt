@@ -7,26 +7,15 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.featureflipping.PILOT_PDV_REMOTE_KEY
 import io.reactivex.Single
+import com.google.gson.reflect.TypeToken
 
 class RemotePilotPdvRepoImpl(val remoteConfigContract: RemoteConfigContract) : RemotePilotPdvRepo {
-
-    override fun getPilotPdvList(type: RemotePilotPdvRepo.PilotPdvListType): Single<List<String>> {
+    override fun getPilotPdvList(key: String): Single<List<String>> {
+        val type = object : TypeToken<Map<String, List<String>?>>() {}.type
         return remoteConfigContract.getRemoteConfigString(PILOT_PDV_REMOTE_KEY)
                 .map {
-                    val lists = GsonBuilder().create().fromJson(it, PilotPdvJson::class.java)
-                    when(type) {
-                        PILOT_CACOM -> lists.cacomPilotPdvList
-                        PILOT_STICKERS -> lists.fullInvestiPilotPdvList
-                        PILOT_BAG_MANAGEMENT -> lists.bagManagementPilotPdvList
-                        PILOT_BILAN_CONSO -> lists.bilanConsoPdvList
-                    }?: emptyList()
+                    val map = GsonBuilder().create().fromJson<Map<String, List<String>?>>(it, type)
+                    map.get(key) ?: emptyList()
                 }.firstOrError()
     }
 }
-
-data class PilotPdvJson(
-        @SerializedName("cacom") val cacomPilotPdvList: List<String>?,
-        @SerializedName("full_investi") val fullInvestiPilotPdvList: List<String>?,
-        @SerializedName("consigne_sac") val bagManagementPilotPdvList: List<String>?,
-        @SerializedName("bilan_conso") val bilanConsoPdvList: List<String>?
-)

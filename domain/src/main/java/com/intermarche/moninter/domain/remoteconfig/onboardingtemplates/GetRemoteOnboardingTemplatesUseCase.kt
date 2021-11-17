@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 import io.reactivex.Single
-import timber.log.Timber
 
 class GetRemoteOnboardingTemplatesUseCase(
     private val remoteOnboardingTemplatesRepo: RemoteOnboardingTemplatesRepo,
@@ -107,23 +106,36 @@ class GetRemoteOnboardingTemplatesUseCase(
     }
 
     private fun checkOnboardingUpdateCustomConditions(updateTemplates: PageTemplate): Single<Boolean> {
+
         return when (updateTemplates.id) {
             BAG_MANAGEMENT_TEMPLATE_ID -> checkBagManagementConditions()
             STICKERS_TEMPLATE_ID -> checkStickersConditions()
-            else -> Single.just(true)
+            else -> {
+                checkStoreCondition(updateTemplates.storeIdCondition)
+            }
         }
     }
 
+    fun checkStoreCondition(storeIdCondition:String?):Single<Boolean>{
+        return if (storeIdCondition==null){
+            Single.just(true)
+        }else{
+            GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
+                                                storeIdCondition,
+                                                true,
+                                                pilotEnabledFF = true)
+        }
+    }
     private fun checkBagManagementConditions(): Single<Boolean> {
         return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
-            RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT,
+            RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key,
             FeatureFlippingConfig.isBagManagementEnabled(),
             FeatureFlippingConfig.isBagManagementPilotEnabled())
     }
 
     private fun checkStickersConditions(): Single<Boolean> {
         return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
-            RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS,
+            RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key,
             FeatureFlippingConfig.isFullInvestiEnabled(),
             true)
     }

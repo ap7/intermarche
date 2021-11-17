@@ -103,10 +103,10 @@ class StickersUseCase(
     }
 
     fun isPilotPdv(): Single<Boolean> {
-        return pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS).flatMap {
+        return pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key).flatMap {
             GetRemotePilotPdvUseCase.isPilotPdv(
                 pdvPilotRepo, userLocalStoreRepository,
-                RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS,
+                RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key,
                 FeatureFlippingConfig.isFullInvestiEnabled(),
                 // No pilot FF for full investi, all pdv activated when list is empty.
                 !it.isEmpty()

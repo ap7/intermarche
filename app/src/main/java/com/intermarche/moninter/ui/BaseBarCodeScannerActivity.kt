@@ -200,15 +200,15 @@ abstract class BaseBarCodeScannerActivity(private val layoutID: Int = R.layout.l
 
     abstract fun injectViewModel()
 
-    override fun onPause() {
-        super.onPause()
-        compositeDisposable.clear()
+    override fun onStop() {
         cameraSource.stop()
+        super.onStop()
     }
 
     override fun onDestroy() {
-        super.onDestroy()
+        compositeDisposable.clear()
         rationaleDialog?.dismiss()
+        super.onDestroy()
     }
 
 }

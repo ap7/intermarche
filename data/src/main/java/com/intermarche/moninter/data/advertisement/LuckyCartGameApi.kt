@@ -7,6 +7,6 @@ import retrofit2.http.Path
 
 interface LuckyCartGameApi {
 
-    @GET("game/{CART_UID}/mobile")
-    fun getGameAd(@Path("CART_UID") commandId: String): Single<LuckyCartGameResponse>
+    @GET("game/cust/{USER_ID}/mobile")
+    fun getGameAd(@Path("USER_ID") userId: String): Single<LuckyCartGameResponse>
 }

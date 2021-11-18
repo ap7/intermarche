@@ -41,8 +41,8 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val luckyCartGameA
             ?: FALLBACK_USER_ID
 
 
-    override fun getGameAd(orderId: String): Single<LuckyCartGameResponse> {
-        return luckyCartGameApi.getGameAd(orderId)
+    override fun getGameAd(): Single<LuckyCartGameResponse> {
+        return luckyCartGameApi.getGameAd(getUserId())
     }
 
 }

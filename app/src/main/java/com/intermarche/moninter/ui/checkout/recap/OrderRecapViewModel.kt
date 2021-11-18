@@ -243,15 +243,11 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     }
 
     fun getLuckyCartGame(): Single<Banner> {
-        val itmOrderId = orderRecapUseCase.getItmOrderId()
-        return itmOrderId?.let {
-            adsFactory.loadBanner(LUCKY_CART_GAME, Bundle().apply {
-                putString(AdsFactory.LUCKY_GAME_ORDER_ID, it)
-            })
-                    .delaySubscription(500, MILLISECONDS)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-        } ?: Single.error(Throwable())
+        return adsFactory.loadBanner(LUCKY_CART_GAME,
+                Bundle().apply { putBoolean(AdsFactory.LUCKY_GAME, true) })
+            .delaySubscription(500, MILLISECONDS)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     fun observeMkpItems(): Observable<Collection<Item>> {

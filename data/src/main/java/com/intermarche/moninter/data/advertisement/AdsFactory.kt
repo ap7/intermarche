@@ -25,7 +25,7 @@ class AdsFactory {
         val KEY_PDV_ID = "key-pdv-id"
         val KEY_PAGE = "key-page"
         // keys used to get a lucky cart - game banner
-        val LUCKY_GAME_ORDER_ID = "lucky-cart-game-order-id"
+        val LUCKY_GAME = "lucky-cart-game"
     }
 
     private val partnersMap = mutableMapOf<AdPartner, AdsAdapter>()

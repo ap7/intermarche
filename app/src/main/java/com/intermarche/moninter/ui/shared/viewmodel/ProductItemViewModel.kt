@@ -21,6 +21,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
+import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Companion.FRANCO_SCORE_IMAGE_URL_PATH
+import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Companion.FRANCO_SCORE_REPO
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
@@ -29,7 +31,6 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.formatCDNImageUrl
-import timber.log.Timber
 
 open class ProductItemViewModel(
         val cellModel: CellProductModel,
@@ -50,11 +51,6 @@ open class ProductItemViewModel(
         val showSimilarProducts: Boolean = true,
         val isProductReplace: Boolean = false,
 ) : AutobindedViewModel, BaseObservable() {
-
-    companion object {
-        const val FRANCO_SCORE_REPO = "Labels-Francoscore/"
-        const val FRANCO_SCORE_IMAGE_URL_PATH = "FRANCOSCORE_"
-    }
 
     //================================================
     // Exposed data

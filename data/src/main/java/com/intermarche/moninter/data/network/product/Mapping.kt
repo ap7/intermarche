@@ -86,6 +86,7 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    provider = provider,
                    strikethroughPrice = null,
                    category = category,
+                   francoScore = francoScore,
                    tracking = tracking?.toDomain()?: trackingCode?.let {
                        Tracking(type = "PREDIGGO", code = it)
                    })

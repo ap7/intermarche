@@ -50,6 +50,7 @@ data class ProductDetailsJson(
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
+        @SerializedName("francoscore") val francoScore: Int? = null,
         @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
         @SerializedName("itemId") val itemId: String? = null,
         @SerializedName("itemParentId") val itemParentId: String? = null,
@@ -220,6 +221,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             catalog = marketPlace?.let { MKP } ?: PDV,
             lotListProductsJson = lotListProductsJson,
             weightUnit = categories?.global?.weightUnit,
+            francoScore = francoScore,
             standardProductScoreInnitJson = productScoreInnitDefaultJson,
             customProductScoreInnitJson = customProductScoreInnitJson,
             libelleGrammage = categories?.global?.libelleGrammage)

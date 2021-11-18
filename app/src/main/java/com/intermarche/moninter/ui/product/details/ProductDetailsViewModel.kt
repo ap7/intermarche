@@ -16,7 +16,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -96,6 +95,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
+import com.intermarche.moninter.utils.formatCDNImageUrl
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -172,6 +172,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val imageUrlEnergyClass = ObservableField<String?>()
     val imageUrlRepairIndex = ObservableField<String?>()
+    val francoScoreImageUrl = ObservableField<String?>(product.francoScore?.let {
+        formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$it")
+    })
+    val francoScoreVisibility :ObservableBoolean = ObservableBoolean(product.francoScore != null)
     /* ****************************************
     * Exposed dynamic vals
    * ****************************************/
@@ -229,6 +233,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         const val ID_PICTO_JACKPOT = 29
         const val REPAIRABILITY_CDN_REPO = "repairability/"
         const val ENERGY_CDN_REPO = "energy/"
+        const val FRANCO_SCORE_REPO = "Labels-Francoscore/"
+        const val FRANCO_SCORE_IMAGE_URL_PATH = "FRANCOSCORE_"
     }
     /* ****************************************
      * Exposed vals : static
@@ -601,16 +607,11 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         loadDetails()
     }
 
-    private fun formatImageUrlNoAlimentaryMention(cdnRepo: String, mention: String?): String? {
-        return if (!mention.isNullOrBlank()) {
-            "${BuildConfig.CDN_URL}${cdnRepo}${mention}.png"
-        } else null
-    }
-
     private fun setDetails(productDetails: ProductDetails) {
         setAlternativeProducts(productDetails)
-        imageUrlEnergyClass.set(formatImageUrlNoAlimentaryMention(cdnRepo = ENERGY_CDN_REPO, mention = productDetails.energyClass))
-        imageUrlRepairIndex.set(formatImageUrlNoAlimentaryMention(cdnRepo = REPAIRABILITY_CDN_REPO, mention = productDetails.repairIndex))
+        imageUrlEnergyClass.set(formatCDNImageUrl(cdnRepo = ENERGY_CDN_REPO, path = productDetails.energyClass))
+        imageUrlRepairIndex.set(formatCDNImageUrl(cdnRepo = REPAIRABILITY_CDN_REPO, path = productDetails.repairIndex))
+
         isNoAlimentaryLegalMentionVisible.set(productDetails.hasNoAlimentaryLegalMention())
 
         detailsLoadedObservable.postValue(productDetails)
@@ -664,11 +665,11 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             scoreInnitViewModel.set(Optional(null))
             val noAlimentaryQualityLabel = mutableListOf<QualityLabel>()
             productDetails.energyClass?.let {
-                noAlimentaryQualityLabel.add(QualityLabel(1, display = resources.getString(R.string.energy_class_title), picto = formatImageUrlNoAlimentaryMention(ENERGY_CDN_REPO, it)
+                noAlimentaryQualityLabel.add(QualityLabel(1, display = resources.getString(R.string.energy_class_title), picto = formatCDNImageUrl(ENERGY_CDN_REPO, it)
                         ?: "", description = resources.getString(R.string.energy_class_description), order = 1))
             }
             productDetails.repairIndex?.let {
-                noAlimentaryQualityLabel.add(QualityLabel(2, display = resources.getString(R.string.repair_index_title), picto = formatImageUrlNoAlimentaryMention(REPAIRABILITY_CDN_REPO, it)
+                noAlimentaryQualityLabel.add(QualityLabel(2, display = resources.getString(R.string.repair_index_title), picto = formatCDNImageUrl(REPAIRABILITY_CDN_REPO, it)
                         ?: "", description = resources.getString(R.string.repair_index_description), order = 2))
             }
             if (noAlimentaryQualityLabel.isNotEmpty()) {

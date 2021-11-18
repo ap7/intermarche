@@ -725,7 +725,7 @@
     <string name="payment_slot_error_dialog_negative">@string/cancel</string>
 
     <string name="payment_max_volume_dialog_error_msg">Votre panier dépasse le volume maximum autorisé de %s. Vous devez retirer certains produits de votre panier pour passer commande.</string>
-    <string name="payment_max_volume_error_empty_state">Votre panier dépasse le volume maximum autorisé de %s. Pour bénéficier de ce mode de livraison, vous devez retirer certains produits de votre panier ou choisir un autre mode de livraison (suivant possibilité du point de vente).</string>
+    <string name="payment_max_volume_error_empty_state">Votre panier dépasse le volume maximum autorisé de %s L. Pour bénéficier de ce mode de livraison, vous devez retirer certains produits de votre panier ou choisir un autre mode de livraison (suivant possibilité du point de vente).</string>
     <string name="payment_max_volume_cta">Voir mon panier</string>
     <string name="payment_max_amount_dialog_error_msg">Le montant de votre panier dépasse le maximum autorisé de %s, merci de retirer certains produits de votre panier pour passer commande.</string>
     <string name="payment_min_amount_dialog_error_msg">Le montant de votre panier n\'atteint pas le minimum autorisé de %s, merci de compléter votre commande</string>

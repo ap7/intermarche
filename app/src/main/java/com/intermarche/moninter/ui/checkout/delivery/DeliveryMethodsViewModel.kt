@@ -242,7 +242,7 @@ class DeliveryMethodsMainViewModel(
                 return EmptyStateModel(
                     titleRef = R.string.information,
                     desc = getStringI18N(R.string.payment_max_volume_error_empty_state,
-                        "${deliveryMethod.errorMaxVolumeExceeded} L"),
+                        deliveryMethod.errorMaxVolumeExceeded.toString()),
                     imageRef = imageRef,
                     primaryActionLabelRef = R.string.payment_max_volume_cta,
                     primaryAction = { actionNavigate.pushEvent(BackToCart) }

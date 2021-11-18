@@ -490,6 +490,15 @@
                         android:padding="@dimen/value_8dp"
                         android:src="@drawable/ic_substitution" />
                 </LinearLayout>
+                <ImageView android:id="@+id/franco_score_image"
+                    android:layout_height="50dp"
+                    android:layout_width="100dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintStart_toEndOf="@+id/check_deleteFromList"
+                    app:layout_constraintTop_toBottomOf="@+id/search_result_product_category"
+                    imageUrl="@{model.francoScoreImageUrl}"
+                    visible="@{model.francoScoreVisibility}" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>

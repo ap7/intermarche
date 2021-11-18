@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
+import com.intermarche.moninter.utils.formatCDNImageUrl
 import timber.log.Timber
 
 open class ProductItemViewModel(
@@ -50,6 +51,11 @@ open class ProductItemViewModel(
         val isProductReplace: Boolean = false,
 ) : AutobindedViewModel, BaseObservable() {
 
+    companion object {
+        const val FRANCO_SCORE_REPO = "Labels-Francoscore/"
+        const val FRANCO_SCORE_IMAGE_URL_PATH = "FRANCOSCORE_"
+    }
+
     //================================================
     // Exposed data
     //================================================
@@ -61,6 +67,10 @@ open class ProductItemViewModel(
     val regularPictoQuality: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)
     val regularPictoQualityLocalProducer: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)
     val numberOfRegularPictoGrams: ObservableInt = ObservableInt(cellModel.product.pictograms.filter { it.idCategory in listOf(Product.Pictogram.CategoryType.QUALITY.id, Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id) }.size)
+    val francoScoreImageUrl = cellModel.product.francoScore?.let {
+        formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$it")
+    }
+    val francoScoreVisibility: ObservableBoolean = ObservableBoolean(cellModel.product.francoScore != null)
     val description: CharSequence = cellModel.description
     val brand: String = cellModel.product.brand ?: ""
     val label: String = cellModel.product.label ?: ""

@@ -240,13 +240,13 @@ class NetworkShoppingCartSyncerTest {
         syncer.notifyChange()
         syncer.notifyChange()
         syncer.notifyChange()
-        Thread.sleep(400)
+        Thread.sleep(450)
         // Then
         verify(shoppingCartAPI, twice()).synchronize(eq(store.id), any(), argThat {
             it.events.size == 2
         }, eq(listCatalog))
 
-        verify(shoppingCartRepository, once()).setSnapshotAfterSyncBlock(
+        verify(shoppingCartRepository, twice()).setSnapshotAfterSyncBlock(
                 eq(events),
                 argThat<FilledSynchronizedItems> { it.items.size == shoppingCartData.json.responseCart1.products.size },
                 any(),

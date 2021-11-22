@@ -444,8 +444,8 @@ abstract class OnClickListenerTimeStamped : OnClickListener {
 }
 
 @BindingAdapter("onClickDebounced")
-fun setOnclickDebouncedBinded(view: View, onClickListener: OnClickListener) {
+fun setOnclickDebouncedBinded(view: View, onClickListener: OnClickListener?) {
     view.setonClickDebounced {
-        onClickListener.onClick(view)
+        onClickListener?.onClick(view)
     }
 }

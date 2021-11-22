@@ -75,7 +75,7 @@ class ItmConnectTokenProvider(
                             Timber.e("numberOfFail $numberOfFail")
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                reporter.reportException(NeedReLoggingException("Session expirée rcId : $rcId traceId : $traceId"))
+                                reporter.reportException(NeedReLoggingException("Session expirée rcId : $rcId traceId : $traceId authException : $authException"))
                                 signOut()
                                 return@performActionWithFreshTokens
                             } else {

@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Vendeur
@@ -68,13 +69,11 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         openCustomTab(url)
     }
 
-    fun showRelaunchOrderDialog() {
-        val availableProductNumber = viewModel.order.itemCount
-        val productsTotalPrice = viewModel.order.amount
+    private fun showRelaunchOrderDialog() {
+        dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.order_relaunch_order)
-            setMessage(getString(R.string.order_relaunch_product_alert_message, availableProductNumber.toString(),
-                    availableProductNumber.toString(), productsTotalPrice.toString()).toHtmlSpanned())
+            setMessage(MonInterApplication.getStringI18N(R.string.order_relaunch_product_alert_message_mkp))
             setPositiveButton(R.string.order_relaunch_poduct_add_all) { dialog, _ ->
                 dialog.dismiss()
                 addProductsToCart()

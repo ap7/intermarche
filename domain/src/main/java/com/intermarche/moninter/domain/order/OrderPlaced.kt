@@ -31,7 +31,7 @@ data class OrderPlaced(
     data class Item(val isProductReplacementOn: Boolean,
                     val clientInstructions: String?,
                     val productId: String,
-                    val imageUrl: String,
+                    val imageUrl: String?,
                     val product: Product?,
                     val label: String,
                     val brand: String?,

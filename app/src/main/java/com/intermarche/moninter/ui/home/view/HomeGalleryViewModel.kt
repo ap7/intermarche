@@ -4,10 +4,8 @@ import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.DefaultLifecycleObserver
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
-import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
@@ -28,6 +26,9 @@ import timber.log.Timber
 class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, override val layout: Int = R.layout.home_galleries, override val variable: Int = BR.model, override val keyCustomisation: KeyHomeItems = GALLERIES) : DefaultLifecycleObserver, HomeItemViewModel {
     var listener: Listener? = null
 
+    val onHomeGalleryLoaded: MutableLiveData<HomeGalleries> = MutableLiveData()
+    val onHomeGalleryFailed: MutableLiveData<Throwable> = MutableLiveData()
+
     interface Listener {
         fun onGallerySelected(galleryTitle: String)
         fun onShopSelected(homeShop: HomeShop)
@@ -41,7 +42,7 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, o
         return LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
     }
 
-    fun loadGalleries(onSuccessListener: ((HomeGalleries) -> Unit)? = null, onErrorAction: ((Throwable) -> Unit)? = null, isForCheck: Boolean = false, forceLoad: Boolean = false) {
+    fun loadGalleries(isForCheck: Boolean = false, forceLoad: Boolean = false) {
         disposables += interactor.execute(force = forceLoad)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -49,13 +50,13 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, o
                                if (!isForCheck) {
                                    onSuccess(it)
                                }
-                               onSuccessListener?.invoke(it)
+                               onHomeGalleryLoaded.value = it
 
                            }, {
                                if (!isForCheck) {
                                    onError(it)
                                }
-                               onErrorAction?.invoke(it)
+                               onHomeGalleryFailed.value = it
 
                            })
 

@@ -227,7 +227,6 @@ class HomeViewModel(
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
 
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun observeSearchType(): Observable<SearchType> = observeSearchType(storesManager)
 
@@ -411,7 +410,7 @@ class HomeViewModel(
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)
+    fun retryGalleries(forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(forceLoad = forceLoad)
 
     var previousLuckyCartParams: Bundle? = null
 

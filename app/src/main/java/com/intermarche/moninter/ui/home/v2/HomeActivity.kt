@@ -181,6 +181,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             }
 
         })
+        viewModel.homeGalleries.onHomeGalleryLoaded.observe(this, {
+            it?.homeGallery?.shops?.let { list ->
+                tagManager.sendGalleriesECom(this@HomeActivity, homeShop = list, from = HOME)
+            }
+        })
         viewModel.goToProspectus.observe(this, Observer {
             val uiHomeProspectus = it.first
             val position = it.second
@@ -676,6 +681,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         lifeTimeDisposables.clear()
         disposables.clear()
         luckyCartDisposable.clear()
+        viewModel.homeGalleries.listener = null
         super.onDestroy()
     }
 
@@ -752,11 +758,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryGalleries(onSuccessListener = { homeGalleries ->
-                homeGalleries.homeGallery?.shops?.let {
-                    tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
-                }
-            })
+            retryGalleries()
             loadBanner()
             storeDisposable += forceRefreshStore()
                     .subscribeOn(ItmSchedulers.io())

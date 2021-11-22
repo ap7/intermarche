@@ -397,4 +397,12 @@ open class ProductDetailsFragment : BaseFragment() {
 
     }
 
+    override fun onDestroy(){
+        lastTabList.forEach {
+            it.viewAnchor = null
+        }
+        lastTabList = emptyList()
+        super.onDestroy()
+    }
+
 }

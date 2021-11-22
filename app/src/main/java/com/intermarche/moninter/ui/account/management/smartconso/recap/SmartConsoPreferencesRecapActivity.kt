@@ -15,25 +15,23 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.FAQ
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.OPTIN
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
-import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
-import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.getViewModel
 import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activity.*
 import javax.inject.Inject
 
@@ -269,6 +267,11 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    override fun onDestroy() {
+        binding.ctaNext.dispose()
+        super.onDestroy()
     }
 /* ***************** */
 /*       Static      */

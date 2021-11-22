@@ -322,6 +322,7 @@
 					android:layout_width="match_parent"
                     loading="@{model.loadingAnswers}"
 					android:layout_height="@dimen/value_48dp"
+                    android:id="@+id/cta_next"
 					android:layout_marginHorizontal="@dimen/value_16dp"
 					android:layout_marginBottom="@dimen/value_16dp"
 					textRes="@{model.questionnaireState.ctaStringId}"

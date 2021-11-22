@@ -270,7 +270,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     }
                     .startWith(getItems(cartType))
                     .distinctUntilChanged()
-                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribeOn(ItmSchedulers.io())
 
     fun isStillEventsToProcess(): Single<Boolean> = shoppingCartRepository.isStillEventsToProcess()
 

@@ -100,6 +100,11 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
         }
     }
 
+    override fun onDestroyView() {
+        bindings.addToListButton.dispose()
+        super.onDestroyView()
+    }
+
     var chooseBetweenShoppingListsDialogFragmentCallback: ChooseBetweenShoppingListsDialogFragmentCallback? = null
 
     interface ChooseBetweenShoppingListsDialogFragmentCallback {

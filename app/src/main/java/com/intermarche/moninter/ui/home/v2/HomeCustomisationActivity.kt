@@ -67,6 +67,12 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
         recyclerView.addItemDecoration(DividerItemDecoration(activityContext, DividerItemDecoration.HORIZONTAL))
         initToolbar()
         showTitle(false)
+        homeView.homeGalleries.onHomeGalleryLoaded.observe(this,{
+            viewModel.updateIsDisabledNowItem(it.homeGallery == null, GALLERIES)
+        })
+        homeView.homeGalleries.onHomeGalleryFailed.observe(this,{
+            viewModel.updateIsDisabledNowItem(true, GALLERIES)
+        })
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -111,12 +117,13 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
                                Timber.e(it.toString())
 
                            })
-        homeView.homeGalleries.loadGalleries({
-                                                 viewModel.updateIsDisabledNowItem(it.homeGallery == null, GALLERIES)
 
-                                             }, {
-                                                 viewModel.updateIsDisabledNowItem(true, GALLERIES)
+        homeView.homeGalleries.loadGalleries(isForCheck = true, forceLoad = false)
 
-                                             }, isForCheck = true, forceLoad = true)
+    }
+
+    override fun onDestroy() {
+        disposables.clear()
+        super.onDestroy()
     }
 }

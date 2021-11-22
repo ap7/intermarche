@@ -23,7 +23,7 @@ class LoadingSpinnerDrawable
  * @param borderWidth The width of the spinning bar
  * @param arcColor The color of the spinning bar
  */
-(private val animatedView: View, private val borderWidth: Float, arcColor: Int) : Drawable(), Animatable {
+(private var animatedView: View?, private val borderWidth: Float, arcColor: Int) : Drawable(), Animatable {
     private var valueAnimatorAngle: ValueAnimator? = null
     private var valueAnimatorSweep: ValueAnimator? = null
     private val animatorSet: AnimatorSet?
@@ -156,7 +156,7 @@ class LoadingSpinnerDrawable
             }
 
             if (shouldDraw) {
-                animatedView.invalidate()
+                animatedView?.invalidate()
             }
         }
 
@@ -196,6 +196,7 @@ class LoadingSpinnerDrawable
             animatorSet.end()
             animatorSet.cancel()
         }
+        animatedView = null
     }
 
     companion object {

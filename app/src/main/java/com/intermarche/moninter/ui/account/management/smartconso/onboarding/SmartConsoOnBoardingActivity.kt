@@ -92,8 +92,8 @@ class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso
     override fun onPause() {
         super.onPause()
         pager.unregisterOnPageChangeCallback(onPageChangeCallback)
-
     }
+
 
     /* ***************** */
 /*       Static      */

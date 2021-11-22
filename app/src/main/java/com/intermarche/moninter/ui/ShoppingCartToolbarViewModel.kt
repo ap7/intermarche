@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui
 
 import androidx.databinding.ObservableField
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
@@ -62,6 +63,15 @@ class ShoppingCartToolbarViewModel(private val shoppingCart: ShoppingCart,
                            })
     }
 
+    @OnLifecycleEvent(ON_PAUSE)
+    fun clearDisposables(){
+        disposables.clear()
+    }
+
+    override fun onCleared() {
+        disposables.clear()
+        super.onCleared()
+    }
 
     private fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 

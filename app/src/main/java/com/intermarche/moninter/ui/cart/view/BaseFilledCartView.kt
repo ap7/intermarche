@@ -198,7 +198,8 @@ fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context,
         benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
                 context.getString(string.shopping_cart_benefit_loyalty_text),
                 drawable.ic_cart_loyalty,
-                isCardEnabled = uiCartBenefits.userHasLoyaltyCard))
+                isCardEnabled = uiCartBenefits.userHasLoyaltyCard,
+                isInfoAvailable = !uiCartBenefits.userHasLoyaltyCard))
     }
     benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
             context.getString(string.shopping_cart_benefit_discount_text),

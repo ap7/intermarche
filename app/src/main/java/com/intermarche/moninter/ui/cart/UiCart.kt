@@ -78,7 +78,8 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
                            val libelle: String? = null,
                            val picto: Int? = null,
                            val collectorPictoUrl: String? = null,
-                           val isCardEnabled: Boolean = true) : MixedDelegate.Item {
+                           val isCardEnabled: Boolean = true,
+                           val isInfoAvailable: Boolean = false) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_benefits
 

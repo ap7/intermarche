@@ -40,6 +40,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -326,6 +327,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             setTitle(R.string.shopping_cart_authentication_cart_changed_title)
             setMessage(R.string.shopping_cart_authentication_cart_changed_msg)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    internal fun showFidelityIncentiveDialog() {
+        dialog?.dismiss()
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_loyalty_dialog_title)
+            setMessage(R.string.shopping_cart_loyalty_dialog_message)
+            setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
+                dialog.dismiss()
+                goTo(LoyaltyActivity.createIntent(this@ShoppingCartBaseActivity))
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
 

@@ -39,6 +39,7 @@ class FilledCartViewV2(private val view: RecyclerView,
                        addCommentClicked: (ShoppingCart.Item) -> Unit,
                        deleteUnavailableItems: () -> Unit,
                        onProductClicked: (Product) -> Unit,
+                       private val onFidelityIncentiveClicked: () -> Unit,
                        private val onClearCart: (String, String) -> Unit) : BaseFilledCartView(view,
         modifyItemQuantity,
         deleteItem,
@@ -145,7 +146,7 @@ class FilledCartViewV2(private val view: RecyclerView,
                 // Benefit
                 data.uiBenefit?.let {
                     val globalBenefitsList = generateGlobalBenefitsList(it, context)
-                    result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList)))
+                    result.add(DatabindingMixedDelegateItem(ShoppingCartBenefitsViewModel(globalBenefitsList, onFidelityIncentiveClicked)))
                 }
 
                 // Substitution

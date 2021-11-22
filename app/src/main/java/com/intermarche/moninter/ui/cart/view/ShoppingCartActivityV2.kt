@@ -74,6 +74,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                                                     }
                                                     goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
                                                 },
+                                                ::showFidelityIncentiveDialog,
                                                 onClearCart = { sellerId, sellerName ->
                                                     showClearCartConfirmDialog(sellerId, sellerName)
                                                 }),

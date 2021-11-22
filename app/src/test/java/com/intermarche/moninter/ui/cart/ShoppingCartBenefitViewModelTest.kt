@@ -21,7 +21,7 @@ class ShoppingCartBenefitViewModelTest {
         val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
 
         //When
-        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3)
+        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3, {})
 
         //Then
         Truth.assertThat(viewModel.collectorImageVisibility).isTrue()
@@ -33,7 +33,7 @@ class ShoppingCartBenefitViewModelTest {
         val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = null)
 
         //When
-        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3)
+        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3, {})
 
         //Then
         Truth.assertThat(viewModel.collectorImageVisibility).isFalse()
@@ -45,7 +45,7 @@ class ShoppingCartBenefitViewModelTest {
         val benefitItemView = BenefitItemView(CARD_BENEFIT, "0.12", "en avantages carte", R.drawable.ic_cart_loyalty, isCardEnabled = false)
 
         //When
-        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 2)
+        val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 2, {})
 
         //Then
         Truth.assertThat(viewModel.isEnabled).isTrue()

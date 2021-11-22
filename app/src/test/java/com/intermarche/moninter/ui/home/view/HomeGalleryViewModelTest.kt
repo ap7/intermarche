@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home.view
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -11,6 +12,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -24,6 +26,9 @@ class HomeGalleryViewModelTest {
     private val viewModel by lazy {
         HomeGalleryViewModel(interactor = interactor)
     }
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Before
     fun before() {

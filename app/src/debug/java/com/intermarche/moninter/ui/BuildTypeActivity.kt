@@ -12,6 +12,20 @@ import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.AlertDialog
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.view.iterator
 import androidx.drawerlayout.widget.DrawerLayout
 import com.batch.android.Batch.Debug.startDebugActivity
@@ -34,6 +48,7 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
+import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
 import javax.inject.Inject
@@ -147,10 +162,10 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             }
         }
 
-        val graphicCharterButton = debugNavigationView.menu.findItem(R.id.graphic_charter)
-        graphicCharterButton.apply {
+        val designSystemButton = debugNavigationView.menu.findItem(R.id.design_system)
+        designSystemButton.apply {
             setOnMenuItemClickListener {
-                showGraphicCharterView(findViewById<FrameLayout>(R.id.debug_content_view))
+                showDesignSystem(findViewById<FrameLayout>(R.id.debug_content_view))
                 findViewById<DrawerLayout>(R.id.home_drawer_layout).closeDrawers()
                 true
             }
@@ -258,6 +273,65 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             R.id.env_postprod -> POSTPROD
             else -> PROD
         }
+    }
+
+    private fun showDesignSystem(parentView: ViewGroup): View {
+        val view = ComposeView(this)
+
+        view.setContent { MainDesignSystemView(view = view) }
+
+        parentView.addView(view)
+        return view
+    }
+
+    @Composable
+    private fun MainDesignSystemView(view: ComposeView) {
+        MonInterTheme {
+            Column(
+                modifier = Modifier
+                    .background(Color.White)
+                    .verticalScroll(rememberScrollState())) {
+                TopAppBarBack({ (view.parent as ViewGroup).removeView(view) },
+                    stringResource(R.string.debug_designsystem_title))
+
+                SecondaryButton(R.string.debug_graphical_charter_title,
+                    onClick = { showGraphicCharterView(view.parent as ViewGroup) },
+                    modifier = Modifier.padding(16.dp))
+
+                DesignSystem()
+
+                Spacer(Modifier.height(16.dp))
+                SecondaryDesignSystemView(
+                    title = "Empty states",
+                    view = view
+                ) { PresentEmptyStates() }
+                SecondaryDesignSystemView(
+                    title = "New feature",
+                    view = view
+                ) { PreviewNewFeatureCompose() }
+            }
+        }
+    }
+
+    @Composable
+    private fun SecondaryDesignSystemView(title: String, view: ComposeView, content: @Composable () -> Unit) {
+        SecondaryButton(label = title,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            onClick = {
+            view.setContent {
+                MonInterTheme {
+                    Column(modifier = Modifier
+                        .background(Color.White)
+                        .verticalScroll(rememberScrollState())) {
+                        TopAppBarBack(
+                            { view.setContent { MainDesignSystemView(view) } },
+                            title
+                        )
+                        content()
+                    }
+                }
+            }
+        })
     }
 
     private fun showGraphicCharterView(parentView: ViewGroup): View {

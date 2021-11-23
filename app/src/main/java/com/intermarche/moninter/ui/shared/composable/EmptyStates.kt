@@ -188,3 +188,16 @@ private fun displayError() {
         }
     }
 }
+
+@Preview
+@Composable
+fun PresentEmptyStates() {
+    MonInterTheme {
+        Column {
+            EmptyState()
+            ErrorState(descRef = null, onClickPrimaryAction = {}, throwable = NetworkUnavailableException(""))
+        }
+    }
+}
+
+

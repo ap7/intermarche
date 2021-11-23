@@ -1850,7 +1850,7 @@
     <string name="drawer_reset_local_user_choices">Reset local user choices (bags, gas, ...)</string>
     <string name="drawer_batch_debugger">Batch debugger</string>
     <string name="drawer_analytics_button_text">Analytics</string>
-    <string name="drawer_graphic_charter_button_text">Graphic charter</string>
+    <string name="drawer_design_system_button_text">Design system</string>
     <string name="drawer_generate_pdm_button_text">Generate PDM</string>
 
 

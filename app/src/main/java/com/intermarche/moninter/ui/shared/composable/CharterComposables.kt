@@ -1,9 +1,13 @@
 package com.intermarche.moninter.ui.shared.composable
 
+import android.icu.lang.UCharacter.LineBreak.H2
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.*
 import androidx.compose.material.Button
 import androidx.compose.runtime.Composable
@@ -35,6 +39,12 @@ fun MonInterTheme(content: @Composable () -> Unit) {
             body1 = TextStyle(
                 fontFamily = RegularOpen,
                 fontSize = 13.sp,
+            ),
+
+            h2 = TextStyle(
+                fontFamily = boldIntermarche,
+                fontSize = 20.sp,
+                color = Color.Black
             ),
 
             h4 = TextStyle(
@@ -207,15 +217,57 @@ fun Chips(label: String, contentDesc: String = label, onClick: (Boolean) -> Unit
 
 @Preview
 @Composable
-private fun display() {
+fun DesignSystem() {
     MonInterTheme {
-        Column {
+        Column(
+            modifier = Modifier
+
+                .padding(16.dp)
+        ) {
+            Text("Couleurs", style = MaterialTheme.typography.h2)
+            Spacer(Modifier.height(16.dp))
+
+            Spacer(Modifier.height(16.dp))
+            Text("Textes", style = MaterialTheme.typography.h2)
+            Spacer(Modifier.height(16.dp))
+
+            BodyText("BodyText, opensans, 13sp")
+            H5("H5, opensans, 11, bold, caps")
+            Legend("Legend, opensans, 11, color.text_light")
+
+            Spacer(Modifier.height(16.dp))
+            Text("Boutons", style = MaterialTheme.typography.h2)
+            Spacer(Modifier.height(16.dp))
+
             PrimaryButton(onClick = {}, label = "Primary")
             Spacer(Modifier.height(16.dp))
-            SecondaryButton(onClick = {}, label = "Secondary", enabled = false)
+            SecondaryButton(onClick = {}, label = "Secondary disabled", enabled = false)
+            Spacer(Modifier.height(16.dp))
             SecondaryButton(onClick = {}, label = "Secondary",enabled = true)
             Spacer(Modifier.height(16.dp))
+
+            Spacer(Modifier.height(16.dp))
+            Text("Composants", style = MaterialTheme.typography.h2)
+            Spacer(Modifier.height(16.dp))
+
+            Row {
+                Chips("Chips Selected", onClick = {}, state = Query.FilterState.SELECTED)
+                Spacer(Modifier.width(8.dp))
+                Chips("Chips Enabled", onClick = {}, state = Query.FilterState.ENABLED)
+                Spacer(Modifier.width(8.dp))
+                Chips("Chips Disabled", onClick = {}, state = Query.FilterState.DISABLED)
+            }
+            Spacer(Modifier.height(16.dp))
             TopAppBarBack(onBack = {}, title = "TopAppBarBack")
+            Spacer(Modifier.height(16.dp))
+
+            ToggleSection(label = "ToggleSection", expanded = false, onExpand = {}) {
+                if (it) {
+                    BodyText("Expanded")
+                } else {
+                    BodyText("Wraped")
+                }
+            }
         }
     }
 }

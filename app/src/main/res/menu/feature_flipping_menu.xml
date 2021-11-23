@@ -57,8 +57,8 @@
             android:title="@string/drawer_generate_pdm_button_text" />
     </group>
     <group>
-        <item android:id="@+id/graphic_charter"
-            android:title="@string/drawer_graphic_charter_button_text" />
+        <item android:id="@+id/design_system"
+            android:title="@string/drawer_design_system_button_text" />
     </group>
     <group android:id="@+id/features_flipping_group">
 

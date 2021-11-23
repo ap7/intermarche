@@ -38,6 +38,7 @@ class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_histor
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         onStartRequest()
+        lifecycle.addObserver(viewModel)
     }
 
     private fun onStartRequest() {

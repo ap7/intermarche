@@ -39,7 +39,7 @@ class ScanHistoryViewModel(
     userSession: UserSession,
     tagContext: TagContext,
     remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -66,6 +66,7 @@ class ScanHistoryViewModel(
             }
     }
 
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun updateCellList() {
         listCellProductsScanned.value = listProductDetails?.map { detail ->
             detail.product.toCellModel(

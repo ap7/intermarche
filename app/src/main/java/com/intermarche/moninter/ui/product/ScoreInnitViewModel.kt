@@ -41,7 +41,17 @@ import timber.log.Timber
 import kotlin.math.roundToInt
 
 
-class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession, private val goToPreferencesNutritionInnit:(()->Unit)?, private val goToAdditivesExplanation: (()->Unit)?) {
+class ScoreInnitViewModel(
+        val productScoreInnit: ProductScoreInnit,
+        val scoreInnitType: SCORE_INNIT_TYPE,
+        private val explanationInnitClicked: (() -> Unit)?,
+        private val explanationEcoscoreClicked: (() -> Unit)?,
+        val goToSmartConsoPreferences :(() -> Unit)?,
+        private val onAdditiveClicked: (() -> Unit)?,
+        private val scoreLevelsRepository: ScoreLevelsRepository,
+        val userSession: UserSession,
+        private val goToPreferencesNutritionInnit:(()->Unit)?,
+        private val goToAdditivesExplanation: (()->Unit)?) {
     companion object {
         const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
         const val intialQualificationToShow = 3
@@ -68,8 +78,12 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
 
     fun isAvoidableScore() = productScoreInnit.isAvoidableScore()
 
-    fun onScoreExplanationClicked() {
-        explanationClicked?.invoke()
+    fun onScoreInnitExplanationClicked() {
+        explanationInnitClicked?.invoke()
+    }
+
+    fun onEcoscoreExplanationClicked() {
+        explanationEcoscoreClicked?.invoke()
     }
 
     fun goToSmartConsoPreferencesClicked(){

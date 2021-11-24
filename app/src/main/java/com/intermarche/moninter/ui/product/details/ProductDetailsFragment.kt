@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs
@@ -307,6 +308,13 @@ open class ProductDetailsFragment : BaseFragment() {
                 tagManager.tagEvent(context, appellant = getString(R.string.interaction_affichage_popin), eventLabel = getString(R.string.event_label_innit))
                 ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
                     this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
+                }
+            }
+        })
+        viewModel.ecoScoreExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
+            activity?.let { context ->
+                EcoscoreExplanationDialogFragment.newInstance().apply {
+                    this.show(context.supportFragmentManager, "EcoExplanationDialogFragment")
                 }
             }
         })

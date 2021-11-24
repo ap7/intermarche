@@ -1,0 +1,154 @@
+package com.intermarche.moninter.ui.compose
+
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color.Companion.Black
+import androidx.compose.ui.graphics.Color.Companion.Red
+import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.constraintlayout.compose.Dimension
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.composable.*
+import com.intermarche.moninter.ui.shared.composable.RegularOpen
+
+@Preview
+@Composable
+fun PreviewEcoscoreExplanation() {
+    CreateEcoScoreExplanation(listener = {})
+}
+
+@Composable
+fun CreateEcoScoreExplanation(
+        listener: (EcoScoreExplanationClickedAction) -> Unit
+) {
+    MonInterTheme {
+        ConstraintLayout(modifier = Modifier
+                .fillMaxSize()
+                .background(color = White)
+                .padding(16.dp)) {
+            val (actions) = createRefs()
+            Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(24.dp),
+                    modifier = Modifier
+                            .verticalScroll(rememberScrollState())
+                            .constrainAs(createRef()) {
+                                bottom.linkTo(actions.top, margin = 8.dp)
+                                start.linkTo(parent.start)
+                                top.linkTo(parent.top)
+                                end.linkTo(parent.end)
+                                height = Dimension.fillToConstraints
+                            }
+            ) {
+                Text(
+                        text = stringResource(id = R.string.eco_score_dialog_title),
+                        fontSize = 18.sp,
+                        color = Black,
+                        fontFamily = boldIntermarche,
+                        modifier = Modifier.padding(top = 6.dp)
+                )
+                Text(
+                        text = stringResource(id = R.string.eco_score_dialog_text_1),
+                        fontSize = 13.sp,
+                        color = Black,
+                        fontFamily = RegularOpen
+                )
+                Text(
+                        text = buildAnnotatedString {
+                            val wording = stringResource(id = R.string.eco_score_dialog_text_2)
+                            val redWording = stringResource(id = R.string.eco_score_dialog_text_2_red)
+                            append(wording)
+                            addStyle(
+                                    SpanStyle(color = Red), start = wording.indexOf(redWording), end = wording.indexOf(redWording) + redWording.length
+                            )
+                        },
+                        fontSize = 20.sp,
+                        color = Black,
+                        fontFamily = boldIntermarche,
+                        modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                        text = buildAnnotatedString {
+                            val wording = stringResource(id = R.string.eco_score_dialog_text_3)
+                            val redWording = stringResource(id = R.string.eco_score_dialog_text_3_red)
+                            append(wording)
+                            addStyle(
+                                    SpanStyle(color = Red), start = wording.indexOf(redWording), end = wording.indexOf(redWording) + redWording.length
+                            )
+                        },
+                        fontSize = 16.sp,
+                        color = Black,
+                        fontFamily = RegularIntermarche
+                )
+                Image(painter = painterResource(id = R.drawable.ic_eco_recycling), contentDescription = "")
+                Text(
+                        text = buildAnnotatedString {
+                            val wording = stringResource(id = R.string.eco_score_dialog_text_4)
+                            val redWording = stringResource(id = R.string.eco_score_dialog_text_4_red)
+                            append(wording)
+                            addStyle(
+                                    SpanStyle(color = Red), start = wording.indexOf(redWording), end = wording.indexOf(redWording) + redWording.length
+                            )
+                        },
+                        fontSize = 16.sp,
+                        color = Black,
+                        fontFamily = RegularIntermarche
+                )
+                Image(painter = painterResource(id = R.drawable.ic_eco_crits), contentDescription = "")
+                Text(
+                        text = stringResource(id = R.string.eco_score_dialog_text_5),
+                        fontSize = 13.sp,
+                        color = Black,
+                        fontFamily = RegularOpen
+                )
+            }
+            Column(
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                            .constrainAs(actions) {
+                        bottom.linkTo(parent.bottom)
+                        end.linkTo(parent.end)
+                    }) {
+                Text(
+                        text = stringResource(id = R.string.eco_score_dialog_know_more),
+                        fontSize = 15.sp,
+                        color = Red,
+                        fontFamily = boldOpen,
+                        modifier = Modifier
+                                .clickable {
+                                    listener.invoke(EcoScoreExplanationClickedAction.KNOW_MORE)
+                                }
+                )
+                Text(
+                        text = stringResource(id = R.string.close_dialog),
+                        fontSize = 15.sp,
+                        color = Red,
+                        fontFamily = boldOpen,
+                        modifier = Modifier
+                                .clickable {
+                            listener.invoke(EcoScoreExplanationClickedAction.DISMISS)
+                        }
+                )
+            }
+        }
+    }
+}
+
+
+enum class EcoScoreExplanationClickedAction {
+    KNOW_MORE,
+    DISMISS
+}

@@ -202,7 +202,7 @@
                     <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         visible="@{!model.avoidableScore}"
-                        android:onClick="@{()->model.onScoreExplanationClicked()}"
+                        android:onClick="@{()->model.onScoreInnitExplanationClicked()}"
                         android:paddingVertical="@dimen/value_8dp"
                         android:orientation="horizontal">
 
@@ -280,7 +280,7 @@
 								android:layout_width="wrap_content"
 								android:layout_height="wrap_content"
 								android:layout_alignParentRight="true"
-								android:onClick="@{()->model.onScoreExplanationClicked()}"
+								android:onClick="@{()->model.onScoreInnitExplanationClicked()}"
 								android:paddingEnd="@dimen/value_4dp"
 								android:src="@drawable/ic_question" />
 						</RelativeLayout>

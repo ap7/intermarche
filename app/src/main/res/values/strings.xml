@@ -1997,6 +1997,17 @@
     <string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
 
 	<string name="score_innit_eco_score_explanation">L\'Eco-Score indique l\'impact environnemental du produit, de sa production au recyclage de l\'emballage. Les produits sont classés de A (impact le - élevé), à E (impact le + élevé).\nCe score est affiché à titre expérimental.</string>
+	<string name="eco_score_dialog_title">QU’EST-CE QUE L’ECO-SCORE ?</string>
+	<string name="eco_score_dialog_text_1">L’Eco-Score indique l’impact environnemental des produits alimentaires sur la biosphère et sur la pollution de l’air, des sols, des eaux, …</string>
+	<string name="eco_score_dialog_text_2">L’Eco-Score se calcule en 2 étapes :</string>
+	<string name="eco_score_dialog_text_2_red">2 étapes</string>
+	<string name="eco_score_dialog_text_3">1. Le calcul de l’impact environnemental de chaque étape de la vie d’un produit :</string>
+	<string name="eco_score_dialog_text_3_red">1.</string>
+	<string name="eco_score_dialog_text_4">2. L’attribution de bonus / malus sur base de critères complémentaires :</string>
+	<string name="eco_score_dialog_text_4_red">2.</string>
+	<string name="eco_score_dialog_text_5">En expérimentant l’affichage de l’Eco-Score (mis au point par un collectif d’acteurs indépendants), Intermarché vous guide toujours plus dans le choix de vos produits.</string>
+	<string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string>
+	<string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
 
     <string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
     <string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>

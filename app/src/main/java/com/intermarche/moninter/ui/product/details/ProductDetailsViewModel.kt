@@ -256,6 +256,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val ecoScoreExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goMobileLandingInnit: MutableLiveData<Int> = MutableLiveData()
     val goToSmartConsoPreferencesObservable: MutableLiveData<Int> = MutableLiveData()
     val scrollToAlternativesObservable: MutableLiveData<Boolean> = MutableLiveData()
@@ -642,8 +643,11 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                                      goToSmartConsoPreferencesObservable.value = R.string.interaction_score_innit_perso_score_product_detail
                                                                      needRefresh = true
                                                                  },
-                                                                 explanationClicked = {
+                                                                 explanationInnitClicked = {
                                                                      scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
+                                                                 },
+                                                                 explanationEcoscoreClicked = {
+                                                                     ecoScoreExplanationClickedObservable.value = true
                                                                  },
                                                                  scoreLevelsRepository = scoreLevelsRepository,
                                                                  onAdditiveClicked = {

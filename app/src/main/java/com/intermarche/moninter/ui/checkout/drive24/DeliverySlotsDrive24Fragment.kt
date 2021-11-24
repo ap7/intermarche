@@ -3,11 +3,13 @@ package com.intermarche.moninter.ui.checkout.drive24
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
-import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
+import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeView
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
@@ -42,16 +44,16 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
     private fun initCumbersomeView(cumbersomeProducts: List<ShoppingCart.Item>, totalProductCount: Int, view: View) {
         if (cumbersomeProducts.isNotEmpty()) {
-            viewManager?.cumbersomeViewManager = CumbersomeViewManager(rootView = view,
-                                                                      products = cumbersomeProducts,
-                                                                      productCount = totalProductCount,
-                                                                      onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
+            view.findViewById<ComposeView>(R.id.delivery_empty_view).apply {
+                setContent {
+                    MonInterTheme {
+                        CumbersomeView(cumbersomeProducts, totalProductCount, ::showCumbersomeDeletionDialog)
+                    }
+                }
+            }
 
-            viewManager?.showCumbersomeView()
+            viewManager?.showEmptyView()
             tagManager.sendCumbersomeNotAvailableForDrive24()
-
-        } else {
-            viewManager?.hideCumbersomeView()
         }
     }
 
@@ -61,9 +63,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             setMessage(R.string.delivery_drive24_cumbersome_recap_delete_dialog_msg)
             setCancelable(false)
             setPositiveButton(R.string.delete) { dialog, _ ->
-                activityViewModel.deleteCumbersomeProducts()
                 dialog.dismiss()
-
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }

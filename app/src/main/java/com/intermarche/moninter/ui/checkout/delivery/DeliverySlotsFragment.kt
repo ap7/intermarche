@@ -67,6 +67,15 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             val invalidState = activityViewModel.getInvalidState(deliveryMethod.accessMode)
 
             isInEmptyState = invalidState != null
+
+            invalidState?.let {
+                view.findViewById<ComposeView>(R.id.delivery_empty_view).setContent {
+                    MonInterTheme {
+                        EmptyState(emptyStateModel = it)
+                    }
+                }
+            }
+
             viewManager = DeliverySlotsViewManager(
                 view = view,
                 timeSlotView = TimeSlotsView(
@@ -82,15 +91,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     bagsItemViewModel = activityViewModel.getOwnBagsItemViewModel(deliveryMethod.accessMode),
                     tagManager = tagManager),
 
-                emptyView = view.findViewById<ComposeView>(R.id.delivery_empty_view).apply {
-                    invalidState?.let {
-                        setContent {
-                            MonInterTheme {
-                                EmptyState(emptyStateModel = it)
-                            }
-                        }
-                    }
-                })
+                emptyView = view.findViewById<View>(R.id.delivery_empty_view_container))
 
             if (isInEmptyState) {
                 viewManager?.showEmptyView()
@@ -122,5 +123,4 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     override fun inject() {
         requireActivity().injector.checkoutComponent().inject(this)
     }
-
 }

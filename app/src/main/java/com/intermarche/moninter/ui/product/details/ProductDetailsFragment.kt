@@ -91,7 +91,9 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     fun scrollToTopOfView(view: View?) {
-        val offset = if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(48) ?: 0
+        if (view == null) return
+        val offset = if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(48)
+                ?: 0
         binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset)
     }
 
@@ -104,8 +106,10 @@ open class ProductDetailsFragment : BaseFragment() {
         }
         var indexTab = -1
         viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
-            if (scrollY > (binding.scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (binding.scrollView.height / 4))) {
-                indexTab = index
+            navigationTabs.viewAnchor?.let {
+                if (scrollY > (binding.scrollView.getTopCoordinateOfChild(it) - (binding.scrollView.height / 4))) {
+                    indexTab = index
+                }
             }
         }
         if (indexTab != -1 && binding.navBarSectionsProduct.selectedTabPosition != indexTab) {
@@ -405,12 +409,11 @@ open class ProductDetailsFragment : BaseFragment() {
 
     }
 
-    override fun onDestroy(){
+
+    fun dispose() {
         lastTabList.forEach {
             it.viewAnchor = null
         }
         lastTabList = emptyList()
-        super.onDestroy()
     }
-
 }

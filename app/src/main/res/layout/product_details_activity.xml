@@ -48,7 +48,7 @@
                 </LinearLayout>
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
-        <androidx.fragment.app.FragmentContainerView android:name="com.intermarche.moninter.ui.product.details.ProductDetailsFragment"
+        <FrameLayout
             android:layout_width="match_parent"
             android:id="@+id/product_details"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"

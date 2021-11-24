@@ -20,7 +20,6 @@ import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
@@ -55,6 +54,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         const val MKP_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_mkp"
         const val INNIT_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_innit"
         const val INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME = "fiche_produit_innit_personnalise"
+        const val PRODUCT_DETAILS_FRAGMENT_TAG = "ProductDetails"
 
         private const val AUTH_REQUEST_CODE = 1
 
@@ -137,6 +137,9 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.product_details, ProductDetailsFragment(), PRODUCT_DETAILS_FRAGMENT_TAG)
+                .commit()
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
             productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)
 
@@ -263,6 +266,11 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
             titleTab = if (titleTab.isBlank()) view.context.getString(titleId) else titleTab
             viewAnchor = view.findViewById(viewId)
         }
+    }
+
+    override fun onStop() {
+        (supportFragmentManager.findFragmentByTag(PRODUCT_DETAILS_FRAGMENT_TAG) as? ProductDetailsFragment)?.dispose()
+        super.onStop()
     }
     //endregion
 

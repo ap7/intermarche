@@ -88,6 +88,13 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
         }
     }
 
+    override fun onStop() {
+        if (lastBottomshetState == BottomSheetBehavior.STATE_HIDDEN) {
+            dismissBottomSheet()
+        }
+        super.onStop()
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         onBackPressed()
         return true

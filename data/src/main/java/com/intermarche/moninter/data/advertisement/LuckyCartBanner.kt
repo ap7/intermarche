@@ -23,16 +23,10 @@ class LuckyCartBanner : Banner {
         const val LUCK_BANNER_RATIO_LIST = 0.38
     }
 
-    private var luckyCartGame: LuckyCartGameResponse? = null
-
     constructor(luckyCartRepository: LuckyCartRepository, pdvId: String, ad: LuckyCartAd) {
         this.luckyCartRepository = luckyCartRepository
         this.pdvId = pdvId
         this.luckyCartAd = ad
-    }
-
-    constructor(luckyCartGameResponse: LuckyCartGameResponse) {
-        this.luckyCartGame = luckyCartGameResponse
     }
 
     private var onAdClickListener: OnAdClickListener? = null
@@ -57,7 +51,7 @@ class LuckyCartBanner : Banner {
             trackClick()
             notifyClick()
         }
-        val imageUrl: String? = luckyCartAd?.image_url ?: luckyCartGame?.imageUrl
+        val imageUrl: String? = luckyCartAd?.image_url
         imageUrl?.let {
             Glide.with(parent.context).load(it).into(banner)
         }
@@ -77,11 +71,6 @@ class LuckyCartBanner : Banner {
                 }
             }
 
-            luckyCartGame?.let { game ->
-                game.gameUrl?.let {
-                    callback.onAdClicked(AdClickAction(AdClickAction.TYPE_GAME, game.ticket, game.gameUrl))
-                }
-            }
         }
 
     }

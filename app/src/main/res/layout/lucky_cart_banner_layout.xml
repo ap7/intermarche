@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:tools="http://schemas.android.com/tools">
     <data>
         <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.LuckyCartBannerViewHolder" />
     </data>
-
-    <FrameLayout
+    <ImageView
         android:id="@+id/recap_lucky_cart_container"
-        bindView="@{model.getView(recapLuckyCartContainer)}"
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
+        android:scaleType="fitXY"
+        android:adjustViewBounds="true"
+        imageUrl="@{model.imageUrl}"
+        tools:src="@drawable/bg_collapsed_header_home"
+        android:onClick="@{model::onClickBanner}"
+        tools:ignore="ContentDescription"
+        />
 </layout>

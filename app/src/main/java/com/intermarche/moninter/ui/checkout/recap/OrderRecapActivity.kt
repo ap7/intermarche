@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -21,11 +20,8 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.data.advertisement.AdClickAction
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.databinding.OrderRecapActivityLegacyBinding
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
@@ -36,7 +32,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -97,7 +92,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
     private val deliveryPartnerMessage by bindView<TextView>(R.id.order_recap_access_mode_delivery_partner_message)
     private val deliveryPartnerLogo by bindView<ImageView>(R.id.order_recap_access_mode_delivery_partner_logo)
 
-    private val luckyCartContainer by bindView<FrameLayout>(R.id.recap_lucky_cart_container)
+    private val luckyCartContainer by bindView<ImageView>(R.id.recap_lucky_cart_container)
 
     val disposable = CompositeDisposable()
 
@@ -135,22 +130,16 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
             order_recap_price_list.go()
             initLegacyViews()
             disposable += recapViewModel.getLuckyCartGame()
-                    .subscribe({ banner ->
-                                   banner.setOnAdClickListener(object : OnAdClickListener {
-                                       override fun onAdClicked(clickAction: AdClickAction) {
-                                           if (clickAction.type == AdClickAction.TYPE_GAME) {
-                                               clickAction.src?.let { gameUrl ->
-                                                   openCustomTab(gameUrl)
-                                               }
-                                           }
-                                       }
-                                   })
-                                   luckyCartContainer.addView(banner.getView(rootView, false))
-                               }, {
-                                   luckyCartContainer.removeAllViews()
-                                   luckyCartContainer.go()
-                                   Timber.e(it)
-                               })
+                .subscribe({ banner ->
+                    luckyCartContainer.setOnClickListener {
+                        openCustomTab(banner.target)
+                    }
+
+                    luckyCartContainer.loadUrl(banner.url)
+                }, {
+                   luckyCartContainer.go()
+                   Timber.e(it)
+                })
 
             setupPartnerInfos()
         }

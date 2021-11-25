@@ -17,7 +17,6 @@ import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -34,34 +33,15 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.DynamicPositionsRepository
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.NetworkInfoSource
-import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.*
+import com.intermarche.moninter.domain.account.*
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.EmailActivationService
-import com.intermarche.moninter.domain.account.GetOptInsUseCase
-import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
-import com.intermarche.moninter.domain.account.ResetPasswordUseCase
-import com.intermarche.moninter.domain.account.SignOutUseCase
-import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
-import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
-import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
@@ -89,7 +69,6 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -101,9 +80,9 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
+import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -118,6 +97,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -129,14 +109,10 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.system.AppVersionManager
-import com.intermarche.moninter.system.AppVersionStatusManager
-import com.intermarche.moninter.system.ApplicationInfo
-import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.system.UriToIntentMapperFactory
+import com.intermarche.moninter.system.*
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -146,18 +122,14 @@ import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.consomieux.*
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesProductViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountViewModel
-import com.intermarche.moninter.ui.account.management.ItmConnectViewModelFactory
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -180,12 +152,7 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelF
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
-import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
-import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
-import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
-import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
+import com.intermarche.moninter.ui.favourite.*
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoViewModelViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.MemoInputViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchListViewModelFactory
@@ -221,11 +188,7 @@ import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactor
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
-import com.intermarche.moninter.ui.store.AndroidLocationProvider
-import com.intermarche.moninter.ui.store.AndroidLocationSource
-import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.store.LocationProvider
-import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
+import com.intermarche.moninter.ui.store.*
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
@@ -242,7 +205,7 @@ import dagger.Provides
 import io.reactivex.subjects.PublishSubject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
-import java.util.Locale
+import java.util.*
 import javax.inject.Singleton
 
 @Module
@@ -1049,7 +1012,6 @@ class AppModule(private val application: Application) {
         return AdsFactory().apply {
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
                 addPartner(LUCKY_CART, luckyCartRepository)
-                addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }
     }

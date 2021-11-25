@@ -16,13 +16,9 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.PreferenceManager
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
-import com.batch.android.Batch
+import com.batch.android.*
 import com.batch.android.Batch.Messaging
 import com.batch.android.Batch.Messaging.LifecycleListener2
-import com.batch.android.BatchActivityLifecycleHelper
-import com.batch.android.BatchInAppMessage
-import com.batch.android.BatchModalContent
-import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
 import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
@@ -38,29 +34,28 @@ import com.intermarche.moninter.app.Vendors.*
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.tools.analytics.TagTasks
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
-import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.analytics.TagTasks
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
-import com.usabilla.sdk.ubform.Usabilla
-import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import com.jcminarro.philology.Philology
 import com.jcminarro.philology.PhilologyInterceptor
 import com.jcminarro.philology.PhilologyRepository
 import com.jcminarro.philology.PhilologyRepositoryFactory
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
@@ -68,12 +63,11 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
-import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 import timber.log.Timber.DebugTree
-import java.util.Locale
+import java.util.*
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
@@ -228,8 +222,7 @@ class MonInterApplication : BuildTypeApplication() {
         appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
-        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
-
+        DidomiFeatureFlipping.luckyCartEnabled = true
     }
 
     private fun addDidomiConsentListener() {
@@ -253,7 +246,7 @@ class MonInterApplication : BuildTypeApplication() {
                 Lucky_cart -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
-                        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
+                        DidomiFeatureFlipping.luckyCartEnabled = true
                     }
 
                 }

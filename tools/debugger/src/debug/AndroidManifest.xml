@@ -6,8 +6,7 @@
         <activity android:exported="true"
             android:label="@string/title_activity_debug_tools"
             android:name=".settings.DebugToolsActivity"
-            android:roundIcon="@mipmap/ic_setting_launcher"
-            android:taskAffinity=".settings.DebugToolsActivity">
+            android:roundIcon="@mipmap/ic_setting_launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

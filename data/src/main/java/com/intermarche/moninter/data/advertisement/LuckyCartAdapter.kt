@@ -20,18 +20,8 @@ class LuckyCartAdapter(val luckyCartRepository: LuckyCartRepository)
             }
         }
 
-        if (params.getBoolean(AdsFactory.LUCKY_GAME, false)) {
-            return fetchBanner()
-        }
-
         return Single.error(Exception("insufficient params"))
 
-    }
-
-    private fun fetchBanner(): Single<Banner> {
-        return luckyCartRepository.getGameAd().flatMap {
-            Single.just(LuckyCartBanner(it))
-        }
     }
 
     private fun fetchBanner(pdvId: String, pageType: String): Single<Banner> {

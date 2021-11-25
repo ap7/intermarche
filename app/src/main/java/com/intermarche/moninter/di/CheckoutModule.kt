@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -249,7 +250,7 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideOrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
-                                          adsFactory: AdsFactory,
+                                          luckyCartUseCase: LuckyCartUseCase,
                                           orderRecapUseCase: OrderRecapUseCase,
                                           shoppingCartSummary: ShoppingCartSummary,
                                           shoppingCart: ShoppingCart,
@@ -263,7 +264,7 @@ class CheckoutModule {
                                           addressesUseCase: CheckoutAddressesUseCase,
                                           userProfile: UserProfile,
                                           recommendationUseCase: RecommendationUseCase) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
-                                                                                                 adsFactory,
+                                                                                                 luckyCartUseCase,
                                                                                                  orderRecapUseCase,
                                                                                                  shoppingCartSummary,
                                                                                                  shoppingCart,

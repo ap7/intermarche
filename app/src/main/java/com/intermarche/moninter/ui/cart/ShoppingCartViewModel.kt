@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
@@ -155,11 +156,12 @@ class ShoppingCartViewModel(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
-                shoppingCart.alcoholPresentObservable().distinctUntilChanged(),
-                shoppingCart.lastValorisationForCartsV2.distinctUntilChanged(),
+                shoppingCart.observeSynchronizedItems(),
                 observeCartAcceptsSubstitution(),
-        ) { sellerToItems, universes, eCommerceStatus, isAlcoholPresent, lastValorisation, cartAcceptsSubstitionOptionel ->
-            Triple(eCommerceStatus, isAlcoholPresent, mapToCartUiV2(sellerToItems, universes, lastValorisation, cartAcceptsSubstitionOptionel))
+        ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstitionOptionel ->
+            Triple(eCommerceStatus,
+                (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct?: false,
+                mapToCartUiV2(synchronizedItems, sellerToItems, universes, cartAcceptsSubstitionOptionel))
         }
     }
 
@@ -210,7 +212,11 @@ class ShoppingCartViewModel(
         return shoppingCart.getItems(ALL).mapNotNull { it.product.itemId }
     }
 
-    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: MutableMap<String, PreOrderStatus>, cartAcceptsSubstitionOptionel: Optional<Boolean>):
+    private fun mapToCartUiV2(
+        synchronizedItems: SynchronizedItems,
+        sellerToItems: MutableMap<CartSeller, List<Item>>,
+        universes: List<ProductCategory>,
+        cartAcceptsSubstitionOptionel: Optional<Boolean>):
             Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
@@ -219,16 +225,23 @@ class ShoppingCartViewModel(
 
         //Manage every seller cart
         sellerToItems.forEach { entry ->
-            val preOrderStatus: PreOrderStatus? = allPreOrderStatus[entry.key.id]
-            val uiBenefits = getBenefitsFromStatus(Optional(preOrderStatus))?.also { uiCartBenefits ->
-                uiSellerCartBenefits[entry.key.id] = uiCartBenefits
-            }
+            val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
+                ?.find { entry.key.id == it.seller?.id }
+
+            val uiBenefits = cart?.valorization?.let { valorization ->
+                getBenefitsFromStatus(Optional(
+                    PreOrderStatus(
+                        valorization.totalLoyaltyCardBenefit,
+                        valorization.totalDiscount,
+                        cart.animations,
+                        valorization.collectors?: emptyList())))
+                }?.also { uiCartBenefits ->
+                    uiSellerCartBenefits[entry.key.id] = uiCartBenefits
+                }
+
             val animationsList: MutableList<ShopAnimation> = mutableListOf()
-            val preOrderStatusAnimations = preOrderStatus?.animations
-            val jackpotAnimations = preOrderStatus?.animations?.filter {
-                it.isJackpotGame
-            }
-            val regularAnimations = preOrderStatus?.animations?.filter { !it.isJackpotGame }
+            val jackpotAnimations = cart?.animations?.filter { it.isJackpotGame }
+            val regularAnimations = cart?.animations?.filter { !it.isJackpotGame }
             if (!jackpotAnimations.isNullOrEmpty()) {
                 jackpotAnimations?.forEach { shopAnimation ->
                     val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
@@ -239,7 +252,7 @@ class ShoppingCartViewModel(
                     animationsList.add(it)
                 }
             } else {
-                preOrderStatusAnimations?.map {
+                cart?.animations?.map {
                     animationsList.add(it)
                 }
             }
@@ -260,15 +273,22 @@ class ShoppingCartViewModel(
                 }
             })
 
-            map[entry.key.id] = FourUple(entry.value.toUiCartV2(entry.key.name
-                    ?: entry.key.id, locale, currency, androidResources, preOrderStatus?.totalDiscount
-                    ?: 0.0, shoppingCart.getCartPrice(entry.key.id), isUserSignedIn, cartAcceptsSubstitionOptionel), universes,
-                    uiBenefits,
-                    animations)
+            map[entry.key.id] = FourUple(
+                entry.value.toUiCartV2(
+                    entry.key.name ?: entry.key.id,
+                    locale,
+                    currency,
+                    androidResources,
+                    cart?.valorization?.totalDiscount?: 0.0,
+                    cart?.amount?: shoppingCart.getCartPrice(entry.key.id),
+                    isUserSignedIn,
+                    cartAcceptsSubstitionOptionel),
+                universes,
+                uiBenefits,
+                animations)
         }
 
         return map
-
     }
 
 

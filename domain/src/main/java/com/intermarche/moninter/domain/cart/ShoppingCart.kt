@@ -285,6 +285,19 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
+    fun observeSynchronizedItems(): Observable<SynchronizedItems> {
+        return shoppingCartRepository.changes
+            .map {
+                if (it.isPresent) {
+                    it.get()
+                } else {
+                    SynchronizedItems.Empty
+                }
+            }
+            .startWith(SynchronizedItems.Empty)
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.io())
+    }
 
     fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
             shoppingCartRepository
@@ -473,7 +486,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             } else cart.seller?.id
             sellerId?.let { id ->
                 valorization?.let {
-                    cartsValorizations[id] = PreOrderStatus(valorization.totalLoyaltyCardBenefit, valorization.totalDiscount, cart.animations, valorization.collectors
+                    cartsValorizations[id] = PreOrderStatus(
+                        valorization.totalLoyaltyCardBenefit,
+                        valorization.totalDiscount,
+                        cart.animations,
+                        valorization.collectors
                             ?: emptyList())
                 }
             }

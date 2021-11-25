@@ -33,7 +33,8 @@ import java.util.Currency
 import java.util.Locale
 
 
-data class UiCartV2(val sellerName: String, val totalPrice: Double,
+data class UiCartV2(val sellerName: String,
+                    val totalPrice: Double,
                     val totalEconomies: Double,
                     val totalCount: String,
                     val items: Collection<UiCartItem>,

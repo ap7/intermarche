@@ -1,15 +1,19 @@
 package com.intermarche.moninter.system
 
 import android.os.Bundle
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.colorResource
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity.Companion.FEEDBACK_SEGMENT_KEY
+import com.intermarche.moninter.ui.shared.composable.Loader
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
 
@@ -24,7 +28,6 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
             }
         }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         injector.appComponent().inject(this)
@@ -37,6 +40,16 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                 if ((uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
                         (application as MonInterApplication).isAppRunning(this)
                 ) {
+                    // If here, we shouldn't display Splashscreen but a simple loading view
+                        // while redirecting to the proper deeplink screen
+                    findViewById<ComposeView>(R.id.compose_view).apply {
+                        show()
+                        setContent {
+                            MonInterTheme {
+                                Loader(colorBackground = colorResource(R.color.white))
+                            }
+                        }
+                    }
                     uriToIntentMapper.dispatchData(uri)
                     finishRequest = true
                 } else {

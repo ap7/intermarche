@@ -89,14 +89,14 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                     )
                 }
             }
-
-            recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                    super.onScrolled(recyclerView, dx, dy)
-                    viewModel.onFiltersFabExpanded(dy <= 0)
-                }
-            })
         }
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                viewModel.onFiltersFabExpanded(dy <= 0)
+            }
+        })
+
 
         productListViewManager = ProductListViewManager(recyclerView,
                                                         view.findViewById(R.id.product_list_emptyview),
@@ -174,7 +174,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                        selectedFilters = selectedFilters,
                                        items = productListResult.products,
                                        containsAlcoholBanner = productListResult.containsAlcohol
-                                               ?: false)
+        )
     }
 
 

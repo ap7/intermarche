@@ -14,7 +14,6 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -22,6 +21,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -66,7 +66,6 @@ import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
@@ -83,6 +82,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -109,7 +109,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                         val onlinePreferences: OnlinePreferences,
                         tagContext: TagContext,
                         val tagManager: TagManager,
-                        val adsFactory: AdsFactory,
+                        val luckyCartUseCase: LuckyCartUseCase,
                         val orderErrorMapper: ErrorMapper,
                         val paymentUseCase: PaymentUseCase) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
 

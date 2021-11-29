@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -32,7 +32,7 @@ class AccountViewModelTest {
     private val store = Data().domain.store
     private val storeStatusNotPresent = UserShouldChoose
     private val storeStatusPresent = StorePresent(store)
-    private val adsFactory : AdsFactory = mock()
+    private val adsFactory : LuckyCartUseCase = mock()
 
     @Before
     fun before() {

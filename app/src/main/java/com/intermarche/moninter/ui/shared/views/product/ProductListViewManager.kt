@@ -14,7 +14,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -31,12 +31,12 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val progressBar: ProgressBar,
                              private val callbacks: Callbacks?,
                              filterEnabled: Boolean = true,
-                             sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
                              private val tagManager: TagManager,
                              private val isProductReplace: Boolean = false,
-                             private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
+                             private val isUserConnected: Boolean,
+                             private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -56,7 +56,11 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, tagManager = tagManager)
+        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, tagManager = tagManager, object : ProductListAdapter.LuckyCartClickListener {
+            override fun onAdClicked(luckyCartAd: LuckyCartAd) {
+                luckyCartClickListener?.onAdClicked(luckyCartAd)
+            }
+        })
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
@@ -108,7 +112,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         }
     }
 
-    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int) {
+    fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int) {
         productsAdapter.setLuckyCartBanner(banner, position, repeatAfter)
     }
 

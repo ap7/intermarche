@@ -42,6 +42,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.TYPE_ACTION_BOUTIQUES
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
@@ -67,6 +69,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity

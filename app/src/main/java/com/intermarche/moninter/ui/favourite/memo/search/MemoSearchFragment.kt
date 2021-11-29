@@ -1,12 +1,11 @@
 package com.intermarche.moninter.ui.favourite.memo.search
 
 import android.os.Bundle
-import android.view.View
-import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -15,8 +14,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
-import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.utils.injector
@@ -72,15 +69,18 @@ class MemoSearchFragment : BaseListProductFragment<MemoSearchListViewModelFactor
 }
 
 
-class MemoSearchListViewModelFactory(private val productSearchRepository: ProductSearchRepository,
-                                     val shoppingCart: ShoppingCart,
-                                     private val locale: Locale,
-                                     private val resources: AndroidResources,
-                                     private val exceptionReporter: ExceptionReporter,
-                                     private val userSession: UserSession,
-                                     private val tagContext: TagContext,
-                                     private val storesManager: UserStoresManager) : ProductListViewModelFactory() {
+class MemoSearchListViewModelFactory(
+        private val productSearchRepository: ProductSearchRepository,
+        val shoppingCart: ShoppingCart,
+        private val locale: Locale,
+        private val resources: AndroidResources,
+        private val exceptionReporter: ExceptionReporter,
+        private val userSession: UserSession,
+        private val tagContext: TagContext,
+        private val storesManager: UserStoresManager,
+        private val luckyCartUseCase: LuckyCartUseCase,
+) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList<Any?> {
-        return BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, null, modeFilter = Mode.SEARCH)
+        return BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, luckyCartUseCase = luckyCartUseCase, modeFilter = Mode.SEARCH)
     }
 }

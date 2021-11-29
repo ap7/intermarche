@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.search
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -24,9 +28,17 @@ import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
+import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Locale
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
+import java.util.*
 import kotlin.math.max
+import kotlin.properties.Delegates
 
 
 class SearchViewModelFactory(private val networkInfoStream: NetworkInfoStream,
@@ -39,9 +51,10 @@ class SearchViewModelFactory(private val networkInfoStream: NetworkInfoStream,
                              private val userSession: UserSession,
                              private val tagContext: TagContext,
                              private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                             private val remoteParamsUseCase: RemoteParamsUseCase) {
+                             private val remoteParamsUseCase: RemoteParamsUseCase,
+                             private val luckyCartUseCase: LuckyCartUseCase) {
     fun supply(): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase)
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase)
     }
 }
 
@@ -56,20 +69,43 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       tagContext: TagContext,
                       private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                       override val remoteParamsUseCase: RemoteParamsUseCase,
-                      modeFilter: Mode) : BaseViewModelProductList<kotlin.Any?>(productListRepository = productSearchRepository,
-                                                                   shoppingCart = shoppingCart,
-                                                                   storesManager = storesManager,
-                                                                   userSession = userSession,
-                                                                   tagContext = tagContext,
-                                                                   resources = resources,
-                                                                   adsFactory = null,
-                                                                   exceptionReporter = exceptionReporter,
-                                                                   locale = locale,
-                                                                   modeFilter = modeFilter,
-                                                                   remoteParamsUseCase = remoteParamsUseCase) {
+                      modeFilter: Mode,
+                      luckyCartUseCase: LuckyCartUseCase) : BaseViewModelProductList<Any?>(productListRepository = productSearchRepository,
+        shoppingCart = shoppingCart,
+        storesManager = storesManager,
+        userSession = userSession,
+        tagContext = tagContext,
+        resources = resources,
+        luckyCartUseCase = luckyCartUseCase,
+        exceptionReporter = exceptionReporter,
+        locale = locale,
+        modeFilter = modeFilter,
+        remoteParamsUseCase = remoteParamsUseCase) {
 
+    private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
+    private val _luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
+    val luckyCartAd: LiveData<LuckyCartAd?> = _luckyCartAd
+
+    private var lucyCartCategorySearchId by Delegates.observable("") { _, _, newValue ->
+        if (newValue.isNotBlank()) {
+            luckyCartDisposable.clear()
+            luckyCartDisposable += loadLuckyCartBanner(newValue)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                        _luckyCartAd.value = it
+                    }, {
+                        Timber.e(it)
+                        _luckyCartAd.value = null
+                    })
+
+        }
+    }
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
+        productList.luckyCartSearchCategoryId?.let {
+            lucyCartCategorySearchId = it
+        }
         return if (productList.lastPageIndex <= productList.totalPageCount) {
             lastProductList.addPage(productList, exceptionReporter)
         } else {
@@ -94,9 +130,9 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     fun setSearchQuery(query: String,
                        filters: List<Query.Filter>) {
         queryParams.accept(QueryParamsSearch(page = 1,
-                                             searchText = query,
-                                             filters = filters,
-                                             totalPages = max(lastProductList.totalPageCount, 1)))
+                searchText = query,
+                filters = filters,
+                totalPages = max(lastProductList.totalPageCount, 1)))
     }
 
 
@@ -117,6 +153,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
 
     fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)
+    override fun onCleared() {
+        luckyCartDisposable.clear()
+        super.onCleared()
+    }
 }
 
 

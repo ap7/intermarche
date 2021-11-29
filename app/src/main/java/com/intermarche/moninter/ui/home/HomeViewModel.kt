@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.home
 
 import android.content.Context
 import android.net.Uri
-import android.os.Bundle
 import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -15,14 +14,13 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
@@ -69,7 +67,6 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
-import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -101,7 +98,6 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.toState
@@ -139,7 +135,7 @@ class HomeViewModel(
         private val androidResources: AndroidResources,
         private val userLocalStoreRepository: UserLocalStoreRepository,
         private val tgtgRepository: TGTGRepository,
-        val adsFactory: AdsFactory,
+        val luckyCartUseCase: LuckyCartUseCase,
         tagContext: TagContext,
         val onlinePreferences: OnlinePreferences,
         val remoteHomeRowRepo: RemoteHomeRowRepo,
@@ -163,6 +159,8 @@ class HomeViewModel(
     val goToADOption: MutableLiveData<Pair<String, StoFormatOptionType>> = MutableLiveData()
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
+    val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
+    private val luckyCartCompositeDisposable = CompositeDisposable()
 
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
@@ -225,7 +223,6 @@ class HomeViewModel(
     val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
-
 
 
     fun observeSearchType(): Observable<SearchType> = observeSearchType(storesManager)
@@ -412,21 +409,17 @@ class HomeViewModel(
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
     fun retryGalleries(forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(forceLoad = forceLoad)
 
-    var previousLuckyCartParams: Bundle? = null
 
-    fun loadLuckyCartBanner(pdvId: String? = null): Single<Banner> {
-        adsFactory.clear(LUCKY_CART)
-        return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
-            pdvId?.let {
-                putString(AdsFactory.KEY_PDV_ID, it)
-                putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_HOME)
-                previousLuckyCartParams = this
-            } ?: previousLuckyCartParams?.let {
-                putAll(it)
-            }
-        })
+    fun loadLuckyCartBanner() {
+        luckyCartCompositeDisposable.clear()
+        luckyCartCompositeDisposable += luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               luckyCartAd.value = it
+                           }, {
+                               luckyCartAd.value = null
+                           })
     }
 
     fun observeTgt(pdv: String): Observable<TGTGLink> {
@@ -560,7 +553,7 @@ class HomeViewModel(
                                                                                        } else {
                                                                                            viewModelItems.add(HomeCustomisation.items.indexOf(SHOPANIMATION), HomeShopAnimationsViewModel(animations, object : HomeShopAnimationsListener {
                                                                                                override fun onGotoUrl(url: String) {
-                                                                                                   goToUrl.value = Pair(Uri.parse(url),null)
+                                                                                                   goToUrl.value = Pair(Uri.parse(url), null)
                                                                                                }
 
                                                                                                override fun onGotoShop(shopId: String) {
@@ -632,6 +625,7 @@ class HomeViewModel(
         super.onCleared()
         disposables.clear()
         remoteEditoDisposables.clear()
+        luckyCartCompositeDisposable.clear()
     }
 
 

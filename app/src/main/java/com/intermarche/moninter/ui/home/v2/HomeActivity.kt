@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -20,7 +21,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -40,6 +40,7 @@ import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -70,6 +71,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
@@ -134,13 +136,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     private var storeMessageContainer: View? = null
 
     private var pdvId: String? = null
-    var initialIndexHomeCustomisation = 1
     var hasPdvMessage = false
 
 
     val disposables = CompositeDisposable()
     private val storeDisposable = CompositeDisposable()
-    private val luckyCartDisposable = CompositeDisposable()
     private val lifeTimeDisposables = CompositeDisposable()
 
     @Inject
@@ -259,7 +259,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         })
 
 
-        viewModel.goToShop.observe(this,{
+        viewModel.goToShop.observe(this, {
             startActivity(ShopActivity.createIntent(this, it))
         })
 
@@ -326,6 +326,13 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                                }
                            },
                            { error -> Timber.w(error) })
+        bindings.luckyCartBanner.setContent {
+            val luckyCartAdState = viewModel.luckyCartAd.observeAsState()
+            LuckyCartBannerCompose(luckyCartAdState.value, false, onLuckyCartAdCLick = {
+                viewModel.luckyCartUseCase.trackClick(it)
+                this.handleLuckyCartClick(it)
+            })
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -539,7 +546,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     }
 
 
-
     private fun trackRemoteRowClick(eventName: String) {
         tagManager.tagEvent(
                 this,
@@ -595,8 +601,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 }
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(this, screenName, contentSquareScreenName)
-                loadBanner(storeStatus)
-
+                viewModel.loadLuckyCartBanner()
             }
             else -> {
             }
@@ -614,34 +619,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             root_scroll.addView(storeMessageContainer, 1)
         } ?: kotlin.run {
             hasPdvMessage = false
-        }
-
-    }
-
-
-    private fun loadBanner(storeStatus: StorePresent? = null) {
-
-        luckyCartDisposable.clear()
-
-        luckyCartDisposable += viewModel.loadLuckyCartBanner(storeStatus?.store?.id)
-                .subscribe({
-                               displayBanner(it)
-                           }, {
-                               removeBanner(it)
-                           })
-    }
-
-    private fun displayBanner(banner: Banner) {
-        removeBanner()
-        addLuckyCartClick(banner)
-        luckyCartBanner.addView(banner.getView(rootView, false))
-        luckyCartBanner.show()
-    }
-
-    private fun removeBanner(error: Throwable? = null) {
-        luckyCartBanner.removeAllViews()
-        error?.let {
-            luckyCartBanner.go()
         }
 
     }
@@ -674,17 +651,14 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         super.onPause()
         disposables.clear()
         storeDisposable.clear()
-        luckyCartDisposable.clear()
     }
 
     override fun onDestroy() {
         lifeTimeDisposables.clear()
         disposables.clear()
-        luckyCartDisposable.clear()
         viewModel.homeGalleries.listener = null
         super.onDestroy()
     }
-
 
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
@@ -741,14 +715,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     }
 
 
-
-
 //================================================
 // Private methods
 //================================================
-
-
-
 
 
     private fun onRefreshAll() {
@@ -759,7 +728,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
             retryPendingOrders()
             retryShopAnimationsLoad()
             retryGalleries()
-            loadBanner()
             storeDisposable += forceRefreshStore()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())

@@ -14,6 +14,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.product.ProductListResult
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -23,11 +24,13 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
+import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.*
@@ -77,15 +80,15 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
-        val headerView =  view.findViewById<View>(R.id.product_list_header)
+        val headerView = view.findViewById<View>(R.id.product_list_header)
 
         val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
         if (fabFilter != null) {
             fabFilter.setContent {
                 FABFiltersComponent(state = viewModel.filtersFabState) {
                     FiltersFragment.show(
-                        viewModel.getFiltersViewModelFactory(),
-                        parentFragmentManager
+                            viewModel.getFiltersViewModelFactory(),
+                            parentFragmentManager
                     )
                 }
             }
@@ -99,17 +102,21 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
 
         productListViewManager = ProductListViewManager(recyclerView,
-                                                        view.findViewById(R.id.product_list_emptyview),
-                                                        headerView,
-                                                        view.findViewById(R.id.product_list_progressbar),
-                                                        this,
-                                                        filterEnabled = true,
-                                                        sortOrderEnabled = true,
-                                                        headerEnabled = true,
-                                                        isProductReplace = isReplace,
-                                                        isUserConnected = viewModel.userSession.isSignedIn(),
-                                                        tagContext = tagContext,
-                                                        tagManager = tagManager)
+                view.findViewById(R.id.product_list_emptyview),
+                headerView,
+                view.findViewById(R.id.product_list_progressbar),
+                this,
+                filterEnabled = true,
+                headerEnabled = true,
+                tagContext = tagContext,
+                tagManager = tagManager,
+                isProductReplace = isReplace,
+                isUserConnected = viewModel.userSession.isSignedIn(),
+                object :ProductListAdapter.LuckyCartClickListener{
+                    override fun onAdClicked(luckyCartAd: LuckyCartAd) {
+                        activity?.handleLuckyCartClick(luckyCartAd)
+                    }
+                })
         viewModel.alertUserToConnect.observe(viewLifecycleOwner, {
             if (it == true) {
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
@@ -119,13 +126,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     private fun setupBanner() {
         disposables += viewModel.loadLuckyCartBanner(getIdLuckyCart())
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ banner ->
                                productListViewManager.setLuckyCartBanner(banner, luckyCartPosition, luckyCartRepeatAfter)
-                               activity?.let { context ->
-                                   if (context is NavigableActivity) {
-                                       context.addLuckyCartClick(banner)
-                                   }
-                               }
                            }, {
                                Timber.i(it)
                            })

@@ -9,9 +9,8 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.advertisement.AdClickAction
-import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.TYPE_ACTION_BOUTIQUES
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -29,11 +28,13 @@ import javax.inject.Inject
 
 const val CUSTOM_CONTEXT = "custom_context_key"
 
-abstract class NavigableActivity(private val layoutId: Int,
-                                 protected var type: Type,
-                                 private var isRootActivity: Boolean = false,
-                                 private val useNavigableCoordinatorLayout: Boolean = true,
-                                 remoteConfigFetchEnabled:Boolean=false ) : BaseActivity(R.layout.navigable_activity,remoteConfigFetchEnabled= remoteConfigFetchEnabled), OnTabSelectedListener {
+abstract class NavigableActivity(
+        private val layoutId: Int,
+        protected var type: Type,
+        private var isRootActivity: Boolean = false,
+        private val useNavigableCoordinatorLayout: Boolean = true,
+        remoteConfigFetchEnabled: Boolean = false,
+) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
@@ -72,12 +73,11 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     private fun checkAvailableNotifications() {
         val availableNotifications = notificationRepository.getAvailableNotifications()
-        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let {tab ->
+        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let { tab ->
 
-            availableNotifications.firstOrNull{it.isUnread}?.let {
+            availableNotifications.firstOrNull { it.isUnread }?.let {
                 tab.setIcon(R.drawable.ic_account_notification)
-            } ?:
-            if (tab.isSelected) {
+            } ?: if (tab.isSelected) {
                 tab.setIcon(R.drawable.ic_account)
                 tab.decorateWithSelectedDrawable()
             } else {
@@ -116,7 +116,7 @@ abstract class NavigableActivity(private val layoutId: Int,
     }
 
     override fun onBackPressed() {
-        if (!dismissUsabileFragmentsIfNeeded()){
+        if (!dismissUsabileFragmentsIfNeeded()) {
             if (isRootActivity) {
                 NavigationBehaviour.onBackPressed(this)
             } else {
@@ -188,21 +188,6 @@ abstract class NavigableActivity(private val layoutId: Int,
     enum class Type(val index: Int) {
         STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
     }
-
-    fun addLuckyCartClick(banner: Banner) {
-        banner.setOnAdClickListener(object : OnAdClickListener {
-            override fun onAdClicked(clickAction: AdClickAction) {
-                when (clickAction.type) {
-                    AdClickAction.TYPE_BOUTIQUES -> {
-                        clickAction.ref?.let { ref ->
-                            goTo(ShopActivity.createIntent(this@NavigableActivity, ref, clickAction.src))
-                        }
-                    }
-                }
-            }
-        })
-    }
-
 
 
 }

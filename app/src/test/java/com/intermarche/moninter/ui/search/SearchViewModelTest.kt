@@ -2,11 +2,15 @@ package com.intermarche.moninter.ui.search
 
 import android.content.SharedPreferences
 import android.os.Build
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -61,10 +65,15 @@ class SearchViewModelTest {
     @JvmField
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule: InstantTaskExecutorRule = InstantTaskExecutorRule()
+
     @Mock private lateinit var networkInfoStream: NetworkInfoStream
     @Mock private lateinit var productSearchRepository: ProductSearchRepository
     @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var errorReporter: ExceptionReporter
+    @Mock private lateinit var luckyCartUseCase: LuckyCartUseCase
     private val productData = ProductData()
     private val storeData = StoreData()
     private val filterData = FilterData()
@@ -89,7 +98,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(),modeFilter = SEARCH,remoteParamsUseCase = mock())
+                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(),modeFilter = SEARCH,remoteParamsUseCase = mock(), luckyCartUseCase = luckyCartUseCase)
         FeatureFlippingLocal.init(mockPreferences)
     }
 
@@ -401,6 +410,27 @@ class SearchViewModelTest {
 
         verify(productSearchRepository).getProductByQuery(any(), argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) }, any())
 
+    }
+
+    @Test
+    fun should_call_lucky_cart_when_have_id(){
+        // Given
+        given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = listOf(),
+                        luckyCartSearchCategoryId = "123",
+                        containsAlcohol = false))
+            }
+        }
+        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,"123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
+        searchViewModel.productListSubject.test()
+        searchViewModel.setSearchQuery("query", emptyList())
+
+        verify(luckyCartUseCase).getLuckyCartAd(eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"))
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

@@ -682,8 +682,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository) =
-            LuckyCartUseCase(luckyCartRepository)
+    fun provideLuckyCartUseCase(luckyCartRepository: LuckyCartRepository, storesManager: UserStoresManager) =
+            LuckyCartUseCase(luckyCartRepository = luckyCartRepository, storesManager = storesManager)
 
     @Provides
     @Singleton

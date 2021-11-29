@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.product.families
 
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.NetworkUnavailableException
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Sort
@@ -46,7 +46,7 @@ class ProductListViewModelTest {
     private lateinit var resources: AndroidResources
     private val exceptionReporter: ExceptionReporter = mock()
     private val storesManager: UserStoresManager = mock()
-    private val adsFactory: AdsFactory = mock()
+    private val adsFactory: LuckyCartUseCase = mock()
     private val remoteParamsUseCase: RemoteParamsUseCase = mock()
 
     @Before
@@ -58,7 +58,7 @@ class ProductListViewModelTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter, tagContext = mock(), adsFactory = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter, tagContext = mock(), luckyCartUseCase = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 
     @Test

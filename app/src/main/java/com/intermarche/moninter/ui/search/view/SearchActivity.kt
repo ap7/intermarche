@@ -21,6 +21,7 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPL
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.databinding.SearchActivityBinding
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -56,28 +57,26 @@ import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
-import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.*
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
+import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
-                                         useNavigableCoordinatorLayout = false),
+        useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback, HomeGalleryViewModel.Listener {
 
     companion object {
@@ -151,7 +150,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             searchViewManager.productListViewManager.addCriteoButterFly(it)
         })
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        var initialQuery = intent.getStringExtra(ARG_QUERY)?: ""
+        var initialQuery = intent.getStringExtra(ARG_QUERY) ?: ""
 
         var showScan = true
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
@@ -171,7 +170,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         })
 
-        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
+        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager, luckyCartClickListener = object : ProductListAdapter.LuckyCartClickListener {
+            override fun onAdClicked(luckyCartAd: LuckyCartAd) {
+                this@SearchActivity.handleLuckyCartClick(luckyCartAd)
+            }
+        })
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
         autocompleteViewModel.productCellListener = getProductCellListener()
@@ -186,6 +189,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.onShelvesClick.observe(this, Observer {
             goTo(ProductUniversesActivity.createIntent(this))
         })
+
 
         search_last_layout.itemAnimator = DefaultItemAnimator()
 
@@ -251,6 +255,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
             }
         })
+        viewModel.luckyCartAd.observe(this,{luckyCartAd->
+            luckyCartAd?.let {
+                searchViewManager.productListViewManager.setLuckyCartBanner(it, 5, 30)
+            }
+        })
     }
 
     private fun getProductCellListener(): ProductRegularListener {
@@ -259,7 +268,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                     viewModel.updateItemQuantity(model.product, quantity)
                 }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-                                  searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                        searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
             }
 
             override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
@@ -327,9 +336,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ filters ->
-                                   setResultsMode(options.keyword, filters)
-                               },
-                               { startActivity(intentFor<SplashScreenActivity>()) })
+                        setResultsMode(options.keyword, filters)
+                    },
+                            { startActivity(intentFor<SplashScreenActivity>()) })
         }
     }
 
@@ -338,49 +347,50 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({
-                               snackbars += displaySnackbar(view = contentView,
-                                                            messageResId = R.string.search_snackbar_no_network,
-                                                            actionResId = R.string.search_snackbar_cta_ok,
-                                                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                                   snackbar.dismiss()
-                               })
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
-                           })
+                    snackbars += displaySnackbar(view = contentView,
+                            messageResId = R.string.search_snackbar_no_network,
+                            actionResId = R.string.search_snackbar_cta_ok,
+                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                        snackbar.dismiss()
+                    })
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
+                })
         if (!blockReload) {
             disposables += viewModel.productList
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
-                                   snackbars.forEach { it.dismiss() }
-                                   when {
-                                       state.success -> state.asSuccess().data.let { productList ->
-                                           tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
-                                           tagManager.trackScreenCriteo(StoSearchPage)
-                                           val selectedFilters = viewModel.filters?.filter { it.state == Query.FilterState.SELECTED } ?: emptyList()
-                                           tagFilters(selectedFilters)
-                                           searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                                     selectedFilters = selectedFilters,
-                                                                     items = productList.products,
-                                                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
+                        snackbars.forEach { it.dismiss() }
+                        when {
+                            state.success -> state.asSuccess().data.let { productList ->
+                                tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
+                                tagManager.trackScreenCriteo(StoSearchPage)
+                                val selectedFilters = viewModel.filters?.filter { it.state == Query.FilterState.SELECTED }
+                                        ?: emptyList()
+                                tagFilters(selectedFilters)
+                                searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                        selectedFilters = selectedFilters,
+                                        items = productList.products,
+                                        recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
 //                                                                     When we add it to search, uncomment this line
 //                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
-                                                                     containsAlcoholBanner = false)
-                                           tagManager.sendFinishDisplayProductsBySearch()
-                                           tagManager.tagScreenView(this, screenName)
-                                       }
-                                       state.error -> {
-                                           tagContext.updateSearchResult(0, 0)
-                                           tagManager.trackScreenCriteo(StoSearchPage)
-                                           tagManager.tagScreenView(this, screenName)
-                                           handleError(state.asError())
-                                       }
-                                       state.loading -> searchViewManager.onLoading()
-                                   }
-                               }, {
-                                   Timber.e(it)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
-                               })
+                                        containsAlcoholBanner = false)
+                                tagManager.sendFinishDisplayProductsBySearch()
+                                tagManager.tagScreenView(this, screenName)
+                            }
+                            state.error -> {
+                                tagContext.updateSearchResult(0, 0)
+                                tagManager.trackScreenCriteo(StoSearchPage)
+                                tagManager.tagScreenView(this, screenName)
+                                handleError(state.asError())
+                            }
+                            state.loading -> searchViewManager.onLoading()
+                        }
+                    }, {
+                        Timber.e(it)
+                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                    })
         } else {
             blockReload = false
         }
@@ -601,7 +611,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-                                   searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
 

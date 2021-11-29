@@ -50,7 +50,9 @@ internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
     else -> throw IllegalArgumentException("Unknown value $this")
 }
 
-internal fun Query.Filter.toJson() = ProductSearchFilterJson(id.toIntOrNull()?:0, type.toJson(), name, productCount?:0)
+internal fun Query.Filter.toJson() = ProductSearchFilterJson(id.toIntOrNull()
+                                                                     ?: 0, type.toJson(), name, productCount
+                                                                     ?: 0)
 
 internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<ScoreLevel> = emptyList()) = ProductList(metadata.totalProductCount,
                                                                                                                     metadata.currentPage,
@@ -58,6 +60,7 @@ internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<Score
                                                                                                                     products.toProducts(scoreLevels = scoreLevelList),
                                                                                                                     filters.map { it.toFilter() },
                                                                                                                     metadata.resultsPerPage,
-                                                                                                                    isPresentAlcoholProduct)
+                                                                                                                    isPresentAlcoholProduct,
+                                                                                                                    luckyCartSearchCategoryId = metadata.categories?.filter { it.categoryId != null && it.productCount != null }?.maxByOrNull { it.productCount!! }?.categoryId)
 
 internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id.toString(), type.toFilterType(), name, productCount)

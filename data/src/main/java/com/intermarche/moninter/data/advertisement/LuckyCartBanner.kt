@@ -1,32 +1,30 @@
-package com.intermarche.moninter.data.advertisement
 
-import android.content.Context
+package com.intermarche.moninter.data.advertisement
+/*
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams
 import android.widget.ImageView
-import android.widget.ImageView.ScaleType.CENTER_INSIDE
 import android.widget.ImageView.ScaleType.FIT_XY
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameResponse
-import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import timber.log.Timber
 
 class LuckyCartBanner : Banner {
-    private var luckyCartRepository: LuckyCartRepository? = null
-    private var pdvId: String? = null
-    private var luckyCartAd: LuckyCartAd? = null
+*/
+/*
 
-    companion object {
-        const val LUCK_BANNER_RATIO_LIST = 0.38
-    }
 
-    constructor(luckyCartRepository: LuckyCartRepository, pdvId: String, ad: LuckyCartAd) {
-        this.luckyCartRepository = luckyCartRepository
+    private var luckyCartGame: LuckyCartGameResponse? = null
+
+    constructor(pdvId: String, ad: LuckyCartAd) {
         this.pdvId = pdvId
         this.luckyCartAd = ad
+    }
+
+    constructor(luckyCartGameResponse: LuckyCartGameResponse) {
+        this.luckyCartGame = luckyCartGameResponse
     }
 
     private var onAdClickListener: OnAdClickListener? = null
@@ -51,7 +49,7 @@ class LuckyCartBanner : Banner {
             trackClick()
             notifyClick()
         }
-        val imageUrl: String? = luckyCartAd?.image_url
+        val imageUrl: String? = luckyCartAd?.imageUrl ?: luckyCartGame?.imageUrl
         imageUrl?.let {
             Glide.with(parent.context).load(it).into(banner)
         }
@@ -65,12 +63,17 @@ class LuckyCartBanner : Banner {
                 ad.action?.let { banner ->
                     banner.type?.let { type ->
                         banner.ref?.let { ref ->
-                            callback.onAdClicked(AdClickAction(type, ref, ad.image_url))
+                            callback.onAdClicked(AdClickAction(type, ref, ad.imageUrl))
                         }
                     }
                 }
             }
 
+            luckyCartGame?.let { game ->
+                game.gameUrl?.let {
+                    callback.onAdClicked(AdClickAction(AdClickAction.TYPE_GAME, game.ticket, game.gameUrl))
+                }
+            }
         }
 
     }
@@ -89,5 +92,6 @@ class LuckyCartBanner : Banner {
                 }
             }
         }
-    }
-}
+    }*//*
+
+}*/

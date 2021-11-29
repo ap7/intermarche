@@ -16,16 +16,30 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.advertisement.Banner
+import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.toPreOrderStatus
-import com.intermarche.moninter.domain.checkout.*
-import com.intermarche.moninter.domain.checkout.newcheckout.*
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.*
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
+import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
+import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
+import com.intermarche.moninter.domain.checkout.RecapUseCase
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_FAILED
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
+import com.intermarche.moninter.domain.checkout.newcheckout.getItmOrder
+import com.intermarche.moninter.domain.checkout.newcheckout.isDriveMode
+import com.intermarche.moninter.domain.checkout.newcheckout.isShippingMode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -39,7 +53,10 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.toUiCartBenefits
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
-import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.*
+import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
+import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.PARTIAL
+import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.SUCCESS
+import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -49,7 +66,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
@@ -220,7 +237,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
 
     }
 
-    fun getLuckyCartGame(): Single<Banner> {
+    fun getLuckyCartGame(): Single<LuckyCartGameAd> {
         return luckyCartUseCase.getGameBanner()
             .delaySubscription(500, MILLISECONDS)
             .subscribeOn(ItmSchedulers.io())
@@ -314,8 +331,8 @@ class OrderRecapStatusViewHolder(private val cartOrdersStatus: CartOrdersStatus,
 class OderRecapBottomInfoViewHolder(override val layout: Int = R.layout.order_recap_bottom_info_layout, override val variable: Int = BR.model) : AutobindedViewModel
 
 class LuckyCartBannerViewHolder(
-    private val banner: Banner,
-    private val onClick: ((String) -> Unit)) : AutobindedViewModel {
+        private val banner: LuckyCartGameAd,
+        private val onClick: ((String) -> Unit)) : AutobindedViewModel {
     override val layout: Int = R.layout.lucky_cart_banner_layout
     override val variable: Int = BR.model
 

@@ -8,7 +8,8 @@ data class ProductList(val totalCount: Int,
                        val products: List<Product>,
                        val filters: List<Query.Filter>,
                        val itemsByPage: Int = 0,
-                       val containsAlcohol: Boolean) : Iterable<Product> by products {
+                       val containsAlcohol: Boolean,
+                       val luckyCartSearchCategoryId:String?=null) : Iterable<Product> by products {
     val size = products.size
 
     companion object {

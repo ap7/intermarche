@@ -4,11 +4,10 @@ import io.reactivex.Single
 
 
 interface LuckyCartRepository : AdsRepository {
-    fun getEmplacements(pdvId: String, optIn: Boolean): Single<AdsEmplacements>
 
-    fun getAd(pageType: String, bannerId: String): Single<LuckyCartAd>
+    fun getAd(pdvId: String, pageType: LUCKY_CART_PAGE_TYPE, categoryId: String?): Single<LuckyCartAd>
 
-    fun trackClick(campaign: String, space: String, pdvId: String): Single<List<String>>
+    fun trackClick(campaign: String?, space: String?, pdvId: String): Single<List<String>>
 
-    fun getGameAd(): Single<LuckyCartGameResponse>
+    fun getGameAd(optInGame: Boolean): Single<LuckyCartGameResponse>
 }

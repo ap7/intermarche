@@ -3,7 +3,6 @@ package com.intermarche.moninter.di
 import com.google.gson.Gson
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
@@ -20,6 +19,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -40,7 +40,6 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
@@ -91,7 +90,7 @@ class CheckoutModule {
             getDeliveriesUseCase: GetDeliveriesUseCase,
             userSession: UserSession,
             onlinePreferences: OnlinePreferences,
-            adsFactory: AdsFactory,
+            luckyCartUseCase: LuckyCartUseCase,
             tagManager: TagManager,
             @OrderErrorQualifier orderErrorMapper: ErrorMapper,
             paymentUseCase: PaymentUseCase): CheckoutViewModel {
@@ -114,7 +113,7 @@ class CheckoutModule {
                                  userSession = userSession,
                                  onlinePreferences = onlinePreferences,
                                  tagContext = tagManager.tagContext,
-                                 adsFactory = adsFactory,
+                                 luckyCartUseCase = luckyCartUseCase,
                                  tagManager = tagManager,
                                  orderErrorMapper = orderErrorMapper,
                                  paymentUseCase = paymentUseCase).apply {

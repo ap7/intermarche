@@ -33,8 +33,6 @@ import com.intermarche.moninter.app.Purposes.CONTENT_PERSONALIZED
 import com.intermarche.moninter.app.Vendors.*
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -221,7 +219,6 @@ class MonInterApplication : BuildTypeApplication() {
     private fun enableVendorsInCaseDidomiOff() {
         appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
-        appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
         DidomiFeatureFlipping.luckyCartEnabled = true
     }
 
@@ -245,7 +242,6 @@ class MonInterApplication : BuildTypeApplication() {
                 }
                 Lucky_cart -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
-                        appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
                         DidomiFeatureFlipping.luckyCartEnabled = true
                     }
 
@@ -336,8 +332,6 @@ class MonInterApplication : BuildTypeApplication() {
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
 
-        @Inject
-        lateinit var adsFactory: AdsFactory
 
         @Inject
         lateinit var criteoSdkManager: CriteoSdkManager

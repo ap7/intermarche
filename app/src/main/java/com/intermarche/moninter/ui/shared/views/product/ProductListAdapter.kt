@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.FrameLayout
+import androidx.compose.ui.platform.ComposeView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.Guideline
@@ -20,13 +21,14 @@ import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.databinding.ProductListItemBinding
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -49,11 +51,14 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
-class ProductListAdapter(private val context: Context,
-                         private var itemCallBacks: ItemCallBacks?,
-                         private val isProductReplace: Boolean,
-                         private val isUserConnected: Boolean,
-                         private val tagManager: TagManager) : RecyclerView.Adapter<ViewHolder>() {
+class ProductListAdapter(
+        private val context: Context,
+        private var itemCallBacks: ItemCallBacks?,
+        private val isProductReplace: Boolean,
+        private val isUserConnected: Boolean,
+        private val tagManager: TagManager,
+        private val luckyCartClickListener: LuckyCartClickListener
+) : RecyclerView.Adapter<ViewHolder>() {
 
     private enum class ViewType {
         PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER
@@ -68,7 +73,7 @@ class ProductListAdapter(private val context: Context,
     //Banner display period, unreachable by default.
     private var bannerRepeatAfterPosition = Int.MAX_VALUE
 
-    private var luckyCartBanner: Banner? = null
+    private var luckyCartBanner: LuckyCartAd? = null
     private var attachButterFly: Boolean = false
     private var containsAlcohol: Boolean = false
 
@@ -76,7 +81,7 @@ class ProductListAdapter(private val context: Context,
     private var currentPostionButterFlyModel = -1
 
 
-    fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
+    fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
@@ -135,8 +140,14 @@ class ProductListAdapter(private val context: Context,
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        when (getItemViewType(position)) {
-            PRODUCT.ordinal -> {
+        when (holder) {
+            is LuckyCartViewHolder -> {
+                holder.bind(luckyCartBanner)
+            }
+            is ButterFlyViewHolder -> {
+                holder.bind(butterFlyModel)
+            }
+            is GenericAutobindedViewHolder -> {
                 val model = getItem(position)
                 if (model is CellProductModel) {
                     val viewModel = ProductItemViewModel(
@@ -144,21 +155,15 @@ class ProductListAdapter(private val context: Context,
                             listener = addOnProductClickListener(itemClickListener = itemCallBacks, position = position, tagManager = tagManager),
                             resources = AndroidResources(context),
                             isUserConnected = isUserConnected,
-                            stoFormat=null,
+                            stoFormat = null,
                             isProductReplace = isProductReplace)
-                    (holder as GenericAutobindedViewHolder).data = viewModel
+                    holder.data = viewModel
                 }
             }
-            BUTTERFLY.ordinal -> {
-                (holder as? ButterFlyViewHolder)?.bind(butterFlyModel)
-            }
-            ALCOHOL_BANNER.ordinal -> {
-                //Noting to bind
-            }
-            else -> {}
+            else -> {
 
+            }
         }
-
     }
 
 
@@ -172,20 +177,21 @@ class ProductListAdapter(private val context: Context,
         val inflater = LayoutInflater.from(context)
         return when (viewType) {
             ViewType.LUCKY_CART.ordinal -> {
-                luckyCartBanner?.getView(parent, true)?.let { LuckyCartViewHolder(it) }
-                        ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
+                luckyCartBanner?.let {
+                    LuckyCartViewHolder(inflater.inflate(R.layout.compose_view_container, parent, false), luckyCartClickListener)
+                } ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {
 
-                ButterFlyViewHolder(context.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
+                ButterFlyViewHolder(inflater.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
             }
             ViewType.PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
             }
             ViewType.ALCOHOL_BANNER.ordinal -> {
-                AlcoholBannerViewHolder(context.inflate(R.layout.alcohol_banner_layout, parent, false))
+                AlcoholBannerViewHolder(inflater.inflate(R.layout.alcohol_banner_layout, parent, false))
             }
-            else -> ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
+            else -> ErrorViewHolder(inflater.inflate(R.layout.empty_item_layout, parent, false))
         }
 
 
@@ -263,6 +269,10 @@ class ProductListAdapter(private val context: Context,
         fun onRecommendationClick(product: Product)
     }
 
+    interface LuckyCartClickListener {
+        fun onAdClicked(luckyCartAd: LuckyCartAd)
+    }
+
 
     /* ***************** */
     /*     ViewHolder    */
@@ -310,7 +320,7 @@ class ProductListAdapter(private val context: Context,
                 val foreground = GradientDrawable().apply {
                     shape = GradientDrawable.RECTANGLE
                     setStroke(view.context?.convertDpToPixel(2)
-                                      ?: 2, safeButterFlyModel.stoButterfly.borderColor)
+                            ?: 2, safeButterFlyModel.stoButterfly.borderColor)
                 }
                 (view.frame_foreground as FrameLayout).foreground = foreground
 
@@ -386,18 +396,28 @@ class ProductListAdapter(private val context: Context,
         }
     }
 
-    class ErrorViewHolder(val view: View) : ViewHolder(view)
+    inner class ErrorViewHolder(val view: View) : ViewHolder(view)
 
 
-    class LuckyCartViewHolder(val view: View) : ViewHolder(view)
+    class LuckyCartViewHolder(val view: View, private val luckyCartClickListener: LuckyCartClickListener) : ViewHolder(view) {
+        fun bind(luckyCartAd: LuckyCartAd?) {
+            (view as? ComposeView)?.setContent {
+                LuckyCartBannerCompose(luckyCartAd = luckyCartAd, inList = true, onLuckyCartAdCLick = {
+                    luckyCartClickListener.onAdClicked(it)
+                })
+            }
+        }
+    }
 
 
     /* ***************** */
     /*      DiffUtil      */
     /* ***************** */
 
-    class DiffUtilCallback(private val oldItems: List<CellProductModel>,
-                           private val newItems: List<CellProductModel>) : DiffUtil.Callback() {
+    class DiffUtilCallback(
+            private val oldItems: List<CellProductModel>,
+            private val newItems: List<CellProductModel>,
+    ) : DiffUtil.Callback() {
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
             return oldItems[oldItemPosition].product.idProduit == newItems[newItemPosition].product.idProduit

@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.shop
 import android.content.SharedPreferences
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Sort
@@ -45,7 +45,7 @@ class ShopProductListViewModelTest {
     private val shopRepository: ShopRepository = mock()
     private lateinit var viewModel: BaseViewModelProductList<Any?>
     private lateinit var resources: AndroidResources
-    private lateinit var adsFactory: AdsFactory
+    private lateinit var adsFactory: LuckyCartUseCase
     private lateinit var storesManager: UserStoresManager
 
     @Before
@@ -65,7 +65,7 @@ class ShopProductListViewModelTest {
             resources,
             mock(),
             mock(),
-            adsFactory = adsFactory,
+            luckyCartUseCase = adsFactory,
             storesManager = storesManager,
             tagContext = mock(),
             modeFilter = CATEGORY

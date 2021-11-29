@@ -1,26 +1,28 @@
 package com.intermarche.moninter.ui.productList
 
-import android.os.Bundle
 import androidx.annotation.VisibleForTesting
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.core.product.*
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.core.product.ProductListResult
+import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.advertisement.AdsEmplacements
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
+import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
-import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -38,21 +40,21 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 
-open class BaseViewModelProductList<T>(productListRepository: BaseProductListRepository,
-                                    override val shoppingCart: ShoppingCart,
-                                    private val locale: Locale,
-                                    private val resources: AndroidResources,
-                                    private val exceptionReporter: ExceptionReporter,
-                                    userSession: UserSession,
-                                    tagContext: TagContext,
-                                    private val storesManager: UserStoresManager,
-                                    val adsFactory: AdsFactory?,
-                                    private val modeFilter: Mode,
-                                    override val remoteParamsUseCase: RemoteParamsUseCase? = null) :
-    QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase),
-    FiltrableProductListUseCase {
+open class BaseViewModelProductList<T>(
+        productListRepository: BaseProductListRepository,
+        override val shoppingCart: ShoppingCart,
+        private val locale: Locale,
+        private val resources: AndroidResources,
+        private val exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        private val storesManager: UserStoresManager,
+        val luckyCartUseCase: LuckyCartUseCase,
+        private val modeFilter: Mode,
+        override val remoteParamsUseCase: RemoteParamsUseCase? = null,
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase), FiltrableProductListUseCase {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
@@ -70,17 +72,21 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
 
+    companion object {
+        const val PROMOTIONS_ID = "1332"
+
+    }
+
     override val isSortable: Boolean = true
     override var filters: List<Query.Filter> = emptyList()
     override var currentSort = Sort.DEFAULT
-
     override val filtersState = productListSubject.map {
-        when(it) {
+        when (it) {
             is State.Success -> RequestState.Success(
-                ProductsFilters(
-                    filters = it.data.filters,
-                    totalProductCount = it.data.products.size
-                )
+                    ProductsFilters(
+                            filters = it.data.filters,
+                            totalProductCount = it.data.products.size
+                    )
             )
             is State.Loading -> RequestState.Loading()
             is State.Error -> RequestState.Error(it.throwable)
@@ -120,37 +126,40 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
                                                 updateFiltersWithResponse(productList.filters)
                                             }
                                             // Clear selected filters which becomes unavailables with the current selection.
-                                            val selectedFiltersCount = filters.count {  it.state == Query.FilterState.SELECTED }
+                                            val selectedFiltersCount = filters.count { it.state == Query.FilterState.SELECTED }
                                             val refineState = if (products.isEmpty()
-                                                || productList.totalCount == 1 && selectedFiltersCount == 0)
-                                                    RefineFABState.NoRefine
-                                                else
-                                                    RefineFABState.RefineAvailable(
+                                                    || productList.totalCount == 1 && selectedFiltersCount == 0)
+                                                RefineFABState.NoRefine
+                                            else
+                                                RefineFABState.RefineAvailable(
                                                         selectedFiltersCount,
                                                         (filtersFabState.value as?
-                                                                RefineFABState.RefineAvailable)?.expanded?: true)
+                                                                RefineFABState.RefineAvailable)?.expanded
+                                                                ?: true)
 
                                             filtersFabState.postValue(refineState)
 
                                             totalProductsCount.postValue(productList.totalCount)
                                             ProductListResult(products = products,
-                                                    filters = filters,
-                                                    totalProductCount = productList.totalCount,
-                                                    lastPageIndex = productList.lastPageIndex,
-                                                    containsAlcohol = productList.containsAlcohol,
-                                                    totPageCount = productList.totalPageCount
+                                                              filters = filters,
+                                                              totalProductCount = productList.totalCount,
+                                                              lastPageIndex = productList.lastPageIndex,
+                                                              containsAlcohol = productList.containsAlcohol,
+                                                              totPageCount = productList.totalPageCount
                                             )
                                         }
                             }
                             .mapStateWithRetry(retry)
                 }
-                .doOnError { Timber.e(it)}
+                .doOnError { Timber.e(it) }
                 .subscribe(productListSubject)
     }
 
 
-    fun setCategory(shopId: String,
-                    categoryId: String) {
+    fun setCategory(
+            shopId: String,
+            categoryId: String,
+    ) {
         isShop = true
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
@@ -235,21 +244,23 @@ open class BaseViewModelProductList<T>(productListRepository: BaseProductListRep
     }
 
     fun onFiltersFabExpanded(expanded: Boolean) {
-        val currentState = filtersFabState.value?: RefineFABState.NoRefine
-        when(currentState) {
+        val currentState = filtersFabState.value ?: RefineFABState.NoRefine
+        when (currentState) {
             is RefineFABState.RefineAvailable -> {
                 filtersFabState.value = currentState.copy(expanded = expanded)
             }
-            is RefineFABState.NoRefine -> {}
+            is RefineFABState.NoRefine -> {
+            }
         }
     }
 
-    fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
-        putString(AdsFactory.KEY_PDV_ID, pdvId)
-        putString(AdsFactory.KEY_PAGE,
-                if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
-    })?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
-            ?: Single.error(Throwable("Lucky not need here"))
+
+    open fun loadLuckyCartBanner(categoryId: String): Single<LuckyCartAd> {
+        val pair = if (isShop) {
+            if (categoryId == PROMOTIONS_ID) Pair(LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT, null) else Pair(PAGE_SHOP, categoryId)
+        } else Pair(PAGE_CATEGORIES, categoryId)
+        return luckyCartUseCase.getLuckyCartAd(pair.first, pair.second)
+    }
 
     fun getFiltersViewModelFactory() = FiltersViewModelFactory(this, modeFilter)
 }

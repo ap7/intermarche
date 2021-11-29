@@ -1024,7 +1024,7 @@ class CheckoutViewModelTest {
                                  userSession = mock(),
                                  onlinePreferences = mock(),
                                  tagContext = mock(),
-                                 adsFactory = mock(),
+                                 luckyCartUseCase = mock(),
                                  tagManager = mock(),
                                  packages = mock(),
                                  orderErrorMapper = mock(),

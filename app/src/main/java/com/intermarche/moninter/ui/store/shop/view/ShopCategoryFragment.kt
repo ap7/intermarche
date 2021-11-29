@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
@@ -13,13 +14,13 @@ import javax.inject.Inject
 
 class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_shop_categories_fragment), ProductListViewManager.Callbacks {
 
+
     @Inject override lateinit var viewModelFactory: ProductListViewModelShopFactory
     private val activityViewModel: ShopViewModel? by lazy { (activity as ShopActivity?)?.viewModel }
 
     companion object {
         private const val ARG_SHOP = "x-shop"
         private const val ARG_CATEGORY = "x-category"
-        private const val PROMOTIONS_ID = "1332"
 
         fun newInstance(shopId: String, categoryId: String) = ShopCategoryFragment().apply {
             arguments = Bundle().apply {
@@ -43,7 +44,7 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
 
 
     override fun shouldAddLuckyCart(): Boolean {
-        return parentShopId == PROMOTIONS_ID
+        return parentShopId == BaseViewModelProductList.PROMOTIONS_ID
     }
 
     override fun setCategory() {

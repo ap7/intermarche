@@ -7,10 +7,13 @@ import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -35,7 +38,7 @@ class ShopViewModel(
         userSession: UserSession,
         private val storesManager: UserStoresManager,
         private val luckyCartUseCase: LuckyCartUseCase,
-        tagContext: TagContext
+        tagContext: TagContext,
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -53,7 +56,7 @@ class ShopViewModel(
     fun observeShop(
             shopId: String,
             imageUrl: String?,
-            scheduler: Scheduler = ItmSchedulers.io()
+            scheduler: Scheduler = ItmSchedulers.io(),
     ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
                 .toObservable()
@@ -80,15 +83,15 @@ class ShopViewModel(
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
                 compositeDisposable += storesManager.getStoreOrError()
                         .flatMap {
-                            luckyCartUseCase.getShopBanner(pdvId = it.id, shopId = shopId)
+                            luckyCartUseCase.getLuckyCartAd(if(shopId== PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP, categoryId = shopId)
                         }
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({
-                                       it.image_url?.let { url ->
+                                       it.imageUrl?.let { url ->
                                            bannerImageUrl.set(url)
                                            bannerImageVisibility.set(true)
-                                           it.redirect_url?.let { redirectionUrl ->
+                                           it.redirectUrl?.let { redirectionUrl ->
                                                bannerImageRedirectionUrl = redirectionUrl
                                            }
                                        } ?: manageBannerImageFallback(imageUrl)

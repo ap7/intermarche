@@ -1,8 +1,9 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -25,9 +26,9 @@ class ProductListViewModel(val productSearchRepository: ProductSearchRepository,
                            userSession: UserSession,
                            exceptionReporter: ExceptionReporter,
                            tagContext: TagContext,
-                           adsFactory: AdsFactory,
+                           luckyCartUseCase: LuckyCartUseCase,
                            modeFilter: Mode,
-                           remoteParamsUseCase: RemoteParamsUseCase) : BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory, modeFilter, remoteParamsUseCase = remoteParamsUseCase) {
+                           remoteParamsUseCase: RemoteParamsUseCase) : BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, luckyCartUseCase, modeFilter, remoteParamsUseCase = remoteParamsUseCase) {
 
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -45,9 +46,9 @@ class ProductListViewModelFamilyFactory(private val productSearchRepository: Pro
                                         private val userSession: UserSession,
                                         private val tagContext: TagContext,
                                         private val storesManager: UserStoresManager,
-                                        val adsFactory: AdsFactory,
+                                        val luckyCartUseCase: LuckyCartUseCase,
                                         private val remoteParamsUseCase: RemoteParamsUseCase) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList<Any?> {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, storesManager = storesManager, adsFactory = adsFactory, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, storesManager = storesManager, luckyCartUseCase = luckyCartUseCase,  modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
     }
 }

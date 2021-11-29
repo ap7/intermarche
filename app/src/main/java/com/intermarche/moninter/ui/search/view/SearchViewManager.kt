@@ -16,6 +16,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
@@ -27,7 +28,8 @@ class SearchViewManager(rootView: View,
                         private val firstSubmit: Boolean = true,
                         isUserConnected: Boolean,
                         tagContext: TagContext,
-                        tagManager: TagManager) {
+                        tagManager: TagManager,
+                        luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -45,13 +47,14 @@ class SearchViewManager(rootView: View,
 
     val productListViewManager by unsafeLazy {
         ProductListViewManager(recyclerView,
-                               emptyView,
-                               headerView,
-                               progressBar,
-                               callbacks,
-                               isUserConnected = isUserConnected,
-                               tagContext = tagContext,
-                               tagManager = tagManager)
+                emptyView,
+                headerView,
+                progressBar,
+                callbacks,
+                tagContext = tagContext,
+                tagManager = tagManager,
+                isUserConnected = isUserConnected,
+                luckyCartClickListener = luckyCartClickListener)
     }
 
     private val noStoreView by unsafeLazy {
@@ -118,12 +121,12 @@ class SearchViewManager(rootView: View,
                 selectedFilters: List<Query.Filter>,
                 items: List<CellProductModel>,
                 recalculatedTotalItemCount: Int,
-                containsAlcoholBanner : Boolean) {
+                containsAlcoholBanner: Boolean) {
         productListViewManager.setData(totalItemCount = totalItemCount,
-                                       selectedFilters = selectedFilters,
-                                       items = items,
-                                       recalculatedTotalItemCount = recalculatedTotalItemCount,
-                                       containsAlcoholBanner = containsAlcoholBanner)
+                selectedFilters = selectedFilters,
+                items = items,
+                recalculatedTotalItemCount = recalculatedTotalItemCount,
+                containsAlcoholBanner = containsAlcoholBanner)
     }
 
     fun showEmptyStateScan(barCodeText: String) {

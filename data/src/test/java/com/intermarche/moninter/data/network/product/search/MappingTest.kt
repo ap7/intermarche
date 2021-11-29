@@ -127,6 +127,15 @@ class MappingTest {
         Truth.assertThat(data.json.response.toProductList()).isEqualTo(data.domain.productList)
     }
 
+    @Test
+    fun should_map_response_to_product_list_with_category_lucky_cart() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.json.response.copy(data.json.response.metadata.copy(categories = listOf(MetadataSearchCategory(categoryId = "1",productCount = 12),MetadataSearchCategory(categoryId = "2",productCount = 23), MetadataSearchCategory(categoryId = "3",100), MetadataSearchCategory("5",null), MetadataSearchCategory(null,null),MetadataSearchCategory(null,111)))).toProductList()).isEqualTo(data.domain.productList.copy(luckyCartSearchCategoryId = "3"))
+    }
+
+
 
     @Test
     fun should_map_query_to_with_mkp_off_json() {

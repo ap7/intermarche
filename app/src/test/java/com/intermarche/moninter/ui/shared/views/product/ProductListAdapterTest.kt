@@ -18,7 +18,7 @@ class ProductListAdapterTest : TestCase() {
 
     @Before
     fun setup() {
-        productListAdapter = ProductListAdapter(mock(), mock(), false, false, mock())
+        productListAdapter = ProductListAdapter(mock(), mock(), false, false, mock(), mock())
     }
 
     @Test

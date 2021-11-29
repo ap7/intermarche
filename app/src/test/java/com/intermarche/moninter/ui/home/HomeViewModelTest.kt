@@ -7,11 +7,11 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
@@ -39,7 +39,6 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
-import com.intermarche.moninter.domain.store.StoreNews
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -59,7 +58,12 @@ import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -75,7 +79,6 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import com.intermarche.moninter.ui.order.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
@@ -104,7 +107,7 @@ class HomeViewModelTest {
     @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
     @Mock private lateinit var context: Context
     @Mock private lateinit var currentTime: Calendar
-    @Mock private lateinit var adsFactory: AdsFactory
+    @Mock private lateinit var luckyCartUseCase: LuckyCartUseCase
     @Mock private lateinit var tgtgRepository: TGTGRepository
     @Mock private lateinit var tagContext: TagContext
     @Mock private lateinit var remoteHomeRowRepo: RemoteHomeRowRepo
@@ -124,7 +127,7 @@ class HomeViewModelTest {
         WordingServiceImp.wordingRepository = mock()
         orderData = orderData()
         shoppingCart = mock()
-        adsFactory = mock()
+        luckyCartUseCase = mock()
         tgtgRepository = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
@@ -145,7 +148,7 @@ class HomeViewModelTest {
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
                                   tgtgRepository = tgtgRepository,
-                                  adsFactory = adsFactory,
+                                  luckyCartUseCase = luckyCartUseCase,
                                   tagContext = tagContext,
                                   remoteHomeRowRepo = remoteHomeRowRepo,
                                   remoteAssetsRepo = remoteAssetsRepo,

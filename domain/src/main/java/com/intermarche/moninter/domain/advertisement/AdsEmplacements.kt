@@ -1,27 +1,27 @@
 package com.intermarche.moninter.domain.advertisement
 
+import com.google.gson.annotations.SerializedName
+
+
 data class AdsEmplacements(
         val boutiques: List<String>?,
         val categories: List<String>?,
         val homepage: List<String>?,
-        val promotions: List<String>?
-) {
-    companion object{
-        val PAGE_HOME = "homepage"
-        val PAGE_CATEGORIES = "categories"
-        val PAGE_BOUTIQUES = "boutiques"
-        val PAGE_PROMOTIONS = "promotions"
-    }
-}
+        val promotions: List<String>?,
+)
 
 data class LuckyCartAd(
         val action: Action?,
         val campaign: String?,
-        val image_url: String?,
-        val redirect_url: String?,
-        val space: String?)
+        @SerializedName("image_url") val imageUrl: String?,
+        @SerializedName("redirect_url") val redirectUrl: String?,
+        val space: String?,
+)
 
 data class Action(
         val ref: String?,
-        val type: String?
+        val type: String?,
 )
+
+
+const val TYPE_ACTION_BOUTIQUES = "boutique"

@@ -16,8 +16,6 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
-import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -33,11 +31,28 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.*
-import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.DynamicPositionsRepository
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.NetworkInfoSource
+import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.ResetPasswordUseCase
+import com.intermarche.moninter.domain.account.SignOutUseCase
+import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
@@ -108,8 +123,12 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.*
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.AppVersionStatusManager
+import com.intermarche.moninter.system.ApplicationInfo
+import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
@@ -121,7 +140,11 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
-import com.intermarche.moninter.ui.account.consomieux.*
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesProductViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
@@ -129,7 +152,11 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFacto
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
-import com.intermarche.moninter.ui.account.management.*
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountViewModel
+import com.intermarche.moninter.ui.account.management.ItmConnectViewModelFactory
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -152,7 +179,12 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelF
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
-import com.intermarche.moninter.ui.favourite.*
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
+import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoViewModelViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.MemoInputViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchListViewModelFactory
@@ -188,7 +220,11 @@ import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactor
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
-import com.intermarche.moninter.ui.store.*
+import com.intermarche.moninter.ui.store.AndroidLocationProvider
+import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.GooglePlaceSearch
+import com.intermarche.moninter.ui.store.LocationProvider
+import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
@@ -205,7 +241,7 @@ import dagger.Provides
 import io.reactivex.subjects.PublishSubject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
-import java.util.*
+import java.util.Locale
 import javax.inject.Singleton
 
 @Module
@@ -338,8 +374,9 @@ class AppModule(private val application: Application) {
                                       userSession: UserSession,
                                       tagContext: TagContext,
                                       homeGalleriesInteractor: GetHomeGalleriesInteractor,
-                                      remoteParamsUseCase: RemoteParamsUseCase): SearchViewModelFactory {
-        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor, remoteParamsUseCase = remoteParamsUseCase)
+                                      remoteParamsUseCase: RemoteParamsUseCase,
+                                      luckyCartUseCase: LuckyCartUseCase): SearchViewModelFactory {
+        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor, remoteParamsUseCase = remoteParamsUseCase,luckyCartUseCase = luckyCartUseCase)
     }
 
     @Provides
@@ -392,7 +429,7 @@ class AppModule(private val application: Application) {
             storesManager: UserStoresManager,
             syncAccountInteractor: SyncAccountInteractor,
             appAuthConfiguration: AppAuthConfiguration,
-            adsFactory: AdsFactory,
+            luckyCartUseCase: LuckyCartUseCase,
             onlinePreferences: OnlinePreferences,
             accountService: AccountService,
             signOutUseCase: SignOutUseCase,
@@ -405,7 +442,7 @@ class AppModule(private val application: Application) {
                 storesManager = storesManager,
                 syncAccountInteractor = syncAccountInteractor,
                 appAuthConfiguration = appAuthConfiguration,
-                adsFactory = adsFactory,
+                luckyCartUseCase = luckyCartUseCase,
                 onlinePreferences = onlinePreferences,
                 accountService = accountService,
                 signOutUseCase = signOutUseCase,
@@ -496,9 +533,9 @@ class AppModule(private val application: Application) {
                                                  exceptionReporter: ExceptionReporter,
                                                  userSession: UserSession,
                                                  tagContext: TagContext,
-                                                 adsFactory: AdsFactory,
+                                                 luckyCartUseCase: LuckyCartUseCase,
                                                  remoteParamsUseCase: RemoteParamsUseCase): ProductListViewModelFamilyFactory {
-        return ProductListViewModelFamilyFactory(productSearchRepository = productSearchRepository, shoppingCart = shoppingCart, locale = locale, storesManager = storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory, remoteParamsUseCase = remoteParamsUseCase)
+        return ProductListViewModelFamilyFactory(productSearchRepository = productSearchRepository, shoppingCart = shoppingCart, locale = locale, storesManager = storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, luckyCartUseCase = luckyCartUseCase, remoteParamsUseCase = remoteParamsUseCase)
     }
 
     @Singleton
@@ -717,9 +754,9 @@ class AppModule(private val application: Application) {
                                                userSession: UserSession,
                                                tagContext: TagContext,
                                                storesManager: UserStoresManager,
-                                               adsFactory: AdsFactory,
+                                               luckyCartUseCase: LuckyCartUseCase,
                                                remoteParamsUseCase: RemoteParamsUseCase): ProductListViewModelShopFactory {
-        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory, storesManager = storesManager, remoteParamsUseCase = remoteParamsUseCase)
+        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, luckyCartUseCase = luckyCartUseCase, storesManager = storesManager, remoteParamsUseCase = remoteParamsUseCase)
     }
 
     @Provides
@@ -731,8 +768,9 @@ class AppModule(private val application: Application) {
                                               exceptionReporter: ExceptionReporter,
                                               userSession: UserSession,
                                               tagContext: TagContext,
-                                              storesManager: UserStoresManager): MemoSearchListViewModelFactory {
-        return MemoSearchListViewModelFactory(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager)
+                                              storesManager: UserStoresManager,
+                                              luckyCartUseCase: LuckyCartUseCase): MemoSearchListViewModelFactory {
+        return MemoSearchListViewModelFactory(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager,luckyCartUseCase = luckyCartUseCase)
     }
 
     @Provides
@@ -961,7 +999,7 @@ class AppModule(private val application: Application) {
                              androidResources: AndroidResources,
                              userLocalStoreRepo: UserLocalStoreRepository,
                              TGTGRepository: TGTGRepository,
-                             adsFactory: AdsFactory,
+                             luckyCartUseCase: LuckyCartUseCase,
                              tagContext: TagContext,
                              remoteHomeRowRepo: RemoteHomeRowRepo,
                              remoteAssetsRepo: RemoteAssetsRepo,
@@ -990,7 +1028,7 @@ class AppModule(private val application: Application) {
                              androidResources = androidResources,
                              userLocalStoreRepository = userLocalStoreRepo,
                              tgtgRepository = TGTGRepository,
-                             adsFactory = adsFactory,
+                             luckyCartUseCase = luckyCartUseCase,
                              tagContext = tagContext,
                              remoteHomeRowRepo = remoteHomeRowRepo,
                              remoteAssetsRepo = remoteAssetsRepo,
@@ -1006,15 +1044,6 @@ class AppModule(private val application: Application) {
                              getUniversesUseCase =getUniversesUseCase )
     }
 
-    @Provides
-    @Singleton
-    fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
-        return AdsFactory().apply {
-            if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
-                addPartner(LUCKY_CART, luckyCartRepository)
-            }
-        }
-    }
 
     @Provides
     fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
@@ -1025,13 +1054,13 @@ class AppModule(private val application: Application) {
     fun provideSignOutViewModelFactory(
             signOutUseCase: SignOutUseCase,
             appAuthConfiguration: AppAuthConfiguration,
-            adsFactory: AdsFactory,
+            luckyCartUseCase: LuckyCartUseCase,
             tagManager: TagManager,
             tagContext: TagContext): SignOutViewModelFactory {
         return SignOutViewModelFactory(
                 signOutUseCase = signOutUseCase,
                 authConfig = appAuthConfiguration,
-                adsFactory = adsFactory,
+                luckyCartUseCase = luckyCartUseCase,
                 tagManager = tagManager,
                 tagContext = tagContext)
     }

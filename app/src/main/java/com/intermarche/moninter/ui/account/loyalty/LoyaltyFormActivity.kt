@@ -10,11 +10,14 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -230,6 +233,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         optinTitlePartners.text = getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
+        optinTitlePartners.setOnClickListener { openCustomTab(getStringI18N(R.string.optin_account_creation_form_partners_link)) }
     }
 
     private fun ViewGroup.enableContent(isEnabled: Boolean) {

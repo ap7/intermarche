@@ -335,6 +335,12 @@
       "name": "dmp",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "criteo",
+      "name": "Criteo",
+      "description": "Arrêt CRITEO au 31/12/21 23:59:59",
+      "isEnabled": false
     }
   ]
 }

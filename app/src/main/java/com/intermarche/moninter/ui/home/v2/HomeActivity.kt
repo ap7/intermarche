@@ -98,9 +98,11 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
     }
 
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        formats?.forEach {
-            Timber.e(it.toString())
+        if (FeatureFlippingConfig.isCriteoEnabled()) {
+            formats?.forEach {
+                Timber.e(it.toString())
 
+            }
         }
     }
 

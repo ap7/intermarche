@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.criteo.CriteoProductFetched
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -100,8 +101,10 @@ abstract class StoFormatViewModel(
 
     abstract fun handleSotFormatsReceived(formats: MutableList<StoFormat>?)
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        Timber.d("onStoFormatsReceived")
-        handleSotFormatsReceived(formats)
+        if (FeatureFlippingConfig.isCriteoEnabled()) {
+            Timber.d("onStoFormatsReceived")
+            handleSotFormatsReceived(formats)
+        }
     }
 
 

@@ -26,11 +26,17 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import io.reactivex.Observable
 import timber.log.Timber
 
-class CriteoSdkManager(val userStoresManager: UserStoresManager, val applicationContext: Context, val stoRetrieverInterface: StoRetrieverInterface, val tagContext: TagContext) {
+class CriteoSdkManager(
+    val userStoresManager: UserStoresManager,
+    val applicationContext: Context,
+    val stoRetrieverInterface: StoRetrieverInterface,
+    val tagContext: TagContext
+) {
 
     companion object {
         const val CITY_KEY = "city"
@@ -51,8 +57,10 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     var isCriteoEnabled = false
 
     fun initCriteo() {
-        enableSdk()
-        setStore()
+        if (FeatureFlippingConfig.isCriteoEnabled()) {
+            enableSdk()
+            setStore()
+        }
     }
 
 
@@ -69,25 +77,46 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     }
 
 
-    fun trackScreen(stoPageType: StoPageType, availableProducts: Int, univers: String?, shelf: String?, family: String?, product: Product?) {
+    fun trackScreen(
+        stoPageType: StoPageType,
+        availableProducts: Int,
+        univers: String?,
+        shelf: String?,
+        family: String?,
+        product: Product?
+    ) {
         when (stoPageType) {
             StoHomePage -> stoTracker.lodHomePage(availableProducts, null)
             StoCategoryPage -> {
                 if (univers != null) {
-                    val formattedName = if (shelf != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim()) else StoTrackerUtils.getFormattedRetailPage(univers.trim())
+                    val formattedName = if (shelf != null) StoTrackerUtils.getFormattedRetailPage(
+                        univers.trim(),
+                        shelf.trim()
+                    ) else StoTrackerUtils.getFormattedRetailPage(univers.trim())
                     stoTracker.lod(formattedName, StoCategoryPage, availableProducts, null, null)
                 }
 
             }
             StoProductsListPage -> {
                 if (univers != null && shelf != null && family != null) {
-                    val formattedName = StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim())
-                    stoTracker.lod(formattedName, StoProductsListPage, availableProducts, null, null)
+                    val formattedName = StoTrackerUtils.getFormattedRetailPage(
+                        univers.trim(),
+                        shelf.trim(),
+                        family.trim()
+                    )
+                    stoTracker.lod(
+                        formattedName,
+                        StoProductsListPage,
+                        availableProducts,
+                        null,
+                        null
+                    )
                 }
             }
             StoSearchPage -> {
                 getSearchQuery()?.let {
-                    val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
+                    val searchResultNumber =
+                        tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
                     if (searchResultNumber is Int) {
                         stoTracker.lodSearch(it, searchResultNumber)
                     }
@@ -96,7 +125,12 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
             StoProductPage -> {
                 if (product != null) {
                     val productName = product.label.trim()
-                    val formattedName = if (univers != null && shelf != null && family != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim()) else StoTrackerUtils.getFormattedProductLabel(productName)
+                    val formattedName =
+                        if (univers != null && shelf != null && family != null) StoTrackerUtils.getFormattedRetailPage(
+                            univers.trim(),
+                            shelf.trim(),
+                            family.trim()
+                        ) else StoTrackerUtils.getFormattedProductLabel(productName)
                     stoTracker.lodProductPage(formattedName, product.getProductIdStoTracker(), null)
                 }
 
@@ -157,50 +191,52 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     @SuppressLint("CheckResult")
     fun setStore() {
         userStoresManager.observeStoreStatus()
-                .onErrorResumeNext { t: Throwable ->
-                    Timber.e("setStore ${t.toString()}")
-                    Observable.empty<StoreStatus>()
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .filter {
-                    it is StorePresent
-                }
-                .cast(StorePresent::class.java)
-                .map {
-                    it.toStoreOrException()
-                }
-                .map {
-                    val map: MutableMap<String, String> = mutableMapOf()
-                    if (it.address.townLabel.isNullOrEmpty()) throw Throwable("Town Label null ")
-                    map[CITY_KEY] = it.address.townLabel ?: ""
-                    map[LAT_KEY] = it.address.latLon.latitude.toString()
-                    map[LON_KEY] = it.address.latLon.longitude.toString()
-                    map[STORE_ID_KEY] = it.id
-                    return@map map
-                }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        {
-                            Timber.e("set store")
-                            stoTracker.initialize(BuildConfig.RETAIL_NAME_CRITEO,
-                                                  it[STORE_ID_KEY],
-                                                  it[CITY_KEY],
-                                                  it[LAT_KEY],
-                                                  it[LON_KEY])
-                            if (BuildConfig.DEBUG) {
-                                stoTracker.enableLogs()
-                            } else {
-                                stoTracker.disableLogs()
-                            }
-                            stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
-                            isCriteoEnabled = true
-                            lodHome()
+            .onErrorResumeNext { t: Throwable ->
+                Timber.e("setStore $t")
+                Observable.empty<StoreStatus>()
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .filter {
+                it is StorePresent
+            }
+            .cast(StorePresent::class.java)
+            .map {
+                it.toStoreOrException()
+            }
+            .map {
+                val map: MutableMap<String, String> = mutableMapOf()
+                if (it.address.townLabel.isNullOrEmpty()) throw Throwable("Town Label null ")
+                map[CITY_KEY] = it.address.townLabel ?: ""
+                map[LAT_KEY] = it.address.latLon.latitude.toString()
+                map[LON_KEY] = it.address.latLon.longitude.toString()
+                map[STORE_ID_KEY] = it.id
+                return@map map
+            }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    Timber.e("set store")
+                    stoTracker.initialize(
+                        BuildConfig.RETAIL_NAME_CRITEO,
+                        it[STORE_ID_KEY],
+                        it[CITY_KEY],
+                        it[LAT_KEY],
+                        it[LON_KEY]
+                    )
+                    if (BuildConfig.DEBUG) {
+                        stoTracker.enableLogs()
+                    } else {
+                        stoTracker.disableLogs()
+                    }
+                    stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
+                    isCriteoEnabled = true
+                    lodHome()
 
-                        },
-                        {
-                            Timber.e(it.toString())
-                            isCriteoEnabled = false
-                        })
+                },
+                {
+                    Timber.e(it.toString())
+                    isCriteoEnabled = false
+                })
 
     }
 

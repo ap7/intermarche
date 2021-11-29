@@ -67,7 +67,9 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
 
 
     override fun getItemCount(): Int {
-        return adapter.itemCount + 1
+        return if (currentState == ERROR) adapter.itemCount + 1 else {
+            if (adapter.itemCount == 0) 0 else adapter.itemCount + 1
+        }
     }
 
     override fun getItemViewType(position: Int): Int =

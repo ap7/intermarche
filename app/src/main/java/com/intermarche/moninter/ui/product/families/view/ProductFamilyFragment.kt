@@ -49,7 +49,6 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        lifecycle.addObserver(sharedViewModel.butterflyViewModel)
         requiredArguments {
             family = getParcelable(ARG_FAMILY_CATEGORY)!!
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
@@ -59,7 +58,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        sharedViewModel.butterflyViewModel.stoFormat.observe(viewLifecycleOwner, Observer { butterFlyModel ->
+        sharedViewModel.butterflyViewModel.stoFormat.observe(viewLifecycleOwner, { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
     }

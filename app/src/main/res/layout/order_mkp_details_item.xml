@@ -1,338 +1,331 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-	<data>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:background="@color/white"
+        android:id="@+id/mkp_view_order_details"
+        android:layout_height="match_parent"
+        android:layout_width="match_parent">
 
-		<variable
-			name="viewModel"
-			type="com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel" />
+        <androidx.core.widget.NestedScrollView android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-		<import type="android.view.View" />
-
-		<import type="android.text.TextUtils" />
-
-	</data>
-
-	<androidx.coordinatorlayout.widget.CoordinatorLayout
-		android:id="@+id/mkp_view_order_details"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:background="@color/white">
-
-		<com.google.android.material.appbar.AppBarLayout
-			android:id="@+id/app_bar_layout"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			app:layout_scrollFlags="noScroll">
-
-			<!-- Toolbar -->
-			<androidx.appcompat.widget.Toolbar
-				android:id="@id/toolbar"
-				android:layout_width="match_parent"
-				android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-				android:elevation="0dp">
-
-			</androidx.appcompat.widget.Toolbar>
-		</com.google.android.material.appbar.AppBarLayout>
-
-		<androidx.core.widget.NestedScrollView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-			<androidx.constraintlayout.widget.ConstraintLayout
-				android:layout_width="match_parent"
-				android:layout_height="match_parent">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_height="match_parent"
+                android:layout_width="match_parent">
 
 
-				<TextView
-					android:id="@+id/order_detail_status"
-					style="@style/AppTheme.TextAppearance.White"
-					drawableStartRes="@{viewModel.whichIconStatus}"
-					android:text="@{viewModel.statusOrderMkp}"
-					android:layout_width="match_parent"
-					android:layout_height="wrap_content"
-					android:layout_marginBottom="@dimen/value_16dp"
-					backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
-					android:drawablePadding="@dimen/value_16dp"
-					android:gravity="center_vertical"
-					android:padding="@dimen/value_16dp"
-					app:layout_constraintEnd_toEndOf="parent"
-					app:layout_constraintStart_toStartOf="parent"
-					tools:drawableTint="@color/white"
-					tools:ignore="MissingConstraints" />
+                <Button style="@style/AppTheme.Button"
+                    android:id="@+id/order_details_display_invoice"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/order_display_invoice"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
+                    tools:visibility="gone" />
 
-				<TextView
-					android:id="@+id/order_detail_status2"
-					style="@style/AppTheme.TextAppearance.White"
-					getDatePrevision="@{viewModel.dateParcelPrevision}"
-					android:layout_width="match_parent"
-					android:layout_height="wrap_content"
-					android:layout_marginBottom="@dimen/value_16dp"
-					backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
-					android:paddingLeft="55dp"
-					android:paddingBottom="10dp"
-					android:visibility="@{viewModel.shouldShowDateIndicative ? View.VISIBLE : View.GONE}"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_status"
-					tools:drawableTint="@color/white" />
+                <Button style="@style/AppTheme.Button"
+                    visible="@{!viewModel.canCancelOrder}"
+                    android:id="@+id/order_details_relaunch_order"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:onClick="@{()->viewModel.makeTheSameOrderAgain()}"
+                    android:text="@string/order_relaunch_order"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
+                    tools:visibility="visible" />
 
-				<!-- ORDER DELIVERY SLOT / ACCESS MODE -->
-				<ImageView
-					android:id="@+id/order_detail_access_mode_img"
-					imageResource="@{viewModel.iconForDeliveryMode}"
-					android:layout_width="@dimen/value_24dp"
-					android:layout_height="@dimen/value_24dp"
-					android:contentDescription="@null"
-					app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toTopOf="@id/order_detail_slot"
-					app:tint="@color/black" />
+                <!-- ORDER DELIVERY SLOT / ACCESS MODE -->
+                <ImageView imageResource="@{viewModel.iconForDeliveryMode}"
+                    android:contentDescription="@null"
+                    android:id="@+id/order_detail_access_mode_img"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_width="@dimen/value_24dp"
+                    app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toTopOf="@id/order_detail_slot"
+                    app:tint="@color/black" />
 
-				<TextView
-					android:id="@+id/order_detail_slot"
-					style="@style/AppTheme.TextAppearance.Title.H4"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:text="@string/mkp_detail_title_one_section"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_status2" />
+                <ImageView android:contentDescription="@null"
+                    android:id="@+id/order_detail_store_ic"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_width="@dimen/value_24dp"
+                    android:src="@drawable/ic_pin"
+                    app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toTopOf="@id/order_detail_store_label"
+                    app:tint="@color/black" />
 
-				<TextView
-					android:id="@+id/order_delivery_follow"
-					style="@style/AppTheme.TextAppearance.Red"
-					visible="@{TextUtils.isEmpty(viewModel.urlTrackingForParcel) ? false : true}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:onClick="@{()->viewModel.openWebForParcelUrl()}"
-					android:text="@string/mkp_detail_follow_parcel"
-					android:textAlignment="viewEnd"
-					app:layout_constraintHorizontal_chainStyle="spread"
-					app:layout_constraintRight_toRightOf="@id/order_detail_slot"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
+                <ImageView android:contentDescription="@null"
+                    android:id="@+id/order_detail_cart_ic"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_width="@dimen/value_24dp"
+                    android:src="@drawable/ic_euro_sign"
+                    app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment"
+                    app:tint="@color/black" />
 
-				<TextView
-					android:id="@+id/order_detail_access_mode_label"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:text="@{viewModel.whereToDeliver}"
-					android:textAlignment="viewStart"
-					app:layout_constraintEnd_toStartOf="@id/order_delivery_follow"
-					app:layout_constraintHorizontal_chainStyle="spread"
-					app:layout_constraintStart_toStartOf="@+id/order_detail_slot"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
+                <ImageView android:contentDescription="@null"
+                    android:id="@+id/order_detail_seller_ic"
+                    android:layout_height="@dimen/value_24dp"
+                    android:layout_width="@dimen/value_24dp"
+                    android:src="@drawable/ic_store"
+                    app:layout_constraintBottom_toBottomOf="@id/order_detail_seller_name"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toTopOf="@id/order_detail_seller"
+                    app:tint="@color/black" />
 
-				<!-- ORDER STORE -->
+                <!-- ORDER STORE -->
 
-				<ImageView
-					android:id="@+id/order_detail_store_ic"
-					android:layout_width="@dimen/value_24dp"
-					android:layout_height="@dimen/value_24dp"
-					android:contentDescription="@null"
-					android:src="@drawable/ic_pin"
-					app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toTopOf="@id/order_detail_store_label"
-					app:tint="@color/black" />
+                <TextView style="@style/AppTheme.TextAppearance.White"
+                    backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
+                    drawableStartRes="@{viewModel.whichIconStatus}"
+                    android:drawablePadding="@dimen/value_16dp"
+                    android:gravity="center_vertical"
+                    android:id="@+id/order_detail_status"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_width="match_parent"
+                    android:padding="@dimen/value_16dp"
+                    android:text="@{viewModel.statusOrderMkp}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:drawableTint="@color/white"
+                    tools:ignore="MissingConstraints" />
 
-				<TextView
-					android:id="@+id/order_detail_store_label"
-					style="@style/AppTheme.TextAppearance.Title.H4"
-					text="@{viewModel.titleWhereToDeliverSection}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_access_mode_label" />
+                <TextView style="@style/AppTheme.TextAppearance.White"
+                    backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
+                    getDatePrevision="@{viewModel.dateParcelPrevision}"
+                    android:id="@+id/order_detail_status2"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_width="match_parent"
+                    android:paddingBottom="10dp"
+                    android:paddingLeft="55dp"
+                    android:visibility="@{viewModel.shouldShowDateIndicative ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_status"
+                    tools:drawableTint="@color/white" />
 
-				<TextView
-					android:id="@+id/order_detail_store_address"
-					style="@style/AppTheme.TextAppearance"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					text="@{viewModel.shouldShowUserName ? viewModel.customerName : @string/mkp_detail_where_delivery_pdv_intermarche}"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_store_label" />
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:id="@+id/order_detail_slot"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/mkp_detail_title_one_section"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_status2" />
 
-				<TextView
-					android:id="@+id/order_address_customer"
-					style="@style/AppTheme.TextAppearance"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:text="@{viewModel.customerAddress}"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_store_address" />
+                <TextView style="@style/AppTheme.TextAppearance.Red"
+                    visible="@{TextUtils.isEmpty(viewModel.urlTrackingForParcel) ? false : true}"
+                    android:id="@+id/order_delivery_follow"
+                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:onClick="@{()->viewModel.openWebForParcelUrl()}"
+                    android:text="@string/mkp_detail_follow_parcel"
+                    android:textAlignment="viewEnd"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintRight_toRightOf="@id/order_detail_slot"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
 
-				<!-- ORDER PAYMENT -->
+                <!-- ORDER PAYMENT -->
 
-				<ImageView
-					android:id="@+id/order_detail_cart_ic"
-					android:layout_width="@dimen/value_24dp"
-					android:layout_height="@dimen/value_24dp"
-					android:contentDescription="@null"
-					android:src="@drawable/ic_euro_sign"
-					app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment"
-					app:tint="@color/black" />
+                <TextView android:id="@+id/order_detail_access_mode_label"
+                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:text="@{viewModel.whereToDeliver}"
+                    android:textAlignment="viewStart"
+                    app:layout_constraintEnd_toStartOf="@id/order_delivery_follow"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintStart_toStartOf="@+id/order_detail_slot"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
 
-				<TextView
-					android:id="@+id/order_detail_cart_payment"
-					style="@style/AppTheme.TextAppearance.Title.H4"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:text="@string/mkp_detail_title_three_section"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
-					app:layout_constraintTop_toBottomOf="@+id/order_address_customer" />
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                    text="@{viewModel.titleWhereToDeliverSection}"
+                    android:id="@+id/order_detail_store_label"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_access_mode_label" />
 
-				<TextView
-					android:id="@+id/order_detail_cart_recap"
-					style="@style/AppTheme.TextAppearance"
-					getCartDetails="@{viewModel.order}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginBottom="@dimen/value_16dp"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_cart_payment" />
+                <TextView style="@style/AppTheme.TextAppearance"
+                    text="@{viewModel.shouldShowUserName ? viewModel.customerName : @string/mkp_detail_where_delivery_pdv_intermarche}"
+                    android:id="@+id/order_detail_store_address"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_store_label" />
 
-				<TextView
-					android:id="@+id/order_detail_cart_delivery_fee"
-					style="@style/AppTheme.TextAppearance"
-					getDeliveryFees="@{viewModel.order}"
-					visible="@{viewModel.shouldShowDeliveryFees}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap" />
+                <TextView style="@style/AppTheme.TextAppearance"
+                    android:id="@+id/order_address_customer"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@{viewModel.customerAddress}"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_store_address" />
 
 
-				<!-- SELLER INFOS -->
+                <!-- SELLER INFOS -->
 
-				<ImageView
-					android:id="@+id/order_detail_seller_ic"
-					android:layout_width="@dimen/value_24dp"
-					android:layout_height="@dimen/value_24dp"
-					android:contentDescription="@null"
-					android:src="@drawable/ic_store"
-					app:layout_constraintBottom_toBottomOf="@id/order_detail_seller_name"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toTopOf="@id/order_detail_seller"
-					app:tint="@color/black" />
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:id="@+id/order_detail_cart_payment"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/mkp_detail_title_three_section"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
+                    app:layout_constraintTop_toBottomOf="@+id/order_address_customer" />
 
-				<TextView
-					android:id="@+id/order_detail_seller"
-					style="@style/AppTheme.TextAppearance.Title.H4"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:text="@string/mkp_detail_title_four_section"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
-					app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_delivery_fee" />
+                <TextView style="@style/AppTheme.TextAppearance"
+                    getCartDetails="@{viewModel.order}"
+                    android:id="@+id/order_detail_cart_recap"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_cart_payment" />
 
-				<TextView
-					android:id="@+id/order_detail_seller_name"
-					style="@style/AppTheme.TextAppearance"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginBottom="@dimen/value_16dp"
-					android:text="@{viewModel.sellerName}"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_seller" />
+                <TextView style="@style/AppTheme.TextAppearance"
+                    getDeliveryFees="@{viewModel.order}"
+                    visible="@{viewModel.shouldShowDeliveryFees}"
+                    android:id="@+id/order_detail_cart_delivery_fee"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap" />
 
-				<Button
-					android:id="@+id/order_details_display_invoice"
-					style="@style/AppTheme.Button"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginEnd="@dimen/value_16dp"
-					android:text="@string/order_display_invoice"
-					android:visibility="gone"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
-					tools:visibility="gone" />
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:id="@+id/order_detail_seller"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/mkp_detail_title_four_section"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
+                    app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_delivery_fee" />
 
-				<!-- relaunch order -->
-				<Button
-					android:id="@+id/order_details_relaunch_order"
-					style="@style/AppTheme.Button"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:layout_marginEnd="@dimen/value_16dp"
-					android:onClick="@{()->viewModel.makeTheSameOrderAgain()}"
-					android:text="@string/order_relaunch_order"
-					android:visibility="visible"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
-					tools:visibility="visible" />
-				<!-- relaunch order -->
+                <!-- relaunch order -->
+                <TextView style="@style/AppTheme.TextAppearance"
+                    android:id="@+id/order_detail_seller_name"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@{viewModel.sellerName}"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_seller" />
+
+                <androidx.constraintlayout.widget.Barrier android:id="@+id/order_detail_barrier"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order" />
+
+                <androidx.constraintlayout.widget.Group android:id="@+id/order_details_non_cancellable_group"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    tools:visibility="visible" />
+                <!-- relaunch order -->
 
 
-				<androidx.recyclerview.widget.RecyclerView
-					android:id="@+id/mkp_order_details_list"
-					autobind="@{viewModel.listItemsBoughtMKP}"
-					layoutManager="@{viewModel.getLayoutManager(context)}"
-					itemDecoration="@{viewModel.getItemDecoration(context)}"
-					android:layout_width="match_parent"
-					android:layout_height="0dp"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order" />
+                <androidx.constraintlayout.widget.Guideline android:id="@+id/guideline_left"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="@dimen/value_16dp" />
 
-				<androidx.constraintlayout.widget.Group
-					android:id="@+id/order_details_non_cancellable_group"
-					android:layout_width="0dp"
-					android:layout_height="0dp"
-					android:layout_marginStart="@dimen/value_16dp"
-					android:layout_marginEnd="@dimen/value_16dp"
-					app:layout_constraintEnd_toEndOf="@id/guideline_right"
-					app:layout_constraintStart_toStartOf="@id/guideline_left"
-					tools:visibility="visible" />
+                <androidx.constraintlayout.widget.Guideline android:id="@+id/guideline_right"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_end="@dimen/value_16dp" />
 
-				<!-- Guidelines -->
+                <!-- Guidelines -->
 
-				<androidx.constraintlayout.widget.Guideline
-					android:id="@+id/guideline_left"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:orientation="vertical"
-					app:layout_constraintGuide_begin="@dimen/value_16dp" />
+                <androidx.recyclerview.widget.RecyclerView autobind="@{viewModel.listItemsBoughtMKP}"
+                    itemDecoration="@{viewModel.getItemDecoration(context)}"
+                    layoutManager="@{viewModel.getLayoutManager(context)}"
+                    android:id="@+id/mkp_order_details_list"
+                    android:layout_height="0dp"
+                    android:layout_width="match_parent"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_barrier" />
 
-				<androidx.constraintlayout.widget.Guideline
-					android:id="@+id/guideline_right"
-					android:layout_width="wrap_content"
-					android:layout_height="wrap_content"
-					android:orientation="vertical"
-					app:layout_constraintGuide_end="@dimen/value_16dp" />
-			</androidx.constraintlayout.widget.ConstraintLayout>
-		</androidx.core.widget.NestedScrollView>
-	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+                <com.intermarche.moninter.ui.widget.LoadingButton style="@style/AppTheme.Button.Loading.Borderless"
+                    loading="@{viewModel.isCancelOrderInProgress}"
+                    visible="@{viewModel.canCancelOrder}"
+                    android:onClick="@{()->viewModel.askCancelOrderConfirmation()}"
+                    android:id="@+id/order_details_cancel_button"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/order_details_mkp_cancel_button"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"
+                    tools:visibility="visible" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
 
+        <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_scrollFlags="noScroll">
+
+            <!-- Toolbar -->
+            <androidx.appcompat.widget.Toolbar android:elevation="0dp"
+                android:id="@id/toolbar"
+                android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+                android:layout_width="match_parent">
+
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <variable name="viewModel"
+            type="com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel" />
+
+    </data>
 
 </layout>

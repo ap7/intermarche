@@ -1,6 +1,5 @@
 package com.intermarche.moninter.utils
 
-import android.util.Log
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.exceptions.UndeliverableException
 import io.reactivex.plugins.RxJavaPlugins
@@ -16,7 +15,10 @@ object RxErrorHandlerManager {
                 var error = it
                 if (error is UndeliverableException) {
                     error = error.cause ?: Throwable("Undefined")
-                    CrashlyticsExceptionReporter.reportNotFatalException(error, "Undeliverable exception received")
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        error,
+                        "Undeliverable exception received"
+                    )
                 }
                 if (error is IOException || error is SocketException) {
                     // fine, irrelevant network problem or API that throws on cancellation
@@ -28,13 +30,18 @@ object RxErrorHandlerManager {
                 }
                 if (error is NullPointerException || error is IllegalArgumentException) {
                     // that's likely a bug in the application
-                    Thread.currentThread().uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), error)
+                    Thread.currentThread().uncaughtExceptionHandler?.uncaughtException(
+                        Thread.currentThread(),
+                        error
+                    )
                     return@setErrorHandler
                 }
                 if (error is IllegalStateException) {
                     // that's a bug in RxJava or in a custom operator
-                    Thread.currentThread().uncaughtExceptionHandler
-                            .uncaughtException(Thread.currentThread(), error)
+                    Thread.currentThread().uncaughtExceptionHandler?.uncaughtException(
+                        Thread.currentThread(),
+                        error
+                    )
                     return@setErrorHandler
                 }
                 Timber.w("RxErrorHandlerManager Unexpected error", error)

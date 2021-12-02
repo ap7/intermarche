@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.core.os.bundleOf
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
@@ -13,10 +15,14 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToCancelMkpOrder
+import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToDisplayParcelForOrder
+import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
+import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderFail
+import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.Disposable
@@ -26,20 +32,23 @@ import javax.inject.Inject
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
     companion object {
         const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
+        const val EXTRA_ORDER_CANCELED_RESULT = "EXTRA_ORDER_CANCELED_RESULT"
         const val EXTRA_KEY_MKP = "EXTRA_ORDER"
-        const val DETAIL_REQUEST_CODE = 1002
         fun createIntent(source: Context, order: OrderPlacedV2Created): Intent {
             return Intent(source, MKPOrderDetailActivity::class.java)
-                    .apply {
-                        putExtra(EXTRA_KEY_MKP, order)
-                    }
+                .apply {
+                    putExtra(EXTRA_KEY_MKP, order)
+                }
         }
     }
 
     @Inject
     lateinit var mkpDetailOrderViewModelFactoryBuilder: MKPOrderDetailViewModelFactoryBuilder
     val viewModel by viewModels<MKPOrderDetailViewModel> {
-        mkpDetailOrderViewModelFactoryBuilder.build(intent.getParcelableExtra(EXTRA_KEY_MKP)!!, this.tagContext)
+        mkpDetailOrderViewModelFactoryBuilder.build(
+            intent.getParcelableExtra(EXTRA_KEY_MKP)!!,
+            this.tagContext
+        )
     }
     val binding by bind<OrderMkpDetailsItemBinding>(R.id.mkp_view_order_details)
 
@@ -56,16 +65,22 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         setTitleInToolbar(getString(R.string.mk_order_details_activity_title, viewModel.order.id))
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
-        viewModel.onEvent.observe(this, {
+        viewModel.onEvent.observe(this) {
             when (it) {
-                is TypeEventMKPOrderDetail.AskToDisplayParcelForOrder -> openWebViewForParcel(it.url)
-                is TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
+                is AskToDisplayParcelForOrder -> openWebViewForParcel(it.url)
+                AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
+                AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
+                CancelMkpOrderFail -> displaySnackbar(
+                    messageResId = R.string.order_mkp_details_cancellation_failed,
+                    duration = Snackbar.LENGTH_LONG
+                )
+                CancelMkpOrderSuccess -> addResultAndFinish(bundleOf(EXTRA_ORDER_CANCELED_RESULT to true))
             }
-        })
+        }
     }
 
 
-    fun openWebViewForParcel(url: String) {
+    private fun openWebViewForParcel(url: String) {
         openCustomTab(url)
     }
 
@@ -82,27 +97,60 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         }
     }
 
+    private fun showCancelOrderConfirmationDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.order_mkp_details_cancellation_dialog_title)
+            setMessage(R.string.order_mkp_details_cancellation_dialog_msg)
+            setPositiveButton(R.string.no) { _, _ -> }
+            setNegativeButton(R.string.yes) { _, _ ->
+                viewModel.cancelMkpOrder()
+            }
+        }
+    }
+
     private fun addProductsToCart() {
         viewModel.order.items.forEachIndexed { index, item ->
-            item.toCartProduct(Vendeur(viewModel.order.seller.id, viewModel.order.seller.name, null, null)).let { prod ->
-                viewModel.updateItemQuantity(prod, item.quantity, offerId = prod.itemId, withSync = false, observer = object : CompletableObserver {
-                    override fun onSubscribe(d: Disposable) {
+            item.toCartProduct(
+                Vendeur(
+                    viewModel.order.seller.id,
+                    viewModel.order.seller.name,
+                    null,
+                    null
+                )
+            ).let { prod ->
+                viewModel.updateItemQuantity(
+                    prod,
+                    item.quantity,
+                    offerId = prod.itemId,
+                    withSync = false,
+                    observer = object : CompletableObserver {
+                        override fun onSubscribe(d: Disposable) {
 
-                    }
-
-                    override fun onComplete() {
-                        tagManager.sendAddToCartECom(product = prod, newQuantity = item.quantity, oldQuantity = 0, context = this@MKPOrderDetailActivity, form = TagManager.ADD_TO_CART_FROM.HISTORIC)
-                        if (index == (viewModel.order.items.size - 1)) {
-                            viewModel.syncCart()
-                            close()
                         }
-                    }
 
-                    override fun onError(e: Throwable) {
+                        override fun onComplete() {
+                            tagManager.sendAddToCartECom(
+                                product = prod,
+                                newQuantity = item.quantity,
+                                oldQuantity = 0,
+                                context = this@MKPOrderDetailActivity,
+                                form = TagManager.ADD_TO_CART_FROM.HISTORIC
+                            )
+                            if (index == (viewModel.order.items.size - 1)) {
+                                viewModel.syncCart()
+                                addResultAndFinish(
+                                    bundleOf(
+                                        EXTRA_SYNC_CART_RESULT to true
+                                    )
+                                )
+                            }
+                        }
 
-                    }
+                        override fun onError(e: Throwable) {
 
-                })
+                        }
+
+                    })
             }
 
         }
@@ -110,11 +158,9 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
 
     }
 
-
-    private fun close() {
-        //Inform previous activity to display snackBar for cart redirection
+    private fun addResultAndFinish(bundle: Bundle) {
         setResult(Activity.RESULT_OK, Intent().apply {
-            putExtra(EXTRA_SYNC_CART_RESULT, true)
+            putExtras(bundle)
         })
         finish()
     }

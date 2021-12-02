@@ -19,7 +19,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -37,8 +36,6 @@ import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESI
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.wording.WordingService
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -47,16 +44,19 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import kotlin.math.pow
-import kotlin.math.sqrt
 
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
 
-inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = unsafeLazy { findViewById<View>(viewId) as T }
-inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> = unsafeLazy { view?.findViewById<View>(viewId) as T }
-inline fun <reified T : View?> Fragment.findView(viewId: Int): T = view?.findViewById<View>(viewId) as T
+inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> =
+    unsafeLazy { findViewById<View>(viewId) as T }
+
+inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> =
+    unsafeLazy { view?.findViewById<View>(viewId) as T }
+
+inline fun <reified T : View?> Fragment.findView(viewId: Int): T =
+    view?.findViewById<View>(viewId) as T
 
 val Context.activityContext: Activity?
     get() = findActivityContext()
@@ -72,10 +72,11 @@ private fun Context.findActivityContext(): Activity? {
     }
 }
 
-fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
+fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) =
+    LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 
 fun Context.isPermissionGranted(permission: String) =
-        ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
 val Context.connectivityManager: ConnectivityManager
     get() = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
@@ -86,7 +87,7 @@ val Context.inputMethodManager: InputMethodManager
 val Context.networkInfo: NetworkInfo
     get() {
         val isConnected = connectivityManager.activeNetworkInfo?.run { isConnectedOrConnecting }
-                ?: false
+            ?: false
         return NetworkInfo(isConnected)
     }
 
@@ -104,6 +105,10 @@ fun Activity.goTo(intent: Intent, requestCode: Int) {
     startActivityForResult(intent, requestCode)
 }
 
+@Deprecated(
+    replaceWith = ReplaceWith("ActivityResultContract"),
+    message = "Use android registerForActivityResult"
+)
 fun Fragment.goTo(intent: Intent, requestCode: Int) {
     startActivityForResult(intent, requestCode)
 }
@@ -147,46 +152,71 @@ fun Context.convertPixelToDp(px: Int): Int {
 val Activity.rootView
     get() = findViewById<ViewGroup>(android.R.id.content) as ViewGroup
 
-fun Activity.displaySnackbar(messageResId: Int,
-                             actionResId: Int,
-                             duration: Int = Snackbar.LENGTH_SHORT,
-                             snackbarType: SnackbarType = SnackbarType.NORMAL,
-                             view: View = rootView,
-                             action: (Snackbar) -> Unit): Snackbar {
-    return displaySnackbar(getString(messageResId), actionResId, duration, snackbarType, view, action)
+fun Activity.displaySnackbar(
+    messageResId: Int,
+    actionResId: Int,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    snackbarType: SnackbarType = SnackbarType.NORMAL,
+    view: View = rootView,
+    action: (Snackbar) -> Unit
+): Snackbar {
+    return displaySnackbar(
+        getString(messageResId),
+        actionResId,
+        duration,
+        snackbarType,
+        view,
+        action
+    )
 }
 
-fun Activity.displaySnackbar(message: String,
-                             duration: Int = Snackbar.LENGTH_SHORT,
-                             snackbarType: SnackbarType = SnackbarType.NORMAL,
-                             view: View = rootView): Snackbar {
+fun Activity.displaySnackbar(
+    message: String,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    snackbarType: SnackbarType = SnackbarType.NORMAL,
+    view: View = rootView
+): Snackbar {
     return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
-            .apply {
-                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
-                show()
-            }
+        .apply {
+            setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+            show()
+        }
 }
 
-fun Activity.displaySnackbar(message: String,
-                             actionResId: Int,
-                             duration: Int = Snackbar.LENGTH_SHORT,
-                             snackbarType: SnackbarType = SnackbarType.NORMAL,
-                             view: View = rootView,
-                             action: (Snackbar) -> Unit): Snackbar {
+fun Activity.displaySnackbar(
+    message: String,
+    actionResId: Int,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    snackbarType: SnackbarType = SnackbarType.NORMAL,
+    view: View = rootView,
+    action: (Snackbar) -> Unit
+): Snackbar {
     return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
-            .apply {
-                setAction(actionResId) { action(this) }
-                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
-                show()
-            }
+        .apply {
+            setAction(actionResId) { action(this) }
+            setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+            show()
+        }
 }
 
-fun Activity.displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
+fun Activity.displaySnackbar(
+    messageResId: Int,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    view: View = rootView
+): Snackbar {
     return makeSnackbar(messageResId, duration, view).apply { show() }
 }
 
-fun Activity.makeSnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
-    return Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
+fun Activity.makeSnackbar(
+    messageResId: Int,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    view: View = rootView
+): Snackbar {
+    return Snackbar.make(
+        view,
+        getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS),
+        duration
+    )
 }
 
 enum class SnackbarType(val actionColorResId: Int) {
@@ -194,31 +224,45 @@ enum class SnackbarType(val actionColorResId: Int) {
     ERROR(R.color.intermarche_red)
 }
 
-fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()
-fun Context.toast(messageRes: Int, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, messageRes, duration).show()
+fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) =
+    Toast.makeText(this, message, duration).show()
 
-fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate: ZonedDateTime, availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
-                               location: String? = null) {
-    startActivity(Intent(Intent.ACTION_INSERT)
-                          .setData(CalendarContract.Events.CONTENT_URI)
-                          .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
-                          .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
-                          .putExtra(CalendarContract.Events.TITLE, title)
-                          .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
-                          .putExtra(CalendarContract.Events.AVAILABILITY, availability))
+fun Context.toast(messageRes: Int, duration: Int = Toast.LENGTH_LONG) =
+    Toast.makeText(this, messageRes, duration).show()
+
+fun Context.addEventToCalendar(
+    title: String,
+    startDate: ZonedDateTime,
+    endDate: ZonedDateTime,
+    availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
+    location: String? = null
+) {
+    startActivity(
+        Intent(Intent.ACTION_INSERT)
+            .setData(CalendarContract.Events.CONTENT_URI)
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
+            .putExtra(CalendarContract.Events.TITLE, title)
+            .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
+            .putExtra(CalendarContract.Events.AVAILABILITY, availability)
+    )
 }
 
-fun Context.showDatePicker(listener: DatePickerDialog.OnDateSetListener,
-                           hintDate: LocalDate? = null,
-                           titleRes: Int = R.string.full_form_field_birthdate,
-                           maxDate: Long = legalSubscriptionBirthDate.toEpochMilli()): DatePickerDialog {
+fun Context.showDatePicker(
+    listener: DatePickerDialog.OnDateSetListener,
+    hintDate: LocalDate? = null,
+    titleRes: Int = R.string.full_form_field_birthdate,
+    maxDate: Long = legalSubscriptionBirthDate.toEpochMilli()
+): DatePickerDialog {
     return (hintDate ?: hintSubscriptionBirthDate).let { date ->
-        DatePickerDialog(this,
-                         R.style.custom_datepicker_spinner_style,
-                         listener,
-                         date.year,
-                         date.monthValue.minus(1),
-                         date.dayOfMonth).apply {
+        DatePickerDialog(
+            this,
+            R.style.custom_datepicker_spinner_style,
+            listener,
+            date.year,
+            date.monthValue.minus(1),
+            date.dayOfMonth
+        ).apply {
             setTitle(titleRes)
             datePicker.maxDate = maxDate
             show()
@@ -231,7 +275,8 @@ fun Fragment.launchSignInFragment() {
 }
 
 fun AppCompatActivity.launchSignInFragment() {
-    return SignInDialog.newInstance().show(this@launchSignInFragment.supportFragmentManager, "SignInDialog")
+    return SignInDialog.newInstance()
+        .show(this@launchSignInFragment.supportFragmentManager, "SignInDialog")
 }
 
 val AppCompatActivity.retrieveSignInFragment: SignInDialog?
@@ -252,12 +297,12 @@ fun Context.copyToClipboard(label: String, text: String) {
 
 fun Context.shareText(text: String, shareTitle: String) {
     Intent().apply {
-                action = Intent.ACTION_SEND
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, text)
-            }.run {
-                startActivity(Intent.createChooser(this, shareTitle))
-            }
+        action = Intent.ACTION_SEND
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+    }.run {
+        startActivity(Intent.createChooser(this, shareTitle))
+    }
 
 }
 
@@ -273,7 +318,10 @@ fun Context.openPdvFile(uri: Uri) {
 
 }
 
-fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+fun FragmentActivity.openRedirectCriteo(
+    stoFormatOptionValue: String,
+    stoFormatOptionType: StoFormatOptionType
+) {
     when (stoFormatOptionType) {
         NONE -> {
 

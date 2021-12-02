@@ -7,11 +7,14 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CONTACT_STORE
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERY_IN_PROGRESS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.INCIDENT_OPEN
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
+import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT
+import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING_DEBIT_PAYMENT
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARATION_IN_PROGRESS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PREPARED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.REFUNDED
@@ -137,7 +140,7 @@ val OrderPlacedV2Created.Item.decorateLabel
     get() = decorateLabel(label, brandName)
 
 fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
-    PENDING -> R.string.status_command_pending
+    PENDING, PENDING_DEBIT, PENDING_DEBIT_PAYMENT, CREATION_IN_PROGRESS -> R.string.status_command_pending
     VALIDATED -> R.string.status_command_validated
     PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
     PREPARED -> R.string.status_command_prepared
@@ -146,17 +149,19 @@ fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
     CANCELED -> R.string.status_command_canceled
     CLOSED -> R.string.status_command_close
     REFUNDED -> R.string.status_command_refunded
-    INCIDENT_OPEN -> R.string.mkp_status_command_incipent_open
-    else -> 0
+    INCIDENT_OPEN -> R.string.order_status_incident_open
+    ABORTED, REFUSED -> R.string.order_status_refused
+    UNKNOWN -> R.string.empty
+    CONTACT_STORE -> R.string.order_mkp_status_contact_store
 }
 
 fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
-    PENDING, VALIDATED -> R.drawable.ic_commande_enregistree
+    PENDING, VALIDATED, PENDING_DEBIT_PAYMENT, PENDING_DEBIT -> R.drawable.ic_commande_enregistree
     PREPARATION_IN_PROGRESS, PREPARED, CREATION_IN_PROGRESS -> R.drawable.ic_en_cours
     DELIVERY_IN_PROGRESS -> R.drawable.ic_delivery_white
     DELIVERED, CLOSED, REFUNDED -> R.drawable.ic_livree_prete
     CANCELED, REFUSED, ABORTED -> R.drawable.ic_order_cancelled
-    INCIDENT_OPEN -> R.drawable.ic_alerte
+    INCIDENT_OPEN, CONTACT_STORE -> R.drawable.ic_alerte
     UNKNOWN -> R.drawable.ic_commande_enregistree
 }
 
@@ -196,7 +201,8 @@ fun OrderPlacedV2Created.getTitleForWhereToDeliver(): Int {
     return 0
 }
 
-fun OrderPlacedV2Created.getIconForDeliveryMode(): Int = when (this.shippingDetails?.shippingTypeEnum) {
-    ShippingTypeEnum.RETPDV -> R.drawable.ic_drive
-    else -> R.drawable.ic_delivery_house
-}
+fun OrderPlacedV2Created.getIconForDeliveryMode(): Int =
+    when (this.shippingDetails?.shippingTypeEnum) {
+        ShippingTypeEnum.RETPDV -> R.drawable.ic_drive
+        else -> R.drawable.ic_delivery_house
+    }

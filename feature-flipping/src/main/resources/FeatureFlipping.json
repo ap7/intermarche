@@ -341,6 +341,12 @@
       "name": "Criteo",
       "description": "Arrêt CRITEO au 31/12/21 23:59:59",
       "isEnabled": false
+    },
+    {
+      "id": "tech_mkp_cancel",
+      "name": "Cancel MkpOrder",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

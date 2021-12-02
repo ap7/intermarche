@@ -7,12 +7,11 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.provider.MediaStore
-import androidx.activity.result.contract.ActivityResultContracts.*
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.viewModels
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityCompat.checkSelfPermission
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProvider.*
 import com.google.mlkit.vision.text.Text
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityOcrBinding
@@ -20,9 +19,8 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import kotlinx.android.synthetic.main.activity_ocr.*
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
 class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {

@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
@@ -88,7 +89,7 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
     }
 
     private fun processList() {
-        if (orderPlacedLoaded.isEmpty()) {
+        if (orderPlacedLoaded.none { it.status != UNKNOWN }) {
             emptyStateViewModel.set(EmptyStateViewModel(string.account_mkp_orders_no_history_main_text,
                     drawable.img_order,
                     string.account_mkp_orders_no_history_secondary_text))

@@ -13,12 +13,15 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.preference.PreferenceManager
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
-import com.batch.android.*
+import com.batch.android.Batch
 import com.batch.android.Batch.Messaging
 import com.batch.android.Batch.Messaging.LifecycleListener2
+import com.batch.android.BatchActivityLifecycleHelper
+import com.batch.android.BatchInAppMessage
+import com.batch.android.BatchModalContent
+import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
 import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
@@ -65,7 +68,7 @@ import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 import timber.log.Timber.DebugTree
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
@@ -167,7 +170,9 @@ class MonInterApplication : BuildTypeApplication() {
                         null,
                         false)
                 Didomi.getInstance().onReady {
-                    addDidomiConsentListener()
+                    if (Didomi.getInstance().shouldConsentBeCollected()) {
+                        addDidomiConsentListener()
+                    }
                     loadVendorsAndPurposes()
                 }
             } catch (e: Exception) {
@@ -223,16 +228,18 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     private fun addDidomiConsentListener() {
-        Didomi.getInstance().addEventListener(object : EventListener() {
+        val didomi = Didomi.getInstance()
+        val singleChangeListener = object : EventListener() {
             override fun consentChanged(event: ConsentChangedEvent?) {
                 super.consentChanged(event)
                 loadVendorsAndPurposes()
+                didomi.removeEventListener(this)
             }
-        })
+        }
+        didomi.addEventListener(singleChangeListener)
     }
 
     private fun loadVendorsAndPurposes() {
-        PreferenceManager.getDefaultSharedPreferences(this).getString("IABTCF_TCString", null);
         vendors.forEach {
             when (it) {
                 Criteo -> {

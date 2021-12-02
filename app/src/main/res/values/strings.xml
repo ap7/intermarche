@@ -76,6 +76,7 @@
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
     <string name="account_menu_general_sales_conditions_mkp">CG Marketplace</string>
     <string name="account_menu_personal_data">Données personnelles</string>
+    <string name="account_menu_user_consent">Mes consentements</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
     <string name="account_signout">Déconnexion</string>
@@ -83,6 +84,8 @@
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>
+
+    <string name="account_consent_update_infos_message">Vos modifications seront pris en compte au prochain démarrage de l\’application.</string>
 
     <string name="account_orders">Mes commandes</string>
     <string name="account_orders_item_detail">N°%1$s - %2$s - %3$s</string>

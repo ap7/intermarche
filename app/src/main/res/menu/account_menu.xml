@@ -32,4 +32,8 @@
           android:orderInCategory="30"
           android:title="@string/account_menu_personal_data"
           app:showAsAction="never"/>
+    <item android:id="@+id/account_menu_user_consent_data"
+        android:orderInCategory="30"
+        android:title="@string/account_menu_user_consent"
+        app:showAsAction="never" />
 </menu>

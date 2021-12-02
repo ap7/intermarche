@@ -10,10 +10,10 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.consent.ConsentManagementCenter
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
@@ -25,6 +25,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -61,6 +62,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
 
     internal var openOrdersActivityAfterSignIn: Boolean = false
+
+    private val consentManager: ConsentManagementCenter by lazy {
+        ConsentManagementCenter(hostActivity = this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -146,6 +151,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
             R.id.account_menu_cgv_mkp -> openCustomTab(BuildConfig.TOS_MKP_URL)
             R.id.account_menu_cgv_itm -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
+            R.id.account_menu_user_consent_data -> consentManager.showConsentManagementCenter()
         }
         return super.onOptionsItemSelected(item)
     }

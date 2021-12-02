@@ -1849,405 +1849,658 @@
 		<key>
 			faq
 		</key>
-		<value>
-			{
-			"FAQ": [
-			{
-			"key": "innit",
-			"label": "Mon score avec Innit",
-			"picto": "innit-logo-green.png",
-			"entries": [
-			{
-			"type": "question",
-			"label": "Qui est Innit ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Innit est un spécialiste indépendant de la nutrition. Son ambition ? Simplifier votre recherche, la comparaison et la lecture des informations que vous pouvez trouver sur les produits alimentaires pour vous aider à mieux choisir. En s’appuyant sur des recommandations scientifiques et un comité composé d’experts indépendants, Innit a développé un score qui permet d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
-			},
-			{
-			"type": "text",
-			"value": "Pour en savoir plus sur Innit, n'hésitez pas à consulter leur site internet :"
-			},
-			{
-			"type": "text",
-			"value": "https://www.innit.fr/",
-			"action": {
-			"type": "redirection",
-			"value": "https://www.innit.fr/"
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Je souhaite contacter Innit",
-			"values": [
-			{
-			"type": "text",
-			"value": "Si vous avez des questions, des remarques, n'hésitez pas à contacter Innit par mail, à l'adresse suivante :"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Qu’est-ce que le nouveau score visible sur les produits ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Ce score est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Comment marche ce nouveau score ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Comment se repérer ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits alimentaires les mieux notés."
-			},
-			{
-			"type": "image",
-			"value": "faq_echelleScoreInnitv2.png",
-			"accessibility": "Echelle des scores Innit : de 80 à 100 c'est très bon, de 60 à 80 c'est bon, de 40 à 60 c'est okay, de 20 à 40 c'est médiocre, de 0 à 20 c'est mauvais.",
-			"height": 227
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Pourquoi le critère bio est-il inclus dans l’évaluation de ce nouveau score ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Innit a fait le choix de valoriser les produits certifiés BIO (labels français et/ou européens) à hauteur de 10% du score global. Le Comité scientifique d'Innit intègre la dimension BIO dans le calcul du score standard pour encourager une alimentation plus vertueuse pour la santé et l'environnement, conformément aux recommandations de santé publique. L’application Yuka a fait le même choix. Néanmoins nous considérons, comme le Comité scientifique d'Innit, que le Bio est et doit demeurer un choix personnel de chaque consommateur, c’est pourquoi il ne compte que pour 10% du score."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "D’où viennent les données utilisées par Innit pour calculer le score d’un produit ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Innit utilise les informations mises à disposition par le fabricant du produit. Ces informations sont, pour la grande majorité, des informations publiques et obligatoires, présentes sur les étiquettes et les emballages des produits alimentaires."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "J’ai repéré une erreur sur le score d’un produit",
-			"values": [
-			{
-			"type": "text",
-			"value": "Malgré les multiples contrôles et les systèmes de vérification fréquents mis en place par Innit, il est possible qu’une erreur non repérée puisse fausser le score."
-			},
-			{
-			"type": "text",
-			"value": "Si vous détectez une erreur sur le score d'un produit : n'hésitez pas à contacter Innit par mail à l'adresse suivante :"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			},
-			{
-			"type": "text",
-			"value": "Innit s’engage à vérifier et à corriger ces potentielles erreurs dans les plus brefs délais pour que vous bénéficiiez d'un service optimal."
-			},
-			{
-			"type": "text",
-			"value": "Si l'erreur détectée concerne une information erronée sur un produit, les équipes Innit remontent l'information au fabricant afin que la correction puisse être effectuée."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Pourquoi certains produits n’ont pas ce nouveau score ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Le score calculé par Innit s’applique uniquement aux produits alimentaires, et non sur l’ensemble des produits de votre panier. Certains produits alimentaires peuvent toutefois ne pas avoir de score. Il s’agit : \n- Des produits en vrac ou à la coupe (comme les fruits et légumes) qui n’ont pas de code-barres \n- Des produits de nutrition infantile, qui répondent à des objectifs nutritionnels bien spécifiques \n- Des aliments pour animaux \n- Des alcools \n- Des substituts et compléments alimentaires \n- Des produits conditionnés bruts tels que le sel, le sucre, le café, les épices… \n- Tout autre produit pour lequel il manquerait des informations indispensables au calcul du score, par exemple des informations non disponibles ou non fournies encore par le fabricant"
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Comment est évaluée la partie « Additifs » du score standard Innit ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "30% du score standard Innit prend en compte le nombre et la nature des additifs présents dans le produit : plus un produit possède d’additifs, plus son score sera dégradé. Pour le calculer, Innit tient également compte de l'impact potentiel de l’additif sur la santé. Cet impact est analysé par le Comité Scientifique d’Innit et suit les recommandations des autorités de sécurité sanitaire françaises et européennes, du Centre international de recherche sur le cancer et des associations de consommateurs. Innit classe ainsi les additifs détectés dans les produits alimentaires en quatre catégories et les affiche sur les produits : \n- Acceptable : signalée par une pastille de couleur verte \n- Tolérable : signalée par une pastille de couleur jaune \n- Vigilance pour certaines personnes / Peu recommandable : signalée par une pastille de couleur orange \n- A éviter : signalée par une pastille de couleur rouge \n\nA l’exception des additifs « acceptables », les 3 autres catégories d’additifs baissent le score Innit du produit concerné. \n\nSi vous avez besoin de plus d’informations sur les additifs, vous trouverez des explications directement dans votre Fiche produit dans la rubrique Additifs « En savoir plus ». Pour toute questions supplémentaires n'hésitez pas à envoyer un mail à :"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Quelles différences entre le score standard calculé par Innit et le Nutriscore ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Le Nutri-score, qui informe sur la qualité nutritionnelle des produits alimente le score Innit. Toutefois le score calcuclé par Innit est plus complet car il prend en compte, en plus des caractéristiques nutritionnelles, les additifs et les labels Bio. Plus la note est haute, meilleur est le produit sur l'ensemble des critères considérés."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Qu’est-ce que ce score personnalisé ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "En répondant à quelques questions dans l’espace dédié de votre compte sur l’application, Innit peut adapter les scores visibles sur vos produits selon votre profil (âge, sexe), vos besoins nutritionnels et vos préférences alimentaires (végétarien, pauvre en sucres…). Ces réponses sont modifiables à tout moment, selon vos envies. Ainsi, grâce aux codes couleurs correspondants vous pouvez identifier en un clin d’œil les produits qui correspondent le mieux à vos préférences."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Comment est calculé le score personnalisé ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Le score personnalisé par Innit, spécialiste indépendant de la nutrition, est d’abord basé sur un score standard calculé sur 100 : les qualités nutritionnelles à partir du Nutri-Score (60 points), la présence et les caractéristiques des additifs contenus dans le produit (30 points), la certification Bio (10 points). Si le consommateur désactive le Bio dans le questionnaire, le score de base est ramené à 65% sur la nutrition et 35% sur les additifs. Ce score se personnalise ensuite en fonction de votre profil et des préférences que vous aurez renseignés : les produits correspondant à vos préférences obtiennent alors des bonus. A l'inverse, ceux qui s'en éloignent obtiennent des malus."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Je fais mes courses pour toute ma famille. Le score personnalisé peut-il tenir compte de différents profils ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Le score personnalisé, calculé par Innit, est aujourd’hui conçu pour une seule personne, à partir des informations que vous avez renseignées dans le questionnaire de préférences. Toutefois, si vous souhaitez que soient prises en compte les préférences de plusieurs personnes de votre famille, vous pouvez aussi les renseigner dans le questionnaire."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Le score personnalisé sur un produit peut-il être excellent pour moi et moyen pour un autre client ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Oui en effet le score personnalisé est calculé et adapté à chaque individu par Innit. Un produit peut donc correspondre à vos préférences et être composé d'un aliment qui ne convient pas aux préférences et aux convictions d'un autre client : le score personnalisé de ce produit sera donc différent."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Le score personnalisé sur un même produit a changé, comment est-ce possible ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Le calcul du score est lié aux données du produit. Ces données sont vérifiées et mises à jour régulièrement par les équipes d’Innit pour que vous puissiez bénéficier d'un score et donc d’un service optimal. Le score personnalisé affiché sur un produit peut donc changer si : \n- le fabricant a modifié la recette, la composition de son produit \n- les réglementations françaises et européennes formulent de nouvelles recommandations autour du Nutriscore \n- le comité scientifique d’Innit met en place les nouvelles réglementations ou émets de nouvelles préconisations \n- vous avez modifié vos préférences dans le questionnaire"
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Pourquoi renseigner mes préférences ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Pour vous aider à choisir en fonction de votre profil, de vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc) et de vos attentions. En répondant à nos questions, vous bénéficierez d'un score personnalisé sur les produits. Ce score, calculé par Innit, spécialiste indépendant de la nutrition, vous permet d'identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Pourquoi renseigner mon âge et mon sexe ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Vos besoins nutritionnels ne sont pas les mêmes selon si vous êtes un homme ou une femme, ou selon votre âge. En renseignant ces informations, vous permettez à Innit de calculer un score au plus près de vos besoins. Innit est un spécialiste indépendant de la nutrition qui s’appuie sur un comité scientifique. Si vous souhaitez en savoir plus sur Innit n’hésitez pas à consulter leur site internet :"
-			},
-			{
-			"type": "text",
-			"value": "https://www.innit.fr/",
-			"action": {
-			"type": "redirection",
-			"value": "https://www.innit.fr/"
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Je souhaite éviter un aliment qui ne fait pas partie des propositions des trois questions « Dans cette liste, vous souhaitez éviter ». Pourquoi cette liste a-t-elle été privilégiée ? ",
-			"values": [
-			{
-			"type": "text",
-			"value": "La liste proposée, constituée par Innit, présente les 14 allergènes alimentaires qui doivent obligatoirement être mentionnés sur un produit alimentaire. Les œufs, le poisson, les crustacés, les mollusques, le gluten, le lait et le lactose, les arachides, le soja, les fruits à coque, le céleri, la moutarde, les graines de sésame, le lupin, les sulfites et les anhydrides sulfureux. Si toutefois elle ne vous semble pas complète, n'hésitez pas à adresser vos suggestions en écrivant à"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "A quoi correspond la main rouge « A éviter » ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Une main rouge apparait sur les produits qui contiennent des éléments que vous souhaitez éviter ou qui ne correspondraient pas à vos habitudes alimentaires. Cette main permet d’identifier en un clin d’œil les produits qui ne correspondraient pas aux informations que vous avez renseignées dans le questionnaire de préférences. Par exemple, si vous avez indiqué être végétarien dans le questionnaire de préférences, la main rouge vous aidera à identifier les produits contenant de la viande."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Je cherche des réponses qui ne font pas partie des propositions du questionnaire de préférences. A qui puis-je m’adresser ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Nous sommes preneurs de toutes vos suggestions ! N’hésitez pas en nous écrivant directement à :"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Les labels et les ingrédients importants pour moi ne font pas partie des propositions. A qui puis-je m’adresser ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Les labels proposés sont les plus attendus par nos clients selon différentes études. Toutefois, n'hésitez pas à faire part de vos suggestions en écrivant à"
-			},
-			{
-			"type": "text",
-			"value": "questions@innit.com",
-			"action": {
-			"type": "email",
-			"value": "questions@innit.com."
-			}
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Qui peut voir mes réponses aux questions ? Comment sont-elles stockées et utilisées ? ",
-			"values": [
-			{
-			"type": "text",
-			"value": "Vos réponses permettent à Innit, spécialiste indépendant de la nutrition, de vous proposer un score personnalisé, par produit, ainsi que des conseils autour de produits qui pourraient vous convenir. Conformément à la réglementation en vigueur, nous protégeons les informations que vous nous confiez et ne les communiquons pas à des tiers."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Puis-je modifier mes préférences ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Vous pouvez modifier ou compléter ce questionnaire à tout moment depuis l’espace dédié de votre compte sur l’application."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "15 questions c’est beaucoup pour un questionnaire. Pourquoi autant de questions ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Chaque question nous aide à mieux comprendre vos envies, vos préférences et vos valeurs. Ainsi, nous pouvons vous proposer des produits qui correspondent le plus à vos attentes."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Sur quels critères sont choisis les produits dans l’espace « Ces produits peuvent vous intéresser » ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Dans l’espace « Ces produits peuvent vous intéresser » nous vous faisons découvrir des produits, disponibles dans votre point de vente, qui correspondent à la fois aux préférences que vous avez renseignées dans le questionnaire et qui ont un score meilleur ou équivalent à celui du produit que vous consultez. Et parce que nous souhaitons vous aider à respecter votre budget, nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Les produits proposés dans l’espace « Ces produits peuvent vous intéresser » sont-ils d’un prix similaire au produit recherché ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Nous souhaitons vous proposer des produits qui vous correspondent tout en vous aidant à respecter votre budget, c’est pourquoi nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "A quoi correspond l’espace « Les plus de ce produit pour vous » que je vois s’afficher dans la fiche produit ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Grâce à l’espace « Les plus de ce produit pour vous », vous identifiez, en un clin d’œil, les mentions (labels, certifications…) de votre produit. Vous voyez uniquement les mentions du produit qui correspondent aux préférences, aux attentions et aux causes que vous avez renseignées dans le questionnaire. Si vous souhaitez plus d’informations sur les mentions, il vous suffit de cliquer sur les petites images des mentions ou de descendre un peu plus bas dans la fiche produit."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Pourquoi les logos affichés sous mon produit ne correspondent pas à ceux que je vois s’afficher dans l’espace « Les plus de ce produit pour vous » ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Les logos que vous voyez s’afficher sous votre produit correspondent aux labels réglementaires associés au produit. Ceux que vous voyez dans le bloc « Les plus de ce produit pour vous » correspondent aux attentions, aux causes que vous avez renseigné dans le questionnaire. Cette espace va ainsi vous permettre d’identifier en un clin d’œil, si le produit contient les mentions (labels, certifications…) répondant à vos préférences."
-			}
-			]
-			},
-			{
-			"type": "question",
-			"label": "Le score Innit proposé par Carrefour est-il le même que celui d’Intermarché ?",
-			"values": [
-			{
-			"type": "text",
-			"value": "Nous avons fait le choix, comme Carrefour, de vous proposer ce score. Innit, spécialiste indépendant de la nutrition, s’est appuyé sur des recommandations scientifiques et un comité composé d’experts indépendants pour développer un score permettant d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
-			}
-			]
-			}
-			]
-			}
-			]
-			}
-		</value>
+		<value>{
+            "FAQ": [
+            {
+            "key": "innit",
+            "label": "Mon score avec Innit",
+            "picto": "innit-logo-green.png",
+            "entries": [
+            {
+            "type": "question",
+            "label": "Qui est Innit ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Innit est un spécialiste indépendant de la nutrition. Son ambition ? Simplifier votre recherche, la comparaison et la lecture des informations que vous pouvez trouver sur les produits alimentaires pour vous aider à mieux choisir. En s’appuyant sur des recommandations scientifiques et un comité composé d’experts indépendants, Innit a développé un score qui permet d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
+            },
+            {
+            "type": "text",
+            "value": "Pour en savoir plus sur Innit, n'hésitez pas à consulter leur site internet :"
+            },
+            {
+            "type": "text",
+            "value": "https://www.innit.fr/",
+            "action": {
+            "type": "redirection",
+            "value": "https://www.innit.fr/"
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je souhaite contacter Innit",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si vous avez des questions, des remarques, n'hésitez pas à contacter Innit par mail, à l'adresse suivante :"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Qu’est-ce que le nouveau score visible sur les produits ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Ce score est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment marche ce nouveau score ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment se repérer ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits alimentaires les mieux notés."
+            },
+            {
+            "type": "image",
+            "value": "faq_echelleScoreInnitv2.png",
+            "accessibility": "Echelle des scores Innit : de 80 à 100 c'est très bon, de 60 à 80 c'est bon, de 40 à 60 c'est okay, de 20 à 40 c'est médiocre, de 0 à 20 c'est mauvais.",
+            "height": 227
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi le critère bio est-il inclus dans l’évaluation de ce nouveau score ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Innit a fait le choix de valoriser les produits certifiés BIO (labels français et/ou européens) à hauteur de 10% du score global. Le Comité scientifique d'Innit intègre la dimension BIO dans le calcul du score standard pour encourager une alimentation plus vertueuse pour la santé et l'environnement, conformément aux recommandations de santé publique. L’application Yuka a fait le même choix. Néanmoins nous considérons, comme le Comité scientifique d'Innit, que le Bio est et doit demeurer un choix personnel de chaque consommateur, c’est pourquoi il ne compte que pour 10% du score."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "D’où viennent les données utilisées par Innit pour calculer le score d’un produit ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Innit utilise les informations mises à disposition par le fabricant du produit. Ces informations sont, pour la grande majorité, des informations publiques et obligatoires, présentes sur les étiquettes et les emballages des produits alimentaires."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "J’ai repéré une erreur sur le score d’un produit",
+            "values": [
+            {
+            "type": "text",
+            "value": "Malgré les multiples contrôles et les systèmes de vérification fréquents mis en place par Innit, il est possible qu’une erreur non repérée puisse fausser le score."
+            },
+            {
+            "type": "text",
+            "value": "Si vous détectez une erreur sur le score d'un produit : n'hésitez pas à contacter Innit par mail à l'adresse suivante :"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            },
+            {
+            "type": "text",
+            "value": "Innit s’engage à vérifier et à corriger ces potentielles erreurs dans les plus brefs délais pour que vous bénéficiiez d'un service optimal."
+            },
+            {
+            "type": "text",
+            "value": "Si l'erreur détectée concerne une information erronée sur un produit, les équipes Innit remontent l'information au fabricant afin que la correction puisse être effectuée."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi certains produits n’ont pas ce nouveau score ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le score calculé par Innit s’applique uniquement aux produits alimentaires, et non sur l’ensemble des produits de votre panier. Certains produits alimentaires peuvent toutefois ne pas avoir de score. Il s’agit : \n- Des produits en vrac ou à la coupe (comme les fruits et légumes) qui n’ont pas de code-barres \n- Des produits de nutrition infantile, qui répondent à des objectifs nutritionnels bien spécifiques \n- Des aliments pour animaux \n- Des alcools \n- Des substituts et compléments alimentaires \n- Des produits conditionnés bruts tels que le sel, le sucre, le café, les épices… \n- Tout autre produit pour lequel il manquerait des informations indispensables au calcul du score, par exemple des informations non disponibles ou non fournies encore par le fabricant"
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment est évaluée la partie « Additifs » du score standard Innit ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "30% du score standard Innit prend en compte le nombre et la nature des additifs présents dans le produit : plus un produit possède d’additifs, plus son score sera dégradé. Pour le calculer, Innit tient également compte de l'impact potentiel de l’additif sur la santé. Cet impact est analysé par le Comité Scientifique d’Innit et suit les recommandations des autorités de sécurité sanitaire françaises et européennes, du Centre international de recherche sur le cancer et des associations de consommateurs. Innit classe ainsi les additifs détectés dans les produits alimentaires en quatre catégories et les affiche sur les produits : \n- Acceptable : signalée par une pastille de couleur verte \n- Tolérable : signalée par une pastille de couleur jaune \n- Vigilance pour certaines personnes / Peu recommandable : signalée par une pastille de couleur orange \n- A éviter : signalée par une pastille de couleur rouge \n\nA l’exception des additifs « acceptables », les 3 autres catégories d’additifs baissent le score Innit du produit concerné. \n\nSi vous avez besoin de plus d’informations sur les additifs, vous trouverez des explications directement dans votre Fiche produit dans la rubrique Additifs « En savoir plus ». Pour toute questions supplémentaires n'hésitez pas à envoyer un mail à :"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Quelles différences entre le score standard calculé par Innit et le Nutriscore ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le Nutri-score, qui informe sur la qualité nutritionnelle des produits alimente le score Innit. Toutefois le score calcuclé par Innit est plus complet car il prend en compte, en plus des caractéristiques nutritionnelles, les additifs et les labels Bio. Plus la note est haute, meilleur est le produit sur l'ensemble des critères considérés."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Qu’est-ce que ce score personnalisé ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "En répondant à quelques questions dans l’espace dédié de votre compte sur l’application, Innit peut adapter les scores visibles sur vos produits selon votre profil (âge, sexe), vos besoins nutritionnels et vos préférences alimentaires (végétarien, pauvre en sucres…). Ces réponses sont modifiables à tout moment, selon vos envies. Ainsi, grâce aux codes couleurs correspondants vous pouvez identifier en un clin d’œil les produits qui correspondent le mieux à vos préférences."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment est calculé le score personnalisé ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le score personnalisé par Innit, spécialiste indépendant de la nutrition, est d’abord basé sur un score standard calculé sur 100 : les qualités nutritionnelles à partir du Nutri-Score (60 points), la présence et les caractéristiques des additifs contenus dans le produit (30 points), la certification Bio (10 points). Si le consommateur désactive le Bio dans le questionnaire, le score de base est ramené à 65% sur la nutrition et 35% sur les additifs. Ce score se personnalise ensuite en fonction de votre profil et des préférences que vous aurez renseignés : les produits correspondant à vos préférences obtiennent alors des bonus. A l'inverse, ceux qui s'en éloignent obtiennent des malus."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je fais mes courses pour toute ma famille. Le score personnalisé peut-il tenir compte de différents profils ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le score personnalisé, calculé par Innit, est aujourd’hui conçu pour une seule personne, à partir des informations que vous avez renseignées dans le questionnaire de préférences. Toutefois, si vous souhaitez que soient prises en compte les préférences de plusieurs personnes de votre famille, vous pouvez aussi les renseigner dans le questionnaire."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Le score personnalisé sur un produit peut-il être excellent pour moi et moyen pour un autre client ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Oui en effet le score personnalisé est calculé et adapté à chaque individu par Innit. Un produit peut donc correspondre à vos préférences et être composé d'un aliment qui ne convient pas aux préférences et aux convictions d'un autre client : le score personnalisé de ce produit sera donc différent."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Le score personnalisé sur un même produit a changé, comment est-ce possible ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le calcul du score est lié aux données du produit. Ces données sont vérifiées et mises à jour régulièrement par les équipes d’Innit pour que vous puissiez bénéficier d'un score et donc d’un service optimal. Le score personnalisé affiché sur un produit peut donc changer si : \n- le fabricant a modifié la recette, la composition de son produit \n- les réglementations françaises et européennes formulent de nouvelles recommandations autour du Nutriscore \n- le comité scientifique d’Innit met en place les nouvelles réglementations ou émets de nouvelles préconisations \n- vous avez modifié vos préférences dans le questionnaire"
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi renseigner mes préférences ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Pour vous aider à choisir en fonction de votre profil, de vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc) et de vos attentions. En répondant à nos questions, vous bénéficierez d'un score personnalisé sur les produits. Ce score, calculé par Innit, spécialiste indépendant de la nutrition, vous permet d'identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi renseigner mon âge et mon sexe ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Vos besoins nutritionnels ne sont pas les mêmes selon si vous êtes un homme ou une femme, ou selon votre âge. En renseignant ces informations, vous permettez à Innit de calculer un score au plus près de vos besoins. Innit est un spécialiste indépendant de la nutrition qui s’appuie sur un comité scientifique. Si vous souhaitez en savoir plus sur Innit n’hésitez pas à consulter leur site internet :"
+            },
+            {
+            "type": "text",
+            "value": "https://www.innit.fr/",
+            "action": {
+            "type": "redirection",
+            "value": "https://www.innit.fr/"
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je souhaite éviter un aliment qui ne fait pas partie des propositions des trois questions « Dans cette liste, vous souhaitez éviter ». Pourquoi cette liste a-t-elle été privilégiée ? ",
+            "values": [
+            {
+            "type": "text",
+            "value": "La liste proposée, constituée par Innit, présente les 14 allergènes alimentaires qui doivent obligatoirement être mentionnés sur un produit alimentaire. Les œufs, le poisson, les crustacés, les mollusques, le gluten, le lait et le lactose, les arachides, le soja, les fruits à coque, le céleri, la moutarde, les graines de sésame, le lupin, les sulfites et les anhydrides sulfureux. Si toutefois elle ne vous semble pas complète, n'hésitez pas à adresser vos suggestions en écrivant à"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "A quoi correspond la main rouge « A éviter » ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Une main rouge apparait sur les produits qui contiennent des éléments que vous souhaitez éviter ou qui ne correspondraient pas à vos habitudes alimentaires. Cette main permet d’identifier en un clin d’œil les produits qui ne correspondraient pas aux informations que vous avez renseignées dans le questionnaire de préférences. Par exemple, si vous avez indiqué être végétarien dans le questionnaire de préférences, la main rouge vous aidera à identifier les produits contenant de la viande."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je cherche des réponses qui ne font pas partie des propositions du questionnaire de préférences. A qui puis-je m’adresser ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Nous sommes preneurs de toutes vos suggestions ! N’hésitez pas en nous écrivant directement à :"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Les labels et les ingrédients importants pour moi ne font pas partie des propositions. A qui puis-je m’adresser ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Les labels proposés sont les plus attendus par nos clients selon différentes études. Toutefois, n'hésitez pas à faire part de vos suggestions en écrivant à"
+            },
+            {
+            "type": "text",
+            "value": "questions@innit.com",
+            "action": {
+            "type": "email",
+            "value": "questions@innit.com."
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Qui peut voir mes réponses aux questions ? Comment sont-elles stockées et utilisées ? ",
+            "values": [
+            {
+            "type": "text",
+            "value": "Vos réponses permettent à Innit, spécialiste indépendant de la nutrition, de vous proposer un score personnalisé, par produit, ainsi que des conseils autour de produits qui pourraient vous convenir. Conformément à la réglementation en vigueur, nous protégeons les informations que vous nous confiez et ne les communiquons pas à des tiers."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Puis-je modifier mes préférences ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Vous pouvez modifier ou compléter ce questionnaire à tout moment depuis l’espace dédié de votre compte sur l’application."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "15 questions c’est beaucoup pour un questionnaire. Pourquoi autant de questions ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Chaque question nous aide à mieux comprendre vos envies, vos préférences et vos valeurs. Ainsi, nous pouvons vous proposer des produits qui correspondent le plus à vos attentes."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Sur quels critères sont choisis les produits dans l’espace « Ces produits peuvent vous intéresser » ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Dans l’espace « Ces produits peuvent vous intéresser » nous vous faisons découvrir des produits, disponibles dans votre point de vente, qui correspondent à la fois aux préférences que vous avez renseignées dans le questionnaire et qui ont un score meilleur ou équivalent à celui du produit que vous consultez. Et parce que nous souhaitons vous aider à respecter votre budget, nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Les produits proposés dans l’espace « Ces produits peuvent vous intéresser » sont-ils d’un prix similaire au produit recherché ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Nous souhaitons vous proposer des produits qui vous correspondent tout en vous aidant à respecter votre budget, c’est pourquoi nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "A quoi correspond l’espace « Les plus de ce produit pour vous » que je vois s’afficher dans la fiche produit ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Grâce à l’espace « Les plus de ce produit pour vous », vous identifiez, en un clin d’œil, les mentions (labels, certifications…) de votre produit. Vous voyez uniquement les mentions du produit qui correspondent aux préférences, aux attentions et aux causes que vous avez renseignées dans le questionnaire. Si vous souhaitez plus d’informations sur les mentions, il vous suffit de cliquer sur les petites images des mentions ou de descendre un peu plus bas dans la fiche produit."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi les logos affichés sous mon produit ne correspondent pas à ceux que je vois s’afficher dans l’espace « Les plus de ce produit pour vous » ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Les logos que vous voyez s’afficher sous votre produit correspondent aux labels réglementaires associés au produit. Ceux que vous voyez dans le bloc « Les plus de ce produit pour vous » correspondent aux attentions, aux causes que vous avez renseigné dans le questionnaire. Cette espace va ainsi vous permettre d’identifier en un clin d’œil, si le produit contient les mentions (labels, certifications…) répondant à vos préférences."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Le score Innit proposé par Carrefour est-il le même que celui d’Intermarché ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Nous avons fait le choix, comme Carrefour, de vous proposer ce score. Innit, spécialiste indépendant de la nutrition, s’est appuyé sur des recommandations scientifiques et un comité composé d’experts indépendants pour développer un score permettant d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
+            }
+            ]
+            }
+            ]
+            },
+            {
+            "key": "mkp",
+            "label": "Les offres de nos vendeurs partenaires",
+            "picto": "mkp-faq.png",
+            "entries": [
+            {
+            "type": "question",
+            "label": "C’est quoi les offres partenaires ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Les offres partenaires, ce sont des produits proposés par des vendeurs tiers sur le site et l’application Intermarché. Vous pouvez les reconnaître dans les rayons grâce à la mention « Vendu et expédié par ». Les vendeurs partenaires fixent eux-mêmes le prix de leurs produits ainsi que les modalités et frais de livraison. Le profil et les produits proposés par les vendeurs tiers sont rigoureusement sélectionnés par nos soins.\n\nPour plus d’informations sur les offres partenaires, consultez les conditions générales d’utilisation et de vente."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi proposer des produits partenaires ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Les offres de nos vendeurs partenaires, ce sont plus de 350 000 références qui viennent enrichir près de 18 000 produits proposés en moyenne dans les magasins Intermarché. Grâce à cette offre élargie, vous pouvez trouver absolument tout ce dont vous avez besoin au même endroit (épicerie et boissons, animalerie, jardinerie, électroménager, jeux et jouets, high-tech, etc.) et satisfaire toutes vos envies."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment les vendeurs partenaires sont-ils sélectionnés ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Nous choisissons nos vendeurs partenaires pour la richesse de leur offre, leur qualité de service et leur sérieux. Paiement sécurisé, livraison rapide, disponibilité du service après-vente, vous pouvez acheter auprès de nos vendeurs partenaires en toute confiance."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment devenir vendeur partenaire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si vous êtes un professionnel et que vous souhaitez devenir vendeur partenaire sur le site et l’application Intermarché, nous vous invitons à contacter notre équipe par e-mail :"
+            },
+            {
+            "type": "text",
+            "value": "Envoyer un e-mail",
+            "action": {
+            "type": "email",
+            "value": "ITMAI_MARKETPLACE_CONTACT_VENDEURS@mousquetaires.com"
+            }
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Pourquoi un même produit peut-il être proposé à des prix différents ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Chaque vendeur partenaire est libre de fixer le prix qu’il estime juste pour ses produits. Ceci peut expliquer des écarts de prix constatés pour un même produit proposé par plusieurs vendeurs partenaires. Pour trouver les meilleurs prix, utilisez la barre de recherche sur le site et l’application Intermarché et n’hésitez pas à comparer les offres similaires mises en avant sur les fiches produits."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "À quel moment puis-je venir récupérer ma commande en magasin ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Quand votre commande est prête, vous recevez un e-mail, vous indiquant que vous pouvez venir la récupérer en magasin (selon horaires d’ouverture)."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Que faire si mon magasin ne retrouve pas mon colis ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Complétez le formulaire de contact pour nous joindre. Nous vous répondrons rapidement."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment créer mon compte en ligne ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Pour pouvoir commander les produits proposés par nos vendeurs partenaires, vous devez avoir un compte Intermarché. Si vous n’en avez pas encore, rendez-vous dans Mon comptepuis Créer mon compte et laissez-vous guider."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment gérer mon compte en ligne ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Le compte est le même que celui utilisé pour vos courses Intermarché. Pour gérer votre compte, rendez-vous dans Mon compte."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Que faire si j’ai une question ou une réclamation à propos de mon compte en ligne ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si vous ne trouvez pas la réponse à votre question dans notre FAQ ou si vous avez une réclamation, complétez le formulaire de contact pour nous joindre."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment passer une commande en ligne auprès d’un vendeur partenaire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Cela se passe de la même façon que pour vos courses Intermarché :\n1.   Parcourez les rayons et ajoutez les produits proposés par les vendeurs partenaires à votre panier. Vous pouvez les reconnaître grâce à la mention « Vendu et expédié par ». Libre à vous d’ajouter également des produits Intermarché. \n2.   Après avoir validé votre panier et choisi les modes de livraison, il ne vous reste plus qu’à payer l’ensemble de votre commande en une seule fois. Et c’est tout !\n3.   Vous recevez enfin un e-mail pour vous informer de la livraison à venir de votre commande."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment suivre ma commande auprès d’un vendeur partenaire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Vous pouvez suivre votre colis depuis votre compte Intermarché dans Mes commandes. Vous pouvez également consulter vos e-mails : dès la remise du colis au transporteur, vous recevez un e-mail avec un lien de suivi du colis."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je veux modifier ma commande, comment faire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Après validation et paiement de votre commande, vous ne pouvez plus la modifier.\n\nPour retourner des produits et obtenir un remboursement, consultez les conditions du vendeur partenaire : rendez-vous sur votre commande ou directement sur la fiche du produit puis cliquez sur le nom du vendeur. Les conditions de retour et de remboursement sont décrites dans Politique de retour."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Je veux annuler ma commande, comment faire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Vous pouvez annuler votre commande tant qu'elle n'a pas été acceptée par le vendeur partenaire. Pour cela, rendez-vous dans Mon compte puis dans Mes commandes. Si le statut de votre commande est « En attente d’acceptation », vous pouvez toujours annuler la commande via le formulaire de contact."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Ma commande a été refusée, que faire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Il peut arriver qu’un vendeur partenaire n'ait plus les produits commandés en stock. Celui-ci vous enverra alors un e-mail d’annulation de la commande. Bien entendu, vous ne serez pas débité. N’hésitez pas ensuite à revenir sur la fiche du produit : il est fort possible qu’un autre vendeur partenaire le propose également."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "J’ai un problème avec ma commande, que faire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si vous rencontrez une difficulté (erreur de livraison, produit défectueux, etc.) et que vous ne trouvez pas la réponse dans notre FAQ, complétez le formulaire de contact pour nous joindre."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment obtenir la facture de ma commande ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Pour obtenir la facture de votre commande, complétez le formulaire de contact pour nous joindre."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment effectuer un paiement en ligne ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Pour payer une commande effectuée auprès d’un vendeur partenaire, nous nous plaçons en tant que tiers de confiance. Cela signifie que vous réglez directement votre commande auprès d’Intermarché, en toute sécurité.\n\nPour effectuer un paiement en ligne, vous devez simplement valider votre panier et suivre les étapes de paiement. Le paiement en ligne s’appuie sur un dispositif d’authentification sécurisé qui vise à prévenir la fraude et à garantir votre protection."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Comment puis-je régler mes achats auprès d’un vendeur partenaire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Plusieurs moyens de paiement sont disponibles : CB, Visa, et Mastercard. La carte utilisée doit provenir d'une banque domiciliée en France."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "J’ai été débité(e) plusieurs fois sur mon compte bancaire, de quoi s’agit-il ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si votre commande contient des produits proposés par différents vendeurs partenaires, plusieurs débits sont effectués : un par vendeur, au moment où celui-ci accepte votre commande. \n\nUn exemple : si vous avez une commande d’un montant total de 100 € effectuée auprès d’Intermarché (50 €) et de 2 vendeurs partenaires, le vendeur A (30 €) et le vendeur B (20 €), vous paierez 100 € en une seule fois et vous serez ensuite débité à 3 reprises, respectivement pour 50 € (Intermarché), 30 € (vendeur A) et 20 € (vendeur B), lorsque chacun de ces vendeurs validera votre commande."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Quels sont les modes de livraison à ma disposition ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Chaque vendeur partenaire est libre de proposer un ou plusieurs modes de livraison. Les délais et les frais de livraison sont eux aussi définis par chaque vendeur. Ils peuvent varier d’un vendeur à l’autre.\n\nLes modes de livraison suivants peuvent vous être proposés :\n-livraison à domicile standard (sous 5 jours),\n-livraison à domicile express (sous 2 jours),\n-retrait dans votre magasin Intermarché (selon liste de magasins participants).\n\nPour les produits volumineux (mobilier, gros électroménager, etc.), les modes de livraison suivants peuvent également vous être proposés :\n-livraison au pied du domicile,\n-livraison dans la pièce de votre choix.\nPour ces modes de livraison, le vendeur ou le transporteur vous contacteront directement afin de fixer un créneau de livraison."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "J'aimerais changer d'adresse pour ma livraison, comment faire ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Une fois votre commande enregistrée, il n’est plus possible de modifier votre adresse de livraison. Le magasin où vous effectuez habituellement vos courses Intermarché est sélectionné par défaut comme point de retrait.\n\nSi vous souhaitez changer de magasin, rendez-vous dans la rubrique Magasin, cliquez surles 3 points (pictogramme) puis sur Changer de magasin. Attention, si vous avez un panier Intermarché en cours, le changement de magasin pourrait modifier votre panier.\n\nSi vous avez passé commande en vous trompant d’adresse, complétez le formulaire de contact pour nous joindre."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Que faire si je suis absent(e) lors de la livraison ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Avant la livraison, vous recevez un e-mail pour vous prévenir de la livraison prochaine de votre commande. Si vous êtes absent(e) au moment de la livraison, le livreur laisse un avis de passage. Puis votre commande est déposée dans le point de retrait le plus proche de chez vous. Notez toutefois que certains transporteurs peuvent vous proposer de replanifier la livraison après la 1re tentative."
+            }
+            ]
+            },
+            {
+            "type": "question",
+            "label": "Un produit ne me convient pas, comment faire pour le retourner et me faire rembourser ?",
+            "values": [
+            {
+            "type": "text",
+            "value": "Si un produit ne vous convient pas, vous disposez d’un délai de 14 jours après la réception pour changer d'avis.\n\nPour retourner un produit et obtenir un remboursement, contactez-nous directement via le formulaire de contact. Nous nous chargerons de contacter directement le vendeur partenaire. Nous partagerons ensuite un lien pour générer une étiquette de retour (prépayée ou non, selon les conditions de retours du vendeur). Il ne vous restera alors plus qu’à retourner le produit au vendeur partenaire afin d’être remboursé.\n\nPour consulter les conditions de retour et de remboursement d’un vendeur partenaire, rendez-vous sur votre commande ou directement sur la fiche du produit puis cliquez sur le nom du vendeur.\nLes conditions de retour et de remboursement sont décrites dans Politique de retour."
+            }
+            ]
+            }
+            ]
+            }
+            ]
+            }</value>
 	</entry>
 	<entry>
 		<key>

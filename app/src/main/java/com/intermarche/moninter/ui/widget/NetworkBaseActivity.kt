@@ -6,8 +6,9 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.Bundle
-import com.intermarche.moninter.app.MonInterApplication
+import androidx.lifecycle.Lifecycle.State.RESUMED
 import com.intermarche.moninter.ui.BuildTypeActivity
+import com.intermarche.moninter.utils.isAppOnBackground
 import com.intermarche.moninter.utils.networkInfo
 
 
@@ -50,18 +51,15 @@ abstract class NetworkBaseActivity : BuildTypeActivity() {
                 return
             }
 
-            val app = application as MonInterApplication
-
             //checks that the activity (child activity name) is visible
-            if (app.isActivityVisible(this@NetworkBaseActivity::class.java.name)) {
+            if (lifecycle.currentState.isAtLeast(RESUMED)) {
                 activatedOnBackground = false
                 onNetworkResumed()
-            } else if (!app.isAppOnForeground()) {
+            } else if (isAppOnBackground()) {
                 activatedOnBackground = true
             }
 
         }
-
 
         override fun onLost(network: Network) {
             super.onLost(network)

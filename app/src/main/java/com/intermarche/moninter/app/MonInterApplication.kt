@@ -439,35 +439,12 @@ class MonInterApplication : BuildTypeApplication() {
         ViewTarget.setTagId(R.id.glide_tag)
     }
 
-    fun getRunningActivitiesNumber(): Int {
-        return lifecycleInterceptor.runningActivities.size
-    }
-
     fun isAppRunning(source: Context): Boolean {
+        val runningActivitiesNumber = lifecycleInterceptor.runningActivitiesCount
         return if (source is Activity) {
-            getRunningActivitiesNumber() > 1
+            runningActivitiesNumber > 1
         } else {
-            getRunningActivitiesNumber() > 0
-        }
-    }
-
-    fun isAppOnForeground(): Boolean {
-        return lifecycleInterceptor.visibleActivities.size > 0
-    }
-
-    fun isActivityOpen(activityName: String): Boolean {
-        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
-                ?: false
-    }
-
-    fun isActivityVisible(activityName: String): Boolean {
-        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
-                ?: false
-    }
-
-    fun closeApp() {
-        for (activity in lifecycleInterceptor.runningActivities) {
-            activity.finish()
+            runningActivitiesNumber > 0
         }
     }
 
@@ -476,10 +453,8 @@ class MonInterApplication : BuildTypeApplication() {
 private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
-    var runningActivities = mutableListOf<Activity>()
-
-    //More then one only in case one activity is transparent
-    var visibleActivities = mutableListOf<Activity>()
+    var runningActivitiesCount = 0
+        private set
 
     fun addAdjustCycles() {
         isAdjustCyclesEnabled = true
@@ -489,21 +464,19 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
     }
 
     override fun onActivityDestroyed(activity: Activity) {
-        runningActivities.remove(activity)
+        --runningActivitiesCount
     }
 
     override fun onActivitySaveInstanceState(p0: Activity, p1: Bundle) {}
 
     override fun onActivityStopped(activity: Activity) {
-        visibleActivities.remove(activity)
     }
 
     override fun onActivityCreated(activity: Activity, p1: Bundle?) {
-        runningActivities.add(activity)
+        ++runningActivitiesCount
     }
 
     override fun onActivityResumed(activity: Activity) {
-        visibleActivities.add(activity)
         if (isAdjustCyclesEnabled) {
             Adjust.onResume()
         }

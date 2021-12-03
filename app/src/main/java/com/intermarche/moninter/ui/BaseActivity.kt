@@ -37,6 +37,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.gms.safetynet.SafetyNet
 import com.intermarche.moninter.BuildConfig
@@ -868,9 +869,9 @@ abstract class BaseActivity(
     }.also { dialog = it }
 
     private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) {
-        if ((application as MonInterApplication).isActivityVisible(javaClass.name)) {
+        if (lifecycle.currentState.isAtLeast(RESUMED)) {
             MandatoryUpdateDialog.newInstance(message, updateUrl)
-                .show(supportFragmentManager, "MandatoryUpdateDialog")
+                    .show(supportFragmentManager, "MandatoryUpdateDialog")
         } else {
             requestedMandatoryUpdate = MandatoryUpdateDialog.newInstance(message, updateUrl)
         }
@@ -898,7 +899,7 @@ abstract class BaseActivity(
                 when (button.type) {
                     QUIT -> setNegativeButton(button.label) { dialog, _ ->
                         dialog.dismiss()
-                        (application as MonInterApplication).closeApp()
+                        finishAffinity()
                     }
                     CANCEL -> setNeutralButton(button.label) { dialog, _ ->
                         dialog.dismiss()
@@ -908,7 +909,7 @@ abstract class BaseActivity(
                         startActivity(Intent(Intent.ACTION_VIEW).apply {
                             data = Uri.parse(button.value)
                         })
-                        (application as MonInterApplication).closeApp()
+                        finishAffinity()
                     }
                 }
             }

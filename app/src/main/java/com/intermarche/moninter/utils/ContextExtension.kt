@@ -23,6 +23,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle.State.RESUMED
+import androidx.lifecycle.ProcessLifecycleOwner
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.StoFormatOptionType.LEGAL
 import com.criteo.storetailsdk.view.StoFormatOptionType.NONE
@@ -374,3 +376,6 @@ fun Context.dpToPx(dp: Float): Float {
 fun Context.spToPx(sp: Float): Float {
     return sp * this.resources.displayMetrics.scaledDensity
 }
+
+fun isAppOnForeground() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(RESUMED)
+fun isAppOnBackground() = !isAppOnForeground()

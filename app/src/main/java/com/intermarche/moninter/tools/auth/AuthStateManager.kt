@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.auth
 
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.auth.AuthStateRepository
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.*
@@ -9,7 +10,8 @@ import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
 
 
-class AuthStateManager(private val preferencesStorage: PreferencesStorage) : AuthStateRepository {
+class AuthStateManager(private val preferencesStorage: PreferencesStorage,
+                       private val exceptionReporter: ExceptionReporter) : AuthStateRepository {
 
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
     val currentState: AuthState
@@ -27,8 +29,10 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) : Aut
         stateObservable.onNext(currentState)
     }
 
-    fun replace(state: AuthState): AuthState {
-        writeState(state)
+    fun replace(state: AuthState, writeSharedPref: Boolean = true): AuthState {
+        if (writeSharedPref) {
+            writeState(state)
+        }
         currentAuthState.set(state)
         stateObservable.onNext(state)
         return state
@@ -39,7 +43,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) : Aut
     }
 
     override fun removeAuthState() {
-        replace(AuthState())
+        replace(AuthState(), writeSharedPref = false)
         removeState()
     }
 
@@ -67,11 +71,12 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) : Aut
 
     private fun readState(): AuthState {
         return synchronized(this) {
+            val authStateJson = preferencesStorage.get(KEY_STATE)
             try {
-                val authStateJson = preferencesStorage.get(KEY_STATE)
                 authStateJson?.let { AuthState.jsonDeserialize(authStateJson) } ?: AuthState()
             } catch (e: Exception) {
                 Timber.w(TAG, "Failed to deserialize stored auth state - discarding")
+                exceptionReporter.reportException(AuthStateDeserializeNotFatalException("Failed to deserialize stored auth state : $authStateJson"))
                 return AuthState()
             }
         }
@@ -113,3 +118,5 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) : Aut
 private const val KEY_STATE = "state"
 private const val END_SESSION_URL = "endSessionUrl"
 private const val TAG = "AuthStateManager"
+
+class AuthStateDeserializeNotFatalException(message: String) : Throwable(message = message)

@@ -61,7 +61,7 @@ class ItmConnectTokenProvider(
             signOut()
             return
         }
-        if (authStateManager.currentState.needsTokenRefresh || isTokenExpired()) {
+        if ((authStateManager.currentState.needsTokenRefresh || isTokenExpired()) && !authStateManager.currentState.refreshToken.isNullOrBlank()) {
             Timber.d("Need refresh token")
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
@@ -75,7 +75,9 @@ class ItmConnectTokenProvider(
                             Timber.e("numberOfFail $numberOfFail")
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                reporter.reportException(NeedReLoggingException("Session expirée rcId : $rcId traceId : $traceId authException : $authException"))
+                                kotlin.runCatching {
+                                    reporter.reportException(NeedReLoggingException("Session expirée rcId : $rcId traceId : $traceId authException : $authException authState : ${authStateManager.currentState.jsonSerializeString()}"))
+                                }
                                 signOut()
                                 return@performActionWithFreshTokens
                             } else {

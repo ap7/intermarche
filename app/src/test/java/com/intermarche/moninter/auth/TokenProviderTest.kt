@@ -60,27 +60,53 @@ class TokenProviderTest {
 
     @Test
     fun should_refresh_token() {
+        //given
         given(currentState.needsTokenRefresh).willReturn(true)
+        given(currentState.refreshToken).willReturn("refresh token")
 
+        //when
         tokenProvider.refreshToken(false)
 
+        //then
         BDDMockito.verify(authStateManager.currentState, once()).performActionWithFreshTokens(any(), any())
     }
 
     @Test
     fun should_not_refresh_token() {
+        //given
         given(currentState.needsTokenRefresh).willReturn(false)
-        BDDMockito.verify(authStateManager.currentState, never()).performActionWithFreshTokens(any(), any())
 
+        //when
+        tokenProvider.refreshToken(false)
+
+        //then
+        BDDMockito.verify(authStateManager.currentState, never()).performActionWithFreshTokens(any(), any())
     }
 
     @Test
     fun should_save_current_auth_state() {
+        //given
         given(currentState.needsTokenRefresh).willReturn(true)
+        given(currentState.refreshToken).willReturn("refresh token")
 
+        //when
         tokenProvider.refreshToken(false)
 
+        //then
         BDDMockito.verify(authStateManager, once()).saveCurrent()
+    }
+
+    @Test
+    fun should_not_refresh_token_when_refresh_token_is_null() {
+        //given
+        given(currentState.needsTokenRefresh).willReturn(true)
+        given(currentState.refreshToken).willReturn(null)
+
+        //when
+        tokenProvider.refreshToken(false)
+
+        //then
+        BDDMockito.verify(authStateManager.currentState, never()).performActionWithFreshTokens(any(), any())
     }
 
     @Test

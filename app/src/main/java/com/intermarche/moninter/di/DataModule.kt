@@ -212,6 +212,7 @@ import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -945,8 +946,8 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
-        return AuthStateManager(preferencesStorage)
+    fun provideAuthStateManager(preferencesStorage: PreferencesStorage, exceptionReporter: ExceptionReporter): AuthStateManager {
+        return AuthStateManager(preferencesStorage, exceptionReporter)
     }
 
     @Singleton

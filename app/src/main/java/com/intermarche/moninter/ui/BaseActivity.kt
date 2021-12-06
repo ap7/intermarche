@@ -3,7 +3,12 @@ package com.intermarche.moninter.ui
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.Dialog
-import android.content.*
+import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -42,19 +47,25 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
-import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.domain.advertisement.TYPE_ACTION_BOUTIQUES
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
-import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.*
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.CANCEL
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.LINK
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUIT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.system.*
+import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.AppVersionStatusManager
+import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
+import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.system.UriToIntentMapperFactory
+import com.intermarche.moninter.system.UsabillaKeysUtils
+import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -69,12 +80,22 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.ui.widget.VerticalLayout
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.HighlightUtils
+import com.intermarche.moninter.utils.RxErrorHandlerManager
+import com.intermarche.moninter.utils.checkIsUrl
+import com.intermarche.moninter.utils.children
+import com.intermarche.moninter.utils.dpToPx
+import com.intermarche.moninter.utils.getStringResourceId
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.spToPx
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
@@ -85,7 +106,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_not_connected_fragment.*
+import io.reactivex.rxkotlin.subscribeBy
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
@@ -482,11 +503,12 @@ abstract class BaseActivity(
 
     private fun observeOnRemoteConfig() {
         if (!remoteConfigFetchEnabled) return
-        remoteConfigContract.fetchRemoteConfigData(onSuccess = {
-            syncWithRemoteConfig()
-        }, onFailed = {
-            syncWithRemoteConfig(it)
-        })
+        baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread()).subscribeBy(
+                        onComplete = ::syncWithRemoteConfig,
+                        onError = ::syncWithRemoteConfig
+                )
 
     }
 

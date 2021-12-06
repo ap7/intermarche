@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.remoteconfig
 
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import io.reactivex.Completable
 import io.reactivex.Observable
 
 class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultValue: Int) : RemoteConfigContract {
@@ -15,13 +17,10 @@ class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultV
         setDefaultsAsync(defaultValue)
     }
 
-
-
-    override fun fetchRemoteConfigData(onSuccess: (() -> Unit)?, onFailed: ((t: Throwable) -> Unit)?) {
-        remoteConfig.fetchAndActivate().addOnSuccessListener {
-           onSuccess?.invoke()
-        }.addOnFailureListener {
-            onFailed?.invoke(it)
+    override fun fetchRemoteConfigData(): Completable {
+        return  Completable.fromCallable {
+            val task =  remoteConfig.fetchAndActivate()
+            Tasks.await(task)
         }
     }
 

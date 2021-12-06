@@ -19,18 +19,19 @@ import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.constraintlayout.widget.Group
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountConnectedFragmentBinding
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -51,6 +52,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
@@ -309,12 +311,12 @@ class AccountConnectedFragment : BaseFragment() {
     }
 }
 
-class CustomTabsLogoutHelper(val activity: Activity,
+class CustomTabsLogoutHelper(val activity: FragmentActivity,
                              private val endSessionUrl: String?,
                              val onSuccessCallback: () -> Unit,
                              val onErrorCallback: () -> Unit,
                              private val browserPackageName: String?,
-                             val showOnInit: Boolean = false) {
+                             val showOnInit: Boolean = false):DefaultLifecycleObserver {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -323,6 +325,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
 
 
     init {
+        activity.lifecycle.addObserver(this)
         customTabsOk = connectAndInitializeCustomTabs(activity)
     }
 
@@ -390,4 +393,13 @@ class CustomTabsLogoutHelper(val activity: Activity,
                 .launchUrl(activity, Uri.parse(endSessionUrl))
     }
 
+    override fun onDestroy(owner: LifecycleOwner) {
+        super.onDestroy(owner)
+        activity.lifecycle.removeObserver(this)
+        runCatching {
+            if(::customTabsServiceConnection.isInitialized){
+                activity.applicationContext.unbindService(customTabsServiceConnection)
+            }
+        }
+    }
 }

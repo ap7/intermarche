@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -38,6 +37,9 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
@@ -71,6 +73,7 @@ open class BaseViewModelProductList<T>(
     val productList: Observable<State<ProductListResult>> = productListSubject
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
+    private val compositeDisposable by lazy { CompositeDisposable() }
 
     companion object {
         const val PROMOTIONS_ID = "1332"
@@ -102,7 +105,7 @@ open class BaseViewModelProductList<T>(
 
 
     protected val queryParams: BehaviorRelay<QueryParams> = BehaviorRelay.createDefault<QueryParams>(InValidQueryParams()).also { queryRelay ->
-        queryRelay.filter { it.isValid }
+       compositeDisposable += queryRelay.filter { it.isValid }
                 .map { it.toQuery() }
                 .switchMap { query ->
                     storesManager.getStoreOrError().flatMap {
@@ -152,7 +155,11 @@ open class BaseViewModelProductList<T>(
                             .mapStateWithRetry(retry)
                 }
                 .doOnError { Timber.e(it) }
-                .subscribe(productListSubject)
+                .subscribeBy (
+                    onError = productListSubject::onError,
+                    onNext = productListSubject::onNext,
+                    onComplete = productListSubject::onComplete
+                )
     }
 
 
@@ -263,4 +270,9 @@ open class BaseViewModelProductList<T>(
     }
 
     fun getFiltersViewModelFactory() = FiltersViewModelFactory(this, modeFilter)
+
+    override fun onCleared() {
+        super.onCleared()
+       compositeDisposable.clear()
+    }
 }

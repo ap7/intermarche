@@ -571,7 +571,6 @@
     <string name="order_details_cancel_button">Annuler ma commande</string>
     <string name="order_details_mkp_cancel_button">Annuler ma commande</string>
     <string name="order_details_cancellation_failed">Votre demande d\’annulation n\’a pas pu aboutir. Veuillez réessayer ultérieurement.</string>
-    <string name="order_mkp_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
     <string name="order_mkp_cancellation_success_message">Votre demande d\'annulation a bien été prise en compte. Elle sera mise à jour dès qu\’elle sera effective auprès du vendeur partenaire.</string>
     <string name="order_mkp_cancellation_success_title">Annulation en cours</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>

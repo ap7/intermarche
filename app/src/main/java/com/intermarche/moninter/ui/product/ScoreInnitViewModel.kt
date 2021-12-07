@@ -66,7 +66,7 @@ class ScoreInnitViewModel(
 
     val ecoScoreSmallImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreSmallImage()}")
     val ecoScoreImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreImage()}")
-    val ecoScoreVisibility :ObservableBoolean = ObservableBoolean(productScoreInnit.ecoScore != null)
+    val ecoScoreVisibility :ObservableBoolean = ObservableBoolean(productScoreInnit.ecoScore?.firstOrNull()?.isLetter() ?: false)
     val avoidablesVisibility :ObservableBoolean = ObservableBoolean(false)
     val avoidables: ObservableField<String> = ObservableField("").apply {
         addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {

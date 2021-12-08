@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -476,7 +477,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
         bindings.homeLastOrderCompose.setContent {
             if (FeatureFlippingConfig.isRepasserCommandeEnabled() && viewModel.doShowRedoOrderSection(uiLastOrder.order, numberOfDays)) {
                 RedoOrderCompose(isNewFeatureSectionVisible = viewModel.isRedoOrderNewFeatureVisible()) {
-                    goTo(AccountOrdersListWithMarketPlaceActivity.createIntent(this))
+                    goTo(QuickShoppingActivity.createIntent(this))
                 }
             } else {
                 LastOrderSection(orderInfo = uiLastOrder, onOrderClick = { orderPlaced ->

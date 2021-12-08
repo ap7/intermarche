@@ -75,6 +75,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -87,6 +88,7 @@ import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.quickShopping.QuickShoppingUseCase
 import com.intermarche.moninter.domain.recommendation.RecommendationParamsRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
@@ -574,6 +576,20 @@ class DomainModule {
             scanRepository,
             productRepository,
             scoreLevelsRepository,
+            storesManager,
+            userProfile
+    )
+
+
+    @Provides
+    fun provideQuickShoppingUseCase(
+            ordersPlacedRepository: OrdersPlacedRepository,
+            userLocalStoreRepository: UserLocalStoreRepository,
+            storesManager: UserStoresManager,
+            userProfile: UserProfile
+    ) = QuickShoppingUseCase(
+            ordersPlacedRepository,
+            userLocalStoreRepository,
             storesManager,
             userProfile
     )

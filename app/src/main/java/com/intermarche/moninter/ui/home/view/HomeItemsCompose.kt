@@ -28,6 +28,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.NewFeatureCompose
 import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 
 @Composable
 fun StoreMessageCompose(message: String) {
@@ -76,7 +77,7 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
                 ConstraintLayout {
                     val (image, newFeature) = createRefs()
 
-                    Image(painterResource(R.drawable.ic_redo_order),
+                    Image(painterResource(R.drawable.ic_quick_shopping),
                             modifier = Modifier.constrainAs(image) {
                                 top.linkTo(parent.top)
                                 bottom.linkTo(parent.bottom)
@@ -93,20 +94,19 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
                                 width = Dimension.fillToConstraints
                             }) {
                         Text(text = stringResource(id = string.home_redo_order_title),
-                                fontFamily = boldIntermarche,
+                                fontFamily = boldOpen,
                                 fontSize = 14.sp
                         )
                         Text(text = stringResource(id = string.home_redo_order_action),
                                 color = colorResource(id = R.color.red_itm),
-                                fontFamily = boldIntermarche,
-                                fontSize = 14.sp)
+                                fontFamily = boldOpen,
+                                fontSize = 14.sp,
+                                modifier = Modifier.padding(top = 4.dp))
                     }
-                    if (isNewFeatureSectionVisible) {
-                        NewFeatureCompose(modifier = Modifier.constrainAs(newFeature) {
-                            top.linkTo(parent.top, margin = 8.dp)
-                            end.linkTo(parent.end, margin = 16.dp)
-                        })
-                    }
+                    NewFeatureCompose(modifier = Modifier.constrainAs(newFeature) {
+                        top.linkTo(parent.top, margin = 8.dp)
+                        end.linkTo(parent.end, margin = 16.dp)
+                    })
                 }
             }
         }

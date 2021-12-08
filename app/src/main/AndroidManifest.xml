@@ -453,6 +453,11 @@
 			android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait"
             />
+        <activity android:name=".ui.quickShopping.QuickShoppingActivity"
+            android:label="@string/quick_shopping_title"
+			android:theme="@style/AppTheme.SmartConso"
+            android:screenOrientation="sensorPortrait"
+            />
      <activity android:name=".ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity"
             android:parentActivityName=".ui.account.consomieux.BilanConsoReportsActivity"
 			android:theme="@style/AppTheme.SmartConso"

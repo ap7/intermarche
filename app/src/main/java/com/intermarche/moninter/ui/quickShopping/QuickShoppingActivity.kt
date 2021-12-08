@@ -1,0 +1,164 @@
+package com.intermarche.moninter.ui.quickShopping
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.MenuItem
+import androidx.activity.viewModels
+import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.QuickShoppingActivityBinding
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.compose.CellProductActions
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import java.util.Currency
+import java.util.Locale
+import javax.inject.Inject
+
+class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.STORE),
+        QuantityPickerDialog.OnDialogInteractionListener {
+
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<QuickShoppingActivity>()
+    }
+
+    @Inject
+    lateinit var factory: QuickShoppingViewModelFactory
+    private val viewModel by viewModels<QuickShoppingViewModel> { factory }
+
+    override val bindings by bind<QuickShoppingActivityBinding>(R.id.quick_shopping_layout)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
+        bindings.model = viewModel
+        onStartRequest()
+        lifecycle.addObserver(viewModel)
+    }
+
+    private fun onStartRequest() {
+        bindings.composeQuickShopping.setContent {
+            QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions)
+        }
+        viewModel.getLastOrderProducts()
+    }
+
+    override fun onQuantityItemPicked(
+            product: Product,
+            newQuantity: Int,
+            oldQuantity: Int,
+            offerId: String?
+    ) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
+        viewModel.updateCellList()
+    }
+
+    private val listenerQuickShopping: (actions: QuickShoppingActions) -> Unit = { action ->
+        when (action) {
+            QuickShoppingActions.AddAllProducts -> {
+                computeDialogWordings()
+            }
+        }
+    }
+
+    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
+        when (action) {
+            CellProductActions.PRODUCT -> {
+                startActivity(
+                        ProductDetailsActivity.createIntent(
+                                this,
+                                cellProductModel.product,
+                                null, null,
+                                null, null,
+                                "", null
+                        )
+                )
+            }
+            CellProductActions.SHOPPING_LIST -> {
+                tagManager.sendAddToSHoppingListInteractionEvent(
+                        this@QuickShoppingActivity,
+                        cellProductModel.product.idProduit
+                )
+                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                        product = cellProductModel.product,
+                        fragmentManager = supportFragmentManager
+                )
+            }
+            CellProductActions.ADD_CART -> {
+                addToShoppingCart(
+                        cellProductModel.product,
+                        tagManager = tagManager,
+                        action = { quantity ->
+                            viewModel.updateItemQuantity(cellProductModel.product, quantity)
+                            viewModel.updateCellList()
+                        })
+            }
+            CellProductActions.ADD_CART_QUANTITY -> {
+                QuantityPickerDialog.show(
+                        activity = this@QuickShoppingActivity,
+                        product = cellProductModel.product,
+                        quantityIncrementCount = cellProductModel.quantity,
+                        offerId = null, stoFormat = null
+                )
+            }
+            else -> {
+            }
+        }
+    }
+
+    private fun showAddDialog(title: Int, message: String, positiveText: Int, negativeAction: Boolean = true, positiveAction: () -> Unit = { addAllProductsToCart() }) {
+        dialog = showAlertDialog {
+            setTitle(title)
+            setMessage(message)
+            if (negativeAction) {
+                setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+            }
+            setPositiveButton(positiveText) { dialog, _ ->
+                dialog.dismiss()
+                positiveAction.invoke()
+            }
+        }
+    }
+
+    private fun addAllProductsToCart() {
+        viewModel.lastOrderAvailableProducts.forEach {
+            viewModel.updateItemQuantity(it, 1)
+        }
+        viewModel.updateCellList()
+    }
+
+    private fun computeDialogWordings() {
+        val case = viewModel.addAllCases ?: QuickShoppingAddAllCases.Empty()
+        val positiveWording = if (case.productsRemoved) R.string.ok else R.string.add_all_items_popup_button_add
+        when (case) {
+            is QuickShoppingAddAllCases.Empty -> {
+                showAddDialog(R.string.information, getString(R.string.add_all_items_popup_no_products), R.string.ok, false) { }
+            }
+            is QuickShoppingAddAllCases.NoneAvailable -> {
+                showAddDialog(R.string.add_all_items_popup_title, getString(R.string.add_all_items_popup_value_only_unavailable_products), positiveWording)
+            }
+            is QuickShoppingAddAllCases.SomeAvailable, is QuickShoppingAddAllCases.AllAvailable -> {
+                val wordingID = when {
+                    case == QuickShoppingAddAllCases.SomeAvailable() -> R.string.add_all_items_popup_value
+                    case.productsRemoved -> R.string.add_all_items_popup_value_only_available_products_clean
+                    else -> R.string.add_all_items_popup_value_only_available_products
+                }
+                val wording = getString(wordingID, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice))
+                showAddDialog(R.string.add_all_items_popup_title, wording, positiveWording)
+            }
+        }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
+    }
+}

@@ -77,6 +77,7 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.view.*
+import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
@@ -234,8 +235,9 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
-    fun inject(bavigableActivity: BaseShoppingCartToolbarActivity)
-    fun inject(bavigableActivity: NavigableShoppingCartToolbarActivity)
+    fun inject(navigableActivity: BaseShoppingCartToolbarActivity)
+    fun inject(activity: QuickShoppingActivity)
+    fun inject(navigableActivity: NavigableShoppingCartToolbarActivity)
     fun inject(mobileLandingActivity: MobileLandingActivity)
     fun inject(faqActivity: AccountFAQActivity)
     fun inject(faqActivity: AccountFAQDetailActivity)

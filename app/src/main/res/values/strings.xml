@@ -1796,7 +1796,7 @@
     <string name="my_order_home_title_customisation">Mes commandes</string>
     <string name="promo_gallery_title">Toutes nos promotions</string>
     <string name="home_redo_order_title">Courses minute</string>
-    <string name="home_redo_order_action">Repasser une commande</string>
+    <string name="home_redo_order_action">Tous vos produits préférés</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>
@@ -2509,6 +2509,12 @@
 	<string name="ocr_permission_granted_text">Permission accordée</string>
 	<string name="ocr_permission_granted_requested_text">Permission Demandée</string>
 	<string name="ocr_permission_granted_refused_text">Permission refusée</string>
+
+	<!-- Quick Shopping -->
+	<string name="quick_shopping_title">Courses minute</string>
+	<string name="quick_shopping_add_all">Tout ajouter (%1$d)</string>
+	<string name="quick_shopping_total">Total :</string>
+
 
 </resources>
 

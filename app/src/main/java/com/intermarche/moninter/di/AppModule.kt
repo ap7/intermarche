@@ -92,6 +92,7 @@ import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.quickShopping.QuickShoppingUseCase
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -210,6 +211,8 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
+import com.intermarche.moninter.ui.quickShopping.QuickShoppingViewModel
+import com.intermarche.moninter.ui.quickShopping.QuickShoppingViewModelFactory
 import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
 import com.intermarche.moninter.ui.scan.ScanHistoryViewModelFactory
@@ -793,6 +796,24 @@ class AppModule(private val application: Application) {
             tagContext: TagContext,
             remoteParamsUseCase: RemoteParamsUseCase): ScanHistoryViewModelFactory {
         return ScanHistoryViewModelFactory(
+            useCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        )
+    }
+
+    @Provides
+    fun provideQuickShoppingViewModelFactory(
+            useCase: QuickShoppingUseCase,
+            shoppingCart: ShoppingCart,
+            resources: AndroidResources,
+            userSession: UserSession,
+            tagContext: TagContext,
+            remoteParamsUseCase: RemoteParamsUseCase): QuickShoppingViewModelFactory {
+        return QuickShoppingViewModelFactory(
             useCase,
             shoppingCart,
             resources,

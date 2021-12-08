@@ -2,7 +2,13 @@ package com.intermarche.moninter.data.cart
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.DaoCartEventType.*
+import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
+import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
+import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -42,7 +48,7 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, true, mock(), mock())
+        LocalShoppingCartRepository(dao, converter, true, mock(), mock(), mock())
     }
 
     @Mock

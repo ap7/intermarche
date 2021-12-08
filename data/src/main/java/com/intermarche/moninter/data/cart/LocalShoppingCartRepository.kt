@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
@@ -60,7 +61,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
                                   var isUserConnectedInit: Boolean,
                                   private val onlinePreferences: OnlinePreferences,
-                                  private val cartApi: CartApi) : ShoppingCartRepository {
+                                  private val cartApi: CartApi,
+                                  private val exceptionReporter: ExceptionReporter) : ShoppingCartRepository {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -506,7 +508,15 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean): Item {
         val chosenOffer = product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }
-        val currentItem = if (FeatureFlippingConfig.isMkpV2Enabled()) cartV2[chosenOffer?.seller?.id]?.get(chosenOffer?.itemId) else cartMkp["${product.idProduit}.$offerId"]
+        val currentItem = if (FeatureFlippingConfig.isMkpV2Enabled()) {
+            chosenOffer?.seller?.id?.takeUnless {
+                chosenOffer.itemId.isNullOrBlank()
+            }?.let {
+                cartV2[it]?.get(chosenOffer.itemId)
+            }
+        } else {
+            cartMkp["${product.idProduit}.$offerId"]
+        }
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
 
         val toComplete = mutableListOf<Completable>()
@@ -569,11 +579,20 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
         Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = price).let {
             if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                chosenOffer?.seller?.id?.let { sellerId ->
-                    chosenOffer.itemId?.let { itemId ->
-                        cartV2.putElement(sellerId, itemId, it.copy(seller = CartSeller(sellerId, chosenOffer.seller?.name)))
-                    }
-                }
+                chosenOffer?.seller?.id?.takeUnless { chosenOffer.itemId.isNullOrBlank() }
+                    ?.let { sellerId ->
+                        cartV2.putElement(
+                            sellerId,
+                            chosenOffer.itemId!!,
+                            it.copy(
+                                seller = CartSeller(
+                                    sellerId,
+                                    chosenOffer.seller?.name
+                                )
+                            )
+                        )
+                    } ?: exceptionReporter.reportException(MkpMalFormedDataException(product))
+
             } else {
                 cartMkp["${product.idProduit}.$offerId"] = it
             }
@@ -1035,3 +1054,8 @@ fun <A, B, C> MutableMap<A, MutableMap<B, C>>.putElement(key1: A, key2: B, eleme
 }
 
 private val itmSeller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+
+
+class MkpMalFormedDataException(product: Product?) : IllegalStateException(
+    "Mkp product data consistency error: $product"
+)

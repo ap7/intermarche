@@ -10,6 +10,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
+import com.intermarche.moninter.data.cart.MkpMalFormedDataException
 import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
 import com.intermarche.moninter.data.cart.quantityEvent
 import com.intermarche.moninter.data.cart.snapshotEvent
@@ -27,13 +28,19 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.Mode
+import com.intermarche.moninter.domain.product.Ratings
+import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
@@ -52,6 +59,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.internal.verification.Times
 import org.mockito.junit.MockitoJUnitRunner
@@ -61,7 +69,14 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryV2Test {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, true, mock(), cartApi)
+        LocalShoppingCartRepository(
+            dao = dao,
+            productConverter = converter,
+            isUserConnectedInit = true,
+            onlinePreferences = mock(),
+            cartApi = cartApi,
+            exceptionReporter = exceptionReporter
+        )
     }
 
     @Mock
@@ -79,9 +94,72 @@ class LocalShoppingCartRepositoryV2Test {
     @Mock
     private val sharedPreferences = mock<SharedPreferences>()
 
+    private val exceptionReporter = mock<ExceptionReporter>()
+
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
     private val defaultMkpProduct = domain.mkpProduct
+
+    private val malformedSeller = Vendeur(
+        id = null,
+        name = "Boutique de test",
+        ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
+        detailSeller = "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+    )
+
+    private val malformedOffer = SimilarOffer(
+        bestOffer = true,
+        itemId = "91156",
+        itemParentId = "00cdc118-887e-4cf3-8320-5fa0cdd34e50",
+        delivery = Delivery(
+            label = "Livraisons",
+            shippingPrice = 0.0,
+            shippingMode = "5",
+            modes = listOf(
+                Mode(
+                    isPriceFixed = null,
+                    label = "Express",
+                    code = "2",
+                    price = null
+                ),
+                Mode(
+                    isPriceFixed = null,
+                    label = "Livraison au pied du domicile",
+                    code = "3",
+                    price = null
+                ),
+                Mode(
+                    isPriceFixed = null,
+                    label = "Livraison dans la pièce de votre choix",
+                    code = "4",
+                    price = null
+                ),
+                Mode(
+                    isPriceFixed = null,
+                    label = "Standard",
+                    code = "5",
+                    price = null
+                ),
+                Mode(
+                    isPriceFixed = null,
+                    label = "En magasin",
+                    code = "RETPDV",
+                    price = null
+                )
+            ),
+            type = null
+        ),
+        offerId = "91156",
+        price = 0.0,
+        amount = 646.0,
+        state = "Neuf",
+        seller = malformedSeller,
+        prixBarre = null,
+        quantity = 0,
+        stock = 5555,
+        benefits = emptyList(),
+        ecoparticipationDeee = null
+    )
 
     @Before
     fun init() {
@@ -124,6 +202,38 @@ class LocalShoppingCartRepositoryV2Test {
                     && it.sellerId == "2000"
         })
     }
+
+    @Test
+    fun should_add_mkp_product_in_memory_and_add_event_when_add_product_with_seller_null_and_empty_cart() {
+        // Given
+        val fakeProduct = defaultMkpProduct.copy(
+            marketPlace = defaultMkpProduct.marketPlace?.copy(
+                seller = malformedSeller,
+                offers = listOf(malformedOffer)
+            )
+        )
+        // When
+        repository.addMkpProductToCart(
+            fakeProduct,
+            "91156",
+            quantityDiff = 1,
+            isUserConnected = false,
+            onSuccess = {})
+
+        // Then
+        assertThat(repository[fakeProduct.itemId!!, "91156"]).isNull()
+        verify(dao).insert(argThat {
+            it.productId == fakeProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+                    && it.itemId == fakeProduct.itemId && it.itemParentId == fakeProduct.itemParentId
+                    && it.sellerId == null
+        })
+
+        verify(exceptionReporter).reportException(
+            argThat { it is MkpMalFormedDataException },
+            isNull()
+        )
+    }
+
 
     @Test
     fun should_add_comment_event_in_memory() {

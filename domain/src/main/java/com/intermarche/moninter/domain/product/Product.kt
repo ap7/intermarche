@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 
 // TODO : Normaliser l'appellation "Quantity"
@@ -115,7 +114,7 @@ data class Product(
 data class Mode(
         val isPriceFixed: Boolean? = true,
         val label: String?,
-        val code: String,
+        val code: String?,
         val price: Double?
 ) : Parcelable
 

@@ -129,7 +129,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         disposable.clear()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.account_menu, menu)
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {

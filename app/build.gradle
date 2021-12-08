@@ -399,16 +399,19 @@ dependencies {
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"
     // Compose Material Design
-    implementation "androidx.compose.material:material:$compose_version"
+    implementation "androidx.compose.material:material:$compose_material_version"
     // Animations
-    implementation "androidx.compose.animation:animation:$compose_version"
+    implementation "androidx.compose.animation:animation:$compose_animation_version"
     // Tooling support (Previews, etc.)
-    implementation "androidx.compose.ui:ui-tooling:$compose_version"
+    implementation "androidx.compose.ui:ui-tooling:$compose_ui_tooling_version"
     // Integration with ViewModels
     implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycle_viewmodel_compose_version"
     implementation "androidx.constraintlayout:constraintlayout-compose:$constraintlayout_compose_version"
-    implementation "androidx.compose.runtime:runtime-livedata:$compose_version"
-    implementation "com.google.android.material:compose-theme-adapter:$compose_version"
+    implementation "androidx.compose.runtime:runtime-livedata:$compose_livedata_version"
+    implementation "com.google.android.material:compose-theme-adapter:$compose_theme_version"
+    implementation "com.google.accompanist:accompanist-pager:$accompanist_version"
+    implementation "com.google.accompanist:accompanist-pager-indicators:$accompanist_version"
+
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
 
     implementation "com.google.mlkit:text-recognition:$mlkit_version"

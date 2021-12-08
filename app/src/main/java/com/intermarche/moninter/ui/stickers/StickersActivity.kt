@@ -155,7 +155,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.stickers_menu, menu)
         return super.onCreateOptionsMenu(menu)
     }

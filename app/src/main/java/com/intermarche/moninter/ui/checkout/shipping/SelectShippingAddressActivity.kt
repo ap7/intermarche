@@ -77,7 +77,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.select_shipping_address, menu)
         return super.onCreateOptionsMenu(menu)
     }

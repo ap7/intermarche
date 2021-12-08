@@ -48,7 +48,7 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
         bindings.composeQuickShopping.setContent {
             QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions)
         }
-        viewModel.getLastOrderProducts()
+        viewModel.requestByCategory()
     }
 
     override fun onQuantityItemPicked(

@@ -584,11 +584,13 @@ class DomainModule {
     @Provides
     fun provideQuickShoppingUseCase(
             ordersPlacedRepository: OrdersPlacedRepository,
+            productSearchRepository: ProductSearchRepository,
             userLocalStoreRepository: UserLocalStoreRepository,
             storesManager: UserStoresManager,
             userProfile: UserProfile
     ) = QuickShoppingUseCase(
             ordersPlacedRepository,
+            productSearchRepository,
             userLocalStoreRepository,
             storesManager,
             userProfile

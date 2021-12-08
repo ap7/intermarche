@@ -16,7 +16,7 @@ abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) : BaseActiv
         setTitle(R.string.score_title)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.smart_conso_menu, menu)
         return true

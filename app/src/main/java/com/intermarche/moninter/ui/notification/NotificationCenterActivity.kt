@@ -106,7 +106,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         itemTouchHelper.attachToRecyclerView(bindings.notificationCenterList)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.notification_center_menu, menu)
         return super.onCreateOptionsMenu(menu)
     }

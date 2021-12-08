@@ -144,9 +144,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-           return super.onCreateOptionsMenu(menu)
-    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {

@@ -245,7 +245,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
      * Options menu
      * *********************************************/
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)

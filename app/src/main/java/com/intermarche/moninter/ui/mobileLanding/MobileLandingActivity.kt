@@ -93,7 +93,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menu?.clear()
         viewModel.getMenuItems().forEach {
             menu?.add(it.value)

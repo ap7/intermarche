@@ -6,14 +6,19 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import io.reactivex.Observable
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 
-class QuickShoppingUseCase(val ordersPlacedRepository: OrdersPlacedRepository,
-                           val userLocalStoreRepository: UserLocalStoreRepository,
-                           val storesManager: UserStoresManager,
-                           val userProfile: UserProfile) {
+class QuickShoppingUseCase(
+        val ordersPlacedRepository: OrdersPlacedRepository,
+        val productSearchRepository: ProductSearchRepository,
+        val userLocalStoreRepository: UserLocalStoreRepository,
+        val storesManager: UserStoresManager,
+        val userProfile: UserProfile) {
 
     fun getProductsFromLastOrder(): Single<List<Product>> {
         return ordersPlacedRepository.placedOrders(
@@ -40,5 +45,12 @@ class QuickShoppingUseCase(val ordersPlacedRepository: OrdersPlacedRepository,
             } ?: true
         }
         return Single.just(filteredList)
+    }
+
+    fun getFavoriteProducts(): Single<List<Product>> {
+        return productSearchRepository.usualProducts(
+                accountId = userProfile.getAuthProfile()?.accountId ?: "",
+                store = Optional(userLocalStoreRepository.getLocalStore()),
+                noCache = true)
     }
 }

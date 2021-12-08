@@ -187,7 +187,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
 /*        Menu         */
 /* ******************* */
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         if (!recommendationsSet) {
             resolveTitle()
             menuInflater.inflate(R.menu.shopping_cart_menu, menu)

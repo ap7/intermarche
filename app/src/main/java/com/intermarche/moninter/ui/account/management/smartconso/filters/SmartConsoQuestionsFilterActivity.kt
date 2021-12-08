@@ -65,7 +65,7 @@ class SmartConsoQuestionsFilterActivity : BaseActivity(R.layout.smartconso_prefe
         finish()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.smartconso_preferences_questionnaire_filter, menu)
         return true
     }

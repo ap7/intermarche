@@ -56,7 +56,7 @@ class BilanConsoReportsFragment : BaseFragment() {
         })
         viewModel.scoreClicked.observe(viewLifecycleOwner,  {
             activity?.let { safeActivity ->
-                goTo(BilanConsoProductByScoreActivity.createIntent(safeActivity, it.first, it.second, viewModel.getReportEntryFromScoreLevel(it.first)))
+                goTo(BilanConsoProductByScoreActivity.createIntent(safeActivity, it, viewModelActivity.lastDateRequested ?: BilanConsoDateSelected.CURRENT_MONTH, viewModel.getReportEntryFromScoreLevel(it)))
             }
         })
         arguments?.takeIf { it.containsKey(TAB_OBJECT) }?.apply {

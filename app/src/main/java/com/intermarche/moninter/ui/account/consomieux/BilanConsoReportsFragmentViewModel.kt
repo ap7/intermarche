@@ -35,7 +35,7 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
 
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, BilanConsoReportEntry>>>()
     val scoreSelectedList = ObservableArrayList<AutobindedViewModel>()
-    val scoreClicked = MutableLiveData<Pair<ScoreLevel, BilanConsoDateSelected>>()
+    val scoreClicked = MutableLiveData<ScoreLevel>()
     var currentReports: BilanConsoReports? = null
     var ordersByScore = listOf<Pair<ScoreLevel, BilanConsoReportEntry>>()
 
@@ -114,8 +114,7 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
 
     fun onItemClick(model: AutobindedViewModel?) {
         (model as? BilanConsoProductsScoreViewHolder)?.let { item ->
-            scoreClicked.value = Pair(item.scoreLevel, dateSelected.value
-                    ?: BilanConsoDateSelected.CURRENT_MONTH)
+            scoreClicked.value = item.scoreLevel
         }
     }
 

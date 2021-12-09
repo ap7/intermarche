@@ -287,6 +287,16 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV
     private fun tagOrderRecap() {
         tagItmOrder()
         tagMkpOrders()
+        tagOrder()
+    }
+
+    private fun tagOrder() {
+        tagManager.sendOrderConfirmation(orderId = recapViewModel.orderRecapUseCase.orderRecap?.id
+                ?: "",
+                                         totalPrice = recapViewModel.orderRecapUseCase.orderRecap?.amount ?: 0.0,
+                                         orderType = recapViewModel.orderRecapUseCase.getOrderType(),
+                                         itmOrderValue = recapViewModel.orderRecapUseCase.itmOrderTotalAmount,
+                                         itmOrderId = recapViewModel.orderRecapUseCase.getItmOrderId() ?: "")
     }
 
     private fun tagItmOrder() {

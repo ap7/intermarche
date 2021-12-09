@@ -233,7 +233,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     var onOrderPlaced: (String) -> Unit = {
         tagManager.sendOrderConfirmation(orderId = it,
                                          totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
-                                                 ?: cartAmount
+                                                 ?: cartAmount,
+                                         orderType = "",
+                                         itmOrderValue = 0.0,
+                                         itmOrderId = ""
         )
     }
 

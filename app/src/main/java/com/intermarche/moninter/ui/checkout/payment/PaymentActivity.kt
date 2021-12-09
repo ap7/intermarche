@@ -52,8 +52,8 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class PaymentActivity : CheckoutFlowActivity(
-        if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
-        else R.layout.payment_activity_premkpv2
+    if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
+    else R.layout.payment_activity_premkpv2
 ), DialogInterface.OnDismissListener {
 
 

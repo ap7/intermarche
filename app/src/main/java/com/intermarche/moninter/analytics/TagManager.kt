@@ -324,9 +324,9 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendOrderConfirmation(orderId: String, totalPrice: Double) {
+    fun sendOrderConfirmation(orderId: String, totalPrice: Double, orderType: String, itmOrderValue: Double, itmOrderId: String) {
         withContentSquare {
-            orderRecap(totalPrice.toFloat(), orderId)
+            orderRecap(totalPrice.toFloat(), orderId, orderType, itmOrderValue.toString(), itmOrderId)
         }
         criteoSdkManager.trackOrderConfirmation(orderId)
     }
@@ -723,8 +723,6 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendDownloadInfo(adjustData: JSONObject) {
 
     }
-
-    fun sendOrderRecap(price: Float, orderNumber: String) = withContentSquare { orderRecap(price, orderNumber) }
 
     fun sendDelevrySlot() {
 

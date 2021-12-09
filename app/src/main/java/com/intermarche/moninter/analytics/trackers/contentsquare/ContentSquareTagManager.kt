@@ -39,11 +39,20 @@ class ContentSquareTagManager {
     }
 
 
-    fun orderRecap(price: Float, orderNumber: String) {
+    fun orderRecap(price: Float, orderNumber: String, orderType: String, itmOrderValue: String, itmOrderId: String) {
         if (DidomiFeatureFlipping.contentSquareEnabled) {
             tagDebug.addTag("Order recap" to "Price: $price - Order number: $orderNumber")
-            Contentsquare.send(Transaction.builder(price,
-                                                   Currencies.EUR).id(orderNumber).build())
+            Contentsquare.send(Transaction.builder(price, Currencies.EUR).id(orderNumber).build())
+
+            tagDebug.addTag("order_type" to orderType)
+            Contentsquare.send("order_type", orderType)
+
+            if (itmOrderId.isNotEmpty()) {
+                tagDebug.addTag("itm_order_value" to itmOrderValue)
+                tagDebug.addTag("itm_order_id" to itmOrderId)
+                Contentsquare.send("itm_order_value", itmOrderValue)
+                Contentsquare.send("itm_order_id", itmOrderId)
+            }
         }
     }
 

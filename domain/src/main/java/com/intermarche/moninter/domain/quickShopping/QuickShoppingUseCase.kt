@@ -2,6 +2,9 @@ package com.intermarche.moninter.domain.quickShopping
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.favourite.ShoppingList
+import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -16,6 +19,7 @@ import io.reactivex.Single
 class QuickShoppingUseCase(
         val ordersPlacedRepository: OrdersPlacedRepository,
         val productSearchRepository: ProductSearchRepository,
+        val shoppingListRepository: FavouriteListsRepository,
         val userLocalStoreRepository: UserLocalStoreRepository,
         val storesManager: UserStoresManager,
         val userProfile: UserProfile) {
@@ -30,10 +34,27 @@ class QuickShoppingUseCase(
                 withBillingAddress = false,
                 resultCount = 999,
                 storeId = userLocalStoreRepository.getLocalStore()?.id
-                        ?: "").map {
-            it.first().items.mapNotNull { item -> item.product }
-        }
+                        ?: "")
+                .map { orders ->
+                    // We fetch the last order
+                    orders.first().items
+                            .map { product ->
+                                product.productId
+                            }
+                }
+                .map { listEans ->
+                    productSearchRepository.getProductsDetails(storeId = userLocalStoreRepository.getLocalStore()?.id
+                            ?: "", listEans)
+                }
+                .flatMap {
+                    it.map { listProductDetails ->
+                        listProductDetails.map { productDetails ->
+                            productDetails.product
+                        }
+                    }
+                }
     }
+
 
     fun getAvailableProductsFromList(listProducts: List<Product>, shoppingCart: ShoppingCart): Single<List<Product>> {
         val filteredList = listProducts.filter {
@@ -53,4 +74,9 @@ class QuickShoppingUseCase(
                 store = Optional(userLocalStoreRepository.getLocalStore()),
                 noCache = true)
     }
+
+    fun getShoppingLists(): Single<List<ShoppingListItem>> {
+        return shoppingListRepository.getFavouriteShoppingLists(true)
+    }
+
 }

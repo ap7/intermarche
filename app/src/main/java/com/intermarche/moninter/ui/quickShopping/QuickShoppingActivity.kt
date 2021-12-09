@@ -11,12 +11,16 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import java.util.Currency
@@ -24,7 +28,8 @@ import java.util.Locale
 import javax.inject.Inject
 
 class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.STORE),
-        QuantityPickerDialog.OnDialogInteractionListener {
+        QuantityPickerDialog.OnDialogInteractionListener,
+        ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener{
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<QuickShoppingActivity>()
@@ -48,7 +53,7 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
         bindings.composeQuickShopping.setContent {
             QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions)
         }
-        viewModel.requestByCategory()
+        viewModel.getLastOrderProducts()
     }
 
     override fun onQuantityItemPicked(
@@ -65,6 +70,17 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
         when (action) {
             QuickShoppingActions.AddAllProducts -> {
                 computeDialogWordings()
+            }
+            QuickShoppingActions.CreateShoppingList -> {
+                ShoppingListEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST)
+            }
+            is QuickShoppingActions.SeeShoppingListDetail -> {
+                action.item.let { shoppingListItem ->
+                    goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct))
+                }
+            }
+            QuickShoppingActions.GoShopping -> {
+                goTo(ProductUniversesActivity.createIntent(this))
             }
         }
     }
@@ -160,5 +176,13 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return super.onOptionsItemSelected(item)
+    }
+
+    override fun onSuccessfulListOperation(popupContext: ShoppingListEditTextDialogFragment.PopupContext) {
+        viewModel.getShoppingLists()
+    }
+
+    override fun notifyListAdapter() {
+        viewModel.getShoppingLists()
     }
 }

@@ -455,7 +455,7 @@
             />
         <activity android:name=".ui.quickShopping.QuickShoppingActivity"
             android:label="@string/quick_shopping_title"
-			android:theme="@style/AppTheme.SmartConso"
+			android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait"
             />
      <activity android:name=".ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity"

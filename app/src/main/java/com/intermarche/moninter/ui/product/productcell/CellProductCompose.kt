@@ -107,6 +107,7 @@ fun CellProduct(
             cartRendering = cartRendering,
             quantityLabel = cellModel.quantityLabel,
             quantity = cellModel.quantity,
+            isUserConnected = isUserConnected,
             strikeThroughPrice = cellModel.priceOrigin?.toString()),
         listener = { action, _ -> listener(action, cellModel) },
         listActionsOverflow = listActionsOverflow)
@@ -129,8 +130,9 @@ fun Product.toCellProductModelV2(
     cartRendering: CellProductCartRendering,
     quantityLabel: String,
     quantity: Int,
-    strikeThroughPrice: String?
-): CellProductModelV2 {
+    strikeThroughPrice: String?,
+    isUserConnected: Boolean = false
+    ): CellProductModelV2 {
     return CellProductModelV2(
             renderingMode = cartRendering,
             imageUrl = imageUrl,
@@ -145,7 +147,7 @@ fun Product.toCellProductModelV2(
 
             pictogramUrl = pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl,
             benefit = benefit,
-            isUserConnected = false,
+            isUserConnected = isUserConnected,
             isMarketPlace = isMarketPlace,
             hasAlternatives = hasAlternatives?: false,
             quantityLabel = quantityLabel,

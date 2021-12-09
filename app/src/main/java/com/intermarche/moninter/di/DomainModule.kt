@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
@@ -585,12 +586,14 @@ class DomainModule {
     fun provideQuickShoppingUseCase(
             ordersPlacedRepository: OrdersPlacedRepository,
             productSearchRepository: ProductSearchRepository,
+            shoppingListRepository: FavouriteListsRepository,
             userLocalStoreRepository: UserLocalStoreRepository,
             storesManager: UserStoresManager,
             userProfile: UserProfile
     ) = QuickShoppingUseCase(
             ordersPlacedRepository,
             productSearchRepository,
+            shoppingListRepository,
             userLocalStoreRepository,
             storesManager,
             userProfile

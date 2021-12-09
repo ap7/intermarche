@@ -2516,6 +2516,12 @@
 	<string name="quick_shopping_total">Total :</string>
 	<string name="quick_shopping_tab_last_order">Ma dernière commande</string>
 	<string name="quick_shopping_tab_fav">Mes produits favoris</string>
+	<string name="quick_shopping_tab_list">Mes listes de courses</string>
+	<string name="quick_shopping_list_products_quantity">%1$s produits</string>
+	<string name="quick_shopping_list_empty_title">Simplifiez-vous la vie</string>
+	<string name="quick_shopping_list_empty_message">Simplifiez l’organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons</string>
+	<string name="quick_shopping_list_empty_create">Créer une liste</string>
+
 
 
 </resources>

@@ -2,10 +2,13 @@ package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.details.toDomain
+import com.intermarche.moninter.data.network.product.scan.ScanHistoryRequestJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.search.Family
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -145,5 +148,18 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                     }
                 }
                 .subscribeOn(Schedulers.io())
+    }
+
+    override fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<ProductDetails>> {
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn { emptyList() }
+                .flatMap { scoreLevels ->
+                    productSearchApi.getProductsByEan(storeId, ScanHistoryRequestJson(eanList))
+                            .map {
+                                it.products.map {
+                                    it.toDomain(scoreLevels)
+                                }
+                            }
+                }
     }
 }

@@ -347,6 +347,12 @@
       "name": "Cancel MkpOrder",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "courses_minute",
+      "name": "Courses minute",
+      "description": "Nouvelle page Courses Minute depuis la home",
+      "isEnabled": false
     }
   ]
 }

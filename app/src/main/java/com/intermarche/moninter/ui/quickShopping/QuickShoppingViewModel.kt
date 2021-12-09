@@ -7,6 +7,7 @@ import androidx.lifecycle.*
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
@@ -20,8 +21,8 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.*
+import timber.log.Timber
 
 class QuickShoppingViewModelFactory(
         private val quickShoppingUseCase: QuickShoppingUseCase,
@@ -53,20 +54,16 @@ class QuickShoppingViewModel(
     var favoritesDataHolder by mutableStateOf(QuickShoppingFavoritesUiState())
         private set
 
+    var shoppingListDataHolder by mutableStateOf(QuickShoppingListsUiState())
+        private set
+
     private val lastOrderProducts = arrayListOf<Product>()
     val lastOrderAvailableProducts = arrayListOf<Product>()
-
     private val favoriteProducts = arrayListOf<Product>()
-
 
     var addAllCases: QuickShoppingAddAllCases? = null
 
-    fun requestByCategory() {
-        getLastOrderProducts()
-        getFavoriteProducts()
-    }
-
-    private fun getLastOrderProducts() {
+    fun getLastOrderProducts() {
         compositeDisposable += quickShoppingUseCase.getProductsFromLastOrder()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -77,6 +74,8 @@ class QuickShoppingViewModel(
                 }
                 .doFinally {
                     lastOrderDataHolder = lastOrderDataHolder.copy(loading = false)
+                    getFavoriteProducts()
+                    getShoppingLists()
                     updateCellList()
                 }
                 .subscribe(
@@ -90,7 +89,7 @@ class QuickShoppingViewModel(
                         })
     }
 
-    fun getFavoriteProducts() {
+    private fun getFavoriteProducts() {
         compositeDisposable += quickShoppingUseCase.getFavoriteProducts()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -110,6 +109,20 @@ class QuickShoppingViewModel(
                         {
                             Timber.d("Error while fetching last order products")
                             favoritesDataHolder = favoritesDataHolder.copy(listCellProducts = null)
+                        })
+    }
+
+    fun getShoppingLists() {
+        compositeDisposable += quickShoppingUseCase.getShoppingLists()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        {
+                            shoppingListDataHolder = shoppingListDataHolder.copy(listItem =  it)
+                        },
+                        {
+                            Timber.d("Error while fetching shopping lists")
+                            shoppingListDataHolder = shoppingListDataHolder.copy(listItem = null)
                         })
     }
 
@@ -170,7 +183,10 @@ class QuickShoppingViewModel(
 }
 
 sealed class QuickShoppingActions {
-    object AddAllProducts : QuickShoppingActions()
+    object AddAllProducts: QuickShoppingActions()
+    object GoShopping: QuickShoppingActions()
+    object CreateShoppingList: QuickShoppingActions()
+    class SeeShoppingListDetail(val item: ShoppingListItem): QuickShoppingActions()
 }
 
 sealed class QuickShoppingAddAllCases(var productsRemoved: Boolean = false) {
@@ -190,5 +206,10 @@ data class QuickShoppingLastOrderUiState(
 data class QuickShoppingFavoritesUiState(
         val loading: Boolean = true,
         val listCellProducts: List<CellProductModel>? = null
+)
+
+data class QuickShoppingListsUiState(
+        val loading: Boolean = true,
+        val listItem: List<ShoppingListItem>? = null
 )
 

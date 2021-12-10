@@ -8,6 +8,7 @@ import com.intermarche.moninter.databinding.BilanConsoProductsScoreActivityBindi
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
@@ -97,7 +98,9 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
                 )
             }
             CellProductActions.ALTERNATIVES -> {
-                goTo(AlternativesProductActivity.createIntent(this, AlternativesProductSource.INNIT, cellProductModel.product, scoreTitle))
+                if (FeatureFlippingConfig.isListeDesAlternatifsConsomieuxEnabled()) {
+                    goTo(AlternativesProductActivity.createIntent(this, AlternativesProductSource.INNIT, cellProductModel.product, scoreTitle))
+                }
             }
             else -> {
             }

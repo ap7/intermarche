@@ -211,12 +211,6 @@
       "isEnabled": true
     },
     {
-      "id": "poc_emerch",
-      "name": "POC E-merch",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "popup_pdv_sans_tickets",
       "name": "Popup pdv sans tickets",
       "description": "",
@@ -358,6 +352,18 @@
       "id": "courses_minute",
       "name": "Courses minute",
       "description": "Nouvelle page Courses Minute depuis la home",
+      "isEnabled": false
+    },
+    {
+      "id": "produits_categories_consomieux",
+      "name": "Produits Categories ConsoMieux",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "liste_des_alternatifs_consomieux",
+      "name": "Liste des alternatifs ConsoMieux",
+      "description": "",
       "isEnabled": false
     }
   ]

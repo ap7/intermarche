@@ -17,6 +17,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanReportsFragmentBinding
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity
 import com.intermarche.moninter.utils.goTo
@@ -55,8 +56,10 @@ class BilanConsoReportsFragment : BaseFragment() {
             setData(it)
         })
         viewModel.scoreClicked.observe(viewLifecycleOwner,  {
-            activity?.let { safeActivity ->
-                goTo(BilanConsoProductByScoreActivity.createIntent(safeActivity, it, viewModelActivity.lastDateRequested ?: BilanConsoDateSelected.CURRENT_MONTH, viewModel.getReportEntryFromScoreLevel(it)))
+            if (FeatureFlippingConfig.isProduitsCategoriesConsomieuxEnabled()) {
+                activity?.let { safeActivity ->
+                    goTo(BilanConsoProductByScoreActivity.createIntent(safeActivity, it, viewModelActivity.lastDateRequested ?: BilanConsoDateSelected.CURRENT_MONTH, viewModel.getReportEntryFromScoreLevel(it)))
+                }
             }
         })
         arguments?.takeIf { it.containsKey(TAB_OBJECT) }?.apply {

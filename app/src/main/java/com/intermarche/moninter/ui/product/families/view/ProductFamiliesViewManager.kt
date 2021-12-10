@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.product.UiCategory
-import com.intermarche.moninter.ui.product.families.view.ProductFamiliesViewManager.Companion.buildTabTitle
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -86,12 +85,15 @@ class ProductFamiliesViewManager(private val view: View,
     fun getCurrentFamily() = if (familiesAdapter.families.isNotEmpty()) familiesAdapter.families[viewPager.currentItem] else null
 
     fun setTabTitle(categoryId: Int, productsCount: Int) {
-        val adapter = viewPager.adapter as PagerAdapter
-        adapter.families.find { it.category.id == categoryId }?.let { family ->
-            adapter.families.indexOf(family).let { index ->
+        val adapter = viewPager.adapter as? PagerAdapter
+        adapter?.let {
+            adapter.families.find { it.category.id == categoryId }?.let { family ->
+                adapter.families.indexOf(family).let { index ->
                     tabs.getTabAt(index)?.text = buildTabTitle(family.category.name, productsCount)
+                }
             }
         }
+
     }
 
 

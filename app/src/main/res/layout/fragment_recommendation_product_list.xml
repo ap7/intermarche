@@ -20,12 +20,12 @@
             android:layout_height="0dp"
             visible="@{model.errorStateViewModel==null &amp;&amp; !model.loading}"
             whenNotVisible='@{"invisible"}'
+			layoutManager="@{model.getLayoutManager(context)}"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            autobind="@{model.viewModels}"
+			autobind="@{model.viewModels}"
             itemDecoration="@{model.getDecorations(context)}"
             tools:context=".ui.recommendation.RecommendationProductListFragment" />
 

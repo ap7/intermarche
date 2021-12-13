@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.intermarche.moninter.BR
@@ -58,11 +59,13 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
     lateinit var scope: RecommendationScope
     val errorStateViewModel: ObservableField<ErrorStateProductListViewModel?> = ObservableField()
 
+    fun getLayoutManager(context: Context): LinearLayoutManager {
+        return LinearLayoutManager(context,RecyclerView.VERTICAL,false)
+    }
     init {
         disposable += shoppingCart.observeChanges(ALL)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ items ->
-                               viewModels.clear()
                                bindRecommendation(productsList, scope, items)
                            }, {
                                Timber.e(it.toString())
@@ -82,6 +85,7 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
         scope = recommendationScope
         if (scope == CART) recommendationUseCase.updateShouldShowCartRecommendation(false)
         this.productsList = productsList
+        viewModels.clear()
         if (recommendationScope == CART) {
             viewModels.add(CartRecommendationHelpViewModel())
         }

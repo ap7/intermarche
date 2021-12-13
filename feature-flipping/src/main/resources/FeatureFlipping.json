@@ -193,12 +193,6 @@
       "isEnabled": true
     },
     {
-      "id": "PEL_Checkout",
-      "name": "PAYLINE",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "PEL_Wallet",
       "name": "PEL moyen de payment",
       "description": "",

@@ -66,7 +66,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
 private fun getCustomerInfo(onlinePreferences: OnlinePreferences): CustomerInfosJson? {
     val firstName = onlinePreferences.getAccount()?.firstName ?: ""
     val lastName = onlinePreferences.getAccount()?.lastName ?: ""
-    return if (FeatureFlippingConfig.isPelCheckoutEnabled()) CustomerInfosJson(firstName, lastName) else null
+    return CustomerInfosJson(firstName, lastName)
 }
 
 private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, emptyList(), it.privateData), it.quantity, it.comment, it.acceptSubstitution) })

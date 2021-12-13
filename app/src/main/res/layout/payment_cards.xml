@@ -42,18 +42,6 @@
 		/>
 
 
-
-    <androidx.constraintlayout.widget.Group android:id="@+id/payment_card_group"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-		visible="@{viewModel.cardListVisible}"
-		app:constraint_referenced_ids="payment_card_title,payment_cards_layout"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/payment_card_title"
-        tools:visibility="visible" />
-
     <androidx.constraintlayout.widget.Group android:id="@+id/payment_card_security_group"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -65,49 +53,11 @@
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="@+id/payment_card_security_title" />
 
-    <TextView android:id="@+id/payment_card_title"
-        style="@style/AppTheme.TextAppearance.Title.H4"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/payment_choose_payment_card"
-        app:layout_constraintLeft_toLeftOf="@+id/guideline_left"
-        app:layout_constraintRight_toLeftOf="@+id/guideline_right"
-        app:layout_constraintTop_toBottomOf="@+id/payment_method_spinner" />
-
-    <androidx.gridlayout.widget.GridLayout android:id="@+id/payment_cards_layout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:paddingLeft="@dimen/value_8dp"
-        android:paddingTop="@dimen/value_16dp"
-        android:paddingRight="@dimen/value_8dp"
-        android:paddingBottom="@dimen/value_12dp"
-        app:columnCount="@{viewModel.paymentCardsColumnCount}"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/payment_card_title"
-		android:visibility="visible"
-		autobind="@{viewModel.paymentCards}"
-		selectedChildTag="@{viewModel.selectedPaymentCardId}"
-		/>
-    <TextView
-		android:id="@+id/payment_card_error"
-		style="@style/AppTheme.TextAppearance.Warning"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:paddingBottom="@dimen/value_8dp"
-		android:text="@string/payment_choose_payment_card_error"
-		animatedVisible="@{viewModel.cardErrorVisible}"
-		app:layout_constraintLeft_toLeftOf="@id/guideline_left"
-		app:layout_constraintRight_toRightOf="@id/guideline_right"
-		app:layout_constraintTop_toBottomOf="@id/payment_cards_layout"
-		android:visibility="gone"
-		tools:visibility="visible" />
-
     <View android:id="@+id/payment_card_security_separator"
         style="@style/separatorHorizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/payment_card_error" />
+        app:layout_constraintTop_toBottomOf="@id/payment_method_spinner" />
 
     <TextView android:id="@+id/payment_card_security_title"
         style="@style/AppTheme.TextAppearance.Title.H4"

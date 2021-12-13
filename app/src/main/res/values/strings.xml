@@ -712,10 +712,6 @@
     <string name="payment_fees">Frais</string>
     <string name="payment_cta">Payer</string>
 
-    <string name="payment_cb_content_desc">Carte bancaire</string>
-    <string name="payment_visa_content_desc">Visa</string>
-    <string name="payment_mastercard_content_desc">Mastercard</string>
-    <string name="payment_amex_content_desc">American Express</string>
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
     <string name="payment_reduction">Mes réductions</string>
     <string name="payment_reduction_discount_code">Code de réduction</string>

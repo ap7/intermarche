@@ -24,7 +24,7 @@ class CheckoutLegacyRepoImpl(
         val orderRequestJson = order.toJson(
                 cartSnapshot.toJson(),
                 ZonedDateTime.now().toOffsetDateTime().toString(),
-                FeatureFlippingConfig.isPelCheckoutEnabled(),
+                true,
                 CustomerInfosJson(customerInfo.firstName ?: "", customerInfo.lastName ?: ""))
 
         return checkoutApi.placeOrder(orderRequestJson).map {

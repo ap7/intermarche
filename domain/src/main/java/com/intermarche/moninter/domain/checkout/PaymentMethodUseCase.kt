@@ -39,17 +39,6 @@ class PaymentMethodUseCase(
             ?.filter { it.type == selectedPaymentType }?.map { it.method }?.distinct()
             ?: emptyList()
 
-    fun getPaymentCards(): List<DeliveryMethod.PaymentOption.PaymentCard> {
-        return if (FeatureFlippingConfig.isPelCheckoutEnabled()) {
-            emptyList()
-        } else {
-            checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
-                    ?.firstOrNull { it.type == Type.ONLINE }
-                    ?.paymentCardsList
-                    ?: emptyList()
-        }
-    }
-
     fun getSelectedPaymentOption() = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList?.firstOrNull { it.type == checkoutInfosRepository.checkoutData.paymentType }
 
     fun setPayment(paymentType: Type?, paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null) {

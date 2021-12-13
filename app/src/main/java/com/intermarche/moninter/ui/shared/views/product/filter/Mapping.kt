@@ -12,5 +12,5 @@ fun Query.Filter.Type.toName(mode: Mode): Int = when (this) {
     Query.Filter.Type.PROMO -> R.string.search_filter_group_promos
     Query.Filter.Type.CATEGORY -> if (mode == Mode.SEARCH) R.string.search_filter_group_universes else R.string.search_filter_group_subfamilies
     Query.Filter.Type.CRITERIA -> R.string.search_filter_group_criterias
-    Query.Filter.Type.UNIVERSE -> R.string.search_filter_group_universes
+    Query.Filter.Type.UNIVERSE -> if (mode == Mode.PROSPECTUS) R.string.search_filter_group_subfamilies else R.string.search_filter_group_universes
 }

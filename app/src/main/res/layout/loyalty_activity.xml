@@ -148,15 +148,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/space" />
 
-                    <include android:id="@+id/loyalty_store_summary_section"
-                        layout="@layout/loyalty_store_summary"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/second_separator"
-                        bind:model="@{model.storeSummary}" />
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.core.widget.NestedScrollView>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

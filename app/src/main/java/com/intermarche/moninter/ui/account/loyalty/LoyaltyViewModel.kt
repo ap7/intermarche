@@ -1,12 +1,17 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
-import android.os.Bundle
 import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.Transformations
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -16,7 +21,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -27,53 +31,43 @@ import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel
 import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel.Companion.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.goTo
-import io.reactivex.Maybe
 import io.reactivex.Single
-import io.reactivex.SingleObserver
-import io.reactivex.SingleSource
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.Locale
 
 class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val userProfile: UserProfile,
                               private val accountService: AccountService,
-                              private val storeRepository: StoreRepository,
                               private val getUserVouchersInteractor: GetUserVouchersInteractor,
                               private val localPreferences: LocalPreferences,
                               private val userSession: UserSession,
                               private val stickersUseCase: StickersUseCase,
                               private val storesManager: UserStoresManager,
                               private val paramsUseCase: RemoteParamsUseCase) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
 }
 
 
@@ -87,7 +81,6 @@ abstract class LoyaltyInfoViewModel : ViewModel() {
 class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val userProfile: UserProfile,
                        private val accountService: AccountService,
-                       private val storeRepository: StoreRepository,
                        getUserVouchersInteractor: GetUserVouchersInteractor,
                        private val localPreferences: LocalPreferences,
                        private val userSession: UserSession,
@@ -103,7 +96,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val actionGoPromotions = EmptyLiveEvent()
     val actionGoToLinkLoyalty = EmptyLiveEvent()
     val actionGoToCreateLoyalty = EmptyLiveEvent()
-    val actionGotoStoreSummary = LiveEvent<Store>()
     val actionShowFullScreenCard = EmptyLiveEvent()
     val actionDataChanged = LiveEvent<Boolean>()
     val isFidOptimEnabled = FeatureFlippingConfig.isOptimFidEnabled()
@@ -141,8 +133,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private val _numberVisitToBonus = MutableLiveData(LoyaltyHomeViewModel.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS)
     override val numberVisitToBonus: LiveData<Int> = _numberVisitToBonus
     val reset = ObservableField<ResetViewModel>()
-
-    val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
 
     val downloadableVouchers = LoyaltyDownloadableVouchersViewModel(getUserVouchersInteractor)
 
@@ -346,23 +336,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         _loyaltyInfoEmptyState.value = null
         hasData.set(true)
 
-        asyncFetchStoreDetails(info.storeId)
-    }
-
-    private fun asyncFetchStoreDetails(storeId: String) {
-        compositeDisposable += (userProfile.getLoyaltyStore()?.let {
-            Single.just(it)
-        } ?: run {
-            storeRepository.getStoreDetails(storeId)
-        })
-                .subscribeOn(ItmSchedulers.computation())
-                .doOnError(Timber::w)
-                .subscribe({ store ->
-                    storeSummary.set(LoyaltyStoreSummaryViewModel(store) { actionGotoStoreSummary.pushEvent(store) })
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.getLoyaltyStore()")
-                })
     }
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(
@@ -424,15 +397,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         _loyaltyInfoEmptyState.value = EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
         ))
-        it.storeId?.let { storeId ->
-            asyncFetchStoreDetails(storeId)
-        } ?: storeSummary.set(null)
     }
 
 
     private fun showGlobalEmptyState(throwable: Throwable) {
         hasData.set(false)
-        storeSummary.set(null)
         _loyaltyInfoEmptyState.value = null
         _emptyState.value = EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)

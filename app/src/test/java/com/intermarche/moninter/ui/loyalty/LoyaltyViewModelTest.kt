@@ -108,7 +108,7 @@ class LoyaltyViewModelTest {
         given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn("Créer ma carte")
         given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn("Activer ma carte")
         given(paramsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
     }
 
     @Test
@@ -306,32 +306,6 @@ class LoyaltyViewModelTest {
     }
 
     @Test
-    fun should_have_a_storeSummary_when_loyaltyStore_exists() {
-        // Given
-        val store = Domain().store
-        given(userProfile.getLoyaltyStore()).willReturn(store)
-        val loyaltyState = createLoyaltyState(visitsInProgress = 2,
-                minVisitsForBonus = 4,
-                dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                balance = 5010)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(now()), eq(true), eq(false), any())).willReturn(Single.just(loyaltyState))
-        given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(userProfile.getAccount()).willReturn(onlineAccount)
-        given(userSession.isSignedIn()).willReturn(true)
-
-        // When
-        viewModel.refresh()
-
-        // Then
-        val storeSummary = viewModel.storeSummary.get()!!
-        assertThat(storeSummary).isNotNull()
-
-        storeSummary.onShowMoreDetails()
-        assertThat(viewModel.actionGotoStoreSummary.getEventValue()).isEqualTo(store)
-    }
-
-
-    @Test
     fun should_try_and_reload_data_when_data_is_already_present_but_for_another_account() {
         // Given
         val loyaltyIdentifier1 = LoyaltyIdentifiers("number1", "firstname", "lastname", LocalDate.now())
@@ -467,35 +441,6 @@ class LoyaltyViewModelTest {
     /* ****************************************
      * Other rules (loyalty store, initialize, ...)
      * ****************************************/
-
-    @Test
-    fun should_async_load_loyalty_store_when_not_present_in_local_storage() {
-        // Given
-        val loyaltyIdentifiers = LoyaltyIdentifiers("12345", "firstname", "lastname", LocalDate.now())
-        val account = onlineAccount.copy(
-                loyaltyCard = LoyaltyCard("12345", null),
-                firstName = "firstname",
-                lastName = "lastname",
-                birthDate = loyaltyIdentifiers.birthDate)
-
-        given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(userProfile.getAccount()).willReturn(account)
-        given(userProfile.getLoyaltyStore()).willReturn(null)
-        given(userSession.isSignedIn()).willReturn(true)
-        val loyaltyState = LoyaltyState(
-                LoyaltyState.Infos("12345", 2, 4, 1200, "storeId", now(), null, null, true, emptyList()),
-                Status.OK
-        )
-        given(loyaltyRepository.getLoyaltyInfos(eq(loyaltyIdentifiers), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
-        given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(store.copy()))
-
-        // When
-        viewModel.refresh()
-        val storeSummary = viewModel.storeSummary.get()
-
-        // Then
-        assertThat(storeSummary).isNotNull()
-    }
 
     @Test
     fun should_forceLoad_when_force_refresh_data() {

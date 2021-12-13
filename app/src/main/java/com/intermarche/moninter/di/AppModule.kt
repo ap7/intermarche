@@ -783,8 +783,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase, storesManager: UserStoresManager,paramsUseCase: RemoteParamsUseCase): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager,paramsUseCase = paramsUseCase)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase, storesManager: UserStoresManager,paramsUseCase: RemoteParamsUseCase): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager,paramsUseCase = paramsUseCase)
     }
 
     @Provides

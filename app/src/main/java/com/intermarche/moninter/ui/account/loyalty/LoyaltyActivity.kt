@@ -13,15 +13,7 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -154,9 +146,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         viewModel.actionGoToCreateLoyalty.observe(this) {
             tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
             onCreateLoyalty(false, null)
-        }
-        viewModel.actionGotoStoreSummary.observe(this) {
-            goTo(StoreDetailActivity.createIntent(this, it, LOYALTY))
         }
         viewModel.actionShowFullScreenCard.observe(this, ::showFullScreen)
 

@@ -23,7 +23,7 @@ import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
-fun EmptyState(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
+fun EmptyStateFromModel(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
     val title = when {
         emptyStateModel.errorThrowable != null -> AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
         emptyStateModel.title != null -> toAnnotatedString(label = emptyStateModel.title)
@@ -32,20 +32,37 @@ fun EmptyState(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
 
     EmptyState(
         title = title,
-        desc = toNullableAnnotatedString(label = emptyStateModel.desc),
+        desc = emptyStateModel.desc,
         imageRef = emptyStateModel.imageRef,
-        primaryActionLabel = toNullableAnnotatedString(label = emptyStateModel.primaryActionLabel),
-        onClickPrimaryAction = emptyStateModel.primaryAction
+        primaryActionLabel = emptyStateModel.primaryActionLabel,
+        primaryAction = emptyStateModel.primaryAction
     )
 }
 
 @Composable
 fun EmptyState(
+    title: Any = R.string.error_unexpected,
+    desc: Any? = null,
+    imageRef: Int = R.drawable.img_no_product,
+    primaryActionLabel: Any? = null,
+    primaryAction: (() -> Unit)? = null) {
+
+    EmptyStateView(
+        title = toAnnotatedString(label = title),
+        desc = toNullableAnnotatedString(label = desc),
+        imageRef = imageRef,
+        primaryActionLabel = toNullableAnnotatedString(label = primaryActionLabel),
+        onClickPrimaryAction = primaryAction
+    )
+}
+
+@Composable
+private fun EmptyStateView(
     title: AnnotatedString,
     desc: AnnotatedString? = null,
-    imageRef: Int = R.drawable.img_no_product,
-    primaryActionLabel: AnnotatedString? = null,
-    onClickPrimaryAction: (() -> Unit)? = null
+    imageRef: Int,
+    primaryActionLabel: AnnotatedString?,
+    onClickPrimaryAction: (() -> Unit)?
 ) {
     Column(
         verticalArrangement = Arrangement.Center,

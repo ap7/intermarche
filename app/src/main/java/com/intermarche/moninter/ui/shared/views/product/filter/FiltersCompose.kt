@@ -82,13 +82,11 @@ fun FiltersView(
                     when(state) {
                         is FiltersViewModel.State.Init, is  FiltersViewModel.State.Loading -> Loader()
                         is FiltersViewModel.State.Error -> EmptyState(
-                            EmptyStateModel(
                                 imageRef = R.drawable.img_warning_connect,
                                 title = R.string.error_no_network_title,
                                 primaryActionLabel = R.string.retry,
                                 primaryAction = { actions(FiltersViewModel.Action.Retry) }
                             )
-                        )
                         else -> {}
                     }
                 }

@@ -42,12 +42,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.ui.compose.CellProduct
 import com.intermarche.moninter.ui.compose.CellProductActions
-import com.intermarche.moninter.ui.shared.composable.EmptyState
-import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.*
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Currency
@@ -205,11 +200,11 @@ fun CreateFavouritesProductsView(
 ) {
     if (listProducts == null || listProducts.isEmpty()) {
         EmptyState(
-                titleAnnotated = AnnotatedString(stringResource(id = R.string.usual_products_empty_state_title)),
-                descAnnotated = AnnotatedString(stringResource(id = R.string.usual_products_empty_state_msg)),
+                title = R.string.usual_products_empty_state_title,
+                desc = R.string.usual_products_empty_state_msg,
                 imageRef = R.drawable.img_usual_products,
-                primaryActionLabelAnnotated = AnnotatedString(stringResource(id = R.string.usual_products_empty_state_action)),
-                onClickPrimaryAction = { quickShoppingActions.invoke(QuickShoppingActions.GoShopping) }
+                primaryActionLabel = R.string.usual_products_empty_state_action,
+                primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.GoShopping) }
         )
     } else {
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {
@@ -242,11 +237,11 @@ fun CreateShoppingListView(
 ) {
     if (shoppingLists == null || shoppingLists.isEmpty()) {
         EmptyState(
-                titleAnnotated = AnnotatedString(stringResource(id = R.string.quick_shopping_list_empty_title)),
-                descAnnotated = AnnotatedString(stringResource(id = R.string.quick_shopping_list_empty_message)),
+                title = R.string.quick_shopping_list_empty_title,
+                desc = R.string.quick_shopping_list_empty_message,
                 imageRef = R.drawable.ic_quick_shopping_list_empty,
-                primaryActionLabelAnnotated = AnnotatedString(stringResource(id = R.string.quick_shopping_list_empty_create)),
-                onClickPrimaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
+                primaryActionLabel = R.string.quick_shopping_list_empty_create,
+                primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
         )
     } else {
         val resources = LocalContext.current.resources

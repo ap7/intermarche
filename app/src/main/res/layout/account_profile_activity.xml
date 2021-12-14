@@ -42,6 +42,7 @@
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
+                android:enabled="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
@@ -63,6 +64,7 @@
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
+                android:enabled="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 

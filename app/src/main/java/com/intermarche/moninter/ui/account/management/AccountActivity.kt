@@ -134,10 +134,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
                 if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    menu?.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
-                    menu?.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
+                    menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
+                    menu.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
                 } else {
-                    menu?.findItem(R.id.account_menu_gsc)?.isVisible = true
+                    menu.findItem(R.id.account_menu_gsc)?.isVisible = true
                 }
             }
         }

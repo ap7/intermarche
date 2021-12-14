@@ -36,21 +36,12 @@ abstract class BaseFormViewManager(view: View,
         }
 
         firstNameView.applyWithoutHintAnimation {
-            validator = Field.FirstNameField::validate
             wording = form.firstName
-            textChangeListener = { text ->
-                form.firstName = text
-                showSubmitButton()
-            }
+
         }
 
         lastNameView.applyWithoutHintAnimation {
-            validator = Field.LastNameField::validate
             wording = form.lastName
-            textChangeListener = { text ->
-                form.lastName = text
-                showSubmitButton()
-            }
         }
 
         val phonesValidation: (String?) -> Boolean = { !phoneView.isEmpty() || !cellPhoneView.isEmpty() }

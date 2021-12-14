@@ -34,8 +34,6 @@ class AccountProfileViewModel(private val updateProfileInteractor: UpdateProfile
     fun updateAccount(removeLoyaltyOnConflict: Boolean = false): Completable {
         return updateProfileInteractor.doUpdate(
                 gender = form.gender ?: return missingField("gender"),
-                firstName = form.firstName ?: return missingField("firstName"),
-                lastName = form.lastName ?: return missingField("lastName"),
                 phone = form.phone,
                 cellPhone = form.cellPhone,
                 birthDate = form.birthDate ?: if (!form.isProfessionnal) return missingField("birthDate") else null,
@@ -49,8 +47,8 @@ class AccountProfileViewModel(private val updateProfileInteractor: UpdateProfile
 
     data class FormModel(var isProfessionnal: Boolean,
                          var gender: Gender? = null,
-                         var firstName: String? = null,
-                         var lastName: String? = null,
+                         val firstName: String? = null,
+                         val lastName: String? = null,
                          var phone: String? = null,
                          var cellPhone: String? = null,
                          var birthDate: LocalDate? = null,

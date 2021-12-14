@@ -41,7 +41,7 @@ class AccountProfileViewModelTest {
         model.updateAccount(false)
 
         //Then
-        verify(interactor, once()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, once()).doUpdate(any(), any(), any(), any(), any(), any(), any())
     }
 
 
@@ -58,7 +58,7 @@ class AccountProfileViewModelTest {
         test.assertError() {
             it is IllegalStateException
         }
-        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any())
 
     }
 

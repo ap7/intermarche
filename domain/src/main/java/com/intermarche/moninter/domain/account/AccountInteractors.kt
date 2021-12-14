@@ -65,8 +65,6 @@ class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePref
 class UpdateProfileInteractor(private val accountService: AccountService, private val userProfile: UserProfile) {
 
     fun doUpdate(gender: Gender,
-                 firstName: String,
-                 lastName: String,
                  phone: String?,
                  cellPhone: String?,
                  birthDate: LocalDate?,
@@ -79,7 +77,7 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
 
         val conflictOnLoyalty = when {
             !account.isLoyaltyPending && account.loyaltyCard == null -> false
-            account.firstName != firstName || account.lastName != lastName || account.birthDate != birthDate -> true
+            account.birthDate != birthDate -> true
             else -> false
         }
 
@@ -90,8 +88,6 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
 
         AccountRequestBuilder.createAccountRequest {
             this.gender = gender
-            this.firstName = firstName
-            this.lastName = lastName
             this.phone = phone
             this.cellPhone = cellPhone
             this.birthDate = birthDate

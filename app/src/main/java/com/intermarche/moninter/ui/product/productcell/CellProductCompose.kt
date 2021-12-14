@@ -202,7 +202,7 @@ fun CellProduct(
             .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
     ) {
         ConstraintLayout(modifier = Modifier.fillMaxWidth()) {
-            val (image, textContent, catRef) = createRefs()
+            val (image, textContent, catRef, box) = createRefs()
 
             // PRODUCT IMAGE
             CreateImageProduct(this, cellModel.imageUrl, cellModel.isAvailable, image)
@@ -246,7 +246,7 @@ fun CellProduct(
             val bottomBarrier = createBottomBarrier(textContent, image, catRef)
 
             val boxModifier = Modifier
-                .constrainAs(createRef()) {
+                .constrainAs(box) {
                     top.linkTo(parent.top, margin = DP_8)
                     end.linkTo(parent.end, margin = DP_8)
                 }
@@ -282,12 +282,13 @@ fun CreateVolumeContent(
     image: ConstrainedLayoutReference
 ) {
     constraintLayoutScope.apply {
+        val volumeRef = createRef()
         Text(text = volume,
             textAlign = TextAlign.Center,
             fontFamily = RegularIntermarche,
             fontSize = 10.sp,
             modifier = Modifier
-                .constrainAs(createRef()) {
+                .constrainAs(volumeRef) {
                     start.linkTo(image.start)
                     bottom.linkTo(image.bottom, margin = 8.dp)
                 }
@@ -305,6 +306,8 @@ fun CreateImageProduct(
     image: ConstrainedLayoutReference
 ) {
     constraintLayoutScope.apply {
+        val unavailable = createRef()
+
         val modifierPicture = Modifier
             .constrainAs(image) {
                 top.linkTo(parent.top, margin = 32.dp)
@@ -326,7 +329,7 @@ fun CreateImageProduct(
                 fontFamily = RegularOpen,
                 fontSize = 12.sp,
                 modifier = Modifier
-                    .constrainAs(createRef()) {
+                    .constrainAs(unavailable) {
                         top.linkTo(image.top)
                         start.linkTo(image.start)
                         end.linkTo(image.end)
@@ -351,11 +354,11 @@ fun CreateInnitContent(
     } ?: Color.Red
 
     scope.apply {
-        val (colorCircle) = createRefs()
+        val (colorCircle, verticalBar, chip) = createRefs()
         Divider(
             color = innitColor, modifier = Modifier
                 .width(DP_4)
-                .constrainAs(createRef()) {
+                .constrainAs(verticalBar) {
                     top.linkTo(parent.top)
                     start.linkTo(parent.start)
                     bottom.linkTo(parent.bottom)
@@ -375,7 +378,7 @@ fun CreateInnitContent(
                 )
                 .background(Color.White)
                 .padding(end = 8.dp)
-                .constrainAs(createRef()) {
+                .constrainAs(chip) {
                     top.linkTo(colorCircle.top)
                     start.linkTo(colorCircle.start)
                 }
@@ -621,10 +624,10 @@ fun CreateCartContent(
     val redItmCart = colorResource(id = R.color.intermarche_basket_red)
 
     constraintLayoutScope.apply {
-
+    val cartRef = createRef()
         Row(
                 modifier = Modifier
-                .constrainAs(createRef()) {
+                .constrainAs(cartRef) {
                     bottom.linkTo(barrier, margin = DP_4)
                     end.linkTo(parent.end, margin = DP_4)
                 },
@@ -749,10 +752,11 @@ fun CreateQuantityOrderedContent(
     cart: ConstrainedLayoutReference
 ) {
     constraintLayoutScope.apply {
+        val quantityRef = createRef()
         Column(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier
-                .constrainAs(createRef()) {
+                .constrainAs(quantityRef) {
                     end.linkTo(cart.start, margin = 8.dp)
                     bottom.linkTo(cart.bottom)
                     top.linkTo(cart.top)
@@ -781,9 +785,10 @@ fun CreatePriceContent(
     val redItmCart = colorResource(id = R.color.intermarche_basket_red)
 
     constraintLayoutScope.apply {
+        val columnRef = createRef()
         Column(
             modifier = Modifier
-                .constrainAs(createRef()) {
+                .constrainAs(columnRef) {
                     bottom.linkTo(barrier, margin = DP_4)
                     end.linkTo(parent.end, margin = 54.dp)
                 },
@@ -791,7 +796,7 @@ fun CreatePriceContent(
         ) {
             if (priceModel.strikeThroughPrice != null) {
                 ConstraintLayout {
-                    val oldPrice = createRef()
+                    val (oldPrice, strike) = createRefs()
                     Text(
                         text = priceModel.strikeThroughPrice,
                         fontSize = 12.sp,
@@ -800,7 +805,7 @@ fun CreatePriceContent(
                         modifier = Modifier.constrainAs(oldPrice) { }
                     )
                     Divider(
-                        color = Color.Black, modifier = Modifier.constrainAs(createRef()) {
+                        color = Color.Black, modifier = Modifier.constrainAs(strike) {
                             start.linkTo(oldPrice.start)
                             end.linkTo(oldPrice.end)
                             top.linkTo(oldPrice.top)

@@ -25,12 +25,22 @@
 		android:text="@string/payment_method_title"
 		android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold"/>
 
+
+	<androidx.compose.ui.platform.ComposeView
+		android:id="@+id/payment_method_warning_online"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toBottomOf="@+id/payment_method_title"
+		app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+		app:layout_constraintRight_toRightOf="@+id/guideline_right"
+		/>
+
 	<com.intermarche.moninter.ui.shared.views.OptionalSpinner
 		android:id="@+id/payment_method_spinner"
 		style="@style/AppTheme.TextAppearance.EditText"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		app:layout_constraintTop_toBottomOf="@+id/payment_method_title"
+		app:layout_constraintTop_toBottomOf="@+id/payment_method_warning_online"
 		app:layout_constraintLeft_toLeftOf="@id/guideline_left"
 		app:layout_constraintRight_toRightOf="@+id/guideline_right"
 		android:layout_marginEnd="@dimen/value_8dp"

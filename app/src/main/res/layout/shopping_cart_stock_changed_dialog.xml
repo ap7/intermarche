@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
@@ -7,9 +9,7 @@
             type="com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -44,11 +44,13 @@
             android:background="@color/light_separtor"
             app:layout_constraintTop_toBottomOf="@+id/message" />
 
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
             autobind="@{model.items}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/top_separtor"
+            tools:layout_editor_absoluteX="0dp"
             tools:listitem="@layout/product_list_item_read_only" />
 
         <View android:id="@+id/buttom_separtor"

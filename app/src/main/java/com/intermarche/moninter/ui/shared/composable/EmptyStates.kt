@@ -26,39 +26,25 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 fun EmptyState(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
     val title = when {
         emptyStateModel.errorThrowable != null -> AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
-        emptyStateModel.titleAnnotated != null -> emptyStateModel.titleAnnotated
-        emptyStateModel.title != null -> AnnotatedString(emptyStateModel.title)
-        emptyStateModel.titleRef != null -> AnnotatedString(stringResource(emptyStateModel.titleRef))
+        emptyStateModel.title != null -> toAnnotatedString(label = emptyStateModel.title)
         else -> AnnotatedString(stringResource(R.string.error_unexpected))
-    }
-    val desc = when {
-        emptyStateModel.descAnnotated != null -> emptyStateModel.descAnnotated
-        emptyStateModel.desc != null -> AnnotatedString(emptyStateModel.desc)
-        emptyStateModel.descRef != null -> AnnotatedString(stringResource(emptyStateModel.descRef))
-        else -> null
-    }
-    val primaryActionLabel = when {
-        emptyStateModel.primaryActionLabelAnnotated != null -> emptyStateModel.primaryActionLabelAnnotated
-        emptyStateModel.primaryActionLabel != null -> AnnotatedString(emptyStateModel.primaryActionLabel)
-        emptyStateModel.primaryActionLabelRef != null -> AnnotatedString(stringResource(emptyStateModel.primaryActionLabelRef))
-        else -> null
     }
 
     EmptyState(
-        titleAnnotated = title,
-        descAnnotated = desc,
+        title = title,
+        desc = toNullableAnnotatedString(label = emptyStateModel.desc),
         imageRef = emptyStateModel.imageRef,
-        primaryActionLabelAnnotated = primaryActionLabel,
+        primaryActionLabel = toNullableAnnotatedString(label = emptyStateModel.primaryActionLabel),
         onClickPrimaryAction = emptyStateModel.primaryAction
     )
 }
 
 @Composable
 fun EmptyState(
-    titleAnnotated: AnnotatedString,
-    descAnnotated: AnnotatedString? = null,
+    title: AnnotatedString,
+    desc: AnnotatedString? = null,
     imageRef: Int = R.drawable.img_no_product,
-    primaryActionLabelAnnotated: AnnotatedString? = null,
+    primaryActionLabel: AnnotatedString? = null,
     onClickPrimaryAction: (() -> Unit)? = null
 ) {
     Column(
@@ -74,12 +60,12 @@ fun EmptyState(
             contentDescription = ""
         )
         Text(
-            text = titleAnnotated,
+            text = title,
             style = MaterialTheme.typography.h4,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = DP_16)
         )
-        descAnnotated?.let {
+        desc?.let {
             Text(
                 text = it,
                 style = MaterialTheme.typography.body1,
@@ -87,7 +73,7 @@ fun EmptyState(
                 modifier = Modifier.padding(top = DP_16)
             )
         }
-        primaryActionLabelAnnotated?.let {
+        primaryActionLabel?.let {
             PrimaryButton(
                 label = it,
                 onClick = onClickPrimaryAction,
@@ -110,9 +96,9 @@ fun ErrorState(
 ) {
     EmptyState(
         EmptyStateModel(
-            titleRef = titleRef,
-            descRef = descRef,
-            primaryActionLabelRef = primaryActionLabelRef,
+            title = titleRef,
+            desc = descRef,
+            primaryActionLabel = primaryActionLabelRef,
             imageRef = imageRef,
             primaryAction = onClickPrimaryAction,
             errorThrowable = throwable
@@ -149,16 +135,10 @@ fun Loader(modifier: Modifier = Modifier, colorBackground: Color = colorResource
 
 
 data class EmptyStateModel(
-    val titleRef: Int? = null,
-    val title: String? = null,
-    val titleAnnotated: AnnotatedString? = null,
-    val descRef: Int? = null,
-    val desc: String? = null,
-    val descAnnotated: AnnotatedString? = null,
+    val title: Any? = null,
+    val desc: Any? = null,
     val imageRef: Int = R.drawable.img_no_product,
-    val primaryActionLabelRef: Int? = null,
-    val primaryActionLabel: String? = null,
-    val primaryActionLabelAnnotated: AnnotatedString? = null,
+    val primaryActionLabel: Any? = null,
     val primaryAction: (() -> Unit)? = null,
     val errorThrowable: Throwable? = null
 )

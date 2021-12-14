@@ -4,7 +4,7 @@
 	>
 	<data>
 		<import type="android.view.View"/>
-		<variable name="model" type="com.intermarche.moninter.system.PaymentValidationViewModel" />
+		<variable name="model" type="com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel" />
 	</data>
 	<FrameLayout
 		android:id="@+id/pel_webview_activity"

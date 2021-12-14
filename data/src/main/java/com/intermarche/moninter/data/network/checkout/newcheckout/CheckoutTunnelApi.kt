@@ -17,7 +17,7 @@ interface CheckoutTunnelApi {
     fun validateOrder(@Path("customerId") customerId: String, @Body orderValidationRequestBody: OrderValidationRequestBody): Single<OrderValidationJson>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
-    fun placeOrder(@Path("customerId") customerId: String, @Body request: CheckoutRequestV2Json): Single<OrderResponseJson>
+    fun placeOrder(@Path("customerId") customerId: String, @Body request: CheckoutRequestV2Json, @Query("fallback") isFallback: Boolean): Single<OrderResponseJson>
 
 }
 

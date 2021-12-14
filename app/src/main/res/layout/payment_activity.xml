@@ -77,11 +77,6 @@
                 autobind="@{viewModel.mkpItems}"
                 />
 
-            <include layout="@layout/order_recap_addresses"
-                app:model="@{viewModel.addressesViewModel}"
-                />
-
-            <View style="@style/separatorHorizontal" />
 
             <include layout="@layout/payment_cards"
                 android:id="@+id/payment_methods"
@@ -89,6 +84,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 />
+
+            <View style="@style/separatorHorizontal" />
+
+            <include layout="@layout/order_recap_addresses"
+                app:model="@{viewModel.addressesViewModel}"
+                />
+
+
             <include layout="@layout/alcohol_law_layout"
                 android:id="@+id/payment_alcohol_banner"
                 />

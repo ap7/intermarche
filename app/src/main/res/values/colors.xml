@@ -34,6 +34,8 @@
     <color name="text_warning">#FFE65100</color>
     <color name="ac_warrning_background">#FFFFFAE1</color>
     <color name="ac_warrning_border">#FFFFFAE1</color>
+    <color name="orange50_bg_warning">#FEF3EB</color>
+
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
     <color name="benefit_loyalty_card">#1F9849</color>

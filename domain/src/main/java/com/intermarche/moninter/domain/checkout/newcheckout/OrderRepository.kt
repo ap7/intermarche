@@ -6,6 +6,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutData
 import io.reactivex.Single
 
 interface OrderRepository {
-    fun placeOrder(customerInfo: CustomerInfo, checkoutData: CheckoutData, cartSnapshot: CartSnapshot): Single<OrderResponse>
+    fun placeOrder(customerInfo: CustomerInfo, checkoutData: CheckoutData, cartSnapshot: CartSnapshot, isFallback: Boolean = false): Single<OrderResponse>
 
 }

@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.RESULT_ERROR
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -82,25 +83,25 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                     }
                     url.isPaymentFailUrl() -> {
                         tagManager.sendPaymentCBFail(FAIL)
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
+                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
                         finish()
                     }
                     url.isPaymentFailSecurityUrl() -> {
                         logPayBoxException()
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
+                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
                         logPayBoxException()
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
+                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
                         logPayBoxException()
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
+                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
                     else -> {

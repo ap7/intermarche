@@ -236,15 +236,15 @@ class DeliveryMethodsMainViewModel(
                     title = getStringI18N(R.string.delivery_empty_state_title,
                         PriceFormatter.format(price = deliveryMethod.minAmount)),
                     imageRef = imageRef,
-                    descRef = R.string.delivery_empty_state_msg
+                    desc = R.string.delivery_empty_state_msg
                 )
             } else if (deliveryMethod.errorMaxVolumeExceeded != null) {
                 return EmptyStateModel(
-                    titleRef = R.string.information,
+                    title = R.string.information,
                     desc = getStringI18N(R.string.payment_max_volume_error_empty_state,
                         deliveryMethod.errorMaxVolumeExceeded.toString()),
                     imageRef = imageRef,
-                    primaryActionLabelRef = R.string.payment_max_volume_cta,
+                    primaryActionLabel = R.string.payment_max_volume_cta,
                     primaryAction = { actionNavigate.pushEvent(BackToCart) }
                     )
             }

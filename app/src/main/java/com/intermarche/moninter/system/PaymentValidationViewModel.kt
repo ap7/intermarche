@@ -1,89 +1,87 @@
-package com.intermarche.moninter.system
+package com.intermarche.moninter.ui.checkout.payment
 
+import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
-import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.checkout.PaylineTransactionRefusedException
-import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
-import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
-import com.intermarche.moninter.data.network.checkout.SessionExpiredException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.CART_PATH
+import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
 class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
 
     companion object {
-        const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refused"
-        const val ERROR_ACTION_DROP = "error-action-drop"
-        const val PAYLINE_DEEPLINK_ERROR_ACTION = "PAYLINE_DEEPLINK_ERROR_ACTION"
-        const val ERROR_TIMEOUT = "ERROR_TIMEOUT"
-        const val ERROR_INVALID_SNAPSHOT = "ERROR_INVALID_SNAPSHOT"
-        const val ERROR_MEAN_OF_PAYMENT = "ERROR_MEAN_OF_PAYMENT"
-        const val ERROR_SESSION_EXPIRED = "ERROR_SESSION_EXPIRED"
-        const val ORDER_SUCCESS = "ORDER_SUCCESS"
+        private const val PAYMENT_VALIDATION = "/paiement/validation"
+
     }
 
     val disposable = CompositeDisposable()
 
+    sealed class SingleEvent {
+        object FinishSuccess : SingleEvent()
+        data class FinishError(val throwable: Throwable) : SingleEvent()
+        data class BackToCart(@StringRes val reason: Int) : SingleEvent()
+        object BackToHomeTagTimeout: SingleEvent()
+    }
+
+    val singleEvent = LiveEvent<SingleEvent>()
 
     val resultObserver: MutableLiveData<String> = MutableLiveData()
 
     val isLoading = ObservableBoolean(false)
 
-    fun validatePayment(token: String) {
+    fun handleRedirectUrl(url: Uri) {
+        when {
+            url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true
+            && url.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null ->
+                url.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME)?.let {
+                    validatePayment(it)
+                }
+            url.encodedPath?.matches(CART_PATH.toRegex()) == true ->
+                singleEvent.pushEvent(BackToCart(R.string.payment_validation_error_drop))
+
+            else ->
+                singleEvent.pushEvent(FinishError(MissingTokenException()))
+        }
+    }
+
+    private fun validatePayment(token: String) {
         isLoading.set(true)
         disposable += getOrderValidationUseCase.validateOrder(token)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               resultObserver.postValue(ORDER_SUCCESS)
-                               isLoading.set(false)
-                           }, {
-                               when (it) {
+                    singleEvent.pushEvent(FinishSuccess)
+                    isLoading.set(false)
+                }, {
+                    when(it) {
+                        is UnavailableServiceException ->
+                            singleEvent.pushEvent(BackToHomeTagTimeout)
+                        is PaylineTransactionRefusedException ->
+                        singleEvent.pushEvent(BackToCart(R.string.error_validation_payment_refused))
 
-                                   is UnavailableServiceException -> {
-                                       resultObserver.postValue(ERROR_TIMEOUT)
-                                   }
-
-                                   is PaylineTransactionRefusedException -> {
-                                       resultObserver.postValue(ERROR_ACTION_PAYMENT_REFUSED)
-                                   }
-
-                                   is InvalidOrderSnapshotException, is RefusedPaymentException -> {
-                                       resultObserver.postValue(ERROR_INVALID_SNAPSHOT)
-                                   }
-
-                                   is OnlinePaymentNotSupportedException, is RefusedPaymentCardException -> {
-                                       resultObserver.postValue(ERROR_MEAN_OF_PAYMENT)
-                                   }
-
-                                   is SessionExpiredException -> {
-                                       resultObserver.postValue(ERROR_SESSION_EXPIRED)
-                                   }
-
-                                   else -> {
-                                       resultObserver.postValue(ERROR_ACTION_DROP)
-                                   }
-                               }
-                               isLoading.set(false)
-                           })
+                        else -> singleEvent.pushEvent(FinishError(it))
+                    }
+                    isLoading.set(false)
+                })
     }
 
     override fun onCleared() {
         disposable.clear()
         super.onCleared()
     }
-
-    fun getAccountId(): String? {
-        return getOrderValidationUseCase.getAccountId()
-    }
 }
+
+class MissingTokenException(): Exception()
 
 class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {

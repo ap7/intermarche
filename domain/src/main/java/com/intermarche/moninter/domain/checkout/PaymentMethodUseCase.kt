@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.Fee
@@ -34,6 +35,17 @@ class PaymentMethodUseCase(
                     ?: checkoutInfosRepository.checkoutData.deliveries.defaultPaymentTypes
                     ?: emptyList()
         }
+
+    val isPaymentFallbackAvailable get() =
+        checkoutInfosRepository.checkoutData.chosenAccessMode == Store.AccessMode.DRIVE
+        && paymentTypes.contains(Type.ONLINE)
+        && (paymentTypes.contains(Type.PICKUP) || paymentTypes.contains(Type.TERMINAL))
+
+    val paymentFallbackType get() = when {
+        paymentTypes.contains(Type.TERMINAL) -> Type.TERMINAL
+        paymentTypes.contains(Type.PICKUP) -> Type.PICKUP
+        else -> null
+    }
 
     fun getPaymentMethods(selectedPaymentType: Type?): List<DeliveryMethod.PaymentOption.Method> = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
             ?.filter { it.type == selectedPaymentType }?.map { it.method }?.distinct()

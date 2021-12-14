@@ -38,9 +38,9 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
     }
 
     //Paiement à la réception
-    fun placeOrderOffline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOffline> {
+    fun placeOrderOffline(serviceProvider: ServiceProvider? = null, isFallback: Boolean = false): Single<out OrderContractOffline> {
         return if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            orderOffline()
+            orderOffline(isFallback)
         } else {
             orderOfflineLegacy(serviceProvider)
         }.flatMap {
@@ -63,9 +63,9 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
         }
     }
 
-    private fun orderOffline(): Single<OrderData> {
+    private fun orderOffline(isFallback: Boolean): Single<OrderData> {
         return getElementToInfoRequest().flatMap {
-            orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first).flatMap { response ->
+            orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first, isFallback).flatMap { response ->
                 if (response.isValidOffline()) {
                     val orderRecap = OrderData(response.amount, response.billingAddress, response.id, response.orders, response.shippingAddress, response.smsInfos, response.valuations, response.paymentType)
                     checkoutInfosRepository.setOrderRecap(orderRecap)

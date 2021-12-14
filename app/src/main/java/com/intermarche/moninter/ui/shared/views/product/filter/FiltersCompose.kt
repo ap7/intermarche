@@ -84,8 +84,8 @@ fun FiltersView(
                         is FiltersViewModel.State.Error -> EmptyState(
                             EmptyStateModel(
                                 imageRef = R.drawable.img_warning_connect,
-                                titleRef = R.string.error_no_network_title,
-                                primaryActionLabelRef = R.string.retry,
+                                title = R.string.error_no_network_title,
+                                primaryActionLabel = R.string.retry,
                                 primaryAction = { actions(FiltersViewModel.Action.Retry) }
                             )
                         )

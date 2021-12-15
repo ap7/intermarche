@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.DialogInterface.OnDismissListener
 import android.graphics.Typeface
+import android.text.method.MovementMethod
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -44,6 +45,14 @@ class AlertDialogHelper(private val context: Context) {
 
     fun setMessage(text: CharSequence): AlertDialogHelper {
         builder.setView(inflateBody().apply { setText(text) })
+        return this
+    }
+
+    fun setMessage(text: CharSequence, movementMethod: MovementMethod): AlertDialogHelper {
+        builder.setView(inflateBody().apply {
+            setText(text)
+            this.movementMethod = movementMethod
+        })
         return this
     }
 

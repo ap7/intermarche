@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.profile
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
@@ -83,13 +84,22 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                                       { date, listener -> showDatePicker(listener, date) },
                                       ::submitForm)
         }
+        showProfileModificationAlert()
+    }
+
+    private fun showProfileModificationAlert() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_modification_alert_dialog_title)
+            setIcon(R.drawable.ic_modif_profile)
+            val message = getText(R.string.account_profile_modification_alert_dialog_message)
+            setMessage(message, LinkMovementMethod.getInstance())
+            setPositiveButton(R.string.validate) { _, _-> }
+        }
     }
 
     override fun onResume() {
         super.onResume()
         if (shouldShowSubmitButton) viewManager.showSubmitButton(animated = false)
-
-        tagManager.sendAccountProfileViewTag()
     }
 
     override fun onStop() {

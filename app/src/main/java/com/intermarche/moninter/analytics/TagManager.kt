@@ -225,8 +225,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendAccountInfoViewTag() = {}
 
-    fun sendAccountProfileViewTag() = {}
-
     fun sendAccountAddressesViewTag() = {}
     fun sendAccountCredentialsViewTag() = {}
     fun sendAccountOrdersViewTag() = {}

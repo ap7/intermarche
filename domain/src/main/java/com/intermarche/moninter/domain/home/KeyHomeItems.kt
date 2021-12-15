@@ -23,12 +23,12 @@ object HomeCustomisation {
     fun firstSate() {
         items.clear()
         items.add(LOYALTY)
-        if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
-            items.add(GAS_PRICES)
-        }
         items.add(PROSPECTUS)
         items.add(RAYONS)
         items.add(GALLERIES)
+        if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
+            items.add(GAS_PRICES)
+        }
         items.add(SHOPANIMATION)
     }
 }

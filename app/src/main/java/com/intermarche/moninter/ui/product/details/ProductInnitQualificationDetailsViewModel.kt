@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product.details
 import android.content.Context
 import android.graphics.Rect
 import android.view.View
-import androidx.annotation.StringRes
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableArrayList
@@ -18,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView.State
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -28,7 +28,10 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
 import kotlin.properties.Delegates
 
-abstract class ProductQualificationDetailsViewModel(internal val onExpendView: (Boolean) -> Unit, internal val onLabelClicked: (Int, Int) -> Unit) {
+abstract class ProductQualificationDetailsViewModel(
+    internal val onExpendView: (Boolean) -> Unit,
+    internal val onLabelClicked: (Int, Int) -> Unit
+) {
     abstract val sectionTextRes: Int
     abstract val sectionIconRes: Int
     val compositeDisposable = CompositeDisposable()
@@ -51,10 +54,16 @@ abstract class ProductQualificationDetailsViewModel(internal val onExpendView: (
 
     fun getItemDecoration(): List<ItemDecoration> {
         return listOf<ItemDecoration>(object : ItemDecoration() {
-            override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: State) {
+            override fun getItemOffsets(
+                outRect: Rect,
+                view: View,
+                parent: RecyclerView,
+                state: State
+            ) {
                 with(outRect) {
                     val position = parent.getChildAdapterPosition(view)
-                    val space = parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
+                    val space =
+                        parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
                     val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
                     left = if (position == 0) space else space / 2
                     right = if (position == lastPosition) space else space / 2
@@ -84,9 +93,15 @@ abstract class ProductQualificationDetailsViewModel(internal val onExpendView: (
 
     fun bindData() {
         data.forEachIndexed { index, labelTitle ->
-            qualityLabelViewModels.add(QualityLabelViewModel(key = labelTitle.key, imageUrl = labelTitle.picto, isSelectedByDefault = indexSelected == null, onSelected = { key ->
-                indexSelected = index
-            }))
+            qualityLabelViewModels.add(
+                QualityLabelViewModel(
+                    key = labelTitle.key,
+                    imageUrl = labelTitle.picto,
+                    isSelectedByDefault = indexSelected == null,
+                    onSelected = { key ->
+                        indexSelected = index
+                    })
+            )
             if (indexSelected == null) {
                 indexSelected = index
             }
@@ -101,16 +116,49 @@ abstract class ProductQualificationDetailsViewModel(internal val onExpendView: (
     }
 }
 
-class ProductNoAlimentaryLabelViewModel(val items: Array<QualityLabel>, onExpendView: (Boolean) -> Unit, onLabelClicked: (Int, Int) -> Unit) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+class ProductNoAlimentaryLabelViewModel(
+    val items: Array<QualityLabel>,
+    onExpendView: (Boolean) -> Unit,
+    onLabelClicked: (Int, Int) -> Unit
+) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
     override val sectionTextRes: Int = R.string.no_alimentary_section_title
     override val sectionIconRes: Int = R.drawable.ic_no_alimentary_label_section
     override val data: List<QualityLabel> = items.toList()
+
     init {
         bindData()
     }
 }
 
-class ProductInnitQualificationDetailsViewModel(keys: IntArray, scoreLevelsRepository: ScoreLevelsRepository, onExpendView: (Boolean) -> Unit, onLabelClicked: (Int, Int) -> Unit) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+class ProductLocalProducerLabelViewModel(
+    imageUrl: String,
+    onExpendView: (Boolean) -> Unit,
+    onLabelClicked: (Int, Int) -> Unit
+) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+    override val sectionTextRes: Int = R.string.product_qualification_details_header
+    override val sectionIconRes: Int = R.drawable.ic_labels
+    override val data: List<QualityLabel> = listOf(
+        QualityLabel(
+            1,
+            display = MonInterApplication.getStringI18N(R.string.local_producer_title),
+            picto = imageUrl,
+            order = 0,
+            description = MonInterApplication.getStringI18N(R.string.local_producer_description)
+        )
+    )
+
+    init {
+        bindData()
+    }
+}
+
+class ProductInnitQualificationDetailsViewModel(
+    keys: IntArray,
+    scoreLevelsRepository: ScoreLevelsRepository,
+    onExpendView: (Boolean) -> Unit,
+    onLabelClicked: (Int, Int) -> Unit,
+    localProductImageUrl: String?
+) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
     override val sectionTextRes: Int = R.string.product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
 
@@ -118,27 +166,45 @@ class ProductInnitQualificationDetailsViewModel(keys: IntArray, scoreLevelsRepos
 
     init {
         compositeDisposable += scoreLevelsRepository.getLabelsByKey(keys, ORDER)
-                .subscribeOn(Schedulers.io())
-                .map { list ->
-                    list.filterNot { label -> label.description.isNullOrBlank() }.map {
-                        it.copy(picto = "${BuildConfig.CDN_URL}${it.picto}.png")
-                    }
+            .subscribeOn(Schedulers.io())
+            .map { list ->
+                list.filterNot { label -> label.description.isNullOrBlank() }.map {
+                    it.copy(picto = "${BuildConfig.CDN_URL}${it.picto}.png")
                 }
-                .observeOn(AndroidSchedulers.mainThread())
-                .map {
-                    data.clear()
-                    data.addAll(it)
+            }
+            .observeOn(AndroidSchedulers.mainThread())
+            .map {
+                data.clear()
+                data.addAll(it)
+                if (localProductImageUrl != null) {
+                    data.add(
+                        QualityLabel(
+                            1,
+                            display = MonInterApplication.getStringI18N(R.string.local_producer_title),
+                            picto = localProductImageUrl,
+                            order = data.size - 1,
+                            description = MonInterApplication.getStringI18N(R.string.local_producer_description)
+                        )
+                    )
                 }
-                .subscribe({
-                               bindData()
-                           }, {
-                               visibile.set(false)
-                           })
+            }
+            .subscribe({
+                           bindData()
+                       }, {
+                           visibile.set(false)
+                       })
     }
 }
 
 
-class QualityLabelViewModel(val key: Int, val imageUrl: String, val onSelected: (Int) -> Unit, private val isSelectedByDefault: Boolean = false, override val layout: Int = R.layout.product_qualification_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class QualityLabelViewModel(
+    val key: Int,
+    val imageUrl: String,
+    val onSelected: (Int) -> Unit,
+    private val isSelectedByDefault: Boolean = false,
+    override val layout: Int = R.layout.product_qualification_item,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val selected: ObservableBoolean = ObservableBoolean(isSelectedByDefault)
     fun onClicked() {

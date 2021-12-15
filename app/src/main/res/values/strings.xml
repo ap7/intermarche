@@ -2452,6 +2452,8 @@
     <string name="energy_class_description"><b>L’étiquette-énergie</b> éclaire sur les performances énergétiques des produits électroménagers. L’efficacité énergétique va de <b>A</b> (pour les produits les moins gourmands en énergie) à <b>G</b> (pour les produits les plus énergivores).</string>
     <string name="repair_index_title">L’indice de réparabilité</string>
     <string name="repair_index_description">Il permet de savoir si un produit peut facilement être réparé ou non. L’indice de réparabilité prend la forme d’un barème qui va de 1 à 10. Plus la note du produit est élevée et plus il est facile de le réparer. À l’inverse, plus la note du produit est basse et plus il est difficile de le réparer.</string>
+    <string name="local_producer_title">Producteurs d\'Ici</string>
+    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br/><br/> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string>
     <string name="no_alimentary_section_title">Mieux choisir</string>
 
     <!--reset password-->

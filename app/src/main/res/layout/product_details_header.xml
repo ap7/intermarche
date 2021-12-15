@@ -94,8 +94,8 @@
 
         <LinearLayout
             android:id="@+id/container_scores"
-            visible="@{modelInnit.productScoreInnit!=null}"
-            android:layout_width="match_parent"
+			visible="@{modelInnit.productScoreInnit!=null||model.francoScoreVisibility||modelInnit.ecoScoreVisibility}"
+			android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/grey_header"
             android:gravity="center"

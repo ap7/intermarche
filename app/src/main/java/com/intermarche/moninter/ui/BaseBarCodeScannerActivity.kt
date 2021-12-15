@@ -8,6 +8,8 @@ import android.content.res.ColorStateList
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.SurfaceHolder
 import android.view.SurfaceView
@@ -19,6 +21,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
@@ -65,6 +68,7 @@ abstract class BaseBarCodeScannerActivity(private val layoutID: Int = R.layout.l
     @Inject lateinit var cameraSource: CameraSource
     private var isLampEnabled: Boolean = false
     protected val compositeDisposable = CompositeDisposable()
+    private val toneGenerator by lazy { ToneGenerator(AudioManager.STREAM_ALARM, 100) }
 
     abstract val actionDetector: () -> Unit
 
@@ -145,8 +149,7 @@ abstract class BaseBarCodeScannerActivity(private val layoutID: Int = R.layout.l
             when (audioManager.ringerMode) {
                 AudioManager.RINGER_MODE_NORMAL -> {
                     vibratePhone()
-                    val tone = ToneGenerator(AudioManager.STREAM_ALARM, 100)
-                    tone.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
+                    toneGenerator.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
                 }
                 AudioManager.RINGER_MODE_VIBRATE -> {
                     vibratePhone()
@@ -208,6 +211,7 @@ abstract class BaseBarCodeScannerActivity(private val layoutID: Int = R.layout.l
     override fun onDestroy() {
         compositeDisposable.clear()
         rationaleDialog?.dismiss()
+        toneGenerator.release()
         super.onDestroy()
     }
 

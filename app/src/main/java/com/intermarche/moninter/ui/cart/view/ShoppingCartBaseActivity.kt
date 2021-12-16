@@ -489,7 +489,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     private fun resolveNextStep(deliveries: Deliveries, recommendations: List<Product>) {
-        if (recommendations.isNotEmpty()) {
+        if (recommendations.isNotEmpty() && viewModel.getCartSummary(ITM).itemCount > 0) {
             shoppingCartView.stopLoading()
             supportFragmentManager.beginTransaction()
                     .replace(R.id.recommendation_container, RecommendationProductListFragment.newInstance(recommendations, CART), RECOMMENDATION_FRAGMENT_TAG)

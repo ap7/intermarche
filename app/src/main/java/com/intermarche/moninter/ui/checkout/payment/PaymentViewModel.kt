@@ -97,7 +97,7 @@ class PaymentViewModel(
         data class ShowErrorMessage(@StringRes val messageRes: Int): SingleEvent()
 
         object TagPlaceOrder: SingleEvent()
-        data class TagOrderSuccess(val itmOrderId: String, val totalPrice: Double, val orderData: OrderData?): SingleEvent()
+        data class TagOrderSuccess(val itmOrderId: String, val totalPrice: Double, val orderData: OrderData?, val itmOrderValue: Double, val orderType: String, val orderId: String) : SingleEvent()
         object TagOrderFailedTimeout: SingleEvent()
     }
 
@@ -578,9 +578,12 @@ class PaymentViewModel(
     private fun tagOrderSuccess() {
         if (FeatureFlippingConfig.isMkpV2Enabled()) {
             singleEvent.pushEvent(TagOrderSuccess(
-                itmOrderId = orderRecapUseCase.getItmOrderId() ?: "",
-                totalPrice = totalCommandUseCase.totalPayableValue,
-                orderData = orderRecapUseCase.orderRecap))
+                    itmOrderId = orderRecapUseCase.getItmOrderId() ?: "",
+                    totalPrice = totalCommandUseCase.totalPayableValue,
+                    orderData = orderRecapUseCase.orderRecap,
+                    orderType = orderRecapUseCase.getOrderType(),
+                    orderId = orderRecapUseCase.orderRecap?.id?:"",
+                    itmOrderValue = orderRecapUseCase.itmOrderTotalAmount))
         }
     }
 }

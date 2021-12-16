@@ -2075,6 +2075,8 @@
     <string name="milestone_finished_title">Bravo !</string>
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>
 
+	<string name="unavailable_similar_product_list_empty">Aucun produit similaire n’est disponible pour ce produit</string>
+
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>

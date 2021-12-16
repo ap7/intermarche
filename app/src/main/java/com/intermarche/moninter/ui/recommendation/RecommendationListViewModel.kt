@@ -89,14 +89,19 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
         if (recommendationScope == CART) {
             viewModels.add(CartRecommendationHelpViewModel())
         }
-        viewModels.addAll(productsList.map {
-            ProductItemViewModel(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
-                                 expandedViews = mutableSetOf(),
-                                 resources = androidResources,
-                                 listener = this,
-                                 isUserConnected = userSession.isSignedIn(),
-                                 isProductReplace = isReplaceScope)
-        })
+        if (productsList.isNotEmpty()) {
+            viewModels.addAll(productsList.map {
+                ProductItemViewModel(it.toCellModel(item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit }, locale = Locale.getDefault(), resources = androidResources),
+                                     expandedViews = mutableSetOf(),
+                                     resources = androidResources,
+                                     listener = this,
+                                     isUserConnected = userSession.isSignedIn(),
+                                     isProductReplace = isReplaceScope)
+            })
+        } else {
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.unavailable_similar_product_list_empty, imageRes = R.drawable.img_warning))
+        }
+
     }
 
     fun setRecommendationByProductId(productId: String, recommendationScope: RecommendationScope) {

@@ -8,6 +8,7 @@ import com.intermarche.moninter.databinding.ScanHistoryActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -20,7 +21,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class ScanHistoryActivity : BaseShoppingCartToolbarActivity(R.layout.scan_history_activity),
+class ScanHistoryActivity : NavigableShoppingCartToolbarActivity(R.layout.scan_history_activity, Type.FAVOURITES),
         QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {

@@ -48,7 +48,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         items = emptyList(),
         totalLoyaltyCardBenefit = if (valorization?.loyaltyStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
-        acceptsSubstitution = true,
+        acceptsSubstitution = carts?.firstOrNull { it.cartType == PDV }?.acceptsSubstitution ?: true,
         amount = amount,
         conflict = metaData?.toCheckoutConflicts(),
         animations = animations?.map { it.toDomain() },

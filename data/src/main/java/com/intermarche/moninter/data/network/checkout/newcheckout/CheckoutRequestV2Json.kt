@@ -57,7 +57,8 @@ data class CheckoutRequestV2Json(
             @SerializedName("amount") val amount: Double,
             @SerializedName("itemsNumber") val numberItems: Int,
             @SerializedName("seller") val seller: CartSellerJson,
-            @SerializedName("delivery") val delivery: RequestDeliveryJson? = null) {
+            @SerializedName("delivery") val delivery: RequestDeliveryJson? = null, // TODO 20211123 : deprecated ?
+            @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean? = null) {
 
         data class ItemJson(
                 @SerializedName("id") val itemId: String?,
@@ -161,33 +162,35 @@ fun CartSnapshot?.toJson(storeId: String, gson: Gson, customerInfo: CustomerInfo
         amount = this?.price,
         numberItems = this?.syncedItems?.count(),
         storeId = storeId,
-        carts = this?.syncedItems?.toCartsJson(gson, checkoutData),
+        carts = this?.syncedItems?.toCartsJson(gson, checkoutData, acceptSubstitution = acceptSubstitution),
         customerInfosJson = customerInfo?.toJson(),
         paymentType = checkoutData?.paymentType?.toJson()
 )
 
-private fun List<SnapshotItem>.toCartsJson(gson: Gson, checkoutData: CheckoutData? = null): List<CartJson> {
+private fun List<SnapshotItem>.toCartsJson(gson: Gson, checkoutData: CheckoutData? = null, acceptSubstitution: Boolean? = null): List<CartJson> {
     val listOfCarts = mutableListOf<CartJson>()
     val sellersList = this.mapNotNull { it.sellerId }.toSet()
     sellersList.map { sellerId ->
         val sellerItemsList = this.filter { it.sellerId == sellerId }.toList()
-        listOfCarts.add(CartJson(cartType = if (sellerId == ITM_SELLER_ID) PDV else MKP,
-                                 numberItems = sellerItemsList.count(),
-                                 amount = sellerItemsList.sumOf { it.price }.round(),
-                                 seller = CartSellerJson(sellerId, sellerItemsList.firstOrNull()?.sellerName
-                                         ?: ""),
-                                 products = sellerItemsList.map { it.toJson(gson) },
-                                 delivery = when {
-                                     checkoutData == null -> {
-                                         null
-                                     }
-                                     sellerId == ITM_SELLER_ID -> {
-                                         createItmDeliveryModel(checkoutData)
-                                     }
-                                     else -> {
-                                         createMkpDeliveryModel(sellerId, checkoutData)
-                                     }
-                                 }
+        listOfCarts.add(CartJson(
+            cartType = if (sellerId == ITM_SELLER_ID) PDV else MKP,
+            numberItems = sellerItemsList.count(),
+            amount = sellerItemsList.sumOf { it.price }.round(),
+            seller = CartSellerJson(sellerId, sellerItemsList.firstOrNull()?.sellerName
+                 ?: ""),
+            products = sellerItemsList.map { it.toJson(gson) },
+            delivery = when {
+                checkoutData == null -> {
+                    null
+                }
+                sellerId == ITM_SELLER_ID -> {
+                    createItmDeliveryModel(checkoutData)
+                }
+                else -> {
+                    createMkpDeliveryModel(sellerId, checkoutData)
+                }
+            },
+            acceptSubstitution = acceptSubstitution
         ))
     }
     return listOfCarts

@@ -744,8 +744,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
                     var snapshot: CartSnapshot? = null
                     if (lastStateOfUser == isUserConnected) {
-                        val acceptSubstitution: Boolean = daoEvents.firstOrNull { it.type == DaoCartEventType.CART_SUBSTITUTION }?.acceptsSubstitution
-                                ?: true
                         snapshot = dao.lastSnapshotDate?.let { date ->
                             dao.snapshotPrice?.let { price ->
                                 CartSnapshot(date, if (FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -755,7 +753,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     }
                                 } else snapshotDaoEvents.filter {
                                     !it.productId.contains("-")
-                                }.map { it.toItem(null) }, acceptSubstitution = acceptSubstitution, price, dao.detailsPanier)
+                                }.map { it.toItem(null) }, acceptSubstitution = dao.substitutable, price, dao.detailsPanier)
                             }
                         }
                     }

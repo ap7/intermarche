@@ -469,7 +469,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(
                 this.applicationContext,
                 Calendar.getInstance()
         )
+
         bindings.txtUserName.wording = welcomeMsg
+
     }
 
 

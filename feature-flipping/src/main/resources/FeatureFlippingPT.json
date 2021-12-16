@@ -1,0 +1,352 @@
+{
+  "features": [
+    {
+      "id": "app_rating_popup",
+      "name": "notation de l'app PT",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "app_version_status_check",
+      "name": "Statut par version",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "bag_management",
+      "name": "Consigne Sac",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "bag_management_pilot",
+      "name": "Consigne Sac pdv pilot",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "bilan_conso_details_sections",
+      "name": "Bilan Conso - Détails conso Sections",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "bon_plan",
+      "name": "Avantage Bon Plan",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "chatbot",
+      "name": "Chatbot",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_account",
+      "name": "Conso Mieux v2",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_products_details",
+      "name": "Consommation détaillée",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "consomieux_saved_money",
+      "name": "Euros économisés",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_spendable_money",
+      "name": "Euros à dépenser",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "consomieux_temporality",
+      "name": "Mes économies historique",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "criteo_flagship",
+      "name": "Criteo Flagship",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "datadome",
+      "name": "Datadome",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "datadome_user_agent",
+      "name": "Datadome user agent",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "delivery_time",
+      "name": "MKP total delivery time",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "didomi",
+      "name": "Didomi",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "display_wording_id",
+      "name": "Afficher les IDs des wordings",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "fiche_carburant",
+      "name": "Fiche carburant",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "filter_ui_v2",
+      "name": "filtres v2",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "full_investi",
+      "name": "Full Investi",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "historique_de_scan",
+      "name": "Historique de scan",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "intercalaire_consomieux",
+      "name": "Intercalaire ConsoMieux",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "jackpot_animation",
+      "name": "Animations Jackpot",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "lad",
+      "name": "lad",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "Luckycart_banner",
+      "name": "lucky cart banner",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "mise_a_jour_des_donnees_consomieux",
+      "name": "Mise à jour des données ConsoMieux",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "MKP_V2",
+      "name": "MarketPlace V2",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "ML_alcool",
+      "name": "ML Alcool",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "ocr",
+      "name": "Intégration OCR",
+      "description": "Ajout de mémos à partir d'une liste de course papier scanner",
+      "isEnabled": false
+    },
+    {
+      "id": "optim_fid",
+      "name": "optim_fid",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "PEL_Wallet",
+      "name": "PEL moyen de payment",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "poc_emerch",
+      "name": "POC E-merch",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "popup_pdv_sans_tickets",
+      "name": "Popup pdv sans tickets",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "prospectus_itm",
+      "name": "prospectus lot2",
+      "description": "Utilise l'API services ITM pour récupérer les infos prospectus",
+      "isEnabled": true
+    },
+    {
+      "id": "queueit",
+      "name": "Queue It",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "recap_section_packages",
+      "name": "section de récap avec colis",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "reCaptcha",
+      "name": "captcha création de compte",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "repasser_commande",
+      "name": "Repasser commande",
+      "description": "gestion de l'affichage du repasser commande sur la home",
+      "isEnabled": true
+    },
+    {
+      "id": "savings_last_year",
+      "name": "Economies Année - 1",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "scan_extended",
+      "name": "scan étendu",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "scan_extended_unavailable_cta",
+      "name": "scan étendu CTA",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "scan_extended_v_2",
+      "name": "scan étendu v2",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "show_recap_packages",
+      "name": "récap-colis visible",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "similar_products_button_label",
+      "name": "Label btn produits similaires",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "T2S_flux_indispo",
+      "name": "T2S_flux_indispo",
+      "description": "si false on a le leagcy si true on a le T2S",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_cacom_is_enabled",
+      "name": "Cacom (Prospectus)",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_cacom_pilot_is_enabled",
+      "name": "Cacom (Prospectus pdv pilot)",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_substitution_v2",
+      "name": "Substitution v2",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "too_good_to_go",
+      "name": "Too good to go",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "too_good_to_go_remote",
+      "name": "Too good to go avec remote",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "universes_images",
+      "name": "Images des rayon",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "usabilla_id",
+      "name": "Usabilla - Feedback",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "Weborama",
+      "name": "dmp",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "criteo",
+      "name": "Criteo",
+      "description": "Arrêt CRITEO au 31/12/21 23:59:59",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_mkp_cancel",
+      "name": "Cancel MkpOrder",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "courses_minute",
+      "name": "Courses minute",
+      "description": "Nouvelle page Courses Minute depuis la home",
+      "isEnabled": false
+    }
+  ]
+}

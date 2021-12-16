@@ -14,23 +14,23 @@ ext.versionClassifier = ""
 
 
 /* API KEYS */
-def batch_dev_api_key = "5DD2C2471B6F675D2395EAAD38C4AB"
-def batch_live_api_key = "5D678497DF84D1C462285830939A8A"
-def google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
-def lucky_cart_dev_site_key = "hVLP2b2E"
-def lucky_cart_live_site_key = "hpiU7HUV"
-def didomi_api_key = "e2cf31bf-f047-457e-a30d-eb9c482e5e46"
-def safetynet_api_key="6LdoCiocAAAAAFepInuLDneLmZprYjvy3dz-09c0"
-def data_dome_dev_api_key = "5C5E695AF217BF61A9E2A7627D2BC3"
-def data_dome_prod_api_key = "0571CF21385A163DDC74F0BEFBBAA0"
-def usabilla_dev_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
-def usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
+ext.batch_dev_api_key = "5DD2C2471B6F675D2395EAAD38C4AB"
+ext.batch_live_api_key = "5D678497DF84D1C462285830939A8A"
+ext.google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
+ext.lucky_cart_dev_site_key = "hVLP2b2E"
+ext.lucky_cart_live_site_key = "hpiU7HUV"
+ext.didomi_api_key = "e2cf31bf-f047-457e-a30d-eb9c482e5e46"
+ext.safetynet_api_key="6LdoCiocAAAAAFepInuLDneLmZprYjvy3dz-09c0"
+ext.data_dome_dev_api_key = "5C5E695AF217BF61A9E2A7627D2BC3"
+ext.data_dome_prod_api_key = "0571CF21385A163DDC74F0BEFBBAA0"
+ext.usabilla_dev_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
+ext.usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
 
-def app_scheme = "monintermarche"
-def app_host = "intermarche.com"
+ext.app_scheme = "monintermarche"
+ext.app_host = "intermarche.com"
 
 def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
@@ -98,56 +98,13 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
-        buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
-        buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
-        buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
-        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
-        buildConfigField "String", "APP_HOST", "\"${app_host}\""
-
-        buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
-        buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
-        buildConfigField "String", "PAYMENT_FAIL_SECURITY_PATH", "\"/paiement/actionmobile/kosecurite\""
-        buildConfigField "String", "PAYMENT_CANCEL_PATH", "\"/paiement/actionmobile/Annuler\""
-        buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
-        buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
-
-        buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
-
-        buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
-        buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
-
-        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
-
-        buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
-
-        buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
-
-        buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
-
-        buildConfigField "String", "Didomi_KEY", "\"${didomi_api_key}\""
-        buildConfigField "String", "SAFETYNET_KEY", "\"${safetynet_api_key}\""
-
-
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                 appScheme            : "${app_scheme}",
                                 hostName             : "${app_host}"]
 
-        buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
-
-        buildConfigField "String", "QUEUE_CUSTOMER_ID", "\"intermarche\""
-
-        buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
-
-        buildConfigField "String", "TOO_GOOD_TO_GO_BASE_URL", "\"https://share.toogoodtogo.com/store/\""
-
-        buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
-
-        buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_dev_app_id}\""
-
         ext.betaDistributionGroupAliases = "RED"
 
         multiDexEnabled true
-
     }
 
     signingConfigs {
@@ -158,11 +115,17 @@ android {
             keyPassword "debug123"
             ext.versionClassifier = "latest"
         }
-        release {
+        frRelease {
             storeFile file(String.valueOf(System.getenv("RED_KEYSTORE_PATH")))
             storePassword System.getenv("RED_KEYSTORE_PASSWORD")
             keyAlias System.getenv("RED_KEY_ALIAS")
             keyPassword System.getenv("RED_KEY_PASSWORD")
+        }
+        ptRelease {
+            storeFile file(String.valueOf(System.getenv("RED_KEYSTORE_PATH")))
+            storePassword System.getenv("RED_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("RED_PT_KEY_ALIAS")
+            keyPassword System.getenv("RED_PT_KEY_PASSWORD")
         }
     }
 
@@ -173,31 +136,7 @@ android {
             minifyEnabled false
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
-
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
-            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
-            buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_dev_api_key}\""
-            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
-            buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
-
-            buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-            buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-            buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
-
-            buildConfigField "Integer", "AT_SITE_ID", "591721"
-            buildConfigField "String", "AT_LOG", "\"logc187\""
-            buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
-            buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
-
-            buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
-
-            buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
-
-            buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
-
-            buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_dev_app_id}\""
         }
 
         auto {
@@ -207,7 +146,6 @@ android {
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
                 groups = "team-mobile"
             }
         }
@@ -221,7 +159,6 @@ android {
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-recette-1e07ad44cfba.json"
                 groups = "team-mobile, homologateurs-tnr"
             }
         }
@@ -232,51 +169,36 @@ android {
             versionNameSuffix = checkVersionNumber("CT", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-recette-1e07ad44cfba.json"
                 groups = "team-mobile, tests-de-charge"
             }
         }
 
         release {
-            signingConfig signingConfigs.debug
-
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
-            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
-            buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
-
-            buildConfigField "Integer", "AT_SITE_ID", "599091"
-            buildConfigField "String", "AT_LOG", "\"logc410\""
-            buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
-            buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_prod_api_key}\""
-            buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
-            buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
-
-            buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
-
-            buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
-
-            buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
-
-            buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_live_app_id}\""
-
-            firebaseAppDistribution {
-                releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-production-b34b724821e8.json"
-                groups = "team-mobile"
-            }
 
             ndk {
                 abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
             }
+        }
+    }
+
+    flavorDimensions "country"
+    productFlavors {
+        fr {
+            dimension "country"
+            signingConfig signingConfigs.frRelease
+        }
+
+        pt {
+            dimension "country"
+            applicationId "pt.stime.mcommerce"
+            signingConfig signingConfigs.ptRelease
         }
     }
 
@@ -318,7 +240,26 @@ android {
     }
 }
 
+android.applicationVariants.all { variant ->
+    if (variant.flavorName == "fr") {
+        setupDefaultFRBuildConfig(variant)
+        if (variant.buildType.name == "release") {
+            setupReleaseFRBuildConfig(variant)
+        } else {
+            setupDebugFRBuildConfig(variant)
+        }
+    } else if (variant.flavorName == "pt") {
+        setupDefaultPTBuildConfig(variant)
+        if (variant.buildType.name == "release") {
+            setupReleasePTBuildConfig(variant)
+        } else {
+            setupDebugPTBuildConfig(variant)
+        }
+    }
+}
+
 dependencies {
+    // In-house modules
     implementation(project(':domain'))
     implementation(project(':data'))
     implementation(project(':commons'))
@@ -326,22 +267,28 @@ dependencies {
     implementation project(':i-annotation')
     implementation(project(':flutter'))
     implementation(project(':tools:debugger'))
-    implementation "com.google.firebase:firebase-iid:$firebase_iid_version"
+
+    // Partners
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    ctImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
-
+    implementation "com.contentsquare.android:library:$contentsquare_version"
+    implementation "com.usabilla.sdk:ubform:$usabilla_version"
+    implementation "io.didomi.sdk:android:$didomi_version"
     implementation files('libs/criteo-storetailsdk-2.1.0-release.aar')
     implementation files('libs/datadome-sdk-release.aar')
-    implementation files('libs/mpandroidchart-3.1.0.aar')
     implementation(name: 'critizr', ext: 'aar')
 
     kapt "androidx.lifecycle:lifecycle-common-java8:$androidx_lifecycle_version"
     kapt "com.github.bumptech.glide:compiler:$glide_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
 
+    implementation files('libs/mpandroidchart-3.1.0.aar')
+    implementation "com.google.firebase:firebase-iid:$firebase_iid_version"
+    implementation "com.google.mlkit:vision-common:$mlkit_version"
     //implementation "com.google.android.gms:play-services-ads:$play_services_ads_version"
     implementation "androidx.appcompat:appcompat:$androidx_appcompat_version"
     implementation "androidx.cardview:cardview:$androidx_version"
@@ -357,7 +304,6 @@ dependencies {
     implementation "androidx.room:room-rxjava2:$androidx_room_version"
     implementation "com.airbnb.android:lottie:$lottie_version"
     // Unused ?implementation "com.android.installreferrer:installreferrer:$installreferer_version"
-    implementation "com.contentsquare.android:library:$contentsquare_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
     implementation "com.facebook.fresco:fresco:$fresco_version"
     // Only used in old prospectus UI (pre-flutter)
@@ -386,8 +332,6 @@ dependencies {
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.tbuonomo.andrui:viewpagerdotsindicator:$viewpagerdotsindicator_version"
-    implementation "com.usabilla.sdk:ubform:$usabilla_version"
-    implementation "io.didomi.sdk:android:$didomi_version"
     implementation "io.github.inflationx:viewpump:$viewpump_version"
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
@@ -440,6 +384,199 @@ dependencies {
         exclude group: 'org.jetbrains.kotlin' // Only if you already use Kotlin in your project
     }
 
+}
+
+private setupDefaultFRBuildConfig(variant) {
+    variant.buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
+    variant.buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
+    variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
+    variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
+    variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
+
+    variant.buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
+    variant.buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
+    variant.buildConfigField "String", "PAYMENT_FAIL_SECURITY_PATH", "\"/paiement/actionmobile/kosecurite\""
+    variant.buildConfigField "String", "PAYMENT_CANCEL_PATH", "\"/paiement/actionmobile/Annuler\""
+    variant.buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
+    variant.buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
+
+    variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
+
+    variant.buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
+    variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
+
+    variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
+
+    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
+
+    variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
+
+    variant.buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+
+    variant.buildConfigField "String", "Didomi_KEY", "\"${ext.didomi_api_key}\""
+    variant.buildConfigField "String", "SAFETYNET_KEY", "\"${ext.safetynet_api_key}\""
+
+    variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
+
+    variant.buildConfigField "String", "QUEUE_CUSTOMER_ID", "\"intermarche\""
+
+    variant.buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
+
+    variant.buildConfigField "String", "TOO_GOOD_TO_GO_BASE_URL", "\"https://share.toogoodtogo.com/store/\""
+
+    variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+}
+
+private setupDefaultPTBuildConfig(variant) {
+    variant.buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
+    variant.buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
+    variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
+    variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
+    variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
+
+    variant.buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
+    variant.buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
+    variant.buildConfigField "String", "PAYMENT_FAIL_SECURITY_PATH", "\"/paiement/actionmobile/kosecurite\""
+    variant.buildConfigField "String", "PAYMENT_CANCEL_PATH", "\"/paiement/actionmobile/Annuler\""
+    variant.buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
+    variant.buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
+
+    variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
+
+    variant.buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
+    variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
+
+    variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
+
+    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
+
+    variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
+
+    variant.buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+
+    variant.buildConfigField "String", "Didomi_KEY", "\"${ext.didomi_api_key}\""
+    variant.buildConfigField "String", "SAFETYNET_KEY", "\"${ext.safetynet_api_key}\""
+
+    variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
+
+    variant.buildConfigField "String", "QUEUE_CUSTOMER_ID", "\"intermarche\""
+
+    variant.buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
+
+    variant.buildConfigField "String", "TOO_GOOD_TO_GO_BASE_URL", "\"https://share.toogoodtogo.com/store/\""
+
+    variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+}
+
+private setupDebugFRBuildConfig(variant) {
+    if (variant.buildType.name == "ct") {
+        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
+    } else {
+        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
+    }
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
+    variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
+    variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
+    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
+
+    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
+    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
+    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
+
+    variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
+    variant.buildConfigField "String", "AT_LOG", "\"logc187\""
+    variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
+    variant.buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
+
+    variant.buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${ext.google_places_api_key}\""
+
+    variant.buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${ext.lucky_cart_dev_site_key}\""
+
+    variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+}
+
+private setupDebugPTBuildConfig(variant) {
+    if (variant.buildType.name == "ct") {
+        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
+    } else {
+        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
+    }
+
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
+    variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
+    variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
+    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
+
+    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
+    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
+    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
+
+    variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
+    variant.buildConfigField "String", "AT_LOG", "\"logc187\""
+    variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
+    variant.buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
+
+    variant.buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${ext.google_places_api_key}\""
+
+    variant.buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${ext.lucky_cart_dev_site_key}\""
+
+    variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+}
+
+private setupReleaseFRBuildConfig(variant) {
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
+
+    variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
+
+    variant.buildConfigField "Integer", "AT_SITE_ID", "599091"
+    variant.buildConfigField "String", "AT_LOG", "\"logc410\""
+    variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_live_api_key}\""
+    variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_prod_api_key}\""
+    variant.buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+    variant.buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
+
+    variant.buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${ext.google_places_api_key}\""
+
+    variant.buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${ext.lucky_cart_live_site_key}\""
+
+    variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
+}
+
+private setupReleasePTBuildConfig(variant) {
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtRelease\""
+
+    variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+    variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
+
+    variant.buildConfigField "Integer", "AT_SITE_ID", "599091"
+    variant.buildConfigField "String", "AT_LOG", "\"logc410\""
+    variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_live_api_key}\""
+    variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_prod_api_key}\""
+    variant.buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+    variant.buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
+
+    variant.buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${ext.google_places_api_key}\""
+
+    variant.buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${ext.lucky_cart_live_site_key}\""
+
+    variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
+
+    variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
 }
 
 private String generateVersion() {

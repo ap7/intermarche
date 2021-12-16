@@ -1,10 +1,15 @@
 enum JobTypes {
-    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT, DEBUG_SETUP, DEBUG_BUILD; JobTypes() {}
+    DEBUG_SETUP, // debug jenkins setup. only the setup step will be executed
+    DEBUG_BUILD, // debug build step, no unit tests, no app distrib
+    TESTLAB_FR_AUTO, TESTLAB_FR_RC, // testlab
+    FR_AUTO, FR_RC, FR_CT, // france
+    PT_AUTO, PT_RC, PT_CT; // portugal
+    JobTypes() {}
 }
 
 String UPLOAD_COMMAND = ""
 String APK_PATH = ""
-JobTypes JOB_TYPE = JobTypes.AUTO
+JobTypes JOB_TYPE = JobTypes.FR_AUTO
 
 pipeline {
     agent {
@@ -17,7 +22,7 @@ pipeline {
     }
     parameters {
         choice(name: 'type', choices: ['Auto', 'RC', 'Test Lab RC', 'CT'], description: 'Type of build')
-        string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
+        choice(name: 'country', choices: ['France', 'Portugal'], description: 'Country')
     }
     options {
         disableConcurrentBuilds()
@@ -49,14 +54,16 @@ pipeline {
         stage('Unit Tests, Lint') {
             when {
                 anyOf {
-                    expression { JOB_TYPE == JobTypes.AUTO }
-                    expression { JOB_TYPE == JobTypes.RC }
-                    expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
-                    expression { JOB_TYPE == JobTypes.TESTLAB_RC }
+                    expression { JOB_TYPE == JobTypes.FR_AUTO }
+                    expression { JOB_TYPE == JobTypes.FR_RC }
+                    expression { JOB_TYPE == JobTypes.PT_AUTO }
+                    expression { JOB_TYPE == JobTypes.PT_RC }
+                    expression { JOB_TYPE == JobTypes.TESTLAB_FR_AUTO }
+                    expression { JOB_TYPE == JobTypes.TESTLAB_FR_RC }
                 }
             }
             steps {
-                sh './gradlew clean testDebugUnitTest --stacktrace --info'
+                sh './gradlew clean testFrDebugUnitTest --stacktrace --info'
             }
         }
         stage('Build') {
@@ -74,9 +81,12 @@ pipeline {
         stage('App Distribution Upload') {
             when {
                 anyOf {
-                    expression { JOB_TYPE == JobTypes.AUTO }
-                    expression { JOB_TYPE == JobTypes.RC }
-                    expression { JOB_TYPE == JobTypes.CT }
+                    expression { JOB_TYPE == JobTypes.FR_AUTO }
+                    expression { JOB_TYPE == JobTypes.FR_RC }
+                    expression { JOB_TYPE == JobTypes.FR_CT }
+                    expression { JOB_TYPE == JobTypes.PT_AUTO }
+                    expression { JOB_TYPE == JobTypes.PT_RC }
+                    expression { JOB_TYPE == JobTypes.PT_CT }
                 }
             }
             steps {
@@ -86,8 +96,10 @@ pipeline {
         stage('Jira update') {
             when {
                 anyOf {
-                    expression { JOB_TYPE == JobTypes.AUTO }
-                    expression { JOB_TYPE == JobTypes.RC }
+                    expression { JOB_TYPE == JobTypes.FR_AUTO }
+                    expression { JOB_TYPE == JobTypes.FR_RC }
+                    expression { JOB_TYPE == JobTypes.PT_AUTO }
+                    expression { JOB_TYPE == JobTypes.PT_RC }
                 }
             }
             steps {
@@ -110,7 +122,7 @@ pipeline {
         }
         stage('Update confluence page') {
             when {
-                expression { JOB_TYPE == JobTypes.RC }
+                expression { JOB_TYPE == JobTypes.FR_RC }
             }
             steps {
                 script {
@@ -123,8 +135,8 @@ pipeline {
         stage('Test Lab') {
             when {
                 anyOf {
-                    expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
-                    expression { JOB_TYPE == JobTypes.TESTLAB_RC }
+                    expression { JOB_TYPE == JobTypes.TESTLAB_FR_AUTO }
+                    expression { JOB_TYPE == JobTypes.TESTLAB_FR_RC }
                 }
             }
             steps {
@@ -196,7 +208,7 @@ def setupGit() {
 def getJobType() {
     String causeDescriptionBranchEvent = "Push event to branch"
     String causeDescriptionCron = "Started by timer"
-    def jobType = JobTypes.AUTO
+    def jobType = JobTypes.FR_AUTO
 
     def causes = currentBuild.getBuildCauses()
     causes.each {
@@ -218,28 +230,34 @@ def getJobType() {
         println("okForCTBuild = $okForCTBuild")
 
         if (env.BRANCH_NAME == "develop") {
-            jobType = JobTypes.TESTLAB_AUTO
+            jobType = JobTypes.TESTLAB_FR_AUTO
         } else if (env.BRANCH_NAME == latestReleaseBranch && okForCTBuild) {
-            jobType = JobTypes.CT
+            jobType = JobTypes.FR_CT
         } else {
             currentBuild.result = 'ABORTED'
             error("CRON was triggered on a branch that is not develop or the latest release with new commits")
         }
     } else if (causeDescription.contains(causeDescriptionBranchEvent)) {
         if (env.BRANCH_NAME == "develop") {
-            jobType = JobTypes.AUTO
+            jobType = JobTypes.FR_AUTO
         } else if (env.BRANCH_NAME.contains("debug_setup")) {
             jobType = JobTypes.DEBUG_SETUP
         } else if (env.BRANCH_NAME.contains("debug_build")) {
             jobType = JobTypes.DEBUG_BUILD
         } else if (env.BRANCH_NAME.contains("release")) {
-            jobType = JobTypes.RC
+            jobType = JobTypes.FR_RC
         }
     } else if (userId != null) {
-        if (params.type == "Auto") jobType = JobTypes.AUTO
-        if (params.type == "RC") jobType = JobTypes.RC
-        if (params.type == "Test Lab RC") jobType = JobTypes.TESTLAB_RC
-        if (params.type == "CT") jobType = JobTypes.CT
+        if (params.country == "France") {
+            if (params.type == "Auto") jobType = JobTypes.FR_AUTO
+            if (params.type == "RC") jobType = JobTypes.FR_RC
+            if (params.type == "Test Lab RC") jobType = JobTypes.TESTLAB_FR_RC
+            if (params.type == "CT") jobType = JobTypes.FR_CT
+        } else if (params.country == "Portugal") {
+            if (params.type == "Auto") jobType = JobTypes.PT_AUTO
+            if (params.type == "RC") jobType = JobTypes.PT_RC
+            if (params.type == "CT") jobType = JobTypes.PT_CT
+        }
     }
 
     println("jobType = ${jobType}")
@@ -292,22 +310,32 @@ def getLatestReleaseBranch() {
 
 def createBuildStage(stageName, buildNumber) {
     stage(stageName) {
-        // default values -> Auto, TestLab Auto
-        def buildCommand = "assembleAuto"
-        def uploadCommand = "appDistributionUploadAuto"
-        def apkPath = "app/build/outputs/apk/auto/app-auto.apk"
+        // default values -> France, Auto, TestLab Auto
+        def buildCommand = "assembleFrAuto"
+        def uploadCommand = "appDistributionUploadFrAuto -PappDistribution-serviceCredentialsFile=app/dev-fr.json"
+        def apkPath = "app/build/outputs/apk/fr/auto/app-fr-auto.apk"
         def additionalParams = "-Ditm.dynatrace.enabled=false"
 
-        if (stageName.contains("RC")) {
-            buildCommand = "compileReleaseSources assembleRc"
-            uploadCommand = "appDistributionUploadRc"
-            apkPath = "app/build/outputs/apk/rc/app-rc.apk"
-            additionalParams = "-Ditm.dynatrace.enabled=false"
-        } else if (stageName == "CT") {
-            buildCommand = "assembleCt"
-            uploadCommand = "appDistributionUploadCt"
-            apkPath = "app/build/outputs/apk/ct/app-ct.apk"
-            additionalParams = "-Ditm.dynatrace.enabled=false"
+        if (stageName.contains("FR_RC")) {
+            buildCommand = "compileReleaseSources assembleFrRc"
+            uploadCommand = "appDistributionUploadFrRc -PappDistribution-serviceCredentialsFile=app/recette-fr.json"
+            apkPath = "app/build/outputs/apk/fr/rc/app-fr-rc.apk"
+        } else if (stageName == "FR_CT") {
+            buildCommand = "assembleFrCt"
+            uploadCommand = "appDistributionUploadFrCt -PappDistribution-serviceCredentialsFile=app/recette-fr.json"
+            apkPath = "app/build/outputs/apk/fr/ct/app-fr-ct.apk"
+        } else if (stageName == "PT_AUTO") {
+            buildCommand = "assemblePtAuto"
+            uploadCommand = "appDistributionUploadPtAuto -PappDistribution-serviceCredentialsFile=app/dev-pt.json"
+            apkPath = "app/build/outputs/apk/pt/auto/app-pt-auto.apk"
+        } else if (stageName == "PT_RC") {
+            buildCommand = "assemblePtRc"
+            uploadCommand = "appDistributionUploadPtRc -PappDistribution-serviceCredentialsFile=app/recette-pt.json"
+            apkPath = "app/build/outputs/apk/pt/rc/app-pt-rc.apk"
+        } else if (stageName == "PT_CT") {
+            buildCommand = "assemblePtCt"
+            uploadCommand = "appDistributionUploadPtCt -PappDistribution-serviceCredentialsFile=app/recette-pt.json"
+            apkPath = "app/build/outputs/apk/pt/ct/app-pt-ct.apk"
         }
 
         sh "./gradlew $buildCommand -P build_number=$buildNumber $additionalParams --info --stacktrace"

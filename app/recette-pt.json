@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "intermarche-pt-recette",
+  "private_key_id": "54a79371e809681c4706f45d151d995322a78a12",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC1GbwWNNh+xvHG\nu51zV6kh593tZdQG1m1X+nYfgRBM3ZR68+5hleVmVFsGjvWw+bg/pbUqIx9Wx63L\n3Ihcuedvi+Y5NkALns9Punxv4BCNmw+LEPi2BLjzdshMecU8FXWoHFmUmiWsWn4k\n1g6Tw6H9U/51VFkqryCksRNpIo1D322wakUaQUcrSR0YMesNVX0ttte/++Ka/KbE\neZvnEZlVH3hIbsWYfygSg3CKNr+5EfVU0hfuS80dQ0Q+5nNYZrrb2SMcGCUn8kpF\nf7nSW9qcXHhL3hV5EW8+WSlX9VJXMUPeorZ+Jdj94zVptjfBtkvOmh+WDFfMPOuZ\nPqOlWcJxAgMBAAECggEAFbrriG+ZXabx+mJnO2CUnQqlJLfv980RbDnTpCaYpdx9\nlT5BR4jUsJFlJbWQMgbYzpxLz21M9Jz7k+dXnma5KDeNbaZ+i1ZoMj0icsscOV2W\ngR2Ndku9RItnb9O5sKKzjjMupYfUhuiJ09IyiBT0kkDamsn+9AH1BQXxWg9pC3Bm\nw8uOudJwcdIuCVwN4RPKj8jigwgyzmbqvj9QFty0u5c6Ld2ozBScCjRirJkIkAo/\nx6JzEn9ouzTyPZdQV7sY+mEzUdtYLbZ4I7/I2dagHiJGNVURuRw07F0eiGrdzrAJ\nM5vptnOyPRjLGRN66HunmybP1hn/3tsDo+qBjy0RpQKBgQD6sBUVJ5w6qzMrr+16\nKhxwPXvtakui7sQeipdRnX/m9fEAkLdVOa92qpERNEMYL0usZrHJFEgzxZUHLsV8\nmyvJzCnIuifHrse0D5S7RMhisYgLEeET8AW0x57WJWkzM/pSJu7b4Eb+tI3S1+w5\nHHJZHyb2kpBBe3x4WXZmdvydDQKBgQC48CizcoFLnWvd8D6KdG89s9XS/N1ucSr+\nLolyQBo6HTo+Wor478NTlxaJRDPtj3YgHFaBIjhtaiZEunXBB/HTYWg3ETkVHG4i\nRvJGb/fy+x5hFIqqM8N7GCGhucgi9gBpNkt/lSQIZf8mbe2DGkfDGNj3a3PiZVR1\nh70wA9oJ9QKBgH985uvgPgp0IEzaZmoXWmkWS5z8zsRoquJhVv0RnQcnEk5YSnQU\nJxCxQ589NdXpz5E4lLePEf0KQXTqq1JoU4eHxcQoL6zUTQlcVyY5n7LZWDdQ+2c5\nTJ2YW0XKtspsZ6Q52oWFdHV5+xo75w1QUzLRre39sVEr7KwDyzvmzSdNAoGAFP6u\noDCPnRXx+PAdKXquZkLUM2+hc7hFOTXvRJkiYRaQViPRQxF1CzhLxqmHe6CduGd/\nKonH/iPe1E6Wr6NHQMf+HMJHyK3BkwKa3oQ3kc4QVNUQKOJXftHuf32nytBCm68e\nQw2bWZi6rpIsNIX3P57CgtQgA8OdIvqV762AQ0ECgYBzufXseeJ7F/Jve41XbwxN\nJgYdZ5JUxJGQBj447jz22HfXF+iTcuUV/sXHIEpPtlkGdKfe2RC7FbVyDpgnyNcy\nJy3ePYVuFL4LACeuOMYhW3rEKpITg0Bk0Tx77foUQQXtgsjGTUc8nNnVcD+kPao0\nb25NXEX/4xCSM6nAFZ4HvA==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-app-distribution@intermarche-pt-recette.iam.gserviceaccount.com",
+  "client_id": "110260446108107505025",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-app-distribution%40intermarche-pt-recette.iam.gserviceaccount.com"
+}

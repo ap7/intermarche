@@ -28,6 +28,17 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    flavorDimensions "country"
+    productFlavors {
+        fr {
+            dimension "country"
+        }
+
+        pt {
+            dimension "country"
+        }
+    }
 }
 
 dependencies {

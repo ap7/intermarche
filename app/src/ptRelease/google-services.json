@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "691563162152",
+    "project_id": "intermarche-pt-prod",
+    "storage_bucket": "intermarche-pt-prod.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:691563162152:android:46145d2df3554e896ea31d",
+        "android_client_info": {
+          "package_name": "pt.stime.mcommerce"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "691563162152-e7fl2vk52bjmetoki7d4lvklh9n1ltou.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnJRF4tPJK--SqOgVRI3jkNwmoB6iEK00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "691563162152-e7fl2vk52bjmetoki7d4lvklh9n1ltou.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

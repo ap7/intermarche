@@ -2515,19 +2515,22 @@
 	<string name="ocr_permission_granted_requested_text">Permission Demandée</string>
 	<string name="ocr_permission_granted_refused_text">Permission refusée</string>
 
-	<!-- Quick Shopping -->
-	<string name="quick_shopping_title">Courses minute</string>
-	<string name="quick_shopping_add_all">Tout ajouter (%1$d)</string>
-	<string name="quick_shopping_total">Total :</string>
-	<string name="quick_shopping_tab_last_order">Ma dernière commande</string>
-	<string name="quick_shopping_tab_fav">Mes produits favoris</string>
-	<string name="quick_shopping_tab_list">Mes listes de courses</string>
-	<string name="quick_shopping_list_products_quantity">%1$s produits</string>
-	<string name="quick_shopping_list_empty_title">Simplifiez-vous la vie</string>
-	<string name="quick_shopping_list_empty_message">Simplifiez l’organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons</string>
-	<string name="quick_shopping_list_empty_create">Créer une liste</string>
-
-
+    <!--  Prospectus (sent to Flutter module)  -->
+    <string name="prospectus_product">produit</string>
+    <string name="prospectus_products">produits</string>
+    <string name="prospectus_filter">Filtrer</string>
+    
+    <!-- Quick Shopping -->
+    <string name="quick_shopping_title">Courses minute</string>
+    <string name="quick_shopping_add_all">Tout ajouter (%1$d)</string>
+    <string name="quick_shopping_total">Total :</string>
+    <string name="quick_shopping_tab_last_order">Ma dernière commande</string>
+    <string name="quick_shopping_tab_fav">Mes produits favoris</string>
+    <string name="quick_shopping_tab_list">Mes listes de courses</string>
+    <string name="quick_shopping_list_products_quantity">%1$s produits</string>
+    <string name="quick_shopping_list_empty_title">Simplifiez-vous la vie</string>
+    <string name="quick_shopping_list_empty_message">Simplifiez l’organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons</string>
+    <string name="quick_shopping_list_empty_create">Créer une liste</string>
 
 </resources>
 

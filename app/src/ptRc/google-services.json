@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "548674544705",
+    "project_id": "intermarche-pt-recette",
+    "storage_bucket": "intermarche-pt-recette.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:548674544705:android:c160dbcbb74570200892c0",
+        "android_client_info": {
+          "package_name": "pt.stime.mcommerce.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "548674544705-kt2sgne85ksno78flq9qo008qge3jh66.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBH0DtEn2NfLRTuWoNoSZfKzBejGxJbQ1U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "548674544705-kt2sgne85ksno78flq9qo008qge3jh66.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

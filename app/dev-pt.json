@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "intermarche-pt-dev",
+  "private_key_id": "28619717c09360b108e14764e2b598706c829ac4",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCwQl5BRzDVNSnn\nXbgwGdKOgJy2j+1sxnfY9yJnTkiL4Pkpf/sT1RmQsIn6qhcpWzl/OKfswyUMc/t6\nunEl0eFTuMc4GK+YtgdoTt3sJpZagMLaxFkpAD9pHk2ugAn7W02dlZ60wpfbvTOw\nscraGJi7d8W+hckbeJmTrufG+Y6bO9BUwa/Ua22k61eE0mkJ3v+PQjwjTKX0wXKR\nm2OhV6dLQxkcXzmqiMl99FBa9jCuqzajqOPyAEx1lg320Ei4IKkZlX6YAu/pnrkJ\nr2L7Mev8fvAhYyXnBRG2+jOKAZBlsrte3Zbhgo2BmY6Rs4q+e7FHJpK61eSZMkpi\n8+X0AhMdAgMBAAECggEAF05jS7Ln5l1OAemey/9yG8UuU6aC4LX6jW4aNro/df2E\nvMPPNY9hPsRVLle00dNd7jBV5gTkvnmMmG0UPom6x3kAoK6E84aoQpbhGdN9YJCz\nkz1Qw87kU5g98dO83idzwyFQV7r+XQAu2E+eEModUfaTp25lyfPfrMs9Gw6PGH/v\nHEQ6OF24sQyNG+JI/tQe4YJm+pEfQQ1RNG/CVDiUo6ki+yGQcsFRXGzM4GXRXQ8H\nUpy2VQDRl6R+n1E9AfPcOMr5tm8KnBd2hmu8R11vIkNmTaI6MTCsFELEvtkZatQn\nVDF2xBsN/bATP0Yj0e6wXGDXL4J3g+whxt9kr596OQKBgQDm5wj92Nvblq2OGM5d\nGdSmuilxL9TtqQ8GI96mrONE9Vzp+4LIB2Do3tEnzimVGEEYS7JvHq2j2B1eSp+O\nAAJq1mE1QMFu/Hg7GoH1MFw78v8BMZ0BYFQgTkL+fQgOAlAXxJyBYVMQ6ny7zgYW\nJPmhGaeyt38EvTCSvy2tpJUklQKBgQDDatxYTnED895J+VxT7VlEv2erTjdn4NuT\nJI5yK8Q7VWGkPtZMAbXlKfLP480FYS8L1sqFs77wxYb5/XLXWqjryQd4w+FSgzoT\nFfcad6HGlhZQFUiU0O7mBdKCx04utNgZYcqnKS0RnPAOEPCE/FbT6xSGARb14swD\nIhTqwXdKaQKBgQDfDmUDRJDvSloSoSgJjEB/Z+tM6lYZ2G0pE1GtVeqe3SCK8Grg\nbTBTBZyrhV9qJmoL3GRdMBex5b5JLnGALcYoCz0QwqOaYc6L2gmdIMCZMR7iuljf\n0XyzUKcrTQGQ9u8EZuyBl9E00DD7BAWhMsrrs+rqnJTZsSHRQVoRGqLxGQKBgDAe\nvkeYeUfp41D/8HZSOest3s9WIVqZCji/hbwjftzFd5fESWzJ9wqJO9tpUvECL12Q\n9Knbyybq3QPuHztcfcAh7o8UXQW+fqx4ejKwRsvp5XCu7QKIOGu3/1Bo1520ton5\nhLeI8iomJQ6xqSh2IsNoXdNprUe7I1WaLOBp54ARAoGBANfiOE1Eh89xJr3rBOCP\nv5dqYypvXTkKEwcLvpN4wOhyR7blM4+mfsmeOOfFRw7ay4gtZhsslHpGgftuQKmq\n1P4JTmBUx4aPS6sF/4T+XkLlWWs48qzukL5Bhx59nvYD240cGZkNPM905t97uxxH\nOTe/wMndmKhNVZ1e3ZMBcJfB\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-app-distribution@intermarche-pt-dev.iam.gserviceaccount.com",
+  "client_id": "117359054678387483319",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-app-distribution%40intermarche-pt-dev.iam.gserviceaccount.com"
+}

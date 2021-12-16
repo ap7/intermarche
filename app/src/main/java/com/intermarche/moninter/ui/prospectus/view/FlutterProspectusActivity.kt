@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -63,6 +62,7 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
     private lateinit var prospectusChannel: MethodChannel
     private lateinit var cartChannel: MethodChannel
     private lateinit var userSessionChannel: MethodChannel
+    private lateinit var configChannel: MethodChannel
 
     //================================================
     // Lifecycle
@@ -129,12 +129,6 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
             prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
         })
 
-
-
-
-
-
-
         configureFlutterEngine()
     }
 
@@ -152,7 +146,9 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
             prospectusChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_PROSPECTUS)
             cartChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CART)
             userSessionChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_USER_SESSION)
-            prospectusChannel.invokeMethod(REST_DATA_METHOD, "")
+            configChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONFIG)
+
+            prospectusChannel.invokeMethod(RESET_DATA_METHOD, "")
             prospectusChannel.setMethodCallHandler { call, result ->
                 when (call.method) {
                     CLICK_PRODUCT_METHOD -> {
@@ -204,7 +200,18 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                     }
                 }
             }
-
+            configChannel.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    GET_WORDINGS_METHOD -> result.success(
+                            mapOf(
+                                    "prospectus_product" to getString(R.string.prospectus_product),
+                                    "prospectus_products" to getString(R.string.prospectus_products),
+                                    "prospectus_filter" to getString(R.string.prospectus_filter),
+                                    "mention_prospectus_product" to getString(R.string.mention_prospectus_product),
+                            )
+                        )
+                    }
+                }
 
         }
     }
@@ -224,9 +231,10 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         const val CHANNEL_PROSPECTUS = "com.intermarche.fluttermodule/prospectus"
         const val CHANNEL_CART = "com.intermarche.fluttermodule/cart"
         const val CHANNEL_USER_SESSION = "com.intermarche.fluttermodule/userSession"
+        const val CHANNEL_CONFIG = "com.intermarche.fluttermodule/config"
         const val SET_DATA_METHOD = "setData"
         const val UP_DATE_LIST ="updateList"
-        const val REST_DATA_METHOD = "resetData"
+        const val RESET_DATA_METHOD = "resetData"
         const val CLICK_PRODUCT_METHOD = "clickProduct"
         const val CLICK_ZOOM_METHOD = "clickZoom"
         const val CLICK_FILTER_METHOD = "clickFilter"
@@ -235,6 +243,7 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         const val ADD_TO_CART_METHOD = "addToCart"
         const val CART_CHANGED_METHOD = "onCartChanged"
         const val CLOSE_METHOD = "close"
+        const val GET_WORDINGS_METHOD = "getWordings"
         const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
         const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"
         const val HOME_PROSPECTUS_EXTRA = "HOME_PROSPECTUS_EXTRA"

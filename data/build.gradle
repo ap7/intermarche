@@ -35,6 +35,17 @@ android {
         }
     }
 
+    flavorDimensions "country"
+    productFlavors {
+        fr {
+            dimension "country"
+        }
+
+        pt {
+            dimension "country"
+        }
+    }
+
     testOptions {
         unitTests {
             includeAndroidResources = true

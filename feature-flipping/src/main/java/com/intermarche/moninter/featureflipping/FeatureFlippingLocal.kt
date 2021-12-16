@@ -6,7 +6,7 @@ import com.intermarche.moninter.i_annotation.FeatureFlippingSource
 import com.intermarche.moninter.featureflipping.BuildConfig
 
 
-@FeatureFlippingSource(source = "FeatureFlipping.json")
+@FeatureFlippingSource(source = BuildConfig.FF_FILENAME)
 object FeatureFlippingLocal : FeatureFlipping {
 
 

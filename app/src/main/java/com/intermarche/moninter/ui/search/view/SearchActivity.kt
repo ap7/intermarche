@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
@@ -49,11 +50,8 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
-import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
+import com.intermarche.moninter.ui.search.*
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
-import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
-import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -64,6 +62,7 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
+import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
@@ -116,6 +115,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     val viewModel by lazy {
         viewModelFactory.supply()
     }
+
+    var dyptiqueViewModel: DyptiqueViewModel? = null
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -255,7 +256,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
             }
         })
-        viewModel.luckyCartAd.observe(this,{luckyCartAd->
+        viewModel.luckyCartAd.observe(this, { luckyCartAd ->
             luckyCartAd?.let {
                 searchViewManager.productListViewManager.setLuckyCartBanner(it, 5, 30)
             }
@@ -366,7 +367,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                             state.success -> state.asSuccess().data.let { productList ->
                                 tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
                                 tagManager.trackScreenCriteo(StoSearchPage)
-                                val selectedFilters = viewModel.filters?.filter { it.state == Query.FilterState.SELECTED }
+                                val selectedFilters = viewModel.filters.filter { it.state == Query.FilterState.SELECTED }
                                         ?: emptyList()
                                 tagFilters(selectedFilters)
                                 searchViewManager.setData(totalItemCount = productList.totalProductCount,
@@ -378,6 +379,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                         containsAlcoholBanner = false)
                                 tagManager.sendFinishDisplayProductsBySearch()
                                 tagManager.tagScreenView(this, screenName)
+                                manageButterFly(selectedFilters)
                             }
                             state.error -> {
                                 tagContext.updateSearchResult(0, 0)
@@ -418,6 +420,51 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
     }
+
+    private fun manageButterFly(selectedFilters: List<Filter>) {
+        disposables += viewModel.fetchDyptique(selectedFilters)
+                .subscribe({ dyptique ->
+                    dyptiqueViewModel?.dispose()
+                    dyptiqueViewModel = DyptiqueViewModel(dyptique = dyptique,
+                            shoppingCart = viewModel.shoppingCart,
+                            androidResources = AndroidResources(this),
+                            isUserConnected = viewModel.userSession.isSignedIn(),
+                            dyptiqueListener = object : DyptiqueListener {
+                                override fun onRedirectionClicked(shopId: String) {
+                                    handleShopRedirection(shopId)
+                                }
+
+                                override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+                                    (this@SearchActivity).onShoppingCartClick(model)
+                                }
+
+                                override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+                                    this@SearchActivity.onShoppingCartQuantityClick(model)
+                                }
+
+                                override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+                                    this@SearchActivity.onAddToFavouriteListClick(product)
+                                }
+
+                                override fun onRecommendationClick(product: Product) {
+
+                                }
+
+                                override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                                    this@SearchActivity.onShowDetails(productItemViewModel, productCellLayout, null)
+                                }
+
+                            }).also {
+                        searchViewManager.productListViewManager.setDyptique(it)
+                        tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                    }
+                }, {
+                    if (it !is DyptiqueNoNeedForUpdate) {
+                        searchViewManager.productListViewManager.setDyptique(null)
+                    }
+                })
+    }
+
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -472,6 +519,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             tagContext.updatePageFilter(null)
             tagContext.updatePageSort(null)
         }
+        dyptiqueViewModel?.dispose()
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
     }
@@ -547,7 +595,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * *********************************************/
 
     private fun setResultsMode(currentTerms: String,
-                               filters: List<Query.Filter> = emptyList(),
+                               filters: List<Filter> = emptyList(),
                                forceReload: Boolean = true) {
         butterFlyViewModel.clearFormat()
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
@@ -635,7 +683,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.retry()
     }
 
-    override fun onFilterDelete(filter: Query.Filter) {
+    override fun onFilterDelete(filter: Filter) {
         viewModel.removeFilter(filter)
     }
 

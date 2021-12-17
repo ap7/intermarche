@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.search
 
+import android.view.ViewGroup
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.NetworkInfo
@@ -11,10 +13,14 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_C
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
+import com.intermarche.moninter.domain.retailmedia.Dyptique
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -27,8 +33,13 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
+import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Observable
@@ -53,9 +64,10 @@ class SearchViewModelFactory(private val networkInfoStream: NetworkInfoStream,
                              private val tagContext: TagContext,
                              private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                              private val remoteParamsUseCase: RemoteParamsUseCase,
-                             private val luckyCartUseCase: LuckyCartUseCase) {
+                             private val luckyCartUseCase: LuckyCartUseCase,
+                             private val retailMediaUseCase: RetailMediaUseCase) {
     fun supply(): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase)
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
     }
 }
 
@@ -64,14 +76,15 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       override val shoppingCart: ShoppingCart,
                       private val storesManager: UserStoresManager,
                       locale: Locale,
-                      resources: AndroidResources,
+                      val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter,
                       userSession: UserSession,
                       tagContext: TagContext,
                       private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                       override val remoteParamsUseCase: RemoteParamsUseCase,
                       modeFilter: Mode,
-                      luckyCartUseCase: LuckyCartUseCase) : BaseViewModelProductList<Any?>(productListRepository = productSearchRepository,
+                      luckyCartUseCase: LuckyCartUseCase,
+                      private val retailMediaUseCase: RetailMediaUseCase) : BaseViewModelProductList<Any?>(productListRepository = productSearchRepository,
         shoppingCart = shoppingCart,
         storesManager = storesManager,
         userSession = userSession,
@@ -114,7 +127,12 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         } else {
             ProductList.EMPTY_PRODUCT_LIST
         }
+
     }
+
+    var currentSearchKeyWord = ""
+    var lastDyptiqueSearchKeyWordSent = ""
+    var lastFilterDyptiqueSent: String? = null
 
     val galleries by lazy {
         HomeGalleryViewModel(getHomeGalleriesInteractor)
@@ -136,8 +154,24 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                 searchText = query,
                 filters = filters,
                 totalPages = max(lastProductList.totalPageCount, 1)))
+        currentSearchKeyWord = query
     }
 
+
+    fun fetchDyptique(selectedFilters: List<Query.Filter>): Single<Dyptique> {
+        val shouldCheckForUpdate = if (lastDyptiqueSearchKeyWordSent.isEmpty()) {
+            true
+        } else {
+            !(lastDyptiqueSearchKeyWordSent == currentSearchKeyWord && lastFilterDyptiqueSent == selectedFilters.firstOrNull()?.id)
+        }
+        lastDyptiqueSearchKeyWordSent = currentSearchKeyWord
+        lastFilterDyptiqueSent = selectedFilters.firstOrNull()?.id
+
+        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(RetailMediaRequest(searchKeyword = lastDyptiqueSearchKeyWordSent, filterId = lastFilterDyptiqueSent))
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread()) else Single.error(DyptiqueNoNeedForUpdate())
+
+    }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {
 
@@ -161,5 +195,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         super.onCleared()
     }
 }
+
+class DyptiqueNoNeedForUpdate : Throwable("No need for update in Dyptique")
 
 

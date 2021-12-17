@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -69,11 +70,18 @@ class SearchViewModelTest {
     @JvmField
     var instantTaskExecutorRule: InstantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock private lateinit var networkInfoStream: NetworkInfoStream
-    @Mock private lateinit var productSearchRepository: ProductSearchRepository
-    @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var errorReporter: ExceptionReporter
-    @Mock private lateinit var luckyCartUseCase: LuckyCartUseCase
+    @Mock
+    private lateinit var networkInfoStream: NetworkInfoStream
+    @Mock
+    private lateinit var productSearchRepository: ProductSearchRepository
+    @Mock
+    private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var errorReporter: ExceptionReporter
+    @Mock
+    private lateinit var luckyCartUseCase: LuckyCartUseCase
+    @Mock
+    private lateinit var retailMediaUseCase: RetailMediaUseCase
     private val productData = ProductData()
     private val storeData = StoreData()
     private val filterData = FilterData()
@@ -93,12 +101,12 @@ class SearchViewModelTest {
         FeatureFlippingLocal.init(mockPref)
         resources = AndroidResources(RuntimeEnvironment.application)
         searchViewModel = SearchViewModel(networkInfoStream,
-                                          productSearchRepository,
-                                          shoppingCart,
-                                          storesManager,
-                                          Locale.FRANCE,
-                                          resources,
-                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(),modeFilter = SEARCH,remoteParamsUseCase = mock(), luckyCartUseCase = luckyCartUseCase)
+                productSearchRepository,
+                shoppingCart,
+                storesManager,
+                Locale.FRANCE,
+                resources,
+                errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(), modeFilter = SEARCH, remoteParamsUseCase = mock(), luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
         FeatureFlippingLocal.init(mockPreferences)
     }
 
@@ -108,11 +116,11 @@ class SearchViewModelTest {
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = listOf(),
-                                              containsAlcohol = false))
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = listOf(),
+                        containsAlcohol = false))
             }
         }
         val observer = searchViewModel.productListSubject.test()
@@ -139,34 +147,34 @@ class SearchViewModelTest {
         given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
-                                                  lastPageIndex = 1,
-                                                  totalPageCount = 1,
-                                                  products = defaultList1,
-                                                  filters = listOf(),
-                                                  itemsByPage = 20,
-                                                  containsAlcohol = false))
+                            lastPageIndex = 1,
+                            totalPageCount = 1,
+                            products = defaultList1,
+                            filters = listOf(),
+                            itemsByPage = 20,
+                            containsAlcohol = false))
                 }
         )
         given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
-                                                  lastPageIndex = 1,
-                                                  totalPageCount = 1,
-                                                  products = priceAscList2,
-                                                  filters = listOf(),
-                                                  itemsByPage = 20,
-                                                  containsAlcohol = false))
+                            lastPageIndex = 1,
+                            totalPageCount = 1,
+                            products = priceAscList2,
+                            filters = listOf(),
+                            itemsByPage = 20,
+                            containsAlcohol = false))
                 }
         )
         given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
-                                                  lastPageIndex = 1,
-                                                  totalPageCount = 1,
-                                                  products = capDescList3,
-                                                  filters = listOf(),
-                                                  itemsByPage = 20,
-                                                  containsAlcohol = false))
+                            lastPageIndex = 1,
+                            totalPageCount = 1,
+                            products = capDescList3,
+                            filters = listOf(),
+                            itemsByPage = 20,
+                            containsAlcohol = false))
                 }
         )
         val observer = searchViewModel.productListSubject.test()
@@ -198,20 +206,20 @@ class SearchViewModelTest {
     @Test
     fun should_format_search_results() {
         val product = productData.domain.product.copy(brand = "labeyrie",
-                                                      label = "Saumon fumé BIO",
-                                                      initialPrice = 7.43,
-                                                      priceUnitLabel = "€/Kilo",
-                                                      type = Product.ProductType.PU,
-                                                      benefits = emptyList())
+                label = "Saumon fumé BIO",
+                initialPrice = 7.43,
+                priceUnitLabel = "€/Kilo",
+                type = Product.ProductType.PU,
+                benefits = emptyList())
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(product),
-                                              filters = listOf(),
-                                              itemsByPage = 20,
-                                              containsAlcohol = false))
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(product),
+                        filters = listOf(),
+                        itemsByPage = 20,
+                        containsAlcohol = false))
             }
         }
 
@@ -393,11 +401,11 @@ class SearchViewModelTest {
         given(productSearchRepository.getProductByQuery(any(), eq(query), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = listOf(filterData.domain.filter11),
-                                              containsAlcohol = false))
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = listOf(filterData.domain.filter11),
+                        containsAlcohol = false))
             }
         }
         //When
@@ -413,7 +421,7 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun should_call_lucky_cart_when_have_id(){
+    fun should_call_lucky_cart_when_have_id() {
         // Given
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
@@ -426,7 +434,7 @@ class SearchViewModelTest {
                         containsAlcohol = false))
             }
         }
-        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,"123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
+        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES, "123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
         searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
 
@@ -436,10 +444,10 @@ class SearchViewModelTest {
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
         return productData.domain.product.copy(idProduit = "${int}",
-                                               brand = "Brand" + "${random.nextInt(100)}",
-                                               label = "Label" + "${random.nextInt(100)}",
-                                               conditioning = "Conditionning" + "${random.nextInt(100)}",
-                                               initialPrice = random.nextDouble())
+                brand = "Brand" + "${random.nextInt(100)}",
+                label = "Label" + "${random.nextInt(100)}",
+                conditioning = "Conditionning" + "${random.nextInt(100)}",
+                initialPrice = random.nextDouble())
     }
 
     private fun givenCart(items: List<Item>) {

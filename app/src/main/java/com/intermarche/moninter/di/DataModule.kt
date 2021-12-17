@@ -122,6 +122,8 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
+import com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp
+import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.scan.ScanHistoryDao
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
@@ -177,6 +179,8 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteconfig.*
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.RemoteOnboardingTemplatesRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -216,6 +220,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
+import okhttp3.OkHttpClient
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
 import java.io.File
@@ -568,10 +573,10 @@ class DataModule {
     @Singleton
     fun provideLoyaltyCache(gson: Gson, diskLruCache: DiskLruCache): Cache<LoyaltyState> {
         return LRUPersistentCache(gson = gson,
-                                  type = LoyaltyState::class.java,
-                                  diskLruCache = diskLruCache,
-                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
-                                  shouldExpire = false)
+                type = LoyaltyState::class.java,
+                diskLruCache = diskLruCache,
+                defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
+                shouldExpire = false)
     }
 
     @Provides
@@ -626,10 +631,10 @@ class DataModule {
             catalinaEncrypter: CatalinaEncrypter
     ): VoucherRepository {
         return NetworkVoucherRepository(voucherApi = voucherApi,
-                                        voucherCache = voucherCache,
-                                        voucherStatusCache = voucherStatusCache,
-                                        voucherFiltersCache = voucherBrandsCache,
-                                        catalinaEncrypter = catalinaEncrypter)
+                voucherCache = voucherCache,
+                voucherStatusCache = voucherStatusCache,
+                voucherFiltersCache = voucherBrandsCache,
+                catalinaEncrypter = catalinaEncrypter)
     }
 
     @Provides
@@ -742,7 +747,7 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager, onlinePreferences: OnlinePreferences, userProfile: UserProfile): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager, onlinePreferences: OnlinePreferences, userProfile: UserProfile, retailMediaUseCase: RetailMediaUseCase): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
@@ -754,7 +759,8 @@ class DataModule {
                 fireBaseTagManager = fireBaseTagManager,
                 onlinePreferences = onlinePreferences,
                 userProfile = userProfile,
-                tagContext = tagContext)
+                tagContext = tagContext,
+                retailMediaUseCase = retailMediaUseCase)
     }
 
     @Provides
@@ -986,5 +992,11 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRecommendationParamsRepository():RecommendationParamsRepository= RecommendationParamsRepositoryImp()
+    fun provideRecommendationParamsRepository(): RecommendationParamsRepository = RecommendationParamsRepositoryImp()
+
+    @Provides
+    @Singleton
+    fun provideRetailMediaRepository(xanderApi: XanderApi, gson: Gson, okHttpClient: OkHttpClient): RetailMediaRepository {
+        return RetailMediaRepositoryImp(xanderApi = xanderApi, gson = gson, okHttpClient = okHttpClient)
+    }
 }

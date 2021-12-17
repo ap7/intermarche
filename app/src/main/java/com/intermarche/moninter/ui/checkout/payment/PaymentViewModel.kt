@@ -97,7 +97,7 @@ class PaymentViewModel(
         data class ShowErrorMessage(@StringRes val messageRes: Int): SingleEvent()
 
         object TagPlaceOrder: SingleEvent()
-        data class TagOrderSuccess(val itmOrderId: String, val totalPrice: Double, val orderData: OrderData?, val itmOrderValue: Double, val orderType: String, val orderId: String) : SingleEvent()
+        data class TagOrderSuccess(val itmOrderId: String, val totalPrice: Double, val orderData: OrderData?, val itmOrderValue: Double, val orderType: String, val orderId: String, val cartItmItems: List<ShoppingCart.Item>) : SingleEvent()
         object TagOrderFailedTimeout: SingleEvent()
     }
 
@@ -582,6 +582,7 @@ class PaymentViewModel(
                     totalPrice = totalCommandUseCase.totalPayableValue,
                     orderData = orderRecapUseCase.orderRecap,
                     orderType = orderRecapUseCase.getOrderType(),
+                    cartItmItems = orderRecapUseCase.getItmSellerItems(),
                     orderId = orderRecapUseCase.orderRecap?.id?:"",
                     itmOrderValue = orderRecapUseCase.itmOrderTotalAmount))
         }

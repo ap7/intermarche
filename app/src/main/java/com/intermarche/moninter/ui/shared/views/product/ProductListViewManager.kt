@@ -66,7 +66,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
         productsAdapter.setButterFly(butterFlyModel)
     }
-
+    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?){
+        productsAdapter.setDyptique(dyptiqueViewModel = dyptiqueViewModel)
+    }
     init {
         recyclerView.apply {
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)

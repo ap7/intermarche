@@ -21,6 +21,7 @@ import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.databinding.DyptiqueLayoutBinding
 import com.intermarche.moninter.databinding.ProductListItemBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
@@ -36,6 +37,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewT
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.BUTTERFLY
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.LUCKY_CART
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.PRODUCT
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -61,7 +63,7 @@ class ProductListAdapter(
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     private enum class ViewType {
-        PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER
+        PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER, DYPTIQUE
     }
 
     private var models: ArrayList<ItemListModels> = ArrayList()
@@ -78,6 +80,7 @@ class ProductListAdapter(
     private var containsAlcohol: Boolean = false
 
     private var butterFlyModel: ButterFlyModel? = null
+    private var dyptiqueViewModel: DyptiqueViewModel? = null
     private var currentPostionButterFlyModel = -1
 
 
@@ -128,6 +131,12 @@ class ProductListAdapter(
         }
     }
 
+    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
+        this.dyptiqueViewModel = dyptiqueViewModel
+        updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
+
+    }
+
     private fun attachButterFly() {
         butterFlyModel?.let {
             if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
@@ -158,6 +167,11 @@ class ProductListAdapter(
                             stoFormat = null,
                             isProductReplace = isProductReplace)
                     holder.data = viewModel
+                } else {
+                    (model as? AutobindedViewModel)?.let {
+                        holder.data = it
+                    }
+
                 }
             }
             else -> {
@@ -182,12 +196,15 @@ class ProductListAdapter(
                 } ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {
-
                 ButterFlyViewHolder(inflater.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
             }
             ViewType.PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
             }
+            ViewType.DYPTIQUE.ordinal -> {
+                GenericAutobindedViewHolder(DyptiqueLayoutBinding.inflate(inflater, parent, false))
+            }
+
             ViewType.ALCOHOL_BANNER.ordinal -> {
                 AlcoholBannerViewHolder(inflater.inflate(R.layout.alcohol_banner_layout, parent, false))
             }
@@ -204,6 +221,7 @@ class ProductListAdapter(
             is ButterFlyModel -> BUTTERFLY.ordinal
             is LuckyCartBannerModel -> LUCKY_CART.ordinal
             is AlcoholBannerModel -> ALCOHOL_BANNER.ordinal
+            is DyptiqueViewModel -> ViewType.DYPTIQUE.ordinal
         }
     }
 
@@ -222,6 +240,11 @@ class ProductListAdapter(
             attachButterFly()
         }
 
+        dyptiqueViewModel?.let {
+            if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
+                this.models.add(CRITEO_BANNER_POSITION, it)
+            }
+        }
 
         luckyCartBanner?.let {
             setupLuckyCartBanners()

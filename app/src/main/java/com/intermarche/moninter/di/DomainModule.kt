@@ -105,6 +105,8 @@ import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
@@ -756,5 +758,11 @@ class DomainModule {
         userLocalStoreRepository: UserLocalStoreRepository,
         prospectusRepository: ProspectusRepository): ProspectusProductsUseCase {
         return ProspectusProductsUseCase(userLocalStoreRepository, prospectusRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRetailMediaUseCase(retailMediaRepository: RetailMediaRepository, productSearchRepository: ProductSearchRepository, shopRepository: ShopRepository, storesManager: UserStoresManager, uniqueIdGenerator: UniqueIdGenerator): RetailMediaUseCase {
+        return RetailMediaUseCase(retailMediaRepository, productSearchRepository, storesManager, shopRepository, uniqueIdGenerator)
     }
 }

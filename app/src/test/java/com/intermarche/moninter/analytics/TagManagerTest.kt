@@ -48,7 +48,7 @@ class TagManagerTest {
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
         given(onlinePreferences.observeAccountId()).willReturn(Observable.just(some("test_account_id")))
-        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(), onlinePreferences = onlinePreferences, userProfile = userProfile)
+        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(), onlinePreferences = onlinePreferences, userProfile = userProfile, retailMediaUseCase = mock())
     }
 
     @Test

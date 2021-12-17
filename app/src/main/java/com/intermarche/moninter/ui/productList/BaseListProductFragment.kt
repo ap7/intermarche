@@ -179,6 +179,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
                                        items = productListResult.products,
                                        containsAlcoholBanner = productListResult.containsAlcohol
         )
+        manageButterFly(selectedFilters)
+    }
+
+    open fun manageButterFly(selectedFilters:List<Query.Filter>){
+
     }
 
 

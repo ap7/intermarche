@@ -100,6 +100,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
@@ -211,7 +212,6 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
-import com.intermarche.moninter.ui.quickShopping.QuickShoppingViewModel
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingViewModelFactory
 import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
@@ -378,8 +378,9 @@ class AppModule(private val application: Application) {
                                       tagContext: TagContext,
                                       homeGalleriesInteractor: GetHomeGalleriesInteractor,
                                       remoteParamsUseCase: RemoteParamsUseCase,
-                                      luckyCartUseCase: LuckyCartUseCase): SearchViewModelFactory {
-        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor, remoteParamsUseCase = remoteParamsUseCase,luckyCartUseCase = luckyCartUseCase)
+                                      luckyCartUseCase: LuckyCartUseCase,
+                                      retailMediaUseCase: RetailMediaUseCase): SearchViewModelFactory {
+        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
     }
 
     @Provides
@@ -517,8 +518,9 @@ class AppModule(private val application: Application) {
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
                                         storesManager: UserStoresManager,
-                                        userSession: UserSession, tagContext: TagContext): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext)
+                                        userSession: UserSession, tagContext: TagContext,
+                                        retailMediaUseCase: RetailMediaUseCase): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext, retailMediaUseCase = retailMediaUseCase)
     }
 
     @Provides

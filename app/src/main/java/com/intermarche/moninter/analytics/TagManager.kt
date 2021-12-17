@@ -8,6 +8,7 @@ import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
@@ -48,6 +49,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -80,7 +82,8 @@ class TagManager(private val tagLooper: TagLooper,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val onlinePreferences: OnlinePreferences,
                  private val userProfile: UserProfile,
-                 val tagContext: TagContext) : UpdateUserPropertiesListener {
+                 val tagContext: TagContext,
+                 private val retailMediaUseCase: RetailMediaUseCase) : UpdateUserPropertiesListener {
 
 
     init {
@@ -324,13 +327,40 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendOrderConfirmation(orderId: String, totalPrice: Double, orderType: String, itmOrderValue: Double, itmOrderId: String) {
+    fun sendOrderConfirmation(orderId: String, totalPrice: Double, orderType: String, itmOrderValue: Double, itmOrderId: String, items: List<Item>) {
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId, orderType, itmOrderValue.toString(), itmOrderId)
         }
         criteoSdkManager.trackOrderConfirmation(orderId)
+        if (items.isNotEmpty()) {
+            sendOrderFloodlight(orderId, totalPrice = itmOrderValue, items)
+        }
     }
 
+    @SuppressLint("CheckResult")
+    private fun sendOrderFloodlight(orderId: String, totalPrice: Double, items: List<Item>){
+        retailMediaUseCase.sendOrderTag(BuildConfig.DEBUG, orderId = orderId, orderAmount = totalPrice, items = items)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    Timber.d("Floodlight sent")
+                }, {
+                    Timber.e("Floodlight error $it")
+                })
+    }
+
+    @SuppressLint("CheckResult")
+    fun sendDyptiqueImpressTag(urls:List<String>?){
+        if (urls.isNullOrEmpty()) return
+        retailMediaUseCase.sendImpressTag(urls)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.io())
+                .subscribe({
+                    Timber.d("inpressTags sent")
+                }, {
+                    Timber.e("inpressTags error $it")
+                })
+    }
 
     fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
 

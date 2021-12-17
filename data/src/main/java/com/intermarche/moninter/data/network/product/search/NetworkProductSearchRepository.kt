@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.product.search
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.toDomain
-import com.intermarche.moninter.data.network.product.scan.ScanHistoryRequestJson
+import com.intermarche.moninter.data.network.product.scan.ProductsEansRequestJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
@@ -154,7 +154,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }
                 .flatMap { scoreLevels ->
-                    productSearchApi.getProductsByEan(storeId, ScanHistoryRequestJson(eanList))
+                    productSearchApi.getProductsByEan(storeId, ProductsEansRequestJson(eanList))
                             .map {
                                 it.products.map {
                                     it.toDomain(scoreLevels)

@@ -1,0 +1,63 @@
+package com.intermarche.moninter.data.retailmedia
+
+import com.google.gson.Gson
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import io.reactivex.Completable
+import io.reactivex.Single
+import okhttp3.OkHttpClient
+import okhttp3.Request
+
+class RetailMediaRepositoryImp(private val xanderApi: XanderApi, private val gson: Gson, private val okHttpClient: OkHttpClient) : RetailMediaRepository {
+    companion object {
+        const val TAG_SRC_DEBUG = "11442321"
+        const val TAG_SRC_RELEASE = "11439000"
+        const val SEPARATOR_TAG = "|"
+    }
+
+    override fun fetchAds(request: RetailMediaRequest): Single<RetailMediaAd> {
+        return xanderApi.fetchAdds(request.prepareRequest())
+                .map {
+                    val ads = it.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
+                    ads?.nativeAdJson?.let {
+                        if (it.isBlank()) {
+                            null
+                        } else {
+                            gson.fromJson(it, RetailMediaPlacementJson::class.java).toDomain()?.let { retailMediaPlacement ->
+                                RetailMediaAd(brandImageUrl = ads.brandImage?.url,
+                                        bannerImageUrl = ads.mainImage?.url,
+                                        retailMediaPlacement = retailMediaPlacement,
+                                        impressionTrackers = ads.impressionTrackers)
+                            }
+
+                        }
+                    }
+
+                }
+    }
+
+    override fun sendOrderTag(isDebug: Boolean, orderId: String, orderAmount: Double, items: List<ShoppingCart.Item>, userAdId: String): Completable {
+        val request = Request.Builder().url(
+                "https://ad.doubleclick.net/ddm/activity/src=${if (isDebug) TAG_SRC_DEBUG else TAG_SRC_RELEASE};type=consu0;cat=itmap0;qty=1;cost=${orderAmount};u1=${items.joinToString(SEPARATOR_TAG) { it.product.idProduit }};u2=${items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)};u3=${items.joinToString(SEPARATOR_TAG) { it.product.price.toString() }};u4=${items.map { it.product.brand }.joinToString(SEPARATOR_TAG)};u5=$${items.map { it.product.label }.joinToString(SEPARATOR_TAG)};u6=${items.map { it.price }.joinToString(SEPARATOR_TAG)};u7=${items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)};dc_lat=1;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=\${GDPR};gdpr_consent=\${GDPR_CONSENT_755};ord=${orderId}"
+        ).build()
+        return Completable.fromCallable {
+            okHttpClient.newCall(request).execute()
+        }
+    }
+
+    override fun sendUrlTag(url: String,userAdId: String): Completable {
+        return Completable.fromCallable {
+            val request = Request.Builder().url(
+                    url.replace("dc_rdid=","dc_rdid=$userAdId")
+                            .replace("dc_lat=","dc_lat=1")
+                            .replace("tag_for_child_directed_treatment=","tag_for_child_directed_treatment=0")
+            ).build()
+            okHttpClient.newCall(request).execute()
+        }
+    }
+
+
+}

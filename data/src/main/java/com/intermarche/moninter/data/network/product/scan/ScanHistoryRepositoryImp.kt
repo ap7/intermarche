@@ -34,7 +34,7 @@ class ScanHistoryRepositoryImp(
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }
                 .flatMap { scoreLevels ->
-                    api.getProductsByEan(storeId, ScanHistoryRequestJson(eanList))
+                    api.getProductsByEan(storeId, ProductsEansRequestJson(eanList))
                             .map {
                                 it.products.map {
                                     it.toDomain(scoreLevels)

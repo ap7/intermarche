@@ -111,7 +111,7 @@ class ProductFamiliesViewManager(private val view: View,
         var currentFragment: ProductFamilyFragment? = null
             private set
 
-        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(SimplifiedProductCategory(families[position].category.id, families[position].category.name), SimplifiedProductCategory(shelf.id, shelf.name), universe.name)
+        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(SimplifiedProductCategory(families[position].category.id, families[position].category.name), SimplifiedProductCategory(shelf.id, shelf.name), universe.name, universeId = universe.id)
 
         override fun getCount() = families.size
 

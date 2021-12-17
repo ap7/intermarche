@@ -22,3 +22,7 @@ fun Activity.handleLuckyCartClick(luckyCartAd: LuckyCartAd) {
         }
     }
 }
+
+fun Activity.handleShopRedirection(shopId: String) {
+    startActivity(ShopActivity.createIntent(this, shopId))
+}

@@ -232,12 +232,12 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
 
     var onOrderPlaced: (String) -> Unit = {
         tagManager.sendOrderConfirmation(orderId = it,
-                                         totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
-                                                 ?: cartAmount,
-                                         orderType = "",
-                                         itmOrderValue = 0.0,
-                                         itmOrderId = ""
-        )
+                totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                        ?: cartAmount,
+                orderType = "",
+                itmOrderValue = 0.0,
+                itmOrderId = "",
+                emptyList())
     }
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->

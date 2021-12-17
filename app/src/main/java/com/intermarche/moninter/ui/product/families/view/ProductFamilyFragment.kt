@@ -2,18 +2,31 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.Observer
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
+import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
+import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlin.properties.Delegates
 
 class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
 
@@ -21,12 +34,14 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
         private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
         private const val ARG_SHELF_CATEGORY = "x-shelf-category"
+        private const val ARG_UNIVERSE_ID_CATEGORY = "x-shelf-univer-id"
 
-        fun newInstance(category: SimplifiedProductCategory, shelf: SimplifiedProductCategory, universe: String) = ProductFamilyFragment().apply {
+        fun newInstance(category: SimplifiedProductCategory, shelf: SimplifiedProductCategory, universe: String, universeId: Int) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(ARG_FAMILY_CATEGORY, category)
                 putParcelable(ARG_SHELF_CATEGORY, shelf)
                 putString(ARG_UNIVERSE_CATEGORY, universe)
+                putInt(ARG_UNIVERSE_ID_CATEGORY, universeId)
             }
         }
 
@@ -36,11 +51,15 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
     private lateinit var family: SimplifiedProductCategory
     private lateinit var shelf: SimplifiedProductCategory
     private lateinit var universeName: String
+    private var universeId by Delegates.notNull<Int>()
 
     override val luckyCartPosition: Int = 5
     override val luckyCartRepeatAfter: Int = 30
 
     private val activityViewModel: ProductFamiliesViewModel? by lazy { (activity as ProductFamiliesActivity?)?.viewModel }
+    private var dyptiqueViewModel: DyptiqueViewModel? = null
+
+    val compositeDisposable = CompositeDisposable()
 
 
     /* ***************** */
@@ -53,6 +72,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
             family = getParcelable(ARG_FAMILY_CATEGORY)!!
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
             universeName = getString(ARG_UNIVERSE_CATEGORY)!!
+            universeId = getInt(ARG_UNIVERSE_ID_CATEGORY)
         }
     }
 
@@ -61,6 +81,55 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         sharedViewModel.butterflyViewModel.stoFormat.observe(viewLifecycleOwner, { butterFlyModel ->
             productListViewManager.addCriteoButterFly(butterFlyModel)
         })
+    }
+
+    override fun manageButterFly(selectedFilters: List<Query.Filter>) {
+        super.manageButterFly(selectedFilters)
+        if (dyptiqueViewModel != null) return
+        activityViewModel?.let { viewModel ->
+            compositeDisposable += viewModel.fetchRetailMedia(RetailMediaRequest(firstCategoryId = universeId.toString(), secondCategoryId = shelf.id.toString(), thirdCategoryId = family.id.toString(), filterId = selectedFilters.firstOrNull()?.id))
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ dyptique ->
+                        dyptiqueViewModel = DyptiqueViewModel(dyptique = dyptique,
+                                shoppingCart = viewModel.shoppingCart,
+                                androidResources = AndroidResources(requireContext()),
+                                isUserConnected = viewModel.userSession.isSignedIn(),
+                                dyptiqueListener = object : DyptiqueListener {
+
+                                    override fun onRedirectionClicked(shopId: String) {
+                                        activity?.handleShopRedirection(shopId)
+                                    }
+
+                                    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+                                        (this@ProductFamilyFragment).onShoppingCartClick(model)
+                                    }
+
+                                    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+                                        this@ProductFamilyFragment.onShoppingCartQuantityClick(model, stoFormat)
+                                    }
+
+                                    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+                                        this@ProductFamilyFragment.onAddToFavouriteListClick(product)
+                                    }
+
+                                    override fun onRecommendationClick(product: Product) {
+
+                                    }
+
+                                    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+                                        this@ProductFamilyFragment.onShowDetails(productItemViewModel, productCellLayout,null)
+                                    }
+
+                                }).also {
+                            productListViewManager.setDyptique(it)
+                            tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                        }
+                    }, {
+
+                    })
+
+        }
     }
 
     override fun onResume() {
@@ -77,8 +146,16 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
     }
 
+    override fun onStop() {
+        dyptiqueViewModel?.dispose()
+        compositeDisposable.clear()
+        super.onStop()
+    }
+
     override fun getIdLuckyCart(): String = shelf.id.toString()
-    @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
+
+    @Inject
+    override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
     val sharedViewModel by activityViewModels<ButterFlyViewModelContainer>()
 
     override fun injectViewModel() {
@@ -93,9 +170,9 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
 
     override fun sendAddToCart(product: Product) {
         tagManager.sendAddToCartFromUniverses(product = product,
-                                              familyName = family.name,
-                                              shelfName = shelf.name,
-                                              universeName = universeName
+                familyName = family.name,
+                shelfName = shelf.name,
+                universeName = universeName
         )
     }
 

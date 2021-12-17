@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class OrderRecapUseCase(val checkoutInfosRepository: CheckoutInfosRepository) {

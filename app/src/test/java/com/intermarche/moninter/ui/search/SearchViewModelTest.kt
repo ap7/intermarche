@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -423,6 +424,7 @@ class SearchViewModelTest {
     @Test
     fun should_call_lucky_cart_when_have_id() {
         // Given
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getLuckyCartSearchId(), false)).willReturn(true)
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
@@ -439,6 +441,28 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("query", emptyList())
 
         verify(luckyCartUseCase).getLuckyCartAd(eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"))
+    }
+
+    @Test
+    fun should_call_lucky_cart_when_have_id_ff_off() {
+        // Given
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getLuckyCartSearchId(), false)).willReturn(false)
+        given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = listOf(),
+                        luckyCartSearchCategoryId = "123",
+                        containsAlcohol = false))
+            }
+        }
+        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES, "123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
+        searchViewModel.productListSubject.test()
+        searchViewModel.setSearchQuery("query", emptyList())
+
+        verify(luckyCartUseCase, never()).getLuckyCartAd(eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"))
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

@@ -339,8 +339,8 @@
     {
       "id": "criteo",
       "name": "Criteo",
-      "description": "Arrêt CRITEO au 31/12/21 23:59:59",
-      "isEnabled": false
+      "description": "Arrêt CRITEO au 31/03/22 23:59:59",
+      "isEnabled": true
     },
     {
       "id": "tech_mkp_cancel",

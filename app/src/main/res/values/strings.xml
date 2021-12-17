@@ -735,8 +735,8 @@
     <string name="payment_max_volume_cta">Voir mon panier</string>
     <string name="payment_max_amount_dialog_error_msg">Le montant de votre panier dépasse le maximum autorisé de %s, merci de retirer certains produits de votre panier pour passer commande.</string>
     <string name="payment_min_amount_dialog_error_msg">Le montant de votre panier n\'atteint pas le minimum autorisé de %s, merci de compléter votre commande</string>
-    <string name="payment_online_error_fallback_title">Votre paiement n’a pas pu aboutir</string>
-    <string name="payment_online_error_fallback_msg">En raison d’un problème sur le paiement en ligne votre paiement n’a pas pu aboutir. Nous vous recommandons :</string>
+    <string name="payment_online_error_fallback_title">Le paiement en ligne a échoué</string>
+    <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
     <string name="payment_online_error_fallback_cta">Choisir le paiement à la réception</string>
     <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string>
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>

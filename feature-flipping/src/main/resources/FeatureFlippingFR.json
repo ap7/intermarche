@@ -365,6 +365,10 @@
       "name": "Liste des alternatifs ConsoMieux",
       "description": "",
       "isEnabled": false
+    },{
+      "id": "tech_lucky_cart_search",
+      "name": "lucky Cart dans la recherche",
+      "isEnabled": false
     }
   ]
 }

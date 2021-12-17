@@ -347,6 +347,22 @@
       "name": "Courses minute",
       "description": "Nouvelle page Courses Minute depuis la home",
       "isEnabled": false
+    },
+    {
+      "id": "produits_categories_consomieux",
+      "name": "Produits Categories ConsoMieux",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "liste_des_alternatifs_consomieux",
+      "name": "Liste des alternatifs ConsoMieux",
+      "description": "",
+      "isEnabled": false
+    },{
+      "id": "tech_lucky_cart_search",
+      "name": "lucky Cart dans la recherche",
+      "isEnabled": false
     }
   ]
 }

@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -87,18 +88,20 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     val luckyCartAd: LiveData<LuckyCartAd?> = _luckyCartAd
 
     private var lucyCartCategorySearchId by Delegates.observable("") { _, _, newValue ->
-        if (newValue.isNotBlank()) {
-            luckyCartDisposable.clear()
-            luckyCartDisposable += loadLuckyCartBanner(newValue)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                        _luckyCartAd.value = it
-                    }, {
-                        Timber.e(it)
-                        _luckyCartAd.value = null
-                    })
+        if (FeatureFlippingConfig.isLuckyCartSearchEnabled()) {
+            if (newValue.isNotBlank()) {
+                luckyCartDisposable.clear()
+                luckyCartDisposable += loadLuckyCartBanner(newValue)
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe({
+                            _luckyCartAd.value = it
+                        }, {
+                            Timber.e(it)
+                            _luckyCartAd.value = null
+                        })
 
+            }
         }
     }
 

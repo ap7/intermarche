@@ -109,6 +109,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_long_request_timeout",
+      "name": "30s request timeout",
+      "description": "Pour le debug uniquement, allongement du timeout des requêtes à 30 secondes.",
+      "isEnabled": false
+    },
+    {
       "id": "fiche_carburant",
       "name": "Fiche carburant",
       "description": "",

@@ -84,6 +84,8 @@ class NetworkModule {
     companion object {
         const val CONNECTION_TIMEOUT = 10L
         const val READ_TIMEOUT = 10L
+        const val DEBUG_LONG_CONNECTION_TIMEOUT = 30L
+        const val DEBUG_LONG_READ_TIMEOUT = 30L
         const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
         const val USER_AGENT_ITM = "itm-android"
@@ -124,10 +126,17 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor, dataDomeInterceptor: DataDomeInterceptor): OkHttpClient {
-
         val builder = Builder()
-                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
-                .readTimeout(READ_TIMEOUT, SECONDS)
+                .connectTimeout(
+                    if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                        DEBUG_LONG_CONNECTION_TIMEOUT
+                    else CONNECTION_TIMEOUT,
+                    SECONDS)
+                .readTimeout(
+                    if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                        DEBUG_LONG_READ_TIMEOUT
+                    else READ_TIMEOUT,
+                    SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
                 })

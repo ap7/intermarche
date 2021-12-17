@@ -80,6 +80,9 @@ class ScanHistoryViewModel(
     fun isUserSignedIn() = userSession.isSignedIn()
 
     fun deleteEan(ean: String) {
+        listProductDetails?.firstOrNull {  it.product.idProduit == ean }?.let {
+            listProductDetails?.remove(it)
+        }
         listCellProductsScanned.value = listCellProductsScanned.value?.filter { it.product.idProduit != ean }?.toMutableList() ?: arrayListOf()
         scanHistoryUseCase.deleteEan(ean)
     }

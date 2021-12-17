@@ -47,7 +47,7 @@ data class DeliveryMethodJson(
         @SerializedName("montantSurcoutHabitationActif", alternate = ["housingExtraCostAmountEnabled"]) val hasLocationExtraCost: Boolean?,
         @SerializedName("montantSurcoutHabitation", alternate = ["housingExtraCostAmount"]) val locationExtraCostAmount: Double?,
         @SerializedName("typeEtage", alternate = ["floorType"]) val floorType: Int?,
-        @SerializedName("montantSurcoutVolumeActif", alternate = ["volumeExtraCostAmoutEnabled"]) val hasVolumeExtraCost: Boolean?,
+        @SerializedName("montantSurcoutVolumeActif", alternate = ["volumeExtraCostAmountEnabled"]) val hasVolumeExtraCost: Boolean?,
         @SerializedName("montantSurcoutVolume", alternate = ["volumeExtraCostAmount"]) val volumeExtraCostAmount: Double?,
         @SerializedName("volumeSurcout", alternate = ["extraCostVolume"]) val volumeExtraCost: Int?,
         @SerializedName("jours", alternate = ["days"]) val daysList: List<DayJson>?,

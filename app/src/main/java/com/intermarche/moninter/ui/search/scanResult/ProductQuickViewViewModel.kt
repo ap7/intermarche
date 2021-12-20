@@ -57,6 +57,7 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
+    val onRecommendationClicked : MutableLiveData<Product> = MutableLiveData()
 
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
@@ -72,7 +73,7 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
     }
 
     override fun onRecommendationClick(product: Product) {
-
+        onRecommendationClicked.value = product
     }
 
     override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {

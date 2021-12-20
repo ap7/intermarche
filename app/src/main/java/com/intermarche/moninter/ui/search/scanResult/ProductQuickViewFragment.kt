@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -225,6 +226,12 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         })
         viewModel.shouldAskFeedbackLiveData.observe(viewLifecycleOwner, {
             if (it) showFeedbackDialog()
+        })
+
+        viewModel.onRecommendationClicked.observe(viewLifecycleOwner, { product ->
+            activity?.let {
+                startActivity(RecommendationActivity.createIntent(it, product))
+            }
         })
 
         binding.quickView.productCell.background = null

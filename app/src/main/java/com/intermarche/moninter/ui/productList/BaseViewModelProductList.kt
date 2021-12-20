@@ -88,7 +88,7 @@ open class BaseViewModelProductList<T>(
             is State.Success -> RequestState.Success(
                     ProductsFilters(
                             filters = it.data.filters,
-                            totalProductCount = it.data.products.size
+                            totalProductCount = it.data.totalProductCount
                     )
             )
             is State.Loading -> RequestState.Loading()

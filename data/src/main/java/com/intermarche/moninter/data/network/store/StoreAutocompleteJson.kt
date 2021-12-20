@@ -8,7 +8,7 @@ data class StoreAutocompleteResponseJson(
 
 data class StoreAutocompleteJson(
     @SerializedName("storeId") val storeId: String,
-    @SerializedName("modelLabel") val modelLabel: String,
+    @SerializedName("modelLabel") val modelLabel: String?,
     @SerializedName("tradeNameLabel") val tradeNameLabel: String,
     @SerializedName("address") val address: AddressAutocompleteJson
 ) {

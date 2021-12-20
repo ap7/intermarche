@@ -6,7 +6,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class StoreAutocomplete(
     val storeId: String,
-    val modelLabel: String,
+    val modelLabel: String?,
     val tradeNameLabel: String,
     val address: AddressAutocomplete
 ) : Parcelable {

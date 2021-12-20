@@ -88,7 +88,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     private val binding by bind<AccountSavContactFormDetailLayoutBinding>(R.id.account_sav_contact_form_details_layout)
 
     private val autoCompleteCityAdapter by lazy {
-        ArrayAdapter<String>(this, layout.simple_dropdown_item_1line)
+        StoreAutocompleteAdapter(this, layout.simple_list_item_1)
     }
     private val placesQueryList = mutableMapOf<String, StoreAutocomplete>()
 
@@ -193,6 +193,9 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         cityTextInput.apply {
             wording = viewModel.cityStore.get()
             textChangeListener = viewModel.cityStore::set
+            editText?.let {
+                it.setOnTouchListener(it.getDrawableRightOnTouchListener { viewModel.cityStore.set("") })
+            }
         }
 
         // orderNumber
@@ -310,12 +313,13 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         viewModel.storeAutocompleteOptions.observe(this) { listStores ->
             autoCompleteCityAdapter.clear()
             placesQueryList.clear()
-            listStores.forEach {
+            val listAutocompleteStrings = listStores.map {
                 val readableName = getReadableNameFromAutocomplete(it)
                 placesQueryList[readableName] = it
-                autoCompleteCityAdapter.add(readableName)
+                readableName
             }
-            autoCompleteCityAdapter.notifyDataSetChanged()
+            autoCompleteCityAdapter.stores = listAutocompleteStrings
+            autoCompleteCityAdapter.filter.filter(account_contact_form_detail_city_store_auto_complete.text, null);
         }
     }
 

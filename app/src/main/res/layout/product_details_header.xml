@@ -201,6 +201,7 @@
                 android:layout_height="@dimen/score_image_height"
 				android:onClick="@{() -> model.onEcoscoreTopClicked()}"
 				android:layout_marginStart="@dimen/value_32dp"
+				android:layout_marginEnd="@dimen/value_32dp"
 				android:contentDescription="@null" />
 
            <ImageView
@@ -209,7 +210,6 @@
                 visible="@{model.francoScoreVisibility}"
                 android:layout_width="@dimen/score_image_width"
                 android:layout_height="@dimen/score_image_height"
-                android:layout_marginStart="@dimen/value_32dp"
                 android:contentDescription="@null" />
 		</LinearLayout>
         <LinearLayout android:layout_width="match_parent"

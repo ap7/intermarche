@@ -20,4 +20,5 @@ data class SavContactFormInformations(val city: String?,
                                       val productName: String?,
                                       val productBarcode: String?,
                                       val productBatchNumber: String?,
+                                      val idPdv: String?,
                                       val productExpirationDate: String?)

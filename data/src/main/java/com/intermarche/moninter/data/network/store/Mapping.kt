@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.store.Store.GeoIdentity
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.domain.store.StoreAutocomplete
 import com.intermarche.moninter.domain.store.StoreNews
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -51,6 +52,31 @@ internal fun StoreJson.toStore(): Store {
                  exceptionalDates = exceptionalDates,
                  storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons))
 
+}
+
+fun StoreAutocompleteJson.toStoreAutocomplete(): StoreAutocomplete {
+    return StoreAutocomplete(
+        storeId = storeId,
+        modelLabel = modelLabel,
+        tradeNameLabel = tradeNameLabel,
+        address = address.toAddressAutocomplete()
+    )
+}
+
+fun StoreAutocompleteJson.AddressAutocompleteJson.toAddressAutocomplete(): StoreAutocomplete.AddressAutocomplete {
+    return StoreAutocomplete.AddressAutocomplete(
+        catchmentArea = catchmentArea,
+        address = address,
+        additionalAddress = additionalAddress,
+        postCode = postCode,
+        longitude = longitude,
+        latitude = latitude,
+        townLabel = townLabel,
+        typeAddress = typeAddress,
+        source = source,
+        score = score,
+        sourceGPS = sourceGPS
+    )
 }
 
 private fun ServiceJson.toService(): Service = Service(serviceCode, serviceName)

@@ -25,6 +25,7 @@ data class SavContactFormInformationsJson(@SerializedName("ville") val city: Str
                                           @SerializedName("nomProduit") val productName: String?,
                                           @SerializedName("identifiantProduit") val productBarcode: String?,
                                           @SerializedName("numeroLot") val productBatchNumber: String?,
+                                          @SerializedName("idPdv") val idPdv: String?,
                                           @SerializedName("dateLimiteConsommation") val productExpirationDate: String?)
 
 fun SavContactFormRequest.toJson(): SavContactFormRequestJson {
@@ -44,5 +45,5 @@ fun SavContactFormClient.toJson() : SavContactFormClientJson {
 }
 
 fun SavContactFormInformations.toJson(): SavContactFormInformationsJson {
-    return SavContactFormInformationsJson(city, operationName, orderNumber, fidNumber, productName, productBarcode, productBatchNumber, productExpirationDate)
+    return SavContactFormInformationsJson(city, operationName, orderNumber, fidNumber, productName, productBarcode, productBatchNumber, idPdv, productExpirationDate)
 }

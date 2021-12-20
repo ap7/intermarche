@@ -1,6 +1,10 @@
 package com.intermarche.moninter.data.network.account.sav
 
+import com.intermarche.moninter.data.network.store.StoreAutocompleteJson
+import com.intermarche.moninter.data.network.store.StoreAutocompleteResponseJson
+import com.intermarche.moninter.domain.store.Store
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -22,4 +26,11 @@ interface SavApi {
     @Multipart
     @POST("/consommateur/v1/consommateurs/contact")
     fun uploadContactForm(@Part("demande") demand: RequestBody, @Part file: MultipartBody.Part?): Completable
+
+    @GET("/pdvs/v1/stores")
+    fun getPdvsAutocomplete(
+        @Query("scope") scope: String,
+        @Query("postalCodeOrCity") request: String
+    ): Single<StoreAutocompleteResponseJson>
+
 }

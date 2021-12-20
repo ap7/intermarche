@@ -2,17 +2,19 @@ package com.intermarche.moninter.data.network.account.sav
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.store.toStoreAutocomplete
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavContactFormRequest
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.domain.sav.SendMessageRequest
+import com.intermarche.moninter.domain.store.StoreAutocomplete
 import io.reactivex.Completable
 import io.reactivex.Single
+import java.io.InputStream
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.io.InputStream
 
 class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>, val contactFormCache: Cache<Array<ContactFormTheme>>) : SavRepository {
 
@@ -61,5 +63,18 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
         return savApi.uploadContactForm(
                 demand = Gson().toJson(contactFormRequest.toJson()).toRequestBody("application/json".toMediaTypeOrNull()),
                 file = fileToSend)
+    }
+
+    override fun getPdvForSav(
+        request: String
+    ): Single<List<StoreAutocomplete>> {
+        return savApi.getPdvsAutocomplete(
+            "AUTOCOMPLETE",
+            request
+        ).map {
+            it.storeInfoList.map {
+                it.toStoreAutocomplete()
+            }
+        }
     }
 }

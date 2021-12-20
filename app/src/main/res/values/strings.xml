@@ -1300,7 +1300,7 @@
     <string name="account_contact_form_detail_lastname">Nom</string>
     <string name="account_contact_form_detail_email">Email</string>
     <string name="account_contact_form_detail_phone">Téléphone</string>
-    <string name="account_contact_form_detail_city">Ville de votre magasin</string>
+    <string name="account_contact_form_detail_city_store">Votre magasin</string>
     <string name="account_contact_form_detail_order_number">Numéro de commande</string>
     <string name="account_contact_form_detail_fid_number">Votre Nº de carte de fidélité</string>
     <string name="account_contact_form_detail_operation">Nom de l\'opération</string>

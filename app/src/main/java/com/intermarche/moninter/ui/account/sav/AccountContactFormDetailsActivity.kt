@@ -11,13 +11,13 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import androidx.documentfile.provider.DocumentFile
-import com.google.android.libraries.places.api.model.TypeFilter.REGIONS
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountSavContactFormDetailLayoutBinding
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.sav.ContactFormType
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType
+import com.intermarche.moninter.domain.store.StoreAutocomplete
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
@@ -28,7 +28,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.getDrawableRightOnTouchListener
-import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
@@ -45,14 +44,14 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
-import kotlinx.android.synthetic.main.account_sav_contact_form_detail_layout.*
-import org.threeten.bp.LocalDate
-import timber.log.Timber
 import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
 import kotlin.collections.set
+import kotlinx.android.synthetic.main.account_address_billing_edit_activity.address_billing_auto_complete
+import kotlinx.android.synthetic.main.account_sav_contact_form_detail_layout.account_contact_form_detail_city_store_auto_complete
+import org.threeten.bp.LocalDate
+import timber.log.Timber
 
 class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav_contact_form_detail_layout, Type.ACCOUNT) {
 
@@ -91,13 +90,13 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     private val autoCompleteCityAdapter by lazy {
         ArrayAdapter<String>(this, layout.simple_dropdown_item_1line)
     }
-    private val placesQueryList = mutableMapOf<String, PlaceQuery>()
+    private val placesQueryList = mutableMapOf<String, StoreAutocomplete>()
 
     private val firstNameTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_textinput_detail)
     private val lastNameTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_lastname)
     private val emailTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_email)
     private val phoneTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_phone)
-    private val cityTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_city)
+    private val cityTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_city_store)
     private val orderNumberTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_order_number)
     private val fidNumberTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_fid_number)
     private val operationNameTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_operation)
@@ -192,9 +191,8 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
 
         // city
         cityTextInput.apply {
-            wording = viewModel.city.get()
-            validator = Field.CityField::validate
-            textChangeListener = viewModel.city::set
+            wording = viewModel.cityStore.get()
+            textChangeListener = viewModel.cityStore::set
         }
 
         // orderNumber
@@ -296,35 +294,32 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     }
 
     private fun initCityAutoComplete() {
-        binding.accountContactFormDetailCityAutoComplete.setAdapter(autoCompleteCityAdapter)
-        account_contact_form_detail_city_auto_complete.setOnItemClickListener { parent, view, position, id ->
+        binding.accountContactFormDetailCityStoreAutoComplete.setAdapter(autoCompleteCityAdapter)
+        account_contact_form_detail_city_store_auto_complete.setOnItemClickListener { parent, view, position, id ->
             autoCompleteCityAdapter.getItem(position)?.let { cityName ->
                 placesQueryList[cityName]?.let {
                     autoCompleteCityAdapter.clear()
                     placesQueryList.clear()
-                    viewModel.setSecondAddressText(it.primaryText)
+                    viewModel.setSelectedStore(it, getReadableNameFromAutocomplete(it))
                     address_billing_auto_complete?.dismissDropDown()
                 }
             }
         }
 
-        compositeDisposable += viewModel.observePlaceQuerysResult(REGIONS)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    autoCompleteCityAdapter.clear()
-                    placesQueryList.clear()
-                }
-                .subscribe({
-                               if (!placesQueryList.containsKey(it.fullText)) {
-                                   placesQueryList[it.fullText] = it
-                                   autoCompleteCityAdapter.add(it.fullText)
-                                   autoCompleteCityAdapter.notifyDataSetChanged()
-                               }
-                           }, {
-                               Timber.e(it.toString())
-                           })
+        viewModel.configureAutoComplete()
+        viewModel.storeAutocompleteOptions.observe(this) { listStores ->
+            autoCompleteCityAdapter.clear()
+            placesQueryList.clear()
+            listStores.forEach {
+                val readableName = getReadableNameFromAutocomplete(it)
+                placesQueryList[readableName] = it
+                autoCompleteCityAdapter.add(readableName)
+            }
+            autoCompleteCityAdapter.notifyDataSetChanged()
+        }
     }
+
+    private fun getReadableNameFromAutocomplete(store: StoreAutocomplete) = store.modelLabel + " " + store.address.townLabel + " " + store.address.postCode + " - " + store.address.address
 
     private fun sendForm() {
         if (formValidator.validateForm()) {

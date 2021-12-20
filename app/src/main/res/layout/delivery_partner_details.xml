@@ -16,7 +16,7 @@
             imageUrl="@{model.partnerImageUrl}"
             visible="@{model.partnerVisible &amp;&amp; model.partnerImageUrl != null}"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/value_32dp"
             android:layout_marginTop="@dimen/value_4dp"
             tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
 

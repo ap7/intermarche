@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.product
 
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.utils.RequestState
 import io.reactivex.Completable
@@ -8,7 +9,6 @@ import junit.framework.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -25,7 +25,7 @@ class FiltrableProductListUseCaseTest {
             override val filtersState: Observable<RequestState<ProductsFilters>>
                 get() = TODO("Not yet implemented")
             override var filters: List<Query.Filter> = emptyList()
-            override val currentSort: Sort = Sort.DEFAULT
+            override var currentSort: Sort = Sort.DEFAULT
             override val isSortable: Boolean = true
 
             override fun updateFilters(): Completable {
@@ -34,6 +34,10 @@ class FiltrableProductListUseCaseTest {
             }
 
             override fun setSort(sort: Sort) {}
+            override fun clearFilterAndSort(): Completable {
+                updateFiltersCallCount=1
+                return Completable.complete()
+            }
         }
     }
 
@@ -141,11 +145,12 @@ class FiltrableProductListUseCaseTest {
         useCase.filters = listOf(filter1, filter2, filter3)
 
         // When
-        val res = useCase.clearFilters().test()
+        val res = useCase.resetFilterAndSort().test()
 
         // Then
         res.assertComplete()
         assertEquals(1, updateFiltersCallCount)
+        Truth.assertThat(useCase.currentSort).isEqualTo(Sort.DEFAULT)
         assertEquals(listOf(
             filter1.copy(state = Query.FilterState.ENABLED),
             filter2.copy(state = Query.FilterState.ENABLED),

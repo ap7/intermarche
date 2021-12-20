@@ -235,6 +235,18 @@ open class BaseViewModelProductList<T>(
         return Completable.complete()
     }
 
+    override fun clearFilterAndSort(): Completable {
+        withSearchCache.set(false)
+
+        val currentQueryParams = queryParams.value
+        currentQueryParams.page = 1
+        currentQueryParams.filters = emptyList()
+        currentQueryParams.sort = currentSort
+
+        queryParams.accept(currentQueryParams)
+        return Completable.complete()
+    }
+
     override fun retry(): Completable {
         retry.accept(Unit)
         return Completable.complete()

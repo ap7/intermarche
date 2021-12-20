@@ -24,12 +24,13 @@ enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Que
 interface FiltrableProductListUseCase {
     val filtersState: Observable<RequestState<ProductsFilters>>
     var filters: List<Query.Filter>
-    val currentSort: Sort
+    var currentSort: Sort
 
     val isSortable: Boolean
 
     fun updateFilters(): Completable
     fun setSort(sort: Sort)
+    fun clearFilterAndSort(): Completable
     fun retry(): Completable {
         return updateFilters()
     }
@@ -63,9 +64,10 @@ interface FiltrableProductListUseCase {
         return updateFilters()
     }
 
-    fun clearFilters(): Completable {
+    fun resetFilterAndSort(): Completable {
         filters.forEach { it.state = Query.FilterState.ENABLED }
-        return updateFilters()
+        currentSort = Sort.DEFAULT
+        return clearFilterAndSort()
     }
 
 }

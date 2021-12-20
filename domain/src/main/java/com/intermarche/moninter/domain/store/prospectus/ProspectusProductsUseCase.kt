@@ -18,7 +18,7 @@ class ProspectusProductsUseCase(
     private val prospectusRepository: ProspectusRepository
 ): FiltrableProductListUseCase {
 
-    override val currentSort: Sort = Sort.DEFAULT
+    override var currentSort: Sort = Sort.DEFAULT
 
     override var filters: List<Query.Filter> = emptyList()
     private val stateSubject =
@@ -28,6 +28,9 @@ class ProspectusProductsUseCase(
     override val isSortable: Boolean = false
 
     override fun setSort(sort: Sort) {}
+    override fun clearFilterAndSort(): Completable {
+        return updateFilters()
+    }
 
     override val filtersState: Observable<RequestState<ProductsFilters>> = stateSubject.map {
         when(it) {
@@ -99,4 +102,5 @@ class ProspectusProductsUseCase(
             .doOnError { stateSubject.onNext(RequestState.Error(it)) }
             .toCompletable()
     }
+
 }

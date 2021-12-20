@@ -160,7 +160,7 @@ class ProductListViewModelTest {
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
-        viewModel.clearFilters()
+        viewModel.resetFilterAndSort()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()

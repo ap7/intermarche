@@ -99,7 +99,7 @@ class FiltersViewModel(
                     }
 
                     is Action.ClearFilters -> {
-                        compositeDisposable += parentViewModel.clearFilters()
+                        compositeDisposable += parentViewModel.resetFilterAndSort()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({
@@ -143,7 +143,7 @@ class FiltersViewModel(
                             val filtersResult = it.data
                             State.Ready(
                                     filters = buildFilters(filtersResult.filters),
-                                    hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED },
+                                    hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED } || parentViewModel.currentSort != Sort.DEFAULT,
                                     productCount = filtersResult.totalProductCount
                             )
                         }

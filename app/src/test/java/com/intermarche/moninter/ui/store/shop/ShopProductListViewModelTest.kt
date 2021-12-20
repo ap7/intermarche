@@ -182,7 +182,7 @@ class ShopProductListViewModelTest {
         viewModel.setCategory(shop.shopId, "12")
 
         // When
-        viewModel.clearFilters()
+        viewModel.resetFilterAndSort()
 
         // Then
         observer.assertNotComplete()

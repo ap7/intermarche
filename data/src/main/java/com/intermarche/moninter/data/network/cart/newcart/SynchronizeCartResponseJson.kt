@@ -103,7 +103,14 @@ class SynchronizeCartResponseJson {
                 @SerializedName("stocks") val noStockProducts: List<InvalidItem> = emptyList(),
                 @SerializedName("partialStocks") val stockChanged: List<InvalidItem> = emptyList(),
                 @SerializedName("clientItems") val unsynchronizedClientItems: List<InvalidItem> = emptyList(),
-                @SerializedName("volume") val volumeConflict: List<VolumeConflict> = emptyList())
+                @SerializedName("volume") val volumeConflict: List<VolumeConflict> = emptyList(),
+                @SerializedName("deliveryMethods") val deliveryMethods: List<InvalidDeliveryMethod> = emptyList())
+
+        data class InvalidDeliveryMethod(
+            @SerializedName("items") val items: List<InvalidItem>?,
+            @SerializedName("authorizedPaymentTypes") val authorizedPaymentTypes: List<String>?,
+            @SerializedName("deliveryMethod") val deliveryMethod: String?
+        )
 
         data class VolumeConflict(
                 @SerializedName("deliveryTypeAuthorizedVolume") val deliveryTypeAuthorizedVolume: List<DeliveryTypeAuthorizedVolume> = emptyList()

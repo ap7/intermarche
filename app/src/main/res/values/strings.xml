@@ -284,6 +284,8 @@
     <string name="today">Aujourd\'hui</string>
     <string name="tomorrow">Demain</string>
 
+    <string name="delivery_method_error_authorized_payment">Le mode de livraison choisi ne permet pas de vous livrer l\'intégralité de votre panier. Les produits de nos partenaires bénéficient d\'un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string>
+
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
     <string name="delivery_slot_picker_list_header_unavailable">Indisponible</string>

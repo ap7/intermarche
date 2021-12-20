@@ -230,26 +230,33 @@ class DeliveryMethodsMainViewModel(
             Store.AccessMode.SHIPPING -> R.drawable.img_shipping
         }
 
-        chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
+        return chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
             if (!deliveryMethod.isAboveMinimumOrder(getCartPrice())) {
-                return EmptyStateModel(
-                    title = getStringI18N(R.string.delivery_empty_state_title,
-                        PriceFormatter.format(price = deliveryMethod.minAmount)),
+                EmptyStateModel(
+                    title = getStringI18N(
+                        R.string.delivery_empty_state_title,
+                        PriceFormatter.format(price = deliveryMethod.minAmount)
+                    ),
                     imageRef = imageRef,
                     desc = R.string.delivery_empty_state_msg
                 )
-            } else if (deliveryMethod.errorMaxVolumeExceeded != null) {
-                return EmptyStateModel(
+            } else deliveryMethod.errors.firstOrNull()?.let {
+                EmptyStateModel(
                     title = R.string.information,
-                    desc = getStringI18N(R.string.payment_max_volume_error_empty_state,
-                        deliveryMethod.errorMaxVolumeExceeded.toString()),
+                    desc = when (it) {
+                        is DeliveryMethod.Error.VolumeConflict ->
+                            getStringI18N(
+                                R.string.payment_max_volume_error_empty_state,
+                                it.authorizedVolume.toString()
+                            )
+                        is DeliveryMethod.Error.AuthorizedPaymentTypes ->
+                            R.string.delivery_method_error_authorized_payment
+                    },
                     imageRef = imageRef,
                     primaryActionLabel = R.string.payment_max_volume_cta,
-                    primaryAction = { actionNavigate.pushEvent(BackToCart) }
-                    )
+                    primaryAction = { actionNavigate.pushEvent(BackToCart) })
             }
         }
-        return null
     }
 
 

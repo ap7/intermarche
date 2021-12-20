@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.checkout.Data
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
@@ -376,5 +378,78 @@ class MappingTest {
                                                freeShipping = false)
         // Then
         Truth.assertThat(timeSlotJson.toTimeSlot(date)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_deliveries_no_error() {
+        // Given
+        val json = null
+
+        // When
+        val obtained = json.toDeliveryMethodError(DRIVE)
+
+        // Then
+        assertEquals(obtained, emptySet<DeliveryMethod.Error>())
+    }
+
+    @Test
+    fun should_map_deliveries_volume_error() {
+        // Given
+        val json = SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson(
+            invalid = SynchronizeCartResponseJson.ShoppingCartJsonV2.CheckoutConflictsJson(
+                volumeConflict = listOf(
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.VolumeConflict(listOf(
+                        SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryTypeAuthorizedVolume(
+                            deliveryType = "DRIVE",
+                            authorizedVolume = 60))))),
+            unsynchronized = null)
+
+        // When
+        val obtained = json.toDeliveryMethodError(DRIVE)
+
+        // Then
+        assertEquals(setOf(DeliveryMethod.Error.VolumeConflict(60)), obtained)
+    }
+
+
+    @Test
+    fun should_map_deliveries_authorized_payment_type_error() {
+        // Given
+        val json = SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson(
+            invalid = SynchronizeCartResponseJson.ShoppingCartJsonV2.CheckoutConflictsJson(
+                deliveryMethods = listOf(
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
+                        items = null,
+                        authorizedPaymentTypes = listOf("EN_LIGNE"),
+                        deliveryMethod = "DRIVE"),
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
+                        items = null,
+                        authorizedPaymentTypes = listOf("EN_LIGNE"),
+                        deliveryMethod = "DRIVE_24"),
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
+                        items = null,
+                        authorizedPaymentTypes = listOf("EN_LIGNE"),
+                        deliveryMethod = "STORE_PICK_UP"),
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
+                        items = null,
+                        authorizedPaymentTypes = listOf("EN_LIGNE"),
+                        deliveryMethod = "HOME_DELIVERY"),
+                )),
+            unsynchronized = null)
+
+        // When
+        val obtainedDrive = json.toDeliveryMethodError(DRIVE)
+        val obtainedDrive24 = json.toDeliveryMethodError(DRIVE24)
+        val obtainedPickup = json.toDeliveryMethodError(PICKUP)
+        val obtainedShipping = json.toDeliveryMethodError(SHIPPING)
+
+        // Then
+        val expected = setOf(DeliveryMethod.Error.AuthorizedPaymentTypes(
+            listOf(DeliveryMethod.PaymentOption.Type.ONLINE)))
+
+        assertEquals(expected, obtainedDrive)
+        assertEquals(expected, obtainedDrive24)
+        assertEquals(expected, obtainedPickup)
+        assertEquals(expected, obtainedShipping)
     }
 }

@@ -81,12 +81,34 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
             hasMobileParking = hasMobileParking ?: false,
             isMovingForThePlanet = isMovingForThePlanet ?: false,
             serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) },
-            errorMaxVolumeExceeded = metadata?.invalid?.volumeConflict?.firstOrNull()?.
-                deliveryTypeAuthorizedVolume?.find { it.deliveryType == deliveryType }?.
-                authorizedVolume
+            errors = metadata.toDeliveryMethodError(accessMode)
     )
 }
 
+internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeliveryMethodError(accessMode: AccessMode): Set<DeliveryMethod.Error> {
+    val errors = mutableSetOf<DeliveryMethod.Error>()
+    this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
+        ?.find { it.deliveryType.toAccessMode() == accessMode }
+        ?.authorizedVolume?.let {
+            errors.add(DeliveryMethod.Error.VolumeConflict(it))
+        }
+
+    this?.invalid?.deliveryMethods
+        ?.firstOrNull {
+            when(it.deliveryMethod) {
+                "DRIVE" -> DRIVE == accessMode
+                "DRIVE_24" -> DRIVE24 == accessMode
+                "STORE_PICK_UP" -> PICKUP == accessMode
+                "HOME_DELIVERY",
+                "MKP_DELIVERY" -> SHIPPING == accessMode
+                else -> false
+            }
+        }?.authorizedPaymentTypes?.let {
+            errors.add(DeliveryMethod.Error.AuthorizedPaymentTypes(it.map { it.toPaymentType() }))
+        }
+
+    return errors
+}
 
 internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)

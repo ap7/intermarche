@@ -2,7 +2,7 @@
   "features": [
     {
       "id": "app_rating_popup",
-      "name": "notation de l'app PT",
+      "name": "notation de l'app",
       "description": "",
       "isEnabled": true
     },
@@ -106,6 +106,12 @@
       "id": "display_wording_id",
       "name": "Afficher les IDs des wordings",
       "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_long_request_timeout",
+      "name": "30s request timeout",
+      "description": "Pour le debug uniquement, allongement du timeout des requêtes à 30 secondes.",
       "isEnabled": false
     },
     {

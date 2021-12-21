@@ -1,6 +1,8 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
+import android.content.Context
+import android.webkit.CookieManager
 import androidx.annotation.Nullable
 import co.datadome.sdk.DataDomeInterceptor
 import co.datadome.sdk.DataDomeSDK
@@ -75,7 +77,9 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import timber.log.Timber
 import java.io.File
+import java.lang.Exception
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
 
@@ -464,8 +468,47 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideXanderApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory, okHttpClient: OkHttpClient): XanderApi {
+    fun provideXanderApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory,context: Context): XanderApi {
+        val okHttpClient = OkHttpClient.Builder()
+                .connectTimeout(
+                        CONNECTION_TIMEOUT,
+                        SECONDS
+                )
+                .readTimeout(
+                        READ_TIMEOUT,
+                        SECONDS
+                )
+                .addInterceptor(HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                })
+                .addNetworkInterceptor {chain->
+                    val request = chain.request()
+                    val newRequestBuilder = request.newBuilder()
+                    getXanderCookie()?.let {
+                        newRequestBuilder.addHeader("Cookie",it)
+                    }
+                    chain.proceed(newRequestBuilder.build())
+                }.build()
         return buildRetrofit(okHttpClient, urlEnvConfig.xanderApiBaseUrl, gsonConverterFactory)
                 .create(XanderApi::class.java)
     }
 }
+
+const val XANDER_COOKIE_DOMAIN = "https://mediation.adnxs.com"
+fun getXanderCookie(): String? {
+    try {
+        val cm = CookieManager.getInstance()
+        if (cm == null) {
+            Timber.e("Unable to find a CookieManager")
+            return null
+        }
+        return cm.getCookie(XANDER_COOKIE_DOMAIN)
+    } catch (e: Exception) {
+        // Catches PackageManager$NameNotFoundException for webview
+        Timber.e("Unable to find a CookieManager - Exception: " + e.message)
+    }
+    return null
+}
+
+
+

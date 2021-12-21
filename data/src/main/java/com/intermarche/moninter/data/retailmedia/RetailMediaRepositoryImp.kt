@@ -19,7 +19,7 @@ class RetailMediaRepositoryImp(private val xanderApi: XanderApi, private val gso
     }
 
     override fun fetchAds(request: RetailMediaRequest): Single<RetailMediaAd> {
-        return xanderApi.fetchAdds(request.prepareRequest())
+        return xanderApi.fetchAdds(request.prepareRequest(),request.userAgent?:"")
                 .map {
                     val ads = it.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
                     ads?.nativeAdJson?.let {

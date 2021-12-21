@@ -1,11 +1,13 @@
 package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
@@ -71,6 +73,7 @@ import kotlinx.android.parcel.Parcelize
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
+import java.lang.Exception
 import javax.inject.Inject
 
 
@@ -422,7 +425,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     private fun manageButterFly(selectedFilters: List<Filter>) {
-        disposables += viewModel.fetchDyptique(selectedFilters)
+        val userAgent = this.getXanderUserAgent()
+        disposables += viewModel.fetchDyptique(selectedFilters, userAgent)
                 .subscribe({ dyptique ->
                     dyptiqueViewModel?.dispose()
                     dyptiqueViewModel = DyptiqueViewModel(dyptique = dyptique,
@@ -718,3 +722,4 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
 }
+

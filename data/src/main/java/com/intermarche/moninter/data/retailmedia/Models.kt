@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.retailmedia
 
+import android.content.Context
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.retailmedia.*
 

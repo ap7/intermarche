@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.search
 
+import android.content.Context
 import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -48,6 +50,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
+import java.lang.Exception
 import java.util.*
 import kotlin.math.max
 import kotlin.properties.Delegates
@@ -158,7 +161,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     }
 
 
-    fun fetchDyptique(selectedFilters: List<Query.Filter>): Single<Dyptique> {
+    fun fetchDyptique(selectedFilters: List<Query.Filter>,userAgent:String?): Single<Dyptique> {
         val shouldCheckForUpdate = if (lastDyptiqueSearchKeyWordSent.isEmpty()) {
             true
         } else {
@@ -167,7 +170,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         lastDyptiqueSearchKeyWordSent = currentSearchKeyWord
         lastFilterDyptiqueSent = selectedFilters.firstOrNull()?.id
 
-        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(RetailMediaRequest(searchKeyword = lastDyptiqueSearchKeyWordSent, filterId = lastFilterDyptiqueSent))
+        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(RetailMediaRequest(searchKeyword = lastDyptiqueSearchKeyWordSent, filterId = lastFilterDyptiqueSent, userAgent = userAgent))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread()) else Single.error(DyptiqueNoNeedForUpdate())
 
@@ -197,5 +200,6 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 }
 
 class DyptiqueNoNeedForUpdate : Throwable("No need for update in Dyptique")
+
 
 

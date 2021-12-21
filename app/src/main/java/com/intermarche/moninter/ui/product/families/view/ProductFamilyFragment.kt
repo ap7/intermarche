@@ -13,15 +13,16 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
+import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -87,7 +88,8 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         super.manageButterFly(selectedFilters)
         if (dyptiqueViewModel != null) return
         activityViewModel?.let { viewModel ->
-            compositeDisposable += viewModel.fetchRetailMedia(RetailMediaRequest(firstCategoryId = universeId.toString(), secondCategoryId = shelf.id.toString(), thirdCategoryId = family.id.toString(), filterId = selectedFilters.firstOrNull()?.id))
+            val userAgent = activity?.getXanderUserAgent()
+            compositeDisposable += viewModel.fetchRetailMedia(RetailMediaRequest(firstCategoryId = universeId.toString(), secondCategoryId = shelf.id.toString(), thirdCategoryId = family.id.toString(), filterId = selectedFilters.firstOrNull()?.id, userAgent = userAgent))
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ dyptique ->
@@ -146,10 +148,11 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
     }
 
-    override fun onStop() {
+
+    override fun onDestroy() {
         dyptiqueViewModel?.dispose()
         compositeDisposable.clear()
-        super.onStop()
+        super.onDestroy()
     }
 
     override fun getIdLuckyCart(): String = shelf.id.toString()

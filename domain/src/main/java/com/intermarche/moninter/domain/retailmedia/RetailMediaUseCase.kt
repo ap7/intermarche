@@ -60,4 +60,4 @@ class RetailMediaUseCase(private val repository: RetailMediaRepository, private 
 }
 
 
-data class RetailMediaRequest(val firstCategoryId: String? = null, val secondCategoryId: String? = null, val thirdCategoryId: String? = null, val filterId: String? = null, val searchKeyword: String? = null)
+data class RetailMediaRequest(val firstCategoryId: String? = null, val secondCategoryId: String? = null, val thirdCategoryId: String? = null, val filterId: String? = null, val searchKeyword: String? = null,val userAgent: String? = null)

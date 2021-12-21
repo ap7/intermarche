@@ -18,6 +18,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.webkit.WebSettings
+import android.webkit.WebView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -46,6 +48,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
@@ -379,3 +382,13 @@ fun Context.spToPx(sp: Float): Float {
 
 fun isAppOnForeground() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(RESUMED)
 fun isAppOnBackground() = !isAppOnForeground()
+
+fun Context.getXanderUserAgent():String?{
+    return try {
+        WebSettings.getDefaultUserAgent(this)
+    }catch (e: java.lang.Exception){
+        Timber.e("Unable to find a userAgent - Exception: " + e.message)
+        null
+    }
+
+}

@@ -73,7 +73,7 @@ class UrlEnvConfig private constructor(
                 mkpStep1Cart = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                 mkpOrders = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                 favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                 luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                 paymentEnv = "/payment/v1/payments/")
 

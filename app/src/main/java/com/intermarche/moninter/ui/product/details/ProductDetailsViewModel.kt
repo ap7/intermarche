@@ -277,6 +277,7 @@ open class ProductDetailsViewModel(
         const val ENERGY_CDN_REPO = "energy/"
         const val FRANCO_SCORE_REPO = "Labels-Francoscore/"
         const val FRANCO_SCORE_IMAGE_URL_PATH = "FRANCOSCORE_"
+        const val CATEGORY_QUALITY_LOCAL_PRODUCER = "34"
     }
     /* ****************************************
      * Exposed vals : static
@@ -961,10 +962,10 @@ open class ProductDetailsViewModel(
             ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed =
                 productAlternativesSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed =
-                productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false
+                productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false || !isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.INDEXES -> tab.shouldBeDisplayed =
                 productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false && !(scoreInnitViewModel.get()?.isPresent
-                    ?: true)
+                    ?: true) && isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.SELLER -> tab.shouldBeDisplayed =
                 hasMarketPlaceSeller
             ProductDetailsActivity.NavigationTabs.OFFERS -> {
@@ -975,6 +976,11 @@ open class ProductDetailsViewModel(
         return tab
     }
 
+    private fun isLocalProducerProduct() : Boolean {
+        return  product.pictograms.firstOrNull {
+            it.idCategory == QUALITY_LOCAL_PRODUCER.id
+        }?.imageUrl == CATEGORY_QUALITY_LOCAL_PRODUCER
+    }
     fun getTabFromIndex(index: Int) = liveDataNavigationTabs.value?.get(index)
 
     private fun showPictograms(productPictos: List<Pictogram>) {

@@ -99,7 +99,7 @@ class RecommendationListViewModel(private val recommendationUseCase: Recommendat
                                      isProductReplace = isReplaceScope)
             })
         } else {
-            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.unavailable_similar_product_list_empty, imageRes = R.drawable.img_warning))
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.unavailable_similar_product_list_empty, imageRes = R.drawable.img_cart))
         }
 
     }

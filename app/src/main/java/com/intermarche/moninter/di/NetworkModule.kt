@@ -1,8 +1,6 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
-import android.content.Context
-import android.webkit.CookieManager
 import androidx.annotation.Nullable
 import co.datadome.sdk.DataDomeInterceptor
 import co.datadome.sdk.DataDomeSDK
@@ -51,6 +49,7 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.retailmedia.XanderApi
+import com.intermarche.moninter.data.retailmedia.XanderCookieJar
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.dmp.DmpRepository
@@ -67,19 +66,14 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
-import okhttp3.Cache
-import okhttp3.Interceptor
-import okhttp3.OkHttpClient
+import okhttp3.*
 import okhttp3.OkHttpClient.Builder
-import okhttp3.Response
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import timber.log.Timber
 import java.io.File
-import java.lang.Exception
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
 
@@ -468,7 +462,11 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideXanderApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory,context: Context): XanderApi {
+    fun provideXanderCookiesManager(): XanderCookieJar = XanderCookieJar()
+
+    @Provides
+    @Singleton
+    fun provideXanderApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory, xanderCookiesManager: XanderCookieJar): XanderApi {
         val okHttpClient = OkHttpClient.Builder()
                 .connectTimeout(
                         CONNECTION_TIMEOUT,
@@ -481,34 +479,9 @@ class NetworkModule {
                 .addInterceptor(HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
                 })
-                .addNetworkInterceptor {chain->
-                    val request = chain.request()
-                    val newRequestBuilder = request.newBuilder()
-                    getXanderCookie()?.let {
-                        newRequestBuilder.addHeader("Cookie",it)
-                    }
-                    chain.proceed(newRequestBuilder.build())
-                }.build()
+                .cookieJar(xanderCookiesManager)
+                .build()
         return buildRetrofit(okHttpClient, urlEnvConfig.xanderApiBaseUrl, gsonConverterFactory)
                 .create(XanderApi::class.java)
     }
 }
-
-const val XANDER_COOKIE_DOMAIN = "https://mediation.adnxs.com"
-fun getXanderCookie(): String? {
-    try {
-        val cm = CookieManager.getInstance()
-        if (cm == null) {
-            Timber.e("Unable to find a CookieManager")
-            return null
-        }
-        return cm.getCookie(XANDER_COOKIE_DOMAIN)
-    } catch (e: Exception) {
-        // Catches PackageManager$NameNotFoundException for webview
-        Timber.e("Unable to find a CookieManager - Exception: " + e.message)
-    }
-    return null
-}
-
-
-

@@ -119,7 +119,6 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     }
 
 
-
     override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
         if (preferencesStorage.contains(key.name)) {
             preferencesStorage.remove(key.name)
@@ -128,7 +127,6 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
 
     }
-
 
 
     override fun initHomeCustomisationPreferences() {
@@ -268,7 +266,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun getNumberOfShowSubstutionAlertUser() :Long{
+    override fun getNumberOfShowSubstutionAlertUser(): Long {
         synchronized(this) {
             return preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
         }
@@ -276,7 +274,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun isRedoOrderNewFeatureVisible(): Boolean {
         synchronized(this) {
-            val isVisible =  preferencesStorage.getBoolean(REDO_ORDER_NEW_FEATURE_KEY, true)
+            val isVisible = preferencesStorage.getBoolean(REDO_ORDER_NEW_FEATURE_KEY, true)
             if (isVisible) {
                 preferencesStorage.save(REDO_ORDER_NEW_FEATURE_KEY, false)
             }

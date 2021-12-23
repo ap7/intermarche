@@ -65,5 +65,4 @@ interface LocalPreferences {
     fun increaseInnitFeedbackScanNumber()
     fun getInnitFeedbackScanNumber(): Int
     fun clearInnitFeedbackScanNumber()
-
 }

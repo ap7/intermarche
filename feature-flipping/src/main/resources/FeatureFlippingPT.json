@@ -366,9 +366,9 @@
       "description": "",
       "isEnabled": false
     },{
-      "id": "tech_lucky_cart_search",
+      "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

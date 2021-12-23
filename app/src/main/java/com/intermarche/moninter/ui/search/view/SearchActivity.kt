@@ -523,9 +523,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             tagContext.updatePageFilter(null)
             tagContext.updatePageSort(null)
         }
-        dyptiqueViewModel?.dispose()
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
+    }
+
+    override fun onDestroy() {
+        dyptiqueViewModel?.dispose()
+        super.onDestroy()
     }
 
 

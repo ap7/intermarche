@@ -6,12 +6,13 @@ import com.intermarche.moninter.featureflipping.REMOTE_PARAMS
 import io.reactivex.Single
 import org.json.JSONObject
 
-class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) : RemoteParamsRepository {
+class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) :
+    RemoteParamsRepository {
     override fun getRemoteParams(): Single<JSONObject> {
         return remoteConfigContract.getRemoteConfigString(REMOTE_PARAMS)
-                .firstOrError()
-                .map {
-                    JSONObject(it)
-                }
+            .firstOrError()
+            .map {
+                JSONObject(it)
+            }
     }
 }

@@ -9,15 +9,21 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-class ProspectusProductViewModel(product: ProspectusProduct, override val layout: Int = R.layout.prospectus_product_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class ProspectusProductViewModel(
+    product: ProspectusProduct,
+    override val layout: Int = R.layout.prospectus_product_item,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val imageUrl: String? = product.thumbnailUrl
 
     val title = product.label
     val description = product.fullDescription
 
-    val oldPrice = product.oldPrice?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
-    val price = product.price?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
+    val oldPrice =
+        product.oldPrice?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
+    val price =
+        product.price?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
     val conditioning = product.conditioning
 
     val benefit = product.advantage

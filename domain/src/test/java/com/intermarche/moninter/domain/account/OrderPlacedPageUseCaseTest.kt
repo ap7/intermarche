@@ -36,7 +36,6 @@ class OrderPlacedPageUseCaseTest {
     private lateinit var useCase: OrderPlacedPageUseCase
     private lateinit var closeable: AutoCloseable
 
-
     @Before
     fun setUp() {
         closeable = MockitoAnnotations.openMocks(this)
@@ -163,7 +162,5 @@ class OrderPlacedPageUseCaseTest {
 
     @Test
     fun testCancelMkpOrder() {
-
-
     }
 }

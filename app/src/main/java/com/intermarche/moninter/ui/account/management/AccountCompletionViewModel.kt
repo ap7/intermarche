@@ -7,11 +7,11 @@ import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import io.reactivex.Completable
 
-
 class AccountCompletionViewModel(
     accountService: AccountService,
     private val userProfile: UserProfile,
-    form: FullFormModel): FullFormViewModel(accountService, form) {
+    form: FullFormModel
+) : FullFormViewModel(accountService, form) {
 
     override val isCreation: Boolean = false
 

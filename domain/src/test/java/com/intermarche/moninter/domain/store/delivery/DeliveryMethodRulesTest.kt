@@ -7,17 +7,15 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
-import java.util.Locale
 
 class DeliveryMethodRulesTest {
 
@@ -30,11 +28,15 @@ class DeliveryMethodRulesTest {
         deliveryMethod = mock()
     }
 
-
     @Test
     fun should_extract_day_with_available_slots() {
         // Given
-        given(deliveryMethod.daysList).willAnswer { listOf(data.fullSlotsDay1, data.availableSlotsDay) }
+        given(deliveryMethod.daysList).willAnswer {
+            listOf(
+                data.fullSlotsDay1,
+                data.availableSlotsDay
+            )
+        }
         // When
         val availableSlotsDays = deliveryMethod.dayWithAvailableSlotsList
         // Then
@@ -55,7 +57,12 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_extract_first_available_slot() {
         // Given
-        given(deliveryMethod.daysList).willAnswer { listOf(data.mixedAvailabilitySlotsDay, data.availableSlotsDay) }
+        given(deliveryMethod.daysList).willAnswer {
+            listOf(
+                data.mixedAvailabilitySlotsDay,
+                data.availableSlotsDay
+            )
+        }
         // When²
         val availableSlot = deliveryMethod.firstAvailableSlot
         // Then
@@ -75,7 +82,12 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_format_first_available_slot_date() {
         // Given
-        given(deliveryMethod.daysList).willAnswer { listOf(data.fullSlotsDay1, data.availableSlotsDay) }
+        given(deliveryMethod.daysList).willAnswer {
+            listOf(
+                data.fullSlotsDay1,
+                data.availableSlotsDay
+            )
+        }
         // When
         val availableSlotString = deliveryMethod.firstSlotFormattedDay(Locale.FRANCE)
         // Then
@@ -146,57 +158,61 @@ class DeliveryMethodRulesTest {
 
     @Test
     fun should_only_have_delivery_fee() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(0.0, isFree = true)))
-        //Then
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
     }
 
     @Test
     fun should_only_have_preparation_fee() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(DRIVE)
         val expected = listOf(Fee(PREPARATION, Amount(0.0, isFree = true)))
-        //Then
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
     }
 
     @Test
     fun should_have_free_delivery() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(3.0, isFree = true)))
-        //Then
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.availableSlot1)).isEqualTo(expected)
     }
 
     @Test
     fun should_have_not_free_delivery() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)))
-        //Then
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
     @Test
     fun should_have_volume_fee() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(SHIPPING, volumeFees = 2.0)
-        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
-                              Fee(VOLUME, Amount(2.0)))
-        //Then
+        val expected = listOf(
+            Fee(DELIVERY, Amount(5.0, isFree = false)),
+            Fee(VOLUME, Amount(2.0))
+        )
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
     @Test
     fun should_have_location_fee() {
-        //Given
+        // Given
         val deliveryMethod = createDeliveryMethod(SHIPPING, locationFees = 2.0)
-        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
-                              Fee(LOCATION, Amount(2.0)))
-        //Then
+        val expected = listOf(
+            Fee(DELIVERY, Amount(5.0, isFree = false)),
+            Fee(LOCATION, Amount(2.0))
+        )
+        // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
@@ -222,98 +238,104 @@ class DeliveryMethodRulesTest {
 
     @Test
     fun should_sort_delivery_methods() {
-        //given
+        // given
         val deliveryMethods = data.deliveryMethods
-        val expected = listOf(deliveryMethods.deliveryMethods[DRIVE],
-                              deliveryMethods.deliveryMethods[PICKUP],
-                              deliveryMethods.deliveryMethods[DRIVE24],
-                              deliveryMethods.deliveryMethods[SHIPPING])
+        val expected = listOf(
+            deliveryMethods.deliveryMethods[DRIVE],
+            deliveryMethods.deliveryMethods[PICKUP],
+            deliveryMethods.deliveryMethods[DRIVE24],
+            deliveryMethods.deliveryMethods[SHIPPING]
+        )
 
-        //when
+        // when
         val result = deliveryMethods.toSortedList()
-        //then
+        // then
         Truth.assertThat(result).containsAllIn(expected).inOrder()
     }
 
     @Test
     fun should_return_empty_list_when_no_delivery_methods() {
-        //given
+        // given
         val deliveryMethods = data.deliveryMethods.copy(deliveryMethods = mapOf())
 
-        //when
+        // when
         val result = deliveryMethods.toSortedList()
-        //then
+        // then
         Truth.assertThat(result).isEmpty()
     }
 
     @Test
     fun should_get_access_mode_position_from_delivery_methods() {
-        //given
+        // given
         val deliveryMethods = data.deliveryMethods
         val expected = 2
 
-        //when
+        // when
         val result = deliveryMethods.getAccessModePosition(DRIVE24)
-        //then
+        // then
         Truth.assertThat(result).isEqualTo(expected)
     }
 
     @Test
     fun should_get_invalid_position_when_delivery_method_not_present() {
-        //given
-        val deliveryMethods = data.deliveryMethods.copy(deliveryMethods = mapOf(DRIVE24 to data.drive24Option))
+        // given
+        val deliveryMethods =
+            data.deliveryMethods.copy(deliveryMethods = mapOf(DRIVE24 to data.drive24Option))
         val expected = -1
 
-        //when
+        // when
         val result = deliveryMethods.getAccessModePosition(PICKUP)
-        //then
+        // then
         Truth.assertThat(result).isEqualTo(expected)
     }
 
     @Test
     fun should_get_invalid_position_when_no_delivery_methods() {
-        //given
+        // given
         val deliveryMethods = data.deliveryMethods.copy(deliveryMethods = mapOf())
         val expected = -1
 
-        //when
+        // when
         val result = deliveryMethods.getAccessModePosition(DRIVE24)
-        //then
+        // then
         Truth.assertThat(result).isEqualTo(expected)
     }
-
 }
 
-private fun createDeliveryMethod(accessMode: Store.AccessMode,
-                                 volumeFees: Double = 0.0,
-                                 locationFees: Double = 0.0): DeliveryMethod {
+private fun createDeliveryMethod(
+    accessMode: Store.AccessMode,
+    volumeFees: Double = 0.0,
+    locationFees: Double = 0.0
+): DeliveryMethod {
 
-    return DeliveryMethod(accessMode = accessMode,
-                          deliveryType = accessMode.value,
-                          serviceStatus = null,
-                          volumeFees = volumeFees,
-                          locationFees = locationFees,
-                          minAmount = 0.0,
-                          firstDeliveryMsg = null,
-                          smallCartThreshold = 0,
-                          bigCartThreshold = 0,
-                          smallCartNormalPricing = 0.0,
-                          normalCartNormalPricing = 0.0,
-                          bigCartNormalPricing = 0.0,
-                          smallCartIncreasedPricing = 0.0,
-                          normalCartIncreasedPricing = 0.0,
-                          bigCartIncreasedPricing = 0.0,
-                          smallCartPromoPricing = 0.0,
-                          normalCartPromoPricing = 0.0,
-                          bigCartPromoPricing = 0.0,
-                          hasLocationExtraCost = false,
-                          locationExtraCostAmount = 0.0,
-                          floorType = 0,
-                          hasVolumeExtraCost = false,
-                          volumeExtraCostAmount = 0.0,
-                          volumeExtraCost = 0,
-                          daysList = listOf(),
-                          paymentsList = listOf(),
-                          hasMobileParking = false,
-                          isMovingForThePlanet = false)
+    return DeliveryMethod(
+        accessMode = accessMode,
+        deliveryType = accessMode.value,
+        serviceStatus = null,
+        volumeFees = volumeFees,
+        locationFees = locationFees,
+        minAmount = 0.0,
+        firstDeliveryMsg = null,
+        smallCartThreshold = 0,
+        bigCartThreshold = 0,
+        smallCartNormalPricing = 0.0,
+        normalCartNormalPricing = 0.0,
+        bigCartNormalPricing = 0.0,
+        smallCartIncreasedPricing = 0.0,
+        normalCartIncreasedPricing = 0.0,
+        bigCartIncreasedPricing = 0.0,
+        smallCartPromoPricing = 0.0,
+        normalCartPromoPricing = 0.0,
+        bigCartPromoPricing = 0.0,
+        hasLocationExtraCost = false,
+        locationExtraCostAmount = 0.0,
+        floorType = 0,
+        hasVolumeExtraCost = false,
+        volumeExtraCostAmount = 0.0,
+        volumeExtraCost = 0,
+        daysList = listOf(),
+        paymentsList = listOf(),
+        hasMobileParking = false,
+        isMovingForThePlanet = false
+    )
 }

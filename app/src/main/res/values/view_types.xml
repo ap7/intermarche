@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="type_shopping_cart_item" type="id"/>
-    <item name="type_shopping_cart_header" type="id"/>
-    <item name="type_shopping_cart_benefits" type="id"/>
-    <item name="type_shopping_cart_substitution_legacy" type="id"/>
-    <item name="type_shopping_cart_substitution" type="id"/>
-    <item name="type_shopping_cart_header_v2" type="id"/>
+    <item name="type_shopping_cart_item" type="id" />
+    <item name="type_shopping_cart_header" type="id" />
+    <item name="type_shopping_cart_benefits" type="id" />
+    <item name="type_shopping_cart_substitution_legacy" type="id" />
+    <item name="type_shopping_cart_substitution" type="id" />
+    <item name="type_shopping_cart_header_v2" type="id" />
 
-    <item name="type_addresses_header" type="id"/>
-    <item name="type_addresses_item" type="id"/>
-    <item name="type_addresses_empty" type="id"/>
+    <item name="type_addresses_header" type="id" />
+    <item name="type_addresses_item" type="id" />
+    <item name="type_addresses_empty" type="id" />
 
-    <item name="type_delivery_slot_desc" type="id"/>
-    <item name="type_delivery_slot_item" type="id"/>
-    <item name="type_delivery_slot_header" type="id"/>
-    <item name="type_delivery_slot_bonus_expiration" type="id"/>
-    <item name="type_delivery_slot_closed_rayon" type="id"/>
-    <item name="type_delivery_slot_bag_management" type="id"/>
+    <item name="type_delivery_slot_desc" type="id" />
+    <item name="type_delivery_slot_item" type="id" />
+    <item name="type_delivery_slot_header" type="id" />
+    <item name="type_delivery_slot_bonus_expiration" type="id" />
+    <item name="type_delivery_slot_closed_rayon" type="id" />
+    <item name="type_delivery_slot_bag_management" type="id" />
 
-    <item name="type_order_details_recap_item" type="id"/>
-    <item name="type_order_details_product_header" type="id"/>
+    <item name="type_order_details_recap_item" type="id" />
+    <item name="type_order_details_product_header" type="id" />
 
-    <item name="type_cumbersome_recap_item" type="id"/>
-    <item name="type_cumbersome_product_header" type="id"/>
+    <item name="type_cumbersome_recap_item" type="id" />
+    <item name="type_cumbersome_product_header" type="id" />
 
-    <item name="type_read_only_product_item" type="id"/>
+    <item name="type_read_only_product_item" type="id" />
 
-    <item name="type_universe_regular" type="id"/>
-    <item name="type_universe_promotions" type="id"/>
+    <item name="type_universe_regular" type="id" />
+    <item name="type_universe_promotions" type="id" />
 
 </resources>

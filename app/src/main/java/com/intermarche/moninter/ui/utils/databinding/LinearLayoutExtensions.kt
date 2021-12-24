@@ -22,11 +22,20 @@ import timber.log.Timber
  * @param VIEWMODEL was kept generic, so no limitation is set for the implementation of the viewModel (a POJO will do)
  */
 @BindingAdapter("contentViewLayout", "contentModels", requireAll = true)
-fun <VIEWMODEL> setViewAndModels(linearLayout: LinearLayout, @LayoutRes contentViewLayout: Int, contentModels: List<VIEWMODEL>?) {
+fun <VIEWMODEL> setViewAndModels(
+    linearLayout: LinearLayout,
+    @LayoutRes contentViewLayout: Int,
+    contentModels: List<VIEWMODEL>?
+) {
     linearLayout.apply {
         removeAllViews()
         contentModels?.forEach { model ->
-            val bindings = DataBindingUtil.inflate<ViewDataBinding>(LayoutInflater.from(context), contentViewLayout, this, false)
+            val bindings = DataBindingUtil.inflate<ViewDataBinding>(
+                LayoutInflater.from(context),
+                contentViewLayout,
+                this,
+                false
+            )
             bindings.setVariable(BR.model, model)
             addView(bindings.root)
         }
@@ -51,7 +60,6 @@ fun setWeightSum(linearLayout: LinearLayout, sum: Float?) {
     }
 }
 
-
 @BindingAdapter("bind_benefits")
 fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {
     uiBenefits?.let { list ->
@@ -59,7 +67,12 @@ fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {
         Timber.d("${list.size}")
 
         list.forEachIndexed { index, uiBenefit ->
-            val binding = DataBindingUtil.inflate<ViewDataBinding>(LayoutInflater.from(linearLayout.context), R.layout.benefit_view, linearLayout, false)
+            val binding = DataBindingUtil.inflate<ViewDataBinding>(
+                LayoutInflater.from(linearLayout.context),
+                R.layout.benefit_view,
+                linearLayout,
+                false
+            )
             binding.setVariable(BR.benefitView, uiBenefit)
             binding.setVariable(BR.hasBenefit, true)
 
@@ -70,7 +83,5 @@ fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {
                 binding.root.layoutParams = layoutParams
             }
         }
-
     } ?: linearLayout.go()
-
 }

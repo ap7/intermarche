@@ -18,9 +18,8 @@ class ZonedDateTimeParcelerTest {
 
     @Parcelize
     private data class MyWrapper(
-            val date: @WriteWith<ZonedDateTimeParceler> ZonedDateTime
+        val date: @WriteWith<ZonedDateTimeParceler> ZonedDateTime
     ) : Parcelable
-
 
     @Test
     fun should_get_zonedDateTime_when_parcelized_with_parceler() {

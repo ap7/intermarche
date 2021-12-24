@@ -20,8 +20,11 @@ import org.threeten.bp.LocalDate
 @RunWith(MockitoJUnitRunner::class)
 class UpdateProfileInteractorTest {
 
-    @Mock private lateinit var accountService: AccountService
-    @Mock private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var accountService: AccountService
+
+    @Mock
+    private lateinit var userProfile: UserProfile
     private lateinit var interactor: UpdateProfileInteractor
 
     @Before
@@ -33,50 +36,70 @@ class UpdateProfileInteractorTest {
     fun should_update_account_when_pro() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
-        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(Completable.complete())
+        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(
+            Completable.complete()
+        )
         given(userProfile.getAccount()).willReturn(Data.proAccount)
 
         // When
-        val test = interactor.doUpdate(gender = Gender(0, "H"),
-                                       phone = "PHONE",
-                                       cellPhone = "CELLPHONE",
-                                       birthDate = LocalDate.of(2018, 1, 1),
-                                       companyName = "myCompany",
-                                       siren = "mySiren").test()
+        val test = interactor.doUpdate(
+            gender = Gender(0, "H"),
+            phone = "PHONE",
+            cellPhone = "CELLPHONE",
+            birthDate = LocalDate.of(2018, 1, 1),
+            companyName = "myCompany",
+            siren = "mySiren"
+        ).test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
+            .assertNoErrors()
 
-        verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
-            it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018"
-                    && it.corporation.let { it != null && it.companyName == "myCompany" && it.siren == "mySiren" }
-        })
+        verify(accountService).updateAccount(
+            eq(Data.authProfile.accountId),
+            argThat {
+                it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
+                    it.corporation.let { it != null && it.companyName == "myCompany" && it.siren == "mySiren" }
+            }
+        )
     }
 
     @Test
     fun should_update_account_when_part_without_card() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
-        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(Completable.complete())
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(firstName = "SomeFirstName", isLoyaltyPending = false, loyaltyCard = null))
+        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(
+            Completable.complete()
+        )
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                firstName = "SomeFirstName",
+                isLoyaltyPending = false,
+                loyaltyCard = null
+            )
+        )
 
         // When
-        val test = interactor.doUpdate(gender = Gender(0, "H"),
-                                       phone = "PHONE",
-                                       cellPhone = "CELLPHONE",
-                                       birthDate = LocalDate.of(2018, 1, 1),
-                                       companyName = null,
-                                       siren = null).test()
+        val test = interactor.doUpdate(
+            gender = Gender(0, "H"),
+            phone = "PHONE",
+            cellPhone = "CELLPHONE",
+            birthDate = LocalDate.of(2018, 1, 1),
+            companyName = null,
+            siren = null
+        ).test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
+            .assertNoErrors()
 
-        verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
-            it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018"
-                    && it.corporation == null
-        })
+        verify(accountService).updateAccount(
+            eq(Data.authProfile.accountId),
+            argThat {
+                it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
+                    it.corporation == null
+            }
+        )
     }
 
     @Test
@@ -88,17 +111,20 @@ class UpdateProfileInteractorTest {
                     2000,
                     1,
                     1
-                ), isLoyaltyPending = false, loyaltyCard = Data.loyaltyCard
+                ),
+                isLoyaltyPending = false, loyaltyCard = Data.loyaltyCard
             )
         )
 
         // When
-        val test = interactor.doUpdate(gender = Gender(0, "H"),
-                                       phone = "PHONE",
-                                       cellPhone = "CELLPHONE",
-                                       birthDate = LocalDate.of(2018, 1, 1), // Different from account data
-                                       companyName = null,
-                                       siren = null).test()
+        val test = interactor.doUpdate(
+            gender = Gender(0, "H"),
+            phone = "PHONE",
+            cellPhone = "CELLPHONE",
+            birthDate = LocalDate.of(2018, 1, 1), // Different from account data
+            companyName = null,
+            siren = null
+        ).test()
 
         // Then
         verify(accountService, never()).updateAccount(any(), any())
@@ -109,23 +135,36 @@ class UpdateProfileInteractorTest {
     fun should_remove_loyalty_card_when_part_with_card_and_firstname_changed_and_force_flag_is_true() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
-        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(Completable.complete())
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(firstName = "SomeFirstName", isLoyaltyPending = false, loyaltyCard = Data.loyaltyCard))
+        given(accountService.updateAccount(eq(Data.authProfile.accountId), any())).willReturn(
+            Completable.complete()
+        )
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                firstName = "SomeFirstName",
+                isLoyaltyPending = false,
+                loyaltyCard = Data.loyaltyCard
+            )
+        )
 
         // When
-        val test = interactor.doUpdate(gender = Gender(0, "H"),
-                                       phone = "PHONE",
-                                       cellPhone = "CELLPHONE",
-                                       birthDate = LocalDate.of(2018, 1, 1),
-                                       companyName = null,
-                                       siren = null,
-                                       removeLoyaltyOnConflict = true).test()
+        val test = interactor.doUpdate(
+            gender = Gender(0, "H"),
+            phone = "PHONE",
+            cellPhone = "CELLPHONE",
+            birthDate = LocalDate.of(2018, 1, 1),
+            companyName = null,
+            siren = null,
+            removeLoyaltyOnConflict = true
+        ).test()
 
         // Then
-        verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat {
-            it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018"
-                    && it.corporation == null && it.loyaltyCardNumber == ""
-        })
+        verify(accountService).updateAccount(
+            eq(Data.authProfile.accountId),
+            argThat {
+                it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
+                    it.corporation == null && it.loyaltyCardNumber == ""
+            }
+        )
         test.assertComplete()
     }
 }

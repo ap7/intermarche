@@ -5,25 +5,26 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
-import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.discount.*
-import io.reactivex.rxkotlin.plusAssign
+import com.intermarche.moninter.domain.discount.BenefitCode
+import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
+import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 
 class DiscountViewModel(
-        private val reductionsUseCase: UseItmReductionsUseCase,
-        private val resources: AndroidResources
-): AutobindedViewModel {
+    private val reductionsUseCase: UseItmReductionsUseCase,
+    private val resources: AndroidResources
+) : AutobindedViewModel {
     override val layout: Int = if (FeatureFlippingConfig.isMkpV2Enabled())
-                                        R.layout.payment_discount_view
-                                    else R.layout.payment_discount_view_premkpv2
+        R.layout.payment_discount_view
+    else R.layout.payment_discount_view_premkpv2
     override val variable: Int = BR.model
 
     /**
@@ -107,7 +108,9 @@ class DiscountViewModel(
 
         when (throwable) {
             is InvalidBenefitCodeException -> benefitCodeError.set(throwable.message)
-            is UseItmReductionsUseCase.PaymentTotalMustBePositiveException -> benefitCodeError.set(resources.getString(R.string.payment_total_error_must_be_positive))
+            is UseItmReductionsUseCase.PaymentTotalMustBePositiveException -> benefitCodeError.set(
+                resources.getString(R.string.payment_total_error_must_be_positive)
+            )
             else -> error.set(throwable.toCommonErrorStringRes())
         }
     }
@@ -119,11 +122,11 @@ class DiscountViewModel(
     fun onClickValidateDiscountCode(view: View?) {
         onLoading()
         compositeDisposable += reductionsUseCase.validateDiscount(benefitCodeValue.get() ?: "")
-                .map {
-                    reductionsUseCase.setDiscount(it)
-                    it
-                }
-                .subscribe(::onBenefitCodeValidated, ::onError)
+            .map {
+                reductionsUseCase.setDiscount(it)
+                it
+            }
+            .subscribe(::onBenefitCodeValidated, ::onError)
     }
 
     private fun onBenefitCodeValidated(benefitCode: BenefitCode) {
@@ -132,7 +135,12 @@ class DiscountViewModel(
         isDeleteDiscountButtonVisible.set(true)
         benefitCode.run {
             when (this) {
-                is BenefitCode.DiscountBenefit -> validBenefitMessage.set(resources.getString(toDescriptionRes(), format()))
+                is BenefitCode.DiscountBenefit -> validBenefitMessage.set(
+                    resources.getString(
+                        toDescriptionRes(),
+                        format()
+                    )
+                )
                 is BenefitCode.GiftBenefit -> validBenefitMessage.set(description)
             }
         }
@@ -161,9 +169,9 @@ class DiscountViewModel(
         Type.PERCENTAGE -> "${discountAmount.toInt()}%"
     }
 
-/* ****************************************
- * Lifecycle
- * ****************************************/
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
     private val compositeDisposable = CompositeDisposable()
 
     init {

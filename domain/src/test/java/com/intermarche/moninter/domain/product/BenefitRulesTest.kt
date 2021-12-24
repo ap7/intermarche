@@ -16,8 +16,10 @@ class BenefitRulesTest {
     @Test
     fun should_compute_paid_units_for_unit_bundle_discount() {
         // Given
-        val discount = data.unitBundleDiscount.copy(value = 2.0,
-                                                    bundleSize = 5)
+        val discount = data.unitBundleDiscount.copy(
+            value = 2.0,
+            bundleSize = 5
+        )
         val expected = 3
         // When
         val paidUnits = discount.paidUnits
@@ -28,8 +30,10 @@ class BenefitRulesTest {
     @Test
     fun should_compute_free_units_for_unit_bundle_discount() {
         // Given
-        val discount = data.unitBundleDiscount.copy(value = 2.0,
-                                                    bundleSize = 5)
+        val discount = data.unitBundleDiscount.copy(
+            value = 2.0,
+            bundleSize = 5
+        )
         val expected = 2
         // When
         val freeUnits = discount.freeUnits

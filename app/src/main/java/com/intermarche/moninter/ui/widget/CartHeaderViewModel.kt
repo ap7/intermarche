@@ -13,13 +13,13 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 data class CartHeaderViewModel(
-        val sellerId: String,
-        val sellerName: String,
-        val cartNumber: Int,
-        val cartsCount: Int,
-        val productCount: Int,
-        val price: Double,
-        private val clearCart: ((String, String) -> Unit)?
+    val sellerId: String,
+    val sellerName: String,
+    val cartNumber: Int,
+    val cartsCount: Int,
+    val productCount: Int,
+    val price: Double,
+    private val clearCart: ((String, String) -> Unit)?
 ) : AutobindedViewModel {
     override val layout = R.layout.cart_header
     override val variable = BR.viewModel
@@ -58,4 +58,3 @@ data class CartHeaderViewModel(
         }
     }
 }
-

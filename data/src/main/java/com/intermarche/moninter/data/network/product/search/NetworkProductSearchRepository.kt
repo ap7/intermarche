@@ -22,25 +22,37 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 
-
-class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>, private val scoreLevelsRepository: ScoreLevelsRepository) : ProductSearchRepository {
-    override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
+class NetworkProductSearchRepository(
+    private val productSearchApi: ProductSearchApi,
+    private val cacheSearch: Cache<ProductsSearchResponseJson>,
+    private val cacheUsualProducts: Cache<Array<ProductJson>>,
+    private val scoreLevelsRepository: ScoreLevelsRepository
+) : ProductSearchRepository {
+    override fun getProductsByIdsNtf(
+        storeId: String,
+        productsIds: IntArray
+    ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn { emptyList() }
-                .flatMap { scoreLevels ->
-                    return@flatMap productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
-                            .flatMapObservable {
-                                Observable.fromIterable(it.products)
-                            }.map {
-                                it.toProduct(scoreLevels)
-                            }.toList()
-                }
-                .subscribeOn(Schedulers.io())
-
-
+            .onErrorReturn { emptyList() }
+            .flatMap { scoreLevels ->
+                return@flatMap productSearchApi.getProductDetailsByIdNtf(
+                    storeId = storeId,
+                    listIds = productsIds
+                )
+                    .flatMapObservable {
+                        Observable.fromIterable(it.products)
+                    }.map {
+                        it.toProduct(scoreLevels)
+                    }.toList()
+            }
+            .subscribeOn(Schedulers.io())
     }
 
-    override fun getProductByQuery(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
+    override fun getProductByQuery(
+        storeId: String,
+        query: Query,
+        withCache: Boolean
+    ): Single<ProductList> {
         val keyBuilder = StringBuilder("")
         val queryJson = query.toJson()
         query.text?.let {
@@ -53,22 +65,22 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         keyBuilder.append(queryJson.catalog.toString())
         val key = keyBuilder.toString()
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn { emptyList() }
-                .flatMap { scoreLevels ->
-                    if (cacheSearch.get(key) != null && withCache) {
-                        Single.just(cacheSearch.get(key)).map {
-                            it.toProductList(scoreLevels)
+            .onErrorReturn { emptyList() }
+            .flatMap { scoreLevels ->
+                if (cacheSearch.get(key) != null && withCache) {
+                    Single.just(cacheSearch.get(key)).map {
+                        it.toProductList(scoreLevels)
+                    }
+                } else {
+                    scoreLevelsRepository
+                    productSearchApi.search(storeId, queryJson).map {
+                        if (withCache) {
+                            cacheSearch.put(key, it)
                         }
-                    } else {
-                        scoreLevelsRepository
-                        productSearchApi.search(storeId, queryJson).map {
-                            if (withCache) {
-                                cacheSearch.put(key, it)
-                            }
-                            return@map it.toProductList(scoreLevels)
-                        }
+                        return@map it.toProductList(scoreLevels)
                     }
                 }
+            }
     }
 
     override fun inValidateSearchProductCache() {
@@ -84,82 +96,93 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         return keyBuilder.toString()
     }
 
-    override fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit> {
+    override fun invalidateCacheUsualProducts(
+        accountId: String,
+        store: Optional<Store>
+    ): Observable<Unit> {
         return Observable.fromCallable {
             cacheUsualProducts.drop(key = buildKeyForUsualProducts(accountId, store = store))
         }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
-    private fun getUsualProductsFromNetwork(accountId: String, store: Optional<Store>): Single<List<Product>> {
+    private fun getUsualProductsFromNetwork(
+        accountId: String,
+        store: Optional<Store>
+    ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
-                .flatMap { scoreLevels ->
-                    productSearchApi.usualProducts(accountId)
-                            .map { list ->
-                                val arrayCache = Array<ProductJson>(list.size) { index ->
-                                    list[index]
-                                }
-                                cacheUsualProducts.put(buildKeyForUsualProducts(accountId, store), arrayCache)
-                                val resultList = list.toProducts(scoreLevels = scoreLevels)
-                                return@map resultList
-                            }
-                }
-
+            .flatMap { scoreLevels ->
+                productSearchApi.usualProducts(accountId)
+                    .map { list ->
+                        val arrayCache = Array<ProductJson>(list.size) { index ->
+                            list[index]
+                        }
+                        cacheUsualProducts.put(
+                            buildKeyForUsualProducts(accountId, store),
+                            arrayCache
+                        )
+                        val resultList = list.toProducts(scoreLevels = scoreLevels)
+                        return@map resultList
+                    }
+            }
     }
 
-    override fun usualProducts(accountId: String, store: Optional<Store>, noCache: Boolean): Single<List<Product>> {
+    override fun usualProducts(
+        accountId: String,
+        store: Optional<Store>,
+        noCache: Boolean
+    ): Single<List<Product>> {
         return if (noCache) {
             getUsualProductsFromNetwork(accountId, store)
         } else {
             cacheUsualProducts.get(buildKeyForUsualProducts(accountId, store))?.let {
                 scoreLevelsRepository.getScoreLevels()
-                        .flatMap { scoreLevels ->
-                            Single.just(it.toList().toProducts(scoreLevels = scoreLevels))
-                        }
-
+                    .flatMap { scoreLevels ->
+                        Single.just(it.toList().toProducts(scoreLevels = scoreLevels))
+                    }
             } ?: kotlin.run {
                 getUsualProductsFromNetwork(accountId, store)
             }
         }
     }
 
-
     override fun deleteUsualProducts(accountId: String, products: List<String>): Completable {
         return productSearchApi.deleteUsualProducts(accountId, products)
     }
 
-
     override fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions> {
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn { emptyList() }
-                .flatMap { scoreLevels ->
-                    productSearchApi.autocompleteV3(storeId, keyword).map { response ->
-                        SearchSuggestions(
-                                response.families?.map {
-                                    Family(it.id, it.name)
-                                },
-                                response.products?.map {
-                                    it.toProduct(scoreLevels)
-                                },
-                                response.propositions
-                        )
-                    }
+            .onErrorReturn { emptyList() }
+            .flatMap { scoreLevels ->
+                productSearchApi.autocompleteV3(storeId, keyword).map { response ->
+                    SearchSuggestions(
+                        response.families?.map {
+                            Family(it.id, it.name)
+                        },
+                        response.products?.map {
+                            it.toProduct(scoreLevels)
+                        },
+                        response.propositions
+                    )
                 }
-                .subscribeOn(Schedulers.io())
+            }
+            .subscribeOn(Schedulers.io())
     }
 
-    override fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<ProductDetails>> {
+    override fun getProductsDetails(
+        storeId: String,
+        eanList: List<String>
+    ): Single<List<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn { emptyList() }
-                .flatMap { scoreLevels ->
-                    productSearchApi.getProductsByEan(storeId, ProductsEansRequestJson(eanList))
-                            .map {
-                                it.products.map {
-                                    it.toDomain(scoreLevels)
-                                }
-                            }
-                }
+            .onErrorReturn { emptyList() }
+            .flatMap { scoreLevels ->
+                productSearchApi.getProductsByEan(storeId, ProductsEansRequestJson(eanList))
+                    .map {
+                        it.products.map {
+                            it.toDomain(scoreLevels)
+                        }
+                    }
+            }
     }
 }

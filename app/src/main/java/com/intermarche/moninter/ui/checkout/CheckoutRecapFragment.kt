@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment.Companion.TAG_DELIVERY_PARTNER_DESC_DIALOG
@@ -15,12 +14,14 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.store_description.view.*
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.store_description.view.*
 
 open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener {
 
-    @Inject lateinit var viewModel: CheckoutViewModel
+    @Inject
+    lateinit var viewModel: CheckoutViewModel
 
     protected lateinit var viewManager: CheckoutRecapViewManager
 
@@ -37,7 +38,11 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
     /*      Lifecycle      */
     /* ******************* */
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.checkout_recap_fragment, container, false)
     }
 
@@ -45,23 +50,26 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
         super.onViewCreated(view, savedInstanceState)
         view.store_locator_store_cell_services.go()
         formValidator.setFormRootView(view as ViewGroup)
-        viewManager = CheckoutRecapViewManager(view = view,
-                                               accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,
-                                               timeSlotInfo = viewModel.form.pickedSlot!!,
-                                               storeInfoViewManager = StoreInfoViewManager(view),
-                                               country = viewModel.form.country,
-                                               tagManager = tagManager,
-                                               pickedDeliveryPartner = viewModel.deliveryServiceProviderPicked,
-                                               showPartnerDescDialog = ::showPartnerPopup)
+        viewManager = CheckoutRecapViewManager(
+            view = view,
+            accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,
+            timeSlotInfo = viewModel.form.pickedSlot!!,
+            storeInfoViewManager = StoreInfoViewManager(view),
+            country = viewModel.form.country,
+            tagManager = tagManager,
+            pickedDeliveryPartner = viewModel.deliveryServiceProviderPicked,
+            showPartnerDescDialog = ::showPartnerPopup
+        )
 
         viewModel.form.apply {
-            viewManager.bindPhone(phoneNumber = orderPhoneNumber,
-                                  onPhoneTextChange = ::orderPhoneNumber::set)
+            viewManager.bindPhone(
+                phoneNumber = orderPhoneNumber,
+                onPhoneTextChange = ::orderPhoneNumber::set
+            )
 
             val isSwitchOn = orderPhoneOptin?.let { it } ?: !orderPhoneNumber.isNullOrBlank()
             orderPhoneOptin = isSwitchOn
             viewManager.initSwitch(isSwitchOn, ::orderPhoneOptin::set)
-
         }
 
         setUpStoreView()
@@ -87,9 +95,9 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
 
     protected open fun initObservers() {
         disposable += viewModel.observeDriveStore()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(viewManager::bindStore)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(viewManager::bindStore)
     }
 
     protected open fun setUpStoreView() {
@@ -100,10 +108,17 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
 
     private fun showPartnerPopup() {
         viewModel.deliveryServiceProviderPicked?.second?.let {
-            tagManager.tagEvent(requireContext(), appellant = getString(R.string.interaction_show_lad_partner_info_popup), eventLabel = "lad::${it.label}")
-            DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it,
-                deliveryRule = viewModel.getShippingExtraCostViewModel()?.getLabel(requireContext().resources))
-            .show(parentFragmentManager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
+            tagManager.tagEvent(
+                requireContext(),
+                appellant = getString(R.string.interaction_show_lad_partner_info_popup),
+                eventLabel = "lad::${it.label}"
+            )
+            DeliveryPartnerDescriptionDialogFragment.newInstance(
+                pickedPartner = it,
+                deliveryRule = viewModel.getShippingExtraCostViewModel()
+                    ?.getLabel(requireContext().resources)
+            )
+                .show(parentFragmentManager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
         }
     }
 }

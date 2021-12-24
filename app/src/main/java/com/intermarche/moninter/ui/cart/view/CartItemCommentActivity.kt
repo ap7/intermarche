@@ -2,29 +2,18 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.content.Context
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.EditText
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseEditTextActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity.Companion
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.activity_cart_item_comment.*
-import kotlinx.android.synthetic.main.layout_editext_field.*
 import javax.inject.Inject
-import com.intermarche.moninter.utils.setMaxLength
-
+import kotlinx.android.synthetic.main.layout_editext_field.*
 
 class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item_comment) {
     override fun actionBack() {
@@ -51,9 +40,10 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
 
     companion object {
         const val CART_ITEM = "cart_item"
-        fun createIntent(source: Context, cartItem: ShoppingCart.Item) = source.intentFor<CartItemCommentActivity>().apply {
-            putExtra(CART_ITEM, cartItem)
-        }
+        fun createIntent(source: Context, cartItem: ShoppingCart.Item) =
+            source.intentFor<CartItemCommentActivity>().apply {
+                putExtra(CART_ITEM, cartItem)
+            }
     }
 
     override fun init() {
@@ -65,7 +55,8 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
         }
     }
 
-    @Inject lateinit var viewModel: ShoppingCartViewModel
+    @Inject
+    lateinit var viewModel: ShoppingCartViewModel
 
     var cartItem: ShoppingCart.Item? = null
 
@@ -78,12 +69,10 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
         init()
     }
 
-
     override fun onSupportNavigateUp(): Boolean {
         onBackPressed()
         return true
     }
-
 
     override fun actionValidate() {
         cartItem?.let {
@@ -91,7 +80,6 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
         }
         finish()
     }
-
 
     /* ******************* */
     /*        Menu         */
@@ -129,7 +117,4 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
         }
         else -> super.onOptionsItemSelected(item)
     }
-
-
 }
-

@@ -77,12 +77,12 @@
     <string name="interaction_my_score_questionnaire">interaction_my_score_questionnaire</string>
     <string name="interaction_my_score_optin">interaction_my_score_optin</string>
     <string name="interaction_my_score_optout">interaction_my_score_optout</string>
-	<string name="interaction_modification_preferences">interaction_modification_preferences</string>
-	<string name="interaction_ajouter_preferences">interaction_ajouter_preferences</string>
-	<string name="interaction_sav">interaction_sav</string>
-	<string name="interaction_optin_personnalisation_innit">interaction_my_score_switch</string>
-	<string name="interaction_completion_questionnaire">interaction_my_score_complete</string>
-	<string name="interaction_affichage_popin">interaction_affichage_popin</string>
+    <string name="interaction_modification_preferences">interaction_modification_preferences</string>
+    <string name="interaction_ajouter_preferences">interaction_ajouter_preferences</string>
+    <string name="interaction_sav">interaction_sav</string>
+    <string name="interaction_optin_personnalisation_innit">interaction_my_score_switch</string>
+    <string name="interaction_completion_questionnaire">interaction_my_score_complete</string>
+    <string name="interaction_affichage_popin">interaction_affichage_popin</string>
     <string name="interaction_my_score_reset">interaction_my_score_reset</string>
     <string name="interaction_my_score_complete">interaction_my_score_complete</string>
     <string name="screen_sscard_has_card_choice">screen_sscard_hasCard_choice</string>
@@ -129,15 +129,15 @@
     <string name="interaction_open_help_contact">interaction_open_help_contact</string>
     <string name="interaction_help_select_theme">interaction_help_select_theme</string>
 
-	<string name="interaction_remaining_shop">interaction_remaining_shop</string>
-	<string name="interaction_savings_shop">interaction_savings_shop</string>
-	<string name="interaction_remaining_empty_shop">interaction_remaining_empty_shop</string>
-	<string name="interaction_savings_loyalty">interaction_savings_loyalty</string>
-	<string name="interaction_details_conso_pref_fill">interaction_details_conso_pref_fill</string>
-	<string name="interaction_details_conso_pref_modify">interaction_details_conso_pref_modify</string>
-	<string name="interaction_details_conso_shop">interaction_details_conso_shop</string>
-	<string name="interaction_details_conso_piechart">interaction_details_conso_piechart</string>
-	<string name="interaction_details_conso_date">interaction_details_conso_date</string>
-	<string name="interaction_details_conso_axe_question">interaction_details_conso_axe_question</string>
+    <string name="interaction_remaining_shop">interaction_remaining_shop</string>
+    <string name="interaction_savings_shop">interaction_savings_shop</string>
+    <string name="interaction_remaining_empty_shop">interaction_remaining_empty_shop</string>
+    <string name="interaction_savings_loyalty">interaction_savings_loyalty</string>
+    <string name="interaction_details_conso_pref_fill">interaction_details_conso_pref_fill</string>
+    <string name="interaction_details_conso_pref_modify">interaction_details_conso_pref_modify</string>
+    <string name="interaction_details_conso_shop">interaction_details_conso_shop</string>
+    <string name="interaction_details_conso_piechart">interaction_details_conso_piechart</string>
+    <string name="interaction_details_conso_date">interaction_details_conso_date</string>
+    <string name="interaction_details_conso_axe_question">interaction_details_conso_axe_question</string>
 
 </resources>

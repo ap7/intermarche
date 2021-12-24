@@ -105,7 +105,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_pending))
     }
 
     @Test
@@ -113,7 +114,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_pending))
     }
 
     @Test
@@ -121,7 +123,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_pending))
     }
 
     @Test
@@ -129,7 +132,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.READY)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_confirmed))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_confirmed))
     }
 
     @Test
@@ -137,7 +141,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_pending))
     }
 
     @Test
@@ -145,7 +150,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_confirmed))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_confirmed))
     }
 
     @Test
@@ -153,7 +159,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.DENIED)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_canceled))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_canceled))
     }
 
     @Test
@@ -161,7 +168,8 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CANCELED)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_canceled))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_canceled))
     }
 
     @Test
@@ -169,7 +177,7 @@ class OrderPlacedExtensionsTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
-        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null)).isEqualTo(androidResources.getColor(R.color.order_status_contact_store))
+        Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
+            .isEqualTo(androidResources.getColor(R.color.order_status_contact_store))
     }
-
 }

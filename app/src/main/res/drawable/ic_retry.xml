@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-        android:width="41dp"
-        android:height="37dp"
-        android:viewportWidth="41"
-        android:viewportHeight="37">
+    android:width="41dp"
+    android:height="37dp"
+    android:viewportWidth="41"
+    android:viewportHeight="37">
 
     <group
         android:translateX="-159.000000"
@@ -39,7 +39,7 @@ L120.163234,14.0140417 C120.677354,13.7249804 120.850592,13.0841532
 132.261954,37 C141.608036,37 149.669444,30.2015513 151.010627,21.1967885
 C151.147542,20.3241453 151.217391,19.416038 151.217391,18.4997626
 C151.217391,17.5834873 151.147535,16.675373 151.010627,15.8109047
-C149.669444,6.79824622 141.608036,0 132.261954,0 L132.261654,0.000356038408 Z"/>
+C149.669444,6.79824622 141.608036,0 132.261954,0 L132.261654,0.000356038408 Z" />
             </group>
         </group>
     </group>

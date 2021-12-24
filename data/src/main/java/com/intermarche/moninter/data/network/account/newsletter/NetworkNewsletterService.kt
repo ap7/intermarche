@@ -8,9 +8,11 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
 
-class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
-                               private val accountApi: AccountApi,
-                               private val localStorage: LocalNewsletterOptionsStorage) : NewsletterService {
+class NetworkNewsletterService(
+    private val onlinePreferences: OnlinePreferences,
+    private val accountApi: AccountApi,
+    private val localStorage: LocalNewsletterOptionsStorage
+) : NewsletterService {
 
     override fun getNewsletterOptions(force: Boolean): Single<NewsletterOptions> {
         if (!force) {
@@ -18,12 +20,11 @@ class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
         }
 
         val authProfile = onlinePreferences.getAuthProfile()
-                ?: return Single.error(IllegalStateException("An auth profile should be present at that point !"))
+            ?: return Single.error(IllegalStateException("An auth profile should be present at that point !"))
 
         return accountApi.getNewsletterOptions(authProfile.accountId)
-                .map { it.toDomain() }
-                .doAfterSuccess { localStorage.localOptions = it }
-
+            .map { it.toDomain() }
+            .doAfterSuccess { localStorage.localOptions = it }
     }
 
     override fun updateNewsletterIfNecessary(options: NewsletterOptions): Completable {
@@ -33,9 +34,9 @@ class NetworkNewsletterService(private val onlinePreferences: OnlinePreferences,
         }
 
         val authProfile = onlinePreferences.getAuthProfile()
-                ?: return Completable.error(IllegalStateException("An auth profile should be present at that point !"))
+            ?: return Completable.error(IllegalStateException("An auth profile should be present at that point !"))
 
         return accountApi.updateNewsletterOptions(authProfile.accountId, options.toJson())
-                .doOnComplete { localStorage.localOptions = options }
+            .doOnComplete { localStorage.localOptions = options }
     }
 }

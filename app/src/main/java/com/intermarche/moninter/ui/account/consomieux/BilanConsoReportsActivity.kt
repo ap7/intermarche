@@ -12,7 +12,6 @@ import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.NavigableActivity
@@ -20,7 +19,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartCons
 import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -44,47 +42,79 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.livedataRedirection.observe(this, Observer {
-            it?.let { redirection ->
-                when (redirection) {
-                    SavingsRedirection.QUESTIONNAIRE -> {
-                        goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
-                    }
-                    SavingsRedirection.SHOPPING -> {
-                        goTo(ProductUniversesActivity.createIntent(this))
+        viewModel.livedataRedirection.observe(
+            this,
+            Observer {
+                it?.let { redirection ->
+                    when (redirection) {
+                        SavingsRedirection.QUESTIONNAIRE -> {
+                            goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+                        }
+                        SavingsRedirection.SHOPPING -> {
+                            goTo(ProductUniversesActivity.createIntent(this))
+                        }
                     }
                 }
             }
-        })
-        viewModel.tabsToDisplay.observe(this, Observer {
-            val previousTab = viewModel.tabsToDisplay.value?.indexOf(viewModel.currentTab) ?: 0
-            initViewPager(it)
-            bindings.pager.setCurrentItem(previousTab, false)
-        })
-        viewModel.centerPieClicked.observe(this, Observer {
-            ScoreInnitExplanationDialogFragment.newInstance(customScore = it, bilanConso = true).apply {
-                this.show(supportFragmentManager, "InnitExplanationDialogFragment")
+        )
+        viewModel.tabsToDisplay.observe(
+            this,
+            Observer {
+                val previousTab = viewModel.tabsToDisplay.value?.indexOf(viewModel.currentTab) ?: 0
+                initViewPager(it)
+                bindings.pager.setCurrentItem(previousTab, false)
             }
-        })
-        viewModel.gaugeClicked.observe(this, Observer {
-            GaugeExplanationDialogFragment.newInstance(it).apply {
-                this.show(supportFragmentManager, "GaugeExplanationDialogFragment")
+        )
+        viewModel.centerPieClicked.observe(
+            this,
+            Observer {
+                ScoreInnitExplanationDialogFragment.newInstance(customScore = it, bilanConso = true)
+                    .apply {
+                        this.show(supportFragmentManager, "InnitExplanationDialogFragment")
+                    }
             }
-        })
-        viewModel.trackingScreen.observe(this, Observer {
-            tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
-            tagManager.tagScreenView(this, it)
-        })
-        viewModel.trackingInteraction.observe(this, Observer {
-            tagManager.tagEvent(this, getString(it.first), if (it.second.isNotEmpty()) it.second else null)
-        })
-        viewModel.dateSelected.observe(this, Observer {
-            if (viewModel.hasDateChanged()) {
-                tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
-                bindings.spinnerEmptyState.setSelection(BilanConsoDateSelected.values().indexOf(it))
-                viewModel.loadInfos()
+        )
+        viewModel.gaugeClicked.observe(
+            this,
+            Observer {
+                GaugeExplanationDialogFragment.newInstance(it).apply {
+                    this.show(supportFragmentManager, "GaugeExplanationDialogFragment")
+                }
             }
-        })
+        )
+        viewModel.trackingScreen.observe(
+            this,
+            Observer {
+                tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
+                tagManager.tagScreenView(this, it)
+            }
+        )
+        viewModel.trackingInteraction.observe(
+            this,
+            Observer {
+                tagManager.tagEvent(
+                    this,
+                    getString(it.first),
+                    if (it.second.isNotEmpty()) it.second else null
+                )
+            }
+        )
+        viewModel.dateSelected.observe(
+            this,
+            Observer {
+                if (viewModel.hasDateChanged()) {
+                    tagManager.tagEvent(
+                        this,
+                        getString(R.string.interaction_details_conso_date),
+                        getString(it.wording).toSlugify()
+                    )
+                    bindings.spinnerEmptyState.setSelection(
+                        BilanConsoDateSelected.values().indexOf(it)
+                    )
+                    viewModel.loadInfos()
+                }
+            }
+        )
         initViewPager()
         lifecycle.addObserver(viewModel)
     }
@@ -122,7 +152,10 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
 
 const val TAB_OBJECT = "report_tab_value"
 
-class BilanConsoReportAdapter(activity: BaseActivity, private var listTabs: List<ReportsNavigationTabs>) : FragmentStateAdapter(activity) {
+class BilanConsoReportAdapter(
+    activity: BaseActivity,
+    private var listTabs: List<ReportsNavigationTabs>
+) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = listTabs.size
 
     override fun createFragment(position: Int): Fragment {

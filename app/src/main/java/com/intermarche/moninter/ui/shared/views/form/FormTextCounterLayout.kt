@@ -13,8 +13,8 @@ import com.intermarche.moninter.utils.setMaxLength
 import com.intermarche.moninter.utils.use
 import com.intermarche.moninter.utils.wording
 
-
-class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs), FormInputValidator {
+class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) :
+    TextInputLayout(context, attrs), FormInputValidator {
 
     private var isRequired: Boolean = false
 
@@ -33,12 +33,14 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) : Tex
 
     init {
         context.obtainStyledAttributes(attrs, R.styleable.FormTextCounterLayout, 0, 0).use {
-            val errorTextAppearance = getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
+            val errorTextAppearance =
+                getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
             if (errorTextAppearance == 0) {
                 setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
             }
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
-            addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_hasStarSuffix, isRequired)
+            addStarSuffix =
+                isRequired && getBoolean(R.styleable.FormTextInputLayout_hasStarSuffix, isRequired)
         }
     }
 
@@ -59,7 +61,6 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) : Tex
         super.onFinishInflate()
 
         setupField()
-
     }
 
     private fun setupField() {
@@ -74,7 +75,12 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) : Tex
                 override fun afterTextChanged(s: Editable) {
                 }
 
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
                 }
 
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -82,7 +88,6 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) : Tex
                 }
             })
         }
-
     }
 
     override fun isEmpty(): Boolean {

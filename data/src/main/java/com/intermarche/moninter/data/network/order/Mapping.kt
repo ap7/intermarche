@@ -5,84 +5,95 @@ import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPla
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.firstWord
-import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.order.*
+import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
+import com.intermarche.moninter.domain.order.OrderPlacedPageResult
+import com.intermarche.moninter.domain.order.OrderPlacedSlot
+import com.intermarche.moninter.domain.order.OrderPlacedV2
+import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
+import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
+import java.util.Currency
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Currency
-import com.intermarche.moninter.utils.capitalize
-
-
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrderPlaced() }
 
 fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
-        orderNumber = orderNumber,
-        storeName = storeName,
-        store = store?.toStoreInfo(),
-        deliveryMethod = deliveryMethod.toAccessMode(),
-        status = orderStatus.toStatus(),
-        creationDateTime = creationDateTime,
-        itemCount = itemCount,
-        pickupTimeSlot = pickupTimeSlot.toTimeSlot(),
-        deliveryDateTime = deliveryDateTime,
-        paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
-        totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
-        isCancelable = isCancelable,
-        items = items.map { it.toItem() },
-        currency = Currency.getInstance(currency),
-        invoiceUrl = invoiceUrl,
-        cancellationDateTime = cancellationDateTime)
+    orderNumber = orderNumber,
+    storeName = storeName,
+    store = store?.toStoreInfo(),
+    deliveryMethod = deliveryMethod.toAccessMode(),
+    status = orderStatus.toStatus(),
+    creationDateTime = creationDateTime,
+    itemCount = itemCount,
+    pickupTimeSlot = pickupTimeSlot.toTimeSlot(),
+    deliveryDateTime = deliveryDateTime,
+    paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
+    totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
+    isCancelable = isCancelable,
+    items = items.map { it.toItem() },
+    currency = Currency.getInstance(currency),
+    invoiceUrl = invoiceUrl,
+    cancellationDateTime = cancellationDateTime
+)
 
 fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
-        storeId = storeId,
-        address = address,
-        zipCode = zipCode,
-        city = city,
-        region = region,
-        tradeName = tradeName.firstWord().lowercase().capitalize(),
-        model = model?.firstWord()?.lowercase()?.capitalize() ?: "")
-
+    storeId = storeId,
+    address = address,
+    zipCode = zipCode,
+    city = city,
+    region = region,
+    tradeName = tradeName.firstWord().lowercase().capitalize(),
+    model = model?.firstWord()?.lowercase()?.capitalize() ?: ""
+)
 
 internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
     return OrderPlaced.Item(
-            isProductReplacementOn = isProductReplacementOn,
-            clientInstructions = clientInstructions,
-            productId = productId,
-            imageUrl = image,
-            product = product?.toProduct(),
-            label = label,
-            brand = brand,
-            type = productType.toType(),
-            price = price,
-            firstQuantityIncrement = firstQuantityIncrement,
-            quantityIncrement = quantityIncrement,
-            quantityIncrementCount = quantityIncrementCount,
-            amountPaid = amountPaid
+        isProductReplacementOn = isProductReplacementOn,
+        clientInstructions = clientInstructions,
+        productId = productId,
+        imageUrl = image,
+        product = product?.toProduct(),
+        label = label,
+        brand = brand,
+        type = productType.toType(),
+        price = price,
+        firstQuantityIncrement = firstQuantityIncrement,
+        quantityIncrement = quantityIncrement,
+        quantityIncrementCount = quantityIncrementCount,
+        amountPaid = amountPaid
     )
 }
 
-
-
 internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-    return TimeSlot(ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone(),
-                    ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
+    return TimeSlot(
+        ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS)
+            .withFixedOffsetZone(),
+        ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS)
+            .withFixedOffsetZone()
+    )
 }
 
 fun String?.toAccessMode(): AccessMode = when (this) {
@@ -125,24 +136,36 @@ internal fun String?.toStatus(): Status = when (this) {
 
 fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
     return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && (leadTimeToShip != null || totalDeliveryTime != null) && selectedShippingTypeName != null) {
-        formatDeliveryDatePackages(if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip, true, createdDate.toCalendar())?.let {
-            ShippingDetails(label = selectedShippingTypeName,
-                    price = selectedShippingTypePrice,
-                    shippingTypeEnum = selectedShippingTypeId,
-                    leadTimeToShipDate = it,
-                    packageTrackingNumber = packageTrackingNumber,
-                    urlTracking = urlTracking,
-                    carrier = carrier,
-                    selectedShippingTypeName = selectedShippingTypeName,
-                    totalDeliveryTime = totalDeliveryTime,
-                    leadTimeToShip = leadTimeToShip)
+        formatDeliveryDatePackages(
+            if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip,
+            true,
+            createdDate.toCalendar()
+        )?.let {
+            ShippingDetails(
+                label = selectedShippingTypeName,
+                price = selectedShippingTypePrice,
+                shippingTypeEnum = selectedShippingTypeId,
+                leadTimeToShipDate = it,
+                packageTrackingNumber = packageTrackingNumber,
+                urlTracking = urlTracking,
+                carrier = carrier,
+                selectedShippingTypeName = selectedShippingTypeName,
+                totalDeliveryTime = totalDeliveryTime,
+                leadTimeToShip = leadTimeToShip
+            )
         }
     } else {
         null
     }
 }
 
-fun OrderPlacedPageResponseJson.toDomain() = OrderPlacedPageResult(total = total, customerId = customerId, size = size, page = page, ordersPlaced = subOrders.mapNotNull { it.toDomain() })
+fun OrderPlacedPageResponseJson.toDomain() = OrderPlacedPageResult(
+    total = total,
+    customerId = customerId,
+    size = size,
+    page = page,
+    ordersPlaced = subOrders.mapNotNull { it.toDomain() }
+)
 
 fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
     val statusParsed = try {
@@ -151,7 +174,7 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
         UNKNOWN
     }
     return if (statusParsed.minimumInfos) {
-        OrderPlacedV2MinimInfo(id = id,status = statusParsed)
+        OrderPlacedV2MinimInfo(id = id, status = statusParsed)
     } else {
         if (createdDate != null && seller != null && items != null && status != null && amount != null) {
             val createdDateFormatted = createdDate.toZonedDateTime()
@@ -160,16 +183,18 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
             val shippingAddress = this.shippingAddressJson?.toDomain("shipping")
 
             if (shippingDetails != null) {
-                OrderPlacedV2Created(id = id,
-                                     seller = CartSeller(id = seller.id, name = seller.name),
-                                     itemCount = items.size,
-                                     amount = amount,
-                                     createdDate = createdDateFormatted,
-                                     status = statusParsed,
-                                     shippingDetails = shippingDetails,
-                                     items = items.map { it.toItemMKP() },
-                                     billingAddress = billingAddress,
-                                     shippingAddress = shippingAddress)
+                OrderPlacedV2Created(
+                    id = id,
+                    seller = CartSeller(id = seller.id, name = seller.name),
+                    itemCount = items.size,
+                    amount = amount,
+                    createdDate = createdDateFormatted,
+                    status = statusParsed,
+                    shippingDetails = shippingDetails,
+                    items = items.map { it.toItemMKP() },
+                    billingAddress = billingAddress,
+                    shippingAddress = shippingAddress
+                )
             } else {
                 null
             }
@@ -181,27 +206,40 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
 
 internal fun OrderPlacedV2Json.ItemJson.toItemMKP(): OrderPlacedV2Created.Item {
     return OrderPlacedV2Created.Item(
-            id = id,
-            itemParentId = itemParentId,
-            quantity = quantity,
-            initialPrice = initialPrice,
-            price = price,
-            label = label,
-            picture = picture,
-            brandName = brandName,
-            amount = amount,
-            status = status
+        id = id,
+        itemParentId = itemParentId,
+        quantity = quantity,
+        initialPrice = initialPrice,
+        price = price,
+        label = label,
+        picture = picture,
+        brandName = brandName,
+        amount = amount,
+        status = status
     )
 }
 
-fun OrderPlacedSlotJson.toDomain() = OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(), endDate = endDate.toZonedDateTime())
+fun OrderPlacedSlotJson.toDomain() =
+    OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(), endDate = endDate.toZonedDateTime())
 
-fun Neo9OrderAddressJson.toDomain(label : String): UserAddress? {
+fun Neo9OrderAddressJson.toDomain(label: String): UserAddress? {
 
-        return UserAddress(id = 1,
-                label = label,
-                isMainAddress = false,
-                addressInfo = UserAddressInfo(mainAddress = street1, zipCode = zipCode?: "",digiCode = digicode, country = Account.Country(countryIsoCode?: "" , label), cityName = city?: ""),
-                userInfo = UserInfo(firstName = firstname?: "", lastName = lastname?: "", mobilePhoneNumber = mobile, homePhoneNumber = phone))
+    return UserAddress(
+        id = 1,
+        label = label,
+        isMainAddress = false,
+        addressInfo = UserAddressInfo(
+            mainAddress = street1,
+            zipCode = zipCode ?: "",
+            digiCode = digicode,
+            country = Account.Country(countryIsoCode ?: "", label),
+            cityName = city ?: ""
+        ),
+        userInfo = UserInfo(
+            firstName = firstname ?: "",
+            lastName = lastname ?: "",
+            mobilePhoneNumber = mobile,
+            homePhoneNumber = phone
+        )
+    )
 }
-

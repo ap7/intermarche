@@ -26,15 +26,15 @@ import com.intermarche.moninter.utils.show
  */
 class SeeMoreView : LinearLayout {
 
-    companion object{
+    companion object {
         private val DEFAULT_MAX_LINES = 4
     }
 
     private lateinit var messageView: TextView
     private lateinit var seeMoreBtn: TextView
     private lateinit var seeMoreGradient: ImageView
-    private lateinit var messageContainer : FrameLayout
-    private var isLayoutSet : Boolean = false
+    private lateinit var messageContainer: FrameLayout
+    private var isLayoutSet: Boolean = false
 
     constructor(context: Context) : super(context) {
         populateView(context)
@@ -45,14 +45,18 @@ class SeeMoreView : LinearLayout {
         setupView(context, attrs)
     }
 
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    ) {
         populateView(context)
         setupView(context, attrs)
     }
 
     override fun onViewAdded(child: View?) {
         super.onViewAdded(child)
-        if (child != seeMoreBtn && child != messageContainer){
+        if (child != seeMoreBtn && child != messageContainer) {
             child?.go()
         }
     }
@@ -75,7 +79,7 @@ class SeeMoreView : LinearLayout {
             null
         }
 
-        //Setup Message Style
+        // Setup Message Style
         messageView = TextView(context)
         if (font != null) {
             messageView.typeface = font
@@ -83,27 +87,36 @@ class SeeMoreView : LinearLayout {
         messageView.setTextColor(ContextCompat.getColor(context, R.color.black))
         messageView.maxLines = DEFAULT_MAX_LINES
 
-        messageView.layoutParams = LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+        messageView.layoutParams = LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply {
             gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         }
 
-        //Setup btn style
+        // Setup btn style
         seeMoreBtn = TextView(context)
         seeMoreBtn.typeface = font
         seeMoreBtn.setTextColor(ContextCompat.getColor(context, R.color.red))
         seeMoreBtn.gravity = Gravity.CENTER
-        seeMoreBtn.layoutParams = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        seeMoreBtn.layoutParams = LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { gravity = Gravity.CENTER_HORIZONTAL }
 
-
-        //Setup gradient style
+        // Setup gradient style
         seeMoreGradient = ImageView(context)
         seeMoreGradient.setImageResource(R.drawable.bg_alpha_gradient_textview)
         seeMoreGradient.scaleType = FIT_XY
         seeMoreGradient.setBackgroundResource(R.drawable.bg_alpha_gradient_textview)
 
-
-        //Add Views
-        messageContainer = FrameLayout(context).apply { layoutParams = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
+        // Add Views
+        messageContainer = FrameLayout(context).apply {
+            layoutParams = LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
 
         messageContainer.addView(messageView)
         messageContainer.addView(seeMoreGradient)
@@ -111,7 +124,6 @@ class SeeMoreView : LinearLayout {
         addView(messageContainer)
         addView(seeMoreBtn)
     }
-
 
     private fun setupView(context: Context, attrs: AttributeSet?) {
         val (text, seeMoreString) = getStrings(context, attrs)
@@ -132,7 +144,7 @@ class SeeMoreView : LinearLayout {
         seeMoreBtn.apply {
             this.text = seeMoreString
             this.setOnClickListener {
-                for (i in 0 .. childCount){
+                for (i in 0..childCount) {
                     getChildAt(i)?.show()
                 }
                 messageView.show()
@@ -143,15 +155,17 @@ class SeeMoreView : LinearLayout {
         }
     }
 
-
     /**
      * Make the height of the gradient half the height of the COLLAPSED message
      */
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         super.onLayout(changed, l, t, r, b)
 
-        if (!isLayoutSet){
-            seeMoreGradient.layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, messageView.height / 2).apply { gravity = Gravity.BOTTOM }
+        if (!isLayoutSet) {
+            seeMoreGradient.layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                messageView.height / 2
+            ).apply { gravity = Gravity.BOTTOM }
             seeMoreGradient.invalidate()
             isLayoutSet = true
         }

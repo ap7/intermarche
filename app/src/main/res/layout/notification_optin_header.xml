@@ -1,29 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.notification.NotificationCenterHeaderViewModel" />
 
-        <variable name="loading" type="Boolean" />
+        <variable
+            name="loading"
+            type="Boolean" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout visible="@{!loading &amp;&amp; model.visible}"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        visible="@{!loading &amp;&amp; model.visible}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/grey_header">
 
-        <View android:id="@+id/top_border"
+        <View
+            android:id="@+id/top_border"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
             android:background="@color/grey_separator"
             app:layout_constraintTop_toTopOf="parent" />
 
 
-        <ImageView android:id="@+id/notification_header_info"
+        <ImageView
+            android:id="@+id/notification_header_info"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
@@ -32,12 +37,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/notification_optin_header_title" />
 
-        <TextView android:id="@+id/notification_optin_header_title"
+        <TextView
+            android:id="@+id/notification_optin_header_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
             android:fontFamily="@font/opensans"
-			android:textStyle="bold"
+            android:textStyle="bold"
             android:gravity="start"
             android:maxLines="1"
             android:paddingStart="@dimen/value_8dp"
@@ -48,7 +54,8 @@
             app:layout_constraintStart_toEndOf="@id/notification_header_info"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView android:id="@+id/notification_optin_header_msg"
+        <TextView
+            android:id="@+id/notification_optin_header_msg"
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -62,11 +69,12 @@
             app:layout_constraintStart_toStartOf="@+id/notification_optin_header_title"
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_title" />
 
-        <TextView android:id="@+id/notification_optin_header_activate_btn"
+        <TextView
+            android:id="@+id/notification_optin_header_activate_btn"
             android:layout_width="0dp"
             android:layout_height="@dimen/min_touch"
             android:fontFamily="@font/opensans"
-			android:textStyle="bold"
+            android:textStyle="bold"
             android:foreground="?selectableItemBackground"
             android:gravity="center_vertical"
             android:onClick="@{()->model.onEnableClicked()}"
@@ -78,7 +86,8 @@
             app:layout_constraintStart_toStartOf="@+id/notification_optin_header_msg"
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_msg" />
 
-        <View android:id="@+id/bottom_border"
+        <View
+            android:id="@+id/bottom_border"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
             android:background="@color/grey_separator"

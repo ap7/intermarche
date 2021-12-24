@@ -25,6 +25,4 @@ data class StoreAutocomplete(
         val score: Double,
         val sourceGPS: String
     ) : Parcelable
-
 }
-

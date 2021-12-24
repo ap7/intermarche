@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.LuckyCartBannerViewHolder" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.LuckyCartBannerViewHolder" />
     </data>
+
     <ImageView
         android:id="@+id/recap_lucky_cart_container"
         android:layout_height="wrap_content"
@@ -13,6 +18,5 @@
         imageUrl="@{model.imageUrl}"
         tools:src="@drawable/bg_collapsed_header_home"
         android:onClick="@{model::onClickBanner}"
-        tools:ignore="ContentDescription"
-        />
+        tools:ignore="ContentDescription" />
 </layout>

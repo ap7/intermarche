@@ -24,7 +24,6 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 
-
 class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
 
     companion object {
@@ -45,7 +44,6 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
     private val headerFilterItem by bindView<ConstraintLayout>(R.id.store_locator_header_top)
 
     private val btnShowPDVList by bindView<Button>(R.id.btnShowPDVList)
-
 
     private lateinit var txtDrive: TextView
     private lateinit var checkBoxDrive: ImageView
@@ -73,7 +71,11 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
     private var invokeListener = true
     var onFilterChangedListener: ((List<StoreService>) -> Unit)? = null
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.store_locator_filter_view, container, false)
     }
 
@@ -91,9 +93,9 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         }
     }
 
-    //================================================
+    // ================================================
     // Private methods
-    //================================================
+    // ================================================
 
     fun resetFilters() {
         driveFilterItem.isEnabled = true
@@ -119,11 +121,9 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         invokeListener = true
     }
 
-
     private fun initViews() {
 
         resetButton = headerFilterItem.findViewById(R.id.store_filter_reset)
-
 
         txtDrive = driveFilterItem.findViewById(R.id.store_locator_filter_name)
         checkBoxDrive = driveFilterItem.findViewById(R.id.checkboxFilter)
@@ -172,7 +172,6 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         drive24FilterItem.setOnClickListener(this)
         fuelFilterItem.setOnClickListener(this)
         btnShowPDVList.setOnClickListener(this)
-
     }
 
     override fun onClick(view: View?) {
@@ -224,80 +223,189 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
                 } else {
                     add(FUEL)
                     checkBoxFuel.visibility = View.VISIBLE
-
                 }
                 if (invokeListener) onFilterChangedListener?.invoke(activeFilters)
             }
-            btnShowPDVList -> (activity as StoreLocatorActivity).drawerLayoutFilter.closeDrawer(GravityCompat.END)
-
+            btnShowPDVList -> (activity as StoreLocatorActivity).drawerLayoutFilter.closeDrawer(
+                GravityCompat.END
+            )
         }
-
     }
-
 
     fun setActivatedFilters(activatedFilters: Int, nbrPDV: Int) {
         driveFilterItem.isEnabled = StoreService.DRIVE.isAvailable(activatedFilters)
         if (!driveFilterItem.isEnabled) {
             txtDrive.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            checkBoxDrive.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            icnFilterDrive.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
+            checkBoxDrive.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
+            icnFilterDrive.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
         } else {
             txtDrive.setTextColor(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            checkBoxDrive.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            icnFilterDrive.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
+            checkBoxDrive.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            icnFilterDrive.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
         }
 
         drivePietonFilterItem.isEnabled = StoreService.PICKUP.isAvailable(activatedFilters)
         if (!drivePietonFilterItem.isEnabled) {
-            txtDrivePieton.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            checkBoxDrivePieton.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            icnFilterDrivePieton.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
+            txtDrivePieton.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
+            checkBoxDrivePieton.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
+            icnFilterDrivePieton.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
         } else {
-            txtDrivePieton.setTextColor(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            checkBoxDrivePieton.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            icnFilterDrivePieton.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
+            txtDrivePieton.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            checkBoxDrivePieton.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            icnFilterDrivePieton.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
         }
 
         delivreyFilterItem.isEnabled = StoreService.DELIVERY.isAvailable(activatedFilters)
         if (!delivreyFilterItem.isEnabled) {
             labelDelivrey.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            checkBoxDelivrey.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            icnFilterDelivrey.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
+            checkBoxDelivrey.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
+            icnFilterDelivrey.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
         } else {
-            labelDelivrey.setTextColor(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            checkBoxDelivrey.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            icnFilterDelivrey.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
+            labelDelivrey.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            checkBoxDelivrey.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            icnFilterDelivrey.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
         }
 
         drive24FilterItem.isEnabled = StoreService.DRIVE24.isAvailable(activatedFilters)
         if (!drive24FilterItem.isEnabled) {
             labelDrive24.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            checkBoxDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
+            checkBoxDrive24.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
             icnDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
         } else {
             labelDrive24.setTextColor(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            checkBoxDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
+            checkBoxDrive24.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
             icnDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
         }
 
         fuelFilterItem.isEnabled = StoreService.FUEL.isAvailable(activatedFilters)
         if (!fuelFilterItem.isEnabled) {
             txtFuel.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            checkBoxFuel.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
-            icnFilterFuel.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey_shade))
+            checkBoxFuel.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
+            icnFilterFuel.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.grey_shade
+                )
+            )
         } else {
             txtFuel.setTextColor(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            checkBoxFuel.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
-            icnFilterFuel.setColorFilter(ContextCompat.getColor(requireContext(), R.color.filter_item))
+            checkBoxFuel.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
+            icnFilterFuel.setColorFilter(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.filter_item
+                )
+            )
         }
-
 
         if (nbrPDV == 0)
             btnShowPDVList.setText(getString(R.string.btn_show_pdv_no_result))
         else if (nbrPDV == 1)
-            btnShowPDVList.setText(getString(R.string.btn_show_one_pdv_filtred_part1) + " " + getString(R.string.btn_show_one_pdv_filtred_part2))
+            btnShowPDVList.setText(
+                getString(R.string.btn_show_one_pdv_filtred_part1) + " " + getString(
+                    R.string.btn_show_one_pdv_filtred_part2
+                )
+            )
         else
-            btnShowPDVList.setText(getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(R.string.btn_show_pdv_filtred_part2))
+            btnShowPDVList.setText(
+                getString(R.string.btn_show_pdv_filtred_part1) + " " + nbrPDV + " " + getString(
+                    R.string.btn_show_pdv_filtred_part2
+                )
+            )
     }
-
 }

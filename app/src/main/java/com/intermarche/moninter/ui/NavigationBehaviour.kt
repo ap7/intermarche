@@ -8,7 +8,6 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.utils.goTo
 
-
 object NavigationBehaviour {
 
     fun changeTab(source: Activity, destinationPosition: Int) {

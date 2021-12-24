@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="0dp"
@@ -15,7 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal|center_vertical"
         android:layout_marginBottom="@dimen/value_32dp"
-        android:src="@drawable/img_select_shop"/>
+        android:src="@drawable/img_select_shop" />
 
     <TextView
         android:id="@+id/welcome_store_title"
@@ -25,7 +24,7 @@
         android:paddingRight="@dimen/form_horizontal_margin"
         android:text="@string/welcome_start_shopping_title"
         android:textAlignment="center"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
 
     <TextView
         android:id="@+id/welcome_store_description"
@@ -36,7 +35,7 @@
         android:paddingRight="@dimen/form_horizontal_margin"
         android:paddingTop="@dimen/value_16dp"
         android:text="@string/welcome_start_shopping_description"
-        android:textAlignment="center"/>
+        android:textAlignment="center" />
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/welcome_store_button"
@@ -45,5 +44,5 @@
         android:layout_marginLeft="@dimen/form_horizontal_margin"
         android:layout_marginRight="@dimen/form_horizontal_margin"
         android:layout_marginTop="@dimen/value_8dp"
-        android:text="@string/welcome_start_shopping_cta"/>
+        android:text="@string/welcome_start_shopping_cta" />
 </LinearLayout>

@@ -9,18 +9,24 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import io.reactivex.Single
 
-class OrderRepositoryImpl(private val checkoutTunnelApi: CheckoutTunnelApi,
-                          private val gson: Gson,
-                          private val countries: List<Country>) : OrderRepository {
+class OrderRepositoryImpl(
+    private val checkoutTunnelApi: CheckoutTunnelApi,
+    private val gson: Gson,
+    private val countries: List<Country>
+) : OrderRepository {
 
-
-    override fun placeOrder(customerInfo: CustomerInfo, checkoutData: CheckoutData, cartSnapshot: CartSnapshot, isFallback: Boolean): Single<OrderResponse> {
-        return checkoutTunnelApi.placeOrder(customerInfo.customerId, cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData), isFallback).map { orderJson ->
+    override fun placeOrder(
+        customerInfo: CustomerInfo,
+        checkoutData: CheckoutData,
+        cartSnapshot: CartSnapshot,
+        isFallback: Boolean
+    ): Single<OrderResponse> {
+        return checkoutTunnelApi.placeOrder(
+            customerInfo.customerId,
+            cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
+            isFallback
+        ).map { orderJson ->
             orderJson.toOrderResponse(countries)
         }
     }
-
-
 }
-
-

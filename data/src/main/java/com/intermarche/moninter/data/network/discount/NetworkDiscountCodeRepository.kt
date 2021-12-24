@@ -8,28 +8,31 @@ import io.reactivex.Single
 import io.reactivex.SingleSource
 import timber.log.Timber
 
-
-class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi) : DiscountCodeRepository {
-    //TODO : to test
-    override fun validateDiscountCode(accountId: String, discountCode: String, deliveryType: String?): Single<BenefitCode> {
+class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi) :
+    DiscountCodeRepository {
+    // TODO : to test
+    override fun validateDiscountCode(
+        accountId: String,
+        discountCode: String,
+        deliveryType: String?
+    ): Single<BenefitCode> {
         return discountCodeApi.validateDiscountCode(accountId, discountCode, deliveryType)
-                .map { it.toDiscountCode() }
-                .onErrorResumeNext { t: Throwable -> handleInvalidDiscount(t) }
-
+            .map { it.toDiscountCode() }
+            .onErrorResumeNext { t: Throwable -> handleInvalidDiscount(t) }
     }
 
     override fun getCodes(accountId: String): Single<List<BenefitCode>> {
         return discountCodeApi.getDiscountCodes(accountId)
-                .map { response ->
-                    response.mapNotNull {
-                        try {
-                            it.toDiscountCode()
-                        } catch (e: Exception) {
-                            Timber.w(e)
-                            null
-                        }
+            .map { response ->
+                response.mapNotNull {
+                    try {
+                        it.toDiscountCode()
+                    } catch (e: Exception) {
+                        Timber.w(e)
+                        null
                     }
                 }
+            }
     }
 
     /**
@@ -48,6 +51,5 @@ class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi
         } catch (e: Exception) {
             throw e
         }
-
     }
 }

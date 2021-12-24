@@ -5,7 +5,7 @@ import androidx.recyclerview.widget.RecyclerView
 import org.hamcrest.BaseMatcher
 import org.hamcrest.Description
 
-class RecyclerViewIsNotEmpty(): BaseMatcher<View>() {
+class RecyclerViewIsNotEmpty() : BaseMatcher<View>() {
     override fun describeTo(description: Description?) {
         description?.appendText("is not empty")
     }

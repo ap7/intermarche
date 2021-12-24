@@ -3,25 +3,30 @@ package com.intermarche.moninter.ui.account.signin
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.view.MenuItem
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import timber.log.Timber
 
 class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
@@ -29,7 +34,11 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         const val EXTRA_TITLE_RESOURCE = "EXTRA_TITLE_RESOURCE"
         const val EXTRA_DESC_RESOURCE = "EXTRA_DESC_RESOURCE"
 
-        fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
+        fun createIntent(
+            source: Activity,
+            titleId: Int = R.string.signin_default_title,
+            descId: Int = R.string.signin_default_desc
+        ): Intent {
             return source.intentFor<LegacySignInActivity>().apply {
                 putExtra(EXTRA_TITLE_RESOURCE, titleId)
                 putExtra(EXTRA_DESC_RESOURCE, descId)
@@ -41,7 +50,8 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
     private var alertDialog: AlertDialog? = null
 
-    @Inject lateinit var viewModel: SignInViewModel
+    @Inject
+    lateinit var viewModel: SignInViewModel
     private val formValidator = FormValidator()
 
     private val signInNextButton by bindView<LoadingButton>(R.id.signin_next_button)
@@ -59,7 +69,12 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setTitle(intent.getIntExtra(EXTRA_TITLE_RESOURCE, R.string.signin_default_title))
 
-        descriptionTextView.setText(intent.getIntExtra(EXTRA_DESC_RESOURCE, R.string.signin_default_desc))
+        descriptionTextView.setText(
+            intent.getIntExtra(
+                EXTRA_DESC_RESOURCE,
+                R.string.signin_default_desc
+            )
+        )
 
         formValidator.setFormRootView(formContainer)
 
@@ -70,11 +85,13 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
         passwordInputLayout.apply {
             validator = Field.PasswordField::validate
-            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
-                hideKeyboard(view)
-                attemptSignIn()
-                return@OnEditorActionListener true
-            })
+            editText!!.setOnEditorActionListener(
+                TextView.OnEditorActionListener { view, _, _ ->
+                    hideKeyboard(view)
+                    attemptSignIn()
+                    return@OnEditorActionListener true
+                }
+            )
         }
     }
 
@@ -85,33 +102,34 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
     private fun attemptSignIn() {
         disposable += viewModel.signIn(emailInputLayout.wording!!, passwordInputLayout.wording!!)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { signInNextButton.startAnimation() }
-                .doFinally { signInNextButton.revertAnimation() }
-                .subscribe({
-                               finish()
-                           },
-                           { t ->
-                               when (t) {
-                                   is UnauthorizedException -> {
-                                       alertDialog = showAlertDialog {
-                                           setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
-                                           setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
-                                           setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                                       }
-                                   }
-                                   else -> {
-                                       alertDialog = showAlertDialog {
-                                           setTitle(R.string.signin_email_error_dialog_unknown_title)
-                                           setMessage(R.string.signin_email_error_dialog_unknown_msg)
-                                           t.message?.let { Timber.e(t) }
-                                           setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                                       }
-                                   }
-                               }
-                           })
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { signInNextButton.startAnimation() }
+            .doFinally { signInNextButton.revertAnimation() }
+            .subscribe(
+                {
+                    finish()
+                },
+                { t ->
+                    when (t) {
+                        is UnauthorizedException -> {
+                            alertDialog = showAlertDialog {
+                                setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
+                                setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
+                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                            }
+                        }
+                        else -> {
+                            alertDialog = showAlertDialog {
+                                setTitle(R.string.signin_email_error_dialog_unknown_title)
+                                setMessage(R.string.signin_email_error_dialog_unknown_msg)
+                                t.message?.let { Timber.e(t) }
+                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                            }
+                        }
+                    }
+                }
+            )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

@@ -23,10 +23,14 @@ import org.threeten.bp.LocalDate
 
 @RunWith(MockitoJUnitRunner::class)
 class TotalCommandUseCaseTest {
-    @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
-    @Mock lateinit var shoppingCart: ShoppingCart
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var checkoutInfosRepository: CheckoutInfosRepository
 
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: TotalCommandUseCase
 
@@ -37,7 +41,6 @@ class TotalCommandUseCaseTest {
         given(checkoutInfosRepository.checkoutDataObservable).willReturn(Observable.just(Data.checkoutData))
         useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart)
     }
-
 
     @Test
     fun should_add_delivery_fees_mkpv2_is_on() {
@@ -53,32 +56,59 @@ class TotalCommandUseCaseTest {
         val pkgShippingCost = 8.0
 
         // Itm delivery
-        given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData.copy(
-            chosenSlotId = 1,
-            chosenAccessMode = Store.AccessMode.SHIPPING,
-            chosenDeliveryProviderId = "deliveryProviderId",
-            deliveries = Data.deliveries.copy(itmDeliveryMethods =
-                Data.deliveryMethods.copy(deliveryMethods = mapOf(Store.AccessMode.SHIPPING to
-                    Data.deliveryMethod.copy(
-                        accessMode = Store.AccessMode.SHIPPING,
-                        daysList = listOf(DeliveryMethod.Day(date = LocalDate.now(), timeSlots = listOf(
-                            com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                id = 1,
-                                serviceProviders = listOf(DeliveryMethod.ServiceProvider(
-                                    id = "deliveryProviderId",
-                                    minFees = 0.0,
-                                    privateData = "data",
-                                    deliveryCost = DeliveryMethod.DeliveryCost(
-                                        locationFees = locationFees,
-                                        volumeFees = volumeFees,
-                                        cost = cost,
-                                        totalCost = 0.0
-            ))))))))))),
-            pickedPackages = mutableMapOf(Data.seller to listOf(Data.pkg.copy(pickedShippingType =
-                SynchronizedItems.Delivery.Package.ShippingType(
-                    type = null,
-                    name = null,
-                    price = pkgShippingCost))))))
+        given(checkoutInfosRepository.checkoutData).willReturn(
+            Data.checkoutData.copy(
+                chosenSlotId = 1,
+                chosenAccessMode = Store.AccessMode.SHIPPING,
+                chosenDeliveryProviderId = "deliveryProviderId",
+                deliveries = Data.deliveries.copy(
+                    itmDeliveryMethods =
+                    Data.deliveryMethods.copy(
+                        deliveryMethods = mapOf(
+                            Store.AccessMode.SHIPPING to
+                                Data.deliveryMethod.copy(
+                                    accessMode = Store.AccessMode.SHIPPING,
+                                    daysList = listOf(
+                                        DeliveryMethod.Day(
+                                            date = LocalDate.now(),
+                                            timeSlots = listOf(
+                                                com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                    id = 1,
+                                                    serviceProviders = listOf(
+                                                        DeliveryMethod.ServiceProvider(
+                                                            id = "deliveryProviderId",
+                                                            minFees = 0.0,
+                                                            privateData = "data",
+                                                            deliveryCost = DeliveryMethod.DeliveryCost(
+                                                                locationFees = locationFees,
+                                                                volumeFees = volumeFees,
+                                                                cost = cost,
+                                                                totalCost = 0.0
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                        )
+                    )
+                ),
+                pickedPackages = mutableMapOf(
+                    Data.seller to listOf(
+                        Data.pkg.copy(
+                            pickedShippingType =
+                            SynchronizedItems.Delivery.Package.ShippingType(
+                                type = null,
+                                name = null,
+                                price = pkgShippingCost
+                            )
+                        )
+                    )
+                )
+            )
+        )
 
         given(shoppingCart.getTotalCartsPrice()).willReturn(cartsPrice)
 
@@ -100,27 +130,47 @@ class TotalCommandUseCaseTest {
         val cost = 4.0
 
         // Itm delivery
-        given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData.copy(
+        given(checkoutInfosRepository.checkoutData).willReturn(
+            Data.checkoutData.copy(
                 chosenSlotId = 1,
                 chosenAccessMode = Store.AccessMode.SHIPPING,
                 chosenDeliveryProviderId = "deliveryProviderId",
-                deliveries = Data.deliveries.copy(itmDeliveryMethods =
-                Data.deliveryMethods.copy(deliveryMethods = mapOf(Store.AccessMode.SHIPPING to
-                        Data.deliveryMethod.copy(
-                                accessMode = Store.AccessMode.SHIPPING,
-                                daysList = listOf(DeliveryMethod.Day(date = LocalDate.now(), timeSlots = listOf(
-                                        com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                                id = 1,
-                                                serviceProviders = listOf(DeliveryMethod.ServiceProvider(
-                                                        id = "deliveryProviderId",
-                                                        minFees = 0.0,
-                                                        privateData = "data",
-                                                        deliveryCost = DeliveryMethod.DeliveryCost(
+                deliveries = Data.deliveries.copy(
+                    itmDeliveryMethods =
+                    Data.deliveryMethods.copy(
+                        deliveryMethods = mapOf(
+                            Store.AccessMode.SHIPPING to
+                                Data.deliveryMethod.copy(
+                                    accessMode = Store.AccessMode.SHIPPING,
+                                    daysList = listOf(
+                                        DeliveryMethod.Day(
+                                            date = LocalDate.now(),
+                                            timeSlots = listOf(
+                                                com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                    id = 1,
+                                                    serviceProviders = listOf(
+                                                        DeliveryMethod.ServiceProvider(
+                                                            id = "deliveryProviderId",
+                                                            minFees = 0.0,
+                                                            privateData = "data",
+                                                            deliveryCost = DeliveryMethod.DeliveryCost(
                                                                 locationFees = locationFees,
                                                                 volumeFees = volumeFees,
                                                                 cost = cost,
                                                                 totalCost = 0.0
-                                                        )))))))))))))
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                        )
+                    )
+                )
+            )
+        )
 
         given(shoppingCart.totalPriceItm).willReturn(cartsPrice)
 
@@ -131,10 +181,12 @@ class TotalCommandUseCaseTest {
         assertEquals(135.0, res)
     }
 
-
     private fun givenFFMarketplacev2(enabled: Boolean) {
-        given(sharedPreferences.getBoolean(BDDMockito.eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(enabled)
+        given(
+            sharedPreferences.getBoolean(
+                BDDMockito.eq(FeatureFlippingConfig.getMkpV2Id()),
+                any()
+            )
+        ).willReturn(enabled)
     }
 }
-
-

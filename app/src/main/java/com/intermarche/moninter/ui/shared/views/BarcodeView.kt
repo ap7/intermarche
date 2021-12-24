@@ -14,7 +14,11 @@ import com.google.zxing.oned.EAN8Writer
 /**
  * A view that can display a barcode (linear), based on ZXing, and optimized for Android with simple canvas.drawRect()
  */
-class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : ImageView(context, attrs, defStyleAttr) {
+class BarcodeView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : ImageView(context, attrs, defStyleAttr) {
 
     var code: String? = null
         set(value) {
@@ -32,7 +36,9 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             field = value
             value?.let {
                 if (it.isNotEmpty()) {
-                    if (it.length == 13) booleanArrayRepresentation = it.loadEan13() else if (it.length == 8) booleanArrayRepresentation = it.loadEan8()
+                    if (it.length == 13) booleanArrayRepresentation =
+                        it.loadEan13() else if (it.length == 8) booleanArrayRepresentation =
+                        it.loadEan8()
                     invalidate()
                 }
             }
@@ -115,6 +121,5 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         if (currentStartX != null && currentEndX != null) {
             canvas.drawRect(currentStartX, topY, currentEndX, bottomY, paint)
         }
-
     }
 }

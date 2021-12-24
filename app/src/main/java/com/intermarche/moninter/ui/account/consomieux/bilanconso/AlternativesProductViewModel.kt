@@ -18,29 +18,36 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import timber.log.Timber
-import java.util.*
 
 class AlternativesProductViewModelFactory(
-        private val useCase: AlternativesProductUseCase,
-        private val shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val remoteParamsUseCase: RemoteParamsUseCase
+    private val useCase: AlternativesProductUseCase,
+    private val shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return AlternativesProductViewModel(useCase, shoppingCart, resources, userSession, tagContext, remoteParamsUseCase) as T
+        return AlternativesProductViewModel(
+            useCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        ) as T
     }
 }
 
 class AlternativesProductViewModel(
-        private val useCase: AlternativesProductUseCase,
-        shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        userSession: UserSession,
-        tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+    private val useCase: AlternativesProductUseCase,
+    shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    userSession: UserSession,
+    tagContext: TagContext,
+    remoteParamsUseCase: RemoteParamsUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -61,23 +68,23 @@ class AlternativesProductViewModel(
         val request = useCase.getAlternatives(source, product.idProduit)
 
         request?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
-                ?.doOnSubscribe {
-                    loading.value = true
+            ?.doOnSubscribe {
+                loading.value = true
+            }
+            ?.doFinally {
+                loading.value = false
+            }
+            ?.subscribe({
+                listCellProductsAlternatives.value = it.map { alternative ->
+                    createCellModel(alternative)
                 }
-               ?.doFinally {
-                    loading.value = false
-                }
-                ?.subscribe({
-                    listCellProductsAlternatives.value = it.map { alternative ->
-                        createCellModel(alternative)
-                    }
-                }, {
-                    Timber.e("Error while fetching alternatives")
-                    listCellProductsAlternatives.value = null
-                    error.value = it
-                })?.let {
-                    compositeDisposable += it
-                }
+            }, {
+                Timber.e("Error while fetching alternatives")
+                listCellProductsAlternatives.value = null
+                error.value = it
+            })?.let {
+                compositeDisposable += it
+            }
     }
 
     fun updateCellModel(eanProduct: String) {
@@ -101,9 +108,9 @@ class AlternativesProductViewModel(
 
     private fun createCellModel(product: Product): CellProductModel {
         return product.toCellModel(
-                shoppingCart[product.getIdProduct()],
-                Locale.getDefault(),
-                resources
+            shoppingCart[product.getIdProduct()],
+            Locale.getDefault(),
+            resources
         )
     }
 
@@ -113,7 +120,4 @@ class AlternativesProductViewModel(
         super.onCleared()
         compositeDisposable.clear()
     }
-
 }
-
-

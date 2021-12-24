@@ -38,45 +38,51 @@ import com.intermarche.moninter.ui.shared.composable.boldIntermarche
 import com.intermarche.moninter.utils.now
 import java.util.Currency
 
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit) {
     MonInterTheme {
         Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-            Card(elevation = 2.dp,
-                 modifier = Modifier
-                         .fillMaxWidth()
-                         .clickable { onOrderClick.invoke(orderInfo.order) },
-                 shape = RoundedCornerShape(4.dp)) {
+            Card(
+                elevation = 2.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onOrderClick.invoke(orderInfo.order) },
+                shape = RoundedCornerShape(4.dp)
+            ) {
                 ConstraintLayout {
                     val (image) = createRefs()
 
-                    Image(painterResource(orderInfo.accessModeImageRes),
-                          modifier = Modifier.constrainAs(image) {
-                              top.linkTo(parent.top)
-                              bottom.linkTo(parent.bottom)
-                              start.linkTo(parent.start, margin = 16.dp)
-                          },
-                          contentDescription = null)
+                    Image(
+                        painterResource(orderInfo.accessModeImageRes),
+                        modifier = Modifier.constrainAs(image) {
+                            top.linkTo(parent.top)
+                            bottom.linkTo(parent.bottom)
+                            start.linkTo(parent.start, margin = 16.dp)
+                        },
+                        contentDescription = null
+                    )
 
-                    Column(verticalArrangement = Arrangement.SpaceAround,
-                           modifier = Modifier.constrainAs(createRef()) {
-                               top.linkTo(parent.top, margin = 8.dp)
-                               bottom.linkTo(parent.bottom, margin = 8.dp)
-                               start.linkTo(image.end, margin = 16.dp)
-                               end.linkTo(parent.end)
-                               width = Dimension.fillToConstraints
-                           }) {
+                    Column(
+                        verticalArrangement = Arrangement.SpaceAround,
+                        modifier = Modifier.constrainAs(createRef()) {
+                            top.linkTo(parent.top, margin = 8.dp)
+                            bottom.linkTo(parent.bottom, margin = 8.dp)
+                            start.linkTo(image.end, margin = 16.dp)
+                            end.linkTo(parent.end)
+                            width = Dimension.fillToConstraints
+                        }
+                    ) {
                         Row {
-                            Text(text = stringResource(id = string.my_order_home_title),
-                                 fontFamily = boldIntermarche
+                            Text(
+                                text = stringResource(id = string.my_order_home_title),
+                                fontFamily = boldIntermarche
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                    text = orderInfo.status,
-                                    color = Color(orderInfo.statusColorRes),
-                                    fontFamily = boldIntermarche,
+                                text = orderInfo.status,
+                                color = Color(orderInfo.statusColorRes),
+                                fontFamily = boldIntermarche,
                             )
                         }
                         Text(text = orderInfo.pickUpDateTime)
@@ -90,6 +96,37 @@ fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit
 @Preview
 @Composable
 fun PreviewLastOrderCompose() {
-    val orderInfo = UiLastOrder(order = OrderPlaced(orderNumber = "584798572", storeName = "Gauchy", deliveryMethod = DRIVE, status = CONFIRMED, creationDateTime = now(), itemCount = 1, pickupTimeSlot = TimeSlot(start = now(), end = now()), deliveryDateTime = null, paymentOption = PaymentOption(method = CARD, type = TERMINAL), store = StoreInfo(storeId = "01309", address = "Rue Auguste Delaune", zipCode = "02430", city = "Gauchy", region = "NORD", tradeName = "Intermarche", model = "Hyper"), totalPayable = 150.92, isCancelable = true, items = emptyList(), currency = Currency.getInstance("EUR"), invoiceUrl = ""), title = "Bonjour Malek", pickUpDateTime = "À retirer le 07/09 à 10:00", accessModeImageRes = 2131231132, status = "Confirmée", statusColorRes = -751046)
+    val orderInfo = UiLastOrder(
+        order = OrderPlaced(
+            orderNumber = "584798572",
+            storeName = "Gauchy",
+            deliveryMethod = DRIVE,
+            status = CONFIRMED,
+            creationDateTime = now(),
+            itemCount = 1,
+            pickupTimeSlot = TimeSlot(start = now(), end = now()),
+            deliveryDateTime = null,
+            paymentOption = PaymentOption(method = CARD, type = TERMINAL),
+            store = StoreInfo(
+                storeId = "01309",
+                address = "Rue Auguste Delaune",
+                zipCode = "02430",
+                city = "Gauchy",
+                region = "NORD",
+                tradeName = "Intermarche",
+                model = "Hyper"
+            ),
+            totalPayable = 150.92,
+            isCancelable = true,
+            items = emptyList(),
+            currency = Currency.getInstance("EUR"),
+            invoiceUrl = ""
+        ),
+        title = "Bonjour Malek",
+        pickUpDateTime = "À retirer le 07/09 à 10:00",
+        accessModeImageRes = 2131231132,
+        status = "Confirmée",
+        statusColorRes = -751046
+    )
     LastOrderSection(orderInfo = orderInfo, onOrderClick = {})
 }

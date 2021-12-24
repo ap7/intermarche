@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.domain.faq.FAQAction
 import com.intermarche.moninter.domain.faq.FAQQuestion
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class AccountFAQDetailViewModelFactory {
     fun supply(faqQuestions: List<FAQQuestion>) = AccountFAQDetailViewModel(faqQuestions)
@@ -16,15 +15,22 @@ class AccountFAQDetailViewModelFactory {
 class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : ViewModel() {
 
     val faqObservableQuestions = ObservableArrayList<AccountFAQEntryDetailViewModel>().apply {
-        addAll(faqQuestions.map {
-            AccountFAQEntryDetailViewModel(it, ::onFAQRedirectionClicked, onFaqExpanded = { label -> onFaqQuestionExpanded(label) })
-        })
+        addAll(
+            faqQuestions.map {
+                AccountFAQEntryDetailViewModel(
+                    it,
+                    ::onFAQRedirectionClicked,
+                    onFaqExpanded = { label -> onFaqQuestionExpanded(label) }
+                )
+            }
+        )
     }
 
     val customTabRedirection: MutableLiveData<String> = MutableLiveData()
     val emailRedirection: MutableLiveData<String> = MutableLiveData()
 
-    fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+    fun getLayoutManager(context: Context) =
+        LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
 
     private fun onFAQRedirectionClicked(action: FAQAction) {
         when (action.type) {

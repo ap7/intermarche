@@ -23,14 +23,18 @@ class LocalProductCategoryRepositoryTest {
     private lateinit var repository: LocalProductCategoryRepository
     private lateinit var data: Data
 
-    @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
+    @JvmField
+    @Rule
+    val instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Before
     fun before() {
         db = createDatabase()
-        repository = LocalProductCategoryRepository(Transaction(db),
-                                                    db.productCategoryDao(),
-                                                    LocalConfigRepository(db.configDao()))
+        repository = LocalProductCategoryRepository(
+            Transaction(db),
+            db.productCategoryDao(),
+            LocalConfigRepository(db.configDao())
+        )
         data = Data()
     }
 
@@ -55,9 +59,9 @@ class LocalProductCategoryRepositoryTest {
         repository.saveCategories("12", listOf(data.json.category1))
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValues(listOf(), listOf(data.domain.category1))
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValues(listOf(), listOf(data.domain.category1))
     }
 
     @Test
@@ -68,9 +72,9 @@ class LocalProductCategoryRepositoryTest {
         repository.saveCategories("12", listOf(data.json.category1))
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValues(listOf(), listOf(data.domain.category2))
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValues(listOf(), listOf(data.domain.category2))
     }
 
     @Test
@@ -81,9 +85,12 @@ class LocalProductCategoryRepositoryTest {
         repository.saveCategories("12", listOf(data.json.category4))
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValues(listOf(), listOf(data.domain.category1, data.domain.category2, data.domain.category4))
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValues(
+                listOf(),
+                listOf(data.domain.category1, data.domain.category2, data.domain.category4)
+            )
     }
 
     @Test
@@ -94,9 +101,8 @@ class LocalProductCategoryRepositoryTest {
         repository.clear()
         // Then
         repository.observeRootCategories()
-                .test()
-                .assertValueCount(1)
-                .assertValue(listOf())
+            .test()
+            .assertValueCount(1)
+            .assertValue(listOf())
     }
 }
-

@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.account.management.smsoptin
 
 import android.content.Context
-import androidx.databinding.DataBindingUtil
 import android.os.Bundle
-import androidx.fragment.app.DialogFragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesRequestCellphoneDialogBinding
 import com.intermarche.moninter.utils.getViewModel
@@ -25,11 +25,21 @@ class RequestCellPhoneDialogFragment : DialogFragment(), RequestCellPhoneViewMod
 
     lateinit var bindings: AccountPreferencesRequestCellphoneDialogBinding
     lateinit var viewModel: RequestCellPhoneViewModel
+
     @Inject
     lateinit var viewModelFactory: RequestCellPhoneViewModelFactory
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.account_preferences_request_cellphone_dialog, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.account_preferences_request_cellphone_dialog,
+            container,
+            false
+        )
         return bindings.root
     }
 

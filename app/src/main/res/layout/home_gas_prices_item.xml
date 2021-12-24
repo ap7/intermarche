@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.store.details.GasItemViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.details.GasItemViewModel" />
     </data>
+
     <LinearLayout
         android:layout_height="@dimen/value_96dp"
         android:layout_width="@dimen/value_88dp"
         android:background="@drawable/bg_3_dp_rounded"
         android:orientation="vertical"
-        clipToOutline="@{true}"
-        >
-        <View android:layout_width="match_parent"
+        clipToOutline="@{true}">
+
+        <View
+            android:layout_width="match_parent"
             android:layout_height="@dimen/value_8dp"
-            backgroundColorRes="@{model.colorRes}"
-            />
-        <TextView android:layout_width="match_parent"
+            backgroundColorRes="@{model.colorRes}" />
+
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="@dimen/value_48dp"
             android:layout_weight="1"
             android:gravity="center"
@@ -24,9 +31,10 @@
             android:fontFamily="@font/opensans_semibold"
             android:text="@{model.name}"
             android:background="@color/white"
-            tools:text="SP95"
-            />
-        <TextView android:layout_width="match_parent"
+            tools:text="SP95" />
+
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="@dimen/value_40dp"
             android:gravity="center"
             android:textColor="@color/black"
@@ -34,7 +42,6 @@
             android:textSize="13sp"
             android:fontFamily="@font/intermarche_regular"
             android:text="@{model.price}"
-            tools:text="1,535 €/L"
-            />
+            tools:text="1,535 €/L" />
     </LinearLayout>
 </layout>

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/tools"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <import type="android.view.View"/>
+        <import type="android.view.View" />
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel"/>
+            type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel" />
 
-        <variable name="shoppingCartToolbarViewModel"
+        <variable
+            name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
@@ -51,8 +51,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/cart"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:model="@{shoppingCartToolbarViewModel}"
-                        />
+                        bind:model="@{shoppingCartToolbarViewModel}" />
                     <!-- Shopping Cart -->
                     <include
                         android:id="@+id/cart"
@@ -62,7 +61,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"/>
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.appcompat.widget.Toolbar>
@@ -76,7 +75,7 @@
             android:indeterminate="true"
             android:transitionGroup="false"
             app:layout_anchor="@+id/toolbar"
-            app:layout_anchorGravity="bottom"/>
+            app:layout_anchorGravity="bottom" />
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:layout_width="match_parent"
@@ -98,7 +97,7 @@
                     android:visibility="@{model.emptyStateViewModel == null ? View.GONE : View.VISIBLE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     bind:model="@{model.emptyStateViewModel}"
-                    tools:visibility="gone"/>
+                    tools:visibility="gone" />
 
                 <include
                     android:id="@+id/headerContainer"
@@ -108,19 +107,19 @@
                     android:visibility="@{(model.emptyStateViewModel == null || !model.productsViewModel.isEmpty())? View.VISIBLE : View.GONE}"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     bind:model="@{model.headerListViewModel}"
-                    tools:visibility="gone"/>
+                    tools:visibility="gone" />
 
-				<androidx.recyclerview.widget.RecyclerView
-					android:id="@+id/usual_products_lists"
-					autobind="@{model.productsViewModel}"
-					itemDecoration="@{model.itemDecoration}"
-					visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
-					android:layout_width="match_parent"
-					android:layout_height="wrap_content"
-					android:layout_below="@+id/headerContainer"
-					android:clipChildren="false"
-					android:transitionGroup="false"
-					tools:listitem="@layout/product_list_item" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/usual_products_lists"
+                    autobind="@{model.productsViewModel}"
+                    itemDecoration="@{model.itemDecoration}"
+                    visible="@{!model.isLoading || model.productsViewModel.isEmpty()}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/headerContainer"
+                    android:clipChildren="false"
+                    android:transitionGroup="false"
+                    tools:listitem="@layout/product_list_item" />
             </RelativeLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

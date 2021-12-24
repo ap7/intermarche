@@ -11,7 +11,11 @@ import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class GaCheckbox @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = R.attr.checkboxStyle) : AppCompatCheckBox(context, attributeSet, defStyleAttr) {
+class GaCheckbox @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = R.attr.checkboxStyle
+) : AppCompatCheckBox(context, attributeSet, defStyleAttr) {
 
     var gaEventNameCheckbox: String? = null
 

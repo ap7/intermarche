@@ -2,6 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
     <androidx.constraintlayout.widget.ConstraintLayout
         backgroundUrl="@{model.backgroundUrl}"
         android:background="@color/gray_animation"
@@ -10,6 +11,7 @@
         android:foreground="@drawable/bg_animation_placeholder"
         android:onClick="@{() -> model.onCta()}"
         android:padding="@dimen/value_8dp">
+
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/guideline"
             android:layout_width="wrap_content"
@@ -19,7 +21,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintGuide_percent=".30"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:id="@+id/animation_cta"
@@ -34,7 +36,8 @@
             app:layout_constraintBottom_toTopOf="@+id/consent_text"
             tools:text="Voir la boutique" />
 
-        <ImageView android:id="@+id/imageView2"
+        <ImageView
+            android:id="@+id/imageView2"
             imageUrl="@{model.imageUrl}"
             placeholder="@{@drawable/bg_animation_placeholder}"
             android:layout_width="80dp"
@@ -44,7 +47,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_product_detail_no_visual" />
-
 
 
         <TextView
@@ -65,6 +67,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/animation_cta"
             tools:text="Ajoutez 12 produits partenaires, et augmentez vos chances de participer à notre anniversaire " />
+
         <TextView
             android:id="@+id/consent_text"
             visible="@{model.isJackpot}"
@@ -84,6 +87,7 @@
             app:layout_constraintStart_toEndOf="@+id/consent_animation"
             app:layout_constraintBottom_toBottomOf="parent"
             tools:text="Cochez cette case pour participer, voir le règlement du jeu." />
+
         <androidx.appcompat.widget.AppCompatCheckBox
             android:id="@+id/consent_animation"
             visible="@{model.isJackpot}"
@@ -98,7 +102,9 @@
             app:layout_constraintTop_toTopOf="@+id/consent_text" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.cart.ShoppingCartAnimationViewModel" />

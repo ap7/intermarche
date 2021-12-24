@@ -18,14 +18,15 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class HomeGalleryViewModelTest {
 
-    @Mock private lateinit var interactor: GetHomeGalleriesInteractor
+    @Mock
+    private lateinit var interactor: GetHomeGalleriesInteractor
     private val viewModel by lazy {
         HomeGalleryViewModel(interactor = interactor)
     }
+
     @Rule
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
@@ -37,13 +38,13 @@ class HomeGalleryViewModelTest {
 
     @Test
     fun should_display_home_galleries_when_returned() {
-        //Given
+        // Given
         given(interactor.execute(any())).willReturn(Observable.just(galleries))
 
-        //When
+        // When
         viewModel.loadGalleries()
 
-        //Then
+        // Then
         val galleriesList = viewModel.homeGalleryList.map {
             (it as HomeGalleryItemViewModel)
         }.toList()
@@ -52,21 +53,24 @@ class HomeGalleryViewModelTest {
         assertThat(viewModel.displayHomeGallery.get()).isTrue()
     }
 
-
     val galleries = HomeGalleries(
-            promoGallery = toGallery(id = "PROMOTIONS"),
-            homeGallery = toGallery(id = "HOME", shops = listOf(toHomeShop()))
+        promoGallery = toGallery(id = "PROMOTIONS"),
+        homeGallery = toGallery(id = "HOME", shops = listOf(toHomeShop()))
 
     )
 
-    fun toGallery(id: String, shops: List<HomeShop> = emptyList()) = Gallery(id = id, title = "title", text = "text", imageUrl = "imageURL",
-                                                                             shops = shops)
+    fun toGallery(id: String, shops: List<HomeShop> = emptyList()) = Gallery(
+        id = id, title = "title", text = "text", imageUrl = "imageURL",
+        shops = shops
+    )
 
-    fun toHomeShop() = HomeShop(shopId = "PROMOTIONS",
-                                title = "PROMOTIONS",
-                                description = null,
-                                images = HomeShop.ShopImages("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
-                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"))
-
-
+    fun toHomeShop() = HomeShop(
+        shopId = "PROMOTIONS",
+        title = "PROMOTIONS",
+        description = null,
+        images = HomeShop.ShopImages(
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"
+        )
+    )
 }

@@ -24,14 +24,22 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class GroceryMemoViewModelViewModelFactory(private val userProfile: UserProfile, private val userMemoCrudUseCase: UserMemoCrudUseCase) : Factory {
+class GroceryMemoViewModelViewModelFactory(
+    private val userProfile: UserProfile,
+    private val userMemoCrudUseCase: UserMemoCrudUseCase
+) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return GroceryMemoViewModel(userProfile = userProfile, userMemoCrudUseCase = userMemoCrudUseCase) as T
+        return GroceryMemoViewModel(
+            userProfile = userProfile,
+            userMemoCrudUseCase = userMemoCrudUseCase
+        ) as T
     }
-
 }
 
-class GroceryMemoViewModel(private val userProfile: UserProfile, private val userMemoCrudUseCase: UserMemoCrudUseCase) : ViewModel() {
+class GroceryMemoViewModel(
+    private val userProfile: UserProfile,
+    private val userMemoCrudUseCase: UserMemoCrudUseCase
+) : ViewModel() {
     val isFeatFlipplingIsEnabled = FeatureFlippingConfig.isOcrEnabled()
 
     private val _state = MutableLiveData<State>()
@@ -43,11 +51,12 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
     private var accountId = userProfile.getAuthProfile()?.accountId
     val compositeDisposable = CompositeDisposable()
     fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
-            DividerItemDecoration(context, RecyclerView.VERTICAL).apply {
-                ContextCompat.getDrawable(context, R.drawable.recyclerview_memo_horizontal_divider)?.let {
+        DividerItemDecoration(context, RecyclerView.VERTICAL).apply {
+            ContextCompat.getDrawable(context, R.drawable.recyclerview_memo_horizontal_divider)
+                ?.let {
                     setDrawable(it)
                 }
-            }
+        }
     )
 
     fun getLayoutManager(context: Context): LinearLayoutManager {
@@ -57,71 +66,68 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
     private fun loadItems() {
         accountId?.let { safeAccountId ->
             userMemoCrudUseCase.getUserMemos(safeAccountId)
-                    .observeOn(ItmSchedulers.mainThread())
-                    .map { memos ->
-                        val lastItems = _state.value?.items
+                .observeOn(ItmSchedulers.mainThread())
+                .map { memos ->
+                    val lastItems = _state.value?.items
 
-                        memos.map { memoItem ->
-                            val isAlreadySelected = lastItems?.firstOrNull { it.memoItem.timeStamp == memoItem.timeStamp }?.isSelected?.get()
-                                    ?: false
-                            MemoItemViewHolder(memoItem, onChecked = ::onMemoChecked, onSelectedItemChanged = {
+                    memos.map { memoItem ->
+                        val isAlreadySelected =
+                            lastItems?.firstOrNull { it.memoItem.timeStamp == memoItem.timeStamp }?.isSelected?.get()
+                                ?: false
+                        MemoItemViewHolder(
+                            memoItem,
+                            onChecked = ::onMemoChecked,
+                            onSelectedItemChanged = {
                                 _state.value?.handelItemsSelectionChange()
-                            }, isAlreadySelected = isAlreadySelected)
-                        }
+                            },
+                            isAlreadySelected = isAlreadySelected
+                        )
                     }
-                    .doOnSubscribe {
-                        _state.value = State.LoadingState(_state.value?.items ?: emptyList())
-                    }
-                    .subscribe({ list ->
-                        _state.value = MemoState(list)
-
-                    }, {
-
-                    })
+                }
+                .doOnSubscribe {
+                    _state.value = State.LoadingState(_state.value?.items ?: emptyList())
+                }
+                .subscribe({ list ->
+                    _state.value = MemoState(list)
+                }, {
+                })
         }
     }
 
     @SuppressLint("CheckResult")
-    private fun deleteItem(memoItems : List<MemoItem>) {
+    private fun deleteItem(memoItems: List<MemoItem>) {
         userMemoCrudUseCase.removeUserMemos(memoItems)
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-
-                }, {
-
-                })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+            }, {
+            })
     }
-
 
     @SuppressLint("CheckResult")
     private fun onMemoChecked(memoItem: MemoItem) {
         _state.value?.onMemoChecked()
 
         compositeDisposable += userMemoCrudUseCase.updateUserMemo(memoItem)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-
-                           }, {
-                               Timber.e(it.toString())
-                           })
-
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({
+            }, {
+                Timber.e(it.toString())
+            })
     }
-
 
     fun onSearchMemos() {
         _state.value?.items?.filter { it.isSelected.get() }?.map { it.memoItem.value }?.let {
             _event.value = UserEvent.GoToSearch(it)
         }
-
     }
 
-     fun onSelectedAllClicked(@Suppress("UNUSED_PARAMETER") view: View) {
+    fun onSelectedAllClicked(@Suppress("UNUSED_PARAMETER") view: View) {
         _state.value?.selectAllChecked?.get()?.let {
             if (it) selectAllItemMemo() else unselectAllItemMemo()
         }
     }
 
-   private fun selectAllItemMemo() {
+    private fun selectAllItemMemo() {
         _state.value?.items?.filter { !it.isSelected.get() && !it.done.get() }?.forEach {
             it.isSelected.set(true)
         }
@@ -141,32 +147,36 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
     }
 
     fun onDeletedAllMemoSelected(@Suppress("UNUSED_PARAMETER") view: View) {
-        state.value?.items?.toMutableList()?.let {
-            listViewHolder ->
-            val itemSelected = listViewHolder.filter { item-> item.isSelected.get() }
+        state.value?.items?.toMutableList()?.let { listViewHolder ->
+            val itemSelected = listViewHolder.filter { item -> item.isSelected.get() }
             deleteItem(itemSelected.map { it.memoItem })
             val timeStampsSelected = itemSelected.map { it.memoItem.timeStamp }
-            _state.value = MemoState(listViewHolder.filter { it.memoItem.timeStamp !in timeStampsSelected  })
+            _state.value =
+                MemoState(listViewHolder.filter { it.memoItem.timeStamp !in timeStampsSelected })
         }
     }
 
     fun dispatchUserIntent(userIntent: UserIntent) {
         when (userIntent) {
             is UserIntent.InsertNewMemo -> {
-                if (!(_state.value?.items
-                                ?: emptyList()).map { it.memoItem }
-                                .any { memoItem ->
-                                    memoItem.value == userIntent.memo
-                                }) {
+                if (!(
+                    _state.value?.items
+                        ?: emptyList()
+                    ).map { it.memoItem }
+                    .any { memoItem ->
+                        memoItem.value == userIntent.memo
+                    }
+                ) {
                     accountId?.let { safeAccountId ->
-                        compositeDisposable += userMemoCrudUseCase.insertUserMemo(safeAccountId, userIntent.memo)
-                                .observeOn(AndroidSchedulers.mainThread())
-                                .subscribe({
-                                               loadItems()
-                                           }, {
-
-                                           })
-
+                        compositeDisposable += userMemoCrudUseCase.insertUserMemo(
+                            safeAccountId,
+                            userIntent.memo
+                        )
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribe({
+                                loadItems()
+                            }, {
+                            })
                     }
                 }
             }
@@ -193,34 +203,31 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
             is UserIntent.RenameMemo -> {
                 _state.value?.items?.toMutableList()?.let { list ->
                     if (list.none { it.memoItem.value == userIntent.memoItem.value }) {
-                        val indexOfItem = list.indexOfFirst { item -> item.memoItem.timeStamp == userIntent.memoItem.timeStamp }
+                        val indexOfItem =
+                            list.indexOfFirst { item -> item.memoItem.timeStamp == userIntent.memoItem.timeStamp }
                         if (indexOfItem >= 0) {
-                            list[indexOfItem] = list[indexOfItem].copy(memoItem = userIntent.memoItem)
+                            list[indexOfItem] =
+                                list[indexOfItem].copy(memoItem = userIntent.memoItem)
                             _state.value = MemoState(list)
                         }
                     }
                     userMemoCrudUseCase.updateUserMemo(memoItem = userIntent.memoItem)
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe({
-
-                                       }, {
-                                           Timber.e(it.toString())
-                                       })
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe({
+                        }, {
+                            Timber.e(it.toString())
+                        })
                 }
             }
         }
-
     }
 
     fun onOCRClicked() {
         _event.value = UserEvent.OCRRequest()
     }
+
     override fun onCleared() {
         compositeDisposable.clear()
         super.onCleared()
     }
-
-
 }
-
-

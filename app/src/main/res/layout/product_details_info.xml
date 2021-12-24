@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <LinearLayout autobind="@{model.getItems(context)}"
+    <LinearLayout
+        autobind="@{model.getItems(context)}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -12,7 +12,8 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.product.details.ProductInfoViewModel" />
     </data>
 

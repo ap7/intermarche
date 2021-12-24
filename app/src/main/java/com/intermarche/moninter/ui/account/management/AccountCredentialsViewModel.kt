@@ -7,14 +7,17 @@ import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import io.reactivex.Completable
 
-class AccountCredentialsViewModelFactory(private val accountService: AccountService,
-                                         private val userProfile: UserProfile) {
+class AccountCredentialsViewModelFactory(
+    private val accountService: AccountService,
+    private val userProfile: UserProfile
+) {
     fun supply() = AccountCredentialsViewModel(accountService, userProfile)
 }
 
-class AccountCredentialsViewModel(private val accountService: AccountService,
-                                  val userProfile: UserProfile) : ViewModel() {
-
+class AccountCredentialsViewModel(
+    private val accountService: AccountService,
+    val userProfile: UserProfile
+) : ViewModel() {
 
     var email = userProfile.getAccount()?.let { it.email }
     var newEmail: String? = null

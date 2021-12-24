@@ -20,8 +20,11 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class GetUserDiscountCodesInteractorTest {
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var repository: DiscountCodeRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var repository: DiscountCodeRepository
 
     private val interactor: GetUserDiscountCodesInteractor by lazy {
         GetUserDiscountCodesInteractor(userProfile, repository)
@@ -45,19 +48,34 @@ class GetUserDiscountCodesInteractorTest {
     fun should_fetch_codes_from_WS_when_it_exist() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access", "accountId"))
-        given(repository.getCodes(eq("accountId"))).willReturn(Single.just(listOf(
-                DiscountBenefit("code", now(), ZonedDateTime.now(), "label", 1.0, TermsOfUse(1.0, null, ALL), true, null, 1.0, Type.PERCENTAGE)
-        )))
+        given(repository.getCodes(eq("accountId"))).willReturn(
+            Single.just(
+                listOf(
+                    DiscountBenefit(
+                        "code",
+                        now(),
+                        ZonedDateTime.now(),
+                        "label",
+                        1.0,
+                        TermsOfUse(1.0, null, ALL),
+                        true,
+                        null,
+                        1.0,
+                        Type.PERCENTAGE
+                    )
+                )
+            )
+        )
 
         // When
         val test = interactor.execute().test()
 
         // Then
         test.assertNoErrors()
-                .check(0) {
-                    assertThat(it).hasSize(1)
-                    assertThat(it[0]).isInstanceOf(DiscountBenefit::class.java)
-                    assertThat((it[0] as DiscountBenefit).code).isEqualTo("code")
-                }
+            .check(0) {
+                assertThat(it).hasSize(1)
+                assertThat(it[0]).isInstanceOf(DiscountBenefit::class.java)
+                assertThat((it[0] as DiscountBenefit).code).isEqualTo("code")
+            }
     }
 }

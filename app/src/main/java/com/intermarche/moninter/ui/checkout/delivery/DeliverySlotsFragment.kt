@@ -33,14 +33,18 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
         private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
 
-        fun newInstance(deliveryMethod: DeliveryMethod,
-                        isInSingleMode: Boolean): DeliverySlotsFragment {
+        fun newInstance(
+            deliveryMethod: DeliveryMethod,
+            isInSingleMode: Boolean
+        ): DeliverySlotsFragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode)
             return DeliverySlotsFragment().apply { arguments = bundle }
         }
 
-        fun createBundle(deliveryMethod: DeliveryMethod,
-                         isInSingleMode: Boolean): Bundle {
+        fun createBundle(
+            deliveryMethod: DeliveryMethod,
+            isInSingleMode: Boolean
+        ): Bundle {
             return Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
                 putBoolean(IS_SINGLE_ARG, isInSingleMode)
@@ -48,7 +52,11 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.delivery_slots_fragment, container, false)
     }
 
@@ -83,29 +91,35 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     accessMode = deliveryMethod.accessMode,
                     days = deliveryMethod.daysList,
                     onDeliverySlotSelected = { timeSlot ->
-                       activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
+                        activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
                     },
                     isInSingleMode = isInSingleMode,
                     shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
                     price = activityViewModel.getCartPrice(),
                     bagsItemViewModel = activityViewModel.getOwnBagsItemViewModel(deliveryMethod.accessMode),
-                    tagManager = tagManager),
+                    tagManager = tagManager
+                ),
 
-                emptyView = view.findViewById<View>(R.id.delivery_empty_view_container))
+                emptyView = view.findViewById<View>(R.id.delivery_empty_view_container)
+            )
 
             if (isInEmptyState) {
                 viewManager?.showEmptyView()
                 deliveryMethod.let {
-                    tagManager.sendMinimumOrderDeliveryMethodMessageView(it, requireContext().getString(R.string.delivery_empty_state_title,
-                                                                                                                       it.minAmountLabel()))
+                    tagManager.sendMinimumOrderDeliveryMethodMessageView(
+                        it,
+                        requireContext().getString(
+                            R.string.delivery_empty_state_title,
+                            it.minAmountLabel()
+                        )
+                    )
                 }
             }
 
-            activityViewModel.selectedTimeSlot.observe(viewLifecycleOwner) {
-                    selected: Pair<AccessMode, Int>? ->
-                  val slotId = if (selected?.first == deliveryMethod.accessMode)
-                      selected.second else null
-                  viewManager?.updateSelected(slotId)
+            activityViewModel.selectedTimeSlot.observe(viewLifecycleOwner) { selected: Pair<AccessMode, Int>? ->
+                val slotId = if (selected?.first == deliveryMethod.accessMode)
+                    selected.second else null
+                viewManager?.updateSelected(slotId)
             }
         }
     }
@@ -113,9 +127,11 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     override fun onResume() {
         super.onResume()
         context?.let { context ->
-            tagManager.tagEvent(context,
-                                context.getString(R.string.interaction_checkout_shipping_tab),
-                                deliveryMethod.toTitle(context))
+            tagManager.tagEvent(
+                context,
+                context.getString(R.string.interaction_checkout_shipping_tab),
+                deliveryMethod.toTitle(context)
+            )
         }
         viewManager?.onResume()
     }

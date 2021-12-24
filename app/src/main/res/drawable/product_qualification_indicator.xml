@@ -3,9 +3,8 @@
     android:height="11dp"
     android:width="22dp"
     android:viewportHeight="100"
-    android:viewportWidth="100" >
-    <group
-        android:name="triableGroup">
+    android:viewportWidth="100">
+    <group android:name="triableGroup">
         <path
             android:name="triangle"
             android:fillColor="#F7F7F7"

@@ -6,15 +6,27 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.showPopupMenu
-import java.util.*
+import java.util.Date
 
-class NotificationItemViewModel(val resources: Resources, val notificationId: String, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center,
-                                val shouldShowIndicator: Boolean,override val variable: Int = BR.model, val clickAction: (NotificationItemViewModel) -> Unit, val deleteAction: (NotificationItemViewModel) -> Unit, val markAsReadAction: (NotificationItemViewModel) -> Unit) : AutobindedViewModel {
+class NotificationItemViewModel(
+    val resources: Resources,
+    val notificationId: String,
+    val title: String?,
+    val body: String?,
+    val source: String? = null,
+    val notificationDate: Date,
+    var unread: Boolean,
+    override val layout: Int = R.layout.item_notification_center,
+    val shouldShowIndicator: Boolean,
+    override val variable: Int = BR.model,
+    val clickAction: (NotificationItemViewModel) -> Unit,
+    val deleteAction: (NotificationItemViewModel) -> Unit,
+    val markAsReadAction: (NotificationItemViewModel) -> Unit
+) : AutobindedViewModel {
 
     var didShowIndicator = false
     val showIndicator: Boolean
         get() = shouldShowIndicator && !didShowIndicator.also { didShowIndicator = true }
-
 
     companion object {
         private const val ONE_MINUTE = 60L * 1000L
@@ -32,7 +44,6 @@ class NotificationItemViewModel(val resources: Resources, val notificationId: St
                     resources.getString(R.string.notification_date_minute)
                 } else {
                     resources.getString(R.string.notification_date_minutes, minutes)
-
                 }
             }
             diff <= ONE_DAY -> {
@@ -41,7 +52,6 @@ class NotificationItemViewModel(val resources: Resources, val notificationId: St
                     resources.getString(R.string.notification_date_hour)
                 } else {
                     resources.getString(R.string.notification_date_hours, hours)
-
                 }
             }
             diff <= ONE_WEEK -> {
@@ -50,7 +60,6 @@ class NotificationItemViewModel(val resources: Resources, val notificationId: St
                     resources.getString(R.string.notification_date_day)
                 } else {
                     resources.getString(R.string.notification_date_days, days)
-
                 }
             }
             else -> {
@@ -59,7 +68,6 @@ class NotificationItemViewModel(val resources: Resources, val notificationId: St
                     resources.getString(R.string.notification_date_week)
                 } else {
                     resources.getString(R.string.notification_date_weeks, weeks)
-
                 }
             }
         }
@@ -69,7 +77,7 @@ class NotificationItemViewModel(val resources: Resources, val notificationId: St
         clickAction.invoke(this)
     }
 
-    fun onMoreMenuClicked(view: View){
+    fun onMoreMenuClicked(view: View) {
         view.showPopupMenu(R.menu.notification_item_menu) {
             when (it.itemId) {
                 R.id.delete_notification -> deleteAction.invoke(this)

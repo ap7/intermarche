@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.search.LastQueryViewHolder"/>
+            type="com.intermarche.moninter.ui.search.LastQueryViewHolder" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -29,7 +29,7 @@
             app:layout_constraintEnd_toStartOf="@id/remove_query"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Pommes"/>
+            tools:text="Pommes" />
 
         <ImageButton
             android:id="@+id/remove_query"
@@ -40,7 +40,6 @@
             app:layout_constraintBottom_toBottomOf="@id/last_query"
             android:onClick="@{()->model.onQueryRemoveClicked()}"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-        </ImageButton>
+            app:layout_constraintTop_toTopOf="parent"></ImageButton>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

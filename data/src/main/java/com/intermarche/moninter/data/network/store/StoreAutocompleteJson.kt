@@ -26,5 +26,4 @@ data class StoreAutocompleteJson(
         @SerializedName("score") val score: Double,
         @SerializedName("sourceGPS") val sourceGPS: String
     )
-
 }

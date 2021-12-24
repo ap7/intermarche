@@ -7,12 +7,19 @@ import org.junit.Test
 
 class SQLiteMigrationsTest {
 
-    @Rule @JvmField val helper = MigrationHelper("test.db")
+    @Rule
+    @JvmField
+    val helper = MigrationHelper("test.db")
 
     @Test
     @Ignore
     fun should_migrate_database_structure_successfully() {
         val dbToUpgrade = helper.createDatabase(1)
-        helper.runMigrationsAndValidate(dbToUpgrade, MonInterDatabase.VERSION, true, *provideSQLiteMigrations())
+        helper.runMigrationsAndValidate(
+            dbToUpgrade,
+            MonInterDatabase.VERSION,
+            true,
+            *provideSQLiteMigrations()
+        )
     }
 }

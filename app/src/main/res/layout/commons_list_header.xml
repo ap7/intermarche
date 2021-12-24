@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel" />
     </data>
 
     <TextView
         android:id="@+id/orders_list_header"
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/off_white"
         android:padding="@dimen/value_16dp"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
         textRes="@{model.title}"
-        tools:text="COMMANDES EN COURS"/>
+        tools:text="COMMANDES EN COURS" />
 
 </layout>

@@ -12,7 +12,7 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StickersManualFragmentBinding
 
-class StickersManualFragment: DialogFragment() {
+class StickersManualFragment : DialogFragment() {
     private lateinit var binding: StickersManualFragmentBinding
 
     private val parentViewModel by activityViewModels<StickersViewModel>()
@@ -23,7 +23,11 @@ class StickersManualFragment: DialogFragment() {
         setStyle(STYLE_NORMAL, R.style.AppTheme)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         binding = StickersManualFragmentBinding.inflate(inflater, container, false)
         binding.model = viewModel
         return binding.root

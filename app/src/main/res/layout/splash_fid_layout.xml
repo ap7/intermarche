@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -17,8 +16,7 @@
         android:src="@drawable/ic_expand_less"
         app:layout_constraintBottom_toTopOf="@+id/loyalty_show_more_text"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/loyalty_show_more_text"
@@ -30,7 +28,7 @@
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/kiwi_bg"
         app:layout_constraintEnd_toEndOf="@id/kiwi_bg"
-        app:layout_constraintStart_toStartOf="@id/kiwi_bg"/>
+        app:layout_constraintStart_toStartOf="@id/kiwi_bg" />
 
     <ImageView
         android:id="@+id/kiwi_bg"
@@ -44,8 +42,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode"
-        />
+        app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode" />
 
     <FrameLayout
         android:id="@+id/kiwi_white_square"
@@ -58,8 +55,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/kiwi_bg"
         app:layout_constraintEnd_toEndOf="@+id/kiwi_bg"
         app:layout_constraintStart_toStartOf="@+id/kiwi_bg"
-        app:layout_constraintTop_toTopOf="@+id/kiwi_bg"
-        />
+        app:layout_constraintTop_toTopOf="@+id/kiwi_bg" />
 
     <com.intermarche.moninter.ui.shared.views.BarcodeView
         android:id="@+id/kiwi_barcode"
@@ -75,6 +71,5 @@
         app:layout_constraintDimensionRatio="4"
         app:layout_constraintEnd_toEndOf="@+id/kiwi_white_square"
         app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
-        app:layout_constraintTop_toTopOf="@+id/kiwi_white_square"
-        />
+        app:layout_constraintTop_toTopOf="@+id/kiwi_white_square" />
 </androidx.constraintlayout.widget.ConstraintLayout>

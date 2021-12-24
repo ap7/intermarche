@@ -9,9 +9,10 @@ import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemClickListener
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 
-class MapClusterManager(private val context: Context,
-                        private val map: GoogleMap) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
-
+class MapClusterManager(
+    private val context: Context,
+    private val map: GoogleMap
+) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
 
     private var lastSelectedClusterItem: StoreClusterItem? = null
     private var lastSelectedMarker: Marker? = null
@@ -36,8 +37,10 @@ class MapClusterManager(private val context: Context,
 
         removeItem(item)
 
-        lastSelectedMarker = map.addMarker(MarkerOptions().icon(item, selected = true, context = context)
-                                                   .position(item.position))
+        lastSelectedMarker = map.addMarker(
+            MarkerOptions().icon(item, selected = true, context = context)
+                .position(item.position)
+        )
         lastSelectedMarker?.tag = item.store
         lastSelectedClusterItem = item
         cluster()
@@ -55,7 +58,8 @@ class MapClusterManager(private val context: Context,
     }
 
     fun setItems(items: List<StoreClusterItem>) {
-        val toDisplay = items.filterTo(mutableSetOf()) { it != lastSelectedClusterItem }.apply { removeAll(algorithm.items) }
+        val toDisplay = items.filterTo(mutableSetOf()) { it != lastSelectedClusterItem }
+            .apply { removeAll(algorithm.items) }
         val toRemove = algorithm.items.toMutableSet().apply {
             removeAll(items)
             lastSelectedClusterItem?.let { add(it) }
@@ -74,7 +78,9 @@ class MapClusterManager(private val context: Context,
     }
 
     fun addMarker(latLng: LatLng, isEcommerceOnly: Boolean) {
-        map.addMarker(MarkerOptions().icon(if (isEcommerceOnly) ICON_ECOMMERCE_ONLY else ICON_STORE, context)
-                              .position(latLng))
+        map.addMarker(
+            MarkerOptions().icon(if (isEcommerceOnly) ICON_ECOMMERCE_ONLY else ICON_STORE, context)
+                .position(latLng)
+        )
     }
 }

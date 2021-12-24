@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.widget
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.animation.*
+import android.view.animation.Animation
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.TranslateAnimation
 import android.widget.FrameLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.go
@@ -12,7 +14,7 @@ import kotlinx.android.synthetic.main.swipe_indicator_layout.view.*
 class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     private var wasAnimated = false
 
-    private val leftAnimation : TranslateAnimation by lazy {
+    private val leftAnimation: TranslateAnimation by lazy {
 
         TranslateAnimation(-200F, -80F, 0F, 0F).apply {
             duration = 600
@@ -22,7 +24,7 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
         }
     }
 
-    private val rightAnimation : TranslateAnimation by lazy {
+    private val rightAnimation: TranslateAnimation by lazy {
         TranslateAnimation(200F, 80F, 0F, 0F).apply {
             duration = 600
             setAnimationListener(getRightAnimationListener())
@@ -30,7 +32,6 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
             interpolator = DecelerateInterpolator(1.5F)
         }
     }
-
 
     private fun getLeftAnimationListener() = object : Animation.AnimationListener {
         override fun onAnimationRepeat(p0: Animation?) {
@@ -60,7 +61,6 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
         }
     }
 
-
     init {
         inflate(context, R.layout.swipe_indicator_layout, this)
     }
@@ -68,7 +68,7 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
 
-        if (!wasAnimated){
+        if (!wasAnimated) {
 
             right_indicator.animation = rightAnimation
 
@@ -76,6 +76,4 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
             wasAnimated = true
         }
     }
-
-
 }

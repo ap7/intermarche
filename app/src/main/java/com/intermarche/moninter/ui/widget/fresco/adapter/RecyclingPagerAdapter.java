@@ -18,10 +18,11 @@ package com.intermarche.moninter.ui.widget.fresco.adapter;
 
 import android.os.Bundle;
 import android.os.Parcelable;
-import androidx.viewpager.widget.PagerAdapter;
 import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.viewpager.widget.PagerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -4,14 +4,25 @@ import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.sav.ContactFormTheme
-import com.intermarche.moninter.domain.sav.SavContactFormThemeType
-import com.intermarche.moninter.domain.sav.SavContactFormThemeType.*
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.BasktClick
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Camera
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Conso
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Gift
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Loyalty
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Promo
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.RentCar
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Services
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Store
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Ticket
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.User
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class AccountSavContactFormThemeViewModel(private val contactFormTheme: ContactFormTheme,
-                                          private val onItemClick: ((ContactFormTheme) -> Unit)? = null,
-                                          override val layout: Int = R.layout.account_sav_contact_form_theme_item_layout,
-                                          override val variable: Int = BR.model) : AutobindedViewModel {
+class AccountSavContactFormThemeViewModel(
+    private val contactFormTheme: ContactFormTheme,
+    private val onItemClick: ((ContactFormTheme) -> Unit)? = null,
+    override val layout: Int = R.layout.account_sav_contact_form_theme_item_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val label = contactFormTheme.name
     var picto = contactFormTheme.pictoRes()

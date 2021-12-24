@@ -27,7 +27,8 @@ class SignOutUseCase(
             loyaltyRepository.getLoyaltyInfos(
                 loyaltyIdentifiers = loyaltyId,
                 forceLoad = false,
-                withCacheFallBack = true)
+                withCacheFallBack = true
+            )
                 .map { SignOutInfos(rcId, it.infos?.stickersBalances) }
         else Single.just(SignOutInfos(rcId, null))
 

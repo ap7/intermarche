@@ -5,12 +5,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.i_annotation.Feature
-import com.intermarche.moninter.utils.mock
 import org.junit.Assert
-import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
 
@@ -42,7 +37,7 @@ class AccountRequestTest {
                 email = true
                 shareDetails = true
                 phone = false
-                groupement=true
+                groupement = true
                 emailItm = true
                 smsItm = true
                 emailPartner = true
@@ -68,30 +63,43 @@ class AccountRequestTest {
     }
 }
 
-private val expectedAccountRequest = AccountRequest(isPro = true,
-                                                    email = "alain@red.com",
-                                                    password = "123456",
-                                                    firstName = "ALAIN",
-                                                    lastName = "RED",
-                                                    birthDate = "01/01/1970",
-                                                    gender = Gender(1, "Madame"),
-                                                    floor = null,
-                                                    phone = "0123456789",
-                                                    cellPhone = "0612345678",
-                                                    address = "30 rue du Chemin Vert",
-                                                    building = "A",
-                                                    sublocality = "",
-                                                    city = "Paris",
-                                                    postCode = "75011",
-                                                    country = Country("251", "FRANCE"),
-                                                    corporation = Corporation("RED", "1234567890"),
-                                                    optins = Optins(email = null, sms = null, mail = true, groupement = null, shareDetails = null, emailItm = true, smsItm = true, emailPartner = true, smsPartner = true, phone = null),
-                                                    optouts = OptOuts(communications=true, navigation=true, cibling=true),
-                                                    storeId = "012345",
-                                                    loyaltyCardNumber = "123456789",
-                                                    loyaltyStoreId = "012345",
-                                                    loyaltyCardStatus = 1,
-                                                    isCreatingLoyaltyCard = false,
-                                                    oldPassword = null,
-                                                    activeCard = null,
-                                                    attachLSCard = null)
+private val expectedAccountRequest = AccountRequest(
+    isPro = true,
+    email = "alain@red.com",
+    password = "123456",
+    firstName = "ALAIN",
+    lastName = "RED",
+    birthDate = "01/01/1970",
+    gender = Gender(1, "Madame"),
+    floor = null,
+    phone = "0123456789",
+    cellPhone = "0612345678",
+    address = "30 rue du Chemin Vert",
+    building = "A",
+    sublocality = "",
+    city = "Paris",
+    postCode = "75011",
+    country = Country("251", "FRANCE"),
+    corporation = Corporation("RED", "1234567890"),
+    optins = Optins(
+        email = null,
+        sms = null,
+        mail = true,
+        groupement = null,
+        shareDetails = null,
+        emailItm = true,
+        smsItm = true,
+        emailPartner = true,
+        smsPartner = true,
+        phone = null
+    ),
+    optouts = OptOuts(communications = true, navigation = true, cibling = true),
+    storeId = "012345",
+    loyaltyCardNumber = "123456789",
+    loyaltyStoreId = "012345",
+    loyaltyCardStatus = 1,
+    isCreatingLoyaltyCard = false,
+    oldPassword = null,
+    activeCard = null,
+    attachLSCard = null
+)

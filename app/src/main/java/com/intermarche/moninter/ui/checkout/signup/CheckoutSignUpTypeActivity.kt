@@ -13,8 +13,9 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class CheckoutSignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
+class CheckoutSignUpTypeActivity :
+    SignUpFlowActivity(R.layout.signup_type_activity),
+    OnTabSelectedListener {
     override var id: Int? = R.id.signup_identity_viewpager
     override var screenNamesList: List<String>? = null
 
@@ -24,7 +25,8 @@ class CheckoutSignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activ
 
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
-    @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject
+    override lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)

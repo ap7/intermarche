@@ -3,32 +3,45 @@ package com.intermarche.moninter.ui.tagdebug
 import android.content.Context
 import android.view.View
 import android.view.ViewGroup
-import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.PagerAdapter
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.ui.tagdebug.TagDebugModel.TagDebugClickListener
 import com.intermarche.moninter.ui.utils.databinding.autobind
-import com.intermarche.moninter.utils.goTo
 
-class TagDebugPagerAdapter(val context: Context, val debuggers: List<TagDebug<out Any>>) : PagerAdapter() {
+class TagDebugPagerAdapter(val context: Context, val debuggers: List<TagDebug<out Any>>) :
+    PagerAdapter() {
 
     override fun instantiateItem(container: ViewGroup, position: Int): Any {
         return RecyclerView(context).apply {
-            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            autobind(this, debuggers[position].getTags()
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+            autobind(
+                this,
+                debuggers[position].getTags()
                     .sortedByDescending {
                         it.first
                     }
                     .map {
-                        TagDebugModel(it, object : TagDebugClickListener{
-                            override fun onClick(tagValue: Pair<String, List<String>>) {
-                                context.startActivity(TagDebugDetailActivity.createIntent(context, tagValue.second, tagValue.first))
+                        TagDebugModel(
+                            it,
+                            object : TagDebugClickListener {
+                                override fun onClick(tagValue: Pair<String, List<String>>) {
+                                    context.startActivity(
+                                        TagDebugDetailActivity.createIntent(
+                                            context,
+                                            tagValue.second,
+                                            tagValue.first
+                                        )
+                                    )
+                                }
                             }
-
-                        })
-
-                    }, null, null, null, null, null, null, null, null, null)
+                        )
+                    },
+                null, null, null, null, null, null, null, null, null
+            )
         }.also {
             container.addView(it)
         }

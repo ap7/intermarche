@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-        android:viewportWidth="79"
-        android:viewportHeight="80"
-        android:width="79dp"
-        android:height="80dp">
+    android:viewportWidth="79"
+    android:viewportHeight="80"
+    android:width="79dp"
+    android:height="80dp">
     <group
         android:translateX="-140"
         android:translateY="-289">
         <group
             android:translateX="40"
             android:translateY="288">
-            <group
-                android:translateX="99">
+            <group android:translateX="99">
                 <group
                     android:scaleX="-1"
                     android:translateX="75.73418"

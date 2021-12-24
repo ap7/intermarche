@@ -17,21 +17,26 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 
-
-class OrderDetailViewModel(private val userProfile: UserProfile,
-                           private val orderPlacedRepository: OrdersPlacedRepository,
-                           private val userStoresManager: UserStoresManager,
-                           override val shoppingCart: ShoppingCart,
-                           userSession: UserSession,
-                           tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart,
-                                                                             userSession = userSession,
-                                                                             tagContext = tagContext) {
+class OrderDetailViewModel(
+    private val userProfile: UserProfile,
+    private val orderPlacedRepository: OrdersPlacedRepository,
+    private val userStoresManager: UserStoresManager,
+    override val shoppingCart: ShoppingCart,
+    userSession: UserSession,
+    tagContext: TagContext
+) : QuantityUpdateViewModel(
+    shoppingCart,
+    userSession = userSession,
+    tagContext = tagContext
+) {
 
     private var fullScreenWasShown = false
 
     fun cancelOrder(orderNumber: String): Completable {
-        return orderPlacedRepository.cancelOrder(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                 orderNumber = orderNumber)
+        return orderPlacedRepository.cancelOrder(
+            accountId = userProfile.getAuthProfile()!!.accountId,
+            orderNumber = orderNumber
+        )
     }
 
     fun shouldShowFullScreenBarcodeOnCreate(isLandscape: Boolean): Boolean = when {
@@ -71,17 +76,16 @@ class OrderDetailViewModel(private val userProfile: UserProfile,
      */
     fun isEcommerceAvailable(): Observable<Boolean> {
         return userStoresManager.observeStoreStatus()
-                .map {
-                    if (it is StorePresent) {
-                        it.store.eCommerceIsAvailable()
-                    } else false
-                }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
+            .map {
+                if (it is StorePresent) {
+                    it.store.eCommerceIsAvailable()
+                } else false
+            }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
     }
 
     fun syncCart() {
         return shoppingCart.syncCart()
     }
-
 }

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
 import android.text.Editable
-import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
@@ -45,5 +44,4 @@ abstract class ShoppingListEditTextDialogViewModel : ViewModel(), LifecycleObser
             errorArgs.set(null)
         }
     }
-
 }

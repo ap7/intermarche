@@ -5,20 +5,50 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class ScoreLevel(var color: String?, val labelHeader: String?, val labelDescription: String?, val key: String?, val min: Int?, val max: Int?) : Parcelable
+data class ScoreLevel(
+    var color: String?,
+    val labelHeader: String?,
+    val labelDescription: String?,
+    val key: String?,
+    val min: Int?,
+    val max: Int?
+) : Parcelable
 
 @Parcelize
-data class ScoreNutritionLevel(val key: String?, val color: String?, val labelHeader: String?, val labelDescription: String?) : Parcelable
-data class ScoreAdditiveLevel(val key: String?, val color: String?, val labelHeader: String?, val labelDescription: String?, val labelHeaderPlural: String?)
+data class ScoreNutritionLevel(
+    val key: String?,
+    val color: String?,
+    val labelHeader: String?,
+    val labelDescription: String?
+) : Parcelable
 
-data class ScoreLevelsContainer(val levels: List<ScoreLevel> = emptyList(), @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList(), @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList())
+data class ScoreAdditiveLevel(
+    val key: String?,
+    val color: String?,
+    val labelHeader: String?,
+    val labelDescription: String?,
+    val labelHeaderPlural: String?
+)
+
+data class ScoreLevelsContainer(
+    val levels: List<ScoreLevel> = emptyList(),
+    @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList(),
+    @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList()
+)
 
 const val AVOIDABLE_KEY = "avoid"
 
 fun ScoreLevel.isAvoidableLevel() = key.equals(AVOIDABLE_KEY, true)
 
 @Parcelize
-data class QualityLabel (val key: Int, val display: String, val picto :String, val order:Int, val description:String?):Parcelable
+data class QualityLabel(
+    val key: Int,
+    val display: String,
+    val picto: String,
+    val order: Int,
+    val description: String?
+) : Parcelable
 
 @Parcelize
-data class InnitLabelContainer (@SerializedName("labels")val labels:List<QualityLabel>) : Parcelable
+data class InnitLabelContainer(@SerializedName("labels") val labels: List<QualityLabel>) :
+    Parcelable

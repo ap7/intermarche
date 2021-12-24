@@ -35,7 +35,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
@@ -50,53 +49,77 @@ import com.intermarche.moninter.ui.store.details.StoreOpeningViewModel
 import com.intermarche.moninter.ui.widget.LoadingButton
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import java.util.concurrent.TimeUnit
 import org.json.JSONObject
 import timber.log.Timber
-import java.util.concurrent.TimeUnit
 
 /**
  * Factory to provide dagger-context aware view models, where injected class only provides context-dependent params
  */
-class StoreDetailViewModelFactory(private val locationSource: LocationSource,
-                                  private val storesManager: UserStoresManager,
-                                  private val userProfile: UserProfile,
-                                  private val syncAccountInteractor: SyncAccountInteractor,
-                                  private val saveDriveStore: SaveUserDriveStoreInteractor,
-                                  private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
-                                  private val gasStationUseCase: GasStationUseCase,
-                                  private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                                  private val tagContext: TagContext,
-                                  private val shoppingCart: ShoppingCart,
-                                  private val usualProductsRepository: ProductSearchRepository) {
-    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager,
-                                                                          userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor,
-                                                                          storeNextTimeSlotInteractor, gasStationUseCase, store, storeType,
-                                                                          tagContext, shoppingCart = shoppingCart, usualProductsRepository = usualProductsRepository)
+class StoreDetailViewModelFactory(
+    private val locationSource: LocationSource,
+    private val storesManager: UserStoresManager,
+    private val userProfile: UserProfile,
+    private val syncAccountInteractor: SyncAccountInteractor,
+    private val saveDriveStore: SaveUserDriveStoreInteractor,
+    private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+    private val gasStationUseCase: GasStationUseCase,
+    private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+    private val tagContext: TagContext,
+    private val shoppingCart: ShoppingCart,
+    private val usualProductsRepository: ProductSearchRepository
+) {
+    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(
+        locationSource,
+        storesManager,
+        userProfile,
+        saveDriveStore,
+        saveLoyaltyStore,
+        syncAccountInteractor,
+        storeNextTimeSlotInteractor,
+        gasStationUseCase,
+        store,
+        storeType,
+        tagContext,
+        shoppingCart = shoppingCart,
+        usualProductsRepository = usualProductsRepository
+    )
 }
 
 /**
  * ViewModel that describes a [Store] in details
  */
-class StoreDetailViewModel(private val locationSource: LocationSource,
-                           private val storesManager: UserStoresManager,
-                           private val userProfile: UserProfile,
-                           private val saveDriveStore: SaveUserDriveStoreInteractor,
-                           private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
-                           private val syncAccountInteractor: SyncAccountInteractor,
-                           private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                           private val gasStationUseCase: GasStationUseCase,
-                           private val store: Store,
-                           private val storeType: StoreType,
-                           private val tagContext: TagContext,
-                           private val shoppingCart: ShoppingCart,
-                           private val usualProductsRepository: ProductSearchRepository) : ViewModel(), LifecycleObserver, ChangeStoreManager by ChangeStoreManagerImp(userProfile, storesManager, shoppingCart, saveLoyaltyStore, saveDriveStore, usualProductsRepository) {
+class StoreDetailViewModel(
+    private val locationSource: LocationSource,
+    private val storesManager: UserStoresManager,
+    private val userProfile: UserProfile,
+    private val saveDriveStore: SaveUserDriveStoreInteractor,
+    private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+    private val syncAccountInteractor: SyncAccountInteractor,
+    private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+    private val gasStationUseCase: GasStationUseCase,
+    private val store: Store,
+    private val storeType: StoreType,
+    private val tagContext: TagContext,
+    private val shoppingCart: ShoppingCart,
+    private val usualProductsRepository: ProductSearchRepository
+) : ViewModel(),
+    LifecycleObserver,
+    ChangeStoreManager by ChangeStoreManagerImp(
+        userProfile,
+        storesManager,
+        shoppingCart,
+        saveLoyaltyStore,
+        saveDriveStore,
+        usualProductsRepository
+    ) {
 
     /* *********************************************
      * Listeners
      * *********************************************/
     var listener: Listener? = null
     var eventLabelChooseStore: String = "${store.id}::${store.fullStoreName}"
-
 
     interface Listener {
         fun onPhoneCall(phoneNumber: String)
@@ -141,9 +164,11 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
 
-
     private val critizrUserInfo = userProfile.getAccount()?.let {
-        Base64.encodeToString("${it.firstName}|${it.lastName}|${it.email}|${it.cellPhone}|".toByteArray(), Base64.NO_WRAP)
+        Base64.encodeToString(
+            "${it.firstName}|${it.lastName}|${it.email}|${it.cellPhone}|".toByteArray(),
+            Base64.NO_WRAP
+        )
     }
     val critizrJsonParams = JSONObject().apply {
         put("mode", "send_feedback")
@@ -161,7 +186,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val isPrivate: Boolean = store.isPrivate
 
-    fun setLoading(state:Boolean){
+    fun setLoading(state: Boolean) {
         saveInProgress.set(state)
     }
 
@@ -180,29 +205,29 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
             Timber.e(view.eventLabel)
         }
         compositeDisposables += saveStore(store, storeType, force = false)
-                .doOnSubscribe { saveInProgress.set(true) }
-                .doFinally { saveInProgress.set(false) }
-                .subscribe(
-                        {
-                            listener?.onStoreChosen(store)
-                        },
-                        { error ->
-                            listener?.onSaveUserStoreError(error)
-                        }
-                )
+            .doOnSubscribe { saveInProgress.set(true) }
+            .doFinally { saveInProgress.set(false) }
+            .subscribe(
+                {
+                    listener?.onStoreChosen(store)
+                },
+                { error ->
+                    listener?.onSaveUserStoreError(error)
+                }
+            )
     }
 
     fun onGoto(view: View) {
         compositeDisposables += getLastKnownLocation(view.context)
-                .subscribe(
-                        { lastLocation ->
-                            listener?.onGoToStore(store.address, lastLocation)
-                        },
-                        { error ->
-                            Timber.w(error, "Error on location")
-                            listener?.onGoToStore(store.address, null)
-                        }
-                )
+            .subscribe(
+                { lastLocation ->
+                    listener?.onGoToStore(store.address, lastLocation)
+                },
+                { error ->
+                    Timber.w(error, "Error on location")
+                    listener?.onGoToStore(store.address, null)
+                }
+            )
     }
 
     private fun onTimeSlotsRequested(accessMode: Store.AccessMode) {
@@ -210,20 +235,20 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     }
 
     private fun getLastKnownLocation(context: Context): Maybe<LatLon> {
-        val locationGranted = when (ContextCompat.checkSelfPermission(context, permission.ACCESS_FINE_LOCATION)) {
-            PackageManager.PERMISSION_GRANTED -> true
-            PackageManager.PERMISSION_DENIED -> false
-            else -> false
-        }
+        val locationGranted =
+            when (ContextCompat.checkSelfPermission(context, permission.ACCESS_FINE_LOCATION)) {
+                PackageManager.PERMISSION_GRANTED -> true
+                PackageManager.PERMISSION_DENIED -> false
+                else -> false
+            }
 
         return if (locationGranted && locationSource.isLocationEnabled()) {
             locationSource.observeCurrentLocation()
-                    .timeout(1, TimeUnit.SECONDS)
+                .timeout(1, TimeUnit.SECONDS)
         } else {
             Maybe.error<LatLon>(IllegalStateException("No location available"))
         }
     }
-
 
     /* *********************************************
      * Lifecycle
@@ -232,39 +257,53 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun refreshAccountIfNeeded() {
         compositeDisposables += syncAccountInteractor.doSync()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({}, Timber::e)
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe({}, Timber::e)
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initNextTimeSlot() {
         compositeDisposables += storeNextTimeSlotInteractor.execute()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { nextTimeSlots ->
-                            tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
-                            eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, nextTimeSlots, ::onTimeSlotsRequested))
-                        },
-                        {
-                            Timber.e(it)
-                            tagContext.updateNextSlot(null)
-                            eCommerceViewModel.set(StoreECommerceServicesViewModel(store.eCommerceServices, onTimesSlotsRequested = ::onTimeSlotsRequested))
-                        })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                { nextTimeSlots ->
+                    tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
+                    eCommerceViewModel.set(
+                        StoreECommerceServicesViewModel(
+                            store.eCommerceServices,
+                            nextTimeSlots,
+                            ::onTimeSlotsRequested
+                        )
+                    )
+                },
+                {
+                    Timber.e(it)
+                    tagContext.updateNextSlot(null)
+                    eCommerceViewModel.set(
+                        StoreECommerceServicesViewModel(
+                            store.eCommerceServices,
+                            onTimesSlotsRequested = ::onTimeSlotsRequested
+                        )
+                    )
+                }
+            )
     }
 
     init {
         when (storeType) {
             DRIVE -> {
                 compositeDisposables += storesManager.observeStoreStatus()
-
-                        .subscribeOn(ItmSchedulers.computation())
-                        .subscribe({ storeStatus ->
-                                       driveStoreChanged((storeStatus as? StorePresent)?.store?.id)
-                                   }, {
-                                       Timber.e(it)
-                                       CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
-                                   })
+                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribe({ storeStatus ->
+                        driveStoreChanged((storeStatus as? StorePresent)?.store?.id)
+                    }, {
+                        Timber.e(it)
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            it,
+                            "${this::class.java.simpleName}.observeStoreStatus()"
+                        )
+                    })
             }
             LOYALTY -> {
                 canChoose.set(!isMyFidelityStore)
@@ -278,7 +317,6 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         compositeDisposables.clear()
         gasStationViewModel.onCleared()
     }
-
 }
 
 enum class UIStoreType(@StringRes val labelRes: Int, @DrawableRes val drawableRes: Int) {

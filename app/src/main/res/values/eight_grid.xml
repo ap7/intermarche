@@ -41,10 +41,10 @@
     <dimen name="value_10sp">10sp</dimen>
     <dimen name="value_11sp">11sp</dimen>
     <dimen name="value_12sp">12sp</dimen>
-	<dimen name="value_13sp">13sp</dimen>
-	<dimen name="value_14sp">14sp</dimen>
-	<dimen name="value_15sp">15sp</dimen>
-	<dimen name="value_16sp">16sp</dimen>
-	<dimen name="value_18sp">18sp</dimen>
+    <dimen name="value_13sp">13sp</dimen>
+    <dimen name="value_14sp">14sp</dimen>
+    <dimen name="value_15sp">15sp</dimen>
+    <dimen name="value_16sp">16sp</dimen>
+    <dimen name="value_18sp">18sp</dimen>
 
 </resources>

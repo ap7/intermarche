@@ -18,16 +18,19 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesViewMana
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ShopViewManager(private val view: View,
-                      private val supportFragmentManager: FragmentManager,
-                      private val tagManager: TagManager) {
+class ShopViewManager(
+    private val view: View,
+    private val supportFragmentManager: FragmentManager,
+    private val tagManager: TagManager
+) {
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
-    private val viewPager by unsafeLazy { view.findViewById<ViewPager>(R.id.families_pager).apply { tabs.setupWithViewPager(this) } }
+    private val viewPager by unsafeLazy {
+        view.findViewById<ViewPager>(R.id.families_pager).apply { tabs.setupWithViewPager(this) }
+    }
     private var adapter: PagerAdapter? = null
     val currentFragment: ShopCategoryFragment?
         get() = adapter?.currentFragment
-
 
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)
@@ -43,8 +46,11 @@ class ShopViewManager(private val view: View,
                     override fun onPageScrollStateChanged(state: Int) {
                     }
 
-                    override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-
+                    override fun onPageScrolled(
+                        position: Int,
+                        positionOffset: Float,
+                        positionOffsetPixels: Int
+                    ) {
                     }
 
                     override fun onPageSelected(position: Int) {
@@ -58,8 +64,13 @@ class ShopViewManager(private val view: View,
     }
 
     private fun trackShopCriteo(position: Int, shop: Shop) {
-        tagManager.trackScreenCriteo(StoProductsListPage, availableProducts = shop.categories[position].productsCount, univers = SHOP_TRACK_UNIVERS, shelf = shop.title, family = shop.categories[position].title)
-
+        tagManager.trackScreenCriteo(
+            StoProductsListPage,
+            availableProducts = shop.categories[position].productsCount,
+            univers = SHOP_TRACK_UNIVERS,
+            shelf = shop.title,
+            family = shop.categories[position].title
+        )
     }
 
     fun setTabTitle(categoryId: String, productsCount: Int) {
@@ -76,21 +87,24 @@ class ShopViewManager(private val view: View,
     /* ***************** */
 
     private class PagerAdapter(
-            val context: Context,
-            fragmentManager: FragmentManager,
-            val shop: Shop) : BaseFragmentPagerAdapter(fragmentManager) {
+        val context: Context,
+        fragmentManager: FragmentManager,
+        val shop: Shop
+    ) : BaseFragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ShopCategoryFragment? = null
             private set
 
-        override fun getItem(position: Int): Fragment = ShopCategoryFragment.newInstance(shop.shopId, shop.categories[position].id)
+        override fun getItem(position: Int): Fragment =
+            ShopCategoryFragment.newInstance(shop.shopId, shop.categories[position].id)
 
         override fun getCount() = shop.categories.size
 
         override fun getPageTitle(position: Int): String =
             ProductFamiliesViewManager.buildTabTitle(
                 shop.categories[position].title,
-                shop.categories[position].productsCount)
+                shop.categories[position].productsCount
+            )
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ShopCategoryFragment

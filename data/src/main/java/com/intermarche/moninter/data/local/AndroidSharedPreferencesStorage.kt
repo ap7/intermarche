@@ -6,7 +6,8 @@ import com.intermarche.moninter.domain.PreferencesStorage
 
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
 
-    private val sharedPref: SharedPreferences = context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
+    private val sharedPref: SharedPreferences =
+        context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
 
     override fun get(key: String): String? {
         return sharedPref.getString(key, null)
@@ -33,8 +34,7 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
     }
 
     override fun getSet(key: String): Set<String> =
-            sharedPref.getStringSet(key, emptySet()) as Set<String>
-
+        sharedPref.getStringSet(key, emptySet()) as Set<String>
 
     override fun addToSet(key: String, value: String) {
         val newSet = getSet(key) + value

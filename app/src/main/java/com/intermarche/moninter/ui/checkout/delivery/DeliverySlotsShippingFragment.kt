@@ -28,8 +28,10 @@ import javax.inject.Inject
 class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAware {
 
     companion object {
-        fun newInstance(deliveryMethod: DeliveryMethod,
-                        isInSingleMode: Boolean): DeliverySlotsShippingFragment {
+        fun newInstance(
+            deliveryMethod: DeliveryMethod,
+            isInSingleMode: Boolean
+        ): DeliverySlotsShippingFragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode)
             return DeliverySlotsShippingFragment().apply { arguments = bundle }
         }
@@ -38,26 +40,43 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         private const val REQUEST_CODE_CHOOSE_ADDRESS = 5
     }
 
-    @Inject lateinit var viewModel: CheckoutShippingAddressViewModel
-    @Inject lateinit var checkoutViewModel: CheckoutViewModel
+    @Inject
+    lateinit var viewModel: CheckoutShippingAddressViewModel
+
+    @Inject
+    lateinit var checkoutViewModel: CheckoutViewModel
 
     private lateinit var bindings: DeliverySlotsShippingFragmentBinding
 
     private val compositeDisposable = CompositeDisposable()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         lifecycle.addObserver(viewModel)
-        bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.delivery_slots_shipping_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.goToCartObserver.observe(viewLifecycleOwner, Observer {
-            goTo(ShoppingCartActivity.createIntent(requireActivity()).apply {
-                this.addFlags(FLAG_ACTIVITY_CLEAR_TOP)
-            })
-        })
+        viewModel.goToCartObserver.observe(
+            viewLifecycleOwner,
+            Observer {
+                goTo(
+                    ShoppingCartActivity.createIntent(requireActivity()).apply {
+                        this.addFlags(FLAG_ACTIVITY_CLEAR_TOP)
+                    }
+                )
+            }
+        )
     }
 
     override fun onStart() {
@@ -95,14 +114,24 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
     }
 
     override fun onCreateAddress(templateAddress: UserAddress?) {
-        startActivityForResult(AccountEditShippingAddressActivity.createIntent(requireContext(),
-                                                                               templateAddress,
-                                                                               markAsFavorite = true,
-                                                                               restrictToCurrentStore = true),
-                               REQUEST_CODE_CREATE_ADDRESS)
+        startActivityForResult(
+            AccountEditShippingAddressActivity.createIntent(
+                requireContext(),
+                templateAddress,
+                markAsFavorite = true,
+                restrictToCurrentStore = true
+            ),
+            REQUEST_CODE_CREATE_ADDRESS
+        )
     }
 
     override fun onChooseAnotherAddress(current: UserAddress?) {
-        startActivityForResult(SelectShippingAddressActivity.createIntent(requireContext(), current), REQUEST_CODE_CHOOSE_ADDRESS)
+        startActivityForResult(
+            SelectShippingAddressActivity.createIntent(
+                requireContext(),
+                current
+            ),
+            REQUEST_CODE_CHOOSE_ADDRESS
+        )
     }
 }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.intermarche.moninter.ui.store.StoreCellLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.intermarche.moninter.ui.store.StoreCellLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -15,8 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@android:color/white"
-        android:minHeight="@dimen/store_locator_cell_min_height"
-        >
+        android:minHeight="@dimen/store_locator_cell_min_height">
 
 
         <TextView
@@ -34,7 +32,7 @@
             app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Intermarché Asnières sur Seine"/>
+            tools:text="Intermarché Asnières sur Seine" />
 
         <TextView
             android:id="@+id/store_locator_store_cell_adress"
@@ -50,7 +48,7 @@
             app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
-            tools:text="116 avenue daumnesil "/>
+            tools:text="116 avenue daumnesil " />
 
         <TextView
             android:id="@+id/store_locator_store_cell_detail"
@@ -66,7 +64,7 @@
             app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_adress"
-            tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
+            tools:text="1.8 km • Ouvert jusqu’à 20:00 " />
 
         <LinearLayout
             android:id="@+id/store_locator_store_cell_services"
@@ -91,7 +89,7 @@
                 android:visibility="invisible"
                 tools:drawableTop="@drawable/ic_drive"
                 tools:text="@string/store_access_mode_drive"
-                tools:visibility="visible"/>
+                tools:visibility="visible" />
 
             <TextView
                 android:id="@+id/store_locator_store_cell_mode2"
@@ -103,7 +101,7 @@
                 android:visibility="invisible"
                 tools:drawableTop="@drawable/ic_pickup"
                 tools:text="@string/store_access_mode_pickup"
-                tools:visibility="visible"/>
+                tools:visibility="visible" />
 
             <TextView
                 android:id="@+id/store_locator_store_cell_mode3"
@@ -115,7 +113,7 @@
                 android:visibility="invisible"
                 tools:drawableTop="@drawable/ic_drive_24"
                 tools:text="@string/store_access_mode_drive24"
-                tools:visibility="visible"/>
+                tools:visibility="visible" />
 
         </LinearLayout>
 
@@ -139,14 +137,14 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_services"/>
+            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_services" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/store_cell_name_guideline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_end="@dimen/value_88dp"/>
+            app:layout_constraintGuide_end="@dimen/value_88dp" />
 
 
         <View
@@ -158,7 +156,7 @@
             android:background="@color/grey_border"
             app:layout_constraintBottom_toTopOf="@+id/online_course"
             app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:id="@+id/store_locator_store_cell_choose"
@@ -170,8 +168,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/horizantalSeparator"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Choisir"
-            />
+            tools:text="Choisir" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.intermarche.moninter.ui.store.StoreCellLayout>

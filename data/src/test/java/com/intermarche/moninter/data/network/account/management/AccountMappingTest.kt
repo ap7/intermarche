@@ -19,8 +19,8 @@ class AccountMappingTest {
     fun should_map_empty_userAddresses_when_no_data() {
         // Given
         val addressesJson = UserAddressesJson(
-                billingAddresses = null,
-                shippingAddresses = null
+            billingAddresses = null,
+            shippingAddresses = null
         )
 
         // When
@@ -35,8 +35,8 @@ class AccountMappingTest {
     fun should_map_full_address_when_data_is_present() {
         // Given
         val addressesJson = UserAddressesJson(
-                billingAddresses = listOf(address1Json),
-                shippingAddresses = listOf(address2Json)
+            billingAddresses = listOf(address1Json),
+            shippingAddresses = listOf(address2Json)
         )
 
         // When
@@ -80,31 +80,34 @@ class AccountMappingTest {
         assertThat(shippingAddresses[0].userInfo.lastName).isEqualTo(address2Json.lastName)
         assertThat(shippingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address2Json.homePhoneNumber)
         assertThat(shippingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address2Json.mobilePhoneNumber)
-
     }
 
     @Test
     fun should_map_optins_json_to_domain() {
         // Given
-        val optinsJson = listOf(AccountJson.OptinJson("courrier", true),
-                                AccountJson.OptinJson("optIn1", true),
-                                AccountJson.OptinJson("fixe", false),
-                                AccountJson.OptinJson("mobile", false),
-                                AccountJson.OptinJson("optIn2", true),
-                                AccountJson.OptinJson("partenaires", true),
-                                AccountJson.OptinJson("emailITM", false),
-                                AccountJson.OptinJson("smsITM", false),
-                                AccountJson.OptinJson("emailGrptPrn", false),
-                                AccountJson.OptinJson("smsGrptPrn", false))
-        val expected = Account.Optins(email = true,
-                                      mail = true,
-                                      sms = false,
-                                      shareDetails = true,
-                                      groupement = true,
-                                      emailItm = false,
-                                      emailPartner = false,
-                                      smsItm = false,
-                                      smsPartner = false)
+        val optinsJson = listOf(
+            AccountJson.OptinJson("courrier", true),
+            AccountJson.OptinJson("optIn1", true),
+            AccountJson.OptinJson("fixe", false),
+            AccountJson.OptinJson("mobile", false),
+            AccountJson.OptinJson("optIn2", true),
+            AccountJson.OptinJson("partenaires", true),
+            AccountJson.OptinJson("emailITM", false),
+            AccountJson.OptinJson("smsITM", false),
+            AccountJson.OptinJson("emailGrptPrn", false),
+            AccountJson.OptinJson("smsGrptPrn", false)
+        )
+        val expected = Account.Optins(
+            email = true,
+            mail = true,
+            sms = false,
+            shareDetails = true,
+            groupement = true,
+            emailItm = false,
+            emailPartner = false,
+            smsItm = false,
+            smsPartner = false
+        )
         // When
         val optins = optinsJson.toOptIns()
         // Then

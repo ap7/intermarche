@@ -17,81 +17,91 @@ import org.mockito.MockitoAnnotations
 class AccountDeletionViewModelTest {
 
     lateinit var viewModel: AccountDeletionViewModel
-    @Mock private lateinit var accountRepository: AccountService
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var userSession: UserSession
+
+    @Mock
+    private lateinit var accountRepository: AccountService
+
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var userSession: UserSession
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        viewModel = AccountDeletionViewModel(accountRepository = accountRepository, userProfile = userProfile, userSession = userSession)
+        viewModel = AccountDeletionViewModel(
+            accountRepository = accountRepository,
+            userProfile = userProfile,
+            userSession = userSession
+        )
     }
 
     @Test
     fun should_be_in_loading_state() {
-        //given
+        // given
         given(accountRepository.delete("accountId")).willReturn(Completable.complete())
 
-        //when
+        // when
         viewModel.deleteAccount().test()
-                //then
-                .assertValueAt(0) { !it.error }
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(0) { !it.success }
-                .assertComplete()
-                .assertNoErrors()
+            // then
+            .assertValueAt(0) { !it.error }
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(0) { !it.success }
+            .assertComplete()
+            .assertNoErrors()
     }
 
     @Test
     fun should_delete_account() {
-        //given
+        // given
         given(accountRepository.delete("accountId")).willReturn(Completable.complete())
 
-        //when
+        // when
         viewModel.deleteAccount().test()
-                //then
-                .assertValueAt(1) { !it.error }
-                .assertValueAt(1) { !it.loading }
-                .assertValueAt(1) { it.success }
-                .assertComplete()
-                .assertNoErrors()
+            // then
+            .assertValueAt(1) { !it.error }
+            .assertValueAt(1) { !it.loading }
+            .assertValueAt(1) { it.success }
+            .assertComplete()
+            .assertNoErrors()
     }
 
     @Test
     fun should_delete_account_fail() {
-        //given
+        // given
         given(accountRepository.delete("accountId")).willReturn(Completable.error(Throwable()))
 
-        //when
+        // when
         viewModel.deleteAccount().test()
-                //then
-                .assertValueAt(1) { it.error }
-                .assertValueAt(1) { !it.loading }
-                .assertValueAt(1) { !it.success }
-                .assertComplete()
-                .assertNoErrors()
+            // then
+            .assertValueAt(1) { it.error }
+            .assertValueAt(1) { !it.loading }
+            .assertValueAt(1) { !it.success }
+            .assertComplete()
+            .assertNoErrors()
     }
 
     @Test
     fun should_sign_out_after_deletion() {
-        //given
+        // given
         given(accountRepository.delete("accountId")).willReturn(Completable.complete())
 
-        //when
+        // when
         viewModel.deleteAccount().test()
-        //then
+        // then
         then(userSession).should(once()).signOut()
     }
 
     @Test
     fun should_not_sign_out_if_deletion_failed() {
-        //given
+        // given
         given(accountRepository.delete("accountId")).willReturn(Completable.error(Exception()))
 
-        //when
+        // when
         viewModel.deleteAccount().test()
-        //then
+        // then
         then(userSession).should(never()).signOut()
     }
 }

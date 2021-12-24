@@ -19,8 +19,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class UpsertShippingAddressInteractorTest {
 
-    @Mock private lateinit var addressesRepository: UserAddressesRepository
-    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    @Mock
+    private lateinit var addressesRepository: UserAddressesRepository
+
+    @Mock
+    private lateinit var onlinePreferences: OnlinePreferences
     private lateinit var interactor: UpsertShippingAddressInteractor
 
     @Before
@@ -42,10 +45,12 @@ class UpsertShippingAddressInteractorTest {
         given(onlinePreferences.getAccount()).willReturn(account)
 
         // When
-        interactor.execute(id = address.id,
-                           addressInfo = address.addressInfo,
-                           isMainAddress = address.isMainAddress,
-                           label = address.label)
+        interactor.execute(
+            id = address.id,
+            addressInfo = address.addressInfo,
+            isMainAddress = address.isMainAddress,
+            label = address.label
+        )
 
         // Then
         verify(addressesRepository).upsertAddress(eq(address))
@@ -57,10 +62,12 @@ class UpsertShippingAddressInteractorTest {
         given(onlinePreferences.getAccount()).willReturn(null)
 
         // When
-        val test = interactor.execute(id = address.id,
-                           addressInfo = address.addressInfo,
-                           isMainAddress = address.isMainAddress,
-                           label = address.label).test()
+        val test = interactor.execute(
+            id = address.id,
+            addressInfo = address.addressInfo,
+            isMainAddress = address.isMainAddress,
+            label = address.label
+        ).test()
 
         // Then
         test.assertError { it is IllegalStateException }

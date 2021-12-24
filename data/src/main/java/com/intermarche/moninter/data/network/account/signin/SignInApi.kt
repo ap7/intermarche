@@ -9,8 +9,10 @@ interface SignInApi {
 
     @FormUrlEncoded
     @POST("auth/realms/red-mobile/protocol/openid-connect/token")
-    fun signIn(@Field("username") email: String,
-               @Field("password") password: String,
-               @Field("client_id") clientId: String,
-               @Field("grant_type") grantType: String): Single<AuthResponseJson>
+    fun signIn(
+        @Field("username") email: String,
+        @Field("password") password: String,
+        @Field("client_id") clientId: String,
+        @Field("grant_type") grantType: String
+    ): Single<AuthResponseJson>
 }

@@ -22,8 +22,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class AccountDiscountCodesViewModelTest {
 
-    @Mock private lateinit var interactor: GetUserDiscountCodesInteractor
-    @Mock private lateinit var userStoresManager: UserStoresManager
+    @Mock
+    private lateinit var interactor: GetUserDiscountCodesInteractor
+
+    @Mock
+    private lateinit var userStoresManager: UserStoresManager
 
     private val viewModel: AccountDiscountCodesViewModel by lazy {
         AccountDiscountCodesViewModel(interactor, userStoresManager)
@@ -70,9 +73,13 @@ class AccountDiscountCodesViewModelTest {
     fun should_get_viewModel_items_when_fetched_list_is_not_empty() {
         // Given
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
-        given(interactor.execute()).willReturn(Single.just(listOf(
-                discount("code1")
-        )))
+        given(interactor.execute()).willReturn(
+            Single.just(
+                listOf(
+                    discount("code1")
+                )
+            )
+        )
 
         // When
         viewModel.loadData()
@@ -87,9 +94,13 @@ class AccountDiscountCodesViewModelTest {
     fun should_get_header_when_userStore_is_selected() {
         // Given
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
-        given(interactor.execute()).willReturn(Single.just(listOf(
-                discount("code1")
-        )))
+        given(interactor.execute()).willReturn(
+            Single.just(
+                listOf(
+                    discount("code1")
+                )
+            )
+        )
 
         // When
         viewModel.loadData()
@@ -103,9 +114,13 @@ class AccountDiscountCodesViewModelTest {
     fun should_get_null_header_when_userStore_is_absent() {
         // Given
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
-        given(interactor.execute()).willReturn(Single.just(listOf(
-                discount("code1")
-        )))
+        given(interactor.execute()).willReturn(
+            Single.just(
+                listOf(
+                    discount("code1")
+                )
+            )
+        )
 
         // When
         viewModel.loadData()

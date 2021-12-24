@@ -28,7 +28,6 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
-import com.intermarche.moninter.domain.order.*
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
@@ -47,15 +46,20 @@ import com.intermarche.moninter.ui.shared.composable.InfoCard
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class PaymentActivity : CheckoutFlowActivity(
-    if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
-    else R.layout.payment_activity_premkpv2
-), DialogInterface.OnDismissListener {
-
+class PaymentActivity :
+    CheckoutFlowActivity(
+        if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
+        else R.layout.payment_activity_premkpv2
+    ),
+    DialogInterface.OnDismissListener {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
@@ -74,36 +78,43 @@ class PaymentActivity : CheckoutFlowActivity(
     /* ****************** */
 
     @Deprecated("")
-    @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
+
+    @Inject
+    lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private val paymentViewModel: PaymentViewModel by viewModels<PaymentViewModel> { paymentViewModelFactory }
     private val bindings by bind<ViewDataBinding>(R.id.payment_activity)
 
     private val dialogState = mutableStateOf<Boolean>(false)
 
-    private val paylineWebViewActivityLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        when (result.resultCode) {
-            RESULT_OK -> paymentViewModel.onlinePaymentDone()
-            RESULT_ERROR ->
-                paymentViewModel.handlePaymentError(result.data?.getSerializableExtra(KEY_ERROR) as? Throwable)
-            RESULT_CANCELED -> {}
-        }
-    }
-
-    private val payboxWebViewActivityLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        when (result.resultCode) {
-            RESULT_OK -> paymentViewModel.onPayboxPaymentDone(
-                result.data?.getStringExtra(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER))
-            RESULT_ERROR -> {
-                paymentViewModel.handlePayboxPaymentError(
-                     result.data?.getSerializableExtra(PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER) as CBPaymentStatus)
+    private val paylineWebViewActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            when (result.resultCode) {
+                RESULT_OK -> paymentViewModel.onlinePaymentDone()
+                RESULT_ERROR ->
+                    paymentViewModel.handlePaymentError(result.data?.getSerializableExtra(KEY_ERROR) as? Throwable)
+                RESULT_CANCELED -> {
+                }
             }
-                RESULT_CANCELED -> {}
         }
 
-
-    }
+    private val payboxWebViewActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            when (result.resultCode) {
+                RESULT_OK -> paymentViewModel.onPayboxPaymentDone(
+                    result.data?.getStringExtra(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER)
+                )
+                RESULT_ERROR -> {
+                    paymentViewModel.handlePayboxPaymentError(
+                        result.data?.getSerializableExtra(PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER) as CBPaymentStatus
+                    )
+                }
+                RESULT_CANCELED -> {
+                }
+            }
+        }
 
     private val disposables = CompositeDisposable()
 
@@ -111,27 +122,33 @@ class PaymentActivity : CheckoutFlowActivity(
     /*      Lifecycle      */
     /* ******************* */
 
-
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         if (paymentViewModel.isOldFooter) {
-            initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
-                               isDisplayingCartSummary = false) { paymentViewModel.order() }
-            paymentViewModel.isLoading.observe(this, Observer {
-                if (it) footerView?.startLoading() else footerView?.stopLoading()
-            })
+            initCheckoutFooter(
+                actionNameResource = R.string.payment_footer_action,
+                isDisplayingCartSummary = false
+            ) { paymentViewModel.order() }
+            paymentViewModel.isLoading.observe(
+                this,
+                Observer {
+                    if (it) footerView?.startLoading() else footerView?.stopLoading()
+                }
+            )
         }
 
         bindings.setVariable(BR.viewModel, paymentViewModel)
         bindings.lifecycleOwner = this
 
         findViewById<ComposeView>(R.id.payment_method_warning_online)?.setContent {
-            val isOnlineErrorWarningVisible = paymentViewModel.onlineErrorWarning.observeAsState(false)
+            val isOnlineErrorWarningVisible =
+                paymentViewModel.onlineErrorWarning.observeAsState(false)
             MonInterTheme {
                 if (isOnlineErrorWarningVisible.value) {
                     InfoCard(
                         R.string.payment_online_error_fallback_warning,
-                        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+                        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                    )
                 }
 
                 PaymentFallbackDialog(
@@ -146,94 +163,130 @@ class PaymentActivity : CheckoutFlowActivity(
             }
         }
 
-
         paymentViewModel.sendPaymentViewTagBundle?.let {
             tagManager.sendPaymentView(it.first, it.second, it.third)
         }
 
-        paymentViewModel.singleEvent.observe(this) { when(it) {
-            is SingleEvent.OpenUrl -> openCustomTab(it.url)
+        paymentViewModel.singleEvent.observe(this) {
+            when (it) {
+                is SingleEvent.OpenUrl -> openCustomTab(it.url)
 
-            is SingleEvent.GotoEditBillingAddress ->
-                goTo(AccountEditBillingAddressActivity.createIntent(this, it.address), EDIT_ADDRESS_REQUEST_CODE)
+                is SingleEvent.GotoEditBillingAddress ->
+                    goTo(
+                        AccountEditBillingAddressActivity.createIntent(this, it.address),
+                        EDIT_ADDRESS_REQUEST_CODE
+                    )
 
-            is SingleEvent.GotoOrderRecap -> goTo(OrderRecapActivity.createIntent(this))
+                is SingleEvent.GotoOrderRecap -> goTo(OrderRecapActivity.createIntent(this))
 
-            is SingleEvent.GotoPaylineWebview ->
-                paylineWebViewActivityLauncher.launch(
-                    PELWebViewActivity.createIntent(this,
-                        it.url, it.isCashbackUsed))
-            is SingleEvent.GotoPayboxWebview ->
-                payboxWebViewActivityLauncher.launch(PaymentWebViewActivity.createIntent(this,
-                    it.url, it.isCashbackUsed))
-            is SingleEvent.GotoHome -> {
-                val intent = HomeActivity.createIntent(this)
-                it.action?.let { action -> intent.action = action }
-                goTo(intent)
-            }
+                is SingleEvent.GotoPaylineWebview ->
+                    paylineWebViewActivityLauncher.launch(
+                        PELWebViewActivity.createIntent(
+                            this,
+                            it.url, it.isCashbackUsed
+                        )
+                    )
+                is SingleEvent.GotoPayboxWebview ->
+                    payboxWebViewActivityLauncher.launch(
+                        PaymentWebViewActivity.createIntent(
+                            this,
+                            it.url, it.isCashbackUsed
+                        )
+                    )
+                is SingleEvent.GotoHome -> {
+                    val intent = HomeActivity.createIntent(this)
+                    it.action?.let { action -> intent.action = action }
+                    goTo(intent)
+                }
 
-            is SingleEvent.ShowPelIncident ->
-                showBusinessExceptionDialog(
-                    getStringI18N(it.title),
-                    getStringI18N(it.message),
-                    cta = getStringI18N(string.close_dialog),
-                    iconId = null)
+                is SingleEvent.ShowPelIncident ->
+                    showBusinessExceptionDialog(
+                        getStringI18N(it.title),
+                        getStringI18N(it.message),
+                        cta = getStringI18N(string.close_dialog),
+                        iconId = null
+                    )
 
-            is SingleEvent.ShowRetryPaymentDialog -> { dialogState.value = true }
-            is SingleEvent.ShowUnsynchronizedCartDialog ->
-                displayUnsynchronizedCartDialog { leaveFlow(LEAVE_FLOW_RESULT_CODE) }
+                is SingleEvent.ShowRetryPaymentDialog -> {
+                    dialogState.value = true
+                }
+                is SingleEvent.ShowUnsynchronizedCartDialog ->
+                    displayUnsynchronizedCartDialog { leaveFlow(LEAVE_FLOW_RESULT_CODE) }
 
-            is SingleEvent.ShowShoppingCartStockChangedDialog ->
-                ShoppingCartStockChangedDialogFragment.newInstance(it.sotkcChangedItems)
-                    .show(supportFragmentManager, this::class.java.simpleName)
+                is SingleEvent.ShowShoppingCartStockChangedDialog ->
+                    ShoppingCartStockChangedDialogFragment.newInstance(it.sotkcChangedItems)
+                        .show(supportFragmentManager, this::class.java.simpleName)
 
-            is SingleEvent.ShowUnavailableTimeSlotDialog -> handleUnavailableTimeSlot()
-            is SingleEvent.ShowLoyaltyExceededDialog -> handelLoyaltyExceedError()
-            is SingleEvent.ShowBackToCartErrorDialog -> showBackToCartErrorDialog(it.titleRes, it.message)
-            is SingleEvent.ShowBackToCartError ->  displaySnackbar(
-                actionResId = R.string.error_checkout_common_cta,
-                snackbarType = SnackbarType.ERROR,
-                action = {
-                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
-                },
-                message = it.throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
-                duration = Snackbar.LENGTH_INDEFINITE)
+                is SingleEvent.ShowUnavailableTimeSlotDialog -> handleUnavailableTimeSlot()
+                is SingleEvent.ShowLoyaltyExceededDialog -> handelLoyaltyExceedError()
+                is SingleEvent.ShowBackToCartErrorDialog -> showBackToCartErrorDialog(
+                    it.titleRes,
+                    it.message
+                )
+                is SingleEvent.ShowBackToCartError -> displaySnackbar(
+                    actionResId = R.string.error_checkout_common_cta,
+                    snackbarType = SnackbarType.ERROR,
+                    action = {
+                        leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                    },
+                    message = it.throwable.toCommonErrorString(
+                        resources = resources,
+                        isWriteOperation = true
+                    ),
+                    duration = Snackbar.LENGTH_INDEFINITE
+                )
 
-            is SingleEvent.ShowErrorDialog ->
-                showBusinessExceptionDialog(getStringI18N(it.titleRes), getStringI18N(it.messageRes))
+                is SingleEvent.ShowErrorDialog ->
+                    showBusinessExceptionDialog(
+                        getStringI18N(it.titleRes),
+                        getStringI18N(it.messageRes)
+                    )
 
-            is SingleEvent.ShowError -> displaySnackbar(
-                message = it.throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
-                duration = Snackbar.LENGTH_SHORT)
+                is SingleEvent.ShowError -> displaySnackbar(
+                    message = it.throwable.toCommonErrorString(
+                        resources = resources,
+                        isWriteOperation = true
+                    ),
+                    duration = Snackbar.LENGTH_SHORT
+                )
 
-            is SingleEvent.ShowErrorMessage -> displaySnackbar(it.messageRes)
+                is SingleEvent.ShowErrorMessage -> displaySnackbar(it.messageRes)
 
-            is SingleEvent.TagPlaceOrder -> {
-                tagGaPayementEvent()
-                tagManager.sendPlaceOrder()
-            }
-            is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(this,
-                getStringI18N(string.interaction_mkp_payment_state),
-                getStringI18N(string.interaction_timeout))
+                is SingleEvent.TagPlaceOrder -> {
+                    tagGaPayementEvent()
+                    tagManager.sendPlaceOrder()
+                }
+                is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(
+                    this,
+                    getStringI18N(string.interaction_mkp_payment_state),
+                    getStringI18N(string.interaction_timeout)
+                )
 
-
-            is SingleEvent.TagOrderSuccess -> {
-                tagManager.sendOrderConfirmation(itmOrderId = it.itmOrderId, totalPrice = it.totalPrice, orderType = it.orderType, itmOrderValue = it.itmOrderValue, orderId = it.orderId, items = it.cartItmItems)
-                it.orderData?.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
-                    val isSuccess = order.status == SENT_BO
-                    tagManager.tagEvent(this,
-                        getStringI18N(string.interaction_mkp_payment_state),
-                        "${getStringI18N(
-                            if (isSuccess) R.string.interaction_success else R.string.interaction_error)
-                        }::${order.seller.name?.toSlugify()}")
+                is SingleEvent.TagOrderSuccess -> {
+                    tagManager.sendOrderConfirmation(
+                        itmOrderId = it.itmOrderId,
+                        totalPrice = it.totalPrice,
+                        orderType = it.orderType,
+                        itmOrderValue = it.itmOrderValue,
+                        orderId = it.orderId,
+                        items = it.cartItmItems
+                    )
+                    it.orderData?.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
+                        val isSuccess = order.status == SENT_BO
+                        tagManager.tagEvent(
+                            this,
+                            getStringI18N(string.interaction_mkp_payment_state),
+                            "${
+                            getStringI18N(
+                                if (isSuccess) R.string.interaction_success else R.string.interaction_error
+                            )
+                            }::${order.seller.name?.toSlugify()}"
+                        )
+                    }
                 }
             }
-
-        }
         }
     }
-
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -246,7 +299,6 @@ class PaymentActivity : CheckoutFlowActivity(
             }
         }
     }
-
 
     override fun onResume() {
         tagContext.updateCheckoutStep(PAIMENT)
@@ -278,9 +330,21 @@ class PaymentActivity : CheckoutFlowActivity(
     /* ***************** */
 
     private fun tagGaPayementEvent() {
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashbackAmount.toString())
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.vouchersAmount.toString())
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discountAmount.toString())
+        tagManager.tagEvent(
+            this,
+            appellant = getString(R.string.interaction_checkout_loyalty_used),
+            eventLabel = paymentViewModel.cashbackAmount.toString()
+        )
+        tagManager.tagEvent(
+            this,
+            appellant = getString(R.string.interaction_checkout_voucher_used),
+            eventLabel = paymentViewModel.vouchersAmount.toString()
+        )
+        tagManager.tagEvent(
+            this,
+            appellant = getString(R.string.interaction_checkout_discount_code_used),
+            eventLabel = paymentViewModel.discountAmount.toString()
+        )
     }
 
     private fun handleUnavailableTimeSlot() {
@@ -290,11 +354,13 @@ class PaymentActivity : CheckoutFlowActivity(
             setCancelable(false)
             setPositiveButton(R.string.payment_slot_error_dialog_positive) { dialog, _ ->
                 dialog.dismiss()
-                goTo(Intent(this@PaymentActivity, DeliveryMethodsActivity::class.java).apply {
-                    addFlags(FLAG_ACTIVITY_CLEAR_TOP)
-                    addFlags(FLAG_ACTIVITY_SINGLE_TOP)
-                    action = DeliveryMethodsActivity.ACTION_REFRESH_STEP_ONE
-                })
+                goTo(
+                    Intent(this@PaymentActivity, DeliveryMethodsActivity::class.java).apply {
+                        addFlags(FLAG_ACTIVITY_CLEAR_TOP)
+                        addFlags(FLAG_ACTIVITY_SINGLE_TOP)
+                        action = DeliveryMethodsActivity.ACTION_REFRESH_STEP_ONE
+                    }
+                )
             }
         }
     }
@@ -338,7 +404,7 @@ class PaymentActivity : CheckoutFlowActivity(
     }
 
     override fun onDismiss(dialog: DialogInterface?) {
-        //in case of stock partiel
+        // in case of stock partiel
         leaveFlow(LEAVE_FLOW_RESULT_CODE)
     }
 }

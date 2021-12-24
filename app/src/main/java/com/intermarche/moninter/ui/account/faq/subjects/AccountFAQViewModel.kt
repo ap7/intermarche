@@ -25,22 +25,22 @@ class AccountFAQViewModel(private val faqRepository: FAQRepository) : ViewModel(
     fun getFAQEntries(goToInnitFAQ: Boolean) {
         loading.set(true)
         faqRepository.getFAQ().subscribe({ response ->
-                                             if (goToInnitFAQ) {
-                                                 response.faq.firstOrNull { it.key == "innit" }?.let {
-                                                     faqEntryClicked.value = it
-                                                 }
-                                             } else {
-                                                 loading.set(false)
-                                                 faqEntriesList.clear()
-                                                 faqEntriesList.addAll(response.faq.map {
-                                                     AccountFAQEntryViewModel(it, ::onFAQClicked)
-                                                 })
-                                             }
-
-                                         }, {
-                                             loading.set(false)
-
-                                         })
+            if (goToInnitFAQ) {
+                response.faq.firstOrNull { it.key == "innit" }?.let {
+                    faqEntryClicked.value = it
+                }
+            } else {
+                loading.set(false)
+                faqEntriesList.clear()
+                faqEntriesList.addAll(
+                    response.faq.map {
+                        AccountFAQEntryViewModel(it, ::onFAQClicked)
+                    }
+                )
+            }
+        }, {
+            loading.set(false)
+        })
     }
 
     private fun onFAQClicked(entry: FAQEntry) {
@@ -48,5 +48,4 @@ class AccountFAQViewModel(private val faqRepository: FAQRepository) : ViewModel(
     }
 
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
-
 }

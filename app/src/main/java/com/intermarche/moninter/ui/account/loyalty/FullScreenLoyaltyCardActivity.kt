@@ -18,12 +18,12 @@ import javax.inject.Inject
 class FullScreenLoyaltyCardActivity : BaseActivity() {
 
     companion object {
-        fun createIntent(context: Context): Intent = context.intentFor<FullScreenLoyaltyCardActivity>()
+        fun createIntent(context: Context): Intent =
+            context.intentFor<FullScreenLoyaltyCardActivity>()
     }
 
     @Inject
     lateinit var userProfile: UserProfile
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

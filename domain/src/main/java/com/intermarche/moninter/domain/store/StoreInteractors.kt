@@ -12,11 +12,15 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import timber.log.Timber
 
-
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
  */
-class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val cartSyncer: ShoppingCartSyncer, private val storeRepository: StoreRepository) {
+class SaveUserDriveStoreInteractor(
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager,
+    private val cartSyncer: ShoppingCartSyncer,
+    private val storeRepository: StoreRepository
+) {
 
     fun execute(driveStore: Store, onComplete: (() -> Unit)? = null): Completable {
 
@@ -41,43 +45,50 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
     }
 
     fun execute(storeId: String): Completable = storeRepository.getStoreDetails(storeId)
-            .flatMapCompletable { execute(it) }
+        .flatMapCompletable { execute(it) }
 }
 
 /**
  * Save the user's loyalty store.
  */
-class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile, private val storeRepository: StoreRepository) {
+class SaveUserLoyaltyStoreInteractor(
+    private val userProfile: UserProfile,
+    private val storeRepository: StoreRepository
+) {
 
     fun execute(loyaltyStore: Store): Completable {
         return Completable.fromAction { userProfile.saveLoyaltyStore(loyaltyStore) }
     }
 
     fun execute(loyaltyStoreId: String): Completable {
-        return storeRepository.getStoreDetails(loyaltyStoreId).doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }.toCompletable()
+        return storeRepository.getStoreDetails(loyaltyStoreId)
+            .doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }
+            .toCompletable()
     }
 }
 
 /**
  * Get store's next time slot
  */
-class StoreNextTimeSlotInteractor(private val storeRepository: StoreRepository, private val storesManager: UserStoresManager) {
+class StoreNextTimeSlotInteractor(
+    private val storeRepository: StoreRepository,
+    private val storesManager: UserStoresManager
+) {
 
     fun execute(retryEvent: Observable<Unit> = Observable.empty()): Observable<List<NextTimeSlot>> {
         return storesManager.observeStoreStatus()
-                .distinctUntilChanged()
-                .replayWhen(retryEvent)
-                .flatMapSingle { (status, force) ->
-                    when (status) {
-                        is StorePresent -> storeRepository.getNextTimeSlot(status.store.id, force)
-                                .subscribeOn(ItmSchedulers.io())
-                                .doOnError(Timber::e)
-                                .onErrorReturn { emptyList() }
-                        else -> Single.just(emptyList())
-                    }
+            .distinctUntilChanged()
+            .replayWhen(retryEvent)
+            .flatMapSingle { (status, force) ->
+                when (status) {
+                    is StorePresent -> storeRepository.getNextTimeSlot(status.store.id, force)
+                        .subscribeOn(ItmSchedulers.io())
+                        .doOnError(Timber::e)
+                        .onErrorReturn { emptyList() }
+                    else -> Single.just(emptyList())
                 }
+            }
     }
-
 }
 
 class PrivateStoreException : Exception("This store is private and requires an access code")
@@ -86,12 +97,14 @@ class PrivateStoreException : Exception("This store is private and requires an a
  * search Store or get favouriteStore
  * *****************************************************/
 class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRepository) {
-    fun execute(isStoreSearch: Boolean = true, searchQuery: StoreRepository.Query?): Single<List<Store>> {
+    fun execute(
+        isStoreSearch: Boolean = true,
+        searchQuery: StoreRepository.Query?
+    ): Single<List<Store>> {
         return when {
             isStoreSearch && searchQuery == null -> Single.error(Throwable("searchQuery can't be null when searching"))
             isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
             else -> storeRepository.getStoresHistoryForUser()
         }
     }
-
 }

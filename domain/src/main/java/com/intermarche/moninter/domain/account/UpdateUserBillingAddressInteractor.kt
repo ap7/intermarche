@@ -7,18 +7,23 @@ import io.reactivex.Completable
 /**
  * Update user's billing address (remotely and locally)
  */
-class UpdateUserBillingAddressInteractor(private val onlinePreferences: OnlinePreferences, private val accountService: AccountService) {
+class UpdateUserBillingAddressInteractor(
+    private val onlinePreferences: OnlinePreferences,
+    private val accountService: AccountService
+) {
 
-    fun forceUpdateAddress(mainAddress: String,
-                           building: String?,
-                           cityName: String,
-                           country: Country,
-                           floor: Floor?,
-                           postCode: String,
-                           postBox: String?): Completable {
+    fun forceUpdateAddress(
+        mainAddress: String,
+        building: String?,
+        cityName: String,
+        country: Country,
+        floor: Floor?,
+        postCode: String,
+        postBox: String?
+    ): Completable {
 
         val accountId = onlinePreferences.getAuthProfile()?.accountId
-                ?: return Completable.error(IllegalStateException("Should have an accountId at that point !"))
+            ?: return Completable.error(IllegalStateException("Should have an accountId at that point !"))
 
         val request = AccountRequestBuilder.createAccountRequest {
             this.address = mainAddress

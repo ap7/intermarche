@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -36,21 +35,31 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.setImeOption
+import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
-
-abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity), SignInDialog.Callbacks {
+abstract class SignUpCredentialsBaseActivity :
+    SignUpFlowActivity(R.layout.signup_email_activity),
+    SignInDialog.Callbacks {
     override var id: Int? = null
-    override var screenNamesList: List<String>? = listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
+    override var screenNamesList: List<String>? =
+        listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
 
     companion object {
         private const val SIGN_IN_REQUEST_CODE = 1001
         const val REQUEST_SIGN_IN_TYPE = 1111
         const val ARG_FROM_LOYALTY = "arg_from_loyalty"
-
 
         @JvmField
         val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
@@ -82,9 +91,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     protected var isFirstStartup = false
     protected var isFromLoyalty = false
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -129,7 +138,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
                 // reset to default style if strings are empty, button will remain disabled
                 if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error = null
-                if (passwordInputLayout.editText?.text.isNullOrEmpty()) passwordInputLayout.error = null
+                if (passwordInputLayout.editText?.text.isNullOrEmpty()) passwordInputLayout.error =
+                    null
             }
         }
 
@@ -138,7 +148,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
             textChangeListener = { viewModel.form.email = it }
             editText?.apply {
                 setOnFocusChangeListener { _, _ ->
-                    if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error = null
+                    if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error =
+                        null
                 }
                 addTextChangedListener(textWatcher)
             }
@@ -150,14 +161,21 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
 
         passwordInputLayout.editText?.apply {
-            setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
-                hideKeyboard(view)
-                attemptSubmit()
-                return@OnEditorActionListener true
-            })
+            setOnEditorActionListener(
+                TextView.OnEditorActionListener { view, _, _ ->
+                    hideKeyboard(view)
+                    attemptSubmit()
+                    return@OnEditorActionListener true
+                }
+            )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    Handler().postDelayed({ scrollView.smoothScrollTo(0, newPasswordConditionSpecialChar.bottom) }, 200)
+                    Handler().postDelayed({
+                        scrollView.smoothScrollTo(
+                            0,
+                            newPasswordConditionSpecialChar.bottom
+                        )
+                    }, 200)
                 }
             }
             addTextChangedListener(textWatcher)
@@ -191,9 +209,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         super.onStart()
         disposable = CompositeDisposable()
         disposable += viewModel.observePreferredStore()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(this::storeObtained)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(this::storeObtained)
         tagManager.apply { if (isFirstStartup) sendFirstSignUpCredentialsViewTag() else sendSignUpCredentialsViewTag() }
     }
 
@@ -204,7 +222,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
         finish()
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -226,7 +243,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
             EmailActivationManager.isUserHasValidateFormActivation = false
             onBackPressed()
         }
-
     }
 
     override fun onStop() {
@@ -239,9 +255,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         progressButton.dispose()
     }
 
-    //================================================
+    // ================================================
     // Methods
-    //================================================
+    // ================================================
 
     private fun storeObtained(store: Store) {
         viewModel.form.storeId = store.id
@@ -254,20 +270,20 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         } else if (formValidator.validateForm()) {
             checkRecpatcha {
                 disposable += viewModel.validateCredentials(it)
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .doOnSubscribe { progressButton.startAnimation() }
-                        .doFinally { progressButton.revertAnimation() }
-                        .subscribe({
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { progressButton.startAnimation() }
+                    .doFinally { progressButton.revertAnimation() }
+                    .subscribe(
+                        {
                             tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
                             onValidationCallback()
                         },
-                                { error -> handleError(error) })
+                        { error -> handleError(error) }
+                    )
             }
         }
     }
-
-
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()
@@ -325,9 +341,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()
@@ -337,5 +353,4 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     override fun onSignInFailure() {
         displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
-
 }

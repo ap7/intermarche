@@ -21,15 +21,18 @@ class LRUPersistentCacheTest : CommonCacheTests() {
         // https://github.com/JakeWharton/DiskLruCache/issues/70
         ignoreOnWindows()
 
-
         val diskLruCache = DiskLruCache.open(
-                RuntimeEnvironment.application.cacheDir,
-                1,
-                3,
-                1 * 1024 * 1024
+            RuntimeEnvironment.application.cacheDir,
+            1,
+            3,
+            1 * 1024 * 1024
         )
 
-        cache = LRUPersistentCache(defaultTtl = TTL.expiringTomorrow(), gson = Gson(), type = Long::class.java, diskLruCache = diskLruCache)
+        cache = LRUPersistentCache(
+            defaultTtl = TTL.expiringTomorrow(),
+            gson = Gson(),
+            type = Long::class.java,
+            diskLruCache = diskLruCache
+        )
     }
-
 }

@@ -14,20 +14,28 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import java.util.Locale
 
-
-fun observeShoppingCartForToolbar(storesManager: UserStoresManager,
-                                  shoppingCart: ShoppingCart,
-                                  locale: Locale = Locale.getDefault()): Observable<ToolbarShoppingCartSummary.Model> =
-        storesManager
-                .observeStoreStatus()
-                .flatMap { storeStatus ->
-                    if ((storeStatus as? StorePresent)?.store?.eCommerceIsAvailable() == true) {
-                        shoppingCart.observeToolbar()
-                                .map { total ->
-                                    if (total == 0) EmptyCart
-                                    else FilledCart(PriceFormatter.format(locale, currency, if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
-                                }
-                    } else {
-                        Observable.just(UnavailableCart)
+fun observeShoppingCartForToolbar(
+    storesManager: UserStoresManager,
+    shoppingCart: ShoppingCart,
+    locale: Locale = Locale.getDefault()
+): Observable<ToolbarShoppingCartSummary.Model> =
+    storesManager
+        .observeStoreStatus()
+        .flatMap { storeStatus ->
+            if ((storeStatus as? StorePresent)?.store?.eCommerceIsAvailable() == true) {
+                shoppingCart.observeToolbar()
+                    .map { total ->
+                        if (total == 0) EmptyCart
+                        else FilledCart(
+                            PriceFormatter.format(
+                                locale,
+                                currency,
+                                if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp
+                            ),
+                            total
+                        )
                     }
-                }
+            } else {
+                Observable.just(UnavailableCart)
+            }
+        }

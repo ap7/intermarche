@@ -15,8 +15,10 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import java.util.Locale
 
-class TimeSlotItemView(override val view: View,
-                       private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null) : ViewHolderDelegate<UiTimeSlotItem> {
+class TimeSlotItemView(
+    override val view: View,
+    private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null
+) : ViewHolderDelegate<UiTimeSlotItem> {
 
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
     private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
@@ -40,7 +42,10 @@ class TimeSlotItemView(override val view: View,
             if (FeatureFlippingConfig.isLadEnabled()) {
                 item.slot.minFees?.let {
                     timeSlotFeesView.show()
-                    timeSlotFeesView.wording = view.context.getString(R.string.delivery_shipping_slots_from_price, PriceFormatter.format(Locale.FRANCE, currency, it))
+                    timeSlotFeesView.wording = view.context.getString(
+                        R.string.delivery_shipping_slots_from_price,
+                        PriceFormatter.format(Locale.FRANCE, currency, it)
+                    )
                 } ?: run {
                     if (item.slot.fees > 0) {
                         timeSlotFeesView.show()

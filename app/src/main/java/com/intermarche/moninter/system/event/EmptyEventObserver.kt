@@ -9,5 +9,4 @@ class EmptyEventObserver(private val onEvent: () -> Unit) : Observer<EmptyEvent>
             onEvent.invoke()
         }
     }
-
 }

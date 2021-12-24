@@ -3,7 +3,9 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/home_pending_order"
@@ -17,7 +19,8 @@
         android:onClick="@{()->model.onClick()}"
         tools:visibility="visible">
 
-        <ImageView android:id="@+id/home_loyalty_image"
+        <ImageView
+            android:id="@+id/home_loyalty_image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
@@ -29,7 +32,8 @@
             app:tint="@color/black" />
 
         <!-- Title -->
-        <TextView android:id="@+id/home_loyalty_title"
+        <TextView
+            android:id="@+id/home_loyalty_title"
             style="@style/AppTheme.TextAppearance.Title.Bold"
             android:layout_width="0dp"
             android:fontFamily="@font/intermarche_bold"
@@ -43,7 +47,8 @@
             android:text="@{model.loyaltyTitle}"
             tools:text="Bonjour Karine" />
 
-        <TextView android:id="@+id/home_loyalty_desc"
+        <TextView
+            android:id="@+id/home_loyalty_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_8dp"
@@ -58,7 +63,8 @@
             tools:text="Plus que 3 visites pour bénéficier" />
 
         <!-- Status -->
-        <TextView android:id="@+id/home_loyalty_status"
+        <TextView
+            android:id="@+id/home_loyalty_status"
             android:layout_width="@dimen/value_96dp"
             android:layout_height="0dp"
             android:background="@color/home_loyalty"

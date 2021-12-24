@@ -44,7 +44,6 @@ abstract class CommonCacheTests {
         Truth.assertThat(value).isNull()
     }
 
-
     @Test
     fun should_retrieve_nothing_when_TTL_has_expired() {
         // Given
@@ -61,7 +60,8 @@ abstract class CommonCacheTests {
     @Test
     fun should_use_default_timeout_when_nothing_is_specified() {
         // Given
-        val cache = InMemoryCache<Long>(defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.SECONDS)))
+        val cache =
+            InMemoryCache<Long>(defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.SECONDS)))
         cache.put("myLong", 153)
 
         // When 1

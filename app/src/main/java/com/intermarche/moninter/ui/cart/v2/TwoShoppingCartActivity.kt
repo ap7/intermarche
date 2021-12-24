@@ -19,15 +19,20 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toast
-import timber.log.Timber
 import javax.inject.Inject
+import timber.log.Timber
 
-class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), TwoShoppingCartListener, ShouldLogoutListener {
+class TwoShoppingCartActivity :
+    BaseActivity(R.layout.shopping_carts_types_activity),
+    TwoShoppingCartListener,
+    ShouldLogoutListener {
 
-    @Inject lateinit var viewModel: TwoShoppingCartViewModel
-    var isErrorDisplayed : Boolean = false
-    private val binding by bind<com.intermarche.moninter.databinding.ShoppingCartsTypesActivityBinding>(R.id.root)
-
+    @Inject
+    lateinit var viewModel: TwoShoppingCartViewModel
+    var isErrorDisplayed: Boolean = false
+    private val binding by bind<com.intermarche.moninter.databinding.ShoppingCartsTypesActivityBinding>(
+        R.id.root
+    )
 
     @SuppressLint("CheckResult")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,14 +42,14 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         viewModel.listener = this
         toolbar?.setNavigationOnClickListener { onBackPressed() }
         viewModel.shouldSendScreenTag.subscribe(
-                {
-                    if (it) {
-                        tagManager.tagScreenView(this, screenName)
-                        viewModel.shouldSendScreenTag.onNext(false)
-                    }
-                }, {
-                    Timber.e(it)
+            {
+                if (it) {
+                    tagManager.tagScreenView(this, screenName)
+                    viewModel.shouldSendScreenTag.onNext(false)
                 }
+            }, {
+            Timber.e(it)
+        }
         )
         tagManager.trackScreenCriteo(StoCheckoutPage)
     }
@@ -53,7 +58,6 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         super.onResume()
         tagContext.updateCheckoutStep(CART)
         viewModel.observeShoppingCart(true)
-
     }
 
     override fun onStoreSelectorClick() {
@@ -71,7 +75,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
 
     override fun showPaymentErrorMessage() {
         if (!isErrorDisplayed) {
-            intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE).let {
+            intent?.getIntExtra(
+                ShoppingCartActivity.EXTRA_PAYMENT_ERROR,
+                ShoppingCartActivity.ERROR_RES_UNAVAILABLE
+            ).let {
                 if (it != ShoppingCartActivity.ERROR_RES_UNAVAILABLE) {
                     displaySnackbar(string.payment_validation_error_drop)
                     isErrorDisplayed = true
@@ -80,9 +87,18 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         }
     }
 
-
     override fun showInterMarcheShoppingCart(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM, intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)))
+        goTo(
+            ShoppingCartActivity.createIntent(
+                this,
+                !finish,
+                ITM,
+                intent?.getIntExtra(
+                    ShoppingCartActivity.EXTRA_PAYMENT_ERROR,
+                    ShoppingCartActivity.ERROR_RES_UNAVAILABLE
+                )
+            )
+        )
         overridePendingTransition(0, 0)
         if (finish) {
             finish()
@@ -90,7 +106,17 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
     }
 
     override fun onMarketPlaceCartClick(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP, intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)))
+        goTo(
+            ShoppingCartActivity.createIntent(
+                this,
+                !finish,
+                MKP,
+                intent?.getIntExtra(
+                    ShoppingCartActivity.EXTRA_PAYMENT_ERROR,
+                    ShoppingCartActivity.ERROR_RES_UNAVAILABLE
+                )
+            )
+        )
         overridePendingTransition(0, 0)
         if (finish) {
             finish()
@@ -110,12 +136,10 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
     }
 
     override fun sendScreenTag() {
-
     }
 
     override fun onShouldLogout() {
         toast(R.string.error_not_authorized)
         finish()
     }
-
 }

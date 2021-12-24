@@ -6,5 +6,4 @@ import io.reactivex.Single
 interface DeliveryMethodsRepository {
 
     fun getDeliveryMethods(storeId: String): Single<DeliveryMethods>
-
 }

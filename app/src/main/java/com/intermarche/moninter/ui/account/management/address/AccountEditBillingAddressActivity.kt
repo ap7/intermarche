@@ -14,7 +14,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -29,17 +28,17 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
-import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
+import timber.log.Timber
 
 /**
  * Edit user's billing address.
  */
-class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_billing_edit_activity), OnConnectionFailedListener {
+class AccountEditBillingAddressActivity :
+    BaseActivity(R.layout.account_address_billing_edit_activity), OnConnectionFailedListener {
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
-
     }
 
     companion object {
@@ -52,7 +51,8 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
     }
 
-    @Inject lateinit var vmAssets: EditBillingAddressViewModelAssets
+    @Inject
+    lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(R.id.account_address_edit)
     private val autoCompleteAddressAdapter by lazy {
@@ -69,9 +69,14 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
-        val locationSource = AndroidLocationSource(this,
-                                                   AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
+        val placeSearch = GooglePlaceSearch(
+            geocoder = Geocoder(this, Locale.getDefault()),
+            client = monInterApplication.placesClient
+        )
+        val locationSource = AndroidLocationSource(
+            this,
+            AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+        )
 
         intent.getParcelableExtra<BillingAddress>(INITIAL_BILLING_ADDRESS_EXTRA)?.let {
             viewModel = AccountEditBillingAddressViewModelPlacesFactory(
@@ -79,7 +84,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
                 placeSearch = placeSearch,
                 locationSource = locationSource
             ).supply(initialAddress = it)
-        }?: run {
+        } ?: run {
             finish()
             return
         }
@@ -98,19 +103,19 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
 
         compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(ADDRESS)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    autoCompleteAddressAdapter.clear()
-                    placesQueryList.clear()
-                }
-                .subscribe({
-                               placesQueryList[it.fullText] = it
-                               autoCompleteAddressAdapter.add(it.fullText)
-                               autoCompleteAddressAdapter.notifyDataSetChanged()
-                           }, {
-                               Timber.e(it.toString())
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                autoCompleteAddressAdapter.clear()
+                placesQueryList.clear()
+            }
+            .subscribe({
+                placesQueryList[it.fullText] = it
+                autoCompleteAddressAdapter.add(it.fullText)
+                autoCompleteAddressAdapter.notifyDataSetChanged()
+            }, {
+                Timber.e(it.toString())
+            })
 
         tagManager.sendEditBillingAddressView()
     }
@@ -129,7 +134,6 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
     }
 
-
     /* *********************************************
      * ViewModel listener
      * *********************************************/
@@ -142,7 +146,13 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
 
         override fun onSaveError(throwable: Throwable) {
             Timber.w(throwable, "Save billing address failed")
-            displaySnackbar(throwable.toCommonErrorString(resources = resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
+            displaySnackbar(
+                throwable.toCommonErrorString(
+                    resources = resources,
+                    isWriteOperation = true
+                ),
+                Snackbar.LENGTH_LONG
+            )
         }
     }
 

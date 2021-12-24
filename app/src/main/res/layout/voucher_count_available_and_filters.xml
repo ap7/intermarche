@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountAvailableAndFiltersViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountAvailableAndFiltersViewModel" />
     </data>
 
     <LinearLayout
@@ -26,8 +26,7 @@
             android:paddingStart="@dimen/value_16dp"
             android:paddingTop="@dimen/value_8dp"
             android:text="@{@string/voucher_count_available_offers(model.availableCount)}"
-            tools:text="80 avantages disponibles"
-            />
+            tools:text="80 avantages disponibles" />
 
         <TextView
             android:id="@+id/voucher_header_filter_button"
@@ -41,8 +40,7 @@
             android:onClick="@{() -> model.openFilters()}"
             android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"
-            android:text="@string/product_list_header_filter"
-            />
+            android:text="@string/product_list_header_filter" />
 
     </LinearLayout>
 </layout>

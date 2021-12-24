@@ -9,11 +9,12 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BAC
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class HomeShopAnimationsItemViewModel(val animation: ShopAnimation,
-                                      private val listener: HomeShopAnimationsListener,
-                                      override val layout: Int = R.layout.home_shop_animations_item_horizontal,
-                                      override val variable: Int = BR.model) : AutobindedViewModel {
-
+class HomeShopAnimationsItemViewModel(
+    val animation: ShopAnimation,
+    private val listener: HomeShopAnimationsListener,
+    override val layout: Int = R.layout.home_shop_animations_item_horizontal,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val backgroundUrl = animation.images.firstOrNull { it.type == BACKGROUND }?.url
     val foregroundUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
@@ -31,5 +32,4 @@ class HomeShopAnimationsItemViewModel(val animation: ShopAnimation,
 interface HomeShopAnimationsListener {
     fun onGotoUrl(url: String)
     fun onGotoShop(shopId: String)
-
 }

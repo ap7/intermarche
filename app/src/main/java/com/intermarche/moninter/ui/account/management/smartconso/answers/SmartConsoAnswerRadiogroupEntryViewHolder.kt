@@ -10,12 +10,17 @@ import com.intermarche.moninter.domain.utils.RadioButtonContainer
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.FontProvider
 
-class SmartConsoAnswerRadiogroupEntryViewHolder(val answers: List<SmartConsoPreferencesQuestionAnswer>,
-                                                val onRadioAnswerSelectedListener: ((Any) -> Unit)? = null,
-                                                val tintColor: Int,
-                                                override val layout: Int = R.layout.smartconso_preferences_answer_radiogroup,
-                                                override val variable: Int = BR.model) : AutobindedViewModel {
+class SmartConsoAnswerRadiogroupEntryViewHolder(
+    val answers: List<SmartConsoPreferencesQuestionAnswer>,
+    val onRadioAnswerSelectedListener: ((Any) -> Unit)? = null,
+    val tintColor: Int,
+    override val layout: Int = R.layout.smartconso_preferences_answer_radiogroup,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
-    fun getListRadioButtonContainers() = answers.map { RadioButtonContainer(it.label, it.answerId, it.getChosenValue()) }
-    fun getFont(context: Context) = FontProvider.getFont(context, FontProvider.FontType.OPENSANS, Typeface.NORMAL)
+    fun getListRadioButtonContainers() =
+        answers.map { RadioButtonContainer(it.label, it.answerId, it.getChosenValue()) }
+
+    fun getFont(context: Context) =
+        FontProvider.getFont(context, FontProvider.FontType.OPENSANS, Typeface.NORMAL)
 }

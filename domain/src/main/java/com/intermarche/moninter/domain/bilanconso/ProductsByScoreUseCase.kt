@@ -8,10 +8,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 
 class ProductsByScoreUseCase(
-        val repository: BilanConsoReportsRepository,
-        val userProfile: UserProfile,
-        val scoreLevelsRepository: ScoreLevelsRepository,
-        val storesManager: UserStoresManager
+    val repository: BilanConsoReportsRepository,
+    val userProfile: UserProfile,
+    val scoreLevelsRepository: ScoreLevelsRepository,
+    val storesManager: UserStoresManager
 ) {
 
     private fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
@@ -20,38 +20,36 @@ class ProductsByScoreUseCase(
         return storesManager.getStoreOrError().flatMap { store ->
             scoreLevelsRepository.getScoreLevels().flatMap { listScore ->
                 repository.getProductsByScoreAndMonths(
-                        getAccountId(),
-                        store.id,
-                        listScore,
-                        scoreKey,
-                        previousMonths)
-
+                    getAccountId(),
+                    store.id,
+                    listScore,
+                    scoreKey,
+                    previousMonths
+                )
             }
-
         }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     fun getProductsForScoreByYear(scoreKey: String, year: Int): Single<List<Product>> {
         return storesManager.getStoreOrError().flatMap { store ->
             scoreLevelsRepository.getScoreLevels().flatMap { listScore ->
                 repository.getProductsByScoreAndYear(
-                        getAccountId(),
-                        store.id,
-                        listScore,
-                        scoreKey,
-                        year)
+                    getAccountId(),
+                    store.id,
+                    listScore,
+                    scoreKey,
+                    year
+                )
             }
-
         }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     fun getWarningMessageDisplayState(): Boolean {
         return repository.getWarningMessageDisplayState()
-
     }
 
     fun setWarningMessageDisplayState(seen: Boolean) {

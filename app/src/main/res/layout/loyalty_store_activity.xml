@@ -1,12 +1,11 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.account.loyalty.LoyaltyStoreActivity">
 
-    <include layout="@layout/toolbar"/>
+    <include layout="@layout/toolbar" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -22,7 +21,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:contentDescription="@null"
-                android:src="@drawable/img_select_shop"/>
+                android:src="@drawable/img_select_shop" />
 
             <TextView
                 android:id="@+id/change_store_msg"
@@ -33,13 +32,13 @@
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:lineSpacingMultiplier="1.31"
-                android:text="@string/loyalty_store_text"
-                />
+                android:text="@string/loyalty_store_text" />
 
-            <View android:layout_width="match_parent"
-                  android:layout_height="1dp"
-                  android:background="@color/grey_border"
-                  android:layout_marginTop="@dimen/form_horizontal_margin"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_border"
+                android:layout_marginTop="@dimen/form_horizontal_margin" />
 
             <TextView
                 android:id="@+id/loyalty_selectedstore_title"
@@ -51,12 +50,12 @@
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_4dp"
-                android:text="@string/loyalty_store_selected_title"
-                />
+                android:text="@string/loyalty_store_selected_title" />
 
-            <View android:layout_width="match_parent"
-                  android:layout_height="1dp"
-                  android:background="@color/grey_border"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_border" />
 
 
             <RelativeLayout
@@ -73,7 +72,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
-                    android:layout_alignParentStart="true"/>
+                    android:layout_alignParentStart="true" />
 
                 <View
                     android:id="@+id/loyalty_store_selectedstore_separator"
@@ -82,8 +81,7 @@
                     android:layout_alignBottom="@id/store_description"
                     android:layout_alignTop="@id/store_description"
                     android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
-                    android:background="@color/grey_border"
-                    />
+                    android:background="@color/grey_border" />
 
                 <TextView
                     android:id="@+id/loyalty_store_selectedstore_change"
@@ -96,13 +94,14 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:drawableTop="@drawable/ic_store_pin"
                     android:text="@string/loyalty_store_selected_change"
-                    android:textColor="?attr/colorAccent"/>
+                    android:textColor="?attr/colorAccent" />
 
             </RelativeLayout>
 
-            <View android:layout_width="match_parent"
-                  android:layout_height="1dp"
-                  android:background="@color/grey_border"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_border" />
 
             <Button
                 android:id="@+id/loyalty_store_next_button"
@@ -112,8 +111,7 @@
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="47dp"
-                android:text="@string/loyalty_store_button"
-                />
+                android:text="@string/loyalty_store_button" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

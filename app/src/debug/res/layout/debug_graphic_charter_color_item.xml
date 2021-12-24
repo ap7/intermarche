@@ -1,28 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.grahiccharter.GraphicCharterColorItem"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.grahiccharter.GraphicCharterColorItem" />
     </data>
-<LinearLayout
-    android:orientation="horizontal"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/value_8dp">
-    <View android:layout_width="@dimen/value_24dp"
-        android:layout_height="@dimen/value_24dp"
-        backgroundColorRes="@{model.color}"
-        />
-    <TextView android:layout_width="wrap_content"
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@{model.hex}"
-        android:gravity="center_vertical"
-        android:paddingLeft="8dp"
-        />
-    <TextView android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@{model.name}"
-        android:gravity="center_vertical"
-        android:paddingLeft="8dp"
-        />
-</LinearLayout>
+        android:layout_marginBottom="@dimen/value_8dp">
+
+        <View
+            android:layout_width="@dimen/value_24dp"
+            android:layout_height="@dimen/value_24dp"
+            backgroundColorRes="@{model.color}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.hex}"
+            android:gravity="center_vertical"
+            android:paddingLeft="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.name}"
+            android:gravity="center_vertical"
+            android:paddingLeft="8dp" />
+    </LinearLayout>
 </layout>

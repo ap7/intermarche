@@ -5,18 +5,21 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background_grey_darker"
         android:clickable="true"
         android:focusable="true"
         android:onClick="@{() -> model.onClickMiniatureCard()}">
 
-        <ImageView android:id="@+id/kiwi_bg"
+        <ImageView
+            android:id="@+id/kiwi_bg"
             android:layout_width="196dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_80dp"
@@ -29,7 +32,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <FrameLayout android:id="@+id/kiwi_white_square"
+        <FrameLayout
+            android:id="@+id/kiwi_white_square"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_margin="@dimen/value_12dp"
@@ -41,7 +45,8 @@
             app:layout_constraintStart_toStartOf="@+id/kiwi_bg"
             app:layout_constraintTop_toTopOf="@+id/kiwi_bg" />
 
-        <LinearLayout android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="0dp"
             android:gravity="center"
             android:orientation="vertical"
@@ -50,7 +55,8 @@
             app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
             app:layout_constraintTop_toTopOf="@+id/kiwi_white_square">
 
-            <com.intermarche.moninter.ui.shared.views.BarcodeView android:id="@+id/kiwi_barcode"
+            <com.intermarche.moninter.ui.shared.views.BarcodeView
+                android:id="@+id/kiwi_barcode"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_40dp"
                 android:contentDescription="@string/loyalty_barcode_content_desc"
@@ -64,7 +70,8 @@
                 app:layout_constraintTop_toTopOf="@+id/kiwi_white_square" />
 
 
-            <TextView android:id="@+id/kiwi_code"
+            <TextView
+                android:id="@+id/kiwi_code"
                 style="@style/AppTheme.TextAppearance.Title.H4.Regular.intermarche"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -77,7 +84,8 @@
                 tools:text="1234567890" />
         </LinearLayout>
 
-        <ImageView android:id="@+id/eye_image"
+        <ImageView
+            android:id="@+id/eye_image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:importantForAccessibility="no"
@@ -87,7 +95,8 @@
             app:layout_constraintStart_toEndOf="@+id/kiwi_white_square"
             app:layout_constraintTop_toBottomOf="@id/kiwi_white_square" />
 
-        <LinearLayout android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/value_16dp"
             android:gravity="center"
@@ -97,13 +106,15 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/eye_image">
 
-            <ImageView android:layout_width="@dimen/value_32dp"
+            <ImageView
+                android:layout_width="@dimen/value_32dp"
                 android:layout_height="@dimen/value_32dp"
                 android:layout_margin="@dimen/value_16dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_rotate_phone" />
 
-            <TextView android:layout_width="match_parent"
+            <TextView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@{model.getRotateCardTextDescription(context)}"
                 tools:text="Astuce : Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image." />

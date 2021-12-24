@@ -22,16 +22,21 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity_delivery_sevices_providers_activtiy) {
+class DeliveryServicesProvidersActivity :
+    CheckoutFlowActivity(R.layout.activity_delivery_sevices_providers_activtiy) {
     override var id: Int? = null
-    override var screenNamesList: List<String>? = listOf(DeliveryServicesProvidersActivity::class.java.simpleName)
+    override var screenNamesList: List<String>? =
+        listOf(DeliveryServicesProvidersActivity::class.java.simpleName)
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<DeliveryServicesProvidersActivity>()
     }
 
-    @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var viewModelFactory: DeliveryServicesProvidersViewModelFactory
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
+
+    @Inject
+    lateinit var viewModelFactory: DeliveryServicesProvidersViewModelFactory
 
     private lateinit var deliveryServicesProvidersViewModel: DeliveryServicesProvidersViewModel
     override fun injectAndInit(savedInstanceState: Bundle?) {
@@ -46,8 +51,10 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
         binding.model = deliveryServicesProvidersViewModel
         binding.lifecycleOwner = this
 
-        deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(this,
-                Observer { goToNextActivity(it) })
+        deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(
+            this,
+            Observer { goToNextActivity(it) }
+        )
     }
 
     override fun onResume() {
@@ -70,16 +77,18 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
     }
 
     private fun goToNextActivity(type: DeliveryServicesProvidersViewModel.NextActivityType) {
-        tagManager.tagEvent(this,
-                appellant = getString(R.string.interaction_choose_partner_click),
-                eventLabel = deliveryServicesProvidersViewModel.chosenPartnerLabel)
+        tagManager.tagEvent(
+            this,
+            appellant = getString(R.string.interaction_choose_partner_click),
+            eventLabel = deliveryServicesProvidersViewModel.chosenPartnerLabel
+        )
 
-        val intent = when(type) {
+        val intent = when (type) {
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
                 if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    if (deliveryServicesProvidersViewModel.chooseDeliveryUseCase.isRecapForOneCart()){
+                    if (deliveryServicesProvidersViewModel.chooseDeliveryUseCase.isRecapForOneCart()) {
                         RecapAddressActivity.createIntent(this)
                     } else {
                         RecapDeliveryDetailsActivity.createIntent(this)

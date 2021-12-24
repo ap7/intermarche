@@ -6,26 +6,30 @@ import org.threeten.bp.ZonedDateTime
 
 sealed class BenefitCode : PaymentBenefit {
     @Parcelize
-    data class DiscountBenefit(override val code: String,
-                               override val startDate: ZonedDateTime?,
-                               override val endDate: ZonedDateTime?,
-                               override val label: String?,
-                               override val minCartAmount: Double,
-                               override val termsOfUse: TermsOfUse,
-                               override val isImmediate: Boolean,
-                               val deferredDiscountEndDate: ZonedDateTime?,
-                               val discountAmount: Double,
-                               val type: Type) : BenefitCode()
+    data class DiscountBenefit(
+        override val code: String,
+        override val startDate: ZonedDateTime?,
+        override val endDate: ZonedDateTime?,
+        override val label: String?,
+        override val minCartAmount: Double,
+        override val termsOfUse: TermsOfUse,
+        override val isImmediate: Boolean,
+        val deferredDiscountEndDate: ZonedDateTime?,
+        val discountAmount: Double,
+        val type: Type
+    ) : BenefitCode()
 
     @Parcelize
-    data class GiftBenefit(override val code: String,
-                           override val startDate: ZonedDateTime?,
-                           override val endDate: ZonedDateTime?,
-                           override val label: String?,
-                           override val minCartAmount: Double,
-                           override val termsOfUse: TermsOfUse,
-                           override val isImmediate: Boolean = false,
-                           val description: String) : BenefitCode()
+    data class GiftBenefit(
+        override val code: String,
+        override val startDate: ZonedDateTime?,
+        override val endDate: ZonedDateTime?,
+        override val label: String?,
+        override val minCartAmount: Double,
+        override val termsOfUse: TermsOfUse,
+        override val isImmediate: Boolean = false,
+        val description: String
+    ) : BenefitCode()
 }
 
 interface PaymentBenefit : Parcelable {
@@ -40,9 +44,10 @@ interface PaymentBenefit : Parcelable {
 
 @Parcelize
 data class TermsOfUse(
-        val minAmount: Double? = null,
-        val products: String? = null,
-        val accessMode: AccessMode) : Parcelable {
+    val minAmount: Double? = null,
+    val products: String? = null,
+    val accessMode: AccessMode
+) : Parcelable {
 
     enum class AccessMode { ALL, SHIPPING, PICKUP, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24 }
 }

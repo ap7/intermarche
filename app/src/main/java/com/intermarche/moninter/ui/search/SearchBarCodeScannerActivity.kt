@@ -3,51 +3,50 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuInflater
 import android.view.MenuItem
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.databinding.library.baseAdapters.BR
-import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.AlternativesProductActivityBinding
 import com.intermarche.moninter.databinding.ScanBarcodeActivityBinding
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
-import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
-import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
-import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
+import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_barcode_activity), OnDialogInteractionListener {
+class SearchBarCodeScannerActivity :
+    BaseBarCodeScannerActivity(R.layout.scan_barcode_activity),
+    OnDialogInteractionListener {
 
-    @Inject lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
+    @Inject
+    lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
     private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }
     val bindings by bind<ScanBarcodeActivityBinding>(R.id.scan_product_layout)
 
@@ -61,9 +60,10 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
         const val RESULT_PRODUCT_NOT_FOUND = 4
         const val STORE_ECOMMERCE_KEY = "store_ecommerce"
         fun createIntent(source: Context): Intent = source.intentFor<SearchBarCodeScannerActivity>()
-        fun createIntent(source: Context, storeEcommerce: Boolean): Intent = source.intentFor<SearchBarCodeScannerActivity>().apply {
-            this.putExtra(STORE_ECOMMERCE_KEY, storeEcommerce)
-        }
+        fun createIntent(source: Context, storeEcommerce: Boolean): Intent =
+            source.intentFor<SearchBarCodeScannerActivity>().apply {
+                this.putExtra(STORE_ECOMMERCE_KEY, storeEcommerce)
+            }
     }
 
     override fun injectViewModel() {
@@ -102,51 +102,57 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
 
     private fun getProductDetailsFromEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.observeBarcode()
-                .retry()
-                .distinctUntilChanged()
-                .map {
-                    if (it.displayValue == null)
-                        return@map ""
-                    else
-                        it.displayValue
+            .retry()
+            .distinctUntilChanged()
+            .map {
+                if (it.displayValue == null)
+                    return@map ""
+                else
+                    it.displayValue
+            }
+            .distinctUntilChanged()
+            .filter {
+                it.isNotEmpty()
+            }
+            .filter {
+                // We disable the scan while the bottomsheet is fully expanded
+                allowScanning
+            }
+            .debounce(500, TimeUnit.MILLISECONDS)
+            .flatMapSingle { barCode ->
+                runOnUiThread {
+                    notifyDetection()
                 }
-                .distinctUntilChanged()
-                .filter {
-                    it.isNotEmpty()
-                }
-                .filter {
-                    // We disable the scan while the bottomsheet is fully expanded
-                    allowScanning
-                }
-                .debounce(500, TimeUnit.MILLISECONDS)
-                .flatMapSingle { barCode ->
-                    runOnUiThread {
-                        notifyDetection()
+                tagManager.tagEvent(
+                    this,
+                    eventLabel = barCode,
+                    appellant = getString(R.string.interaction_search_scan_product)
+                )
+                lastEanScanned = barCode
+                barCodeviewModel.getProductByEan(barCode)
+                    .map {
+                        Triple<String, Optional<ProductDetails?>, Throwable?>(barCode, it, null)
                     }
-                    tagManager.tagEvent(this, eventLabel = barCode, appellant = getString(R.string.interaction_search_scan_product))
-                    lastEanScanned = barCode
-                    barCodeviewModel.getProductByEan(barCode)
-                            .map {
-                                Triple<String, Optional<ProductDetails?>, Throwable?>(barCode, it, null)
-                            }
-                            .onErrorResumeNext {
-                                Single.just(Triple(barCode, Optional(null), it))
-                            }
-                }
-                .observeOn(AndroidSchedulers.mainThread())
+                    .onErrorResumeNext {
+                        Single.just(Triple(barCode, Optional(null), it))
+                    }
+            }
+            .observeOn(AndroidSchedulers.mainThread())
     }
 
     private fun getProductDetailsFromLastEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.getProductByEan(lastEanScanned)
-                .map {
-                    Triple<String, Optional<ProductDetails?>, Throwable?>(lastEanScanned, it, null)
-                }
-                .onErrorResumeNext {
-                    Single.just(Triple(lastEanScanned, Optional(null), it))
-                }.toObservable()
+            .map {
+                Triple<String, Optional<ProductDetails?>, Throwable?>(lastEanScanned, it, null)
+            }
+            .onErrorResumeNext {
+                Single.just(Triple(lastEanScanned, Optional(null), it))
+            }.toObservable()
     }
 
-    private fun processProductDetailFromResponse(observable: Observable<Triple<String, Optional<ProductDetails?>, Throwable?>>): Disposable {
+    private fun processProductDetailFromResponse(
+        observable: Observable<Triple<String, Optional<ProductDetails?>, Throwable?>>
+    ): Disposable {
         return observable.subscribe({
             val productDetails = it.second.value
             if (productDetails != null) {
@@ -174,7 +180,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
                     }
                 }
             }
-
         }, {
             displayFragmentError()
         })
@@ -202,7 +207,8 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
         supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG)?.let { fragment ->
             if (fragment is BottomSheetDialogFragment) {
                 fragment.dismissAllowingStateLoss()
-                supportFragmentManager.beginTransaction().remove(fragment).commitNowAllowingStateLoss()
+                supportFragmentManager.beginTransaction().remove(fragment)
+                    .commitNowAllowingStateLoss()
             }
         }
     }
@@ -231,10 +237,14 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
             setResult(RESULT_PRODUCT_NOT_FOUND, dataIntent)
             finish()
         }
-
     }
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         barCodeviewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
 
@@ -243,7 +253,8 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
             initToolbar()
             displayUpAsBack(true)
         }
-        allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
+        allowScanning =
+            (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
         lastBottomshetState = state
     }
 
@@ -253,14 +264,15 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(R.layout.scan_ba
                 goTo(HomeActivity.createIntent(this))
                 finish()
             } else {
-                    onBackPressed()
+                onBackPressed()
             }
         }
         return true
     }
 
     override fun onBackPressed() {
-        val bottomSheet = supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) as ProductQuickViewFragment?
+        val bottomSheet =
+            supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) as ProductQuickViewFragment?
         if (bottomSheet != null) {
             when (lastBottomshetState) {
                 BottomSheetBehavior.STATE_EXPANDED -> bottomSheet.collapseBottomSheet()

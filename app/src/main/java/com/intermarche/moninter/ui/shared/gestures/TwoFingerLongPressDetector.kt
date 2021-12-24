@@ -6,8 +6,10 @@ import android.view.MotionEvent
 import android.view.ViewConfiguration
 import kotlin.math.abs
 
-class TwoFingerLongPressDetector(context: Context,
-                                 action: () -> Unit) {
+class TwoFingerLongPressDetector(
+    context: Context,
+    action: () -> Unit
+) {
 
     private val touchSlop: Int = ViewConfiguration.get(context).scaledTouchSlop
     private val longPressTimeout: Long = ViewConfiguration.getLongPressTimeout().toLong()
@@ -59,7 +61,8 @@ class TwoFingerLongPressDetector(context: Context,
         }
     }
 
-    private fun isTwoFingerAction() = primaryFinger?.let { secondaryFinger?.isSimultaneousWith(it) == true } ?: false
+    private fun isTwoFingerAction() =
+        primaryFinger?.let { secondaryFinger?.isSimultaneousWith(it) == true } ?: false
 
     private fun checkMove(event: MotionEvent): Boolean {
         return primaryFinger?.hasMoved(event) == true || secondaryFinger?.hasMoved(event) == true
@@ -72,13 +75,16 @@ class TwoFingerLongPressDetector(context: Context,
     }
 
     // Finger Touch = Down event
-    private class Touch(downEvent: MotionEvent,
-                        private val touchSlop: Int) {
+    private class Touch(
+        downEvent: MotionEvent,
+        private val touchSlop: Int
+    ) {
 
         private val downTimestamp = downEvent.eventTime
         private val tempCoordinates = MotionEvent.PointerCoords()
         private val pointerId: Int = downEvent.getPointerId(downEvent.actionIndex)
-        private val downCoordinates = downEvent.coordinates(pointerId, MotionEvent.PointerCoords())!!
+        private val downCoordinates =
+            downEvent.coordinates(pointerId, MotionEvent.PointerCoords())!!
 
         fun hasMoved(event: MotionEvent) = event.coordinates(pointerId, tempCoordinates).run {
             abs(downCoordinates.x - x) > touchSlop || abs(downCoordinates.y - y) > touchSlop
@@ -88,12 +94,16 @@ class TwoFingerLongPressDetector(context: Context,
     }
 }
 
-private fun MotionEvent.findPointer(pointerId: Int) = with(findPointerIndex(pointerId)) { if (this > -1) this else null }
-private fun MotionEvent.coordinates(pointerId: Int, coordinates: MotionEvent.PointerCoords) = coordinates.also { coords ->
-    findPointer(pointerId)?.let { pointerIndex -> getPointerCoords(pointerIndex, coords) }
-}
+private fun MotionEvent.findPointer(pointerId: Int) =
+    with(findPointerIndex(pointerId)) { if (this > -1) this else null }
 
-private fun Long.isSimultaneousWith(timestamp: Long) = abs(this - timestamp) < SIMULTANEOUS_ACTION_DELAY_IN_MILLIS
+private fun MotionEvent.coordinates(pointerId: Int, coordinates: MotionEvent.PointerCoords) =
+    coordinates.also { coords ->
+        findPointer(pointerId)?.let { pointerIndex -> getPointerCoords(pointerIndex, coords) }
+    }
+
+private fun Long.isSimultaneousWith(timestamp: Long) =
+    abs(this - timestamp) < SIMULTANEOUS_ACTION_DELAY_IN_MILLIS
 
 private const val SIMULTANEOUS_ACTION_DELAY_IN_MILLIS = 50
 

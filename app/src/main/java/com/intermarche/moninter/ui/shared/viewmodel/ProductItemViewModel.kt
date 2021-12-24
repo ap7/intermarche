@@ -30,66 +30,82 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
-import timber.log.Timber
 import com.intermarche.moninter.utils.formatCDNImageUrl
 
 open class ProductItemViewModel(
-        val cellModel: CellProductModel,
-        val resources: AndroidResources,
-        val listener: FavouriteProductsViewModel.BaseProductsListListener?,
-        val expandedViews: MutableSet<String> = mutableSetOf(),
-        val isEditable: Boolean = false,
-        val readOnly: Boolean = false,
-        private val isUserConnected: Boolean = false,
-        val checkedStateListener: FavouriteProductsViewModel.FavoriteCheckListener? = null,
-        val isMatchParent: Boolean = false,
-        override val layout: Int = R.layout.product_list_item,
-        override val variable: Int = BR.model,
-        val stoFormat: StoFormat? = null,
-        val mentionProspectusVisibility: Boolean = false,
-        val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
-        val priceVisibility: ObservableBoolean = ObservableBoolean(false),
-        val showSimilarProducts: Boolean = true,
-        val isProductReplace: Boolean = false,
+    val cellModel: CellProductModel,
+    val resources: AndroidResources,
+    val listener: FavouriteProductsViewModel.BaseProductsListListener?,
+    val expandedViews: MutableSet<String> = mutableSetOf(),
+    val isEditable: Boolean = false,
+    val readOnly: Boolean = false,
+    private val isUserConnected: Boolean = false,
+    val checkedStateListener: FavouriteProductsViewModel.FavoriteCheckListener? = null,
+    val isMatchParent: Boolean = false,
+    override val layout: Int = R.layout.product_list_item,
+    override val variable: Int = BR.model,
+    val stoFormat: StoFormat? = null,
+    val mentionProspectusVisibility: Boolean = false,
+    val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
+    val priceVisibility: ObservableBoolean = ObservableBoolean(false),
+    val showSimilarProducts: Boolean = true,
+    val isProductReplace: Boolean = false,
 ) : AutobindedViewModel, BaseObservable() {
 
-    //================================================
+    // ================================================
     // Exposed data
-    //================================================
+    // ================================================
 
     var isAvailable = cellModel.product.productInfoUnavailableType == null
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
-    val regularPictoQuality: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)
-    val regularPictoQualityLocalProducer: ObservableField<String?> = ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)
-    val numberOfRegularPictoGrams: ObservableInt = ObservableInt(cellModel.product.pictograms.filter { it.idCategory in listOf(Product.Pictogram.CategoryType.QUALITY.id, Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id) }.size)
+    val regularPictoQuality: ObservableField<String?> =
+        ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)
+    val regularPictoQualityLocalProducer: ObservableField<String?> =
+        ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)
+    val numberOfRegularPictoGrams: ObservableInt =
+        ObservableInt(
+            cellModel.product.pictograms.filter {
+                it.idCategory in listOf(
+                    Product.Pictogram.CategoryType.QUALITY.id,
+                    Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+                )
+            }.size
+        )
     val francoScoreImageUrl = cellModel.product.francoScore?.let {
         formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$it")
     }
-    val francoScoreVisibility: ObservableBoolean = ObservableBoolean(cellModel.product.francoScore != null)
+    val francoScoreVisibility: ObservableBoolean =
+        ObservableBoolean(cellModel.product.francoScore != null)
     val description: CharSequence = cellModel.description
     val brand: String = cellModel.product.brand ?: ""
     val label: String = cellModel.product.label ?: ""
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin
     val pricePerUnit: CharSequence? = cellModel.pricePerUnit
-    val priceColor = if (cellModel.benefit == null) R.color.black else R.color.intermarche_basket_red
+    val priceColor =
+        if (cellModel.benefit == null) R.color.black else R.color.intermarche_basket_red
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
-    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit))
+    var isBenefitDescriptionVisible = ObservableBoolean(
+        !cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit)
+    )
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
-    val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
-    val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
-    val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
-    val deliveryVisibility = cellModel.marketPlaceDelivery != null
-            && (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
+    val urlPicto1 =
+        if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
+    val urlPicto2 =
+        if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
+    val urlPicto3 =
+        if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val deliveryVisibility = cellModel.marketPlaceDelivery != null &&
+        (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
     val mkpDelivery = cellModel.marketPlaceDelivery
-    val mkpSellerVisibility = cellModel.marketPlaceSeller != null
-            && (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
+    val mkpSellerVisibility = cellModel.marketPlaceSeller != null &&
+        (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
     val mkpSeller = cellModel.marketPlaceSeller
 
     val origin = cellModel.productOrigin
@@ -98,24 +114,28 @@ open class ProductItemViewModel(
     val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
     val productScoreInnit = cellModel.product.getScoreInnit()
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
-    val isSimilarProductsAvailable = !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() && showSimilarProducts && !mentionProspectusVisibility
+    val isSimilarProductsAvailable =
+        !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() && showSimilarProducts && !mentionProspectusVisibility
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
     val readOnlyQuantityVisible = readOnly
 
-    val addToCartIconRes = if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
+    val addToCartIconRes =
+        if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = R.color.black
-    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
+    var isAddToShoppingListVisible =
+        ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
 
     init {
         countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
-            it.getCountDownTimerFlashSale(flashSaleViewModel, onFinished = {
-                countDownTimerFlashSale?.cancel()
-                flashSaleViewModel.isFlashSale.set(false)
-            },
-                                          product = cellModel.product,
-                                          resources = resources)
+            it.getCountDownTimerFlashSale(
+                flashSaleViewModel, onFinished = {
+                    countDownTimerFlashSale?.cancel()
+                    flashSaleViewModel.isFlashSale.set(false)
+                },
+                product = cellModel.product,
+                resources = resources
+            )
         }
-
     }
 
     fun getProductCategory(context: Context): String {
@@ -123,7 +143,6 @@ open class ProductItemViewModel(
     }
 
     var isAddToListVisible = listener != null
-
 
     var isEnabled = ObservableBoolean(false)
 
@@ -135,7 +154,6 @@ open class ProductItemViewModel(
         }
     }
 
-
     fun updateShoppingListAvailability(ecommerce: Boolean) {
         isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
     }
@@ -146,7 +164,6 @@ open class ProductItemViewModel(
     }
 
     fun isAvoidableScore() = productScoreInnit?.isAvoidableScore() ?: false
-
 
     @get:Bindable
     val isExpanded: Boolean
@@ -181,7 +198,6 @@ open class ProductItemViewModel(
     fun onProductClicked(view: View) {
         listener?.onShowDetails(this, view as ViewGroup, stoFormat)
     }
-
 
     override fun onCleared() {
         super.onCleared()

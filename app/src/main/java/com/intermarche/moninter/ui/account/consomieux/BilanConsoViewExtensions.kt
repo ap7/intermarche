@@ -8,8 +8,16 @@ import androidx.databinding.InverseBindingListener
 import com.intermarche.moninter.ui.utils.databinding.setCurrentSelection
 import com.intermarche.moninter.ui.utils.databinding.setSpinnerListener
 
-@BindingAdapter(value = ["reportDate", "selectedReportDate", "selectedReportDateAttrChanged"], requireAll = false)
-fun setReportsDate(spinner: Spinner, reportDate: ArrayList<String>?, selectedDate: BilanConsoDateSelected, listener: InverseBindingListener) {
+@BindingAdapter(
+    value = ["reportDate", "selectedReportDate", "selectedReportDateAttrChanged"],
+    requireAll = false
+)
+fun setReportsDate(
+    spinner: Spinner,
+    reportDate: ArrayList<String>?,
+    selectedDate: BilanConsoDateSelected,
+    listener: InverseBindingListener
+) {
     if (reportDate == null) return
     val adapter = ArrayAdapter<String>(spinner.context, layout.simple_spinner_item, reportDate)
     spinner.adapter = adapter

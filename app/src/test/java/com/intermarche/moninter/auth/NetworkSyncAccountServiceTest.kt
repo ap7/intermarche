@@ -27,12 +27,10 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito
-import org.mockito.Mockito.anyString
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
@@ -47,14 +45,29 @@ import org.robolectric.annotation.LooperMode.Mode.PAUSED
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class NetworkSyncAccountServiceTest {
 
-    @Mock lateinit var accountService: AccountService
-    @Mock lateinit var storeApi: StoreApi
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var authStateManager: AuthStateManager
-    @Mock lateinit var currentState: AuthState
-    @Mock lateinit var cartSyncer: ShoppingCartSyncer
-    @Mock lateinit var userSession: UserSession
-    @Mock lateinit var batchTagSender: BatchTagSender
+    @Mock
+    lateinit var accountService: AccountService
+
+    @Mock
+    lateinit var storeApi: StoreApi
+
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Mock
+    lateinit var authStateManager: AuthStateManager
+
+    @Mock
+    lateinit var currentState: AuthState
+
+    @Mock
+    lateinit var cartSyncer: ShoppingCartSyncer
+
+    @Mock
+    lateinit var userSession: UserSession
+
+    @Mock
+    lateinit var batchTagSender: BatchTagSender
 
     private val gson = Gson()
 
@@ -62,21 +75,23 @@ class NetworkSyncAccountServiceTest {
 
     private val authProfile = AuthProfile(ACCESS_TOKEN, EXPECTED_TOKEN_ID)
 
-    private val account = Account(isPro = false,
-                                  email = "fake@account.com",
-                                  password = null,
-                                  gender = null,
-                                  firstName = "foo",
-                                  lastName = "bar",
-                                  birthDate = null,
-                                  phone = null,
-                                  cellPhone = null,
-                                  address = null,
-                                  optins = null,
-                                  corporation = null,
-                                  storeId = "01171",
-                                  isLoyaltyPending = false,
-                                  loyaltyCard = null)
+    private val account = Account(
+        isPro = false,
+        email = "fake@account.com",
+        password = null,
+        gender = null,
+        firstName = "foo",
+        lastName = "bar",
+        birthDate = null,
+        phone = null,
+        cellPhone = null,
+        address = null,
+        optins = null,
+        corporation = null,
+        storeId = "01171",
+        isLoyaltyPending = false,
+        loyaltyCard = null
+    )
 
     @Before
     fun before() {
@@ -88,84 +103,110 @@ class NetworkSyncAccountServiceTest {
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(authStateManager.observeState()).willReturn(Observable.empty<AuthState>())
 
-        itmConnectService = NetworkSyncAccountService(accountService = accountService,
-                                                      onlinePreferences = onlinePreferences,
-                                                      gson = gson,
-                                                      authStateManager = authStateManager,
-                                                      cartSyncer = cartSyncer,
-                                                      userCacheService = mock(),
-                                                      userSession = userSession,
-                                                      batchTagSender = batchTagSender)
-
+        itmConnectService = NetworkSyncAccountService(
+            accountService = accountService,
+            onlinePreferences = onlinePreferences,
+            gson = gson,
+            authStateManager = authStateManager,
+            cartSyncer = cartSyncer,
+            userCacheService = mock(),
+            userSession = userSession,
+            batchTagSender = batchTagSender
+        )
     }
 
     @Test
     fun should_sign_in_complete() {
-        //given
+        // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
-        //then
+        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    account
+                )
+            }
+        )
+        given(storeApi.storeDetails(any())).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    any()
+                )
+            }
+        )
+        // then
         itmConnectService.syncUserInfo().test()
-                .assertComplete()
+            .assertComplete()
 
         verify(cartSyncer).notifyChange()
     }
 
     @Test
     fun should_get_account_when_load_user_info() {
-        //given
+        // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
-        //when
+        given(accountService.fetchAccount(any())).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    any()
+                )
+            }
+        )
+        // when
         itmConnectService.syncUserInfo().test()
-        //then
+        // then
         Mockito.verify(accountService, once()).fetchAccount(any())
     }
 
-
     @Test
     fun should_save_account_when_get_account_success() {
-        //given
+        // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
-        //when
+        given(accountService.fetchAccount(any())).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    any()
+                )
+            }
+        )
+        // when
         itmConnectService.syncUserInfo().test()
-        //then
+        // then
         Mockito.verify(onlinePreferences, once()).saveAccount(any())
     }
 
     @Test
     fun should_save_auth_profile_when_get_account_success() {
-        //given
+        // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(accountService.fetchAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
-        //when
+        given(accountService.fetchAccount(any())).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    any()
+                )
+            }
+        )
+        // when
         itmConnectService.syncUserInfo().test()
-        //then
+        // then
         Mockito.verify(onlinePreferences, once()).saveAuthProfile(any())
-
     }
-
 
     @Test
     fun should_sign_in_fail() {
-        //given
+        // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo().test()
-                .assertNotComplete()
-                .assertError(throwable)
-
+            .assertNotComplete()
+            .assertError(throwable)
     }
-
 
     @Test
     fun should_call_signOut_when_sign_in_fail() {
@@ -175,8 +216,8 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo(true).test()
-                .assertNotComplete()
-                .assertError(throwable)
+            .assertNotComplete()
+            .assertError(throwable)
 
         Mockito.verify(userSession, once()).signOut()
     }
@@ -189,9 +230,9 @@ class NetworkSyncAccountServiceTest {
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.syncUserInfo(squashDataOnFailure = false)
-                .test()
-                .assertNotComplete()
-                .assertError(throwable)
+            .test()
+            .assertNotComplete()
+            .assertError(throwable)
 
         Mockito.verify(onlinePreferences, never()).removeAccount()
     }
@@ -215,7 +256,6 @@ class NetworkSyncAccountServiceTest {
         // Then
         verifyZeroInteractions(accountService)
         verifyZeroInteractions(storeApi)
-
     }
 
     @Test
@@ -261,23 +301,23 @@ class NetworkSyncAccountServiceTest {
         // Then
         verifyZeroInteractions(accountService)
         verifyZeroInteractions(storeApi)
-
     }
 
     @Test
     fun should_continue_observing_token_changes_when_error_happen() {
-        /// Given
+        // / Given
         val state = BehaviorSubject.create<AuthState>()
         given(authStateManager.observeState()).willReturn(state)
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile.copy(accountId = "fake id so local account is never the one inside the token"))
         given(accountService.fetchAccount(any())).willReturn(
-                Single.just(account),
-                Single.just(account),
-                Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
-                Single.just(account),
-                Single.just(account))
+            Single.just(account),
+            Single.just(account),
+            Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
+            Single.just(account),
+            Single.just(account)
+        )
 
         itmConnectService.reloadUponTokenChanges().test()
 
@@ -341,7 +381,8 @@ class NetworkSyncAccountServiceTest {
   "email": "sylvain@yopmail.com",
   "civilite": "1"
 }*/
-private const val ACCESS_TOKEN = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJSUFQ2ZF82QmJ6eWJ6Yks0OEZBWHZueDFYYk8z" +
+private const val ACCESS_TOKEN =
+    "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJSUFQ2ZF82QmJ6eWJ6Yks0OEZBWHZueDFYYk8z" +
         "bVlMaTZNS3dNMVNhMko0In0." +
         "eyJqdGkiOiI3NzY2NDdlYi1hZTBjLTQ5NDUtYmE5ZC1jYWNmMWQ1OGJiOGEiLCJleHAiOjE1MTY3MjAyNTQsIm5iZiI6MCwiaWF0IjoxNTE2NzE" +
         "5OTU0LCJpc3MiOiJodHRwczovL3VhdC1pdG1jb25uZWN0Lm1vdXNxdWV0YWlyZXMuY29tL2F1dGgvcmVhbG1zL3JlZC1tb2JpbGUiLCJhdWQiOiJ" +
@@ -363,4 +404,5 @@ private const val EXPECTED_TOKEN_ID = "0fff7a7c-2200-4b34-8435-60ea9807ed2f"
 /**
  * Same token as [ACCESS_TOKEN] with storeId = "12345"
  */
-private val ALTERNATE_TOKEN = "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6IlJQVDZkXzZCYnp5YnpiSzQ4RkFYdm54MVhiTzNtWUxpNk1Ld00xU2EySjQifQ.eyJqdGkiOiI3NzY2NDdlYi1hZTBjLTQ5NDUtYmE5ZC1jYWNmMWQ1OGJiOGEiLCJleHAiOjE1MTY3MjAyNTQsIm5iZiI6MCwiaWF0IjoxNTE2NzE5OTU0LCJpc3MiOiJodHRwczovL3VhdC1pdG1jb25uZWN0Lm1vdXNxdWV0YWlyZXMuY29tL2F1dGgvcmVhbG1zL3JlZC1tb2JpbGUiLCJhdWQiOiJyZWQtbW9iaWxlIiwic3ViIjoiZjo2NjQ2OWI1Mi04YzM0LTRmOGYtOGYyZi02ODhjMWRhNTI0NjU6c3lsdmFpbkB5b3BtYWlsLmNvbSIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlZC1tb2JpbGUiLCJhdXRoX3RpbWUiOjE1MTY3MTk5NDgsInNlc3Npb25fc3RhdGUiOiIyZDc1Y2Q1OS0wMzhiLTRjMTQtOTA4OS01N2NmM2ZhYjk1ODMiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJyY1Rva2VuIjoiNGEyMDY1YmMtOGMxMS00Zjc0LWI0ZjQtZGJiYTAwYmU0OTYwIiwicmVxdWFsaWYiOiJmYWxzZSIsInBkdiI6IjEyMzQ1IiwiZWNvbVRva2VuIjoiNWJjNDI2MzEtYjViMS00NjAzLWI3ODQtMGEwZjRmN2ZmY2ZhIiwibmFtZSI6IlN5bHZhaW4gUkVEIiwicmNJZCI6IjBmZmY3YTdjLTIyMDAtNGIzNC04NDM1LTYwZWE5ODA3ZWQyZiIsInByZWZlcnJlZF91c2VybmFtZSI6InN5bHZhaW5AeW9wbWFpbC5jb20iLCJnaXZlbl9uYW1lIjoiU3lsdmFpbiIsImZhbWlseV9uYW1lIjoiUkVEIiwiaXNQcm8iOnRydWUsImVtYWlsIjoic3lsdmFpbkB5b3BtYWlsLmNvbSIsImNpdmlsaXRlIjoiMSJ9.UVMrZP28gjO9PDBauNSYIouSr8L0gGA8tEVVXp-gpZmv8W1OqP6VqvzqMFRfC_UcegFFt_ndtNn-sQNpfQzqng"
+private val ALTERNATE_TOKEN =
+    "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6IlJQVDZkXzZCYnp5YnpiSzQ4RkFYdm54MVhiTzNtWUxpNk1Ld00xU2EySjQifQ.eyJqdGkiOiI3NzY2NDdlYi1hZTBjLTQ5NDUtYmE5ZC1jYWNmMWQ1OGJiOGEiLCJleHAiOjE1MTY3MjAyNTQsIm5iZiI6MCwiaWF0IjoxNTE2NzE5OTU0LCJpc3MiOiJodHRwczovL3VhdC1pdG1jb25uZWN0Lm1vdXNxdWV0YWlyZXMuY29tL2F1dGgvcmVhbG1zL3JlZC1tb2JpbGUiLCJhdWQiOiJyZWQtbW9iaWxlIiwic3ViIjoiZjo2NjQ2OWI1Mi04YzM0LTRmOGYtOGYyZi02ODhjMWRhNTI0NjU6c3lsdmFpbkB5b3BtYWlsLmNvbSIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlZC1tb2JpbGUiLCJhdXRoX3RpbWUiOjE1MTY3MTk5NDgsInNlc3Npb25fc3RhdGUiOiIyZDc1Y2Q1OS0wMzhiLTRjMTQtOTA4OS01N2NmM2ZhYjk1ODMiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJyY1Rva2VuIjoiNGEyMDY1YmMtOGMxMS00Zjc0LWI0ZjQtZGJiYTAwYmU0OTYwIiwicmVxdWFsaWYiOiJmYWxzZSIsInBkdiI6IjEyMzQ1IiwiZWNvbVRva2VuIjoiNWJjNDI2MzEtYjViMS00NjAzLWI3ODQtMGEwZjRmN2ZmY2ZhIiwibmFtZSI6IlN5bHZhaW4gUkVEIiwicmNJZCI6IjBmZmY3YTdjLTIyMDAtNGIzNC04NDM1LTYwZWE5ODA3ZWQyZiIsInByZWZlcnJlZF91c2VybmFtZSI6InN5bHZhaW5AeW9wbWFpbC5jb20iLCJnaXZlbl9uYW1lIjoiU3lsdmFpbiIsImZhbWlseV9uYW1lIjoiUkVEIiwiaXNQcm8iOnRydWUsImVtYWlsIjoic3lsdmFpbkB5b3BtYWlsLmNvbSIsImNpdmlsaXRlIjoiMSJ9.UVMrZP28gjO9PDBauNSYIouSr8L0gGA8tEVVXp-gpZmv8W1OqP6VqvzqMFRfC_UcegFFt_ndtNn-sQNpfQzqng"

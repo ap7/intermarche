@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/tools">
 
@@ -8,7 +7,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.AccountOrdersViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.AccountOrdersViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -21,7 +20,7 @@
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <include layout="@layout/toolbar"/>
+            <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -38,7 +37,7 @@
                 itemDecoration="@{model.itemDecoration}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+                app:layout_behavior="@string/appbar_scrolling_view_behavior" />
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 
@@ -48,7 +47,7 @@
             android:layout_height="match_parent"
             android:layout_gravity="top"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            bind:model="@{model.emptyStateViewModel}"/>
+            bind:model="@{model.emptyStateViewModel}" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

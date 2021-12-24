@@ -38,17 +38,21 @@ class SignUpViewModelTest {
 
     @Before
     fun before() {
-        viewModel = SignUpViewModel(mockedAccountService,
-                storesManager,
-                FullFormModel(null, listOf(), listOf()),
-                true)
+        viewModel = SignUpViewModel(
+            mockedAccountService,
+            storesManager,
+            FullFormModel(null, listOf(), listOf()),
+            true
+        )
     }
 
     val tokenRecapatcha = "test captacha"
 
     @Test
     fun should_complete_when_no_errors() {
-        given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(Completable.complete())
+        given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(
+            Completable.complete()
+        )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials(tokenRecapatcha).subscribe(observer)
         observer.assertComplete()
@@ -57,7 +61,7 @@ class SignUpViewModelTest {
     @Test
     fun should_fail_if_email_already_exists() {
         given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(
-                Completable.error(FieldValidationException(code = "EMAIL_ALREADY_USED"))
+            Completable.error(FieldValidationException(code = "EMAIL_ALREADY_USED"))
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials(tokenRecapatcha).subscribe(observer)
@@ -67,17 +71,18 @@ class SignUpViewModelTest {
     @Test
     fun should_fail_if_account_is_inactive() {
         given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(
-                Completable.error(FieldValidationException(code = "erreur.compte.inactif"))
+            Completable.error(FieldValidationException(code = "erreur.compte.inactif"))
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials(tokenRecapatcha).subscribe(observer)
         observer.assertError(InactiveAccountException::class.java)
     }
 
-
     @Test
     fun should_handle_unexpected_error() {
-        given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(Completable.error(Exception()))
+        given(mockedAccountService.validateFields(any(), eq(tokenRecapatcha))).willReturn(
+            Completable.error(Exception())
+        )
 
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials(tokenRecapatcha).subscribe(observer)
@@ -88,15 +93,21 @@ class SignUpViewModelTest {
     @Test
     fun should_observe_nothing_when_no_store_selected() {
         // Given
-        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
+        given(storesManager.getStoreOrError()).willReturn(
+            Single.error(
+                StoreStatusException(
+                    UserShouldChoose
+                )
+            )
+        )
 
         // When
         val storeObserver = viewModel.observePreferredStore().test()
 
         // Then
         storeObserver.assertNoValues()
-                .assertNoErrors()
-                .assertComplete()
+            .assertNoErrors()
+            .assertComplete()
     }
 
     @Test
@@ -109,9 +120,8 @@ class SignUpViewModelTest {
 
         // Then
         storeObserver.assertValueCount(1)
-                .assertValueAt(0) { it == store }
-                .assertNoErrors()
-                .assertComplete()
-
+            .assertValueAt(0) { it == store }
+            .assertNoErrors()
+            .assertComplete()
     }
 }

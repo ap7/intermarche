@@ -3,7 +3,6 @@ package com.intermarche.moninter.uitests.utils
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-
 /**
  * The TestFullName Rule makes the current test name available inside test methods, with it's test
  * class name.

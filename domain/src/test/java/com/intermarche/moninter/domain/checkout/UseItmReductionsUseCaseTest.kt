@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert.assertEquals
@@ -30,12 +29,23 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class UseItmReductionsUseCaseTest {
-    @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
-    @Mock lateinit var couponRepository: CouponRepository
-    @Mock lateinit var discountCodeRepository: DiscountCodeRepository
-    @Mock lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var shoppingCart: ShoppingCart
+    @Mock
+    lateinit var checkoutInfosRepository: CheckoutInfosRepository
+
+    @Mock
+    lateinit var couponRepository: CouponRepository
+
+    @Mock
+    lateinit var discountCodeRepository: DiscountCodeRepository
+
+    @Mock
+    lateinit var loyaltyRepository: LoyaltyRepository
+
+    @Mock
+    lateinit var userProfile: UserProfile
+
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
 
     val checkoutDataBehavior = BehaviorSubject.create<CheckoutData>()
 
@@ -52,7 +62,14 @@ class UseItmReductionsUseCaseTest {
 
         given(shoppingCart.totalPriceItm).willReturn(itmCartPrice)
 
-        useCase = UseItmReductionsUseCase(checkoutInfosRepository, couponRepository, discountCodeRepository, loyaltyRepository, userProfile, shoppingCart)
+        useCase = UseItmReductionsUseCase(
+            checkoutInfosRepository,
+            couponRepository,
+            discountCodeRepository,
+            loyaltyRepository,
+            userProfile,
+            shoppingCart
+        )
     }
 
     @Test
@@ -73,9 +90,7 @@ class UseItmReductionsUseCaseTest {
         observable.assertValueAt(0) { it == 19.0 }
 //        observable.assertValueAt(1) { it == 17.0 }
 //        observable.assertValueAt(2) { it == 19.0 }
-
     }
-
 
     @Test
     fun should_set_discount_update_data() {
@@ -177,7 +192,7 @@ class UseItmReductionsUseCaseTest {
         useCase.setDiscount(discount)
 
         // Then cf expected exception
-      }
+    }
 
     @Test
     fun should_set_vouchers_update_data() {
@@ -193,7 +208,6 @@ class UseItmReductionsUseCaseTest {
         verify(checkoutInfosRepository).updateData(capture(arg))
         assertEquals(8.0, arg.value.usableVouchersAmount, 0.001)
         assertEquals(true, arg.value.useVouchers)
-
     }
 
     @Test(expected = UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class)
@@ -203,19 +217,24 @@ class UseItmReductionsUseCaseTest {
 
         // When
         useCase.setUseVouchers(vouchersValue, true)
-
     }
 
     private fun givenForVoucher(
-            accountId: String,
-            accessMode: Store.AccessMode,
-            storeId: String,
-            couponsResponse: List<StoreCoupons>) {
+        accountId: String,
+        accessMode: Store.AccessMode,
+        storeId: String,
+        couponsResponse: List<StoreCoupons>
+    ) {
 
-        given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData.copy(chosenAccessMode = accessMode))
+        given(checkoutInfosRepository.checkoutData).willReturn(
+            Data.checkoutData.copy(
+                chosenAccessMode = accessMode
+            )
+        )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", accountId))
         given(userProfile.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+            com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId)
+        )
         given(couponRepository.getCoupons(accountId)).willReturn(Single.just(couponsResponse))
     }
 
@@ -223,20 +242,18 @@ class UseItmReductionsUseCaseTest {
     fun should_get_0_when_coupons_is_empty() {
         // Given
         givenForVoucher(
-                accountId = "accountId",
-                accessMode = Store.AccessMode.DRIVE,
-                storeId = "MyStoreId",
-                couponsResponse = emptyList())
+            accountId = "accountId",
+            accessMode = Store.AccessMode.DRIVE,
+            storeId = "MyStoreId",
+            couponsResponse = emptyList()
+        )
 
         // When
         val availableAmount = useCase.getVouchersAvailableAmount().test()
 
         // Then
         availableAmount.assertValue(0.0)
-
     }
-
-
 
     @Test
     fun should_get_amount_when_my_current_store_has_available_coupon() {
@@ -245,9 +262,13 @@ class UseItmReductionsUseCaseTest {
             accountId = "accountId",
             accessMode = Store.AccessMode.DRIVE,
             storeId = "MyStoreId",
-            couponsResponse = listOf(Data.storeCoupon.copy(
-                        storeId = "MyStoreId",
-                        coupons = listOf(Data.coupon.copy(amount = 12.0)))))
+            couponsResponse = listOf(
+                Data.storeCoupon.copy(
+                    storeId = "MyStoreId",
+                    coupons = listOf(Data.coupon.copy(amount = 12.0))
+                )
+            )
+        )
 
         // When
         val availableAmount = useCase.getVouchersAvailableAmount().test()
@@ -256,19 +277,28 @@ class UseItmReductionsUseCaseTest {
         availableAmount.assertValue(12.0)
     }
 
-
     @Test
     fun should_get_null_amount_when_delivery_mode_do_not_match() {
         // Given
         givenForVoucher(
-                accountId = "accountId",
-                accessMode = Store.AccessMode.DRIVE,
-                storeId = "MyStoreId",
-                couponsResponse = listOf(Data.storeCoupon.copy(
-                        storeId = "MyStoreId",
-                        coupons = listOf(Data.coupon.copy(
-                                amount = 12.0,
-                                deliveryModes = listOf(Store.AccessMode.DRIVE24, Store.AccessMode.SHIPPING))))))
+            accountId = "accountId",
+            accessMode = Store.AccessMode.DRIVE,
+            storeId = "MyStoreId",
+            couponsResponse = listOf(
+                Data.storeCoupon.copy(
+                    storeId = "MyStoreId",
+                    coupons = listOf(
+                        Data.coupon.copy(
+                            amount = 12.0,
+                            deliveryModes = listOf(
+                                Store.AccessMode.DRIVE24,
+                                Store.AccessMode.SHIPPING
+                            )
+                        )
+                    )
+                )
+            )
+        )
 
         // When
         val availableAmount = useCase.getVouchersAvailableAmount().test()
@@ -281,12 +311,16 @@ class UseItmReductionsUseCaseTest {
     fun should_get_null_amount_when_store_do_not_match() {
         // Given
         givenForVoucher(
-                accountId = "accountId",
-                accessMode = Store.AccessMode.DRIVE,
-                storeId = "MyStoreId",
-                couponsResponse = listOf(Data.storeCoupon.copy(
-                        storeId = "SomeOtherStoreId",
-                        coupons = listOf(Data.coupon.copy(amount = 12.0)))))
+            accountId = "accountId",
+            accessMode = Store.AccessMode.DRIVE,
+            storeId = "MyStoreId",
+            couponsResponse = listOf(
+                Data.storeCoupon.copy(
+                    storeId = "SomeOtherStoreId",
+                    coupons = listOf(Data.coupon.copy(amount = 12.0))
+                )
+            )
+        )
 
         // When
         val availableAmount = useCase.getVouchersAvailableAmount().test()
@@ -317,7 +351,6 @@ class UseItmReductionsUseCaseTest {
 
         // When
         useCase.setLoyaltyCashback(cashbackValue)
-
     }
 
     @Test
@@ -325,11 +358,15 @@ class UseItmReductionsUseCaseTest {
         // Given
         given(userProfile.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.Data.partAccount.copy(
-                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy()))
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy()
+            )
+        )
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any()))
-                .willReturn(Single.just(
-            Data.loyaltyState.copy(infos = Data.loyaltyState.infos!!.copy(balance = 900))
-        ))
+            .willReturn(
+                Single.just(
+                    Data.loyaltyState.copy(infos = Data.loyaltyState.infos!!.copy(balance = 900))
+                )
+            )
 
         // When
         val balance = useCase.getAvailableBalance().test()

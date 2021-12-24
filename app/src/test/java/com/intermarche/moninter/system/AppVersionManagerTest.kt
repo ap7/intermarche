@@ -17,8 +17,6 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mock
-import org.mockito.junit.MockitoJUnitRunner
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -34,8 +32,10 @@ class AppVersionManagerTest {
     @Before
     fun before() {
         FeatureFlippingLocal.init(sharedPrefences)
-        appVersionManager = AppVersionManager(repository = repository,
-                                              applicationInfo = fullMock())
+        appVersionManager = AppVersionManager(
+            repository = repository,
+            applicationInfo = fullMock()
+        )
     }
 
     @Test
@@ -44,12 +44,18 @@ class AppVersionManagerTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         FirebaseApp.initializeApp(context)
         val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
-        given(repository.getVersionInfos(any())).willReturn(Single.create<AppVersionInfos> { emitter -> emitter.onSuccess(expected) })
+        given(repository.getVersionInfos(any())).willReturn(
+            Single.create<AppVersionInfos> { emitter ->
+                emitter.onSuccess(
+                    expected
+                )
+            }
+        )
         // Then
         appVersionManager.observeAppVersionInfo()
-                .test()
-                .assertComplete()
-                .assertNoErrors()
-                .assertValue(expected)
+            .test()
+            .assertComplete()
+            .assertNoErrors()
+            .assertValue(expected)
     }
 }

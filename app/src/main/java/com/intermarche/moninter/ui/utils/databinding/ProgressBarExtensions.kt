@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import androidx.databinding.BindingAdapter
 import android.widget.ProgressBar
+import androidx.databinding.BindingAdapter
 
 /**
  * Fix a bug on ProgressBar : progress is not updated when data did not change between 2 "set" actions.
@@ -11,7 +11,12 @@ import android.widget.ProgressBar
  * @see [https://stackoverflow.com/questions/4348032/android-progressbar-does-not-update-progress-view-drawable]
  */
 @BindingAdapter("fixProgress", "fixSecondaryProgress", "fixMax", requireAll = false)
-fun fixProgressBarBehavior(view: ProgressBar, fixProgress: Int?, fixSecondaryProgress: Int?, fixMax: Int?) {
+fun fixProgressBarBehavior(
+    view: ProgressBar,
+    fixProgress: Int?,
+    fixSecondaryProgress: Int?,
+    fixMax: Int?
+) {
 
     val progress = fixProgress ?: view.progress
     val secondaryProgress = fixSecondaryProgress ?: view.secondaryProgress

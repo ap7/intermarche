@@ -29,18 +29,19 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
         fun createIntent(source: Context) = source.intentFor<AccountOrdersActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
-    @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
+    @Inject
+    lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
     private val bindings by bind<AccountOrdersActivityBinding>(R.id.account_orders)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,7 +54,10 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
         bindings.model = accountOrderViewModel
         bindings.model?.listener = object : AccountOrdersViewModel.Listener {
             override fun onClick(order: OrderPlaced) {
-                goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order), DETAIL_REQUEST_CODE)
+                goTo(
+                    OrderDetailActivity.createIntent(this@AccountOrdersActivity, order),
+                    DETAIL_REQUEST_CODE
+                )
             }
 
             override fun onDisplayEmptyState() {
@@ -78,14 +82,15 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
         return true
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             accountOrderViewModel.refreshData()
             if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
-                displaySnackbar(getString(R.string.order_relaunch_poduct_successfully_added),
-                                Snackbar.LENGTH_LONG, ERROR).apply {
+                displaySnackbar(
+                    getString(R.string.order_relaunch_poduct_successfully_added),
+                    Snackbar.LENGTH_LONG, ERROR
+                ).apply {
                     setAction(getString(R.string.order_details_see_cart)) {
                         dismiss()
                         goTo(ShoppingCartActivity.createIntent(this@AccountOrdersActivity))

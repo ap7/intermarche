@@ -34,7 +34,7 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEve
         viewModel = getViewModel { vmFactory.supply() }
         viewModel.observeShoppingCart()
         bindings.model = viewModel
-        viewModel.onSustitutionSyncEnd.observe(this,{
+        viewModel.onSustitutionSyncEnd.observe(this, {
             finish()
         })
         showTitle(false)

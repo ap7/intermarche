@@ -30,10 +30,14 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
         lastOrderSaved.addAll(HomeCustomisation.items)
     }
 
-
     fun setHomeCustomisationItems(homeCustomisationItem: HomeCustomisationListener) {
         HomeCustomisation.items.forEach {
-            homeCustomisationItemViewModels.add(HomeCustomisationItemViewModel(getHomeCustomisationTitleItem(itemKey = it), itemKey = it))
+            homeCustomisationItemViewModels.add(
+                HomeCustomisationItemViewModel(
+                    getHomeCustomisationTitleItem(itemKey = it),
+                    itemKey = it
+                )
+            )
         }
         homeCustomisationItem.onAllItemsLoaded()
         shouldRearrangeItemsInLocal = true
@@ -55,7 +59,6 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
             it.itemKey.name == keyHomeItems.name
         }
         item?.isDisabledNow?.set(isDisabledNow)
-
     }
 
     fun swipeItem(from: Int, to: Int) {
@@ -63,15 +66,18 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
         val fromItem = HomeCustomisation.items[from]
         HomeCustomisation.items[from] = toItem
         HomeCustomisation.items[to] = fromItem
-
     }
 
     fun reinitParams() {
         homeCustomisationItemViewModels.clear()
         HomeCustomisation.firstSate()
         HomeCustomisation.items.forEach {
-            homeCustomisationItemViewModels.add(HomeCustomisationItemViewModel(getHomeCustomisationTitleItem(it),
-                                                                               it))
+            homeCustomisationItemViewModels.add(
+                HomeCustomisationItemViewModel(
+                    getHomeCustomisationTitleItem(it),
+                    it
+                )
+            )
         }
         localPreferences.reorderHomeCustomisationreferences()
     }
@@ -95,7 +101,8 @@ interface HomeCustomisationListener {
     fun onAllItemsLoaded()
 }
 
-class HomeCustomisationItemViewModel(val title: Int, val itemKey: KeyHomeItems) : AutobindedViewModel {
+class HomeCustomisationItemViewModel(val title: Int, val itemKey: KeyHomeItems) :
+    AutobindedViewModel {
     val isDisabledNow = ObservableBoolean(false)
     override val layout = R.layout.home_customisation_item
     override val variable = BR.model

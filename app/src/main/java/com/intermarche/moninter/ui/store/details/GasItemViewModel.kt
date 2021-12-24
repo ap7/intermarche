@@ -14,11 +14,11 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.UNKNOWN
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-abstract class GasItemViewModel(val type: GasPrice.Type): AutobindedViewModel {
+abstract class GasItemViewModel(val type: GasPrice.Type) : AutobindedViewModel {
     abstract val name: String
     abstract val price: String
     override val variable = BR.model
-    val colorRes: Int =  when(type) {
+    val colorRes: Int = when (type) {
         E10 -> R.color.gas_SP95_E10
         SP98 -> R.color.gas_SP98
         SP95 -> R.color.gas_SP95
@@ -31,21 +31,25 @@ abstract class GasItemViewModel(val type: GasPrice.Type): AutobindedViewModel {
 
 class GasPriceViewModel(
     gasPrice: GasPrice,
-    override val layout: Int = R.layout.store_detail_gas_price_item): GasItemViewModel(gasPrice.type) {
+    override val layout: Int = R.layout.store_detail_gas_price_item
+) : GasItemViewModel(gasPrice.type) {
     override val name = gasPrice.name
-    override val price: String = "${PriceFormatter.itmPriceFormat(price = gasPrice.price, fractionDigits = 3)}/L"
+    override val price: String =
+        "${PriceFormatter.itmPriceFormat(price = gasPrice.price, fractionDigits = 3)}/L"
 }
 
-class GasTypeViewModel(type: GasPrice.Type, context: Context): GasItemViewModel(type) {
+class GasTypeViewModel(type: GasPrice.Type, context: Context) : GasItemViewModel(type) {
     override val layout: Int = R.layout.home_gas_prices_item
-    override val name = context.getString(when(type) {
-                                              E10 -> R.string.home_gas_price_name_E10
-                                              SP98 -> R.string.home_gas_price_name_SP98
-                                              SP95 -> R.string.home_gas_price_name_SP95
-                                              E85 -> R.string.home_gas_price_name_E85
-                                              GAZOLE -> R.string.home_gas_price_name_GAZOLE
-                                              GPL -> R.string.home_gas_price_name_GPL
-                                              UNKNOWN -> R.string.empty
-                                          })
+    override val name = context.getString(
+        when (type) {
+            E10 -> R.string.home_gas_price_name_E10
+            SP98 -> R.string.home_gas_price_name_SP98
+            SP95 -> R.string.home_gas_price_name_SP95
+            E85 -> R.string.home_gas_price_name_E85
+            GAZOLE -> R.string.home_gas_price_name_GAZOLE
+            GPL -> R.string.home_gas_price_name_GPL
+            UNKNOWN -> R.string.empty
+        }
+    )
     override val price = "-"
 }

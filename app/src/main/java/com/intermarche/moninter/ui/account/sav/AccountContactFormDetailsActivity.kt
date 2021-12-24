@@ -8,7 +8,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
 import androidx.documentfile.provider.DocumentFile
 import com.google.android.material.snackbar.Snackbar
@@ -48,12 +47,13 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
 import kotlin.collections.set
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.address_billing_auto_complete
-import kotlinx.android.synthetic.main.account_sav_contact_form_detail_layout.account_contact_form_detail_city_store_auto_complete
+import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
+import kotlinx.android.synthetic.main.account_sav_contact_form_detail_layout.*
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
-class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav_contact_form_detail_layout, Type.ACCOUNT) {
+class AccountContactFormDetailsActivity :
+    NavigableActivity(R.layout.account_sav_contact_form_detail_layout, Type.ACCOUNT) {
 
     companion object {
         const val CONTACT_FORM_TYPES_EXTRA_KEY = "CONTACT_FORM_TYPES_EXTRA_KEY"
@@ -65,12 +65,21 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         const val FILE_PICKER_REQUEST_CODE = 1904
 
         val mimeTypes = arrayOf(
-                "text/plain",
-                "application/pdf",
-                "image/*")
+            "text/plain",
+            "application/pdf",
+            "image/*"
+        )
 
-        fun createIntent(source: Context, contactFormTypesList: List<ContactFormType>, title: String?, theme: SavContactFormThemeType?) = source.intentFor<AccountContactFormDetailsActivity>().apply {
-            putParcelableArrayListExtra(CONTACT_FORM_TYPES_EXTRA_KEY, contactFormTypesList.toJavaArrayList())
+        fun createIntent(
+            source: Context,
+            contactFormTypesList: List<ContactFormType>,
+            title: String?,
+            theme: SavContactFormThemeType?
+        ) = source.intentFor<AccountContactFormDetailsActivity>().apply {
+            putParcelableArrayListExtra(
+                CONTACT_FORM_TYPES_EXTRA_KEY,
+                contactFormTypesList.toJavaArrayList()
+            )
             putExtra(CONTACT_FORM_TITLE_EXTRA_KEY, title)
             putExtra(CONTACT_THEME_TYPE_EXTRA_KEY, theme as Parcelable)
         }
@@ -137,10 +146,16 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK) {
             when (requestCode) {
-                PRODUCT_BARCODE_REQUEST_CODE -> productBarcodeTextInput.wording = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
-                LOYALTY_BARCODE_REQUEST_CODE -> fidNumberTextInput.wording = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
+                PRODUCT_BARCODE_REQUEST_CODE ->
+                    productBarcodeTextInput.wording =
+                        data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
+                LOYALTY_BARCODE_REQUEST_CODE ->
+                    fidNumberTextInput.wording =
+                        data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
                 FILE_PICKER_REQUEST_CODE -> setPickedFile(data)
-                OrdersListSavActivity.REQUEST_SEND_SAV_ORDER -> orderNumberTextInput.wording = data?.extras?.getString(ORDER_NUMBER_EXTRA_KEY)
+                OrdersListSavActivity.REQUEST_SEND_SAV_ORDER ->
+                    orderNumberTextInput.wording =
+                        data?.extras?.getString(ORDER_NUMBER_EXTRA_KEY)
             }
         }
     }
@@ -185,7 +200,9 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         // phone
         phoneTextInput.apply {
             wording = viewModel.phone.get()
-            validator = { value, required -> Field.PhoneField(Field.PhoneType.ANY) { france }.validate(value, required) }
+            validator = { value, required ->
+                Field.PhoneField(Field.PhoneType.ANY) { france }.validate(value, required)
+            }
             textChangeListener = viewModel.phone::set
         }
 
@@ -213,7 +230,14 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         fidNumberTextInput.apply {
             wording = viewModel.fidNumber.get()
             editText?.let {
-                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(LOYALTY_BARCODE_REQUEST_CODE, getString(R.string.account_contact_form_detail_barcode_scan_fid)) })
+                it.setOnTouchListener(
+                    it.getDrawableRightOnTouchListener {
+                        startBarcodeScanner(
+                            LOYALTY_BARCODE_REQUEST_CODE,
+                            getString(R.string.account_contact_form_detail_barcode_scan_fid)
+                        )
+                    }
+                )
             }
             validator = Field.LoyaltyCardField::validate
             textChangeListener = viewModel.fidNumber::set
@@ -234,7 +258,14 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         // productBarcode
         productBarcodeTextInput.apply {
             editText?.let {
-                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(PRODUCT_BARCODE_REQUEST_CODE, getString(R.string.account_contact_form_detail_barcode_scan)) })
+                it.setOnTouchListener(
+                    it.getDrawableRightOnTouchListener {
+                        startBarcodeScanner(
+                            PRODUCT_BARCODE_REQUEST_CODE,
+                            getString(R.string.account_contact_form_detail_barcode_scan)
+                        )
+                    }
+                )
             }
             textChangeListener = viewModel.productBarcode::set
         }
@@ -248,7 +279,8 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         // productExpirationDate
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             viewModel.productExpirationDate.set(LocalDate.of(year, monthOfYear + 1, dayOfMonth))
-            productExpirationDateTextInput.wording = viewModel.productExpirationDate.get()?.let { DateFormatter.format(it) }
+            productExpirationDateTextInput.wording =
+                viewModel.productExpirationDate.get()?.let { DateFormatter.format(it) }
         }
         productExpirationDateTextInput.editText?.apply {
             keyListener = null
@@ -274,24 +306,31 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         }
 
         // file
-        viewModel.uploadFileSectionViewModel.set(UploadFileSectionViewModel(onCancelFileCLick = {
-            viewModel.uploadFileSectionViewModel.get()?.fileName?.set(resources.getString(R.string.account_contact_form_detail_upload_file))
-            viewModel.uploadFileSectionViewModel.get()?.uploadStateImageRes?.set(R.drawable.ic_import_file)
-            viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.set(false)
-            viewModel.filename.set("")
-            viewModel.fileInputStream.set(null)
-
-        }, onUploadFileClick = {
-            if (viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.get() != true) {
-                val intent = Intent()
+        viewModel.uploadFileSectionViewModel.set(
+            UploadFileSectionViewModel(onCancelFileCLick = {
+                viewModel.uploadFileSectionViewModel.get()?.fileName?.set(resources.getString(R.string.account_contact_form_detail_upload_file))
+                viewModel.uploadFileSectionViewModel.get()?.uploadStateImageRes?.set(R.drawable.ic_import_file)
+                viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.set(false)
+                viewModel.filename.set("")
+                viewModel.fileInputStream.set(null)
+            }, onUploadFileClick = {
+                if (viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.get() != true) {
+                    val intent = Intent()
                         .setType("*/*")
                         .setAction(Intent.ACTION_OPEN_DOCUMENT)
                         .putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
-                startActivityForResult(Intent.createChooser(intent, getString(R.string.account_contact_form_detail_pick_file)), FILE_PICKER_REQUEST_CODE)
+                    startActivityForResult(
+                        Intent.createChooser(
+                            intent,
+                            getString(R.string.account_contact_form_detail_pick_file)
+                        ),
+                        FILE_PICKER_REQUEST_CODE
+                    )
+                }
+            }).apply {
+                fileName.set(resources.getString(R.string.account_contact_form_detail_upload_file))
             }
-        }).apply {
-            fileName.set(resources.getString(R.string.account_contact_form_detail_upload_file))
-        })
+        )
 
         button.setOnClickListener { sendForm() }
     }
@@ -319,34 +358,57 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
                 readableName
             }
             autoCompleteCityAdapter.stores = listAutocompleteStrings
-            autoCompleteCityAdapter.filter.filter(account_contact_form_detail_city_store_auto_complete.text, null);
+            autoCompleteCityAdapter.filter.filter(
+                account_contact_form_detail_city_store_auto_complete.text,
+                null
+            )
         }
     }
 
-    private fun getReadableNameFromAutocomplete(store: StoreAutocomplete) = store.modelLabel + " " + store.address.townLabel + " " + store.address.postCode + " - " + store.address.address
+    private fun getReadableNameFromAutocomplete(store: StoreAutocomplete) =
+        store.modelLabel + " " + store.address.townLabel + " " + store.address.postCode + " - " + store.address.address
 
     private fun sendForm() {
         if (formValidator.validateForm()) {
             compositeDisposable += viewModel.sendSavForm(themeName)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { button.post { button.startAnimation() } }
-                    .doFinally { button.post { button.revertAnimation() } }
-                    .subscribe(
-                            {
-                                goTo(AccountHelpActivity.createIntent(this, notLogOnUserUi = true).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                                    putExtra(AccountHelpActivity.SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, true)
-                                }, AccountSavThemesActivity.REQUEST_SHOW_SAV)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { button.post { button.startAnimation() } }
+                .doFinally { button.post { button.revertAnimation() } }
+                .subscribe(
+                    {
+                        goTo(
+                            AccountHelpActivity.createIntent(this, notLogOnUserUi = true).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                putExtra(
+                                    AccountHelpActivity.SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP,
+                                    true
+                                )
                             },
-                            { error -> displaySnackbar(error.toCommonErrorString(resources, showServiceMessage = true), Snackbar.LENGTH_LONG) }
-                    )
+                            AccountSavThemesActivity.REQUEST_SHOW_SAV
+                        )
+                    },
+                    { error ->
+                        displaySnackbar(
+                            error.toCommonErrorString(
+                                resources,
+                                showServiceMessage = true
+                            ),
+                            Snackbar.LENGTH_LONG
+                        )
+                    }
+                )
         }
     }
 
     private fun showExpirationDatePicker(listener: DatePickerDialog.OnDateSetListener) {
         val expirationDate = viewModel.productExpirationDate.get() ?: LocalDate.now()
-        datePickerDialog = showDatePicker(listener, expirationDate, R.string.account_contact_form_detail_product_expiration_date, LocalDate.now().plusYears(10).toEpochMilli())
+        datePickerDialog = showDatePicker(
+            listener,
+            expirationDate,
+            R.string.account_contact_form_detail_product_expiration_date,
+            LocalDate.now().plusYears(10).toEpochMilli()
+        )
     }
 
     private fun startBarcodeScanner(requestCode: Int, title: String) {
@@ -354,7 +416,10 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     }
 
     private fun showOrdersList() {
-        goTo(OrdersListSavActivity.createIntent(this, title = themeName), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
+        goTo(
+            OrdersListSavActivity.createIntent(this, title = themeName),
+            OrdersListSavActivity.REQUEST_SEND_SAV_ORDER
+        )
     }
 
     private fun setPickedFile(data: Intent?) {

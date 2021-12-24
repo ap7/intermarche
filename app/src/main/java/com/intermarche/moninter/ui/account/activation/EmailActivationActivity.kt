@@ -28,16 +28,22 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.email_activation_activity.*
 import javax.inject.Inject
 import kotlin.properties.Delegates
+import kotlinx.android.synthetic.main.email_activation_activity.*
 
-class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity), SignInDialog.Callbacks {
+class EmailActivationActivity :
+    BaseActivity(R.layout.email_activation_activity),
+    SignInDialog.Callbacks {
 
     companion object {
         const val EMAIL_EXTRAT = "newEmail"
         private const val IS_LS_FLOW_KEY = "isLsFlow"
-        fun createFirstStepIntent(source: Activity, email: String, isLsFLowWithCreation: Boolean = false): Intent {
+        fun createFirstStepIntent(
+            source: Activity,
+            email: String,
+            isLsFLowWithCreation: Boolean = false
+        ): Intent {
             return source.intentFor<EmailActivationActivity>().apply {
                 putExtra(EMAIL_EXTRAT, email)
                 putExtra(IS_LS_FLOW_KEY, isLsFLowWithCreation)
@@ -51,7 +57,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         }
     }
 
-    @Inject lateinit var viewModel: EmailActivationViewModel
+    @Inject
+    lateinit var viewModel: EmailActivationViewModel
 
     private var stateName: String? = null
     var email: String = ""
@@ -66,9 +73,10 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
                 body.text = MonInterApplication.getStringI18N(
-                        if (isLsFLowWithCreation) R.string.loyalty_success_account_creation_card_attach_message
-                        else R.string.signup_success_body,
-                    email).toHtmlSpanned()
+                    if (isLsFLowWithCreation) R.string.loyalty_success_account_creation_card_attach_message
+                    else R.string.signup_success_body,
+                    email
+                ).toHtmlSpanned()
                 principal_action.eventName = null
                 principal_action.eventLabel = null
                 with(principal_action) {
@@ -108,7 +116,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 }
                 stateName = SCREEN_EVENT_SUCCESS
             }
-
         }
     }
 
@@ -120,7 +127,6 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             setResult(Activity.RESULT_OK)
             handleBack()
         }
-
     }
 
     override fun onStart() {
@@ -130,12 +136,10 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         }
     }
 
-
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         handleIntent(intent)
     }
-
 
     override fun onSignInSuccess() {
         reloadDataLayer()
@@ -178,19 +182,20 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         progress.show()
         root.go()
         compositeDisposable += viewModel.activateEmail(token)
-                .subscribe(
-                        {
-                            setSuccessScreen()
-                            root.show(true)
-                            progress.go(true)
-                        }, {
-                            step = when (it) {
-                                is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
-                                else -> OtherErrorCase
-                            }
-                            progress.go(true)
-                            root.show(true)
-                        })
+            .subscribe(
+                {
+                    setSuccessScreen()
+                    root.show(true)
+                    progress.go(true)
+                }, {
+                step = when (it) {
+                    is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
+                    else -> OtherErrorCase
+                }
+                progress.go(true)
+                root.show(true)
+            }
+            )
     }
 
     private fun setSuccessScreen() {
@@ -206,23 +211,20 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 
     private fun handleIntent(intent: Intent?) {
         intent?.let {
-            it.getStringExtra(EMAIL_EXTRAT)?.let  { emailExtra ->
+            it.getStringExtra(EMAIL_EXTRAT)?.let { emailExtra ->
                 email = emailExtra
                 isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
                 body.wording = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
-            }?: run {
+            } ?: run {
                 it.data?.lastPathSegment?.let { intentToken ->
                     token = intentToken
                     step = SecondStep
                 }
             }
         }
-
     }
-
-
 }
 
 sealed class Step {

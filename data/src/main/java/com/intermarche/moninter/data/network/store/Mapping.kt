@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.StoreAutocomplete
 import com.intermarche.moninter.domain.store.StoreNews
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
@@ -28,30 +29,33 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
-import com.intermarche.moninter.utils.capitalize
-
-
 
 internal fun StoreJson.toStore(): Store {
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
     val exceptionalDates = this.calendar?.toExceptionalDates().orEmpty()
-    return Store(id = pos,
-                 tradeNameLabel = tradeNameLabel.firstWord().lowercase().capitalize(),
-                 modelLabel = modelLabel?.firstWord()?.lowercase()?.capitalize() ?: "",
-                 address = this.extractAddress(),
-                 contact = contacts?.toContact(),
-                 services = eCommerce?.services?.map { it.toService() } ?: emptyList(),
-                 eCommerceServices = this.eCommerce?.deliveryModes?.toEcommerceServices().orEmpty(),
-                 openingDays = openingDays,
-                 distance = distance,
-                 isPrivate = eCommerce?.isPrivate ?: false,
-                 isEcommerceOnly = isPhysical?.not() ?: false,
-                 geoIdentity = geoIdentity?.let {
-                     GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
-                 },
-                 exceptionalDates = exceptionalDates,
-                 storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons))
-
+    return Store(
+        id = pos,
+        tradeNameLabel = tradeNameLabel.firstWord().lowercase().capitalize(),
+        modelLabel = modelLabel?.firstWord()?.lowercase()?.capitalize() ?: "",
+        address = this.extractAddress(),
+        contact = contacts?.toContact(),
+        services = eCommerce?.services?.map { it.toService() } ?: emptyList(),
+        eCommerceServices = this.eCommerce?.deliveryModes?.toEcommerceServices().orEmpty(),
+        openingDays = openingDays,
+        distance = distance,
+        isPrivate = eCommerce?.isPrivate ?: false,
+        isEcommerceOnly = isPhysical?.not() ?: false,
+        geoIdentity = geoIdentity?.let {
+            GeoIdentity(
+                region = it.region,
+                countryCode = it.countryCode,
+                department = it.department,
+                departmentCode = it.departmentCode
+            )
+        },
+        exceptionalDates = exceptionalDates,
+        storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons)
+    )
 }
 
 fun StoreAutocompleteJson.toStoreAutocomplete(): StoreAutocomplete {
@@ -93,59 +97,68 @@ private fun List<ContactJson>.toContact(): Contact {
 private fun StoreJson.extractAddress(): Address {
 
     val mainAddress = addresses.filter { it.typeAddress == 1 }.firstOrNull()
-    return Address(address = mainAddress?.address ?: "",
-                   additionalAddress = mainAddress?.additionalAddress,
-                   latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),
-                   postCode = mainAddress?.postCode ?: "",
-                   region = geoIdentity?.region ?: "",
-                   townLabel = mainAddress?.townLabel ?: "")
+    return Address(
+        address = mainAddress?.address ?: "",
+        additionalAddress = mainAddress?.additionalAddress,
+        latLon = LatLon(mainAddress?.latitude ?: .0, mainAddress?.longitude ?: .0),
+        postCode = mainAddress?.postCode ?: "",
+        region = geoIdentity?.region ?: "",
+        townLabel = mainAddress?.townLabel ?: ""
+    )
 }
 
 internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
 
     storeOpening.daysRepresentation.mapIndexedNotNull { dayOfWeek, isValid ->
         if (isValid == '1' && !storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
-            val timeSlot = TimeSlot(from = storeOpening.startHour.toLocalTime(),
-                                    to = storeOpening.endHour.toLocalTime())
+            val timeSlot = TimeSlot(
+                from = storeOpening.startHour.toLocalTime(),
+                to = storeOpening.endHour.toLocalTime()
+            )
             Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
         } else {
             null
         }
     }
 }
-        .orEmpty()
-        .groupBy(keySelector = { it.first }, valueTransform = { it.second })
-        .toSortedMap()
-        .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots) }
+    .orEmpty()
+    .groupBy(keySelector = { it.first }, valueTransform = { it.second })
+    .toSortedMap()
+    .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots) }
 
 internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
     val mapSlots = mutableMapOf<String, List<TimeSlot?>>()
     val parsedDates = mutableListOf<ExceptionalDate>()
 
     exceptionalDates
-            ?.groupBy { it.startDateISO8601 }
-            ?.map {
-                var slots = it.value
-                        .sortedBy { w -> w.startHour }
-                        .map { v ->
-                            if (!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
-                                TimeSlot(v.startHour.toLocalTime(), v.endHour.toLocalTime())
-                            } else null
-                        }.toList()
-                mapSlots[it.key.toString()] = slots
-            }
+        ?.groupBy { it.startDateISO8601 }
+        ?.map {
+            var slots = it.value
+                .sortedBy { w -> w.startHour }
+                .map { v ->
+                    if (!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
+                        TimeSlot(v.startHour.toLocalTime(), v.endHour.toLocalTime())
+                    } else null
+                }.toList()
+            mapSlots[it.key.toString()] = slots
+        }
 
     exceptionalDates?.map { dates ->
         var dateSlot: DateSlot? = null
         if (!dates.startDateISO8601.isNullOrEmpty()) {
-            val startDateZoned = dates.startDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter).withZoneSameInstant(ZONE_ID_PARIS)
+            val startDateZoned =
+                dates.startDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter)
+                    .withZoneSameInstant(ZONE_ID_PARIS)
             var endDateZoned = startDateZoned
             if (dates.endDateISO8601 != null) {
-                endDateZoned = dates.endDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter).withZoneSameInstant(ZONE_ID_PARIS)
+                endDateZoned = dates.endDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter)
+                    .withZoneSameInstant(ZONE_ID_PARIS)
             }
 
-            dateSlot = DateSlot(from = startDateZoned.toLocalDate(),
-                                to = endDateZoned.toLocalDate())
+            dateSlot = DateSlot(
+                from = startDateZoned.toLocalDate(),
+                to = endDateZoned.toLocalDate()
+            )
         }
 
         val type = when (dates.exceptionType) {
@@ -157,11 +170,13 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
             }
         }
 
-        val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring)
+        val exDate =
+            ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring)
 
-        if (!parsedDates.contains(exDate)
-                && dateSlot != null
-                && (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now())))
+        if (!parsedDates.contains(exDate) &&
+            dateSlot != null &&
+            (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now()))
+        )
             parsedDates.add(exDate)
     }
 
@@ -201,14 +216,20 @@ private fun String.toLocalTime(): LocalTime {
 fun StoreNewsJson.toStoreNews(): StoreNews? {
     return beginDate?.let {
         val endDateSafe: ZonedDateTime = endDate?.toZonedDateTime(exceptionalDateTimeFormatter)
-                ?: kotlin.run {
-                    val now = ZonedDateTime.now()
-                    now.plusYears(100)
-                }
+            ?: kotlin.run {
+                val now = ZonedDateTime.now()
+                now.plusYears(100)
+            }
         if (!news.isNullOrBlank()) {
-            StoreNews(beginDate = it.toZonedDateTime(exceptionalDateTimeFormatter), endDate = endDateSafe, isActive = isActive
-                    ?: false, highestPriority = highestPriority ?: false, message = news
-                    ?: "")
+            StoreNews(
+                beginDate = it.toZonedDateTime(exceptionalDateTimeFormatter),
+                endDate = endDateSafe,
+                isActive = isActive
+                    ?: false,
+                highestPriority = highestPriority ?: false,
+                message = news
+                    ?: ""
+            )
         } else null
     }
 }
@@ -216,6 +237,5 @@ fun StoreNewsJson.toStoreNews(): StoreNews? {
 fun mapStoreNews(storeNewsJsons: List<StoreNewsJson>?): List<StoreNews> {
     return storeNewsJsons?.mapNotNull { it.toStoreNews() } ?: emptyList()
 }
-
 
 private val exceptionalDateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZ")

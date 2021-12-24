@@ -6,7 +6,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmartConsoPreferences(
-        val questionnaireId: Int,
-        val answers: List<SmartConsoPreferencesAnsweredValue>? = emptyList()
-):Parcelable
-
+    val questionnaireId: Int,
+    val answers: List<SmartConsoPreferencesAnsweredValue>? = emptyList()
+) : Parcelable

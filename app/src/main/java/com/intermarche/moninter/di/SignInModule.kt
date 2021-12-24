@@ -12,9 +12,15 @@ class SignInModule {
 
     @SignInScope
     @Provides
-    fun provideSignInViewModel(userSession: UserSession,
-                               userProfile: UserProfile,
-                               appLifecycleSyncer: AppLifecycleSyncer): SignInViewModel {
-        return SignInViewModel(userSession = userSession, userProfile = userProfile, appLifecycleSyncer = appLifecycleSyncer)
+    fun provideSignInViewModel(
+        userSession: UserSession,
+        userProfile: UserProfile,
+        appLifecycleSyncer: AppLifecycleSyncer
+    ): SignInViewModel {
+        return SignInViewModel(
+            userSession = userSession,
+            userProfile = userProfile,
+            appLifecycleSyncer = appLifecycleSyncer
+        )
     }
 }

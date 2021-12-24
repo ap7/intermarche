@@ -26,8 +26,13 @@ import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.details.Additive
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
+import com.intermarche.moninter.domain.product.details.getEcoScoreImage
+import com.intermarche.moninter.domain.product.details.getEcoScoreSmallImage
+import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -37,41 +42,51 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import timber.log.Timber
 import kotlin.math.roundToInt
-
+import timber.log.Timber
 
 class ScoreInnitViewModel(
-        val productScoreInnit: ProductScoreInnit,
-        val scoreInnitType: SCORE_INNIT_TYPE,
-        private val explanationInnitClicked: (() -> Unit)?,
-        private val explanationEcoscoreClicked: (() -> Unit)?,
-        val goToSmartConsoPreferences :(() -> Unit)?,
-        private val onAdditiveClicked: (() -> Unit)?,
-        private val scoreLevelsRepository: ScoreLevelsRepository,
-        val userSession: UserSession,
-        private val goToPreferencesNutritionInnit:(()->Unit)?,
-        private val goToAdditivesExplanation: (()->Unit)?) {
+    val productScoreInnit: ProductScoreInnit,
+    val scoreInnitType: SCORE_INNIT_TYPE,
+    private val explanationInnitClicked: (() -> Unit)?,
+    private val explanationEcoscoreClicked: (() -> Unit)?,
+    val goToSmartConsoPreferences: (() -> Unit)?,
+    private val onAdditiveClicked: (() -> Unit)?,
+    private val scoreLevelsRepository: ScoreLevelsRepository,
+    val userSession: UserSession,
+    private val goToPreferencesNutritionInnit: (() -> Unit)?,
+    private val goToAdditivesExplanation: (() -> Unit)?
+) {
     companion object {
         const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
         const val intialQualificationToShow = 3
     }
+
     val isExpanded: ObservableField<Boolean> = ObservableField(true)
     val score: ObservableFloat = ObservableFloat(productScoreInnit.score / 100)
-    val scoreFormatted: ObservableField<String> = ObservableField(productScoreInnit.formattedScore())
-    val label: ObservableField<String> = ObservableField(productScoreInnit.scoreLevel?.labelHeader
-                                                                 ?: "")
+    val scoreFormatted: ObservableField<String> =
+        ObservableField(productScoreInnit.formattedScore())
+    val label: ObservableField<String> = ObservableField(
+        productScoreInnit.scoreLevel?.labelHeader
+            ?: ""
+    )
     val barsColors: ObservableField<IntArray> = ObservableField()
     val indicatorColor: ObservableField<Int?> = ObservableField()
 
-    val ecoScoreSmallImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreSmallImage()}")
-    val ecoScoreImageUrl :ObservableString = ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreImage()}")
-    val ecoScoreVisibility :ObservableBoolean = ObservableBoolean(productScoreInnit.ecoScore?.firstOrNull()?.isLetter() ?: false)
-    val avoidablesVisibility :ObservableBoolean = ObservableBoolean(false)
+    val ecoScoreSmallImageUrl: ObservableString =
+        ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreSmallImage()}")
+    val ecoScoreImageUrl: ObservableString =
+        ObservableString("${BuildConfig.CDN_URL}${productScoreInnit.getEcoScoreImage()}")
+    val ecoScoreVisibility: ObservableBoolean =
+        ObservableBoolean(productScoreInnit.ecoScore?.firstOrNull()?.isLetter() ?: false)
+    val avoidablesVisibility: ObservableBoolean = ObservableBoolean(false)
     val avoidables: ObservableField<String> = ObservableField("").apply {
         addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: androidx.databinding.Observable?, propertyId: Int) {
-                avoidablesVisibility.set(this@apply.get()?.isNotBlank()?:false)
+            override fun onPropertyChanged(
+                sender: androidx.databinding.Observable?,
+                propertyId: Int
+            ) {
+                avoidablesVisibility.set(this@apply.get()?.isNotBlank() ?: false)
             }
         })
     }
@@ -86,16 +101,17 @@ class ScoreInnitViewModel(
         explanationEcoscoreClicked?.invoke()
     }
 
-    fun goToSmartConsoPreferencesClicked(){
+    fun goToSmartConsoPreferencesClicked() {
         goToSmartConsoPreferences?.invoke()
     }
 
     fun goToAdditivesExplanation() {
         goToAdditivesExplanation?.invoke()
     }
+
     private var labelDescription: String
     val additiveViewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
-    val qualificationViewModels : ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
+    val qualificationViewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
 
     init {
         setBarsColors()
@@ -103,53 +119,77 @@ class ScoreInnitViewModel(
         setAdditives()
         setAvoidables()
         setProductInnitQualification()
-
     }
 
     private fun setProductInnitQualification() {
-        if (scoreInnitType==CUSTOM){
-            productScoreInnit.productInnitQualifications?.let {qualifcations->
+        if (scoreInnitType == CUSTOM) {
+            productScoreInnit.productInnitQualifications?.let { qualifcations ->
                 if (qualifcations.isNotEmpty()) {
-                    scoreLevelsRepository.getLabelsByKey(qualifcations.map { it.key }.toIntArray(),sortTypeLabels = ORDER)
-                            .subscribeOn(Schedulers.io())
-                            .flatMapObservable {
-                                Observable.fromIterable(it.mapIndexed { index: Int, innitLabel: QualityLabel ->
-                                    val display:String =  qualifcations.firstOrNull{item ->innitLabel.key== item.key}?.details?.let { details ->
-                                        if (details.isNotBlank()){
-                                            String.format(WordingServiceImp.getStringByName(innitLabel.display) ?: "",details)
-                                        }else{
-                                            ""
-                                        }
-                                    } ?: innitLabel.display
-                                    ProductInnitQualificationViewModel(label = display, pictoUrl = "${BuildConfig.CDN_URL}${innitLabel.picto}.png", first = index == 0).apply {
+                    scoreLevelsRepository.getLabelsByKey(
+                        qualifcations.map { it.key }.toIntArray(),
+                        sortTypeLabels = ORDER
+                    )
+                        .subscribeOn(Schedulers.io())
+                        .flatMapObservable {
+                            Observable.fromIterable(
+                                it.mapIndexed { index: Int, innitLabel: QualityLabel ->
+                                    val display: String =
+                                        qualifcations.firstOrNull { item -> innitLabel.key == item.key }?.details?.let { details ->
+                                            if (details.isNotBlank()) {
+                                                String.format(
+                                                    WordingServiceImp.getStringByName(
+                                                        innitLabel.display
+                                                    ) ?: "",
+                                                    details
+                                                )
+                                            } else {
+                                                ""
+                                            }
+                                        } ?: innitLabel.display
+                                    ProductInnitQualificationViewModel(
+                                        label = display,
+                                        pictoUrl = "${BuildConfig.CDN_URL}${innitLabel.picto}.png",
+                                        first = index == 0
+                                    ).apply {
                                         isVisible.set(index < intialQualificationToShow)
                                     }
-                                })
+                                }
+                            )
+                        }
+                        .filter {
+                            it.label.isNotBlank()
+                        }
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe(
+                            {
+                                qualificationViewModels.add(it)
+                            },
+                            {
+                                Timber.e(it.toString())
+                            },
+                            {
+                                if (qualificationViewModels.size > intialQualificationToShow) {
+                                    qualificationViewModels.add(
+                                        ProductInnitExpendQualificationViewModel(
+                                            totalNumberQualification = qualificationViewModels.size,
+                                            onClickListener = { isExpanded ->
+                                                if (isExpanded) {
+                                                    qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>()
+                                                        .forEach { itemViewModel ->
+                                                            itemViewModel.isVisible.set(true)
+                                                        }
+                                                } else {
+                                                    qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>()
+                                                        .forEachIndexed { index, itemViewModel ->
+                                                            itemViewModel.isVisible.set(index < intialQualificationToShow)
+                                                        }
+                                                }
+                                            }
+                                        )
+                                    )
+                                }
                             }
-                            .filter {
-                                it.label.isNotBlank()
-                            }
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe({
-                                           qualificationViewModels.add(it) },
-                                       {
-                                           Timber.e(it.toString())
-                                       },
-                                       {
-                                           if(qualificationViewModels.size> intialQualificationToShow){qualificationViewModels.add(ProductInnitExpendQualificationViewModel(totalNumberQualification = qualificationViewModels.size,onClickListener = {isExpanded->
-                                               if(isExpanded){
-                                                   qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>().forEach {itemViewModel ->
-                                                       itemViewModel.isVisible.set(true)
-                                                   }
-                                               }else{
-                                                   qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>().forEachIndexed { index, itemViewModel ->
-                                                       itemViewModel.isVisible.set(index< intialQualificationToShow)
-                                                   }
-                                               }
-
-                                           }))
-                                           }
-                                       })
+                        )
                 }
             }
         }
@@ -157,98 +197,95 @@ class ScoreInnitViewModel(
 
     fun hasAdditives() = productScoreInnit.additives?.isNotEmpty() ?: false
 
-    private fun setAvoidables(){
-        if (scoreInnitType==CUSTOM) {
+    private fun setAvoidables() {
+        if (scoreInnitType == CUSTOM) {
             productScoreInnit.avoidables?.map { it.key }?.toIntArray()?.let { keys ->
                 if (keys.isNotEmpty()) {
-                    scoreLevelsRepository.getLabelsByKey(keys=keys,sortTypeLabels = ALPHABETIC)
-                            .subscribeOn(Schedulers.io())
-                            .map { list ->
-                                list.joinToString(", ") { it.display }
-                            }
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe({
-                                           avoidables.set(it)
-                                       },{
-                                           Timber.e(it.toString())
-                                           avoidables.set("")
-                                       })
+                    scoreLevelsRepository.getLabelsByKey(keys = keys, sortTypeLabels = ALPHABETIC)
+                        .subscribeOn(Schedulers.io())
+                        .map { list ->
+                            list.joinToString(", ") { it.display }
+                        }
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe({
+                            avoidables.set(it)
+                        }, {
+                            Timber.e(it.toString())
+                            avoidables.set("")
+                        })
                 }
             }
-        }else{
+        } else {
             avoidables.set("")
         }
-
     }
+
     @SuppressLint("CheckResult")
     fun setAdditives() {
         if (!productScoreInnit.additives.isNullOrEmpty()) {
             scoreLevelsRepository.getScoreAdditiveLevel()
-                    .flatMapObservable {
-                        return@flatMapObservable Observable.fromIterable(it)
+                .flatMapObservable {
+                    return@flatMapObservable Observable.fromIterable(it)
+                }
+                .map { scoreAdditiveLevel ->
+                    Pair<ScoreAdditiveLevel, List<Additive>>(
+                        scoreAdditiveLevel,
+                        productScoreInnit.additives.filter { it.rating.key == scoreAdditiveLevel.key }
+                    )
+                }
+                .filter { !it.second.isNullOrEmpty() }
+                .map {
+                    AdditiveViewModel(it.first, it.second, onClicked = onAdditiveClicked)
+                }
+                .doOnSubscribe {
+                    additiveViewModels.clear()
+                }
+                .subscribe({
+                    additiveViewModels.add(it)
+                }, {
+                }, {
+                    if (additiveViewModels.isEmpty()) {
+                        additiveViewModels.add(NoneAdditiveViewModel())
                     }
-                    .map { scoreAdditiveLevel ->
-                        Pair<ScoreAdditiveLevel, List<Additive>>(scoreAdditiveLevel, productScoreInnit.additives.filter { it.rating.key == scoreAdditiveLevel.key })
-                    }
-
-                    .filter { !it.second.isNullOrEmpty() }
-                    .map {
-                        AdditiveViewModel(it.first, it.second, onClicked = onAdditiveClicked)
-                    }
-                    .doOnSubscribe {
-                        additiveViewModels.clear()
-                    }
-                    .subscribe({
-                                   additiveViewModels.add(it)
-                               }, {
-
-                               }, {
-                                   if (additiveViewModels.isEmpty()) {
-                                       additiveViewModels.add(NoneAdditiveViewModel())
-                                   }
-                               })
+                })
         } else {
             additiveViewModels.clear()
             additiveViewModels.add(NoneAdditiveViewModel())
-
         }
     }
 
     @SuppressLint("CheckResult")
     fun setBarsColors() {
         scoreLevelsRepository.getScoreLevels()
-                .map { list ->
-                    list.filter {
-                        val max = it.max ?:-1
-                        max > 0
-                    }.mapNotNull { it.color }
-                            .map { Color.parseColor(it) }
-                }
-                .map {
-                    it.toIntArray()
-                }
-                .subscribe({
-                               barsColors.set(it)
-                               indicatorColor.set(productScoreInnit.getScoreColor())
-                           }, {
-                               Timber.e(it.toString())
-                           })
+            .map { list ->
+                list.filter {
+                    val max = it.max ?: -1
+                    max > 0
+                }.mapNotNull { it.color }
+                    .map { Color.parseColor(it) }
+            }
+            .map {
+                it.toIntArray()
+            }
+            .subscribe({
+                barsColors.set(it)
+                indicatorColor.set(productScoreInnit.getScoreColor())
+            }, {
+                Timber.e(it.toString())
+            })
     }
 
-    fun onScoreInnitClicked(view: View): Boolean{
-        return if (BuildConfig.DEBUG){
+    fun onScoreInnitClicked(view: View): Boolean {
+        return if (BuildConfig.DEBUG) {
             goToPreferencesNutritionInnit?.invoke()
             true
         } else {
             false
         }
     }
-
 }
 
-fun ProductScoreInnit.formattedScore()="${score.roundToInt()}"
-
-
+fun ProductScoreInnit.formattedScore() = "${score.roundToInt()}"
 
 @BindingAdapter("resolveSmileyInit")
 fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
@@ -261,7 +298,7 @@ fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
 fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit?) {
     val background = view.background
     val color = productScoreInit?.getScoreColor()
-            ?: ContextCompat.getColor(view.context, R.color.grey_text)
+        ?: ContextCompat.getColor(view.context, R.color.grey_text)
     if (background is GradientDrawable) {
         background.setColor(color)
     }
@@ -270,16 +307,16 @@ fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit
 @BindingAdapter("resolveScoreTextColor")
 fun setScoreTextViewColor(textView: TextView, productScoreInnit: ProductScoreInnit?) {
     val scoreColor = productScoreInnit?.getScoreColor()
-            ?: ContextCompat.getColor(textView.context, R.color.black)
+        ?: ContextCompat.getColor(textView.context, R.color.black)
     textView.setTextColor(scoreColor)
 }
 
 @BindingAdapter("resolveScoreBorderColor")
 fun setScoreBorderColor(view: View, productScoreInnit: ProductScoreInnit?) {
     productScoreInnit?.getScoreColor()
-            ?.let {
-                view.setBackgroundColor(it)
-            } ?: view.go()
+        ?.let {
+            view.setBackgroundColor(it)
+        } ?: view.go()
 }
 
 @BindingAdapter("resolveScoreStrokeColor")
@@ -303,16 +340,24 @@ fun setImageViewTintColorFromScore(view: ImageView, color: Int?) {
     }
 }
 
-@BindingAdapter ("colorIndicator")
-fun setColorIndicator(view: ImageView, color:Int?){
-    view.context?.let {context->
-        (ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_indicator, null) as? LayerDrawable)?.apply {
-            color?.let {   (this.findDrawableByLayerId(R.id.init_indicator_color) as? GradientDrawable)?.setColor(color)
-                view.setImageDrawable(this)}
+@BindingAdapter("colorIndicator")
+fun setColorIndicator(view: ImageView, color: Int?) {
+    view.context?.let { context ->
+        (
+            ResourcesCompat.getDrawable(
+                context.resources,
+                R.drawable.innit_gauge_indicator,
+                null
+            ) as? LayerDrawable
+            )?.apply {
+            color?.let {
+                (this.findDrawableByLayerId(R.id.init_indicator_color) as? GradientDrawable)?.setColor(
+                    color
+                )
+                view.setImageDrawable(this)
+            }
         }
     }
-
-
 }
 
 fun ProductScoreInnit?.getScoreColor(): Int? {
@@ -320,4 +365,3 @@ fun ProductScoreInnit?.getScoreColor(): Int? {
         Color.parseColor(it)
     }
 }
-

@@ -8,5 +8,4 @@ interface GeolocationApi {
 
     @GET("/geolocalisation/v1/communes")
     fun getCities(@Query("code_postal") zipcode: String): Single<List<CityJson>>
-
 }

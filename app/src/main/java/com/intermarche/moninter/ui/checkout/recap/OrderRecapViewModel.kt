@@ -65,25 +65,27 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import timber.log.Timber
 import java.util.Locale
 import java.util.concurrent.TimeUnit.MILLISECONDS
+import timber.log.Timber
 
-class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
-                          private val luckyCartUseCase: LuckyCartUseCase,
-                          val orderRecapUseCase: OrderRecapUseCase,
-                          val shoppingCartSummary: ShoppingCartSummary,
-                          val shoppingCart: ShoppingCart,
-                          private val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
-                          val userStoresManager: UserStoresManager,
-                          val orderTotalCommandUseCase: TotalCommandUseCase,
-                          val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-                          val paymentMethodUseCase: PaymentMethodUseCase,
-                          val itmReductionsUseCase: UseItmReductionsUseCase,
-                          private val recapUseCase: RecapUseCase,
-                          val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-                          userProfile: UserProfile,
-                          recommendationUseCase: RecommendationUseCase) : ViewModel(), LifecycleObserver {
+class OrderRecapViewModel(
+    private val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    val orderRecapUseCase: OrderRecapUseCase,
+    val shoppingCartSummary: ShoppingCartSummary,
+    val shoppingCart: ShoppingCart,
+    private val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
+    val userStoresManager: UserStoresManager,
+    val orderTotalCommandUseCase: TotalCommandUseCase,
+    val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    val paymentMethodUseCase: PaymentMethodUseCase,
+    val itmReductionsUseCase: UseItmReductionsUseCase,
+    private val recapUseCase: RecapUseCase,
+    val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    userProfile: UserProfile,
+    recommendationUseCase: RecommendationUseCase
+) : ViewModel(), LifecycleObserver {
 
     private val disposables = CompositeDisposable()
     val orderRecapViewHoldersList = ObservableArrayList<AutobindedViewModel>()
@@ -100,45 +102,62 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        paymentDetailsViewModel = if (FeatureFlippingConfig.isMkpV2Enabled()) PaymentDetailsViewModel(
+        paymentDetailsViewModel =
+            if (FeatureFlippingConfig.isMkpV2Enabled()) PaymentDetailsViewModel(
                 cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
                 fees = paymentMethodUseCase.itmFees,
                 couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
                 discountValue = orderRecap?.getItmOrder()?.discountCodeAmount ?: 0.0,
-                cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0)
-        else PaymentDetailsViewModel(
+                cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0
+            )
+            else PaymentDetailsViewModel(
                 orderTotalCommandUseCase.getCartPrice(ITM_SELLER_ID),
                 paymentMethodUseCase.itmFees,
                 itmReductionsUseCase.cashbackAmount,
                 itmReductionsUseCase.discountAmount,
-                itmReductionsUseCase.vouchersAmount)
+                itmReductionsUseCase.vouchersAmount
+            )
 
-        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(uiCartBenefits = if (FeatureFlippingConfig.isMkpV2Enabled()) orderRecap?.valuations?.toPreOrderStatus()?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()) else shoppingCartSummary.valorization?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()), isGrayBackground = true)
+        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
+            uiCartBenefits = if (FeatureFlippingConfig.isMkpV2Enabled()) orderRecap?.valuations?.toPreOrderStatus()
+                ?.toUiCartBenefits(
+                    Locale.getDefault(),
+                    currency,
+                    userProfile.hasLoyaltyCard()
+                ) else shoppingCartSummary.valorization?.toUiCartBenefits(
+                Locale.getDefault(),
+                currency,
+                userProfile.hasLoyaltyCard()
+            ),
+            isGrayBackground = true
+        )
         addressesViewHolder = OrderRecapAddressesViewHolder(
-                firstName = recapUseCase.account?.firstName,
-                lastName = recapUseCase.account?.lastName,
-                billingAddress = orderRecap?.billingAddress,
-                shippingAddress = if (orderRecap?.isShippingMode() == true) orderRecap?.shippingAddress else null,
-                pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null)
+            firstName = recapUseCase.account?.firstName,
+            lastName = recapUseCase.account?.lastName,
+            billingAddress = orderRecap?.billingAddress,
+            shippingAddress = if (orderRecap?.isShippingMode() == true) orderRecap?.shippingAddress else null,
+            pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null
+        )
 
         if (FeatureFlippingConfig.isMkpV2Enabled()) {
             disposables.add(
-                    getLuckyCartGame()
-                            .subscribeOn(ItmSchedulers.io())
-                            .observeOn(ItmSchedulers.mainThread())
-                            .doOnSubscribe { isLoading.set(true) }
-                            .doFinally {
-                                isLoading.set(false)
-                                pageVisibility.set(true)
-                                prepareViews()
-                            }
-                            .subscribe({ banner ->
-                                           luckyCartBannerViewHolder = LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
-                                               luckyCartUrl.postValue(url)
-                                           })
-                                       }, {
-                                           Timber.e(it)
-                                       })
+                getLuckyCartGame()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { isLoading.set(true) }
+                    .doFinally {
+                        isLoading.set(false)
+                        pageVisibility.set(true)
+                        prepareViews()
+                    }
+                    .subscribe({ banner ->
+                        luckyCartBannerViewHolder =
+                            LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
+                                luckyCartUrl.postValue(url)
+                            })
+                    }, {
+                        Timber.e(it)
+                    })
             )
         }
         recommendationUseCase.updateShouldShowCartRecommendation(true)
@@ -151,19 +170,20 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
 
         orderRecapViewHoldersList.clear()
 
-        //order status
+        // order status
         orderRecapViewHoldersList.add(OrderRecapStatusViewHolder(globalOrderStatus))
         orderRecapViewHoldersList.add(ItemSeparatorViewModel())
 
-        //lucky Cart
+        // lucky Cart
         luckyCartBannerViewHolder?.let {
             orderRecapViewHoldersList.add(it)
         }
 
-        //sellers order recap
+        // sellers order recap
         ordersBySeller.map { (seller, order) ->
             val cartSeller = CartSeller(seller.id, seller.name)
-            orderRecapViewHoldersList.add(SellerOrderRecapViewHolder(
+            orderRecapViewHoldersList.add(
+                SellerOrderRecapViewHolder(
                     cartSeller = cartSeller,
                     sellerPickedPackage = order.selectedPackage,
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
@@ -172,26 +192,31 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
                     transactionId = order.id ?: "",
                     productsNumber = order.itemsNumber ?: 0,
-                    price = PriceFormatter.format(Locale.getDefault(), currency, order.amount
-                            ?: 0.0, true),
+                    price = PriceFormatter.format(
+                        Locale.getDefault(), currency,
+                        order.amount
+                            ?: 0.0,
+                        true
+                    ),
                     orderStatus = order.status
-            ))
+                )
+            )
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())
         }
 
-        //address info
+        // address info
         addressesViewHolder?.let {
             orderRecapViewHoldersList.add(it)
         }
 
-        //comment info
+        // comment info
         recapUseCase.deliveryInstructions?.let {
             if (it.isNotBlank() && recapUseCase.isDeliveryInstructionsOn) {
                 orderRecapViewHoldersList.add(OrderRecapDeliveryCommentViewHolder(message = it))
             }
         }
 
-        //contact info
+        // contact info
         orderRecap?.smsInfos?.phoneNumber?.let {
             if (it.isNotBlank() && orderRecap?.smsInfos?.optin == true) {
                 orderRecapViewHoldersList.add(OrderRecapContactNumberViewHolder(phoneNumber = it))
@@ -199,7 +224,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
         }
         orderRecapViewHoldersList.add(ItemSeparatorViewModel())
 
-        //benefit
+        // benefit
         orderRecapViewHoldersList.add(orderRecapBenefitsViewHolder)
     }
 
@@ -224,17 +249,23 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
 
     @OnLifecycleEvent(ON_CREATE)
     fun deleteCacheAfterOrder() {
-        disposables.add(invalidateCacheAfterOrderUseCase.invalidateCacheAfterOrder()
-                                .subscribeOn(ItmSchedulers.io())
-                                .observeOn(ItmSchedulers.mainThread())
-                                .subscribe({
-                                               Timber.e("Entry removed")
-                                           },
-                                           {
-                                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${OrderRecapViewModel::class.java.simpleName}inValidateCacheAfterOrder")
-                                               Timber.e(it.toString())
-                                           }))
-
+        disposables.add(
+            invalidateCacheAfterOrderUseCase.invalidateCacheAfterOrder()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    {
+                        Timber.e("Entry removed")
+                    },
+                    {
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            it,
+                            "${OrderRecapViewModel::class.java.simpleName}inValidateCacheAfterOrder"
+                        )
+                        Timber.e(it.toString())
+                    }
+                )
+        )
     }
 
     fun getLuckyCartGame(): Single<LuckyCartGameAd> {
@@ -250,54 +281,67 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     }
 
     fun prepareLegacyRecap(onAnimationClick: (url: String) -> Unit): Single<Pair<Store, CheckoutShopAnimationsViewModel>> {
-        return Single.zip(userStoresManager.getStoreOrError(), orderRecapAnimationsInteractor.execute(orderRecapUseCase.getItmOrderId()
-                                                                                                              ?: ""), BiFunction<Store, List<ShopAnimation>, Pair<Store, CheckoutShopAnimationsViewModel>> { store, animations ->
-            Pair(store, animations.toShopAnimationsViewModel(onAnimationClick))
-        })
+        return Single.zip(
+            userStoresManager.getStoreOrError(),
+            orderRecapAnimationsInteractor.execute(
+                orderRecapUseCase.getItmOrderId()
+                    ?: ""
+            ),
+            BiFunction<Store, List<ShopAnimation>, Pair<Store, CheckoutShopAnimationsViewModel>> { store, animations ->
+                Pair(store, animations.toShopAnimationsViewModel(onAnimationClick))
+            }
+        )
     }
 
     override fun onCleared() {
         super.onCleared()
         disposables.clear()
     }
-
 }
 
-class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
-                                 val luckyCartUseCase: LuckyCartUseCase,
-                                 val orderRecapUseCase: OrderRecapUseCase,
-                                 val shoppingCartSummary: ShoppingCartSummary,
-                                 val shoppingCart: ShoppingCart,
-                                 val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
-                                 val userStoresManager: UserStoresManager,
-                                 val orderTotalCommandUseCase: TotalCommandUseCase,
-                                 val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-                                 val paymentMethodUseCase: PaymentMethodUseCase,
-                                 val itmReductionsUseCase: UseItmReductionsUseCase,
-                                 val recapUseCase: RecapUseCase,
-                                 val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-                                 val userProfile: UserProfile,
-                                 val recommendationUseCase: RecommendationUseCase) : Factory {
+class OrderRecapViewModelFactory(
+    val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
+    val luckyCartUseCase: LuckyCartUseCase,
+    val orderRecapUseCase: OrderRecapUseCase,
+    val shoppingCartSummary: ShoppingCartSummary,
+    val shoppingCart: ShoppingCart,
+    val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
+    val userStoresManager: UserStoresManager,
+    val orderTotalCommandUseCase: TotalCommandUseCase,
+    val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    val paymentMethodUseCase: PaymentMethodUseCase,
+    val itmReductionsUseCase: UseItmReductionsUseCase,
+    val recapUseCase: RecapUseCase,
+    val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    val userProfile: UserProfile,
+    val recommendationUseCase: RecommendationUseCase
+) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return OrderRecapViewModel(invalidateCacheAfterOrderUseCase,
-                                   luckyCartUseCase,
-                                   orderRecapUseCase,
-                                   shoppingCartSummary,
-                                   shoppingCart,
-                                   orderRecapAnimationsInteractor,
-                                   userStoresManager,
-                                   orderTotalCommandUseCase,
-                                   chooseDeliveryUseCase,
-                                   paymentMethodUseCase,
-                                   itmReductionsUseCase,
-                                   recapUseCase,
-                                   checkoutAddressesUseCase,
-                                   userProfile,
-                                   recommendationUseCase) as T
+        return OrderRecapViewModel(
+            invalidateCacheAfterOrderUseCase,
+            luckyCartUseCase,
+            orderRecapUseCase,
+            shoppingCartSummary,
+            shoppingCart,
+            orderRecapAnimationsInteractor,
+            userStoresManager,
+            orderTotalCommandUseCase,
+            chooseDeliveryUseCase,
+            paymentMethodUseCase,
+            itmReductionsUseCase,
+            recapUseCase,
+            checkoutAddressesUseCase,
+            userProfile,
+            recommendationUseCase
+        ) as T
     }
 }
 
-class OrderRecapStatusViewHolder(private val cartOrdersStatus: CartOrdersStatus, override val layout: Int = R.layout.order_recap_status_bloc_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderRecapStatusViewHolder(
+    private val cartOrdersStatus: CartOrdersStatus,
+    override val layout: Int = R.layout.order_recap_status_bloc_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     fun getTitle(context: Context): String {
         return when (cartOrdersStatus) {
@@ -328,11 +372,15 @@ class OrderRecapStatusViewHolder(private val cartOrdersStatus: CartOrdersStatus,
     }
 }
 
-class OderRecapBottomInfoViewHolder(override val layout: Int = R.layout.order_recap_bottom_info_layout, override val variable: Int = BR.model) : AutobindedViewModel
+class OderRecapBottomInfoViewHolder(
+    override val layout: Int = R.layout.order_recap_bottom_info_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel
 
 class LuckyCartBannerViewHolder(
-        private val banner: LuckyCartGameAd,
-        private val onClick: ((String) -> Unit)) : AutobindedViewModel {
+    private val banner: LuckyCartGameAd,
+    private val onClick: ((String) -> Unit)
+) : AutobindedViewModel {
     override val layout: Int = R.layout.lucky_cart_banner_layout
     override val variable: Int = BR.model
 
@@ -343,36 +391,43 @@ class LuckyCartBannerViewHolder(
     }
 }
 
-data class CheckoutShopAnimationsViewModel(val animationViewModels: List<CheckoutShopAnimationViewModel>)
+data class CheckoutShopAnimationsViewModel(
+    val animationViewModels: List<CheckoutShopAnimationViewModel>
+)
 
-data class CheckoutShopAnimationViewModel(val title: String,
-                                          val text: String,
-                                          val footer: String?,
-                                          val actionName: String,
-                                          val imageUrl: String?,
-                                          val action: () -> Unit,
-                                          override val layout: Int = R.layout.order_recap_shop_animation_item,
-                                          override val variable: Int = com.intermarche.moninter.BR.model) : AutobindedViewModel {
+data class CheckoutShopAnimationViewModel(
+    val title: String,
+    val text: String,
+    val footer: String?,
+    val actionName: String,
+    val imageUrl: String?,
+    val action: () -> Unit,
+    override val layout: Int = R.layout.order_recap_shop_animation_item,
+    override val variable: Int = com.intermarche.moninter.BR.model
+) : AutobindedViewModel {
 
     val formattedText = text.toHtmlSpanned()
 }
 
-private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit) = CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
+private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit) =
+    CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
 
     val action = actions.firstOrNull() { it.type == URL }
-    return CheckoutShopAnimationViewModel(title = title,
-                                          text = text,
-                                          footer = footerText,
-                                          actionName = action?.text
-                                                  ?: "",
-                                          imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
-                                          action = {
-                                              if (action != null) {
-                                                  onAnimationClick(action.value)
-                                              }
-                                          })
+    return CheckoutShopAnimationViewModel(
+        title = title,
+        text = text,
+        footer = footerText,
+        actionName = action?.text
+            ?: "",
+        imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
+        action = {
+            if (action != null) {
+                onAnimationClick(action.value)
+            }
+        }
+    )
 }
 
 enum class CartOrdersStatus {

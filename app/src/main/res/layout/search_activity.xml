@@ -2,8 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:compat="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    xmlns:bind="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:bind="http://schemas.android.com/tools">
 
     <data>
 
@@ -11,12 +10,14 @@
 
         <variable
             name="autocomplete"
-            type="com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel"/>
+            type="com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel" />
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.search.SearchViewModel" />
 
-        <variable name="homeGalleriesViewModel"
+        <variable
+            name="homeGalleriesViewModel"
             type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
 
     </data>
@@ -51,7 +52,7 @@
                     compat:queryHint="@string/search_query_hint"
                     compat:searchHintIcon="@null"
                     compat:searchIcon="@null"
-                    compat:submitBackground="@color/transparent"/>
+                    compat:submitBackground="@color/transparent" />
 
                 <TextView
                     android:id="@+id/search_terms"
@@ -62,7 +63,7 @@
                     android:ellipsize="end"
                     android:gravity="start|center_vertical"
                     android:singleLine="true"
-                    tools:text='"Choucroute"'/>
+                    tools:text='"Choucroute"' />
 
                 <ImageButton
                     android:id="@+id/search_toggle_button"
@@ -73,9 +74,9 @@
                     android:layout_margin="@dimen/value_8dp"
                     android:contentDescription="@string/search"
                     android:importantForAccessibility="yes"
-                    android:src="@drawable/ic_search"/>
+                    android:src="@drawable/ic_search" />
 
-                <include layout="@layout/toolbar_shopping_cart_summary"/>
+                <include layout="@layout/toolbar_shopping_cart_summary" />
 
             </LinearLayout>
 
@@ -97,7 +98,7 @@
                 <include
                     android:id="@+id/product_list_header"
                     layout="@layout/product_list_header"
-                    compat:layout_scrollFlags="scroll|enterAlways"/>
+                    compat:layout_scrollFlags="scroll|enterAlways" />
             </com.google.android.material.appbar.AppBarLayout>
 
             <!-- Progress Bar -->
@@ -106,7 +107,7 @@
                 style="@style/AppTheme.Progress.Horizontal"
                 android:indeterminate="true"
                 android:visibility="invisible"
-                tools:visibility="visible"/>
+                tools:visibility="visible" />
 
             <!-- List -->
             <androidx.recyclerview.widget.RecyclerView
@@ -114,20 +115,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipChildren="false"
-                compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+                compat:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
             <!-- Empty View -->
             <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-            <include
-                android:id="@+id/search_emptyview"
-                layout="@layout/search_empty_result_layout"
-                bind:model="@{model}"
-                bind:homeGalleriesViewModel="@{homeGalleriesViewModel}"
-                android:visibility="gone"
-                />
+                <include
+                    android:id="@+id/search_emptyview"
+                    layout="@layout/search_empty_result_layout"
+                    bind:model="@{model}"
+                    bind:homeGalleriesViewModel="@{homeGalleriesViewModel}"
+                    android:visibility="gone" />
             </androidx.core.widget.NestedScrollView>
 
 
@@ -137,20 +137,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout="@layout/not_ecommerce_layout"
-                tools:visibility="visible"/>
+                tools:visibility="visible" />
 
             <!-- Suggestions layer -->
 
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/search_completion_layout"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/search_completion_layout"
                 autobind="@{autocomplete.suggestions}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/semi_transparent_shadow" />
 
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:background="@color/white"
-                          android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/scan"
@@ -170,7 +172,7 @@
                         android:src="@drawable/ic_scan_product"
                         compat:layout_constraintBottom_toBottomOf="parent"
                         compat:layout_constraintStart_toStartOf="parent"
-                        compat:layout_constraintTop_toTopOf="parent"/>
+                        compat:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/scan_title"
@@ -181,7 +183,7 @@
                         android:text="@string/scan_title_search"
                         android:textSize="13sp"
                         compat:layout_constraintStart_toEndOf="@id/scan_icon"
-                        compat:layout_constraintTop_toTopOf="parent"/>
+                        compat:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
@@ -190,7 +192,7 @@
                         android:layout_below="@+id/scan_title"
                         android:text="@string/scan_sub_title"
                         compat:layout_constraintStart_toStartOf="@+id/scan_title"
-                        compat:layout_constraintTop_toBottomOf="@id/scan_title"/>
+                        compat:layout_constraintTop_toBottomOf="@id/scan_title" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -200,7 +202,7 @@
                     android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/divider_height"
-                    android:background="@color/divider_white"/>
+                    android:background="@color/divider_white" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/search_last_layout"
@@ -208,14 +210,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
-                    android:visibility="visible"/>
+                    android:visibility="visible" />
             </LinearLayout>
             <!-- Progress Bar -->
             <me.zhanghai.android.materialprogressbar.MaterialProgressBar
                 style="@style/AppTheme.Progress.Horizontal"
                 visible="@{autocomplete.isLoading}"
                 android:indeterminate="true"
-                compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+                compat:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
             <androidx.compose.ui.platform.ComposeView
                 android:id="@+id/fab_filter"
@@ -223,8 +225,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
                 android:visibility="gone"
-                tools:visibility="visible"
-                />
+                tools:visibility="visible" />
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
     </LinearLayout>
 </layout>

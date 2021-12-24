@@ -6,7 +6,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.uitests.utils.*
+import com.intermarche.moninter.uitests.utils.BaseTest
+import com.intermarche.moninter.uitests.utils.StringContainsIgnoreCase
+import com.intermarche.moninter.uitests.utils.clickFixedListItem
+import com.intermarche.moninter.uitests.utils.waitForRecyclerViewNotEmpty
+import com.intermarche.moninter.uitests.utils.waitForViewDisplayed
+import com.intermarche.moninter.uitests.utils.waitUntilActivityVisible
 import com.schibsted.spain.barista.assertion.BaristaListAssertions.assertCustomAssertionAtPosition
 import com.schibsted.spain.barista.assertion.BaristaListAssertions.assertDisplayedAtPosition
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
@@ -15,7 +20,7 @@ import com.schibsted.spain.barista.interaction.BaristaScrollInteractions.scrollT
 import org.hamcrest.Matchers.anyOf
 import org.junit.Test
 
-class `07_Promotions`: BaseTest() {
+class `07_Promotions` : BaseTest() {
 
     @Test
     fun openPromotions() {
@@ -26,8 +31,10 @@ class `07_Promotions`: BaseTest() {
 
         waitForRecyclerViewNotEmpty(R.id.universe_list)
 
-        assertDisplayedAtPosition(R.id.universe_list, 0,
-                R.id.universe_name, R.string.home_shop_promotions)
+        assertDisplayedAtPosition(
+            R.id.universe_list, 0,
+            R.id.universe_name, R.string.home_shop_promotions
+        )
         clickListItem(R.id.universe_list, 0)
 
         checkPromotionsNavigation()
@@ -54,14 +61,17 @@ class `07_Promotions`: BaseTest() {
         waitForViewDisplayed(R.id.families_app_bar)
         takeScreenshot("ProductFamiliesActivity")
 
-        assertCustomAssertionAtPosition(R.id.product_list_recyclerview, 0, R.id.benefit_right,
-            matches(anyOf(
-                withText(StringContainsIgnoreCase("En ce moment !")),
-                withText(StringContainsIgnoreCase("en avantage")),
-                withText(StringContainsIgnoreCase("de remise")),
-                withText(StringContainsIgnoreCase("sur le 2ème")),
-                withText(StringContainsIgnoreCase("sur le 3ème"))
-            )))
+        assertCustomAssertionAtPosition(
+            R.id.product_list_recyclerview, 0, R.id.benefit_right,
+            matches(
+                anyOf(
+                    withText(StringContainsIgnoreCase("En ce moment !")),
+                    withText(StringContainsIgnoreCase("en avantage")),
+                    withText(StringContainsIgnoreCase("de remise")),
+                    withText(StringContainsIgnoreCase("sur le 2ème")),
+                    withText(StringContainsIgnoreCase("sur le 3ème"))
+                )
+            )
+        )
     }
 }
-

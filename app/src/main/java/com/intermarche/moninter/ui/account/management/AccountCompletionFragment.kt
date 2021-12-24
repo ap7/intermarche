@@ -2,20 +2,18 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.content.Context
-import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
-import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
-class AccountCompletionFragment: FullFormFragment() {
+class AccountCompletionFragment : FullFormFragment() {
 
     companion object {
         fun newInstance() = AccountCompletionFragment()
     }
 
-    @Inject override lateinit var viewModel: AccountCompletionViewModel
+    @Inject
+    override lateinit var viewModel: AccountCompletionViewModel
 
     override fun onAccountCreated() {
         requireActivity().injector.releaseSignUpComponent()

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.favourite.UsualProductHeaderViewModel"/>
+            type="com.intermarche.moninter.ui.favourite.UsualProductHeaderViewModel" />
     </data>
 
     <RelativeLayout
@@ -23,7 +24,7 @@
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/value_16dp"
-            android:text="@{model.labelNbrProducts}"/>
+            android:text="@{model.labelNbrProducts}" />
 
         <TextView
             android:id="@+id/txt_editList"
@@ -37,7 +38,7 @@
             android:onClick="@{()->model.onEditClicked()}"
             android:text="@string/modify"
             android:textColor="@color/intermarche_red"
-            tools:visibility="gone"/>
+            tools:visibility="gone" />
 
         <TextView
             android:id="@+id/txt_cancelEdit"
@@ -50,7 +51,7 @@
             android:layout_marginEnd="@dimen/value_32dp"
             android:onClick="@{()->model.onCancelEditClicked()}"
             android:text="@string/cancel"
-            android:textColor="@color/intermarche_red"/>
+            android:textColor="@color/intermarche_red" />
 
         <TextView
             android:id="@+id/txt_removeSelectedProducts"
@@ -65,7 +66,7 @@
             android:layout_alignParentEnd="true"
             android:onClick="@{()->model.onRemoveClicked()}"
             android:text="@string/remove"
-            android:textColor="@color/text_filter_clear"/>
+            android:textColor="@color/text_filter_clear" />
     </RelativeLayout>
 
 </layout>

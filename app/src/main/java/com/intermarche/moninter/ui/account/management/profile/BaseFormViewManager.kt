@@ -13,10 +13,12 @@ import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.wording
 
-abstract class BaseFormViewManager(view: View,
-                                   private val form: AccountProfileViewModel.FormModel,
-                                   genders: List<Account.Gender>,
-                                   submitForm: () -> Unit) : FormViewManager {
+abstract class BaseFormViewManager(
+    view: View,
+    private val form: AccountProfileViewModel.FormModel,
+    genders: List<Account.Gender>,
+    submitForm: () -> Unit
+) : FormViewManager {
 
     private val genderView by view.bindView<OptionalSpinner>(R.id.account_profil_gender_autocomplete)
     protected val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
@@ -37,19 +39,21 @@ abstract class BaseFormViewManager(view: View,
 
         firstNameView.applyWithoutHintAnimation {
             wording = form.firstName
-
         }
 
         lastNameView.applyWithoutHintAnimation {
             wording = form.lastName
         }
 
-        val phonesValidation: (String?) -> Boolean = { !phoneView.isEmpty() || !cellPhoneView.isEmpty() }
+        val phonesValidation: (String?) -> Boolean =
+            { !phoneView.isEmpty() || !cellPhoneView.isEmpty() }
         phoneView.applyWithoutHintAnimation {
             validator = { value, required ->
-                Field.CompositeField(Field.PhoneField(HOME, { form.country }),
-                                     phonesValidation,
-                                     R.string.account_profile_error_field_phones).validate(value, required)
+                Field.CompositeField(
+                    Field.PhoneField(HOME, { form.country }),
+                    phonesValidation,
+                    R.string.account_profile_error_field_phones
+                ).validate(value, required)
             }
             wording = form.phone
             textChangeListener = {
@@ -65,9 +69,11 @@ abstract class BaseFormViewManager(view: View,
 
         cellPhoneView.applyWithoutHintAnimation {
             validator = { value, required ->
-                Field.CompositeField(Field.PhoneField(MOBILE, { form.country }),
-                                     phonesValidation,
-                                     R.string.account_profile_error_field_phones).validate(value, required)
+                Field.CompositeField(
+                    Field.PhoneField(MOBILE, { form.country }),
+                    phonesValidation,
+                    R.string.account_profile_error_field_phones
+                ).validate(value, required)
             }
             wording = form.cellPhone
             textChangeListener = {

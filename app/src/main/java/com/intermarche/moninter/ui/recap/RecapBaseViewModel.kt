@@ -15,13 +15,14 @@ import io.reactivex.disposables.CompositeDisposable
 abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
     val disposable = CompositeDisposable()
 
-    //Footer Data
-    val price = totalCommandUseCase.totalPayable.toFlowable(BackpressureStrategy.LATEST).toLiveData()
+    // Footer Data
+    val price =
+        totalCommandUseCase.totalPayable.toFlowable(BackpressureStrategy.LATEST).toLiveData()
     val count: MutableLiveData<Int> = MutableLiveData(totalCommandUseCase.count)
     val savings: MutableLiveData<Double> = MutableLiveData(totalCommandUseCase.savings)
 
-    //Actions
-    //action next's value: if true : keep current activity alive else finish it.
+    // Actions
+    // action next's value: if true : keep current activity alive else finish it.
     var actionNext = LiveEvent<Unit>()
     var actionEditShippingAddress = LiveEvent<UserAddress?>()
     var actionEditBillingAddress = LiveEvent<BillingAddress?>()
@@ -29,13 +30,19 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : Vi
     val isValid: MutableLiveData<Boolean> = MutableLiveData(true)
     val isLoading: MutableLiveData<Boolean> = MutableLiveData(false)
 
-    var cartFooterViewModel = CartFooterViewModel(price, count, savings, MutableLiveData(string.op_cart_footer_next), isValid, isLoading) {
+    var cartFooterViewModel = CartFooterViewModel(
+        price,
+        count,
+        savings,
+        MutableLiveData(string.op_cart_footer_next),
+        isValid,
+        isLoading
+    ) {
         saveRecap()
         actionNext.pushEvent(Unit)
     }
 
     abstract fun saveRecap()
-
 
     override fun onCleared() {
         super.onCleared()

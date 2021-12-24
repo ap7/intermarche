@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.faq
 
 import com.google.gson.GsonBuilder
-import com.intermarche.moninter.featureflipping.FAQ_REMOTE_KEY
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.faq.FAQResponse
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.featureflipping.FAQ_REMOTE_KEY
 import io.reactivex.Single
 
 class FAQRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : FAQRepository {

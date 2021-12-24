@@ -19,7 +19,8 @@ class LoadedVouchersFragment : BaseFragment() {
         fun newInstance(): LoadedVouchersFragment = LoadedVouchersFragment()
     }
 
-    @Inject lateinit var viewModelFactory: UserVouchersViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: UserVouchersViewModelFactory
     lateinit var viewModel: UserVouchersViewModel
     lateinit var bindings: VouchersLoadedFragmentBinding
 
@@ -28,9 +29,13 @@ class LoadedVouchersFragment : BaseFragment() {
         injector.appComponent().inject(this)
     }
 
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.vouchers_loaded_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings =
+            DataBindingUtil.inflate(inflater, R.layout.vouchers_loaded_fragment, container, false)
         return bindings.root
     }
 
@@ -39,6 +44,4 @@ class LoadedVouchersFragment : BaseFragment() {
         viewModel = getActivityViewModel { viewModelFactory.supply() }
         bindings.model = viewModel
     }
-
-
 }

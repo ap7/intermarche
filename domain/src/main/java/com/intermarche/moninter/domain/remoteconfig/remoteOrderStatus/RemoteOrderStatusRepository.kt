@@ -16,14 +16,16 @@ interface RemoteOrderStatusRepository {
 
 @Parcelize
 data class RemoteOrderStatusConfig(
-        @SerializedName("mkp") val marketPlaceOrderStatus: List<RemoteOrderStatusItem>,
-        @SerializedName("itm") val itmOrderStatus: List<RemoteOrderStatusItem>) : Parcelable
+    @SerializedName("mkp") val marketPlaceOrderStatus: List<RemoteOrderStatusItem>,
+    @SerializedName("itm") val itmOrderStatus: List<RemoteOrderStatusItem>
+) : Parcelable
 
 @Parcelize
 data class RemoteOrderStatusItem(
-        @SerializedName("status") val status: String,
-        @SerializedName("label") val label: String,
-        @SerializedName("color") val color: String) : Parcelable
+    @SerializedName("status") val status: String,
+    @SerializedName("label") val label: String,
+    @SerializedName("color") val color: String
+) : Parcelable
 
 fun RemoteOrderStatusConfig.getRemoteMkpOrderLabel(status: ORDER_STATUS): String? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toString() }?.label
@@ -31,7 +33,7 @@ fun RemoteOrderStatusConfig.getRemoteMkpOrderLabel(status: ORDER_STATUS): String
 
 fun RemoteOrderStatusConfig.getRemoteMkpOrderColor(status: ORDER_STATUS): Int? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toString() }?.color?.let {
-        Color.parseColor("#${it}")
+        Color.parseColor("#$it")
     }
 }
 
@@ -41,15 +43,12 @@ fun RemoteOrderStatusConfig.getRemoteItmOrderLabel(status: OrderPlaced.Status): 
 
 fun RemoteOrderStatusConfig.getRemoteItmOrderColor(status: OrderPlaced.Status): Int? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toOriginalString() }?.color?.let {
-        Color.parseColor("#${it}")
+        Color.parseColor("#$it")
     }
 }
 
 fun RemoteOrderStatusConfig.getRemoteItmOrderColor(status: OrderPlacedV2Created.Status): Int? {
     return this.marketPlaceOrderStatus.firstOrNull { it.status == status.toOriginalString() }?.color?.let {
-        Color.parseColor("#${it}")
+        Color.parseColor("#$it")
     }
 }
-
-
-

@@ -10,7 +10,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.BANNER_REMOTE_KEY
 import io.reactivex.Observable
-import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,14 +18,15 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 
-
 @RunWith(MockitoJUnitRunner::class)
 class RemoteBannersRepositoryImplTest {
 
-    @Mock lateinit var remoteConfigContract: RemoteConfigContract
+    @Mock
+    lateinit var remoteConfigContract: RemoteConfigContract
     val gson = buildGson()
 
     lateinit var repository: RemoteBannersRepository
+
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
@@ -38,7 +38,8 @@ class RemoteBannersRepositoryImplTest {
     fun should_parse_banners() {
         // Given
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
-                Observable.just("""
+            Observable.just(
+                """
                     [
                         {
                           "id":"fid_stickers",
@@ -49,27 +50,35 @@ class RemoteBannersRepositoryImplTest {
                           "endDate": "2021-09-12"
                         }
                      ]
-                """.trimIndent()))
+                """.trimIndent()
+            )
+        )
 
         // When
         val res = repository.getBanners().test()
 
         // Then
         res.assertComplete()
-        res.assertValue(listOf(Banner(
-            id = FID_STICKERS,
-            screen = "fid",
-            url = "fullinvesti_stickers_digital_album.png",
-            target = "PYR",
-            startDate = LocalDate.of(2021, 4, 1),
-            endDate = LocalDate.of(2021, 9, 12))))
+        res.assertValue(
+            listOf(
+                Banner(
+                    id = FID_STICKERS,
+                    screen = "fid",
+                    url = "fullinvesti_stickers_digital_album.png",
+                    target = "PYR",
+                    startDate = LocalDate.of(2021, 4, 1),
+                    endDate = LocalDate.of(2021, 9, 12)
+                )
+            )
+        )
     }
 
     @Test
     fun should_get_banner_with_specified_id() {
         // Given
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
-                Observable.just("""
+            Observable.just(
+                """
                     [
                         {
                           "id":"fid_stickers",
@@ -79,28 +88,33 @@ class RemoteBannersRepositoryImplTest {
                         },
                         {}
                      ]
-                """.trimIndent()))
+                """.trimIndent()
+            )
+        )
 
         // When
         val res = repository.getBannerById(FID_STICKERS).test()
 
         // Then
         res.assertComplete()
-        res.assertValue(Banner(
+        res.assertValue(
+            Banner(
                 id = FID_STICKERS,
                 screen = "fid",
                 url = "fullinvesti_stickers_digital_album.png",
                 target = "PYR",
                 startDate = null,
-                endDate = null))
-
+                endDate = null
+            )
+        )
     }
 
     @Test
     fun should_error_when_banner_with_id_unavailable() {
         // Given
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
-                Observable.just("[]"))
+            Observable.just("[]")
+        )
 
         // When
         val res = repository.getBannerById(FID_STICKERS).test()
@@ -112,7 +126,8 @@ class RemoteBannersRepositoryImplTest {
     @Test
     fun should_skip_malformed_banners() {
         given(remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)).willReturn(
-            Observable.just("""
+            Observable.just(
+                """
                     [
                         {
                           "screen":"fid",    
@@ -136,19 +151,26 @@ class RemoteBannersRepositoryImplTest {
                         }
                         
                      ]
-                """.trimIndent()))
+                """.trimIndent()
+            )
+        )
 
         // When
         val res = repository.getBanners().test()
 
         // Then
         res.assertComplete()
-        res.assertValue(listOf(Banner(
-            id = FID_STICKERS,
-            screen = "fid",
-            url = "fullinvesti_stickers_digital_album.png",
-            target = "PYR",
-            startDate = null,
-            endDate = LocalDate.of(2021, 9, 12))))
+        res.assertValue(
+            listOf(
+                Banner(
+                    id = FID_STICKERS,
+                    screen = "fid",
+                    url = "fullinvesti_stickers_digital_album.png",
+                    target = "PYR",
+                    startDate = null,
+                    endDate = LocalDate.of(2021, 9, 12)
+                )
+            )
+        )
     }
 }

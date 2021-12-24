@@ -17,8 +17,11 @@ import com.intermarche.moninter.utils.android.capitalized
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import java.util.Locale
 
-
-class ProductInfoViewModel(private val productInfo: ProductInformations?, val origin: OriginInfosProductType?, private val isPresentAlcoholProduct: Boolean? = false) {
+class ProductInfoViewModel(
+    private val productInfo: ProductInformations?,
+    val origin: OriginInfosProductType?,
+    private val isPresentAlcoholProduct: Boolean? = false
+) {
     val hasOrigin = origin != null
     val sectionLabel = productInfo?.label
 
@@ -38,7 +41,12 @@ class ProductInfoViewModel(private val productInfo: ProductInformations?, val or
         }
 
         if (hasOrigin) {
-            sections.add(ProductInfoItemView(label = context.getString(R.string.product_details_origin), value = getOrigin(context).toHtmlSpanned()))
+            sections.add(
+                ProductInfoItemView(
+                    label = context.getString(R.string.product_details_origin),
+                    value = getOrigin(context).toHtmlSpanned()
+                )
+            )
         }
 
         productInfo?.sections?.forEach {
@@ -50,23 +58,55 @@ class ProductInfoViewModel(private val productInfo: ProductInformations?, val or
         }
 
         return sections
-
     }
 }
 
 fun OriginInfo.format(context: Context): String {
     return when (this.originInfoKeys) {
-        ORIGIN_INFO_KEY.FISHING_ZONE -> context.getString(R.string.product_details_fishing_zone, this.formatValue())
-        ORIGIN_INFO_KEY.FISHING_SUB_ZONE -> context.getString(R.string.product_details_sub_fishing_zone, this.formatValue())
-        ORIGIN_INFO_KEY.ORIGIN -> context.getString(R.string.product_details_origin_country, this.formatValue())
-        ORIGIN_INFO_KEY.CATEGORY -> context.getString(R.string.product_details_category, this.formatValue())
-        ORIGIN_INFO_KEY.CALIBRE -> context.getString(R.string.product_details_calibre, this.formatValue())
-        ORIGIN_INFO_KEY.TREATMENT -> context.getString(R.string.product_details_treatement, this.formatValue())
-        ORIGIN_INFO_KEY.VARIETY -> context.getString(R.string.product_details_origin_variety, this.formatValue())
-        ORIGIN_INFO_KEY.KILLED_AT -> context.getString(R.string.product_details_origin_killed_at, this.formatValue())
-        ORIGIN_INFO_KEY.BORN_AT -> context.getString(R.string.product_details_origin_borned_at, this.formatValue())
-        ORIGIN_INFO_KEY.SPECIE -> context.getString(R.string.product_details_specie, this.formatValue())
-        ORIGIN_INFO_KEY.RAISED_AT -> context.getString(R.string.product_details_origin_raised_at, this.formatValue())
+        ORIGIN_INFO_KEY.FISHING_ZONE -> context.getString(
+            R.string.product_details_fishing_zone,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.FISHING_SUB_ZONE -> context.getString(
+            R.string.product_details_sub_fishing_zone,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.ORIGIN -> context.getString(
+            R.string.product_details_origin_country,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.CATEGORY -> context.getString(
+            R.string.product_details_category,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.CALIBRE -> context.getString(
+            R.string.product_details_calibre,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.TREATMENT -> context.getString(
+            R.string.product_details_treatement,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.VARIETY -> context.getString(
+            R.string.product_details_origin_variety,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.KILLED_AT -> context.getString(
+            R.string.product_details_origin_killed_at,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.BORN_AT -> context.getString(
+            R.string.product_details_origin_borned_at,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.SPECIE -> context.getString(
+            R.string.product_details_specie,
+            this.formatValue()
+        )
+        ORIGIN_INFO_KEY.RAISED_AT -> context.getString(
+            R.string.product_details_origin_raised_at,
+            this.formatValue()
+        )
     }
 }
 

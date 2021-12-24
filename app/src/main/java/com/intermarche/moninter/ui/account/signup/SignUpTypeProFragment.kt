@@ -23,7 +23,11 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class SignUpTypeProFragment : BasePlacesFragment(), FullFormViewModel.Listener, OnConnectionFailedListener, OnAddressResolved {
+class SignUpTypeProFragment :
+    BasePlacesFragment(),
+    FullFormViewModel.Listener,
+    OnConnectionFailedListener,
+    OnAddressResolved {
 
     companion object {
         fun newInstance() = SignUpTypeProFragment()
@@ -33,17 +37,33 @@ class SignUpTypeProFragment : BasePlacesFragment(), FullFormViewModel.Listener, 
 
     private fun onSuccessValidation() {
         requireActivity().finish()
-        goTo(EmailActivationActivity.createFirstStepIntent(requireActivity(), viewModel.form.email!!), SHOW_EMAIL_ACTIVATION_PRO)
+        goTo(
+            EmailActivationActivity.createFirstStepIntent(
+                requireActivity(),
+                viewModel.form.email!!
+            ),
+            SHOW_EMAIL_ACTIVATION_PRO
+        )
     }
 
     private var alertDialog: AlertDialog? = null
 
     private lateinit var binding: SignupIdentityFormProFragmentBinding
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject
+    lateinit var viewModel: SignUpViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.signup_identity_form_pro_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.signup_identity_form_pro_fragment,
+            container,
+            false
+        )
         binding.model = viewModel
         tagManager.sendSecondViewCreateAccountParticular()
         return binding.root
@@ -59,17 +79,24 @@ class SignUpTypeProFragment : BasePlacesFragment(), FullFormViewModel.Listener, 
         requireActivity().injector.signUpComponent().inject(this)
     }
 
-
     override fun onAccountCreated() {
         if (isAdded) {
-            tagManager.tagEvent(requireContext(), eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_account_creation_identity_create))
+            tagManager.tagEvent(
+                requireContext(),
+                eventLabel = getString(R.string.event_label_succes),
+                appellant = getString(R.string.interaction_account_creation_identity_create)
+            )
         }
         onSuccessValidation()
     }
 
     override fun onError(error: Throwable) {
         if (isAdded) {
-            tagManager.tagEvent(requireContext(), eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
+            tagManager.tagEvent(
+                requireContext(),
+                eventLabel = getString(R.string.event_label_fail),
+                appellant = getString(R.string.interaction_account_creation_identity_create)
+            )
         }
 
         when (error) {
@@ -119,7 +146,8 @@ class SignUpTypeProFragment : BasePlacesFragment(), FullFormViewModel.Listener, 
     override val onAddressResolvedListener: OnAddressResolved
         get() = this
 
-    override fun getAutoCompleteAddress() = binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
+    override fun getAutoCompleteAddress() =
+        binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
 
     override fun updateAddressFieldInViewModel(text: String) {
         viewModel.form.address = text

@@ -24,10 +24,15 @@ import io.reactivex.disposables.Disposable
 import timber.log.Timber
 
 class AccountSavThemesViewModelFactory(private val savRepository: SavRepository) {
-    fun supply(onSavThemeClick: (SavTheme) -> Unit, openAppSavTheme: Boolean) = AccountSavThemesViewModel(savRepository, onSavThemeClick, openAppSavTheme)
+    fun supply(onSavThemeClick: (SavTheme) -> Unit, openAppSavTheme: Boolean) =
+        AccountSavThemesViewModel(savRepository, onSavThemeClick, openAppSavTheme)
 }
 
-class AccountSavThemesViewModel(private val savRepository: SavRepository, private val onSavThemeClick: (SavTheme) -> Unit, val openAppSavTheme: Boolean) : ViewModel(), LifecycleObserver {
+class AccountSavThemesViewModel(
+    private val savRepository: SavRepository,
+    private val onSavThemeClick: (SavTheme) -> Unit,
+    val openAppSavTheme: Boolean
+) : ViewModel(), LifecycleObserver {
 
     val savThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -42,11 +47,11 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository, privat
     @OnLifecycleEvent(ON_RESUME)
     fun onResume() {
         disposable = savRepository.getThemesForSav()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isProgressVisible.set(true) }
-                .doFinally { isProgressVisible.set(false) }
-                .subscribe(::onThemesSuccess, ::onErrorResponse)
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .doOnSubscribe { isProgressVisible.set(true) }
+            .doFinally { isProgressVisible.set(false) }
+            .subscribe(::onThemesSuccess, ::onErrorResponse)
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -62,15 +67,16 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository, privat
         } else {
             displayThemeList(themesList)
         }
-
     }
 
     private fun displayThemeList(themesList: List<SavTheme>) {
         emptyState.set(null)
         savThemesList.clear()
-        savThemesList.addAll(themesList.map {
-            AccountSavThemeViewModel(it, ::onThemeClick)
-        })
+        savThemesList.addAll(
+            themesList.map {
+                AccountSavThemeViewModel(it, ::onThemeClick)
+            }
+        )
     }
 
     private fun onThemeClick(savTheme: SavTheme) {
@@ -79,8 +85,14 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository, privat
 
     private fun onErrorResponse(throwable: Throwable) {
         Timber.e(throwable)
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = string.retry, onClick = ::onResume)
-        )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = throwable.toCommonErrorStringRes(),
+                imageRes = drawable.img_warning_connect,
+                actions = listOf(
+                    ActionViewModel(actionRes = string.retry, onClick = ::onResume)
+                )
+            )
+        )
     }
 }

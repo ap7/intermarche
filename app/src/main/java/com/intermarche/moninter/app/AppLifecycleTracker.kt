@@ -5,10 +5,10 @@ import android.app.Application
 import android.os.Bundle
 import com.intermarche.moninter.analytics.TagManager
 
-
 class AppLifecycleTracker(val tagManager: TagManager) : Application.ActivityLifecycleCallbacks {
 
     private var activeActivityCount = 0
+
     // is ChangingConfiguration is true only during onPause and onStop so we have to keep it in class
     // field to avoid sending tag after screen rotation
     private var isChangingConfiguration = false

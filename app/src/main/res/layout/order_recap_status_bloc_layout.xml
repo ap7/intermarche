@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model"
+
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.recap.OrderRecapStatusViewHolder" />
 
-        <import type="android.view.View"/>
+        <import type="android.view.View" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -18,7 +21,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <ImageView android:id="@+id/order_recap_picto"
+        <ImageView
+            android:id="@+id/order_recap_picto"
             android:layout_height="@dimen/value_80dp"
             android:layout_marginBottom="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_16dp"
@@ -27,7 +31,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView android:fontFamily="@font/opensans"
+        <TextView
+            android:fontFamily="@font/opensans"
             android:id="@+id/order_recap_title_bold"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
@@ -41,7 +46,7 @@
             app:layout_constraintStart_toEndOf="@id/order_recap_picto"
             app:layout_constraintBottom_toBottomOf="@+id/order_recap_picto"
             app:layout_constraintTop_toTopOf="@+id/order_recap_picto"
-            tools:text="@string/order_recap_status_title_all_success"/>
+            tools:text="@string/order_recap_status_title_all_success" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -52,10 +57,12 @@
             app:layout_constraintTop_toBottomOf="@id/order_recap_picto"
             android:orientation="vertical">
 
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <TextView android:id="@+id/order_status_desc"
+                <TextView
+                    android:id="@+id/order_status_desc"
                     style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -64,9 +71,10 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="@string/order_recap_status_desc_all_success"/>
+                    tools:text="@string/order_recap_status_desc_all_success" />
 
-                <View android:id="@+id/order_status_desc_foreground"
+                <View
+                    android:id="@+id/order_status_desc_foreground"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:visibility="@{model.foregroundVisibility ? View.VISIBLE : View.GONE}"
@@ -80,7 +88,8 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-            <LinearLayout android:id="@+id/see_more"
+            <LinearLayout
+                android:id="@+id/see_more"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/value_16dp"
@@ -91,7 +100,8 @@
                 android:visibility="@{model.seeMoreButtonVisibility ? View.VISIBLE : View.GONE}"
                 android:onClick="@{() -> model.onSeeAllClick()}">
 
-                <TextView android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/value_8dp"
@@ -100,7 +110,7 @@
                     android:text="@string/signup_rgpd_see_more"
                     android:textColor="@color/color_accent_state_list"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
             </LinearLayout>
 

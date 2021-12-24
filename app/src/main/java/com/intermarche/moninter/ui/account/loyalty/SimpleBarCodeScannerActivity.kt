@@ -12,15 +12,15 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-
 // TOOD move to another folder. which one? shared?
 class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
 
     companion object {
         const val BARCODE_ACTIVITY_TITLE_EXTRA_KEY = "BARCODE_ACTIVITY_TITLE_EXTRA_KEY"
-        fun createIntent(source: Context, title: String?) = source.intentFor<SimpleBarCodeScannerActivity>().apply {
-            putExtra(BARCODE_ACTIVITY_TITLE_EXTRA_KEY, title)
-        }
+        fun createIntent(source: Context, title: String?) =
+            source.intentFor<SimpleBarCodeScannerActivity>().apply {
+                putExtra(BARCODE_ACTIVITY_TITLE_EXTRA_KEY, title)
+            }
     }
 
     override fun injectViewModel() {
@@ -37,16 +37,20 @@ class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
 
     override val actionDetector: () -> Unit = {
         compositeDisposable += barCodeviewModel.observeBarcode()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ barcodeNotification ->
-                               notifyDetection()
-                               setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification.displayValue) })
-                               finish()
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeBarcode()")
-                           })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ barcodeNotification ->
+                notifyDetection()
+                setResult(
+                    Activity.RESULT_OK,
+                    Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification.displayValue) }
+                )
+                finish()
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeBarcode()"
+                )
+            })
     }
 }
-
-

@@ -8,7 +8,8 @@ class ProductsByScoreDao(context: Context) {
         private const val SEEN_EXPLANATION = "warning_seen"
     }
 
-    private val sharedPref = context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
+    private val sharedPref =
+        context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
 
     fun saveExplanationState(seen: Boolean) {
         sharedPref.edit().putBoolean(SEEN_EXPLANATION, seen).apply()
@@ -17,5 +18,4 @@ class ProductsByScoreDao(context: Context) {
     fun getExplanationState(): Boolean {
         return sharedPref.getBoolean(SEEN_EXPLANATION, false)
     }
-
 }

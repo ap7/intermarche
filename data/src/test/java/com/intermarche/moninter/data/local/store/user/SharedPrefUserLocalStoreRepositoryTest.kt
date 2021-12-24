@@ -8,10 +8,8 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.once
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
@@ -19,25 +17,26 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [Build.VERSION_CODES.P])
 class SharedPrefUserLocalStoreRepositoryTest {
 
     val store = Store(
-            id = "storeId",
-            tradeNameLabel = "tradeNameLabel",
-            modelLabel = "modelLabel",
-            contact = null,
-            address = Address(address = "address",
-                              latLon = LatLon(0.0, 0.0),
-                              townLabel = "townLabel",
-                              postCode = "12345"),
-            services = emptyList(),
-            eCommerceServices = emptyList(),
-            openingDays = emptyList(),
-            distance = null,
-            exceptionalDates = null
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = null,
+        address = Address(
+            address = "address",
+            latLon = LatLon(0.0, 0.0),
+            townLabel = "townLabel",
+            postCode = "12345"
+        ),
+        services = emptyList(),
+        eCommerceServices = emptyList(),
+        openingDays = emptyList(),
+        distance = null,
+        exceptionalDates = null
     )
 
     @Test
@@ -60,7 +59,10 @@ class SharedPrefUserLocalStoreRepositoryTest {
         val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
 
         // When
-        RuntimeEnvironment.application.getSharedPreferences("STORE_PREFERENCES", Context.MODE_PRIVATE).edit().putString("LOCAL_STORE", "CORRUPTED").apply()
+        RuntimeEnvironment.application.getSharedPreferences(
+            "STORE_PREFERENCES",
+            Context.MODE_PRIVATE
+        ).edit().putString("LOCAL_STORE", "CORRUPTED").apply()
 
         val hasLocalStore = repository.hasLocalStore()
         val localStore = repository.getLocalStore()
@@ -98,6 +100,4 @@ class SharedPrefUserLocalStoreRepositoryTest {
         // Then
         verify(gson, never()).fromJson<Store>(any<String>(), any(Store::class.java))
     }
-
-
 }

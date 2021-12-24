@@ -40,11 +40,10 @@ import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
 import io.reactivex.android.MainThreadDisposable
 import timber.log.Timber
-import java.lang.IllegalArgumentException
-
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
-inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = unsafeLazy { findViewById<View>(viewId) as T }
+inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> =
+    unsafeLazy { findViewById<View>(viewId) as T }
 
 const val DEBOUNCE_CLICK = 1000
 
@@ -54,14 +53,18 @@ fun View.hideKeyboard() {
 }
 
 fun View.showKeyboard() {
-    context.inputMethodManager.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
+    context.inputMethodManager.toggleSoftInput(
+        InputMethodManager.SHOW_FORCED,
+        InputMethodManager.HIDE_IMPLICIT_ONLY
+    )
 }
 
 fun View.removeOnClickListener() = setOnClickListener(null)
 
-inline fun <reified T : View> View.inflateStub(resId: Int) = findViewById<ViewStub>(resId).inflate() as T
+inline fun <reified T : View> View.inflateStub(resId: Int) =
+    findViewById<ViewStub>(resId).inflate() as T
 
-fun View.setContentDescription(resId: Int): Unit {
+fun View.setContentDescription(resId: Int) {
     contentDescription = context.getString(resId)
 }
 
@@ -70,22 +73,25 @@ fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
         alpha = 0.0f
         visibility = View.VISIBLE
         animate().alpha(1.0f)
-                .setDuration(duration.duration)
-                .setListener(null)
+            .setDuration(duration.duration)
+            .setListener(null)
     }
 }
 
-
-fun View.fadeOut(duration: AnimationDuration = MEDIUM, gone: Boolean = false, onEnd: (() -> Unit)? = null) {
+fun View.fadeOut(
+    duration: AnimationDuration = MEDIUM,
+    gone: Boolean = false,
+    onEnd: (() -> Unit)? = null
+) {
     if (visibility == View.VISIBLE) {
         animate().alpha(0.0f)
-                .setDuration(duration.duration)
-                .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        visibility = if (gone) View.GONE else View.INVISIBLE
-                        onEnd?.invoke()
-                    }
-                })
+            .setDuration(duration.duration)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    visibility = if (gone) View.GONE else View.INVISIBLE
+                    onEnd?.invoke()
+                }
+            })
     }
 }
 
@@ -203,7 +209,8 @@ fun View.collapse(then: (() -> Unit)? = null) {
             if (interpolatedTime == 1f) {
                 visibility = View.GONE
             } else {
-                layoutParams.height = initialLayoutHeight - (initialLayoutHeight * interpolatedTime).toInt()
+                layoutParams.height =
+                    initialLayoutHeight - (initialLayoutHeight * interpolatedTime).toInt()
                 requestLayout()
             }
         }
@@ -234,7 +241,6 @@ val View.locationOnScreen: Point
             return Point(it[0], it[1])
         }
     }
-
 
 // TextView
 var TextInputLayout.wording: String?
@@ -274,15 +280,17 @@ inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
     (0 until childCount).forEach { f(getChildAt(it)) }
 }
 
-fun ViewGroup.inflate(layoutId: Int, attachToRoot: Boolean = false): View = LayoutInflater.from(context).inflate(layoutId, this, attachToRoot)
+fun ViewGroup.inflate(layoutId: Int, attachToRoot: Boolean = false): View =
+    LayoutInflater.from(context).inflate(layoutId, this, attachToRoot)
 
-fun ViewGroup.addView(layoutId: Int, layoutParams: LayoutParams? = null): View = inflate(layoutId).also {
-    if (layoutParams == null) {
-        this.addView(it)
-    } else {
-        this.addView(it, layoutParams)
+fun ViewGroup.addView(layoutId: Int, layoutParams: LayoutParams? = null): View =
+    inflate(layoutId).also {
+        if (layoutParams == null) {
+            this.addView(it)
+        } else {
+            this.addView(it, layoutParams)
+        }
     }
-}
 
 fun ViewGroup.getTopCoordinateOfChild(child: View?): Int {
     val offsetViewBounds = Rect()
@@ -296,7 +304,8 @@ fun ViewGroup.getTopCoordinateOfChild(child: View?): Int {
 }
 
 val ViewGroup.children: Sequence<View>
-    get() = if (childCount == 0) emptySequence() else (0..childCount).mapNotNull { getChildAt(it) }.asSequence()
+    get() = if (childCount == 0) emptySequence() else (0..childCount).mapNotNull { getChildAt(it) }
+        .asSequence()
 
 fun <T : View> T.observeClicks(): Observable<T> {
     return Observable.create<T> { emitter ->
@@ -321,7 +330,12 @@ var TextView.drawableLeft: Drawable?
     get() = compoundDrawables[0]
     set(value) {
         val compoundDrawables = compoundDrawables
-        setCompoundDrawablesWithIntrinsicBounds(value, compoundDrawables[1], compoundDrawables[2], compoundDrawables[3])
+        setCompoundDrawablesWithIntrinsicBounds(
+            value,
+            compoundDrawables[1],
+            compoundDrawables[2],
+            compoundDrawables[3]
+        )
     }
 
 fun TextView.setDrawableTop(@DrawableRes drawableRes: Int?) {
@@ -336,7 +350,12 @@ var TextView.drawableTop: Drawable?
     get() = compoundDrawables[1]
     set(value) {
         val compoundDrawables = compoundDrawables
-        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], value, compoundDrawables[2], compoundDrawables[3])
+        setCompoundDrawablesWithIntrinsicBounds(
+            compoundDrawables[0],
+            value,
+            compoundDrawables[2],
+            compoundDrawables[3]
+        )
     }
 
 fun TextView.setDrawableRight(@DrawableRes drawableRes: Int?) {
@@ -347,7 +366,12 @@ var TextView.drawableRight: Drawable?
     get() = compoundDrawables[2]
     set(value) {
         val compoundDrawables = compoundDrawables
-        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], value, compoundDrawables[3])
+        setCompoundDrawablesWithIntrinsicBounds(
+            compoundDrawables[0],
+            compoundDrawables[1],
+            value,
+            compoundDrawables[3]
+        )
     }
 
 fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int?) {
@@ -358,7 +382,12 @@ var TextView.drawableBottom: Drawable?
     get() = compoundDrawables[3]
     set(value) {
         val compoundDrawables = compoundDrawables
-        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], compoundDrawables[2], value)
+        setCompoundDrawablesWithIntrinsicBounds(
+            compoundDrawables[0],
+            compoundDrawables[1],
+            compoundDrawables[2],
+            value
+        )
     }
 
 /**
@@ -368,7 +397,12 @@ var TextView.drawableBottom: Drawable?
  * @param args the varargs to apply to the string or plurals that is used
  * @param quantity the quantity to apply to the plurals
  */
-fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? = null, quantity: Int, vararg args: Any) {
+fun TextView.setQuantityText(
+    @PluralsRes resId: Int,
+    @StringRes zeroResId: Int? = null,
+    quantity: Int,
+    vararg args: Any
+) {
     wording = if (quantity == 0 && zeroResId != null) {
         resources.getString(zeroResId, *args)
     } else {
@@ -379,7 +413,6 @@ fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? 
 fun TextView.clear() {
     wording = ""
 }
-
 
 // RadioGroup
 fun RadioGroup.clear() = check(-1)
@@ -418,7 +451,6 @@ fun EditText.setImeOption(option: Int) {
     this.context.inputMethodManager.restartInput(this) // refresh action
 }
 
-
 fun View.setonClickDebounced(action: () -> Unit) {
     this.setOnClickListener(object : OnClickListenerTimeStamped() {
         override fun onClick(view: View?) {
@@ -427,10 +459,8 @@ fun View.setonClickDebounced(action: () -> Unit) {
                 action.invoke()
             }
         }
-
     })
 }
-
 
 abstract class OnClickListenerTimeStamped : OnClickListener {
     protected var lastClickTimeStamp: Long? = null

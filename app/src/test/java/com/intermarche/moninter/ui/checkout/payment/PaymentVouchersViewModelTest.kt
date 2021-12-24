@@ -8,7 +8,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import io.reactivex.Observable
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,9 +30,7 @@ class PaymentVouchersViewModelTest {
     lateinit var androidResources: AndroidResources
     lateinit var reductionsUseCase: UseItmReductionsUseCase
 
-
     lateinit var viewModel: PaymentVouchersViewModel
-
 
     @Before
     fun setUp() {
@@ -53,7 +53,6 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isShown).isFalse()
     }
 
-
     @Test
     fun should_show_amount_text_and_activate_switch_when_amount_is_available_and_inferior_to_cartAmount() {
         // Given
@@ -65,11 +64,11 @@ class PaymentVouchersViewModelTest {
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
-        assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
+        assertThat(
+            viewModel.text.get().toString()
+        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
     }
-
-
 
     @Test
     fun should_show_amount_text_and_validate_0e_when_switch_is_off() {
@@ -83,7 +82,9 @@ class PaymentVouchersViewModelTest {
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
-        assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
+        assertThat(
+            viewModel.text.get().toString()
+        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
 
         val arg1: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
@@ -93,13 +94,17 @@ class PaymentVouchersViewModelTest {
         assertFalse(arg2.allValues.last())
     }
 
-
     @Test
     fun should_disable_amount_with_explanations_when_it_is_superior_to_maxValue() {
         // Given
         val availableAmount = 19.0
 
-        given(reductionsUseCase.setUseVouchers(19.0, true)).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
+        given(
+            reductionsUseCase.setUseVouchers(
+                19.0,
+                true
+            )
+        ).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
 
         // When
         viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
@@ -109,7 +114,9 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isTrue()
         assertThat(viewModel.isSwitchEnabled.get()).isFalse()
-        assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n19 € disponibles")
+        assertThat(
+            viewModel.text.get().toString()
+        ).isEqualTo("Utiliser mes bons d'achat\n19 € disponibles")
     }
 
     @Test

@@ -1,13 +1,9 @@
 package com.intermarche.moninter.data.network.product.shops
 
-import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
 import com.intermarche.moninter.data.network.product.search.toFilterType
 import com.intermarche.moninter.data.network.product.toProducts
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.hasBenefit
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -22,48 +18,64 @@ import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
 
 fun ShopsLightJson.toHomeShops() = HomeShops(shops = shops.map { it.toHomeShop() })
 
-fun ShopLightJson.toHomeShop() = HomeShop(shopId = shopId,
-                                          title = title,
-                                          description = if (description.isNullOrBlank()) null else description,
-                                          images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader))
+fun ShopLightJson.toHomeShop() = HomeShop(
+    shopId = shopId,
+    title = title,
+    description = if (description.isNullOrBlank()) null else description,
+    images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader)
+)
 
-fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(shopId = shopId,
-                                                                             title = title,
-                                                                             imageUrl = imageUrl,
-                                                                             categories = categories.map { it.toCategory() },
-                                                                             defaultCategoryProducts = defaultCategoryProducts.toProducts(withFilter = true,scoreLevels = scoreLevels),
-                                                                             images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
+fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(
+    shopId = shopId,
+    title = title,
+    imageUrl = imageUrl,
+    categories = categories.map { it.toCategory() },
+    defaultCategoryProducts = defaultCategoryProducts.toProducts(
+        withFilter = true,
+        scoreLevels = scoreLevels
+    ),
+    images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader)
+)
 
+fun ShopJson.CategoryLightJson.toCategory() =
+    Shop.Category(id = id, title = title, productsCount = productsCount)
 
-fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)
+fun ShopJson.CategoryJson.toProductList(
+    newTotalCountProduct: Int = 0,
+    currentPage: Int = 0,
+    withFilter: Boolean = false,
+    scoreLevels: List<ScoreLevel> = emptyList()
+) =
+    ProductList(
+        totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
+        lastPageIndex = metadata?.currentPage ?: currentPage,
+        totalPageCount = metadata?.totalPages ?: 1,
+        products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
+            ?: emptyList(),
+        filters = filters?.map { it.toFilter() } ?: emptyList(),
+        containsAlcohol = false
+    )
 
-fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = false, scoreLevels: List<ScoreLevel> = emptyList()) =
-        ProductList(totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
-                    lastPageIndex = metadata?.currentPage ?: currentPage,
-                    totalPageCount = metadata?.totalPages ?: 1,
-                    products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
-                            ?: emptyList(),
-                    filters = filters?.map { it.toFilter() } ?: emptyList(),
-                    containsAlcohol = false)
-
-
-
-private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id.toString(),
-                                                              type = type.toFilterType(),
-                                                              name = name,
-                                                              productCount = productCount)
+private fun ProductSearchFilterJson.toFilter() = Query.Filter(
+    id = id.toString(),
+    type = type.toFilterType(),
+    name = name,
+    productCount = productCount
+)
 
 fun ShopGaleriesJson.toGalleries(): HomeGalleries {
 
-    return HomeGalleries(promoGallery = galleries.firstOrNull { it.id == PROMOTIONS.idName }?.toGallery(),
-                         homeGallery = galleries.firstOrNull { it.id == HOME.idName }?.toGallery())
+    return HomeGalleries(
+        promoGallery = galleries.firstOrNull { it.id == PROMOTIONS.idName }
+            ?.toGallery(),
+        homeGallery = galleries.firstOrNull { it.id == HOME.idName }?.toGallery()
+    )
 }
 
-fun ShopGalleryJson.toGallery() = Gallery(id = id,
-                                          title = title,
-                                          text = text,
-                                          imageUrl = imageUrl,
-                                          shops = shops.map { it.toHomeShop() }
+fun ShopGalleryJson.toGallery() = Gallery(
+    id = id,
+    title = title,
+    text = text,
+    imageUrl = imageUrl,
+    shops = shops.map { it.toHomeShop() }
 )
-
-

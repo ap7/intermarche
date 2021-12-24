@@ -63,7 +63,6 @@ class CriteoSdkManager(
         }
     }
 
-
     @SuppressLint("CheckResult")
     fun enableSdk() {
         stoTracker.enableGDPR(false)
@@ -75,7 +74,6 @@ class CriteoSdkManager(
             StoTrackerUtils.getFormattedRetailSearch(it.trim())
         }
     }
-
 
     fun trackScreen(
         stoPageType: StoPageType,
@@ -95,7 +93,6 @@ class CriteoSdkManager(
                     ) else StoTrackerUtils.getFormattedRetailPage(univers.trim())
                     stoTracker.lod(formattedName, StoCategoryPage, availableProducts, null, null)
                 }
-
             }
             StoProductsListPage -> {
                 if (univers != null && shelf != null && family != null) {
@@ -133,7 +130,6 @@ class CriteoSdkManager(
                         ) else StoTrackerUtils.getFormattedProductLabel(productName)
                     stoTracker.lodProductPage(formattedName, product.getProductIdStoTracker(), null)
                 }
-
             }
             StoCheckoutPage -> stoTracker.lodCheckout(null)
             None -> {
@@ -179,14 +175,11 @@ class CriteoSdkManager(
 
     fun openOptionTag(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {
         stoTracker.openOption(stoFormat, stoFormatOptionType)
-
     }
 
     fun browseTag(stoFormat: StoFormat, productId: String) {
         stoTracker.browse(stoFormat, productId)
-
     }
-
 
     @SuppressLint("CheckResult")
     fun setStore() {
@@ -231,18 +224,15 @@ class CriteoSdkManager(
                     stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
                     isCriteoEnabled = true
                     lodHome()
-
                 },
                 {
                     Timber.e(it.toString())
                     isCriteoEnabled = false
-                })
-
+                }
+            )
     }
 
     fun fetchProductById(productId: String): StoProduct? {
         return stoRetrieverInterface.stoGetStoProductById(productId)
     }
-
 }
-

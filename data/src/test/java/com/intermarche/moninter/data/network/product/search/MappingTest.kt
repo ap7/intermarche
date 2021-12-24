@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.product.search
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -15,7 +14,8 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class MappingTest {
-    @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
 
     @Before
     fun setup() {
@@ -132,10 +132,21 @@ class MappingTest {
         // Given
         val data = Data()
         // Then
-        Truth.assertThat(data.json.response.copy(data.json.response.metadata.copy(categories = listOf(MetadataSearchCategory(categoryId = "1",productCount = 12),MetadataSearchCategory(categoryId = "2",productCount = 23), MetadataSearchCategory(categoryId = "3",100), MetadataSearchCategory("5",null), MetadataSearchCategory(null,null),MetadataSearchCategory(null,111)))).toProductList()).isEqualTo(data.domain.productList.copy(luckyCartSearchCategoryId = "3"))
+        Truth.assertThat(
+            data.json.response.copy(
+                data.json.response.metadata.copy(
+                    categories = listOf(
+                        MetadataSearchCategory(categoryId = "1", productCount = 12),
+                        MetadataSearchCategory(categoryId = "2", productCount = 23),
+                        MetadataSearchCategory(categoryId = "3", 100),
+                        MetadataSearchCategory("5", null),
+                        MetadataSearchCategory(null, null),
+                        MetadataSearchCategory(null, 111)
+                    )
+                )
+            ).toProductList()
+        ).isEqualTo(data.domain.productList.copy(luckyCartSearchCategoryId = "3"))
     }
-
-
 
     @Test
     fun should_map_query_to_with_mkp_off_json() {
@@ -154,7 +165,6 @@ class MappingTest {
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { false }
-
 
         // Then
         Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
@@ -177,7 +187,6 @@ class MappingTest {
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
-
 
         // Then
         Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)

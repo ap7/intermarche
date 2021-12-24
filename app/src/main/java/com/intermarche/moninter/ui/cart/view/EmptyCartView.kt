@@ -8,9 +8,14 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
-class EmptyCartView(private val isUserConnected: Boolean, view: View, onEmptyCartActionButtonClick: () -> Unit) {
+class EmptyCartView(
+    private val isUserConnected: Boolean,
+    view: View,
+    onEmptyCartActionButtonClick: () -> Unit
+) {
 
-    private val actionView = view.findViewById<View>(R.id.empty_action).apply { setOnClickListener { onEmptyCartActionButtonClick() } }
+    private val actionView = view.findViewById<View>(R.id.empty_action)
+        .apply { setOnClickListener { onEmptyCartActionButtonClick() } }
     private val view = view.findViewById<View>(R.id.empty_layout)
     private val descriptionText = view.findViewById<TextView>(R.id.empty_message)
     private val buttonText = view.findViewById<Button>(R.id.empty_action)

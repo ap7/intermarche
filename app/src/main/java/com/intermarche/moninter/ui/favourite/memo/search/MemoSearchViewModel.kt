@@ -7,10 +7,18 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 
-class MemoSearchViewModel(override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext)
-class MemoSearchViewModelFactory(private val shoppingCart: ShoppingCart, private val userSession: UserSession, private val tagContext: TagContext) : ViewModelProvider.Factory {
+class MemoSearchViewModel(
+    override val shoppingCart: ShoppingCart,
+    override val userSession: UserSession,
+    override val tagContext: TagContext
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext)
+
+class MemoSearchViewModelFactory(
+    private val shoppingCart: ShoppingCart,
+    private val userSession: UserSession,
+    private val tagContext: TagContext
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return MemoSearchViewModel(shoppingCart, userSession, tagContext) as T
     }
-
 }

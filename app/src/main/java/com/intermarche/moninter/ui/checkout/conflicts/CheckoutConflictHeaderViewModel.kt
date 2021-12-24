@@ -6,11 +6,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class CheckoutConflictHeaderViewModel(
-        private val name: String,
-        private val shouldShowDeleteBtn: Boolean,
-        override val layout: Int = R.layout.checkout_conflict_header_item,
-        val callback: () -> Unit,
-        override val variable: Int = BR.model) : AutobindedViewModel {
+    private val name: String,
+    private val shouldShowDeleteBtn: Boolean,
+    override val layout: Int = R.layout.checkout_conflict_header_item,
+    val callback: () -> Unit,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val nameValue: String
         get() = name
@@ -21,5 +22,4 @@ class CheckoutConflictHeaderViewModel(
     fun deleteAll(view: View) {
         callback.invoke()
     }
-
 }

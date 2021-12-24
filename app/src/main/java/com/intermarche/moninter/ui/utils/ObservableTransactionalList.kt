@@ -4,17 +4,21 @@ import androidx.databinding.ListChangeRegistry
 import androidx.databinding.ObservableList
 import androidx.databinding.ObservableList.OnListChangedCallback
 
-class ObservableTransactionalList<T> private constructor(private val delegate: ArrayList<T>) : MutableList<T> by delegate, ObservableList<T> {
+class ObservableTransactionalList<T> private constructor(private val delegate: ArrayList<T>) :
+    MutableList<T> by delegate, ObservableList<T> {
 
     constructor() : this(ArrayList())
 
-    @Transient private var mListeners = ListChangeRegistry()
+    @Transient
+    private var mListeners = ListChangeRegistry()
 
     override fun addOnListChangedCallback(callback: OnListChangedCallback<out ObservableList<T>>?) {
         mListeners.add(callback)
     }
 
-    override fun removeOnListChangedCallback(callback: OnListChangedCallback<out ObservableList<T>>?) {
+    override fun removeOnListChangedCallback(
+        callback: OnListChangedCallback<out ObservableList<T>>?
+    ) {
         mListeners.remove(callback)
     }
 
@@ -54,7 +58,6 @@ class ObservableTransactionalList<T> private constructor(private val delegate: A
         }
     }
 
-
     override fun removeAt(index: Int): T {
         val item = delegate.removeAt(index)
         notifyRemove(index, 1)
@@ -84,7 +87,6 @@ class ObservableTransactionalList<T> private constructor(private val delegate: A
     private fun notifyRemove(start: Int, count: Int) {
         mListeners.notifyRemoved(this, start, count)
     }
-
 
     /* *********************************************
      * Utility methods

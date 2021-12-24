@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui
 
 import android.content.Context
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.makeSnackbar

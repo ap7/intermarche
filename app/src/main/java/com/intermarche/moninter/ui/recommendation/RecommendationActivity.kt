@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUC
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -27,15 +26,22 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import io.reactivex.Observable
 import javax.inject.Inject
 
-class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity_recommendation), OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback, BaseListProductFragment.Delegate {
+class RecommendationActivity :
+    BaseShoppingCartToolbarActivity(R.layout.activity_recommendation),
+    OnDialogInteractionListener,
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
+    BaseListProductFragment.Delegate {
 
     companion object {
         private const val PRODUCT_KEY = "product"
         private const val IS_REPLACE_SCOPE_KEY = "is_replace_scope_key"
-        fun createIntent(source: Activity, product: Product, isReplaceScope: Boolean = false): Intent {
+        fun createIntent(
+            source: Activity,
+            product: Product,
+            isReplaceScope: Boolean = false
+        ): Intent {
             return source.intentFor<RecommendationActivity>().apply {
                 putExtra(PRODUCT_KEY, product)
                 putExtra(IS_REPLACE_SCOPE_KEY, isReplaceScope)
@@ -43,9 +49,13 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
         }
     }
 
-    @Inject lateinit var viewModelFactory: RecommendationMainViewModelFactoryBuilder
+    @Inject
+    lateinit var viewModelFactory: RecommendationMainViewModelFactoryBuilder
     val viewModel by viewModels<RecommendationMainViewModel> {
-        viewModelFactory.build(intent.getParcelableExtra(PRODUCT_KEY), intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false))
+        viewModelFactory.build(
+            intent.getParcelableExtra(PRODUCT_KEY),
+            intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false)
+        )
     }
 
     override val bindings: ActivityRecommendationBinding by bind(R.id.recommendation_root)
@@ -67,33 +77,62 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
         bindings.lifecycleOwner = this
         isReplaceScope = intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false)
         supportFragmentManager.beginTransaction()
-                .replace(R.id.list_recommendation_fragment, if (isReplaceScope) {
-                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) ProductReplacementLegacyFragment.newInstance(productUnavailable) else RecommendationProductListFragment.newInstance(viewModel.productId
-                                                                                                                                                                                                      ?: "", PRODUCT,isReplaceScope)
+            .replace(
+                R.id.list_recommendation_fragment,
+                if (isReplaceScope) {
+                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) ProductReplacementLegacyFragment.newInstance(
+                        productUnavailable
+                    ) else RecommendationProductListFragment.newInstance(
+                        viewModel.productId
+                            ?: "",
+                        PRODUCT, isReplaceScope
+                    )
                 } else {
-                    RecommendationProductListFragment.newInstance(viewModel.productId
-                                                                          ?: "", PRODUCT,isReplaceScope)
-                })
-                .commit()
+                    RecommendationProductListFragment.newInstance(
+                        viewModel.productId
+                            ?: "",
+                        PRODUCT, isReplaceScope
+                    )
+                }
+            )
+            .commit()
         toolbar?.setNavigationOnClickListener { finish() }
 
         viewModel.addToShoppingListLiveData.observe(this, {
             tagManager.sendAddToSHoppingListInteractionEvent(this, productUnavailable.idProduit)
-            ChooseBetweenShoppingListsDialogFragment.newInstance(product = productUnavailable, fragmentManager = supportFragmentManager)
+            ChooseBetweenShoppingListsDialogFragment.newInstance(
+                product = productUnavailable,
+                fragmentManager = supportFragmentManager
+            )
         })
     }
 
-
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         if (isReplaceScope) {
-            viewModel.replaceProduct(newProduct = product, oldProduct = productUnavailable, newQuantity = newQuantity, observer = {
-                setResult(Activity.RESULT_OK, intent.apply {
-                    putExtra(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT, product)
-                })
-                tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-                finish()
-            })
-
+            viewModel.replaceProduct(
+                newProduct = product,
+                oldProduct = productUnavailable,
+                newQuantity = newQuantity,
+                observer = {
+                    setResult(
+                        Activity.RESULT_OK,
+                        intent.apply {
+                            putExtra(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT, product)
+                        }
+                    )
+                    tagManager.sendAdjustAddToCartEvent(
+                        oldQuantity,
+                        newQuantity,
+                        product.isMarketPlace
+                    )
+                    finish()
+                }
+            )
         } else {
             viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         }
@@ -104,18 +143,44 @@ class RecommendationActivity : BaseShoppingCartToolbarActivity(R.layout.activity
     }
 
     override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat, isProductReplace = true)
-
+        QuantityPickerDialog.show(
+            this,
+            product,
+            viewModel.shoppingCart.getShoppingCartItemQuantity(
+                productId = product.getIdProduct(offerId), offerId = offerId
+            ),
+            offerId = offerId,
+            stoFormat = stoFormat,
+            isProductReplace = true
+        )
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        view: ViewGroup,
+        stoFormat: StoFormat?
+    ) {
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
-                ?: 0)
-        startActivity(ProductDetailsActivity.createIntent(this, product, null, quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "", stoFormat = stoFormat), activityOptions.toBundle())
-
+        tagManager.sendProductClickECom(
+            this,
+            product,
+            viewModel.getShoppingCartItem(
+                product.getIdProduct(product.marketPlace?.offerId),
+                product.marketPlace?.offerId
+            )?.quantityIncrementCount
+                ?: 0
+        )
+        startActivity(
+            ProductDetailsActivity.createIntent(
+                this,
+                product,
+                null,
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
+                stoFormat = stoFormat
+            ),
+            activityOptions.toBundle()
+        )
     }
 }
-

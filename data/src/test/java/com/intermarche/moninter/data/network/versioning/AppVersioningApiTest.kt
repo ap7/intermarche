@@ -11,7 +11,9 @@ import org.junit.Test
 
 class AppVersioningApiTest {
 
-    @Rule @JvmField val mockServer = MockServer()
+    @Rule
+    @JvmField
+    val mockServer = MockServer()
     private lateinit var data: Data
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var api: AppVersioningApi

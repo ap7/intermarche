@@ -4,8 +4,10 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.R
 
-class UploadFileSectionViewModel(var onCancelFileCLick: (() -> Unit),
-                                 var onUploadFileClick: (() -> Unit)) {
+class UploadFileSectionViewModel(
+    var onCancelFileCLick: (() -> Unit),
+    var onUploadFileClick: (() -> Unit)
+) {
 
     var isFileUploaded = ObservableBoolean(false)
     var fileName = ObservableField<String>()

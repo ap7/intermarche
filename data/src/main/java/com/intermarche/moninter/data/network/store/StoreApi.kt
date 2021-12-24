@@ -15,31 +15,43 @@ import retrofit2.http.Query
 interface StoreApi {
 
     @GET("pdvs/v4/pdvs/zone")
-    fun search(@Query("nw_lat") latNW: Double,
-               @Query("nw_lon") lonNW: Double,
-               @Query("se_lat") latSE: Double,
-               @Query("se_lon") lonSE: Double,
-               @Query("min") minResult: Int,
-               @Query("lat") lat: Double,
-               @Query("lon") long: Double): Single<Response<StoresSearchResponseJson>>
+    fun search(
+        @Query("nw_lat") latNW: Double,
+        @Query("nw_lon") lonNW: Double,
+        @Query("se_lat") latSE: Double,
+        @Query("se_lon") lonSE: Double,
+        @Query("min") minResult: Int,
+        @Query("lat") lat: Double,
+        @Query("lon") long: Double
+    ): Single<Response<StoresSearchResponseJson>>
 
     @GET("pdvs/v3/pdvs/{idStore}")
     fun storeDetails(@Path("idStore") id: String): Single<StoreJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")
-    fun storeTimeSlots(@Path("storeId") id: String, @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null): Single<StoreDeliveryJson>
+    fun storeTimeSlots(
+        @Path("storeId") id: String,
+        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null
+    ): Single<StoreDeliveryJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
     fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>
 
     @GET("pdvs/v3/pdvs/search-by-commune")
     fun getStoresShippingInCity(
-            @Query("commune") city: String,
-            @Query("code_postal") zipCode: String): Single<List<SigmaStoreDetailJson>>
+        @Query("commune") city: String,
+        @Query("code_postal") zipCode: String
+    ): Single<List<SigmaStoreDetailJson>>
 
     @POST("pdvs/v3/pdvs/{storeId}/adresses-livraison")
-    fun getCitiesShippedByStore(@Path("storeId") storeId: String, @Body request: GetCitiesShippedByStoreRequestJson): Single<List<ShippedCityJson>>
+    fun getCitiesShippedByStore(
+        @Path("storeId") storeId: String,
+        @Body request: GetCitiesShippedByStoreRequestJson
+    ): Single<List<ShippedCityJson>>
 
     @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
-    fun checkPassword(@Path("idStore") storeId: String, @Path("accessCode") accessCode: String): Completable
+    fun checkPassword(
+        @Path("idStore") storeId: String,
+        @Path("accessCode") accessCode: String
+    ): Completable
 }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -24,7 +23,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.3"
-            tools:src="@drawable/img_mail_step_2"/>
+            tools:src="@drawable/img_mail_step_2" />
 
 
         <TextView
@@ -37,11 +36,11 @@
             android:layout_marginBottom="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_32dp"
             android:fontFamily="@font/intermarche"
-			android:textStyle="bold"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/image"
-            tools:text="@string/email_activation_header_sucess"/>
+            tools:text="@string/email_activation_header_sucess" />
 
         <TextView
             android:id="@+id/body"
@@ -60,7 +59,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header"
             app:layout_constraintVertical_bias="0.1"
-            tools:text="@string/email_activation_body_sucess"/>
+            tools:text="@string/email_activation_body_sucess" />
 
 
         <com.intermarche.moninter.ui.widget.GATagButtonView
@@ -76,7 +75,7 @@
             android:text="@string/email_acitvation_siginup"
             app:layout_constraintBottom_toTopOf="@id/later"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent" />
 
         <Button
             android:id="@+id/later"
@@ -88,7 +87,7 @@
             android:text="@string/dissmis"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -105,7 +104,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </FrameLayout>

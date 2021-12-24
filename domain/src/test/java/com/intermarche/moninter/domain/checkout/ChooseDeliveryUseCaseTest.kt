@@ -8,9 +8,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -22,13 +20,19 @@ import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 
-
 @RunWith(MockitoJUnitRunner::class)
 class ChooseDeliveryUseCaseTest {
-    @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
-    @Mock lateinit var shoppingCart: ShoppingCart
-    @Mock lateinit var storeRepository: StoreRepository
-    @Mock lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var checkoutInfosRepository: CheckoutInfosRepository
+
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
+
+    @Mock
+    lateinit var storeRepository: StoreRepository
+
+    @Mock
+    lateinit var storesManager: UserStoresManager
 
     lateinit var useCase: ChooseDeliveryUseCase
 
@@ -46,27 +50,44 @@ class ChooseDeliveryUseCaseTest {
         val deliveryProviderId = "deliveryProviderId"
 
         given(checkoutInfosRepository.checkoutData).willReturn(
-                Data.checkoutData.copy(deliveries =
-                Data.deliveries.copy(itmDeliveryMethods =
-                Data.deliveryMethods.copy(deliveryMethods = mapOf(accessMode to
-                    Data.deliveryMethod.copy(
-                        accessMode = accessMode,
-                        daysList = listOf(DeliveryMethod.Day(date = LocalDate.now(), timeSlots = listOf(
-                            com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                id = slotId,
-                                serviceProviders = listOf(DeliveryMethod.ServiceProvider(
-                                    id = deliveryProviderId,
-                                    minFees = 0.0,
-                                    privateData = "data",
-                                    deliveryCost = DeliveryMethod.DeliveryCost(
-                                            locationFees = 0.0,
-                                            volumeFees = 0.0,
-                                            cost = 0.0,
-                                            totalCost = 0.0
-                                    ))
-                                        )))
-                                ))
-                        ))))))
+            Data.checkoutData.copy(
+                deliveries =
+                Data.deliveries.copy(
+                    itmDeliveryMethods =
+                    Data.deliveryMethods.copy(
+                        deliveryMethods = mapOf(
+                            accessMode to
+                                Data.deliveryMethod.copy(
+                                    accessMode = accessMode,
+                                    daysList = listOf(
+                                        DeliveryMethod.Day(
+                                            date = LocalDate.now(),
+                                            timeSlots = listOf(
+                                                com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                    id = slotId,
+                                                    serviceProviders = listOf(
+                                                        DeliveryMethod.ServiceProvider(
+                                                            id = deliveryProviderId,
+                                                            minFees = 0.0,
+                                                            privateData = "data",
+                                                            deliveryCost = DeliveryMethod.DeliveryCost(
+                                                                locationFees = 0.0,
+                                                                volumeFees = 0.0,
+                                                                cost = 0.0,
+                                                                totalCost = 0.0
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                        )
+                    )
+                )
+            )
+        )
 
         // When
         useCase.updateSlot(accessMode, slotId)

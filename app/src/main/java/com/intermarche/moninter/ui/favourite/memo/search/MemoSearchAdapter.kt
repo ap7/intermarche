@@ -4,7 +4,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 
-class MemoSearchAdapter(private val memos: List<String>, fragmentManager: FragmentManager) : BaseFragmentPagerAdapter(fragmentManager) {
+class MemoSearchAdapter(private val memos: List<String>, fragmentManager: FragmentManager) :
+    BaseFragmentPagerAdapter(fragmentManager) {
 
     override fun getCount(): Int {
         return memos.size

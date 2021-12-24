@@ -14,17 +14,22 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
 
-class SwipeLeftRightCallbacks(context: Context,
-                              private val leftImageRes: Int,
-                              private val rightImageRes: Int,
-                              private val onLeftSwipe: (Int) -> Unit,
-                              private val onRightSwipe: (Int) -> Unit,
-                              private val swipeRefreshLayout: SwipeRefreshLayout? = null) : Callback() {
+class SwipeLeftRightCallbacks(
+    context: Context,
+    private val leftImageRes: Int,
+    private val rightImageRes: Int,
+    private val onLeftSwipe: (Int) -> Unit,
+    private val onRightSwipe: (Int) -> Unit,
+    private val swipeRefreshLayout: SwipeRefreshLayout? = null
+) : Callback() {
     private val iconLeft = context.getDrawable(leftImageRes)
     private val iconRight = context.getDrawable(rightImageRes)
-    private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
-    private val drawableWidth = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
-    private val hMargins = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
+    private val drawableHeight =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
+    private val drawableWidth =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
+    private val hMargins =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
     private val bgRect = Rect()
     private val bgEditPaint = Paint().apply {
         color = ContextCompat.getColor(context, R.color.map_pin_store)
@@ -33,7 +38,11 @@ class SwipeLeftRightCallbacks(context: Context,
         color = ContextCompat.getColor(context, R.color.intermarche_red)
     }
 
-    override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder): Boolean {
+    override fun onMove(
+        recyclerView: RecyclerView,
+        viewHolder: ViewHolder,
+        target: ViewHolder
+    ): Boolean {
         return false
     }
 
@@ -48,7 +57,15 @@ class SwipeLeftRightCallbacks(context: Context,
         return SimpleCallback.makeMovementFlags(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
     }
 
-    override fun onChildDraw(c: Canvas, recyclerView: RecyclerView, viewHolder: ViewHolder, dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean) {
+    override fun onChildDraw(
+        c: Canvas,
+        recyclerView: RecyclerView,
+        viewHolder: ViewHolder,
+        dX: Float,
+        dY: Float,
+        actionState: Int,
+        isCurrentlyActive: Boolean
+    ) {
         if (actionState != ItemTouchHelper.ACTION_STATE_SWIPE) return
 
         val itemView = viewHolder.itemView
@@ -82,7 +99,7 @@ class SwipeLeftRightCallbacks(context: Context,
     }
 
     override fun onSelectedChanged(viewHolder: ViewHolder?, actionState: Int) {
-        super.onSelectedChanged(viewHolder, actionState);
+        super.onSelectedChanged(viewHolder, actionState)
         swipeRefreshLayout?.isEnabled = actionState != ItemTouchHelper.ACTION_STATE_SWIPE
     }
 }

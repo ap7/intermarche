@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.checkout
 
-
 enum class CBPaymentStatus {
     SUCCESS,
     CANCEL,

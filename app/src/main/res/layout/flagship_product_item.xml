@@ -4,12 +4,17 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <import type="android.view.ViewGroup.LayoutParams" />
+
         <import type="androidx.core.content.ContextCompat" />
-        <variable name="model"
+
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel" />
 
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="150dp"
         android:layout_height="wrap_content"
@@ -22,7 +27,8 @@
         android:padding="@dimen/value_8dp"
         android:transitionGroup="false">
 
-        <ImageView android:id="@+id/search_result_cell_image"
+        <ImageView
+            android:id="@+id/search_result_cell_image"
             gray="@{!model.isAvailable}"
             imageUrl="@{model.imageUrl}"
             onError="@{@drawable/ic_product_error}"
@@ -36,7 +42,8 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_product_error" />
 
-        <ImageView android:id="@+id/cart_item_product_quality_picto"
+        <ImageView
+            android:id="@+id/cart_item_product_quality_picto"
             style="@style/productCellQualityPictoStyle"
             gray="@{!model.isAvailable}"
             imageUrl="@{model.regularPictoQuality}"
@@ -48,7 +55,8 @@
         <!-- DESCRIPTION -->
 
 
-        <TextView android:id="@+id/search_result_cell_volume"
+        <TextView
+            android:id="@+id/search_result_cell_volume"
             style="@style/AppTheme.TextAppearence.ProductCell.Volume"
             visible="@{model.hasVolume}"
             android:layout_width="wrap_content"
@@ -61,7 +69,8 @@
             app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
             tools:text="6x50cl" />
 
-        <TextView android:id="@+id/search_result_cell_description"
+        <TextView
+            android:id="@+id/search_result_cell_description"
             style="@style/AppTheme.TextAppearence.ProductCell.Description"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -76,7 +85,8 @@
             tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
 
-        <TextView android:id="@+id/search_result_cell_origin_price"
+        <TextView
+            android:id="@+id/search_result_cell_origin_price"
             style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
             visible="@{model.priceOrigin!=null}"
             whenNotVisible='@{"gone"}'
@@ -88,7 +98,8 @@
             app:layout_constraintTop_toTopOf="@+id/cart_container"
             tools:text="5,45 €" />
 
-        <TextView android:id="@+id/search_result_cell_price"
+        <TextView
+            android:id="@+id/search_result_cell_price"
             style="@style/AppTheme.TextAppearence.ProductCell.Price"
             visible="@{model.isAvailable}"
             whenNotVisible='@{"gone"}'
@@ -101,7 +112,8 @@
             tools:text="3,60 €" />
 
 
-        <TextView android:id="@+id/search_result_cell_volume_price"
+        <TextView
+            android:id="@+id/search_result_cell_volume_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
             visible="@{model.pricePerUnit!=null}"
             android:layout_width="wrap_content"
@@ -113,14 +125,16 @@
 
             tools:text="36,00 €/Kg" />
 
-        <FrameLayout android:id="@+id/cart_container"
+        <FrameLayout
+            android:id="@+id/cart_container"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description">
 
-            <Button android:id="@+id/search_result_cell_quantity"
+            <Button
+                android:id="@+id/search_result_cell_quantity"
                 style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
                 visible="@{model.isProductInCart &amp;&amp;!model.isEditMode  &amp;&amp; !model.readOnly}"
                 whenNotVisible='@{"gone"}'
@@ -139,7 +153,8 @@
 
                 tools:text="10 kg" />
 
-            <ImageButton android:id="@+id/search_result_cell_cart_button"
+            <ImageButton
+                android:id="@+id/search_result_cell_cart_button"
                 visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="44dp"

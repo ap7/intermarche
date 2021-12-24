@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
@@ -41,9 +40,14 @@ class BilanConsoReportsFragment : BaseFragment() {
     lateinit var factory: BilanConsoReportsFragmentViewModelFactory
     private val viewModel by viewModels<BilanConsoReportsFragmentViewModel> { factory }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         injector.appComponent().inject(this)
-        bindings = DataBindingUtil.inflate(inflater, R.layout.bilan_reports_fragment, container, false)
+        bindings =
+            DataBindingUtil.inflate(inflater, R.layout.bilan_reports_fragment, container, false)
         bindings.modelActivity = viewModelActivity
         bindings.model = viewModel
         return bindings.root
@@ -55,10 +59,18 @@ class BilanConsoReportsFragment : BaseFragment() {
         viewModel.ordersSorted.observe(viewLifecycleOwner, {
             setData(it)
         })
-        viewModel.scoreClicked.observe(viewLifecycleOwner,  {
+        viewModel.scoreClicked.observe(viewLifecycleOwner, {
             if (FeatureFlippingConfig.isProduitsCategoriesConsomieuxEnabled()) {
                 activity?.let { safeActivity ->
-                    goTo(BilanConsoProductByScoreActivity.createIntent(safeActivity, it, viewModelActivity.lastDateRequested ?: BilanConsoDateSelected.CURRENT_MONTH, viewModel.getReportEntryFromScoreLevel(it)))
+                    goTo(
+                        BilanConsoProductByScoreActivity.createIntent(
+                            safeActivity,
+                            it,
+                            viewModelActivity.lastDateRequested
+                                ?: BilanConsoDateSelected.CURRENT_MONTH,
+                            viewModel.getReportEntryFromScoreLevel(it)
+                        )
+                    )
                 }
             }
         })
@@ -111,5 +123,4 @@ class BilanConsoReportsFragment : BaseFragment() {
 
     override fun sendScreenTag() {
     }
-
 }

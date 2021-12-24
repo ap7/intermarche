@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.account.consomieux
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSpendableActivityBinding
@@ -19,7 +17,8 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class BilanConsoSpendableActivity : NavigableActivity(R.layout.bilan_spendable_activity, Type.ACCOUNT) {
+class BilanConsoSpendableActivity :
+    NavigableActivity(R.layout.bilan_spendable_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<BilanConsoSpendableActivity>()
@@ -29,7 +28,6 @@ class BilanConsoSpendableActivity : NavigableActivity(R.layout.bilan_spendable_a
     lateinit var factory: BilanConsoSpendableViewModelFactory
     private val viewModel by viewModels<BilanConsoSpendableViewModel> { factory }
 
-
     private val bindings by bind<BilanSpendableActivityBinding>(R.id.bilan_spendable_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,26 +36,40 @@ class BilanConsoSpendableActivity : NavigableActivity(R.layout.bilan_spendable_a
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.livedataRedirection.observe(this, Observer {
-            it?.let { redirection ->
-                when (redirection) {
-                    SavingsRedirection.SHOPPING -> {
-                        goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT))
-                    }
-                    SavingsRedirection.FID -> {
-                        goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+        viewModel.livedataRedirection.observe(
+            this,
+            Observer {
+                it?.let { redirection ->
+                    when (redirection) {
+                        SavingsRedirection.SHOPPING -> {
+                            goTo(
+                                ShopActivity.createIntent(
+                                    this,
+                                    PROMOTION_SHOP_ID,
+                                    contextType = Type.ACCOUNT
+                                )
+                            )
+                        }
+                        SavingsRedirection.FID -> {
+                            goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+                        }
                     }
                 }
             }
-        })
+        )
         lifecycle.addObserver(viewModel)
-        viewModel.trackingScreen.observe(this, Observer {
-            tagManager.tagScreenView(this, it)
-        })
-        viewModel.trackingInteraction.observe(this, Observer {
-            tagManager.tagEvent(this, getString(it.first), it.second)
-        })
-
+        viewModel.trackingScreen.observe(
+            this,
+            Observer {
+                tagManager.tagScreenView(this, it)
+            }
+        )
+        viewModel.trackingInteraction.observe(
+            this,
+            Observer {
+                tagManager.tagEvent(this, getString(it.first), it.second)
+            }
+        )
     }
 
     override fun sendScreenTag() {

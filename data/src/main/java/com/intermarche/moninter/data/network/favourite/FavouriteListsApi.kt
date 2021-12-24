@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.favourite
 
-import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.search.ProductSearchRequestJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
 import io.reactivex.Completable
@@ -18,29 +17,37 @@ interface FavouriteListsApi {
     fun getShoppingList(@Path("rcId") rcId: String): Single<ShoppingListJson>
 
     @POST("{rcId}/listes_courses/{listId}")
-    fun getShoppingListDetails(@Path("rcId") rcId: String,
-                               @Path("listId") listId: String,
-                               @Query("numero_pdv") pdvId: String,
-                               @Body body: ProductSearchRequestJson): Single<ShopJson.CategoryJson>
+    fun getShoppingListDetails(
+        @Path("rcId") rcId: String,
+        @Path("listId") listId: String,
+        @Query("numero_pdv") pdvId: String,
+        @Body body: ProductSearchRequestJson
+    ): Single<ShopJson.CategoryJson>
 
     @PATCH("{rcId}/listes_courses/{listId}/produits")
-    fun updateShoppingListProducts(@Path("rcId") rcId: String,
-                                   @Path("listId") listId: String,
-                                   @Query("numero_pdv") pdvId: String,
-                                   @Body request: ProductListRequestJson): Completable
+    fun updateShoppingListProducts(
+        @Path("rcId") rcId: String,
+        @Path("listId") listId: String,
+        @Query("numero_pdv") pdvId: String,
+        @Body request: ProductListRequestJson
+    ): Completable
 
     @POST("{rcId}/listes_courses")
-    fun createNewShoppingList(@Path("rcId") rcId: String,
-                              @Body request: NameShoppingListRequestJson): Single<ShoppingListItemJson>
+    fun createNewShoppingList(
+        @Path("rcId") rcId: String,
+        @Body request: NameShoppingListRequestJson
+    ): Single<ShoppingListItemJson>
 
     @PATCH("{rcId}/listes_courses/{listId}")
-    fun updateShoppingListName(@Path("rcId") rcId: String,
-                               @Path("listId") listId: String,
-                               @Body request: NameShoppingListRequestJson): Completable
+    fun updateShoppingListName(
+        @Path("rcId") rcId: String,
+        @Path("listId") listId: String,
+        @Body request: NameShoppingListRequestJson
+    ): Completable
 
     @DELETE("{rcId}/listes_courses/{listId}")
-    fun deleteShoppingList(@Path("rcId") rcId: String,
-                           @Path("listId") listId: String): Completable
-
+    fun deleteShoppingList(
+        @Path("rcId") rcId: String,
+        @Path("listId") listId: String
+    ): Completable
 }
-

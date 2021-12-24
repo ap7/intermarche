@@ -10,7 +10,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 
 open class BaseApplication : Application() {
 
-
     lateinit var component: AppComponent
         private set
 
@@ -24,10 +23,8 @@ open class BaseApplication : Application() {
         component = addModules(DaggerAppComponent.builder()).build()
     }
 
-
     protected fun addModules(builder: DaggerAppComponent.Builder): DaggerAppComponent.Builder {
         return builder.appModule(AppModule(this))
-                .networkModule(NetworkModule())
+            .networkModule(NetworkModule())
     }
-
 }

@@ -4,7 +4,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-
 abstract class TagDebug<T> {
     abstract val debugger: String
     private val tags: MutableList<Pair<Date, T>> = mutableListOf()
@@ -19,7 +18,7 @@ abstract class TagDebug<T> {
         }
     }
 
-    fun getTagsForPdm() : List<Pair<String, T>> {
+    fun getTagsForPdm(): List<Pair<String, T>> {
         return tags.map {
             it.first.format() to it.second
         }

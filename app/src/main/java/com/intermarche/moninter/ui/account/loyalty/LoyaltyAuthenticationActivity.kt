@@ -19,25 +19,27 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
+class LoyaltyAuthenticationActivity :
+    NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY),
+    SignInDialog.Callbacks {
 
-class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY), SignInDialog.Callbacks {
-
-    //================================================
+    // ================================================
     // Companion object
-    //================================================
+    // ================================================
 
     companion object {
         const val USER_WANTS_NEW_CARD = "user_wants_new_card"
         const val USER_SINGIN_SUCCESS_CODE = 6
         const val CREDENTIAL_REQUEST_CODE = 5
-        fun createIntent(source: Activity, userWantsNewCard: Boolean = false) = source.intentFor<LoyaltyAuthenticationActivity>().apply {
-            putExtra(USER_WANTS_NEW_CARD, userWantsNewCard)
-        }
+        fun createIntent(source: Activity, userWantsNewCard: Boolean = false) =
+            source.intentFor<LoyaltyAuthenticationActivity>().apply {
+                putExtra(USER_WANTS_NEW_CARD, userWantsNewCard)
+            }
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     private val signUpImage by bindView<ImageView>(R.id.sign_up_image)
     private val singInButton by bindView<Button>(R.id.sign_in_button)
@@ -45,25 +47,23 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
-
     private var userWantsNewCard: Boolean = false
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
 
-
         userWantsNewCard = intent?.getBooleanExtra(USER_WANTS_NEW_CARD, false) ?: false
         initViews()
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun initViews() {
         signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
@@ -73,10 +73,12 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
         }
 
         registerButton.setOnClickListener {
-            goTo(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
+            goTo(
+                SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true),
+                CREDENTIAL_REQUEST_CODE
+            )
         }
         goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -91,9 +93,9 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
         finish()
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()

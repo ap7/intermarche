@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.Interceptor
@@ -13,12 +13,13 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import timber.log.Timber
 
-
-class ItmInterceptor(private val tokenProvider: TokenProvider,
-                     private val config: Config,
-                     private val reporter: ExceptionReporter,
-                     private val onlinePreferences: OnlinePreferences,
-                     private val uniqueIdGenerator: UniqueIdGenerator) : Interceptor {
+class ItmInterceptor(
+    private val tokenProvider: TokenProvider,
+    private val config: Config,
+    private val reporter: ExceptionReporter,
+    private val onlinePreferences: OnlinePreferences,
+    private val uniqueIdGenerator: UniqueIdGenerator
+) : Interceptor {
 
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
@@ -32,7 +33,6 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
-
     }
 
     var trackingHeader: Tracking? = null
@@ -48,7 +48,6 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     var isRefreshing = false
-
 
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
@@ -66,13 +65,13 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                 reporter.reportException(ITMConnectAccessTokenIsNull("rcId:${onlinePreferences.getAuthProfile()?.accountId} api:${chain.request().url}"))
                 Timber.e("Fake Response")
                 return Response.Builder()
-                        .addHeader("content-type", "text")
-                        .body("test".toResponseBody("text".toMediaTypeOrNull()))
-                        .message("")
-                        .code(500)
-                        .protocol(Protocol.HTTP_1_0)
-                        .request(chain.request())
-                        .build()
+                    .addHeader("content-type", "text")
+                    .body("test".toResponseBody("text".toMediaTypeOrNull()))
+                    .message("")
+                    .code(500)
+                    .protocol(Protocol.HTTP_1_0)
+                    .request(chain.request())
+                    .build()
             }
         }
 
@@ -85,7 +84,8 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             return firstResponse
         }
         val traceId = firstResponse.header(TRACE_ID)
-        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken, traceId = traceId)
+        val newToken =
+            blockRefreshAfterUnauthorizedError(firstToken = firstToken, traceId = traceId)
         return newToken?.let {
             val newRequest = addHeaders(baseRequest, newToken)
             chain.proceed(newRequest)
@@ -93,16 +93,23 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     @Synchronized
-    private fun blockRefreshAfterUnauthorizedError(firstToken: String?, traceId: String? = null): String? {
+    private fun blockRefreshAfterUnauthorizedError(
+        firstToken: String?,
+        traceId: String? = null
+    ): String? {
         val currentToken = tokenProvider.getAccessToken()
         return if (currentToken != null && firstToken == currentToken) {
-            //refresh Token
+            // refresh Token
             blockRefresh(true, traceId, onlinePreferences.getAuthProfile()?.accountId)
         } else currentToken
     }
 
     @Synchronized
-    private fun blockRefresh(forceRefresh: Boolean, traceId: String? = null, rcId: String? = null): String? {
+    private fun blockRefresh(
+        forceRefresh: Boolean,
+        traceId: String? = null,
+        rcId: String? = null
+    ): String? {
         if (!isRefreshing) {
             isRefreshing = true
             tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId, rcId = rcId)
@@ -116,25 +123,28 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     private fun addHeaders(request: Request, accessToken: String?): Request =
-            request.newBuilder()
-                    .apply {
-                        if (request.header(PLATFORM_HEADER) == null) addHeader(PLATFORM_HEADER, config.platformId)
-                        addHeader(VERSION_HEADER, config.appVersion)
-                        uniqueIdGenerator.getSessionId()?.let {
-                            addHeader(SESSION_ID_HEADER, it)
-                        }
-                        uniqueIdGenerator.deviceIdentifier?.let {
-                            addHeader(DEVICE_ID_HEADER, it)
-                        }
-                        trackingHeader?.let {
-                            addHeader(TRACKING_CODE, it.code)
-                            addHeader(TRACKING_TYPE, it.type)
-                            trackingHeader = null
-                        }
-                        accessToken?.let {
-                            addHeader("Authorization", "Bearer $it")
-                        }
-                    }.build()
+        request.newBuilder()
+            .apply {
+                if (request.header(PLATFORM_HEADER) == null) addHeader(
+                    PLATFORM_HEADER,
+                    config.platformId
+                )
+                addHeader(VERSION_HEADER, config.appVersion)
+                uniqueIdGenerator.getSessionId()?.let {
+                    addHeader(SESSION_ID_HEADER, it)
+                }
+                uniqueIdGenerator.deviceIdentifier?.let {
+                    addHeader(DEVICE_ID_HEADER, it)
+                }
+                trackingHeader?.let {
+                    addHeader(TRACKING_CODE, it.code)
+                    addHeader(TRACKING_TYPE, it.type)
+                    trackingHeader = null
+                }
+                accessToken?.let {
+                    addHeader("Authorization", "Bearer $it")
+                }
+            }.build()
 
     data class Config(val platformId: String, val appVersion: String)
 
@@ -143,13 +153,16 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
         abstract fun signOut()
-        abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null, rcId: String? = null)
+        abstract fun refreshToken(
+            forceRefresh: Boolean,
+            traceId: String? = null,
+            rcId: String? = null
+        )
+
         abstract fun getAccessToken(): String?
         abstract fun isUserConnected(): Boolean
         abstract fun isTokenExpired(): Boolean
     }
 }
 
-class ITMConnectAccessTokenIsNull(message: String): Throwable(message)
-
-
+class ITMConnectAccessTokenIsNull(message: String) : Throwable(message)

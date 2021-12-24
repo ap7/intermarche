@@ -5,24 +5,31 @@
 
     <data>
 
-        <variable name="viewModel" type="com.intermarche.moninter.ui.tagdebug.TagDebugViewModel" />
+        <variable
+            name="viewModel"
+            type="com.intermarche.moninter.ui.tagdebug.TagDebugViewModel" />
     </data>
 
-    <LinearLayout android:id="@+id/tag_debug_activity"
+    <LinearLayout
+        android:id="@+id/tag_debug_activity"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
         <include layout="@layout/toolbar" />
 
-        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-            <LinearLayout visible="@{(viewModel.error != null) ? false : viewModel.isDebuggerSelected()}"
+            <LinearLayout
+                visible="@{(viewModel.error != null) ? false : viewModel.isDebuggerSelected()}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <com.google.android.material.tabs.TabLayout android:id="@+id/analyticsDebugTab"
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/analyticsDebugTab"
                     style="@style/AppTheme.TabLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -33,7 +40,8 @@
                     app:tabGravity="center"
                     app:tabMode="scrollable" />
 
-                <androidx.viewpager.widget.ViewPager android:id="@+id/analyticsDebugPager"
+                <androidx.viewpager.widget.ViewPager
+                    android:id="@+id/analyticsDebugPager"
                     bindDebugPager="@{viewModel.debugList}"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
@@ -41,34 +49,40 @@
             </LinearLayout>
 
 
-            <LinearLayout visible="@{ (viewModel.error != null) ? false : !viewModel.isDebuggerSelected()}"
+            <LinearLayout
+                visible="@{ (viewModel.error != null) ? false : !viewModel.isDebuggerSelected()}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:orientation="vertical"
                 android:padding="@dimen/value_12dp">
 
-                <Button android:layout_width="match_parent"
+                <Button
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.dataLayerDebugger)}"
                     android:text='@{viewModel.tagManager.dataLayerDebugger.debugger + " : " + viewModel.tagManager.dataLayerDebugger.tags.size()}' />
 
-                <Button android:layout_width="match_parent"
+                <Button
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.firebaseDebuggers)}"
                     android:text='@{"Google Analytics : " + viewModel.firebaseTagSize}' />
 
-                <Button android:layout_width="match_parent"
+                <Button
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.contentSquareDebugger)}"
                     android:text='@{viewModel.tagManager.contentSquareDebugger.debugger + " : " + viewModel.tagManager.contentSquareDebugger.tags.size()}' />
 
-                <Button android:layout_width="match_parent"
+                <Button
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.adjustDebugger)}"
                     android:text='@{viewModel.tagManager.adjustDebugger.debugger + " : " + viewModel.tagManager.adjustDebugger.tags.size()}' />
 
-                <Button android:layout_width="match_parent"
+                <Button
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.dynatraceDebugger)}"
                     android:text='@{viewModel.tagManager.dynatraceDebugger.debugger + " : " + viewModel.tagManager.dynatraceDebugger.tags.size()}' />
@@ -76,7 +90,8 @@
             </LinearLayout>
 
 
-            <include layout="@layout/commons_empty_state"
+            <include
+                layout="@layout/commons_empty_state"
                 model="@{viewModel.error}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

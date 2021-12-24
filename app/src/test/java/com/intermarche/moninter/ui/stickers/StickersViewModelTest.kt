@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_HIGHLIGHT_ONBOARDING
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
@@ -17,7 +16,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
-import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -39,8 +37,11 @@ class StickersViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock private lateinit var isHighlightShownUseCase: IsHighlightShownUseCase
-    @Mock private lateinit var stickersUseCase: StickersUseCase
+    @Mock
+    private lateinit var isHighlightShownUseCase: IsHighlightShownUseCase
+
+    @Mock
+    private lateinit var stickersUseCase: StickersUseCase
 
     private lateinit var viewModel: StickersViewModel
 
@@ -73,11 +74,13 @@ class StickersViewModelTest {
         // Then
         assertFalse(res2)
     }
-    
+
     @Test
     fun should_show_onboarding_when_first_start() {
         // Given
-        given(isHighlightShownUseCase.canShowHighlight(STICKERS_HIGHLIGHT_ONBOARDING)).willReturn(true)
+        given(isHighlightShownUseCase.canShowHighlight(STICKERS_HIGHLIGHT_ONBOARDING)).willReturn(
+            true
+        )
         given(stickersUseCase.isPilotPdv()).willReturn(Single.just(true))
         given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(Data.stickersOperation)))
         viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
@@ -106,10 +109,14 @@ class StickersViewModelTest {
     @Test
     fun should_show_operations() {
         // Given
-        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(
-                Data.stickersOperation.copy(title = "OP1"),
-                Data.stickersOperation.copy(title = "OP2")
-        )))
+        given(stickersUseCase.getOperations()).willReturn(
+            Single.just(
+                listOf(
+                    Data.stickersOperation.copy(title = "OP1"),
+                    Data.stickersOperation.copy(title = "OP2")
+                )
+            )
+        )
 
         // When
         viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
@@ -156,10 +163,14 @@ class StickersViewModelTest {
         // Given
         val operationCode = "OP2"
 
-        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(
-                Data.stickersOperation.copy(code = "OP1", title = "OP1"),
-                Data.stickersOperation.copy(code = "OP2", title = "OP2")
-        )))
+        given(stickersUseCase.getOperations()).willReturn(
+            Single.just(
+                listOf(
+                    Data.stickersOperation.copy(code = "OP1", title = "OP1"),
+                    Data.stickersOperation.copy(code = "OP2", title = "OP2")
+                )
+            )
+        )
 
         // When
         viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode)

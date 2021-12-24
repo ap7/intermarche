@@ -10,18 +10,19 @@ import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutRecapFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.utils.injector
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import timber.log.Timber
 
 class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
 
-    @Inject lateinit var shippingViewModel: CheckoutShippingAddressViewModel
+    @Inject
+    lateinit var shippingViewModel: CheckoutShippingAddressViewModel
 
     private lateinit var bindings: CheckoutRecapFragmentBinding
 
@@ -37,8 +38,13 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     /*      Lifecycle      */
     /* ******************* */
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.checkout_recap_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings =
+            DataBindingUtil.inflate(inflater, R.layout.checkout_recap_fragment, container, false)
         lifecycle.addObserver(shippingViewModel)
         return bindings.root
     }
@@ -80,28 +86,34 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
 
     override fun initObservers() {
         disposable += shippingViewModel.observeAddress()
-                .subscribe({ optionalAddress ->
-                               viewModel.updateLocalShippingAddress(optionalAddress.value)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAddress()")
-
-                           })
+            .subscribe({ optionalAddress ->
+                viewModel.updateLocalShippingAddress(optionalAddress.value)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeAddress()"
+                )
+            })
         disposable += shippingViewModel.observeShippingInstructions()
-                .subscribe({ instructions ->
-                               viewModel.updateLocalShippingInstructions(instructions)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShippingInstructions()")
-
-                           })
+            .subscribe({ instructions ->
+                viewModel.updateLocalShippingInstructions(instructions)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeShippingInstructions()"
+                )
+            })
 
         disposable += shippingViewModel.observeInstructionsSwitch()
-                .subscribe({ viewModel.updateLocalShippingInstructionsSwitch(it) }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeInstructionsSwitch()")
-
-                })
+            .subscribe({ viewModel.updateLocalShippingInstructionsSwitch(it) }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeInstructionsSwitch()"
+                )
+            })
     }
 
     override fun setUpStoreView() {
@@ -114,15 +126,20 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     private val shippingListener = object : Listener {
         override fun onCreateAddress(templateAddress: UserAddress?) {
             startActivityForResult(
-                    AccountEditShippingAddressActivity.createIntent(requireContext(), templateAddress, markAsFavorite = true, restrictToCurrentStore = shippingViewModel.isEditAddressRestrictedToStore()),
-                    ADDRESS_PICKER_REQUEST_CODE
+                AccountEditShippingAddressActivity.createIntent(
+                    requireContext(),
+                    templateAddress,
+                    markAsFavorite = true,
+                    restrictToCurrentStore = shippingViewModel.isEditAddressRestrictedToStore()
+                ),
+                ADDRESS_PICKER_REQUEST_CODE
             )
         }
 
         override fun onChooseAnotherAddress(current: UserAddress?) {
             startActivityForResult(
-                    SelectShippingAddressActivity.createIntent(requireContext(), current),
-                    ADDRESS_PICKER_REQUEST_CODE
+                SelectShippingAddressActivity.createIntent(requireContext(), current),
+                ADDRESS_PICKER_REQUEST_CODE
             )
         }
     }

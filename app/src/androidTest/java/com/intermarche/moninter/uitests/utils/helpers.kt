@@ -7,13 +7,18 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.espresso.Espresso
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.NoMatchingViewException
 import androidx.test.espresso.action.ViewActions
-import androidx.test.espresso.action.ViewActions.*
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.pressImeActionButton
+import androidx.test.espresso.action.ViewActions.typeText
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.*
+import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.supportsInputMethods
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.platform.app.InstrumentationRegistry
 import com.intermarche.moninter.R
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
@@ -35,16 +40,19 @@ fun waitForViewHidden(id: Int) {
     onView(withId(id)).perform(WaitAction.waitFor(not(isDisplayed())))
 }
 
-inline fun <reified T : Activity> waitUntilActivityVisible(timeout: Long = 10, mandatory: Boolean = false): Boolean {
+inline fun <reified T : Activity> waitUntilActivityVisible(
+    timeout: Long = 10,
+    mandatory: Boolean = false
+): Boolean {
 
     val CONDITION_CHECK_INTERVAL = 100L
 
     val isVisible = {
-        val am = InstrumentationRegistry.getInstrumentation().targetContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val am =
+            InstrumentationRegistry.getInstrumentation().targetContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val visibleActivityName = am.appTasks[0].taskInfo.topActivity?.className
         visibleActivityName == T::class.java.name
     }
-
 
     val startTime = System.currentTimeMillis()
     while (!isVisible()) {
@@ -70,7 +78,6 @@ fun writeToSearchView(id: Int, text: String, pressIme: Boolean = false) {
         view.perform(typeText(text))
     }
 }
-
 
 /**
  * Return true if a view with the specified viewId contains the text with the specified
@@ -98,22 +105,20 @@ fun tryClick(id: Int): Boolean {
     }
 }
 
-
 /**
  * Click on the [index]'th view with the specified view or string [resId]
  */
 fun clickOn(resId: Int, index: Int) {
     onView(MatcherWithIndex(resId.resourceMatcher(), index))
-            .perform(click())
+        .perform(click())
 }
-
 
 /**
  * Click on the [index]'th view with the specified [text]
  */
 fun clickOn(text: String, index: Int) {
     onView(MatcherWithIndex(withText(text), index))
-            .perform(click())
+        .perform(click())
 }
 
 /**
@@ -121,7 +126,7 @@ fun clickOn(text: String, index: Int) {
  */
 fun assertAny(viewId: Int, index: Int, matcher: Matcher<View>) {
     onView(MatcherWithIndex(withId(viewId), index))
-            .check(matches(matcher))
+        .check(matches(matcher))
 }
 
 fun clickFixedListItem(linearLayoutId: Int, position: Int) {
@@ -136,7 +141,7 @@ fun assertDisplayedFixedListItem(linearLayoutId: Int, position: Int, itemViewId:
 
 fun assertFixedListNotEmpty(linearLayoutId: Int) {
     onView(atPositionOnFixedList(R.id.prospectus_list, 0))
-            .check(matches(isDisplayed()))
+        .check(matches(isDisplayed()))
 }
 
 fun getLauncherPackageName(): String {

@@ -7,6 +7,6 @@ import com.google.gson.annotations.SerializedName
  * be merged into a common model
  */
 data class SigmaStoreDetailJson(
-        @SerializedName("idIdentity") val id: Int,
-        @SerializedName("codePdv") val storeId: String
+    @SerializedName("idIdentity") val id: Int,
+    @SerializedName("codePdv") val storeId: String
 )

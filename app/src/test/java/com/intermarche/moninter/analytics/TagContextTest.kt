@@ -13,46 +13,46 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
-import org.junit.Test
-
-import org.junit.Assert.*
 import org.junit.Before
+import org.junit.Test
 import org.threeten.bp.LocalDate
 
 class TagContextTest {
 
     val store = Store(
-            id = "storeId",
-            tradeNameLabel = "tradeNameLabel",
-            modelLabel = "modelLabel",
-            contact = null,
-            address = Store.Address(address = "address",
-                    latLon = LatLon(0.0, 0.0),
-                    townLabel = "townLabel",
-                    postCode = "12345"),
-            services = emptyList(),
-            eCommerceServices = emptyList(),
-            openingDays = emptyList(),
-            distance = null,
-            exceptionalDates = emptyList()
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = null,
+        address = Store.Address(
+            address = "address",
+            latLon = LatLon(0.0, 0.0),
+            townLabel = "townLabel",
+            postCode = "12345"
+        ),
+        services = emptyList(),
+        eCommerceServices = emptyList(),
+        openingDays = emptyList(),
+        distance = null,
+        exceptionalDates = emptyList()
     )
     val partAccount = Account(
-            isPro = false,
-            email = "part@part.fr",
-            password = "password",
-            gender = Account.Gender(1, "Unknown"),
-            address = null,
-            birthDate = LocalDate.of(2000, 1, 1),
-            cellPhone = null,
-            corporation = null,
-            firstName = "FirstName",
-            lastName = "LastName",
-            isLoyaltyPending = false,
-            loyaltyCard = null,
-            optins = null,
-            phone = "0100000000",
-            storeId = "StoreId",
-            optOuts = Account.OptOuts()
+        isPro = false,
+        email = "part@part.fr",
+        password = "password",
+        gender = Account.Gender(1, "Unknown"),
+        address = null,
+        birthDate = LocalDate.of(2000, 1, 1),
+        cellPhone = null,
+        corporation = null,
+        firstName = "FirstName",
+        lastName = "LastName",
+        isLoyaltyPending = false,
+        loyaltyCard = null,
+        optins = null,
+        phone = "0100000000",
+        storeId = "StoreId",
+        optOuts = Account.OptOuts()
     )
 
     lateinit var tagContext: TagContext
@@ -66,12 +66,13 @@ class TagContextTest {
         given(onlinePreferences.observeLoyaltyStore()).willReturn(Observable.just(StorePresent(store)))
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
 
-        tagContext = TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock())
+        tagContext =
+            TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock())
     }
 
     @Test
     fun updatePageName() {
-        //given
+        // given
         val pageName = "questions_frequentes_%thematique_name%"
 
         // when
@@ -80,6 +81,7 @@ class TagContextTest {
         tagContext.updatePageName(pageName)
 
         // then
-        Truth.assertThat(tagContext.screensVariables[TagContext.PAGE_NAME_KEY]).isEqualTo("questions_frequentes_mon_score_init")
+        Truth.assertThat(tagContext.screensVariables[TagContext.PAGE_NAME_KEY])
+            .isEqualTo("questions_frequentes_mon_score_init")
     }
 }

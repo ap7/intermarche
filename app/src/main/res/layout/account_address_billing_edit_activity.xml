@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <include layout="@layout/toolbar"/>
+            <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
@@ -52,8 +52,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_main"
                         android:inputType="textPostalAddress"
-                        android:text="@={model.mainAddress}"
-                        />
+                        android:text="@={model.mainAddress}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
@@ -66,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_floor"
                     app:isEmptyAllowed="true"
-                    app:isRequired="false"/>
+                    app:isRequired="false" />
 
                 <!-- Post Box -->
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -82,8 +81,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_postbox"
                         android:inputType="textPostalAddress"
-                        android:text="@={model.postBox}"
-                        />
+                        android:text="@={model.postBox}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Building -->
@@ -100,8 +98,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_building"
                         android:inputType="textPostalAddress"
-                        android:text="@={model.building}"
-                        />
+                        android:text="@={model.building}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Zipcode -->
@@ -118,8 +115,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_zipcode"
                         android:inputType="number"
-                        android:text="@={model.zipCode}"
-                        />
+                        android:text="@={model.zipCode}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- City -->
@@ -136,8 +132,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_city"
                         android:inputType="textPostalAddress"
-                        android:text="@={model.city}"
-                        />
+                        android:text="@={model.city}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Country -->
@@ -149,7 +144,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_country"
-                    app:isRequired="true"/>
+                    app:isRequired="true" />
 
                 <com.intermarche.moninter.ui.widget.LoadingButton
                     style="@style/AppTheme.Button"
@@ -157,7 +152,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="@{() -> model.validate()}"
-                    android:text="@string/account_address_edit_save"/>
+                    android:text="@string/account_address_edit_save" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

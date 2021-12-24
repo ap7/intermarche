@@ -16,12 +16,17 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.smartconso_preferences_filter_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.smartconso_preferences_filter_activity.*
 
-class SmartConsoQuestionsFilterActivity : BaseActivity(R.layout.smartconso_preferences_filter_activity) {
+class SmartConsoQuestionsFilterActivity :
+    BaseActivity(R.layout.smartconso_preferences_filter_activity) {
     companion object {
-        fun createIntent(source: Context, actualFilters: SmartConsoPreferencesQuestionnaireFilters?, smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?): Intent {
+        fun createIntent(
+            source: Context,
+            actualFilters: SmartConsoPreferencesQuestionnaireFilters?,
+            smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?
+        ): Intent {
             val intent = source.intentFor<SmartConsoQuestionsFilterActivity>()
             intent.putExtra(FILTERS_KEY, actualFilters)
             intent.putExtra(QUESTIONNAIRE_KEY, smartConsoPreferencesQuestionnaire)
@@ -45,8 +50,10 @@ class SmartConsoQuestionsFilterActivity : BaseActivity(R.layout.smartconso_prefe
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val filters = intent.getParcelableExtra<SmartConsoPreferencesQuestionnaireFilters>(FILTERS_KEY)
-        val questionnaire = intent.getParcelableExtra<SmartConsoPreferencesQuestionnaire>(QUESTIONNAIRE_KEY)
+        val filters =
+            intent.getParcelableExtra<SmartConsoPreferencesQuestionnaireFilters>(FILTERS_KEY)
+        val questionnaire =
+            intent.getParcelableExtra<SmartConsoPreferencesQuestionnaire>(QUESTIONNAIRE_KEY)
 
         viewModel = getViewModel {
             factoryViewModel.supply(filters!!, questionnaire!!)
@@ -80,11 +87,14 @@ class SmartConsoQuestionsFilterActivity : BaseActivity(R.layout.smartconso_prefe
     }
 
     private fun observeViewModels() {
-        viewModel.validateLiveData.observe(this, Observer {
-            val intent = Intent()
-            intent.putExtra(FILTERS_KEY, viewModel.actualFilters)
-            setResult(FILTERS_ACTIVITY_RESULT_KEY, intent)
-            finish()
-        })
+        viewModel.validateLiveData.observe(
+            this,
+            Observer {
+                val intent = Intent()
+                intent.putExtra(FILTERS_KEY, viewModel.actualFilters)
+                setResult(FILTERS_ACTIVITY_RESULT_KEY, intent)
+                finish()
+            }
+        )
     }
 }

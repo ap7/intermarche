@@ -5,11 +5,13 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.account.faq.detail.AccountFAQEntryDetailViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_faq_tile"
         android:elevation="@dimen/value_8dp"
@@ -18,7 +20,8 @@
         android:paddingRight="@dimen/value_16dp"
         android:paddingBottom="@dimen/value_16dp">
 
-        <ImageView android:id="@+id/image_circle"
+        <ImageView
+            android:id="@+id/image_circle"
             visible="@{model.tileExpanded}"
             whenNotVisible='@{"invisible"}'
             android:layout_width="15dp"
@@ -28,7 +31,8 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="@id/text_faq_question" />
 
-        <TextView android:id="@+id/text_faq_question"
+        <TextView
+            android:id="@+id/text_faq_question"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/value_8dp"
@@ -41,7 +45,8 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Mon score avec Innit" />
 
-        <ImageView android:id="@+id/image_arrow_expand"
+        <ImageView
+            android:id="@+id/image_arrow_expand"
             android:layout_width="15dp"
             android:layout_height="15dp"
             android:rotation="@{model.arrowRotation}"
@@ -51,7 +56,8 @@
             app:layout_constraintTop_toTopOf="@id/text_faq_question"
             app:tint="@color/red" />
 
-        <LinearLayout android:id="@+id/containerAnswers"
+        <LinearLayout
+            android:id="@+id/containerAnswers"
             autobind="@{model.answers}"
             visible="@{model.tileExpanded}"
             android:layout_width="0dp"

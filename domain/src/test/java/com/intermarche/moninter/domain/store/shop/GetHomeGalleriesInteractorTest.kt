@@ -23,69 +23,94 @@ import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class GetHomeGalleriesInteractorTest {
 
-    @Mock lateinit var shopRepository: ShopRepository
-    @Mock lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var shopRepository: ShopRepository
+
+    @Mock
+    lateinit var storesManager: UserStoresManager
 
     private val interactor by lazy {
-        GetHomeGalleriesInteractor(shopRepository = shopRepository,
-                                   storesManager = storesManager)
+        GetHomeGalleriesInteractor(
+            shopRepository = shopRepository,
+            storesManager = storesManager
+        )
     }
 
     @Test
     fun should_return_galleries_when_store_is_present() {
-        //Given
+        // Given
 
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
-        given(shopRepository.getShopGalleries(eq("storeId"), any())).willReturn(Single.just(galleries))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
+        given(shopRepository.getShopGalleries(eq("storeId"), any())).willReturn(
+            Single.just(
+                galleries
+            )
+        )
 
-        //When
+        // When
         val test = interactor.execute(true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
+            .assertValueAt(0) {
+                it == galleries
+            }
     }
 
     @Test
     fun should_dont_call_repo_when_store_is_not_present() {
-        //Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(Throwable())))
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StoreStatusUnknown(
+                    Throwable()
+                )
+            )
+        )
 
-        //When
+        // When
         val test = interactor.execute(true).test()
 
-        //Then
+        // Then
         Mockito.verify(shopRepository, never()).getHomeShops(any(), any())
-
     }
 
     val galleries = HomeGalleries(
-            promoGallery = toGallery(id = "PROMOTIONS"),
-            homeGallery = toGallery(id = "HOME")
+        promoGallery = toGallery(id = "PROMOTIONS"),
+        homeGallery = toGallery(id = "HOME")
 
     )
 
-    fun toGallery(id: String) = Gallery(id = id, title = "title", text = "text", imageUrl = "imageURL",
-                                        shops = emptyList())
+    fun toGallery(id: String) = Gallery(
+        id = id, title = "title", text = "text", imageUrl = "imageURL",
+        shops = emptyList()
+    )
 
-    private val eCommerceStore = Store(id = "storeId",
-                                       tradeNameLabel = "tradeNameLabel",
-                                       modelLabel = "modelLabel",
-                                       contact = Contact("tel", "mail", "fax", "mobile"),
-                                       address = Address("address", null,
-                                                         LatLon(0.0, 0.0),
-                                                         "postCode",
-                                                         "townLabel",
-                                                         "region"),
-                                       services = listOf(Service("serviceCode", "serviceName")),
-                                       eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
-                                       openingDays = emptyList(),
-                                       distance = 1,
-                                       exceptionalDates = emptyList())
+    private val eCommerceStore = Store(
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = Contact("tel", "mail", "fax", "mobile"),
+        address = Address(
+            "address", null,
+            LatLon(0.0, 0.0),
+            "postCode",
+            "townLabel",
+            "region"
+        ),
+        services = listOf(Service("serviceCode", "serviceName")),
+        eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
+        openingDays = emptyList(),
+        distance = 1,
+        exceptionalDates = emptyList()
+    )
 }

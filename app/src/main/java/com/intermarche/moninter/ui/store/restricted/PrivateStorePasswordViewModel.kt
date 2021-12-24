@@ -1,31 +1,35 @@
 package com.intermarche.moninter.ui.store.restricted
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 
-class PrivateStorePasswordViewModelFactory(private val saveDriveStore: SaveUserDriveStoreInteractor,
-                                           private val localPreferences: LocalPreferences,
-                                           private val storeRepository: StoreRepository) {
-    fun supply(store: Store) = PrivateStorePasswordViewModel(saveDriveStore, localPreferences, storeRepository, store)
-
+class PrivateStorePasswordViewModelFactory(
+    private val saveDriveStore: SaveUserDriveStoreInteractor,
+    private val localPreferences: LocalPreferences,
+    private val storeRepository: StoreRepository
+) {
+    fun supply(store: Store) =
+        PrivateStorePasswordViewModel(saveDriveStore, localPreferences, storeRepository, store)
 }
 
-class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveStoreInteractor,
-                                    private val localPreferences: LocalPreferences,
-                                    private val storeRepository: StoreRepository,
-                                    private val store: Store) : ViewModel() {
+class PrivateStorePasswordViewModel(
+    private val saveDriveStore: SaveUserDriveStoreInteractor,
+    private val localPreferences: LocalPreferences,
+    private val storeRepository: StoreRepository,
+    private val store: Store
+) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -39,22 +43,21 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
 
     fun onContinue() {
         compositeDisposable += storeRepository.checkPassword(store.id, password.get())
-                .doOnSubscribe {
-                    error.set(0)
-                    isLoading.set(true)
+            .doOnSubscribe {
+                error.set(0)
+                isLoading.set(true)
+            }
+            .flatMapCompletable { success ->
+                if (success) {
+                    localPreferences.grantAccessToStore(store.id)
+                    saveDriveStore.execute(store)
+                } else {
+                    Completable.error(AuthFailedException())
                 }
-                .flatMapCompletable { success ->
-                    if (success) {
-                        localPreferences.grantAccessToStore(store.id)
-                        saveDriveStore.execute(store)
-                    } else {
-                        Completable.error(AuthFailedException())
-                    }
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::onSuccess, ::onFailure)
-
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(::onSuccess, ::onFailure)
     }
 
     private fun onSuccess() {

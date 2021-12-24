@@ -14,24 +14,23 @@ import com.intermarche.moninter.system.DATA_PATH
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
+import timber.log.Timber
 
 const val LANDING_KEY = "landing_key"
 
 class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activity) {
 
     companion object {
-        fun createIntent(source: Context, key: String) = source.intentFor<MobileLandingActivity>().apply {
-            putExtra(LANDING_KEY, key)
-        }
+        fun createIntent(source: Context, key: String) =
+            source.intentFor<MobileLandingActivity>().apply {
+                putExtra(LANDING_KEY, key)
+            }
     }
 
     @Inject
@@ -47,24 +46,38 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         bindings.model = viewModel
-        viewModel.getMobileLandingInfos((intent.getStringExtra(LANDING_KEY)
-                ?: "").lowercase(Locale.getDefault()))
-        viewModel.redirectLivedata.observe(this, Observer {
-            trackCtaIfEligible(it)
-            redirectTo(it)
-        })
-        viewModel.landingFullyLoaded.observe(this, Observer { loaded ->
-            if (loaded) {
-                invalidateOptionsMenu()
-            } else {
-                onBackPressed()
+        viewModel.getMobileLandingInfos(
+            (
+                intent.getStringExtra(LANDING_KEY)
+                    ?: ""
+                ).lowercase(Locale.getDefault())
+        )
+        viewModel.redirectLivedata.observe(
+            this,
+            Observer {
+                trackCtaIfEligible(it)
+                redirectTo(it)
             }
-        })
+        )
+        viewModel.landingFullyLoaded.observe(
+            this,
+            Observer { loaded ->
+                if (loaded) {
+                    invalidateOptionsMenu()
+                } else {
+                    onBackPressed()
+                }
+            }
+        )
     }
 
     private fun trackCtaIfEligible(it: String?) {
         if (it?.contains(SMART_CONSO_RECAP_PATH) == true) {
-            tagManager.tagEvent(applicationContext, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile))
+            tagManager.tagEvent(
+                applicationContext,
+                appellant = getString(R.string.interaction_score_innit_perso_score),
+                eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile)
+            )
         }
     }
 

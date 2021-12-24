@@ -4,7 +4,10 @@ import com.intermarche.moninter.domain.loyalty.voucher.FilterType.BRAND
 import com.intermarche.moninter.domain.loyalty.voucher.FilterType.CATEGORY
 
 class VoucherFilteringRules {
-    fun filter(availableVouchers: List<DownloadableVoucher>, filters: List<VoucherFilter>): List<DownloadableVoucher> {
+    fun filter(
+        availableVouchers: List<DownloadableVoucher>,
+        filters: List<VoucherFilter>
+    ): List<DownloadableVoucher> {
         return if (filters.isEmpty())
             availableVouchers
         else {
@@ -16,17 +19,23 @@ class VoucherFilteringRules {
         }
     }
 
-    private fun DownloadableVoucher.isFiltered(brandIds: List<String>, categoryIds: List<String>): Boolean =
-            when {
-                brandIds.isEmpty() -> categories.intersect(categoryIds).isNotEmpty()
-                categoryIds.isEmpty() -> brands.intersect(brandIds).isNotEmpty()
-                else -> categories.intersect(categoryIds).isNotEmpty() && brands.intersect(brandIds).isNotEmpty()
-            }
+    private fun DownloadableVoucher.isFiltered(
+        brandIds: List<String>,
+        categoryIds: List<String>
+    ): Boolean =
+        when {
+            brandIds.isEmpty() -> categories.intersect(categoryIds).isNotEmpty()
+            categoryIds.isEmpty() -> brands.intersect(brandIds).isNotEmpty()
+            else -> categories.intersect(categoryIds).isNotEmpty() && brands.intersect(brandIds)
+                .isNotEmpty()
+        }
 
-    fun getRelevantFilters(available: List<DownloadableVoucher>,
-                           addedFilters: List<VoucherFilter>,
-                           allFilters: List<VoucherFilter>,
-                           type: FilterType): List<Pair<VoucherFilter, Int>> {
+    fun getRelevantFilters(
+        available: List<DownloadableVoucher>,
+        addedFilters: List<VoucherFilter>,
+        allFilters: List<VoucherFilter>,
+        type: FilterType
+    ): List<Pair<VoucherFilter, Int>> {
 
         // First reapply all filters that are not of the current filtering type
         val remainingVouchers = filter(available, addedFilters.filter { it.type != type })
@@ -54,5 +63,4 @@ class VoucherFilteringRules {
         BRAND -> this.brands.contains(filter.id)
         CATEGORY -> this.categories.contains(filter.id)
     }
-
 }

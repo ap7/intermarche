@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.shared.views
 import android.database.DataSetObserver
 import java.util.concurrent.CopyOnWriteArrayList
 
-
 interface OptionsAdapter<T> {
     var items: List<T>
 
@@ -37,4 +36,3 @@ val <T> OptionsAdapter<T>.size
     get() = items.size
 val <T> OptionsAdapter<T>.isEmpty
     get() = size == 0
-

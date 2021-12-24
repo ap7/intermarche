@@ -1,8 +1,8 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
-        android:viewportWidth="141"
-        android:viewportHeight="156"
-        android:width="141dp"
-        android:height="156dp">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:viewportWidth="141"
+    android:viewportHeight="156"
+    android:width="141dp"
+    android:height="156dp">
     <group
         android:translateX="-115"
         android:translateY="-138">

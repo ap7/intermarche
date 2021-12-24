@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
+            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -29,7 +30,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.5"
-            tools:src="@drawable/ic_drive"/>
+            tools:src="@drawable/ic_drive" />
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
@@ -44,7 +45,7 @@
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.5"
-            tools:text="Drive Auto"/>
+            tools:text="Drive Auto" />
 
         <TextView
             android:id="@+id/store_access_mode_cell_next_timeSlot"
@@ -58,7 +59,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintVertical_bias="0.5"
-            tools:text="next timeslot"/>
+            tools:text="next timeslot" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

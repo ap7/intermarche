@@ -5,17 +5,18 @@ import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
-class FooterCartView(private val view: ViewGroup,
-                     actionNameResource: Int,
-                     val isDisplayingCartSummary: Boolean = true,
-                     actionCart: () -> Unit) {
+class FooterCartView(
+    private val view: ViewGroup,
+    actionNameResource: Int,
+    val isDisplayingCartSummary: Boolean = true,
+    actionCart: () -> Unit
+) {
 
     private val itemCountView = view.findViewById<TextView>(R.id.footer_count_items)
     private val priceView = view.findViewById<TextView>(R.id.footer_price)

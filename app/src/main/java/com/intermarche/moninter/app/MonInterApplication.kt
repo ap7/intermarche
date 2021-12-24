@@ -33,7 +33,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.Purposes.CONTENT_PERSONALIZED
-import com.intermarche.moninter.app.Vendors.*
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
@@ -64,12 +63,12 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
+import java.util.Locale
+import javax.inject.Inject
 import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 import timber.log.Timber.DebugTree
-import java.util.Locale
-import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
     companion object {
@@ -94,8 +93,17 @@ class MonInterApplication : BuildTypeApplication() {
             return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity)
         }
 
-        fun getQuantityStringI18N(@PluralsRes pluralsRes: Int, quantity: Int, vararg formatArgs: Any): String {
-            return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity, *formatArgs)
+        fun getQuantityStringI18N(
+            @PluralsRes pluralsRes: Int,
+            quantity: Int,
+            vararg formatArgs: Any
+        ): String {
+            return WordingServiceImp.getQuantityStringI18N(
+                resources,
+                pluralsRes,
+                quantity,
+                *formatArgs
+            )
         }
 
         fun getCurrentMonthLabel(): String {
@@ -136,7 +144,6 @@ class MonInterApplication : BuildTypeApplication() {
         try {
             initGlide()
             Fresco.initialize(this)
-
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
@@ -149,26 +156,35 @@ class MonInterApplication : BuildTypeApplication() {
 
         ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
 
-        registerReceiver(tokenReceiver,
-                IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
-                Batch.getBroadcastPermissionName(this), null)
+        registerReceiver(
+            tokenReceiver,
+            IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
+            Batch.getBroadcastPermissionName(this), null
+        )
 
         // Flutter
         flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
-        flutterEngine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault()) // Start executing Dart code to pre-warm the FlutterEngine.
-        FlutterEngineCache.getInstance().put(PROSPECTUS_ENGINE, flutterEngine) // Cache the FlutterEngine to be used by FlutterActivity.
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        ) // Start executing Dart code to pre-warm the FlutterEngine.
+        FlutterEngineCache.getInstance().put(
+            PROSPECTUS_ENGINE,
+            flutterEngine
+        ) // Cache the FlutterEngine to be used by FlutterActivity.
     }
 
     fun initApp() {
         appInitializer = AppInitializer()
         if (FeatureFlippingConfig.isDidomiEnabled()) {
             try {
-                Didomi.getInstance().initialize(this,
-                        BuildConfig.Didomi_KEY,
-                        null,
-                        null,
-                        null,
-                        false)
+                Didomi.getInstance().initialize(
+                    this,
+                    BuildConfig.Didomi_KEY,
+                    null,
+                    null,
+                    null,
+                    false
+                )
                 Didomi.getInstance().onReady {
                     if (Didomi.getInstance().shouldConsentBeCollected()) {
                         addDidomiConsentListener()
@@ -182,7 +198,6 @@ class MonInterApplication : BuildTypeApplication() {
         } else {
             enableVendorsInCaseDidomiOff()
         }
-
     }
 
     private fun initBatch() {
@@ -197,19 +212,18 @@ class MonInterApplication : BuildTypeApplication() {
                 val content = inApp.content
                 if (content is BatchModalContent) {
                     return if (content.title == RATING_POPUP_TITLE) {
-                        LocalBroadcastManager.getInstance(this@MonInterApplication).sendBroadcast(Intent(SHOW_RATING_POPUP))
+                        LocalBroadcastManager.getInstance(this@MonInterApplication)
+                            .sendBroadcast(Intent(SHOW_RATING_POPUP))
                         true
                     } else {
                         false
                     }
                 }
                 return false
-
             }
 
             override fun onBatchMessageClosed(p0: String?) {
             }
-
         })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
@@ -242,59 +256,47 @@ class MonInterApplication : BuildTypeApplication() {
     private fun loadVendorsAndPurposes() {
         vendors.forEach {
             when (it) {
-                Criteo -> {
+                Vendors.Criteo -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.criteoSdkManager.initCriteo()
                     }
                 }
-                Lucky_cart -> {
+                Vendors.Lucky_cart -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.luckyCartEnabled = true
                     }
-
                 }
-                GoogleAnalytics -> {
+                Vendors.GoogleAnalytics -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.googleAnalyticsEnabled = true
                     }
-
                 }
-                FaceBook -> {
+                Vendors.FaceBook -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
-
                     }
-
                 }
-                Content_Square -> {
+                Vendors.Content_Square -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.contentSquareEnabled = true
-
                     }
-
                 }
-                Capital_Data -> {
+                Vendors.Capital_Data -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
-
                     }
-
                 }
-                AB_Tasty -> {
+                Vendors.AB_Tasty -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
-
                     }
-
                 }
-                Adjust -> {
+                Vendors.Adjust -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         appInitializer.initAdjust()
                         DidomiFeatureFlipping.adjustEnabled = true
                     }
-
                 }
-                Google -> {
-
+                Vendors.Google -> {
                 }
-                DMP -> {
+                Vendors.DMP -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.dmpEnabled = true
                     }
@@ -302,8 +304,8 @@ class MonInterApplication : BuildTypeApplication() {
             }
         }
         purposes.forEach {
-            when(it) {
-                CONTENT_PERSONALIZED-> {
+            when (it) {
+                CONTENT_PERSONALIZED -> {
                     checkDidomiConsentAndInit(it.idDidomi, isForPurpose = true) {
                         DidomiFeatureFlipping.contentPersonalizedEnabled = true
                     }
@@ -312,8 +314,14 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    private fun checkDidomiConsentAndInit(idDidomi: String, isForPurpose : Boolean = false, initConsent: () -> Unit) {
-        val status: Boolean? = if (isForPurpose) Didomi.getInstance().getUserConsentStatusForPurpose(idDidomi) else Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
+    private fun checkDidomiConsentAndInit(
+        idDidomi: String,
+        isForPurpose: Boolean = false,
+        initConsent: () -> Unit
+    ) {
+        val status: Boolean? = if (isForPurpose) Didomi.getInstance()
+            .getUserConsentStatusForPurpose(idDidomi) else Didomi.getInstance()
+            .getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
         if (status == true) {
             initConsent.invoke()
         }
@@ -321,7 +329,8 @@ class MonInterApplication : BuildTypeApplication() {
 
     @SuppressLint("CheckResult")
     inner class AppInitializer {
-        @Inject lateinit var manageAuthUseCase: ManageAuthUseCase
+        @Inject
+        lateinit var manageAuthUseCase: ManageAuthUseCase
 
         @Inject
         lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
@@ -338,7 +347,6 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-
 
         @Inject
         lateinit var criteoSdkManager: CriteoSdkManager
@@ -365,50 +373,59 @@ class MonInterApplication : BuildTypeApplication() {
             initDynatrace()
             tagManager.initDataLayer()
             if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
-                Usabilla.initialize(this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null, object : UsabillaReadyCallback {
-                    override fun onUsabillaInitialized() {
-                        Timber.i("Usabilla initialized")
-                        isUsabillaInitialized = true
-
+                Usabilla.initialize(
+                    this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null,
+                    object : UsabillaReadyCallback {
+                        override fun onUsabillaInitialized() {
+                            Timber.i("Usabilla initialized")
+                            isUsabillaInitialized = true
+                        }
                     }
-                })
+                )
                 Usabilla.debugEnabled = BuildConfig.DEBUG
             }
         }
-
 
         @Suppress("ConstantConditionIf")
         private fun initDynatrace() {
             if (!BuildConfig.DYNATRACE_ENABLED) return
             dynatraceEnvConfig?.let {
-                Dynatrace.startup(this@MonInterApplication,
-                        DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
-                                .withCommunicationProblemListener(object : CommunicationProblemListener {
-                                    override fun onFailure(p0: Int, p1: String?, p2: String?) {
-                                        Timber.e("Dynatrace failure : $p0::$p1::$p2")
-                                    }
+                Dynatrace.startup(
+                    this@MonInterApplication,
+                    DynatraceConfigurationBuilder(
+                        it.dynatraceAppId,
+                        it.dynatraceEnvId,
+                        it.dynatraceCluster,
+                        true
+                    )
+                        .withCommunicationProblemListener(object : CommunicationProblemListener {
+                            override fun onFailure(p0: Int, p1: String?, p2: String?) {
+                                Timber.e("Dynatrace failure : $p0::$p1::$p2")
+                            }
 
-                                    override fun onError(p0: Throwable?) {
-                                        Timber.e(p0, "Dynatrace failure")
-                                    }
-                                })
-                                .withCrashReporting(true)
-                                .loadDefaultProperties(this@MonInterApplication)
-                                .withDebugLogging(BuildConfig.DEBUG)
-                                .buildConfiguration())
+                            override fun onError(p0: Throwable?) {
+                                Timber.e(p0, "Dynatrace failure")
+                            }
+                        })
+                        .withCrashReporting(true)
+                        .loadDefaultProperties(this@MonInterApplication)
+                        .withDebugLogging(BuildConfig.DEBUG)
+                        .buildConfiguration()
+                )
                 Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
             }
         }
 
         @Suppress("ConstantConditionIf")
         fun initAdjust() {
-            //for Didomi
+            // for Didomi
             if (adjustInitialized) {
-                return;
+                return
             }
             val appToken = BuildConfig.ADJUST_TOKEN
-            val environment = if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
-            else AdjustConfig.ENVIRONMENT_SANDBOX
+            val environment =
+                if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
+                else AdjustConfig.ENVIRONMENT_SANDBOX
             val config = AdjustConfig(this@MonInterApplication, appToken, environment)
             config.setOnAttributionChangedListener { attribution ->
 
@@ -447,7 +464,6 @@ class MonInterApplication : BuildTypeApplication() {
             runningActivitiesNumber > 0
         }
     }
-
 }
 
 private class LifeCycleInterceptor : ActivityLifecycleCallbacks {

@@ -16,7 +16,5 @@ abstract class BaseShoppingCartView {
     abstract fun onRecommendationSet()
     abstract fun onRecommendationUnSet()
 
-
     enum class State { UNDEFINED, NO_ECOMMERCE, EMPTY, FILLED }
-
 }

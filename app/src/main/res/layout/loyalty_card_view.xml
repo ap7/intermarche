@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -16,8 +15,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/kiwi_white_square"
@@ -29,8 +27,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/kiwi_bg"
         app:layout_constraintEnd_toEndOf="@+id/kiwi_bg"
         app:layout_constraintStart_toStartOf="@+id/kiwi_bg"
-        app:layout_constraintTop_toTopOf="@+id/kiwi_bg"
-        />
+        app:layout_constraintTop_toTopOf="@+id/kiwi_bg" />
 
     <TextView
         android:id="@+id/kiwi_firstname"
@@ -42,8 +39,7 @@
         android:maxLines="1"
         app:layout_constraintStart_toStartOf="@+id/kiwi_barcode"
         app:layout_constraintTop_toTopOf="@+id/kiwi_white_square"
-        tools:text="Alain"
-        />
+        tools:text="Alain" />
 
     <TextView
         android:id="@+id/kiwi_lastname"
@@ -54,8 +50,7 @@
         android:maxLines="1"
         app:layout_constraintStart_toStartOf="@+id/kiwi_barcode"
         app:layout_constraintTop_toBottomOf="@+id/kiwi_firstname"
-        tools:text="Termarché"
-        />
+        tools:text="Termarché" />
 
 
     <TextView
@@ -69,8 +64,7 @@
         app:layout_constraintEnd_toEndOf="@+id/kiwi_barcode"
         app:layout_constraintStart_toStartOf="@+id/kiwi_barcode"
         app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode"
-        tools:text="1234567890"
-        />
+        tools:text="1234567890" />
 
     <com.intermarche.moninter.ui.shared.views.BarcodeView
         android:id="@+id/kiwi_barcode"
@@ -85,8 +79,7 @@
         app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
         app:layout_constraintTop_toBottomOf="@+id/kiwi_lastname"
         android:maxHeight="@dimen/value_64dp"
-        app:layout_constraintDimensionRatio="4"
-        />
+        app:layout_constraintDimensionRatio="4" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -18,13 +18,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import java.util.NoSuchElementException
 
 @RunWith(MockitoJUnitRunner::class)
 
 class IncidentsRepositoryImpTest {
-    @Mock lateinit var remoteConfigContract: RemoteConfigContract
-    @Mock lateinit var preferencesStorage: PreferencesStorage
+    @Mock
+    lateinit var remoteConfigContract: RemoteConfigContract
+
+    @Mock
+    lateinit var preferencesStorage: PreferencesStorage
     val gson = buildGson()
 
     lateinit var repositoryImp: IncidentsRepositoryImp
@@ -36,55 +38,74 @@ class IncidentsRepositoryImpTest {
 
     @Test
     fun should_get_no_incident_when_empty_from_remote_config() {
-        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(Observable.just(""))
+        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
+            Observable.just(
+                ""
+            )
+        )
         repositoryImp.getIncidentByType(PEL)
-                .test()
-                .assertError {
-                    true
-                }
+            .test()
+            .assertError {
+                true
+            }
     }
 
     @Test
     fun should_get_no_incident_when_not_formated_data_from_remote_config() {
-        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(Observable.just("[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"open\"}]"))
+        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
+            Observable.just(
+                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"open\"}]"
+            )
+        )
         repositoryImp.getIncidentByType(PEL)
-                .test()
-                .assertError {
-                    it is NoSuchElementException
-                }
+            .test()
+            .assertError {
+                it is NoSuchElementException
+            }
     }
 
     @Test
     fun should_get_incident_when_formated_data_from_remote_config() {
-        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(Observable.just("[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"live\"}]"))
+        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
+            Observable.just(
+                "[{\"frequency\":\"always\",\"type\":\"PEL\",\"status\":\"live\"}]"
+            )
+        )
         repositoryImp.getIncidentByType(PEL)
-                .test()
-                .assertNoErrors()
-                .assertValue {
-                    it == Incident(frequency = ALWAYS, incidentsType = PEL, statusIncidents = LIVE)
-                }
-
+            .test()
+            .assertNoErrors()
+            .assertValue {
+                it == Incident(frequency = ALWAYS, incidentsType = PEL, statusIncidents = LIVE)
+            }
     }
+
     @Test
     fun should_get_incident_when_formated_data_from_remote_config_2() {
-        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(Observable.just("[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"live\"}]"))
+        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
+            Observable.just(
+                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"live\"}]"
+            )
+        )
         repositoryImp.getIncidentByType(PEL)
-                .test()
-                .assertNoErrors()
-                .assertValue {
-                    it == Incident(frequency = ONCE, incidentsType = PEL, statusIncidents = LIVE)
-                }
-
+            .test()
+            .assertNoErrors()
+            .assertValue {
+                it == Incident(frequency = ONCE, incidentsType = PEL, statusIncidents = LIVE)
+            }
     }
+
     @Test
     fun should_get_incident_when_formated_data_from_remote_config_3() {
-        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(Observable.just("[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"closed\"}]"))
+        given(remoteConfigContract.getRemoteConfigString(INCIDENTS_KEY)).willReturn(
+            Observable.just(
+                "[{\"frequency\":\"once\",\"type\":\"PEL\",\"status\":\"closed\"}]"
+            )
+        )
         repositoryImp.getIncidentByType(PEL)
-                .test()
-                .assertNoErrors()
-                .assertValue {
-                    it == Incident(frequency = ONCE, incidentsType = PEL, statusIncidents = CLOSED)
-                }
-
+            .test()
+            .assertNoErrors()
+            .assertValue {
+                it == Incident(frequency = ONCE, incidentsType = PEL, statusIncidents = CLOSED)
+            }
     }
 }

@@ -21,14 +21,15 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
 
-class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
-                           val accessMode: AccessMode?,
-                           private val pickedPartner: ServiceProviderMetaData?,
-                           private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-                           val details: PaymentDetailsViewModel? = null,
-                           val isEnabled: Boolean = true,
-                           val isOrderRecap: Boolean = false,
-                           private val storeName: String? = null
+class RecapDeliveryItemItm(
+    val timeSlot: TimeSlot?,
+    val accessMode: AccessMode?,
+    private val pickedPartner: ServiceProviderMetaData?,
+    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+    val details: PaymentDetailsViewModel? = null,
+    val isEnabled: Boolean = true,
+    val isOrderRecap: Boolean = false,
+    private val storeName: String? = null
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model
@@ -56,7 +57,9 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun getMarginTop(context: Context): Float {
-        return if (isOrderRecap) context.resources.getDimension(R.dimen.value_4dp) else context.resources.getDimension(R.dimen.zero)
+        return if (isOrderRecap) context.resources.getDimension(R.dimen.value_4dp) else context.resources.getDimension(
+            R.dimen.zero
+        )
     }
 
     fun getDeliveryTime(): String {
@@ -83,10 +86,10 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
 
     private fun getPartnerDeliveryCost(): Double? {
         return timeSlot
-                ?.serviceProviders
-                ?.firstOrNull { it.id == pickedPartner?.idServiceProvider }
-                ?.deliveryCost
-                ?.totalCost
+            ?.serviceProviders
+            ?.firstOrNull { it.id == pickedPartner?.idServiceProvider }
+            ?.deliveryCost
+            ?.totalCost
     }
 
     fun getDeliveryColor(): Int {
@@ -106,8 +109,14 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
             pickedPartner?.let {
                 shippingExtraCostViewModel?.let {
                     context.supportFragmentManager.let { manager ->
-                        DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = pickedPartner, deliveryRule = shippingExtraCostViewModel.getLabel(context.resources))
-                                .show(manager, DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG)
+                        DeliveryPartnerDescriptionDialogFragment.newInstance(
+                            pickedPartner = pickedPartner,
+                            deliveryRule = shippingExtraCostViewModel.getLabel(context.resources)
+                        )
+                            .show(
+                                manager,
+                                DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG
+                            )
                     }
                 }
             }
@@ -116,11 +125,12 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
 
     fun onAddReminderClick(context: Context) {
         timeSlot?.let {
-            context.addEventToCalendar(title = context.resources.getString(R.string.order_reminder_event_title),
-                                       startDate = it.start,
-                                       endDate = it.end,
-                                       location = storeName)
+            context.addEventToCalendar(
+                title = context.resources.getString(R.string.order_reminder_event_title),
+                startDate = it.start,
+                endDate = it.end,
+                location = storeName
+            )
         }
     }
-
 }

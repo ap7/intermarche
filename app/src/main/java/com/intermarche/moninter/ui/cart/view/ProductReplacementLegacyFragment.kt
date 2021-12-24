@@ -7,20 +7,26 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
-class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_replace_legacy_fragment, isReplace = true) {
-    @Inject override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
+
+class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(
+    R.layout.product_replace_legacy_fragment,
+    isReplace = true
+) {
+    @Inject
+    override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
 
     companion object {
         private const val PRODUCT_TO_REPLACE_KEY = "product_to_replace_key"
         const val ARG_REPLACED_PRODUCT = "x-replaced_product"
         const val ARG_NEW_PRODUCT = "x-new-product"
+
         @JvmStatic
         fun newInstance(product: Product) =
-                ProductReplacementLegacyFragment().apply {
-                    arguments = Bundle().apply {
-                        putParcelable(PRODUCT_TO_REPLACE_KEY, product)
-                    }
+            ProductReplacementLegacyFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelable(PRODUCT_TO_REPLACE_KEY, product)
                 }
+            }
     }
 
     override val luckyCartPosition: Int = -1
@@ -36,11 +42,10 @@ class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListView
 
     override fun setCategory() {
         arguments?.getParcelable<Product>(PRODUCT_TO_REPLACE_KEY)?.familyId?.let {
-           viewModel.setCategory(it)
+            viewModel.setCategory(it)
         }
     }
 
     override fun sendAddToCart(product: Product) {
-
     }
 }

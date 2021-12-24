@@ -20,6 +20,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
+import java.util.Date
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -30,15 +31,20 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
-import java.util.Date
 
 @RunWith(MockitoJUnitRunner::class)
 class GasStationUseCaseTest {
-    @Mock lateinit var gasStationRepository: GasStationRepository
-    @Mock lateinit var storeLocalRepository: UserLocalStoreRepository
-    @Mock lateinit var localPreferences: LocalPreferences
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var gasStationRepository: GasStationRepository
 
+    @Mock
+    lateinit var storeLocalRepository: UserLocalStoreRepository
+
+    @Mock
+    lateinit var localPreferences: LocalPreferences
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GasStationUseCase
 
@@ -46,19 +52,31 @@ class GasStationUseCaseTest {
     fun setup() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFicheCarburantId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                any()
+            )
+        ).willReturn(true)
 
         useCase = GasStationUseCase(gasStationRepository, storeLocalRepository, localPreferences)
     }
 
     @Test
-    fun  should_have_absent_flag_when_ff_off() {
+    fun should_have_absent_flag_when_ff_off() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFicheCarburantId()), any())).willReturn(false)
-        val store = Data.store.copy(services = listOf(
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                any()
+            )
+        ).willReturn(false)
+        val store = Data.store.copy(
+            services = listOf(
                 Service("ess", ""),
                 Service("ess24", "")
-        ))
+            )
+        )
         // When
         val res = useCase.isPresent(store)
 
@@ -69,10 +87,12 @@ class GasStationUseCaseTest {
     @Test
     fun should_have_flag_present_when_services_availables_in_store() {
         // Given
-        val store1 = Data.store.copy(services = listOf(
+        val store1 = Data.store.copy(
+            services = listOf(
                 Service("ess", ""),
                 Service("ess24", "")
-        ))
+            )
+        )
 
         val store2 = Data.store.copy(services = listOf(Service("ess24", "")))
 
@@ -96,10 +116,12 @@ class GasStationUseCaseTest {
     @Test
     fun should_have_flag_247_present_when_available_in_store() {
         // Given
-        val store1 = Data.store.copy(services = listOf(
+        val store1 = Data.store.copy(
+            services = listOf(
                 Service("ess", ""),
                 Service("ess24", "")
-        ))
+            )
+        )
 
         val store2 = Data.store.copy(services = listOf(Service("ess24", "")))
 
@@ -124,8 +146,10 @@ class GasStationUseCaseTest {
     fun should_have_flag_247_present_when_available_in_localstore() {
         // Given
         val storeId = "12345"
-        val store = Data.store.copy(id = storeId,
-                                    services = listOf(Service("ess24", "")))
+        val store = Data.store.copy(
+            id = storeId,
+            services = listOf(Service("ess24", ""))
+        )
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
 
@@ -134,7 +158,6 @@ class GasStationUseCaseTest {
 
         // THen
         assertTrue(res)
-
     }
 
     @Test
@@ -142,10 +165,17 @@ class GasStationUseCaseTest {
         // Given
         val storeId = "12345"
         val date = Date()
-        val store = Data.store.copy(id = storeId,
-            services = listOf(Service("ess", "")))
-        given(gasStationRepository.getPrices(storeId)).willReturn(Single.just(listOf(
-                GasPrice(SP95, "SP95", 1.2, date))))
+        val store = Data.store.copy(
+            id = storeId,
+            services = listOf(Service("ess", ""))
+        )
+        given(gasStationRepository.getPrices(storeId)).willReturn(
+            Single.just(
+                listOf(
+                    GasPrice(SP95, "SP95", 1.2, date)
+                )
+            )
+        )
 
         // When
         val res = useCase.getPrices(store).test()
@@ -162,12 +192,19 @@ class GasStationUseCaseTest {
         // Given
         val storeId = "12345"
         val date = Date()
-        val store = Data.store.copy(id = storeId,
-                                    services = listOf(Service("ess", "")))
+        val store = Data.store.copy(
+            id = storeId,
+            services = listOf(Service("ess", ""))
+        )
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
-        given(gasStationRepository.getPrices(storeId)).willReturn(Single.just(listOf(
-                GasPrice(SP95, "SP95", 1.2, date))))
+        given(gasStationRepository.getPrices(storeId)).willReturn(
+            Single.just(
+                listOf(
+                    GasPrice(SP95, "SP95", 1.2, date)
+                )
+            )
+        )
 
         // When
         val res = useCase.getPrices().test()
@@ -196,16 +233,24 @@ class GasStationUseCaseTest {
         // Given
         val storeId = "12345"
         val date = Date()
-        val store = Data.store.copy(id = storeId,
-                                    services = listOf(Service("ess", "")))
+        val store = Data.store.copy(
+            id = storeId,
+            services = listOf(Service("ess", ""))
+        )
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
-        given(gasStationRepository.getPrices(storeId)).willReturn(Single.just(listOf(
-            GasPrice(SP95, "SP95", 1.2, date),
-            GasPrice(GAZOLE, "Gazole", 1.1, date))))
+        given(gasStationRepository.getPrices(storeId)).willReturn(
+            Single.just(
+                listOf(
+                    GasPrice(SP95, "SP95", 1.2, date),
+                    GasPrice(GAZOLE, "Gazole", 1.1, date)
+                )
+            )
+        )
 
         given(localPreferences.getGasPricesOrder()).willReturn(
-            listOf(E85, GAZOLE, SP98, SP95))
+            listOf(E85, GAZOLE, SP98, SP95)
+        )
 
         // When
         val res = useCase.getSortedPrices().test()
@@ -214,7 +259,8 @@ class GasStationUseCaseTest {
         res.assertValue {
             it == listOf(
                 GasPrice(GAZOLE, "Gazole", 1.1, date),
-                GasPrice(SP95, "SP95", 1.2, date))
+                GasPrice(SP95, "SP95", 1.2, date)
+            )
         }
     }
 
@@ -223,17 +269,25 @@ class GasStationUseCaseTest {
         // Given
         val storeId = "12345"
         val date = Date()
-        val store = Data.store.copy(id = storeId,
-                                    services = listOf(Service("ess", "")))
+        val store = Data.store.copy(
+            id = storeId,
+            services = listOf(Service("ess", ""))
+        )
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
-        given(gasStationRepository.getPrices(storeId)).willReturn(Single.just(listOf(
-            GasPrice(UNKNOWN, "H2", 0.2, date),
-            GasPrice(SP95, "SP95", 1.2, date),
-            GasPrice(GAZOLE, "Gazole", 1.1, date))))
+        given(gasStationRepository.getPrices(storeId)).willReturn(
+            Single.just(
+                listOf(
+                    GasPrice(UNKNOWN, "H2", 0.2, date),
+                    GasPrice(SP95, "SP95", 1.2, date),
+                    GasPrice(GAZOLE, "Gazole", 1.1, date)
+                )
+            )
+        )
 
         given(localPreferences.getGasPricesOrder()).willReturn(
-            listOf(E85, GAZOLE, SP98, SP95))
+            listOf(E85, GAZOLE, SP98, SP95)
+        )
 
         // When
         val res = useCase.getSortedPrices().test()
@@ -243,9 +297,9 @@ class GasStationUseCaseTest {
             it == listOf(
                 GasPrice(GAZOLE, "Gazole", 1.1, date),
                 GasPrice(SP95, "SP95", 1.2, date),
-                GasPrice(UNKNOWN, "H2", 0.2, date))
+                GasPrice(UNKNOWN, "H2", 0.2, date)
+            )
         }
-
     }
 
     @Test
@@ -264,7 +318,8 @@ class GasStationUseCaseTest {
     fun should_get_saved_order() {
         // Given
         given(localPreferences.getGasPricesOrder()).willReturn(
-            listOf(GAZOLE, GPL, E10, SP98, SP95, E85))
+            listOf(GAZOLE, GPL, E10, SP98, SP95, E85)
+        )
 
         // When
         val res = useCase.getPersonalizedOrder()

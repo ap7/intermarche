@@ -1,4 +1,5 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -7,7 +8,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
@@ -34,7 +41,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.semiboldOpen
 
-
 @Composable
 fun FABFiltersComponent(state: LiveData<RefineFABState>, onClick: () -> Unit) {
     val value by state.observeAsState()
@@ -57,14 +63,16 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)) {
+                .padding(16.dp)
+        ) {
             val transition = updateTransition(expanded, label = "animate fab")
-            val offsetToCenter by transition.animateInt(label = "center fab",
+            val offsetToCenter by transition.animateInt(
+                label = "center fab",
                 transitionSpec = { tween(durationMillis = 300, easing = FastOutSlowInEasing) }
             ) { expanded ->
                 when (expanded) {
                     true -> 0
-                    false -> (constraints.maxWidth - with(LocalDensity.current) {collapsedWidth.roundToPx() })/ 2
+                    false -> (constraints.maxWidth - with(LocalDensity.current) { collapsedWidth.roundToPx() }) / 2
                 }
             }
 
@@ -80,7 +88,8 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
                 shape = MaterialTheme.shapes.small.copy(CornerSize(percent = 50)),
                 color = colorResource(id = R.color.black_eighty),
                 contentColor = Color.White,
-                elevation = 0.dp) {
+                elevation = 0.dp
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
@@ -113,8 +122,8 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
 }
 
 sealed class RefineFABState {
-    data class RefineAvailable(val count: Int, val expanded: Boolean): RefineFABState()
-    object NoRefine: RefineFABState()
+    data class RefineAvailable(val count: Int, val expanded: Boolean) : RefineFABState()
+    object NoRefine : RefineFABState()
 }
 
 @Preview

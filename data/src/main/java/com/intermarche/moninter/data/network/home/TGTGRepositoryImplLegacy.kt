@@ -5,8 +5,6 @@ import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
 import io.reactivex.Observable
-import io.reactivex.Single
-import java.io.FileNotFoundException
 import java.io.InputStream
 
 class TGTGRepositoryImplLegacy(val assetManager: AssetManager) : TGTGRepository {

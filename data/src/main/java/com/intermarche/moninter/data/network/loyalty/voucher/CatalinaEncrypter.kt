@@ -8,7 +8,7 @@ import javax.crypto.spec.SecretKeySpec
 class CatalinaEncrypter(private val key: String) {
 
     @SuppressLint("GetInstance")
-    fun encrypt(data: String) : String {
+    fun encrypt(data: String): String {
         val cipher = Cipher.getInstance("AES/ECB/ZeroBytePadding").apply {
             init(Cipher.ENCRYPT_MODE, SecretKeySpec(key.toByteArray(), "AES"))
         }

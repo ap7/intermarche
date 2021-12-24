@@ -7,7 +7,8 @@ import com.intermarche.moninter.domain.store.Store
 /**
  * Glue between model store service and Picto display rule.
  */
-@DrawableRes fun Store.Service.getIcon(): Int = when (serviceCode) {
+@DrawableRes
+fun Store.Service.getIcon(): Int = when (serviceCode) {
     "bou" -> R.drawable.ic_service_boucherie // Boucherie trad
     "let" -> R.drawable.ic_service_boite_lettres // Boîte aux lettres
     "opt" -> R.drawable.ic_service_opticien // Opticien

@@ -32,7 +32,8 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
 
     lateinit var bindings: StorePrivatePasswordDialogBinding
 
-    @Inject lateinit var factory: PrivateStorePasswordViewModelFactory
+    @Inject
+    lateinit var factory: PrivateStorePasswordViewModelFactory
     lateinit var viewModel: PrivateStorePasswordViewModel
 
     var callbacks: Callbacks? = null
@@ -48,9 +49,18 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
         callbacks = null
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
-        bindings = DataBindingUtil.inflate(themedInflater, R.layout.store_private_password_dialog, container, false)
+        bindings = DataBindingUtil.inflate(
+            themedInflater,
+            R.layout.store_private_password_dialog,
+            container,
+            false
+        )
         return bindings.root
     }
 
@@ -80,5 +90,4 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
     override fun onCancel() {
         dismiss()
     }
-
 }

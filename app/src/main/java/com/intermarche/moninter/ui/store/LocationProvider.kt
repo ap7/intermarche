@@ -13,11 +13,11 @@ class AndroidLocationProvider(private val client: FusedLocationProviderClient) :
     override fun observeLastLocation(): Maybe<Location> {
         return Maybe.create<Location> { emitter ->
             client.lastLocation
-                    .addOnCompleteListener {
-                        if (it.result != null) emitter.onSuccess(it.result!!)
-                        else emitter.onComplete()
-                    }
-                    .addOnFailureListener { emitter.onError(it) }
+                .addOnCompleteListener {
+                    if (it.result != null) emitter.onSuccess(it.result!!)
+                    else emitter.onComplete()
+                }
+                .addOnFailureListener { emitter.onError(it) }
         }
     }
 }

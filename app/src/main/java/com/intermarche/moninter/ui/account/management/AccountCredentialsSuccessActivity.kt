@@ -12,12 +12,13 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-
-class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credentials_success_activity) {
+class AccountCredentialsSuccessActivity :
+    BaseActivity(R.layout.account_credentials_success_activity) {
 
     companion object {
         private const val EMAIL_EXTRA = "email"
-        fun createIntent(source: Activity, email: String): Intent = source.intentFor<AccountCredentialsSuccessActivity>().putExtra(EMAIL_EXTRA, email)
+        fun createIntent(source: Activity, email: String): Intent =
+            source.intentFor<AccountCredentialsSuccessActivity>().putExtra(EMAIL_EXTRA, email)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,7 +28,8 @@ class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credenti
             setDisplayHomeAsUpEnabled(false)
         }
         val body = findViewById<TextView>(R.id.account_credentials_success_body)
-        body.wording = getString(R.string.account_credentials_success_body, intent.getStringExtra(EMAIL_EXTRA))
+        body.wording =
+            getString(R.string.account_credentials_success_body, intent.getStringExtra(EMAIL_EXTRA))
 
         val button = findViewById<Button>(R.id.account_credentials_success_button)
         button.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }

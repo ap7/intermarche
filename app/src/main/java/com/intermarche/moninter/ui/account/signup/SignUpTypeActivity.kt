@@ -13,10 +13,12 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), OnTabSelectedListener {
+class SignUpTypeActivity :
+    SignUpFlowActivity(R.layout.signup_type_activity),
+    OnTabSelectedListener {
     override var id: Int? = R.id.signup_identity_viewpager
-    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_PARTICULAR_STEP, SCREEN_EVENT_PROFESSIONAL_STEP)
+    override var screenNamesList: List<String>? =
+        listOf(SCREEN_EVENT_PARTICULAR_STEP, SCREEN_EVENT_PROFESSIONAL_STEP)
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpTypeActivity>()
@@ -24,12 +26,14 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
 
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
-    @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject
+    override lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        pagerView?.adapter = SignUpTypeFragmentPagerAdapter(this@SignUpTypeActivity, supportFragmentManager)
+        pagerView?.adapter =
+            SignUpTypeFragmentPagerAdapter(this@SignUpTypeActivity, supportFragmentManager)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         tabLayout.setupWithViewPager(pagerView)
     }

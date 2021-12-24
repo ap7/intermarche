@@ -12,18 +12,22 @@ import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.ui.shared.views.form.Field
-import com.intermarche.moninter.ui.shared.views.form.Field.Companion
 import com.intermarche.moninter.utils.Either
-import java.util.Locale
+import com.intermarche.moninter.utils.capitalize
 import java.util.regex.Pattern
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
 fun Spannable.withColor(color: Int) = this.apply { setSpan(ForegroundColorSpan(color)) }
 fun Spannable.withStrikethrough() = this.apply { setSpan(StrikethroughSpan()) }
 fun Spannable.setSpan(span: Any) = setSpan(span, 0, length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
-fun Spannable.withSpan(span: Any, start: Int = 0, end: Int = this.length, flags: Int = Spannable.SPAN_INCLUSIVE_EXCLUSIVE) = apply { setSpan(span, start, end, flags) }
+fun Spannable.withSpan(
+    span: Any,
+    start: Int = 0,
+    end: Int = this.length,
+    flags: Int = Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+) = apply { setSpan(span, start, end, flags) }
+
 fun String.toHtmlSpanned(): Spanned {
     val format = replace("\n", "<br>")
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -34,7 +38,8 @@ fun String.toHtmlSpanned(): Spanned {
     } ?: SpannableString("")
 }
 
-fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
+fun String.withAppearance(context: Context, @StyleRes appearance: Int) =
+    toSpannable().withSpan(TextAppearanceSpan(context, appearance))
 
 fun String.toCategoryFormat(context: Context): String {
     return context.resources.getString(R.string.product_cell_category, this)
@@ -45,17 +50,19 @@ fun String.containsHtml(): Boolean {
 }
 
 @SuppressLint("DefaultLocale")
-fun String.capitalized():String {
+fun String.capitalized(): String {
     return this.split(" ").joinToString(" ") {
         it.lowercase().capitalize()
     }
 }
+
 fun String.isEmailValid(): Either<Boolean, Int> {
     return when {
         this.length > 64 -> Either(false, R.string.signup_error_email_too_long)
-        !Pattern.compile(Field.emailValidatorPattern).matcher(this).matches() -> Either(false, R.string.signup_error_invalid_email)
+        !Pattern.compile(Field.emailValidatorPattern).matcher(this).matches() -> Either(
+            false,
+            R.string.signup_error_invalid_email
+        )
         else -> Either.OK
     }
 }
-
-

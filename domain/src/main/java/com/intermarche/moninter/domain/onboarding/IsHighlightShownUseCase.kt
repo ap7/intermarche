@@ -1,13 +1,13 @@
 package com.intermarche.moninter.domain.onboarding
 
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.onboarding.Highlights.*
+import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_HIGHLIGHT_ONBOARDING
+import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 
 class IsHighlightShownUseCase(
-        private val onboardingRepository: OnboardingRepository,
-        private val userSession: UserSession
+    private val onboardingRepository: OnboardingRepository,
+    private val userSession: UserSession
 ) {
-
 
     fun canShowHighlight(key: Highlights, needUserConnected: Boolean = false): Boolean {
         val ff = when (key) {
@@ -30,11 +30,13 @@ class IsHighlightShownUseCase(
     }
 
     fun hasSeenRepeatingHighlight(key: Highlights, force: Boolean = false) {
-        val numberSeen = if (!force) onboardingRepository.getDisplayNumber(key) + 1 else key.maxNumberDisplay
+        val numberSeen =
+            if (!force) onboardingRepository.getDisplayNumber(key) + 1 else key.maxNumberDisplay
         onboardingRepository.setDisplayNumber(key, numberSeen)
     }
 
-    private fun canShowRepeatingHighlights(key: Highlights) = onboardingRepository.getDisplayNumber(key) < key.maxNumberDisplay
+    private fun canShowRepeatingHighlights(key: Highlights) =
+        onboardingRepository.getDisplayNumber(key) < key.maxNumberDisplay
 }
 
 enum class Highlights(val maxNumberDisplay: Int = 1) {

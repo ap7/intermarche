@@ -9,16 +9,15 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
-import org.mockito.Mock
-import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.store.Data as storeData
 
 class ToolbarShoppingCartObservableTest {
 
@@ -26,8 +25,7 @@ class ToolbarShoppingCartObservableTest {
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var storesManager: UserStoresManager
-    private lateinit var mockPrefs : SharedPreferences
-
+    private lateinit var mockPrefs: SharedPreferences
 
     @Before
     fun before() {
@@ -35,7 +33,7 @@ class ToolbarShoppingCartObservableTest {
         shoppingCart = mock()
         productData = productData()
         storeData = storeData()
-        mockPrefs= mock()
+        mockPrefs = mock()
         FeatureFlippingLocal.init(mockPrefs)
     }
 
@@ -43,17 +41,27 @@ class ToolbarShoppingCartObservableTest {
     fun should_emit_empty_cart_model() {
         // Given
         val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        given(shoppingCart.observeToolbar()).willReturn(Observable.create {
-            it.onNext(0)
-        })
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        eCommerceServices = listOf(mock())
+                    )
+                )
+            )
+        )
+        given(shoppingCart.observeToolbar()).willReturn(
+            Observable.create {
+                it.onNext(0)
+            }
+        )
 
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
-                .assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.EmptyCart }
+            .assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.EmptyCart }
     }
 
     @Test
@@ -61,19 +69,31 @@ class ToolbarShoppingCartObservableTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
-        given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { emitter ->
-            emitter.onNext(listOf(Item(product, 1, true, true)))
-        })
-        given(shoppingCart.observeToolbar()).willReturn(Observable.create { emitter ->
-            emitter.onNext(1)
-        })
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        eCommerceServices = listOf(mock())
+                    )
+                )
+            )
+        )
+        given(shoppingCart.observeItems(ALL)).willReturn(
+            Observable.create { emitter ->
+                emitter.onNext(listOf(Item(product, 1, true, true)))
+            }
+        )
+        given(shoppingCart.observeToolbar()).willReturn(
+            Observable.create { emitter ->
+                emitter.onNext(1)
+            }
+        )
 
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
-                .assertNotComplete()
-                .assertNoErrors()
-                .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 1 }
+            .assertNotComplete()
+            .assertNoErrors()
+            .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 1 }
     }
 
     @Test
@@ -85,10 +105,10 @@ class ToolbarShoppingCartObservableTest {
         subject.onNext(StorePresent(store.copy(eCommerceServices = emptyList())))
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
-                .assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
+            .assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
     }
 
     @Test
@@ -97,10 +117,9 @@ class ToolbarShoppingCartObservableTest {
         given(storesManager.observeStoreStatus()).willReturn(subject)
         subject.onNext(UserShouldChoose)
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
-                .assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
+            .assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
     }
-
 }

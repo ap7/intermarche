@@ -24,68 +24,80 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-
-fun StoreDeliveryJson.toCheckoutMethods(metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson? = null): DeliveryMethods {
+fun StoreDeliveryJson.toCheckoutMethods(
+    metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson? = null
+): DeliveryMethods {
     return DeliveryMethods(
-            isLoyaltyActive = isLoyaltyActive ?: false,
-            isDiscountActive = isDiscountActive ?: false,
-            deliveryMethods = mutableMapOf<AccessMode, DeliveryMethod>().apply {
-                shipping?.let { put(SHIPPING, it.toDeliveryMethod(SHIPPING, metadata)) }
-                drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE, metadata)) }
-                drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24, metadata)) }
-                pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
-            }.toMap(),
-            shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
-            conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
+        isLoyaltyActive = isLoyaltyActive ?: false,
+        isDiscountActive = isDiscountActive ?: false,
+        deliveryMethods = mutableMapOf<AccessMode, DeliveryMethod>().apply {
+            shipping?.let { put(SHIPPING, it.toDeliveryMethod(SHIPPING, metadata)) }
+            drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE, metadata)) }
+            drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24, metadata)) }
+            pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
+        }.toMap(),
+        shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
+        conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
     )
 }
 
 internal fun DeliveryMethodJson.toDeliveryMethod(
     accessMode: AccessMode,
     metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?
-    ): DeliveryMethod {
+): DeliveryMethod {
     val locationExtraCostAmount = locationExtraCostAmount ?: 0.0
-    val hasPositiveLocationExtraCost = hasLocationExtraCost ?: false && locationExtraCostAmount > 0.0
+    val hasPositiveLocationExtraCost =
+        hasLocationExtraCost ?: false && locationExtraCostAmount > 0.0
 
     val volumeExtraCostAmount = volumeExtraCostAmount ?: 0.0
     val hasPositiveVolumeExtraCost = hasVolumeExtraCost ?: false && volumeExtraCostAmount > 0.0
 
     return DeliveryMethod(
-            accessMode = accessMode,
-            // deliveryType should be null only when serviceStatus is unavailable.
-            deliveryType = deliveryType ?: accessMode.value,
-            serviceStatus = serviceStatus.toServiceStatus(),
-            volumeFees = volumeFees ?: 0.0,
-            locationFees = locationFees ?: 0.0,
-            minAmount = minAmount,
-            firstDeliveryMsg = firstDeliveryMsg,
-            smallCartThreshold = smallCartThreshold ?: 0,
-            bigCartThreshold = bigCartThreshold ?: 0,
-            smallCartNormalPricing = smallCartNormalPricing ?: 0.0,
-            normalCartNormalPricing = normalCartNormalPricing ?: 0.0,
-            bigCartNormalPricing = bigCartNormalPricing ?: 0.0,
-            smallCartIncreasedPricing = smallCartIncreasedPricing ?: 0.0,
-            normalCartIncreasedPricing = normalCartIncreasedPricing ?: 0.0,
-            bigCartIncreasedPricing = bigCartIncreasedPricing ?: 0.0,
-            smallCartPromoPricing = smallCartPromoPricing ?: 0.0,
-            normalCartPromoPricing = normalCartPromoPricing ?: 0.0,
-            bigCartPromoPricing = bigCartPromoPricing ?: 0.0,
-            hasLocationExtraCost = hasPositiveLocationExtraCost,
-            locationExtraCostAmount = locationExtraCostAmount,
-            floorType = floorType ?: 0,
-            hasVolumeExtraCost = hasPositiveVolumeExtraCost,
-            volumeExtraCostAmount = volumeExtraCostAmount,
-            volumeExtraCost = volumeExtraCost ?: 1,
-            daysList = daysList?.map { it.toDay() } ?: listOf(),
-            paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
-            hasMobileParking = hasMobileParking ?: false,
-            isMovingForThePlanet = isMovingForThePlanet ?: false,
-            serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) },
-            errors = metadata.toDeliveryMethodError(accessMode)
+        accessMode = accessMode,
+        // deliveryType should be null only when serviceStatus is unavailable.
+        deliveryType = deliveryType ?: accessMode.value,
+        serviceStatus = serviceStatus.toServiceStatus(),
+        volumeFees = volumeFees ?: 0.0,
+        locationFees = locationFees ?: 0.0,
+        minAmount = minAmount,
+        firstDeliveryMsg = firstDeliveryMsg,
+        smallCartThreshold = smallCartThreshold ?: 0,
+        bigCartThreshold = bigCartThreshold ?: 0,
+        smallCartNormalPricing = smallCartNormalPricing ?: 0.0,
+        normalCartNormalPricing = normalCartNormalPricing ?: 0.0,
+        bigCartNormalPricing = bigCartNormalPricing ?: 0.0,
+        smallCartIncreasedPricing = smallCartIncreasedPricing ?: 0.0,
+        normalCartIncreasedPricing = normalCartIncreasedPricing ?: 0.0,
+        bigCartIncreasedPricing = bigCartIncreasedPricing ?: 0.0,
+        smallCartPromoPricing = smallCartPromoPricing ?: 0.0,
+        normalCartPromoPricing = normalCartPromoPricing ?: 0.0,
+        bigCartPromoPricing = bigCartPromoPricing ?: 0.0,
+        hasLocationExtraCost = hasPositiveLocationExtraCost,
+        locationExtraCostAmount = locationExtraCostAmount,
+        floorType = floorType ?: 0,
+        hasVolumeExtraCost = hasPositiveVolumeExtraCost,
+        volumeExtraCostAmount = volumeExtraCostAmount,
+        volumeExtraCost = volumeExtraCost ?: 1,
+        daysList = daysList?.map { it.toDay() } ?: listOf(),
+        paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
+        hasMobileParking = hasMobileParking ?: false,
+        isMovingForThePlanet = isMovingForThePlanet ?: false,
+        serviceProvidersMetaData = serviceProviderMetaDataJson?.map {
+            ServiceProviderMetaData(
+                idServiceProvider = it.idServiceProvider,
+                description = it.description,
+                image = it.image,
+                label = it.label,
+                partnerType = it.partnerType
+            )
+        },
+        errors = metadata.toDeliveryMethodError(accessMode)
     )
 }
 
-internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeliveryMethodError(accessMode: AccessMode): Set<DeliveryMethod.Error> {
+internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeliveryMethodError(
+    accessMode: AccessMode
+): Set<DeliveryMethod.Error> {
     val errors = mutableSetOf<DeliveryMethod.Error>()
     this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
         ?.find { it.deliveryType.toAccessMode() == accessMode }
@@ -95,7 +107,7 @@ internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeli
 
     this?.invalid?.deliveryMethods
         ?.firstOrNull {
-            when(it.deliveryMethod) {
+            when (it.deliveryMethod) {
                 "DRIVE" -> DRIVE == accessMode
                 "DRIVE_24" -> DRIVE24 == accessMode
                 "STORE_PICK_UP" -> PICKUP == accessMode
@@ -113,27 +125,32 @@ internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeli
 internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return DeliveryMethod.Day(
-            date = date,
-            timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf()
+        date = date,
+        timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf()
     )
 }
 
-
 internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.PaymentOption(
-        method = paymentMethod.toPaymentMethod(),
-        type = type.toPaymentType(),
-        isBlockingOrderAmount = isBlockingOrderAmount ?: false,
-        maxOrderAmount = maxOrderAmount ?: 0.0,
-        isBlockingFirstOrderAmount = isBlockingFirstOrderAmount ?: false,
-        maxFirstOrderAmount = maxFirstOrderAmount ?: 0.0,
-        isBlockingAlcoholOrderAmount = isBlockingAlcoholOrderAmount ?: false,
-        maxAlcoholOrderAmount = maxAlcoholOrderAmount ?: 0.0,
-        paymentCardsList = paymentCardsList?.mapNotNull { it.toPaymentCard() } ?: listOf())
+    method = paymentMethod.toPaymentMethod(),
+    type = type.toPaymentType(),
+    isBlockingOrderAmount = isBlockingOrderAmount ?: false,
+    maxOrderAmount = maxOrderAmount ?: 0.0,
+    isBlockingFirstOrderAmount = isBlockingFirstOrderAmount ?: false,
+    maxFirstOrderAmount = maxFirstOrderAmount ?: 0.0,
+    isBlockingAlcoholOrderAmount = isBlockingAlcoholOrderAmount ?: false,
+    maxAlcoholOrderAmount = maxAlcoholOrderAmount ?: 0.0,
+    paymentCardsList = paymentCardsList?.mapNotNull { it.toPaymentCard() } ?: listOf()
+)
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 internal fun RayonJson.toRayonTimeSlot(): RayonTimeSlot {
-    return RayonTimeSlot(id = id, labelRayon = labelRayon, productsIds = productsIds, open = status == StatusRayonJson.OUVERT.toString())
+    return RayonTimeSlot(
+        id = id,
+        labelRayon = labelRayon,
+        productsIds = productsIds,
+        open = status == StatusRayonJson.OUVERT.toString()
+    )
 }
 
 internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
@@ -146,29 +163,37 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
         slotStatus = DeliveryMethod.TimeSlot.Status.UNAVAILABLE
     }
     return DeliveryMethod.TimeSlot(
-            start = ZonedDateTime.of(date, LocalTime.parse(startSlot, timeFormatter), ZONE_ID_PARIS),
-            end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
-            id = id,
-            fees = fees ?: 0.0,
-            minFees = feesMin,
-            serviceProviders = serviceProviderJson?.map { it.toServiceProvider() } ?: emptyList(),
-            type = type.toSlotType(),
-            status = slotStatus,
-            freeShipping = freeShipping ?: false,
-            rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList())
-
+        start = ZonedDateTime.of(date, LocalTime.parse(startSlot, timeFormatter), ZONE_ID_PARIS),
+        end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
+        id = id,
+        fees = fees ?: 0.0,
+        minFees = feesMin,
+        serviceProviders = serviceProviderJson?.map { it.toServiceProvider() } ?: emptyList(),
+        type = type.toSlotType(),
+        status = slotStatus,
+        freeShipping = freeShipping ?: false,
+        rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList()
+    )
 }
 
-internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() = DeliveryMethod.ServiceProvider(id, feesMin, privateData, deliveryCost?.toDeliveryCost() ?: DeliveryCost(0.0, 0.0, 0.0, 0.0))
+internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() =
+    DeliveryMethod.ServiceProvider(
+        id,
+        feesMin,
+        privateData,
+        deliveryCost?.toDeliveryCost() ?: DeliveryCost(0.0, 0.0, 0.0, 0.0)
+    )
 
-internal fun DeliveryCostJson.toDeliveryCost() = DeliveryCost(locationFees ?: 0.0, volumeFees ?: 0.0, totalCost ?: 0.0, cost ?: 0.0)
+internal fun DeliveryCostJson.toDeliveryCost() =
+    DeliveryCost(locationFees ?: 0.0, volumeFees ?: 0.0, totalCost ?: 0.0, cost ?: 0.0)
 
 internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-    return NextTimeSlot(timeSlot = timeSlots.toTimeSlot(date),
-                        accessMode = deliveryType.toAccessMode())
+    return NextTimeSlot(
+        timeSlot = timeSlots.toTimeSlot(date),
+        accessMode = deliveryType.toAccessMode()
+    )
 }
-
 
 internal fun String?.toServiceStatus(): DeliveryMethod.ServiceStatus = when (this) {
     "ACTIF" -> DeliveryMethod.ServiceStatus.ACTIVE

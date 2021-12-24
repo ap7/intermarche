@@ -30,33 +30,39 @@ class ProspectusSubFiltersFragment : BaseFragment() {
         private const val ARG_ID = "ARG_ID"
         private const val ARG_NAME = "ARG_NAME"
 
-        fun newInstance(prospectusName: String, prospectusId: Int, filterKind: FilterKind) = ProspectusSubFiltersFragment().apply {
-            arguments = Bundle().apply {
-                putSerializable(ARG_KIND, filterKind)
-                putInt(ARG_ID, prospectusId)
-                putString(ARG_NAME, prospectusName)
+        fun newInstance(prospectusName: String, prospectusId: Int, filterKind: FilterKind) =
+            ProspectusSubFiltersFragment().apply {
+                arguments = Bundle().apply {
+                    putSerializable(ARG_KIND, filterKind)
+                    putInt(ARG_ID, prospectusId)
+                    putString(ARG_NAME, prospectusName)
+                }
             }
-        }
-
     }
 
-
-    @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: ProspectusViewModelFactory
     lateinit var viewModel: ProspectusViewModel
     lateinit var bindings: ProspectusSubFiltersFragmentBinding
-
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.prospectus_sub_filters_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.prospectus_sub_filters_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
-
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -70,7 +76,7 @@ class ProspectusSubFiltersFragment : BaseFragment() {
             BRANDS -> viewModel.productsViewModel.filtersViewModel.brands
             UNIVERSES -> viewModel.productsViewModel.filtersViewModel.universes
         }
-        bindings.decorations = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+        bindings.decorations =
+            listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     }
-
 }

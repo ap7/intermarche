@@ -26,7 +26,6 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
             notifyDataSetChanged()
         }
 
-
     var data: Collection<StoreCellLayout.Model>?
         get() = stores
         set(value) {
@@ -39,22 +38,31 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
 
     private val stores = arrayListOf<StoreCellLayout.Model>()
 
-
     private enum class ViewType {
         HEADER, STORE_CELL
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return when (ViewType.values()[viewType]) {
-            HEADER -> HeaderViewHolder(context.inflate(R.layout.store_locator_store_list_header, parent) as StoreListHeaderLayout)
-            STORE_CELL -> StoreViewHolder(context.inflate(R.layout.store_locator_store_cell, parent) as StoreCellLayout)
+            HEADER -> HeaderViewHolder(
+                context.inflate(
+                    R.layout.store_locator_store_list_header,
+                    parent
+                ) as StoreListHeaderLayout
+            )
+            STORE_CELL -> StoreViewHolder(
+                context.inflate(
+                    R.layout.store_locator_store_cell,
+                    parent
+                ) as StoreCellLayout
+            )
         }
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
             is StoreViewHolder -> holder.view.apply {
-                bind(stores[position - 1],position-1)
+                bind(stores[position - 1], position - 1)
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }
             is HeaderViewHolder -> holder.view.apply {

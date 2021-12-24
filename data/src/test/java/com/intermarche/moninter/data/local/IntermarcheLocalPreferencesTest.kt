@@ -10,11 +10,12 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GPL
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
-
 
     @Test
     fun should_keep_access_to_one_store_when_granted() {
@@ -30,7 +31,6 @@ class IntermarcheLocalPreferencesTest {
         // Then
         assertThat(hadAccess).isFalse()
         assertThat(hasAccess).isTrue()
-
     }
 
     @Test

@@ -12,26 +12,31 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.rxkotlin.plusAssign
+import java.util.Calendar
+import java.util.Locale
 import timber.log.Timber
-import java.util.*
 
-class BilanConsoSpendableViewModelFactory(private val savingsUseCase: SavingsUseCase,
-                                          private val storesManager: UserStoresManager,
-                                          private val userProfile: UserProfile) : ViewModelProvider.Factory {
+class BilanConsoSpendableViewModelFactory(
+    private val savingsUseCase: SavingsUseCase,
+    private val storesManager: UserStoresManager,
+    private val userProfile: UserProfile
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return BilanConsoSpendableViewModel(savingsUseCase, storesManager, userProfile) as T
     }
 }
 
-class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
-                                   storesManager: UserStoresManager,
-                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
+class BilanConsoSpendableViewModel(
+    savingsUseCase: SavingsUseCase,
+    storesManager: UserStoresManager,
+    private val userProfile: UserProfile
+) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     val totalSpendable = ObservableString("")
     val loyaltySpendable = ObservableString(PriceFormatter.format(price = 0.0))
@@ -53,24 +58,36 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
     override fun loadInfos() {
         getSavingsRequestForDate(dateSelected.value)?.let { request ->
             disposable += request
-                    .doOnSubscribe {
-                        detailsLoaded.set(false)
-                        someLimitedAmountCircle.set(false)
-                        onlyLimitedAmountCircle.set(false)
-                        emptyState.set(null)
-                    }.doFinally {
-                        detailsLoaded.set(true)
-                    }
-                    .subscribe({ spendable ->
-                        savingsTotal = spendable
-                        updateObservable()
-                        handleCircleStatus()
-                        trackInfos()
-                    }, {
-                        Timber.e(it)
-                        emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
-                                ActionViewModel(actionRes = R.string.retry, onClick = { loadInfos() }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
-                    })
+                .doOnSubscribe {
+                    detailsLoaded.set(false)
+                    someLimitedAmountCircle.set(false)
+                    onlyLimitedAmountCircle.set(false)
+                    emptyState.set(null)
+                }.doFinally {
+                    detailsLoaded.set(true)
+                }
+                .subscribe({ spendable ->
+                    savingsTotal = spendable
+                    updateObservable()
+                    handleCircleStatus()
+                    trackInfos()
+                }, {
+                    Timber.e(it)
+                    emptyState.set(
+                        EmptyStateViewModel(
+                            titleRes = it.toCommonErrorStringRes(),
+                            imageRes = R.drawable.img_warning_connect,
+                            actions = listOf(
+                                ActionViewModel(
+                                    actionRes = R.string.retry,
+                                    onClick = { loadInfos() },
+                                    isPrimary = true,
+                                    overrideLayout = R.layout.bilan_conso_empty_state_primary_action
+                                )
+                            )
+                        )
+                    )
+                })
             getEcommerceStatus()
         }
     }
@@ -81,7 +98,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
 
             val resetAmount = spendable.loyaltyCardLimitedAmount
             val resetDate = spendable.loyaltyCardLimitedAmountEndDate
-
 
             if (resetAmount != null && resetDate != null) {
                 if (resetAmount > 0) {
@@ -95,8 +111,13 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                 resetDateObservable.set(getReadableDateFromTimestamp(resetDate))
                 limitedGauge.set(resetAmount.toFloat())
             }
-            val unlimitedAmount = (spendable.loyaltyCardTotalAmount - (spendable.loyaltyCardLimitedAmount
-                    ?: 0.0)).toFloat()
+            val unlimitedAmount =
+                (
+                    spendable.loyaltyCardTotalAmount - (
+                        spendable.loyaltyCardLimitedAmount
+                            ?: 0.0
+                        )
+                    ).toFloat()
             unlimitedGauge.set(if (unlimitedAmount == 0f) 0.1f else unlimitedAmount)
 
             cardAmountCalcul.set(getReadableDateFromTimestamp(spendable.loyaltyCardAmountCalculDate))
@@ -135,7 +156,8 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
         livedataRedirection.value = SavingsRedirection.SHOPPING
         savingsTotal?.loyaltyCardTotalAmount?.let {
             if (it > 0) {
-                trackingInteraction.value = Pair(R.string.interaction_remaining_empty_shop, it.toString())
+                trackingInteraction.value =
+                    Pair(R.string.interaction_remaining_empty_shop, it.toString())
             } else {
                 trackingInteraction.value = Pair(R.string.interaction_remaining_empty_shop, "")
             }
@@ -150,6 +172,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
         val cal = Calendar.getInstance(Locale.getDefault())
         cal.timeInMillis = timestamp * 1000
         val month = String.format("%02d", cal.get(Calendar.MONTH) + 1)
-        return "${cal.get(Calendar.DAY_OF_MONTH)}/${month}/${cal.get(Calendar.YEAR)}"
+        return "${cal.get(Calendar.DAY_OF_MONTH)}/$month/${cal.get(Calendar.YEAR)}"
     }
 }

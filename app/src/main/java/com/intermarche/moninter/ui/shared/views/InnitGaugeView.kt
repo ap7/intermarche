@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.res.ResourcesCompat
@@ -22,18 +21,15 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
         color = Color.WHITE
     }
 
-
-
-
-
     private var numberOfBars = shapes.size
 
     fun setColors(colors: IntArray) {
         shapes.clear()
         colors.filterIndexed { index, color ->
-            shapes.add(GradientDrawable().apply {
-                this.shape = GradientDrawable.RECTANGLE
-                this.cornerRadii = floatArrayOf(
+            shapes.add(
+                GradientDrawable().apply {
+                    this.shape = GradientDrawable.RECTANGLE
+                    this.cornerRadii = floatArrayOf(
                         if (index == 0) radiusBar else 0F,
                         if (index == 0) radiusBar else 0F,
                         if (index == (colors.size - 1)) radiusBar else 0F,
@@ -42,25 +38,27 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
                         if (index == (colors.size - 1)) radiusBar else 0F,
                         if (index == 0) radiusBar else 0F,
                         if (index == 0) radiusBar else 0F
-                )
-                this.setColor(color)
-            })
-
+                    )
+                    this.setColor(color)
+                }
+            )
         }
         numberOfBars = shapes.size
 
         invalidate()
-
     }
-
 
     private val spaceBetweenBars = context.dpToPx(1F)
     private val radiusBar = context.dpToPx(3F)
     private val heightBar = context.dpToPx(6F)
     private val widthIndicator = context.dpToPx(8F)
     private val topBar = context.convertDpToPixel(6)
-    private fun getStartOfBar(index: Int, width: Int) = index * (getWidthBar(width) + spaceBetweenBars) + (widthIndicator / 2)
-    private fun getEndOfBar(index: Int, width: Int) = (index + 1) * getWidthBar(width) + (index * spaceBetweenBars) + (widthIndicator / 2)
+    private fun getStartOfBar(index: Int, width: Int) =
+        index * (getWidthBar(width) + spaceBetweenBars) + (widthIndicator / 2)
+
+    private fun getEndOfBar(index: Int, width: Int) =
+        (index + 1) * getWidthBar(width) + (index * spaceBetweenBars) + (widthIndicator / 2)
+
     private fun getWidthBar(width: Int): Float {
         return (width.toFloat() - widthIndicator - ((numberOfBars - 1) * spaceBetweenBars)) / numberOfBars
     }
@@ -68,26 +66,27 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
     override fun onDraw(canvas: Canvas?) {
         super.onDraw(canvas)
         canvas?.let {
-            ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_background, null)?.apply {
-                setBounds(0, 0, width, height)
-                draw(canvas)
-            }
+            ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_background, null)
+                ?.apply {
+                    setBounds(0, 0, width, height)
+                    draw(canvas)
+                }
             if (shapes.isNotEmpty()) {
                 shapes.forEachIndexed { index, shape ->
                     shape.setBounds(
-                            getStartOfBar(index, width).toInt(),
-                            topBar,
-                            getEndOfBar(index, width).toInt(),
-                            topBar + heightBar.toInt()
+                        getStartOfBar(index, width).toInt(),
+                        topBar,
+                        getEndOfBar(index, width).toInt(),
+                        topBar + heightBar.toInt()
                     )
                     shape.draw(canvas)
                     if (index in 0 until (shapes.size - 1)) {
                         canvas.drawRect(
-                                getEndOfBar(index, width),
-                                topBar.toFloat(),
-                                getEndOfBar(index, width) + spaceBetweenBars,
-                                topBar + heightBar,
-                                paintSeparator
+                            getEndOfBar(index, width),
+                            topBar.toFloat(),
+                            getEndOfBar(index, width) + spaceBetweenBars,
+                            topBar + heightBar,
+                            paintSeparator
                         )
                     }
                 }
@@ -96,11 +95,7 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
     }
 }
 
-
-
 @BindingAdapter("colors")
 fun setBarsColors(innitGaugeView: InnitGaugeView, colors: IntArray?) {
     if (colors != null) innitGaugeView.setColors(colors)
-
 }
-

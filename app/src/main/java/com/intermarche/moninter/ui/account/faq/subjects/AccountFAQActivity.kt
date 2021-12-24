@@ -8,7 +8,6 @@ import com.intermarche.moninter.databinding.AccountFaqActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
-import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -21,7 +20,11 @@ class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type
         const val GO_TO_INNIT_FAQ_KEY = "go_to_innit_faq_key"
         const val FROM_RECAP_KEY = "from_recap_key"
 
-        fun createIntent(source: Context, goToInnitFaq: Boolean = false, fromRecap: Boolean = false) = source.intentFor<AccountFAQActivity>().apply {
+        fun createIntent(
+            source: Context,
+            goToInnitFaq: Boolean = false,
+            fromRecap: Boolean = false
+        ) = source.intentFor<AccountFAQActivity>().apply {
             putExtra(GO_TO_INNIT_FAQ_KEY, goToInnitFaq)
             putExtra(FROM_RECAP_KEY, fromRecap)
         }
@@ -44,15 +47,21 @@ class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type
 
         bindings.model = viewModel
         viewModel.getFAQEntries(goToInnitFaq)
-        viewModel.faqEntryClicked.observe(this, Observer { faqEntry ->
-            faqEntry?.label?.let {
-                tagContext.updateFaqEntry(it)
-
+        viewModel.faqEntryClicked.observe(
+            this,
+            Observer { faqEntry ->
+                faqEntry?.label?.let {
+                    tagContext.updateFaqEntry(it)
+                }
+                goTo(
+                    AccountFAQDetailActivity.createIntent(
+                        this@AccountFAQActivity,
+                        faqEntry,
+                        fromRecap
+                    )
+                )
+                if (goToInnitFaq) finish()
             }
-            goTo(AccountFAQDetailActivity.createIntent(this@AccountFAQActivity, faqEntry, fromRecap))
-            if (goToInnitFaq) finish()
-        })
+        )
     }
-
-
 }

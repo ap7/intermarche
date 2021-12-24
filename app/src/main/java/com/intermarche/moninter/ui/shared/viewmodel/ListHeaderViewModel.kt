@@ -8,4 +8,8 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 /**
  * Autobinded list header separator, used in lists
  */
-class ListHeaderViewModel(@StringRes val title: Int, override val layout: Int = R.layout.commons_list_header, override val variable: Int = BR.model) : AutobindedViewModel
+class ListHeaderViewModel(
+    @StringRes val title: Int,
+    override val layout: Int = R.layout.commons_list_header,
+    override val variable: Int = BR.model
+) : AutobindedViewModel

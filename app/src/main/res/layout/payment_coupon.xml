@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.checkout.payment.PaymentVouchersViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.PaymentVouchersViewModel" />
     </data>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        visible="@{model.isShown}"
-        >
+        visible="@{model.isShown}">
 
-        <View
-            style="@style/separatorHorizontal"/>
+        <View style="@style/separatorHorizontal" />
 
         <Switch
             android:layout_width="match_parent"
@@ -25,10 +25,9 @@
             android:padding="@dimen/value_16dp"
             android:text="@{model.text}"
             android:enabled="@{model.isSwitchEnabled}"
-			android:checked="@{model.isChecked}"
-			android:onCheckedChanged="@{(switch, checked) -> model.onChecked(checked)}"
-            tools:text="Utiliser mes bons d'achat\n1,28€ disponibles"
-            />
+            android:checked="@{model.isChecked}"
+            android:onCheckedChanged="@{(switch, checked) -> model.onChecked(checked)}"
+            tools:text="Utiliser mes bons d'achat\n1,28€ disponibles" />
 
         <TextView
             android:layout_width="match_parent"
@@ -38,8 +37,7 @@
             android:layout_marginLeft="@dimen/value_16dp"
             android:layout_marginRight="@dimen/value_16dp"
             visible="@{model.isMinimumWarningShown}"
-            android:layout_marginBottom="@dimen/value_8dp"
-            />
+            android:layout_marginBottom="@dimen/value_8dp" />
     </LinearLayout>
 
 </layout>

@@ -4,7 +4,6 @@ import android.os.Build
 import android.widget.CompoundButton
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.checkout.payment.TermsOfServiceViewModel
 import com.intermarche.moninter.utils.mock
@@ -16,14 +15,16 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class TermsOfServiceViewModelTest {
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var paymentViewModel: PaymentViewModel
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var paymentViewModel: PaymentViewModel
 
     private lateinit var viewModel: TermsOfServiceViewModel
 

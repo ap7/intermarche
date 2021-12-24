@@ -1,72 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
-<data>
-	<variable
-		name="model" type="com.intermarche.moninter.ui.product.details.IncentiveBlockSmartConso" />
-</data>
-	<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-		xmlns:app="http://schemas.android.com/apk/res-auto"
-		android:layout_width="@dimen/alternative_product_width"
-		android:layout_height="@dimen/alternative_product_height"
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.IncentiveBlockSmartConso" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="@dimen/alternative_product_width"
+        android:layout_height="@dimen/alternative_product_height"
         android:foreground="?selectableItemBackground"
-		app:cardCornerRadius="4dp"
-		app:cardElevation="@dimen/value_0dp"
-		app:cardPreventCornerOverlap="true"
-		app:strokeColor="@color/stroke_score_color"
-		app:strokeWidth="@dimen/value_1dp">
+        app:cardCornerRadius="4dp"
+        app:cardElevation="@dimen/value_0dp"
+        app:cardPreventCornerOverlap="true"
+        app:strokeColor="@color/stroke_score_color"
+        app:strokeWidth="@dimen/value_1dp">
 
-		<com.intermarche.moninter.ui.widget.GATagConstraintLayout
-			android:layout_width="match_parent"
-			android:layout_height="match_parent"
-			android:onClick="@{()->model.onIncentiveButtonClick()}"
-			app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
-			app:eventName="@string/interaction_more_info_innit">
+        <com.intermarche.moninter.ui.widget.GATagConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:onClick="@{()->model.onIncentiveButtonClick()}"
+            app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
+            app:eventName="@string/interaction_more_info_innit">
 
-			<ImageView
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="@dimen/value_0dp"
-				android:adjustViewBounds="true"
-				android:scaleType="fitXY"
-				android:src="@drawable/bg_custom_score_suggestion"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
+            <ImageView
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="@dimen/value_0dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitXY"
+                android:src="@drawable/bg_custom_score_suggestion"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-			<com.intermarche.moninter.ui.widget.GATagButtonView
-				android:id="@+id/cta"
-				style="@style/AppTheme.Button"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginBottom="@dimen/value_16dp"
-				android:onClick="@{()->model.onIncentiveButtonClick()}"
-				android:text="@string/score_additives_know_more"
-				android:theme="@style/AppTheme.SmartConso"
-				app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
-				app:eventName="@string/interaction_more_info_innit"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent" />
+            <com.intermarche.moninter.ui.widget.GATagButtonView
+                android:id="@+id/cta"
+                style="@style/AppTheme.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_16dp"
+                android:onClick="@{()->model.onIncentiveButtonClick()}"
+                android:text="@string/score_additives_know_more"
+                android:theme="@style/AppTheme.SmartConso"
+                app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
+                app:eventName="@string/interaction_more_info_innit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
 
-			<TextView
-				android:layout_width="0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginHorizontal="@dimen/value_16dp"
-				android:fontFamily="@font/intermarche_bold"
-				android:background="@color/green_opacity_innit"
-				android:paddingHorizontal="8dp"
-				android:paddingVertical="@dimen/value_24dp"
-				android:textSize="18sp"
-				android:text="@string/product_alternatives_suggestion_text"
-				android:textAlignment="center"
-				android:textColor="@color/white"
-				app:layout_constraintBottom_toTopOf="@id/cta"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-		</com.intermarche.moninter.ui.widget.GATagConstraintLayout>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_16dp"
+                android:fontFamily="@font/intermarche_bold"
+                android:background="@color/green_opacity_innit"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="@dimen/value_24dp"
+                android:textSize="18sp"
+                android:text="@string/product_alternatives_suggestion_text"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toTopOf="@id/cta"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </com.intermarche.moninter.ui.widget.GATagConstraintLayout>
 
-	</com.google.android.material.card.MaterialCardView>
+    </com.google.android.material.card.MaterialCardView>
 
 </layout>
 

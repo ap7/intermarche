@@ -8,9 +8,13 @@ import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProFragment
 
-class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentManager) : BaseFragmentPagerAdapter(fm) {
+class CheckoutSignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentManager) :
+    BaseFragmentPagerAdapter(fm) {
 
-    private val forms = intArrayOf(R.string.signup_identity_form_part_title, R.string.signup_identity_form_pro_title)
+    private val forms = intArrayOf(
+        R.string.signup_identity_form_part_title,
+        R.string.signup_identity_form_pro_title
+    )
 
     override fun getItem(position: Int): Fragment {
         return when (forms[position]) {

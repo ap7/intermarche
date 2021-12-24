@@ -19,27 +19,45 @@ import org.mockito.junit.MockitoJUnitRunner
 class SplashViewModelTest {
 
     lateinit var viewModel: SplashViewModel
-    @Mock lateinit var appVersionManager: AppVersionManager
-    @Mock lateinit var userSession: UserSession
-    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
+
+    @Mock
+    lateinit var appVersionManager: AppVersionManager
+
+    @Mock
+    lateinit var userSession: UserSession
+
+    @Mock
+    lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     @Before
     fun before() {
-        viewModel = SplashViewModel(appVersionManager, userLocalStoreRepository, userSession, mock(), mock())
+        viewModel = SplashViewModel(
+            appVersionManager,
+            userLocalStoreRepository,
+            userSession,
+            mock(),
+            mock()
+        )
     }
 
     @Test
     fun should_observe() {
         // Given
         val mock = mock<AppVersionInfos>()
-        given(appVersionManager.observeAppVersionInfo()).willReturn(Single.fromObservable(Observable.just(mock)))
+        given(appVersionManager.observeAppVersionInfo()).willReturn(
+            Single.fromObservable(
+                Observable.just(
+                    mock
+                )
+            )
+        )
 
         // Then
         viewModel.observeAppVersionInfo()
-                .test()
-                .assertComplete()
-                .assertNoErrors()
-                .assertValue(mock)
+            .test()
+            .assertComplete()
+            .assertNoErrors()
+            .assertValue(mock)
     }
 
     @Test

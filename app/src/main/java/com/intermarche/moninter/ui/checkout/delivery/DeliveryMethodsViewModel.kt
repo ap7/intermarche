@@ -2,7 +2,12 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Context
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -24,7 +29,13 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.*
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.BackToCart
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.ClosedShelf
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.PopupBag
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.RecapAddress
 import com.intermarche.moninter.ui.checkout.isAboveMinimumOrder
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.shared.composable.EmptyStateModel
@@ -37,7 +48,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.*
 
 /**
  * This viewModel follow the lifecycle of the activity, and stay alive after a retryStepOne
@@ -52,7 +62,8 @@ class DeliveryMethodsMainViewModel(
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext) : ViewModel(), LifecycleObserver {
+    private val tagContext: TagContext
+) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -63,7 +74,6 @@ class DeliveryMethodsMainViewModel(
 
     var showMessageDelete = false
 
-
     val isValid = MutableLiveData<Boolean>(false)
     val isLoading = MutableLiveData<Boolean>(false)
 
@@ -72,7 +82,11 @@ class DeliveryMethodsMainViewModel(
     /** AccessMode, TimeSlotId */
     val selectedTimeSlot = MutableLiveData<Pair<Store.AccessMode, Int>>()
 
-    val selectedSlot: DeliveryMethod.TimeSlot? get() = chooseDeliveryUseCase.getSlot(selectedTimeSlot.value?.second, selectedTimeSlot.value?.first)
+    val selectedSlot: DeliveryMethod.TimeSlot?
+        get() = chooseDeliveryUseCase.getSlot(
+            selectedTimeSlot.value?.second,
+            selectedTimeSlot.value?.first
+        )
 
     val progressDeletingVisible = MutableLiveData(false)
 
@@ -83,13 +97,14 @@ class DeliveryMethodsMainViewModel(
     private val savings = MutableLiveData<Double>()
 
     var cartFooterViewModel: CartFooterViewModel = CartFooterViewModel(
-            price = totalCommandUseCase.totalPayable.toLiveData(),
-            count = count,
-            savings = savings,
-            nextTextId = MutableLiveData(R.string.next),
-            isValid = isValid,
-            isLoading = isLoading,
-            clickAction = ::goToNextScreen)
+        price = totalCommandUseCase.totalPayable.toLiveData(),
+        count = count,
+        savings = savings,
+        nextTextId = MutableLiveData(R.string.next),
+        isValid = isValid,
+        isLoading = isLoading,
+        clickAction = ::goToNextScreen
+    )
 
     val deliveryMethodsViewModel = MutableLiveData<DeliveryMethodsViewModel>()
 
@@ -106,10 +121,11 @@ class DeliveryMethodsMainViewModel(
         }
 
         deliveryMethodsViewModel.value = DeliveryMethodsViewModel(
-                chooseDeliveryUseCase,
-                removeItemsForDeliveryUseCase,
-                totalCommandUseCase,
-                this)
+            chooseDeliveryUseCase,
+            removeItemsForDeliveryUseCase,
+            totalCommandUseCase,
+            this
+        )
 
         count.value = totalCommandUseCase.count
         savings.value = totalCommandUseCase.savings
@@ -131,8 +147,9 @@ class DeliveryMethodsMainViewModel(
 
     fun getClosedRayonItems(): List<ShoppingCart.Item> {
         return removeItemsForDeliveryUseCase.getClosedRayonItems(
-                selectedTimeSlot.value?.first,
-                selectedTimeSlot.value?.second)
+            selectedTimeSlot.value?.first,
+            selectedTimeSlot.value?.second
+        )
     }
 
     fun deselectTimeSlot() {
@@ -141,32 +158,36 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun retryStepOne(
-            itemsToDelete: List<ShoppingCart.Item> = emptyList(),
-            accessMode: Store.AccessMode? = null,
-            successCallback: (() -> Unit)? = null) {
+        itemsToDelete: List<ShoppingCart.Item> = emptyList(),
+        accessMode: Store.AccessMode? = null,
+        successCallback: (() -> Unit)? = null
+    ) {
         progressDeletingVisible.value = true
         compositeDisposable += getDeliveriesUseCase.retryStepOne(itemsToDelete, accessMode)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               refreshTimeSlots(it)
-                               successCallback?.invoke()
-                               progressDeletingVisible.value = false
-                           }, { throwable ->
-                               progressDeletingVisible.value = false
-                               when (throwable) {
-                                   is ShoppingCartConflictFoundException -> {
-                                       finishWithResult.value = Pair(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE, throwable.synchronizedItems)
-                                   }
-                                   is UnauthorizedException ->
-                                       Timber.d("Token initialize failed, user will be logged out")
-                                   is GetDeliveriesUseCase.MinModeOrderAmountException ->
-                                       deselectTimeSlot()
-                                   else -> {
-                                       finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
-                                   }
-                               }
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                refreshTimeSlots(it)
+                successCallback?.invoke()
+                progressDeletingVisible.value = false
+            }, { throwable ->
+                progressDeletingVisible.value = false
+                when (throwable) {
+                    is ShoppingCartConflictFoundException -> {
+                        finishWithResult.value = Pair(
+                            DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE,
+                            throwable.synchronizedItems
+                        )
+                    }
+                    is UnauthorizedException ->
+                        Timber.d("Token initialize failed, user will be logged out")
+                    is GetDeliveriesUseCase.MinModeOrderAmountException ->
+                        deselectTimeSlot()
+                    else -> {
+                        finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
+                    }
+                }
+            })
     }
 
     private fun refreshTimeSlots(deliveries: Deliveries) {
@@ -192,9 +213,10 @@ class DeliveryMethodsMainViewModel(
             tagManager.sendTimeSlotChosen()
             chooseDeliveryUseCase.getSelectedSlot()?.let { slot ->
                 tagContext.updateStoreSelectedSlotDeliveryPartners(
-                        chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData
-                                ?: emptyList(),
-                        slot.serviceProviders)
+                    chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData
+                        ?: emptyList(),
+                    slot.serviceProviders
+                )
             }
 
             if (!FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -206,20 +228,24 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) {
-        retryStepOne(itemsToDelete = items, accessMode = selectedTimeSlot.value?.first, successCallback = {
-            if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
-                actionNavigate.pushEvent(MKPPackagesSeller(doFinish = true))
-                return@retryStepOne
+        retryStepOne(
+            itemsToDelete = items,
+            accessMode = selectedTimeSlot.value?.first,
+            successCallback = {
+                if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
+                    actionNavigate.pushEvent(MKPPackagesSeller(doFinish = true))
+                    return@retryStepOne
+                }
+                val accessMode = selectedTimeSlot.value?.first
+                val timeSlot = selectedSlot
+                if (timeSlot != null && accessMode != null) {
+                    showMessageDelete = true
+                    selectTimeSlot(accessMode, timeSlot)
+                } else {
+                    deselectTimeSlot()
+                }
             }
-            val accessMode = selectedTimeSlot.value?.first
-            val timeSlot = selectedSlot
-            if (timeSlot != null && accessMode != null) {
-                showMessageDelete = true
-                selectTimeSlot(accessMode, timeSlot)
-            } else {
-                deselectTimeSlot()
-            }
-        })
+        )
     }
 
     fun getInvalidState(accessMode: Store.AccessMode): EmptyStateModel? {
@@ -254,11 +280,11 @@ class DeliveryMethodsMainViewModel(
                     },
                     imageRef = imageRef,
                     primaryActionLabel = R.string.payment_max_volume_cta,
-                    primaryAction = { actionNavigate.pushEvent(BackToCart) })
+                    primaryAction = { actionNavigate.pushEvent(BackToCart) }
+                )
             }
         }
     }
-
 
     fun getOwnBagsItemViewModel(accessMode: Store.AccessMode): OwnBagsItemViewModel {
         return OwnBagsItemViewModel(accessMode, ownBagsUseCase)
@@ -308,24 +334,24 @@ class DeliveryMethodsMainViewModel(
 
 sealed class DeliveryMethodsRedirections {
     object DeliveryServiceProviders : DeliveryMethodsRedirections()
-    class MKPPackagesSeller(val doFinish : Boolean = false) : DeliveryMethodsRedirections()
+    class MKPPackagesSeller(val doFinish: Boolean = false) : DeliveryMethodsRedirections()
     class CheckoutRecap(val showMessageDelete: Boolean) : DeliveryMethodsRedirections()
     object RecapAddress : DeliveryMethodsRedirections()
-    object PopupBag: DeliveryMethodsRedirections()
-    object ClosedShelf: DeliveryMethodsRedirections()
-    object BackToCart: DeliveryMethodsRedirections()
+    object PopupBag : DeliveryMethodsRedirections()
+    object ClosedShelf : DeliveryMethodsRedirections()
+    object BackToCart : DeliveryMethodsRedirections()
 }
-
 
 /**
  * This viewmodel provides data for the delivery methods pager. It can be deleted and refreshed
  * after a retryStepOne call.
  */
 class DeliveryMethodsViewModel(
-        chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase,
-        private val parentViewModel: DeliveryMethodsMainViewModel) {
+    chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
+    totalCommandUseCase: TotalCommandUseCase,
+    private val parentViewModel: DeliveryMethodsMainViewModel
+) {
 
     private val deliveryMethodsList = chooseDeliveryUseCase.sortedDeliveryMethods
 
@@ -333,17 +359,19 @@ class DeliveryMethodsViewModel(
     val isManyTabs = tabsCount > 1
 
     val cartHeaderViewModel: CartHeaderViewModel = CartHeaderViewModel(
-            sellerId = ITM_SELLER_ID,
-            sellerName = ITM_SELLER_NAME,
-            cartsCount = totalCommandUseCase.sellerCount,
-            cartNumber = 1,
-            productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
-            price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-            clearCart = null)
+        sellerId = ITM_SELLER_ID,
+        sellerName = ITM_SELLER_NAME,
+        cartsCount = totalCommandUseCase.sellerCount,
+        cartNumber = 1,
+        productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
+        price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
+        clearCart = null
+    )
 
     val cumbersome get() = removeItemsForDeliveryUseCase.getCumbersomeItems()
 
-    fun getBenefitExpirationDate(): ZonedDateTime? = removeItemsForDeliveryUseCase.getBenefitExpirationDate()
+    fun getBenefitExpirationDate(): ZonedDateTime? =
+        removeItemsForDeliveryUseCase.getBenefitExpirationDate()
 
     fun onPageSelected(position: Int) {
         parentViewModel.resetAccessMode(getDeliveryMethod(position).accessMode)
@@ -369,13 +397,15 @@ class DeliveryMethodsMainViewModelFactory(
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext) : ViewModelProvider.Factory {
+    private val tagContext: TagContext
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
-            chooseDeliveryUseCase,
-            removeItemsForDeliveryUseCase,
-            totalCommandUseCase,
-            getDeliveriesUseCase,
-            ownBagsUseCase,
-            tagManager,
-            tagContext) as T
+        chooseDeliveryUseCase,
+        removeItemsForDeliveryUseCase,
+        totalCommandUseCase,
+        getDeliveriesUseCase,
+        ownBagsUseCase,
+        tagManager,
+        tagContext
+    ) as T
 }

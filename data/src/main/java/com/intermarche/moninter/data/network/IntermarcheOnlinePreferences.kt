@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -17,9 +16,10 @@ import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 
-
-class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesStorage,
-                                   private val gson: Gson) : OnlinePreferences {
+class IntermarcheOnlinePreferences(
+    private val preferencesStorage: PreferencesStorage,
+    private val gson: Gson
+) : OnlinePreferences {
 
     companion object {
         private const val LOYALTY_STORE_KEY = "loyalty_selected_store"
@@ -101,8 +101,8 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     }
 
     override fun observeAccount(): Observable<Optional<Account>> = accountObservable
-            .startWith(Observable.just(Optional(getAccount())))
-            .distinctUntilChanged()
+        .startWith(Observable.just(Optional(getAccount())))
+        .distinctUntilChanged()
 
     private fun signOut() {
         removeAccount()
@@ -127,7 +127,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         synchronized(this) {
             preferencesStorage.save(LOYALTY_STORE_KEY, gson.toJson(store))
             loyaltyStoreSaveObservable.onNext(StorePresent(store))
-
         }
     }
 
@@ -171,7 +170,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         }
     }
 
-
     override fun saveConsentAnimation(animationId: Int, accepted: Boolean) {
         val savedValue = preferencesStorage.get(ANIMATION_CONSENT_KEY)
         val newValue = animationId.toString()
@@ -182,12 +180,17 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
             if (savedValue.isNullOrEmpty()) {
                 preferencesStorage.save(ANIMATION_CONSENT_KEY, newValue)
             } else {
-                preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER${newValue}")
+                preferencesStorage.save(
+                    ANIMATION_CONSENT_KEY,
+                    filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER$newValue"
+                )
             }
         } else {
-            preferencesStorage.save(ANIMATION_CONSENT_KEY, filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER)
-                    ?: "")
-
+            preferencesStorage.save(
+                ANIMATION_CONSENT_KEY,
+                filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER)
+                    ?: ""
+            )
         }
     }
 
@@ -202,7 +205,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
             } else {
                 localAnimationsId.split(ANIMATION_CONSENT_KEY_DELIMITER).map {
                     it.toInt()
-
                 }
             }
         }
@@ -212,9 +214,14 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         if (productIds.isNotEmpty()) {
             val distinctProductId = productIds.distinct()
             val savedValue = preferencesStorage.get(STOCK_CHANGED_KEY) ?: ""
-            val savedProductIds = if (savedValue.isEmpty()) mutableListOf() else savedValue.split(STOCK_CHANGED_DELIMITER).toMutableList()
+            val savedProductIds = if (savedValue.isEmpty()) mutableListOf() else savedValue.split(
+                STOCK_CHANGED_DELIMITER
+            ).toMutableList()
             savedProductIds.addAll(distinctProductId.filterNot { it in savedProductIds })
-            preferencesStorage.save(STOCK_CHANGED_KEY, savedProductIds.joinToString(STOCK_CHANGED_DELIMITER))
+            preferencesStorage.save(
+                STOCK_CHANGED_KEY,
+                savedProductIds.joinToString(STOCK_CHANGED_DELIMITER)
+            )
         }
     }
 
@@ -228,7 +235,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
             }
             else -> listOf(savedValue)
         }
-
     }
 
     override fun removeStockChanged() {
@@ -253,7 +259,8 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     override fun isHomeRemoteRowHide(id: Int): Boolean {
         val storedValues = preferencesStorage.get(HOME_REMOTE_ROW_KEY) ?: ""
-        return if (storedValues.isBlank()) false else id in storedValues.split("::").map { Integer.parseInt(it) }
+        return if (storedValues.isBlank()) false else id in storedValues.split("::")
+            .map { Integer.parseInt(it) }
     }
 
     override fun hideHomeRemoteRow(id: Int) {
@@ -278,5 +285,4 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         accountObservable.onNext(empty())
         loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
     }
-
 }

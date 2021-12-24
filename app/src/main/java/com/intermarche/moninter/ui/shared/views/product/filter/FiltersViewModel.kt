@@ -7,9 +7,9 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
-import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import io.reactivex.Observable
@@ -32,16 +32,20 @@ class FiltersViewModel(
         object Retry : Action()
     }
 
-    sealed class State(open val filters: List<ChipsGroupModel>, open val hasSelectedFilter: Boolean) {
+    sealed class State(
+        open val filters: List<ChipsGroupModel>,
+        open val hasSelectedFilter: Boolean
+    ) {
         object Init : State(emptyList(), hasSelectedFilter = false)
         data class Loading(
-                override val filters: List<ChipsGroupModel>
+            override val filters: List<ChipsGroupModel>
         ) : State(filters = filters, hasSelectedFilter = false)
 
         data class Ready(
-                override val filters: List<ChipsGroupModel>,
-                override val hasSelectedFilter: Boolean,
-                val productCount: Int) : State(filters = filters, hasSelectedFilter = hasSelectedFilter)
+            override val filters: List<ChipsGroupModel>,
+            override val hasSelectedFilter: Boolean,
+            val productCount: Int
+        ) : State(filters = filters, hasSelectedFilter = hasSelectedFilter)
 
         data class Error(val message: String) : State(emptyList(), false)
     }
@@ -65,9 +69,9 @@ class FiltersViewModel(
             is State.Init -> when (userAction) {
                 is Action.Init -> {
                     compositeDisposable += actionInit()
-                            .subscribeOn(ItmSchedulers.io())
-                            .observeOn(ItmSchedulers.mainThread())
-                            .subscribe { _state.value = it }
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe { _state.value = it }
                 }
                 else -> {
                     _state.value = State.Error("Internal error")
@@ -95,7 +99,8 @@ class FiltersViewModel(
                     }
                     is Action.ExpandGroup -> {
                         toggleExpanded(userAction.group)
-                        _state.value = currentState.copy(filters = buildFilters(parentViewModel.filters))
+                        _state.value =
+                            currentState.copy(filters = buildFilters(parentViewModel.filters))
                     }
 
                     is Action.ClearFilters -> {
@@ -103,9 +108,7 @@ class FiltersViewModel(
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({
-
-                            },{
-
+                            }, {
                             })
                     }
 
@@ -133,67 +136,74 @@ class FiltersViewModel(
         }
     }
 
-
     private val compositeDisposable = CompositeDisposable()
     private fun actionInit(): Observable<State> {
         return parentViewModel.filtersState
-                .map {
-                    when(it) {
-                        is RequestState.Success -> {
-                            val filtersResult = it.data
-                            State.Ready(
-                                    filters = buildFilters(filtersResult.filters),
-                                    hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED } || parentViewModel.currentSort != Sort.DEFAULT,
-                                    productCount = filtersResult.totalProductCount
-                            )
-                        }
-                        is RequestState.Loading -> State.Loading(_state.value?.filters ?: emptyList())
-                        is RequestState.Error -> State.Error(it.throwable.message ?: "")
-                        else -> State.Error("")
+            .map {
+                when (it) {
+                    is RequestState.Success -> {
+                        val filtersResult = it.data
+                        State.Ready(
+                            filters = buildFilters(filtersResult.filters),
+                            hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED } || parentViewModel.currentSort != Sort.DEFAULT,
+                            productCount = filtersResult.totalProductCount
+                        )
                     }
+                    is RequestState.Loading -> State.Loading(_state.value?.filters ?: emptyList())
+                    is RequestState.Error -> State.Error(it.throwable.message ?: "")
+                    else -> State.Error("")
                 }
+            }
     }
 
     override fun onCleared() {
         compositeDisposable.dispose()
         super.onCleared()
-
     }
 
     private fun buildFilters(filters: List<Query.Filter>): List<ChipsGroupModel> {
         val mutableListFilterGroupViewModel = mutableListOf<ChipsGroupModel>()
         if (modeFilter != Mode.PROSPECTUS) {
             val sortGroup = ChipsGroupModel(
-                    getStringI18N(R.string.productsfilters_sort_title),
-                    null,
-                    expanded = expandedGroups[null] ?: false,
-                    filters = listOf(
-                        Sort.DEFAULT,
-                            Sort.PRICE_ASCENDING, Sort.PRICE_DESCENDING,
-                            Sort.PRICE_PER_KILO_ASCENDING, Sort.PRICE_PER_KILO_DESCENDING).map {
-                        SortChipsModel(it, it.toLabel(),
-                                if (it == parentViewModel.currentSort) Query.FilterState.SELECTED else Query.FilterState.ENABLED)
-                    }.sortedBy { filterViewModel -> filterViewModel.state.order }
+                getStringI18N(R.string.productsfilters_sort_title),
+                null,
+                expanded = expandedGroups[null] ?: false,
+                filters = listOf(
+                    Sort.DEFAULT,
+                    Sort.PRICE_ASCENDING, Sort.PRICE_DESCENDING,
+                    Sort.PRICE_PER_KILO_ASCENDING, Sort.PRICE_PER_KILO_DESCENDING
+                ).map {
+                    SortChipsModel(
+                        it, it.toLabel(),
+                        if (it == parentViewModel.currentSort) Query.FilterState.SELECTED else Query.FilterState.ENABLED
+                    )
+                }.sortedBy { filterViewModel -> filterViewModel.state.order }
             )
             mutableListFilterGroupViewModel.add(sortGroup)
         }
         val filtersGroup = filters.groupBy { it.type }.map { entry ->
             val filtersModels = entry.value.map { filter ->
                 FilterChipsModel(
-                        filter,
-                        if (filter.state == Query.FilterState.DISABLED) filter.name
-                        else {
-                            val filterProductCount = filter.productCount
-                            if (filterProductCount != null) getStringI18N(R.string.productsfilters_filter_label, filter.name, filterProductCount) else filter.name
-                        },
-                        state = filter.state)
+                    filter,
+                    if (filter.state == Query.FilterState.DISABLED) filter.name
+                    else {
+                        val filterProductCount = filter.productCount
+                        if (filterProductCount != null) getStringI18N(
+                            R.string.productsfilters_filter_label,
+                            filter.name,
+                            filterProductCount
+                        ) else filter.name
+                    },
+                    state = filter.state
+                )
             }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
             ChipsGroupModel(
-                    label = getStringI18N(entry.key.toName(modeFilter)),
-                    expanded = expandedGroups[entry.key] ?: false,
-                    filters = filtersModels,
-                    type = entry.key)
+                label = getStringI18N(entry.key.toName(modeFilter)),
+                expanded = expandedGroups[entry.key] ?: false,
+                filters = filtersModels,
+                type = entry.key
+            )
         }
         mutableListFilterGroupViewModel.addAll(filtersGroup ?: emptyList())
         return mutableListFilterGroupViewModel.toList()
@@ -214,25 +224,25 @@ class FiltersViewModel(
 class FiltersViewModelFactory(
     private val filtrableProductListUseCase: FiltrableProductListUseCase,
     private val mode: Mode
-    ): ViewModelProvider.Factory {
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return FiltersViewModel(filtrableProductListUseCase, mode) as T
     }
 }
 
 data class ChipsGroupModel(
-        val label: String,
-        val type: Query.Filter.Type?,
-        val expanded: Boolean,
-        val filters: List<ChipsModel>
+    val label: String,
+    val type: Query.Filter.Type?,
+    val expanded: Boolean,
+    val filters: List<ChipsModel>
 )
 
 abstract class ChipsModel(val label: String, val state: Query.FilterState)
 
 class FilterChipsModel(
-        val filter: Query.Filter,
-        label: String,
-        state: Query.FilterState = filter.state
+    val filter: Query.Filter,
+    label: String,
+    state: Query.FilterState = filter.state
 ) : ChipsModel(label, state)
 
 class SortChipsModel(
@@ -241,12 +251,12 @@ class SortChipsModel(
     state: Query.FilterState
 ) : ChipsModel(label, state)
 
-
-fun Sort.toLabel() = getStringI18N(when (this) {
-    Sort.DEFAULT -> R.string.productsfilters_sort_default
-    Sort.PRICE_ASCENDING -> R.string.productsfilters_sort_price_asc
-    Sort.PRICE_DESCENDING -> R.string.productsfilters_sort_price_desc
-    Sort.PRICE_PER_KILO_ASCENDING -> R.string.productsfilters_sort_price_cap_asc
-    Sort.PRICE_PER_KILO_DESCENDING -> R.string.productsfilters_sort_price_cap_desc
-})
-
+fun Sort.toLabel() = getStringI18N(
+    when (this) {
+        Sort.DEFAULT -> R.string.productsfilters_sort_default
+        Sort.PRICE_ASCENDING -> R.string.productsfilters_sort_price_asc
+        Sort.PRICE_DESCENDING -> R.string.productsfilters_sort_price_desc
+        Sort.PRICE_PER_KILO_ASCENDING -> R.string.productsfilters_sort_price_cap_asc
+        Sort.PRICE_PER_KILO_DESCENDING -> R.string.productsfilters_sort_price_cap_desc
+    }
+)

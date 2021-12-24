@@ -32,10 +32,17 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class NetworkUserAddressesRepositoryTest {
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var accountApi: AccountApi
-    @Mock private lateinit var storeApi: StoreApi
-    @Mock private lateinit var geolocationApi: GeolocationApi
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var accountApi: AccountApi
+
+    @Mock
+    private lateinit var storeApi: StoreApi
+
+    @Mock
+    private lateinit var geolocationApi: GeolocationApi
 
     private val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
 
@@ -43,17 +50,25 @@ class NetworkUserAddressesRepositoryTest {
 
     @Before
     fun setUp() {
-        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, geolocationApi, countries, userProfile)
+        userAddressesRepository = NetworkUserAddressesRepository(
+            accountApi,
+            storeApi,
+            geolocationApi,
+            countries,
+            userProfile
+        )
     }
 
     @Test
     fun should_get_user_addresses_when_user_profile_is_defined_and_server_answers_clean_response() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
+            Single.just(
                 UserAddressesJson(
-                        listOf(address1Json), listOf(address2Json)
-                ))
+                    listOf(address1Json), listOf(address2Json)
+                )
+            )
         )
 
         // When
@@ -61,11 +76,10 @@ class NetworkUserAddressesRepositoryTest {
 
         // Then
         userAddresses
-                .assertNoErrors()
-                .assertComplete()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.billingAddresses.size == 1 && it.shippingAddresses.size == 1 }
-
+            .assertNoErrors()
+            .assertComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) { it.billingAddresses.size == 1 && it.shippingAddresses.size == 1 }
     }
 
     @Test
@@ -78,10 +92,9 @@ class NetworkUserAddressesRepositoryTest {
 
         // Then
         userAddresses
-                .assertNoValues()
-                .assertError { it is IllegalStateException }
+            .assertNoValues()
+            .assertError { it is IllegalStateException }
     }
-
 
     @Test
     fun should_get_first_address_when_store_serves_it() {
@@ -90,22 +103,25 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
-        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(UserAddressesJson(
-                billingAddresses = emptyList(),
-                shippingAddresses = listOf(address1Json)
-        )))
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
+            Single.just(
+                UserAddressesJson(
+                    billingAddresses = emptyList(),
+                    shippingAddresses = listOf(address1Json)
+                )
+            )
+        )
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
-                .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
+            .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
         // When
         val availableAddress = userAddressesRepository.getFirstShippingAddressForUserStore().test()
 
         // Then
         availableAddress
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.id == address1Json.id }
-
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it.id == address1Json.id }
     }
 
     @Test
@@ -115,21 +131,25 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
-        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(UserAddressesJson(
-                billingAddresses = emptyList(),
-                shippingAddresses = listOf(address1Json)
-        )))
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
+            Single.just(
+                UserAddressesJson(
+                    billingAddresses = emptyList(),
+                    shippingAddresses = listOf(address1Json)
+                )
+            )
+        )
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
-                .willReturn(Single.just(emptyList()))
+            .willReturn(Single.just(emptyList()))
 
         // When
         val availableAddress = userAddressesRepository.getFirstShippingAddressForUserStore().test()
 
         // Then
         availableAddress
-                .assertNoErrors()
-                .assertValueCount(0)
-                .assertComplete()
+            .assertNoErrors()
+            .assertValueCount(0)
+            .assertComplete()
     }
 
     @Suppress("SimplifyBooleanWithConstants")
@@ -140,17 +160,20 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
-                .willReturn(Single.just(emptyList()))
+            .willReturn(Single.just(emptyList()))
 
         val address1 = address1Json.asUserAddress(countries.associateBy { it.code })
 
         // When
-        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1.addressInfo.cityName, address1.addressInfo.zipCode).test()
+        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(
+            address1.addressInfo.cityName,
+            address1.addressInfo.zipCode
+        ).test()
 
         // Then
         isAvailable.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it == false }
+            .assertValueCount(1)
+            .assertValueAt(0) { it == false }
     }
 
     @Suppress("SimplifyBooleanWithConstants")
@@ -161,17 +184,20 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
-                .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
+            .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
         val address1 = address1Json.asUserAddress(countries.associateBy { it.code })
 
         // When
-        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1.addressInfo.cityName, address1.addressInfo.zipCode).test()
+        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(
+            address1.addressInfo.cityName,
+            address1.addressInfo.zipCode
+        ).test()
 
         // Then
         isAvailable.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it == true }
+            .assertValueCount(1)
+            .assertValueAt(0) { it == true }
     }
 
     @Test
@@ -205,19 +231,21 @@ class NetworkUserAddressesRepositoryTest {
     @Test
     fun should_simply_get_city_names_when_geolocation_service_responds_a_list_of_cities() {
         // Given
-        given(geolocationApi.getCities(any())).willReturn(Single.just(listOf(
-                CityJson("Mos Eisley"), CityJson("Mos Espa")
-        )))
+        given(geolocationApi.getCities(any())).willReturn(
+            Single.just(
+                listOf(
+                    CityJson("Mos Eisley"), CityJson("Mos Espa")
+                )
+            )
+        )
 
         // When
         val test = userAddressesRepository.getCityNamesForZipcode("zipcode").test()
 
         // Then
         test.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.size == 2 && it[0] == "Mos Eisley" && it[1] == "Mos Espa" }
-
-
+            .assertValueCount(1)
+            .assertValueAt(0) { it.size == 2 && it[0] == "Mos Eisley" && it[1] == "Mos Espa" }
     }
 
     @Test
@@ -230,7 +258,6 @@ class NetworkUserAddressesRepositoryTest {
 
         // Then
         test.assertError { it is RuntimeException }
-
     }
 
     @Test
@@ -241,27 +268,35 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
         given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
-                Single.just(UserAddressesJson(
-                        billingAddresses = emptyList(),
-                        shippingAddresses = listOf(
-                                address1Json,
-                                address2Json
-                        ))))
+            Single.just(
+                UserAddressesJson(
+                    billingAddresses = emptyList(),
+                    shippingAddresses = listOf(
+                        address1Json,
+                        address2Json
+                    )
+                )
+            )
+        )
         val city1Json = ShippedCityJson(address1Json.zipCode, address1Json.cityName)
         val city2Json = ShippedCityJson(address2Json.zipCode, address2Json.cityName)
 
-        given(storeApi.getCitiesShippedByStore(eq("storeId"), argThat { it.cities.contains(city1Json) && it.cities.contains(city2Json) }))
-                .willReturn(Single.just(emptyList()))
+        given(
+            storeApi.getCitiesShippedByStore(
+                eq("storeId"),
+                argThat { it.cities.contains(city1Json) && it.cities.contains(city2Json) }
+            )
+        )
+            .willReturn(Single.just(emptyList()))
 
         // When
         val test = userAddressesRepository.getShippableAddressesForCurrentStore().test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.size == 2 && it.none { it.isDelivered } }
-
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it.size == 2 && it.none { it.isDelivered } }
     }
 
     @Test
@@ -272,29 +307,36 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
         given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
-                Single.just(UserAddressesJson(
-                        billingAddresses = emptyList(),
-                        shippingAddresses = listOf(
-                                address1Json,
-                                address2Json
-                        ))))
+            Single.just(
+                UserAddressesJson(
+                    billingAddresses = emptyList(),
+                    shippingAddresses = listOf(
+                        address1Json,
+                        address2Json
+                    )
+                )
+            )
+        )
         val city1Json = ShippedCityJson(address1Json.zipCode, address1Json.cityName)
         val city2Json = ShippedCityJson(address2Json.zipCode, address2Json.cityName)
 
-        given(storeApi.getCitiesShippedByStore(eq("storeId"), argThat { it.cities.contains(city1Json) && it.cities.contains(city2Json) }))
-                .willReturn(Single.just(listOf(city2Json)))
+        given(
+            storeApi.getCitiesShippedByStore(
+                eq("storeId"),
+                argThat { it.cities.contains(city1Json) && it.cities.contains(city2Json) }
+            )
+        )
+            .willReturn(Single.just(listOf(city2Json)))
 
         // When
         val test = userAddressesRepository.getShippableAddressesForCurrentStore().test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.size == 2 && !it[0].isDelivered && it[1].isDelivered }
-
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it.size == 2 && !it[0].isDelivered && it[1].isDelivered }
     }
-
 
     @Test
     fun should_not_try_to_check_adresses_when_addresses_is_empty() {
@@ -304,18 +346,22 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
         given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(
-                Single.just(UserAddressesJson(
-                        billingAddresses = emptyList(),
-                        shippingAddresses = emptyList())))
+            Single.just(
+                UserAddressesJson(
+                    billingAddresses = emptyList(),
+                    shippingAddresses = emptyList()
+                )
+            )
+        )
 
         // When
         val test = userAddressesRepository.getShippableAddressesForCurrentStore().test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.isEmpty() }
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) { it.isEmpty() }
         verify(storeApi, never()).getCitiesShippedByStore(any(), any())
     }
 }

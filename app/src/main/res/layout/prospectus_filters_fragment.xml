@@ -2,9 +2,10 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusProductFiltersViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusProductFiltersViewModel" />
     </data>
 
     <LinearLayout
@@ -20,8 +21,7 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/value_16dp"
             android:text="@string/prospectus_filters_brands"
-            android:onClick="@{() -> model.onShowBrandFilters()}"
-            />
+            android:onClick="@{() -> model.onShowBrandFilters()}" />
 
         <TextView
             style="@style/AppTheme.TextAppearance.Title.H4"
@@ -29,7 +29,6 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/value_16dp"
             android:text="@string/prospectus_filters_universes"
-            android:onClick="@{() -> model.onShowUniverseFilters()}"
-            />
+            android:onClick="@{() -> model.onShowUniverseFilters()}" />
     </LinearLayout>
 </layout>

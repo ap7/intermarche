@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@+id/loyalty_delete_menu_item_delete"
-          android:icon="@drawable/ic_trash_query"
-          android:title="@string/loyalty_delete_title"
-          app:showAsAction="never"/>
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/loyalty_delete_menu_item_delete"
+        android:icon="@drawable/ic_trash_query"
+        android:title="@string/loyalty_delete_title"
+        app:showAsAction="never" />
 </menu>

@@ -7,23 +7,35 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class AddToCartRulesJson(
-        @SerializedName("addToCart") val addToCart: Boolean?,
-        @SerializedName("isApplicable") val isApplicable: Boolean?,
-        @SerializedName("hasSamePrice") val hasSamePrice: Boolean?,
-        @SerializedName("isInStock") val isInStock: Boolean?,
-        @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?
+    @SerializedName("addToCart") val addToCart: Boolean?,
+    @SerializedName("isApplicable") val isApplicable: Boolean?,
+    @SerializedName("hasSamePrice") val hasSamePrice: Boolean?,
+    @SerializedName("isInStock") val isInStock: Boolean?,
+    @SerializedName("isAvailableInStore") val isAvailableInStore: Boolean?
 ) : Parcelable
 
 fun AddToCartRulesJson?.toDomain(): AddToCartRules? {
     return this?.let {
         if (addToCart != null && isApplicable != null && hasSamePrice != null && isInStock != null && isAvailableInStore != null) {
-            AddToCartRules(addToCart = addToCart, isApplicable = isApplicable, hasSamePrice = hasSamePrice, isInStock = isInStock, isAvailableInStore = isAvailableInStore)
+            AddToCartRules(
+                addToCart = addToCart,
+                isApplicable = isApplicable,
+                hasSamePrice = hasSamePrice,
+                isInStock = isInStock,
+                isAvailableInStore = isAvailableInStore
+            )
         } else null
     }
 }
 
 fun AddToCartRules?.toJson(): AddToCartRulesJson? {
     return this?.let {
-        AddToCartRulesJson(addToCart = addToCart, isApplicable = isApplicable, hasSamePrice = hasSamePrice, isInStock = isInStock, isAvailableInStore = isAvailableInStore)
+        AddToCartRulesJson(
+            addToCart = addToCart,
+            isApplicable = isApplicable,
+            hasSamePrice = hasSamePrice,
+            isInStock = isInStock,
+            isAvailableInStore = isAvailableInStore
+        )
     }
 }

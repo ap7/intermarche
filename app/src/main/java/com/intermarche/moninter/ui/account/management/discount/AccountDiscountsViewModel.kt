@@ -13,7 +13,10 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 /**
  * This viewModel is a simple aggregator and lifecycle-aware container. All business is inside sub-viewModels.
  */
-class AccountDiscountsViewModel(val coupons: AccountCouponsViewModel, val codes: AccountDiscountCodesViewModel) : ViewModel(), LifecycleObserver {
+class AccountDiscountsViewModel(
+    val coupons: AccountCouponsViewModel,
+    val codes: AccountDiscountCodesViewModel
+) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Interactions with listeners
@@ -68,16 +71,20 @@ class AccountDiscountsViewModel(val coupons: AccountCouponsViewModel, val codes:
         fun onShowDiscountCodes()
         fun onShowDiscountCodeDetails(code: BenefitCode)
     }
-
 }
 
 /* *********************************************
  * Factory
  * *********************************************/
 
-class AccountDiscountsViewModelFactory(private val getCouponsInteractor: GetUserCouponsInteractor, private val userStoresManager: UserStoresManager, private val storeInteractor: SaveUserDriveStoreInteractor, private val discountCodesInteractor: GetUserDiscountCodesInteractor) {
+class AccountDiscountsViewModelFactory(
+    private val getCouponsInteractor: GetUserCouponsInteractor,
+    private val userStoresManager: UserStoresManager,
+    private val storeInteractor: SaveUserDriveStoreInteractor,
+    private val discountCodesInteractor: GetUserDiscountCodesInteractor
+) {
     fun supply() = AccountDiscountsViewModel(
-            coupons = AccountCouponsViewModel(getCouponsInteractor, userStoresManager, storeInteractor),
-            codes = AccountDiscountCodesViewModel(discountCodesInteractor, userStoresManager)
+        coupons = AccountCouponsViewModel(getCouponsInteractor, userStoresManager, storeInteractor),
+        codes = AccountDiscountCodesViewModel(discountCodesInteractor, userStoresManager)
     )
 }

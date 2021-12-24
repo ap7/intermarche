@@ -23,8 +23,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.store
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -46,22 +46,46 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductSearchAutocompleteViewModelTest {
 
-    @Mock private lateinit var productSearchRepository: ProductSearchRepository
-    @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var shoppingCart: ShoppingCart
-    private lateinit var viewModel: ProductSearchAutocompleteViewModel
-    @Mock lateinit var mockPrefs: SharedPreferences
-    @Mock lateinit var suggestionsConfigRepository: SuggestionsConfigRepository
-    @Mock lateinit var localProductCategoryRepository: LocalProductCategoryRepository
+    @Mock
+    private lateinit var productSearchRepository: ProductSearchRepository
 
+    @Mock
+    private lateinit var storesManager: UserStoresManager
+
+    @Mock
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var viewModel: ProductSearchAutocompleteViewModel
+
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
+
+    @Mock
+    lateinit var suggestionsConfigRepository: SuggestionsConfigRepository
+
+    @Mock
+    lateinit var localProductCategoryRepository: LocalProductCategoryRepository
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), localProductCategoryRepository, suggestionsConfigRepository, mock(), shoppingCart, mock())
+        viewModel = ProductSearchAutocompleteViewModel(
+            productSearchRepository,
+            storesManager,
+            mock(),
+            mock(),
+            localProductCategoryRepository,
+            suggestionsConfigRepository,
+            mock(),
+            shoppingCart,
+            mock()
+        )
         given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(Observable.just(listOf()))
-        given(localProductCategoryRepository.observeCategoryEntities()).willReturn(Observable.just(listOf()))
+        given(localProductCategoryRepository.observeCategoryEntities()).willReturn(
+            Observable.just(
+                listOf()
+            )
+        )
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         given(suggestionsConfigRepository.getSuggestionConfig())
@@ -86,13 +110,27 @@ class ProductSearchAutocompleteViewModelTest {
         // Given
         val terms = "sau"
         FeatureFlippingLocal.init(mockPrefs)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
-        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("sau"))).willReturn(Single.just(SearchSuggestions(
-            families = null,
-            products = listOf(
-                Data().domain.product.copy(idProduit ="1"),
-                Data().domain.product.copy(idProduit ="2")),
-            propositions = null)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        id = "storeId"
+                    )
+                )
+            )
+        )
+        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("sau"))).willReturn(
+            Single.just(
+                SearchSuggestions(
+                    families = null,
+                    products = listOf(
+                        Data().domain.product.copy(idProduit = "1"),
+                        Data().domain.product.copy(idProduit = "2")
+                    ),
+                    propositions = null
+                )
+            )
+        )
 
         viewModel.init()
 
@@ -104,18 +142,36 @@ class ProductSearchAutocompleteViewModelTest {
         assertThat(viewModel.suggestions).hasSize(4)
     }
 
-
     @Test
     fun should_invoke_service_only_once_when_terms_are_typed_fast() {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
-        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(SearchSuggestions(
-            families = null,
-            products = listOf(
-                Data().domain.product.copy(idProduit ="1"),
-                Data().domain.product.copy(idProduit ="2")),
-            propositions = null)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        id = "storeId"
+                    )
+                )
+            )
+        )
+        given(
+            productSearchRepository.autocompleteV3(
+                eq("storeId"),
+                eq("poisson frais")
+            )
+        ).willReturn(
+            Single.just(
+                SearchSuggestions(
+                    families = null,
+                    products = listOf(
+                        Data().domain.product.copy(idProduit = "1"),
+                        Data().domain.product.copy(idProduit = "2")
+                    ),
+                    propositions = null
+                )
+            )
+        )
         viewModel.init()
 
         // When
@@ -143,7 +199,13 @@ class ProductSearchAutocompleteViewModelTest {
     fun should_not_search_on_WS_but_return_empty_list_when_store_is_absent_for_any_reason() {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(RuntimeException("Test error"))))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StoreStatusUnknown(
+                    RuntimeException("Test error")
+                )
+            )
+        )
         viewModel.init()
 
         // When
@@ -156,22 +218,27 @@ class ProductSearchAutocompleteViewModelTest {
         verifyZeroInteractions(productSearchRepository)
     }
 
-
     @Test
     fun should_not_crash_and_not_break_feature_when_an_unexpected_error_happens() {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(productSearchRepository.autocompleteV3(any(), eq("Oups"))).willReturn(
-                Single.error(NetworkErrorException("Test error"))
+            Single.error(NetworkErrorException("Test error"))
         )
 
-        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("saumon"))).willReturn(Single.just(SearchSuggestions(
-            families = null,
-            products = listOf(
-                Data().domain.product.copy(idProduit ="1"),
-                Data().domain.product.copy(idProduit ="2")),
-            propositions = null)))
+        given(productSearchRepository.autocompleteV3(eq("storeId"), eq("saumon"))).willReturn(
+            Single.just(
+                SearchSuggestions(
+                    families = null,
+                    products = listOf(
+                        Data().domain.product.copy(idProduit = "1"),
+                        Data().domain.product.copy(idProduit = "2")
+                    ),
+                    propositions = null
+                )
+            )
+        )
         viewModel.init()
 
         // When error
@@ -195,51 +262,251 @@ class ProductSearchAutocompleteViewModelTest {
         Thread.sleep(1000)
     }
 
-
     @Test
     fun test_search_config() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false, imageGridUrl = null))
+        val entities = listOf(
+            ProductCategoryEntity(
+                1,
+                "CAT UNIVERSE",
+                null,
+                1,
+                true,
+                null,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                2,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                1,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                3,
+                "CAT FAMILY",
+                null,
+                1,
+                true,
+                2,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                5,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                4,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            )
+        )
 
-        val models = viewModel.getViewModels(SearchSuggestions(listOf(Family(1, "Universe"), Family(5, "Universe"), Family(2, "shelf")),
-                                                               listOf(Data().domain.product.copy(idProduit ="1"), Data().domain.product.copy(idProduit ="2"), Data().domain.product.copy(idProduit ="3")),
-                                                               null),
-                                             "Search", entities, listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2)))
+        val models = viewModel.getViewModels(
+            SearchSuggestions(
+                listOf(Family(1, "Universe"), Family(5, "Universe"), Family(2, "shelf")),
+                listOf(
+                    Data().domain.product.copy(idProduit = "1"),
+                    Data().domain.product.copy(idProduit = "2"),
+                    Data().domain.product.copy(idProduit = "3")
+                ),
+                null
+            ),
+            "Search", entities, listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2))
+        )
 
         assertThat(models.size).isEqualTo(4)
-        assertThat(models.map { it is SearchSuggestionCategoriesViewHolder }).containsExactly(true, true, false, false)
-        assertThat(models.map { it is ProductItemViewModel }).containsExactly(false, false, true, true)
-
+        assertThat(models.map { it is SearchSuggestionCategoriesViewHolder }).containsExactly(
+            true,
+            true,
+            false,
+            false
+        )
+        assertThat(models.map { it is ProductItemViewModel }).containsExactly(
+            false,
+            false,
+            true,
+            true
+        )
     }
 
     @Test
     fun test_family_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false, imageGridUrl = null))
+        val entities = listOf(
+            ProductCategoryEntity(
+                1,
+                "CAT UNIVERSE",
+                null,
+                1,
+                true,
+                null,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                2,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                1,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                3,
+                "CAT FAMILY",
+                null,
+                1,
+                true,
+                2,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                5,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                4,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            )
+        )
         val path = getPath(3, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2, 3)
     }
 
     @Test
     fun test_shelves_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false, imageGridUrl = null))
+        val entities = listOf(
+            ProductCategoryEntity(
+                1,
+                "CAT UNIVERSE",
+                null,
+                1,
+                true,
+                null,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                2,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                1,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                3,
+                "CAT FAMILY",
+                null,
+                1,
+                true,
+                2,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                5,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                4,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            )
+        )
         val path = getPath(2, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2)
     }
 
     @Test
     fun test_universes_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false, imageGridUrl = null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false, imageGridUrl = null))
+        val entities = listOf(
+            ProductCategoryEntity(
+                1,
+                "CAT UNIVERSE",
+                null,
+                1,
+                true,
+                null,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                2,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                1,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                3,
+                "CAT FAMILY",
+                null,
+                1,
+                true,
+                2,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            ),
+            ProductCategoryEntity(
+                5,
+                "CAT SHELF",
+                null,
+                1,
+                true,
+                4,
+                1,
+                null,
+                false,
+                imageGridUrl = null
+            )
+        )
         val path = getPath(1, entities)
         assertThat(path.map { it.id }).containsExactly(1)
     }

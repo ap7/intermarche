@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="@dimen/value_40dp"
@@ -20,7 +19,7 @@
         android:maxLines="1"
         android:maxWidth="@dimen/value_112dp"
         android:scrollHorizontally="true"
-        tools:text="Pas de promotion"/>
+        tools:text="Pas de promotion" />
 
     <ImageView
         android:id="@+id/chip_view_delete"
@@ -31,5 +30,5 @@
         android:contentDescription="@string/delete"
         android:focusable="true"
         android:padding="@dimen/value_8dp"
-		android:src="@drawable/ic_close_chips"/>
+        android:src="@drawable/ic_close_chips" />
 </merge>

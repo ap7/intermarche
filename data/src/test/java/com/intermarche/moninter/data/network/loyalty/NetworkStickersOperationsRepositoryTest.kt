@@ -18,17 +18,20 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkStickersOperationsRepositoryTest {
 
-    @Rule @JvmField val mockServer = MockServer()
+    @Rule
+    @JvmField
+    val mockServer = MockServer()
 
     private lateinit var loyaltyApi: LoyaltyApi
     private lateinit var httpApiFactory: HttpApiFactory
-    @Mock lateinit var cache: Cache<List<StickersOperation>>
+
+    @Mock
+    lateinit var cache: Cache<List<StickersOperation>>
 
     lateinit var repository: NetworkStickersOperationsRepository
 
@@ -50,7 +53,7 @@ class NetworkStickersOperationsRepositoryTest {
         // Given
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200).setBody(
-                    """{
+                """{
                         "operations": [{
                         "code": "PYR",
                         "startDate": "01/01/2021",
@@ -73,7 +76,8 @@ class NetworkStickersOperationsRepositoryTest {
                             "url": "https://pyrex.intermarche.com"
                             }]
                         }]
-                    }""")
+                    }"""
+            )
         }
 
         given(cache.get(any())).willReturn(null)
@@ -86,8 +90,6 @@ class NetworkStickersOperationsRepositoryTest {
         observer.assertValue(stickersOperations)
         observer.assertComplete()
         observer.assertNoErrors()
-
-
     }
 
     @Test
@@ -95,7 +97,7 @@ class NetworkStickersOperationsRepositoryTest {
         // Given
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200).setBody(
-                    """{
+                """{
                         "operations": [{
                         "code": null,
                         "startDate": "null,
@@ -117,7 +119,8 @@ class NetworkStickersOperationsRepositoryTest {
                             "type": "landing",
                             "url": "https://pyrex.intermarche.com"
                         }]
-                    }""")
+                    }"""
+            )
         }
 
         given(cache.get(any())).willReturn(null)
@@ -155,14 +158,22 @@ class NetworkStickersOperationsRepositoryTest {
         mockServer.setDispatcher { MockResponse().setResponseCode(204) }
 
         // When
-        val res = repository.shareStickers(code, senderCardNumber, recipientCardNumber, stickersQty, recipientOpIn)
-                    .test()
+        val res = repository.shareStickers(
+            code,
+            senderCardNumber,
+            recipientCardNumber,
+            stickersQty,
+            recipientOpIn
+        )
+            .test()
 
         // Then
         val request = mockServer.takeRequest()
 
-        assertEquals("""{"header":{"loyaltyCode":"IF","language":"FR","channel":"WEB"},"body":{"senderCardNumber":"1234567890123456789","recipientCardNumber":"9876543210987654321","stickersQty":3,"recipientOptIn":true}}""",
-                     request.body.readUtf8())
+        assertEquals(
+            """{"header":{"loyaltyCode":"IF","language":"FR","channel":"WEB"},"body":{"senderCardNumber":"1234567890123456789","recipientCardNumber":"9876543210987654321","stickersQty":3,"recipientOptIn":true}}""",
+            request.body.readUtf8()
+        )
         res.assertComplete()
     }
 
@@ -177,7 +188,7 @@ class NetworkStickersOperationsRepositoryTest {
 
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
-                    """{
+                """{
                         "errors": [
                         {
                             "code": "RECIPIENT_CARD_INVALID",
@@ -185,34 +196,42 @@ class NetworkStickersOperationsRepositoryTest {
                         }
                         ]
                     }"""
-            ) }
+            )
+        }
 
         // When
-        val res = repository.shareStickers(code, senderCardNumber, recipientCardNumber, stickersQty, recipientOpIn)
-                .test()
+        val res = repository.shareStickers(
+            code,
+            senderCardNumber,
+            recipientCardNumber,
+            stickersQty,
+            recipientOpIn
+        )
+            .test()
 
         // Then
         res.assertError(BadRequestException::class.java)
         res.assertError { (it as BadRequestException).code == "RECIPIENT_CARD_INVALID" }
     }
 
-
     private val stickersOperations = listOf(
         StickersOperation(
-        code = "PYR",
-        startDate = "01/01/2021",
-        earnEndDate = "31/03/2021",
-        burnEndDate = "01/04/2021",
-        status = EARN,
-        earnCountDown = 43,
-        burnCountDown = 44,
-        title = "Pour faire de bons plats, collectionnez de bons plats.",
-        color = "#ef1033",
-        description = null,
-        associatedStoreId = "4382",
-        shortName = "PYREX",
-        logoUrl = "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
-        modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
-        landingUrl = "https://pyrex.intermarche.com",
-        bookingUrl = null))
+            code = "PYR",
+            startDate = "01/01/2021",
+            earnEndDate = "31/03/2021",
+            burnEndDate = "01/04/2021",
+            status = EARN,
+            earnCountDown = 43,
+            burnCountDown = 44,
+            title = "Pour faire de bons plats, collectionnez de bons plats.",
+            color = "#ef1033",
+            description = null,
+            associatedStoreId = "4382",
+            shortName = "PYREX",
+            logoUrl = "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
+            modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
+            landingUrl = "https://pyrex.intermarche.com",
+            bookingUrl = null
+        )
+    )
 }

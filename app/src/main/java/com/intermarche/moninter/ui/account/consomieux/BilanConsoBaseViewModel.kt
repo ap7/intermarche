@@ -1,33 +1,34 @@
 package com.intermarche.moninter.ui.account.consomieux
 
 import android.content.Context
-import android.view.View
-import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
-import androidx.lifecycle.*
-import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.toSlugify
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import java.util.Calendar
 import timber.log.Timber
-import java.util.*
-import kotlin.collections.ArrayList
 
-abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase? = null, private val reportsUseCase: ReportsUseCase? = null,
-                                       private val storesManager: UserStoresManager? = null) : ViewModel(), LifecycleObserver {
+abstract class BilanConsoBaseViewModel(
+    private val savingsUseCase: SavingsUseCase? = null,
+    private val reportsUseCase: ReportsUseCase? = null,
+    private val storesManager: UserStoresManager? = null
+) : ViewModel(), LifecycleObserver {
 
     var disposable = CompositeDisposable()
 
@@ -82,11 +83,11 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     protected fun getEcommerceStatus() {
         storesManager?.let { store ->
             disposable += observeSearchType(store)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                        isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
-                    }, { error -> Timber.w(error) })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
+                }, { error -> Timber.w(error) })
         }
     }
 
@@ -97,23 +98,20 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     fun getDateSpinnerEntries(context: Context, previousYearEnabled: Boolean): ArrayList<String> {
         return arrayListOf<String>().apply {
             BilanConsoDateSelected.values()
-                    .filter {
-                        if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            previousYearEnabled && FeatureFlippingConfig.isSavingsLastYearEnabled()
-                        } else {
-                            true
-                        }
-                    }.forEach {
-                        if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            add(context.getString(it.wording, it.dateAssociated.get(Calendar.YEAR)))
-                        } else {
-                            add(context.getString(it.wording))
-                        }
+                .filter {
+                    if (it == BilanConsoDateSelected.LAST_YEAR) {
+                        previousYearEnabled && FeatureFlippingConfig.isSavingsLastYearEnabled()
+                    } else {
+                        true
                     }
+                }.forEach {
+                    if (it == BilanConsoDateSelected.LAST_YEAR) {
+                        add(context.getString(it.wording, it.dateAssociated.get(Calendar.YEAR)))
+                    } else {
+                        add(context.getString(it.wording))
+                    }
+                }
         }
     }
     //endregion
 }
-
-
-

@@ -22,10 +22,11 @@ class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activi
         const val FAQ_QUESTION_KEY = "faq_question"
         const val OVERRIDE_BACK_KEY = "override_back"
 
-        fun createIntent(source: Context, entry: FAQEntry, overrideBack: Boolean = false) = source.intentFor<AccountFAQDetailActivity>().apply {
-            putExtra(FAQ_QUESTION_KEY, entry)
-            putExtra(OVERRIDE_BACK_KEY, overrideBack)
-        }
+        fun createIntent(source: Context, entry: FAQEntry, overrideBack: Boolean = false) =
+            source.intentFor<AccountFAQDetailActivity>().apply {
+                putExtra(FAQ_QUESTION_KEY, entry)
+                putExtra(OVERRIDE_BACK_KEY, overrideBack)
+            }
     }
 
     @Inject
@@ -35,13 +36,13 @@ class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activi
     private val bindings by bind<AccountFaqDetailActivityBinding>(R.id.faq_details_layout)
     private lateinit var faqEntry: FAQEntry
 
-    var overrideBack :Boolean =false
+    var overrideBack: Boolean = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent?.extras?.getBoolean(OVERRIDE_BACK_KEY, false)?.let {
-            overrideBack=it
+            overrideBack = it
             if (it) toolbar?.setNavigationOnClickListener { finish() }
         }
 
@@ -53,21 +54,26 @@ class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activi
         bindings.model = viewModel
         title = faqEntry.label
 
-        viewModel.customTabRedirection.observe(this, Observer {
-            openCustomTab(it)
-        })
-        viewModel.emailRedirection.observe(this, Observer {
-            val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", it, null))
-            startActivity(Intent.createChooser(emailIntent, "Email"))
-        })
+        viewModel.customTabRedirection.observe(
+            this,
+            Observer {
+                openCustomTab(it)
+            }
+        )
+        viewModel.emailRedirection.observe(
+            this,
+            Observer {
+                val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", it, null))
+                startActivity(Intent.createChooser(emailIntent, "Email"))
+            }
+        )
     }
 
     override fun onBackPressed() {
-        if (overrideBack){
+        if (overrideBack) {
             super.onBackPressed()
-        }else{
+        } else {
             finish()
         }
     }
-
 }

@@ -11,24 +11,30 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_C
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCase,
-                                        private val userProfile: UserProfile,
-                                        private val storesManager: UserStoresManager) : ViewModelProvider.Factory {
+class BilanConsoSavingsViewModelFactory(
+    private val savingsUseCase: SavingsUseCase,
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return BilanConsoSavingsViewModel(savingsUseCase, userProfile, storesManager) as T
     }
 }
 
-class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
+class BilanConsoSavingsViewModel(
+    private val savingsUseCase: SavingsUseCase,
+    private val userProfile: UserProfile,
+    storesManager: UserStoresManager
+) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     init {
         dateSelected.value = BilanConsoDateSelected.CURRENT_YEAR
@@ -49,37 +55,49 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
         if (lastDateRequested != dateSelected.value) {
             getSavingsRequestForDate(dateSelected.value)?.let { request ->
                 disposable += request
-                        .doOnSubscribe {
-                            loyaltyExpanded.set(false)
-                            immediateDiscountExpanded.set(false)
-                            detailsLoaded.set(false)
-                            emptyState.set(null)
-                        }.doFinally {
-                            detailsLoaded.set(true)
+                    .doOnSubscribe {
+                        loyaltyExpanded.set(false)
+                        immediateDiscountExpanded.set(false)
+                        detailsLoaded.set(false)
+                        emptyState.set(null)
+                    }.doFinally {
+                        detailsLoaded.set(true)
+                    }
+                    .subscribe({ savings ->
+                        savingsTotal = savings
+                        savings.loyaltyCardSpentAmount?.let {
+                            updateSavedAmount(it)
                         }
-                        .subscribe({ savings ->
-                            savingsTotal = savings
-                            savings.loyaltyCardSpentAmount?.let {
-                                updateSavedAmount(it)
-                            }
-                            if (userProfile.getAccount()?.isLoyaltyPending == true) {
-                                updateSavedAmount(0.0)
-                            }
-                            if (userProfile.getAccount()?.isPro == true) {
-                                isPro.set(true)
-                            }
-                            immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
-                            totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
-                            checkTrackingsInfos()
-                            getEcommerceStatus()
-                        }, {
-                            Timber.e(it)
-                            emptyState.set(EmptyStateViewModel(titleRes = it.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
-                                    ActionViewModel(actionRes = R.string.retry, onClick = {
-                                        lastDateRequested = null
-                                        loadInfos()
-                                    }, isPrimary = true, overrideLayout = R.layout.bilan_conso_empty_state_primary_action))))
-                        })
+                        if (userProfile.getAccount()?.isLoyaltyPending == true) {
+                            updateSavedAmount(0.0)
+                        }
+                        if (userProfile.getAccount()?.isPro == true) {
+                            isPro.set(true)
+                        }
+                        immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
+                        totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
+                        checkTrackingsInfos()
+                        getEcommerceStatus()
+                    }, {
+                        Timber.e(it)
+                        emptyState.set(
+                            EmptyStateViewModel(
+                                titleRes = it.toCommonErrorStringRes(),
+                                imageRes = R.drawable.img_warning_connect,
+                                actions = listOf(
+                                    ActionViewModel(
+                                        actionRes = R.string.retry,
+                                        onClick = {
+                                            lastDateRequested = null
+                                            loadInfos()
+                                        },
+                                        isPrimary = true,
+                                        overrideLayout = R.layout.bilan_conso_empty_state_primary_action
+                                    )
+                                )
+                            )
+                        )
+                    })
             }
 
             if (FeatureFlippingConfig.isPopupPdvSansTicketsEnabled()) {
@@ -91,7 +109,6 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
             }
         }
     }
-
 
     private fun checkTrackingsInfos() {
         trackingScreen.value = if (hasCard.get()) SCREEN_SAVINGS else SCREEN_SAVINGS_NO_CARD
@@ -113,15 +130,18 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
 
     fun clickShopping() {
         livedataRedirection.value = SavingsRedirection.SHOPPING
-        trackingInteraction.value = Pair(R.string.interaction_savings_shop, savingsTotal?.totalSavedAmount.toString())
+        trackingInteraction.value =
+            Pair(R.string.interaction_savings_shop, savingsTotal?.totalSavedAmount.toString())
     }
 
     fun clickFid() {
         livedataRedirection.value = SavingsRedirection.FID
-        trackingInteraction.value = Pair(R.string.interaction_savings_loyalty, userProfile.getAuthProfile()?.accountId
-                ?: "")
+        trackingInteraction.value = Pair(
+            R.string.interaction_savings_loyalty,
+            userProfile.getAuthProfile()?.accountId
+                ?: ""
+        )
     }
-
 }
 
 enum class SavingsRedirection {
@@ -129,4 +149,3 @@ enum class SavingsRedirection {
     FID,
     QUESTIONNAIRE
 }
-

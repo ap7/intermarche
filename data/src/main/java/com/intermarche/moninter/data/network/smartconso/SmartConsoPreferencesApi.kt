@@ -11,11 +11,20 @@ import retrofit2.http.Path
 
 interface SmartConsoPreferencesApi {
     @GET("{accountId}/questionnaires/{questionnaireId}/preferences")
-    fun getSmartConsoPreferences(@Path("accountId") accountId: String, @Path("questionnaireId") questionnaireId: Int): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
+    fun getSmartConsoPreferences(
+        @Path("accountId") accountId: String,
+        @Path("questionnaireId") questionnaireId: Int
+    ): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
 
     @POST("{accountId}/preferences")
-    fun sendSmartConsoPreferences(@Path("accountId") accountId: String, @Body preferences: SmartConsoPreferencesQuestionnaireAnsweredJson): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
+    fun sendSmartConsoPreferences(
+        @Path("accountId") accountId: String,
+        @Body preferences: SmartConsoPreferencesQuestionnaireAnsweredJson
+    ): Single<SmartConsoPreferencesQuestionnaireAnsweredJson>
 
     @DELETE("{accountId}/questionnaires/{questionnaireId}/preferences")
-    fun deletSmartConsoPreferences(@Path("accountId") accountId: String, @Path("questionnaireId") questionnaireId: Int): Completable
+    fun deletSmartConsoPreferences(
+        @Path("accountId") accountId: String,
+        @Path("questionnaireId") questionnaireId: Int
+    ): Completable
 }

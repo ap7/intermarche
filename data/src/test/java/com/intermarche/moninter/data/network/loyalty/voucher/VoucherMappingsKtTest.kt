@@ -3,8 +3,6 @@ package com.intermarche.moninter.data.network.loyalty.voucher
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
 
 class VoucherMappingsKtTest {
 

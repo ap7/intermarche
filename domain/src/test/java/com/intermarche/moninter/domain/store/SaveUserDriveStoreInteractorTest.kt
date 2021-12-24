@@ -22,16 +22,24 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class SaveUserDriveStoreInteractorTest {
 
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var storesManager: UserStoresManager
-    @Mock lateinit var cartSyncer: ShoppingCartSyncer
-    @Mock lateinit var storeRepository: StoreRepository
+    @Mock
+    lateinit var userProfile: UserProfile
+
+    @Mock
+    lateinit var storesManager: UserStoresManager
+
+    @Mock
+    lateinit var cartSyncer: ShoppingCartSyncer
+
+    @Mock
+    lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: SaveUserDriveStoreInteractor
 
     @Before
     fun setUp() {
-        interactor = SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
+        interactor =
+            SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
     }
 
     @Test
@@ -121,14 +129,18 @@ class SaveUserDriveStoreInteractorTest {
         given(storesManager.saveStore(any())).willReturn(Completable.complete())
 
         val savedStore = Data.store.copy(id = "storeId")
-        given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(savedStore))
+        given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(
+            Single.just(
+                savedStore
+            )
+        )
 
         // When
         val test = interactor.execute("storeId").test()
 
         // Then
         test.assertComplete()
-                .assertNoErrors()
+            .assertNoErrors()
         inOrder(storesManager, cartSyncer) {
             verify(storesManager).saveStore(eq(savedStore))
             verify(cartSyncer, once()).notifyChange()

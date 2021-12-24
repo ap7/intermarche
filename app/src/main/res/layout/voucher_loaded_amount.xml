@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherLoadedHeaderViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherLoadedHeaderViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -28,8 +28,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:text="4,15€"
-            />
+            tools:text="4,15€" />
 
         <TextView
             android:id="@+id/voucher_loaded_count"
@@ -41,8 +40,7 @@
             style="@style/AppTheme.TextAppearance.Title.H4"
             tools:text="12 offres téléchargées"
             android:layout_marginStart="@dimen/value_16dp"
-            android:text="@{@plurals/voucher_loaded_offers_count(model.countOffers, model.countOffers)}"
-            />
+            android:text="@{@plurals/voucher_loaded_offers_count(model.countOffers, model.countOffers)}" />
 
         <TextView
             android:layout_width="0dp"
@@ -54,8 +52,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             tools:text="@string/voucher_loaded_offers_amount_info"
             android:text="@{@string/voucher_loaded_offers_amount_info(model.displayedAmount, model.ongoingMonth)}"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-            />
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

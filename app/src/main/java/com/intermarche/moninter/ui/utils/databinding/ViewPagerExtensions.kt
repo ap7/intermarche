@@ -18,14 +18,31 @@ import com.intermarche.moninter.ui.widget.fresco.adapter.RecyclingPagerAdapter
  * Adapters
  * *********************************************/
 
-@BindingAdapter("autobind", "currentPage", "pageWidthPercent", "pageChangedEvent", requireAll = false)
-fun autobindPager(view: ViewPager, viewModels: List<AutobindedViewModel>, currentPage: Int?, pageWidthPercent: Number?, pageChangedEvent: InverseBindingListener?) {
+@BindingAdapter(
+    "autobind",
+    "currentPage",
+    "pageWidthPercent",
+    "pageChangedEvent",
+    requireAll = false
+)
+fun autobindPager(
+    view: ViewPager,
+    viewModels: List<AutobindedViewModel>,
+    currentPage: Int?,
+    pageWidthPercent: Number?,
+    pageChangedEvent: InverseBindingListener?
+) {
 
     if (view.getTag(R.id.binding_init_was_done) as? Boolean != true) {
         view.addOnPageChangeListener(object : OnPageChangeListener {
             override fun onPageScrollStateChanged(state: Int) {}
 
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+            }
 
             override fun onPageSelected(position: Int) {
                 pageChangedEvent?.onChange()
@@ -35,7 +52,7 @@ fun autobindPager(view: ViewPager, viewModels: List<AutobindedViewModel>, curren
     }
 
     val adapter = view.adapter as? PagerAutoBindedAdapter
-            ?: PagerAutoBindedAdapter(view.context).also { view.adapter = it }
+        ?: PagerAutoBindedAdapter(view.context).also { view.adapter = it }
 
     pageWidthPercent?.run {
         adapter.pageWidth = this.toFloat()

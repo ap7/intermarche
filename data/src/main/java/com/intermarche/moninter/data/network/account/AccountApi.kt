@@ -11,12 +11,22 @@ import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
 import io.reactivex.Single
-import retrofit2.http.*
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface AccountApi {
 
     @POST("gestiondecompte/v2/moncompte/validation")
-    fun validateFields(@Body fields: AccountJson, @Header(CAPTCHA_HEADER_KEY) captchaToken: String?): Completable
+    fun validateFields(
+        @Body fields: AccountJson,
+        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
+    ): Completable
 
     @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Body account: AccountJson): Completable
@@ -38,13 +48,23 @@ interface AccountApi {
     fun getUserAddresses(@Path("accountId") accountId: String): Single<UserAddressesJson>
 
     @POST("gestiondecompte/v1/moncompte/{accountId}/adresses")
-    fun createUserAddress(@Path("accountId") accountId: String, @Body userAddress: UserAddressJson): Completable
+    fun createUserAddress(
+        @Path("accountId") accountId: String,
+        @Body userAddress: UserAddressJson
+    ): Completable
 
     @PUT("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
-    fun updateUserAddress(@Path("accountId") accountId: String, @Path("addressId") addressId: Int, @Body userAddress: UserAddressJson): Completable
+    fun updateUserAddress(
+        @Path("accountId") accountId: String,
+        @Path("addressId") addressId: Int,
+        @Body userAddress: UserAddressJson
+    ): Completable
 
     @DELETE("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
-    fun deleteUserAddress(@Path("accountId") accountId: String, @Path("addressId") addressId: Int): Completable
+    fun deleteUserAddress(
+        @Path("accountId") accountId: String,
+        @Path("addressId") addressId: Int
+    ): Completable
 
     /* *****************************************************
      * Favorite pdvs
@@ -71,7 +91,10 @@ interface AccountApi {
     fun getNewsletterOptions(@Path("accountId") accountId: String): Single<NewsletterOptionsJson>
 
     @POST("gestiondecompte/v1/moncompte/{accountId}/newsletters")
-    fun updateNewsletterOptions(@Path("accountId") accountId: String, @Body options: NewsletterOptionsJson): Completable
+    fun updateNewsletterOptions(
+        @Path("accountId") accountId: String,
+        @Body options: NewsletterOptionsJson
+    ): Completable
 
     @POST("registration/v1/users/password_reset")
     fun requestRestPassword(@Body request: EmailRequestJson): Completable
@@ -84,6 +107,3 @@ interface AccountApi {
 }
 
 const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"
-
-
-

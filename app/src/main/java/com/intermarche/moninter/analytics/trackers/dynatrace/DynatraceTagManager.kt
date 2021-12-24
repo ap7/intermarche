@@ -13,11 +13,11 @@ import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionName
 
 class DynatraceTagManager(private val sender: DynatraceActionSender) {
 
-
     private val tagDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger = "DYNATRACE"
 
-        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+        override fun Pair<String, String>.format(): Pair<String, List<String>> =
+            first to listOf(second)
     }
 
     companion object {
@@ -140,10 +140,10 @@ class DynatraceTagManager(private val sender: DynatraceActionSender) {
             tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
             sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, it.toString(), it)
         }
-                ?: run {
-                    tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
-                    sender.abortAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
-                }
+            ?: run {
+                tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+                sender.abortAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+            }
     }
 
     fun reportErrorDisplayProductsBySearch(tagError: TagError): Int? {
@@ -166,10 +166,10 @@ class DynatraceTagManager(private val sender: DynatraceActionSender) {
             tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
             sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, it.toString(), it)
         }
-                ?: run {
-                    tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
-                    sender.abortAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
-                }
+            ?: run {
+                tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+                sender.abortAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+            }
     }
 
     fun reportErrorDisplayProductsByCategory(tagError: TagError): Int? {
@@ -187,7 +187,6 @@ enum class DynatraceActionName(val actionName: String) {
     ORDER_RECAP("ORDER_RECAP"),
     DISPLAY_PRODUCTS_BY_SEARCH("PRODUCT_SEARCH"),
     DISPLAY_PRODUCTS_BY_CATEGORY("PRODUCT_TREE")
-
 }
 
 enum class DynatraceErrorName(val errorName: String) {

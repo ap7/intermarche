@@ -9,22 +9,26 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Single
 
-class RemoteActionsRepositoryImp(val remoteConfigContract: RemoteConfigContract) : RemoteActionsRepository {
+class RemoteActionsRepositoryImp(val remoteConfigContract: RemoteConfigContract) :
+    RemoteActionsRepository {
     override fun getRemoteActions(storeId: String): Single<Optional<RemoteActions>> {
         return remoteConfigContract.getRemoteConfigString(REMOTE_ACTIONS)
-                .map {
-                    GsonBuilder().create().fromJson(it, RemoteActionJson::class.java)
+            .map {
+                GsonBuilder().create().fromJson(it, RemoteActionJson::class.java)
+            }
+            .firstOrError()
+            .map {
+                val actionJson = it.actions
+                if (storeId in it.storeIds && actionJson != null) {
+                    Optional(
+                        RemoteActions(
+                            restData = actionJson.restData,
+                            logout = actionJson.logout
+                        )
+                    )
+                } else {
+                    empty()
                 }
-                .firstOrError()
-                .map {
-                    val actionJson = it.actions
-                    if (storeId in it.storeIds && actionJson != null) {
-                        Optional(RemoteActions(restData = actionJson.restData, logout = actionJson.logout))
-                    } else {
-                        empty()
-                    }
-                }
-
+            }
     }
 }
-

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.tools.auth
 
-
 import android.net.Uri
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -10,10 +9,10 @@ import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationServiceConfiguration
 
 class ManageAuthUseCase(
-        private val authStateManager: AuthStateManager,
-        private val syncAccountService: SyncAccountService,
-        private val itmConnectDiscoveryUrl: String,
-        private val cartSyncer: ShoppingCartSyncer
+    private val authStateManager: AuthStateManager,
+    private val syncAccountService: SyncAccountService,
+    private val itmConnectDiscoveryUrl: String,
+    private val cartSyncer: ShoppingCartSyncer
 ) {
 
     companion object {
@@ -27,7 +26,7 @@ class ManageAuthUseCase(
 
     fun loadDataOnConnect(): Completable {
         return syncAccountService.syncUserInfo()
-                .doOnComplete { cartSyncer.notifyChange() }
+            .doOnComplete { cartSyncer.notifyChange() }
     }
 
     private fun fetchServiceConfiguration(): Single<AuthorizationServiceConfiguration> {
@@ -35,10 +34,9 @@ class ManageAuthUseCase(
             AuthorizationServiceConfiguration.fetchFromUrl(Uri.parse(itmConnectDiscoveryUrl)) { serviceConfiguration, authorizationException ->
                 if (authorizationException == null && serviceConfiguration != null) {
                     serviceConfiguration.discoveryDoc?.docJson
-                            ?.get("end_session_endpoint")?.toString()?.let {
-                                authStateManager.saveEndSessionUrl(it)
-
-                            }
+                        ?.get("end_session_endpoint")?.toString()?.let {
+                            authStateManager.saveEndSessionUrl(it)
+                        }
                     authStateManager.replace(AuthState(serviceConfiguration))
                     emitter.onSuccess(serviceConfiguration)
                 } else {
@@ -46,6 +44,5 @@ class ManageAuthUseCase(
                 }
             }
         }
-
     }
 }

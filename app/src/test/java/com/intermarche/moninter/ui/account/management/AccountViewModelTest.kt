@@ -21,39 +21,53 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class AccountViewModelTest {
 
-    @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var syncAccountInteractor: SyncAccountInteractor
-    @Mock private lateinit var manageAuthUseCase: ManageAuthUseCase
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var userSession: UserSession
+
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var syncAccountInteractor: SyncAccountInteractor
+
+    @Mock
+    private lateinit var manageAuthUseCase: ManageAuthUseCase
+
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     lateinit var viewModel: AccountViewModel
 
     private val store = Data().domain.store
     private val storeStatusNotPresent = UserShouldChoose
     private val storeStatusPresent = StorePresent(store)
-    private val adsFactory : LuckyCartUseCase = mock()
+    private val adsFactory: LuckyCartUseCase = mock()
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager,
-                                     syncAccountInteractor, mock(), adsFactory, mock(), mock(),
-                                     mock(), mock(), mock(), mock())
+        viewModel = AccountViewModel(
+            userSession, userProfile, storesManager,
+            syncAccountInteractor, mock(), adsFactory, mock(), mock(),
+            mock(), mock(), mock(), mock()
+        )
     }
 
     @Test
     fun should_simply_map_store_status_for_UI() {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusNotPresent, storeStatusPresent))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                storeStatusNotPresent,
+                storeStatusPresent
+            )
+        )
 
         // When
         val storeStatus = viewModel.observeStoreStatus().test()
 
         // Then
         storeStatus.assertValueCount(2)
-                .assertValueAt(0) { it == storeStatusNotPresent }
-                .assertValueAt(1) { it == storeStatusPresent }
+            .assertValueAt(0) { it == storeStatusNotPresent }
+            .assertValueAt(1) { it == storeStatusPresent }
     }
-
-
 }

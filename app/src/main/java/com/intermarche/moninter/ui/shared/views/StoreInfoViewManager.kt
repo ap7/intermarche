@@ -29,14 +29,22 @@ class StoreInfoViewManager(private val view: View) {
         storeName.wording = store.fullStoreName
         storeAddress.wording = store.longAddress
         storeCity.wording = store.postCodeCity
-        accessModeViews = LinkedList(mutableListOf(storeAccessMode1.apply { hide() },
-                                                   storeAccessMode2.apply { hide() },
-                                                   storeAccessMode3.apply { hide() }))
+        accessModeViews = LinkedList(
+            mutableListOf(
+                storeAccessMode1.apply { hide() },
+                storeAccessMode2.apply { hide() },
+                storeAccessMode3.apply { hide() }
+            )
+        )
         store.eCommerceServices.displayAccessModeViews(accessModeViews)
-
     }
 
-    internal fun List<Store.ECommerceService>.displayAccessModeViews(accessModeViews: LinkedList<TextView>, storeCanBeDelivered: Boolean = true) {
-        forEach { accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered) }
+    internal fun List<Store.ECommerceService>.displayAccessModeViews(
+        accessModeViews: LinkedList<TextView>,
+        storeCanBeDelivered: Boolean = true
+    ) {
+        forEach {
+            accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered)
+        }
     }
 }

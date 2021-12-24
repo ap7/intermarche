@@ -15,22 +15,29 @@ class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRep
 
     fun checkAppVersionStatus(): Single<Configuration> {
 
-        return appVersionStatusRepo.getVersionStatus().subscribeOn(ItmSchedulers.io()).flatMap { versionStatusModel ->
-            appVersionStatusRepo.getAppStatusConfig().map { appVersionStatusConfig ->
-                when (checkConfig(BuildConfig.VERSION_NAME, versionStatusModel)) {
-                    IN_MAINTENANCE -> appVersionStatusConfig.maintenance
-                            ?: error("maintenance configuration object not found")
-                    DEPRECATED -> appVersionStatusConfig.deprecated
-                            ?: error("deprecated configuration object not found")
-                    BLOCKED -> appVersionStatusConfig.blocked
-                            ?: error("blocked configuration object not found")
-                    NONE -> error(Exception("No configuration was selected"))
+        return appVersionStatusRepo.getVersionStatus().subscribeOn(ItmSchedulers.io())
+            .flatMap { versionStatusModel ->
+                appVersionStatusRepo.getAppStatusConfig().map { appVersionStatusConfig ->
+                    when (checkConfig(BuildConfig.VERSION_NAME, versionStatusModel)) {
+                        IN_MAINTENANCE ->
+                            appVersionStatusConfig.maintenance
+                                ?: error("maintenance configuration object not found")
+                        DEPRECATED ->
+                            appVersionStatusConfig.deprecated
+                                ?: error("deprecated configuration object not found")
+                        BLOCKED ->
+                            appVersionStatusConfig.blocked
+                                ?: error("blocked configuration object not found")
+                        NONE -> error(Exception("No configuration was selected"))
+                    }
                 }
-            }
-        }.observeOn(ItmSchedulers.mainThread())
+            }.observeOn(ItmSchedulers.mainThread())
     }
 
-    fun checkConfig(currentVersion: String, versionStatusModel: VersionStatusModel): ApplicationVersionStatusEnum {
+    fun checkConfig(
+        currentVersion: String,
+        versionStatusModel: VersionStatusModel
+    ): ApplicationVersionStatusEnum {
         return when {
             versionStatusModel.maintenance == "1" -> IN_MAINTENANCE
 
@@ -42,8 +49,7 @@ class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRep
         }
     }
 
-
-    //App version can contain a suffix, this method checks that the received version is equal or is part of the current version.
+    // App version can contain a suffix, this method checks that the received version is equal or is part of the current version.
     fun List<String?>?.has(version: String): Boolean {
         return this?.firstOrNull { it?.let { version.startsWith(it) } ?: false } != null
     }
@@ -54,6 +60,4 @@ class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRep
         BLOCKED,
         NONE
     }
-
-
 }

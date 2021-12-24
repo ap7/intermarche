@@ -6,12 +6,9 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-
 class VoucherDetailsViewModelFactory() {
     fun supply(voucher: DownloadableVoucher) = VoucherDetailsViewModel(voucher)
-
 }
-
 
 class VoucherDetailsViewModel(private val voucher: DownloadableVoucher) : ViewModel() {
 
@@ -19,6 +16,4 @@ class VoucherDetailsViewModel(private val voucher: DownloadableVoucher) : ViewMo
     val label = voucher.label
     val description = voucher.description
     val amount = PriceFormatter.format(Locale.getDefault(), currency, voucher.amount, true)
-
-
 }

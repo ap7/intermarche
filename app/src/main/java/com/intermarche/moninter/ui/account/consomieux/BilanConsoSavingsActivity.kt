@@ -29,7 +29,6 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
     lateinit var factory: BilanConsoSavingsViewModelFactory
     private val viewModel by viewModels<BilanConsoSavingsViewModel> { factory }
 
-
     private val bindings by bind<BilanSavingsActivityBinding>(R.id.bilan_saved_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,41 +37,66 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.livedataRedirection.observe(this, Observer {
-            it?.let { redirection ->
-                when (redirection) {
-                    SavingsRedirection.SHOPPING -> {
-                        goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT))
-                    }
-                    SavingsRedirection.FID -> {
-                        goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+        viewModel.livedataRedirection.observe(
+            this,
+            Observer {
+                it?.let { redirection ->
+                    when (redirection) {
+                        SavingsRedirection.SHOPPING -> {
+                            goTo(
+                                ShopActivity.createIntent(
+                                    this,
+                                    PROMOTION_SHOP_ID,
+                                    contextType = Type.ACCOUNT
+                                )
+                            )
+                        }
+                        SavingsRedirection.FID -> {
+                            goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+                        }
                     }
                 }
             }
-        })
+        )
         lifecycle.addObserver(viewModel)
-        viewModel.trackingScreen.observe(this, Observer {
-            tagManager.tagScreenView(this, it)
-        })
-        viewModel.trackingInteraction.observe(this, Observer {
-            tagManager.tagEvent(this, getString(it.first), it.second)
-        })
-        viewModel.shouldAlertUserAboutSavings.observe(this, Observer {
-            if (it) {
-                showAlertDialog {
-                    setTitle(getString(R.string.checkout_warning_title))
-                    setMessage(getString(R.string.conso_mieux_savings_alert_pdv))
-                    setCancelable(true)
-                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
-                        dialogInterface.dismiss()
+        viewModel.trackingScreen.observe(
+            this,
+            Observer {
+                tagManager.tagScreenView(this, it)
+            }
+        )
+        viewModel.trackingInteraction.observe(
+            this,
+            Observer {
+                tagManager.tagEvent(this, getString(it.first), it.second)
+            }
+        )
+        viewModel.shouldAlertUserAboutSavings.observe(
+            this,
+            Observer {
+                if (it) {
+                    showAlertDialog {
+                        setTitle(getString(R.string.checkout_warning_title))
+                        setMessage(getString(R.string.conso_mieux_savings_alert_pdv))
+                        setCancelable(true)
+                        setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
+                            dialogInterface.dismiss()
+                        }
                     }
                 }
             }
-        })
-        viewModel.dateSelected.observe(this, Observer {
-            tagManager.tagEvent(this, getString(R.string.interaction_details_conso_date), getString(it.wording).toSlugify())
-            viewModel.loadInfos()
-        })
+        )
+        viewModel.dateSelected.observe(
+            this,
+            Observer {
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_details_conso_date),
+                    getString(it.wording).toSlugify()
+                )
+                viewModel.loadInfos()
+            }
+        )
     }
 
     override fun sendScreenTag() {

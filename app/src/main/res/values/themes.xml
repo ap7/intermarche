@@ -38,7 +38,7 @@
         <item name="android:datePickerDialogTheme">@style/AppTheme.Dialog</item>
         <item name="android:spinnerStyle">@style/AppTheme.Spinner.Underlined</item>
         <item name="android:windowActivityTransitions">true</item>
-		<item name="bottomSheetDialogTheme">@style/RoundedBottomSheetDialog</item>
+        <item name="bottomSheetDialogTheme">@style/RoundedBottomSheetDialog</item>
     </style>
 
 
@@ -149,7 +149,7 @@
         <item name="colorAccent">@color/smart_conso_accent_color</item>
         <item name="colorButtonNormal">@color/smart_conso_accent_color</item>
         <item name="android:colorButtonNormal">@color/smart_conso_accent_color</item>
-		<item name="android:windowAnimationStyle">@style/AppTheme.Animation.Fade</item>
+        <item name="android:windowAnimationStyle">@style/AppTheme.Animation.Fade</item>
     </style>
 
     <!-- Home -->
@@ -230,10 +230,10 @@
         <item name="colorControlActivated">#81B606</item>
     </style>
 
-	<style name="bilanConsoSpinner" parent="Widget.AppCompat.Spinner">
-		<item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
-		<item name="android:paddingEnd">15dp</item>
-	</style>
+    <style name="bilanConsoSpinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
+        <item name="android:paddingEnd">15dp</item>
+    </style>
 
     <style name="progressWhite" parent="AppTheme">
         <item name="colorControlActivated">@color/white</item>

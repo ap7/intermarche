@@ -13,7 +13,8 @@ import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickLi
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 
-class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
+class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = null) :
+    LinearLayout(context, attrs) {
 
     private val progressbar by bindView<ProgressBar>(R.id.store_locator_bottom_progressbar)
     val storeHeaderBottom by bindView<StoreListHeaderLayout>(R.id.store_locator_bottom_status)
@@ -45,7 +46,6 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
         storeHeaderBottom.userIsLoggedIn = isLoggedIn
     }
 
-
     var isLoading: Boolean = false
         set(value) {
             field = value
@@ -60,7 +60,6 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
             }
         }
 
-
     fun bind(storeCount: Int) {
         storeHeaderBottom.bind(storeCount)
     }
@@ -69,34 +68,33 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
         visibility = View.VISIBLE
         if (!isShowing) {
             animate()
-                    .translationY(0f)
-                    .setDuration(duration)
-                    .setListener(object : AnimatorListenerAdapter() {
-                        override fun onAnimationStart(animation: Animator?) {
-                            isShowing = true
-                            visibility = View.VISIBLE
-                        }
-                    })
-                    .start()
+                .translationY(0f)
+                .setDuration(duration)
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationStart(animation: Animator?) {
+                        isShowing = true
+                        visibility = View.VISIBLE
+                    }
+                })
+                .start()
         }
     }
 
     fun hide(duration: Long) {
         if (isShowing) {
             animate()
-                    .translationY(height.toFloat())
-                    .setDuration(duration)
-                    .setListener(object : AnimatorListenerAdapter() {
-                        override fun onAnimationStart(animation: Animator?) {
-                            isShowing = false
-                        }
+                .translationY(height.toFloat())
+                .setDuration(duration)
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationStart(animation: Animator?) {
+                        isShowing = false
+                    }
 
-                        override fun onAnimationEnd(animation: Animator?) {
-                            visibility = GONE
-                        }
-                    })
-                    .start()
+                    override fun onAnimationEnd(animation: Animator?) {
+                        visibility = GONE
+                    }
+                })
+                .start()
         }
-
     }
 }

@@ -5,15 +5,21 @@
 
     <data>
 
-        <variable name="benefitView"
+        <variable
+            name="benefitView"
             type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit" />
 
-        <variable name="hasBenefit" type="Boolean" />
+        <variable
+            name="hasBenefit"
+            type="Boolean" />
 
-        <variable name="transitionName" type="String" />
+        <variable
+            name="transitionName"
+            type="String" />
     </data>
 
-    <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
+    <com.intermarche.moninter.ui.shared.views.benefit.BenefitView
+        style="@style/AppTheme.Benefit"
         benefitView="@{benefitView}"
         visible="@{hasBenefit}"
         android:layout_width="@dimen/value_96dp"

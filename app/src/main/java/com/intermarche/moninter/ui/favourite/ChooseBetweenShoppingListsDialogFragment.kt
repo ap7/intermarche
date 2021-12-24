@@ -19,20 +19,22 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
-class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListChooserPopupListener {
+class ChooseBetweenShoppingListsDialogFragment :
+    DialogFragment(),
+    ShoppingListChooserPopupListener {
 
     companion object {
         const val PRODUCT_KEY = "PRODUCT_KEY"
-        fun newInstance(product: Product, fragmentManager: FragmentManager) = ChooseBetweenShoppingListsDialogFragment().apply {
-            arguments = Bundle().apply {
-                putParcelable(PRODUCT_KEY, product)
-            }
-        }.show(fragmentManager, this::class.java.simpleName)
-
+        fun newInstance(product: Product, fragmentManager: FragmentManager) =
+            ChooseBetweenShoppingListsDialogFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelable(PRODUCT_KEY, product)
+                }
+            }.show(fragmentManager, this::class.java.simpleName)
     }
 
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var tagManager: TagManager
 
     @Inject
     lateinit var factory: ChooseBetweenShoppingListsDialogViewModelFactory
@@ -43,7 +45,8 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-        if (context is ChooseBetweenShoppingListsDialogFragmentCallback) chooseBetweenShoppingListsDialogFragmentCallback = context
+        if (context is ChooseBetweenShoppingListsDialogFragmentCallback) chooseBetweenShoppingListsDialogFragmentCallback =
+            context
     }
 
     override fun onDetach() {
@@ -75,8 +78,17 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
         viewModel.listener = null
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.shopping_list_dialog_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.shopping_list_dialog_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
 
@@ -96,7 +108,11 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     override fun displayListCreationPopup() {
         if (isAdded) {
-            ShoppingListEditTextDialogFragment.newInstance(fragmentManager = parentFragmentManager, popupContext = CREATE_LIST, product = product)
+            ShoppingListEditTextDialogFragment.newInstance(
+                fragmentManager = parentFragmentManager,
+                popupContext = CREATE_LIST,
+                product = product
+            )
         }
     }
 
@@ -105,7 +121,8 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
         super.onDestroyView()
     }
 
-    var chooseBetweenShoppingListsDialogFragmentCallback: ChooseBetweenShoppingListsDialogFragmentCallback? = null
+    var chooseBetweenShoppingListsDialogFragmentCallback: ChooseBetweenShoppingListsDialogFragmentCallback? =
+        null
 
     interface ChooseBetweenShoppingListsDialogFragmentCallback {
         fun onAddToListSuccess(shoppingListItem: ListItemViewModel)

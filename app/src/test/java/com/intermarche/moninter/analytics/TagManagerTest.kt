@@ -29,52 +29,65 @@ class TagManagerTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val userProfile = mock<UserProfile>()
         val partAccount = Account(
-                isPro = false,
-                email = "part@part.fr",
-                password = "password",
-                gender = Gender(1, "Unknown"),
-                address = null,
-                birthDate = LocalDate.of(2000, 1, 1),
-                cellPhone = null,
-                corporation = null,
-                firstName = "FirstName",
-                lastName = "LastName",
-                isLoyaltyPending = false,
-                loyaltyCard = null,
-                optins = null,
-                phone = "0100000000",
-                storeId = "StoreId",
-                optOuts = OptOuts()
+            isPro = false,
+            email = "part@part.fr",
+            password = "password",
+            gender = Gender(1, "Unknown"),
+            address = null,
+            birthDate = LocalDate.of(2000, 1, 1),
+            cellPhone = null,
+            corporation = null,
+            firstName = "FirstName",
+            lastName = "LastName",
+            isLoyaltyPending = false,
+            loyaltyCard = null,
+            optins = null,
+            phone = "0100000000",
+            storeId = "StoreId",
+            optOuts = OptOuts()
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
         given(onlinePreferences.observeAccountId()).willReturn(Observable.just(some("test_account_id")))
-        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(), onlinePreferences = onlinePreferences, userProfile = userProfile, retailMediaUseCase = mock())
+        tagManager = com.intermarche.moninter.analytics.TagManager(
+            tagLooper,
+            mock(),
+            mock(),
+            mock(),
+            mock(),
+            isDynatraceEnabled = false,
+            fireBaseTagManager = mock(),
+            tagContext = mock(),
+            contentSquareTagManager = mock(),
+            onlinePreferences = onlinePreferences,
+            userProfile = userProfile,
+            retailMediaUseCase = mock()
+        )
     }
 
     @Test
     fun shouldSendTwoAdjustEvents() {
-        //When
+        // When
         tagManager.sendAdjustAddToCartEvent(5, 7, false)
 
-        //Then
+        // Then
         Mockito.verify(tagLooper, twice()).sendTag(any())
     }
 
     @Test
     fun shouldNotSendAdjustEvents() {
-        //When
+        // When
         tagManager.sendAdjustAddToCartEvent(2, 2, false)
 
-        //Then
+        // Then
         Mockito.verify(tagLooper, never()).sendTag(any())
     }
 
     @Test
     fun shouldSendOneAdjustEvent() {
-        //When
+        // When
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = false)
 
-        //Then
+        // Then
         Mockito.verify(tagLooper, once()).sendTag(any())
     }
 }

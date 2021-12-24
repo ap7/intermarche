@@ -11,10 +11,14 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.uitests.utils.*
+import com.intermarche.moninter.uitests.utils.BaseTest
+import com.intermarche.moninter.uitests.utils.StringContainsIgnoreCase
+import com.intermarche.moninter.uitests.utils.assertAny
+import com.intermarche.moninter.uitests.utils.waitForRecyclerViewNotEmpty
+import com.intermarche.moninter.uitests.utils.waitUntilActivityVisible
+import com.intermarche.moninter.uitests.utils.writeToSearchView
 import com.schibsted.spain.barista.assertion.BaristaAssertions.assertAny
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
-import com.schibsted.spain.barista.interaction.BaristaScrollInteractions
 import com.schibsted.spain.barista.interaction.BaristaScrollInteractions.scrollTo
 import org.junit.Test
 
@@ -92,7 +96,7 @@ class `04_FindProduct` : BaseTest() {
         waitUntilActivityVisible<ProductFamiliesActivity>()
         takeScreenshot("ProductFamiliesActivity")
 
-        //TODO AmbiguousViewMatcherException
+        // TODO AmbiguousViewMatcherException
 //        waitForViewHidden(R.id.product_list_progressbar)
         takeScreenshot("ProductsDisplayed")
     }
@@ -108,10 +112,19 @@ class `04_FindProduct` : BaseTest() {
         waitForRecyclerViewNotEmpty(R.id.search_recyclerview)
         takeScreenshot("searchResultsDisplayed")
 
-        onView(withId(R.id.search_terms)).check(matches(withText(StringContainsIgnoreCase(searchQuery))))
+        onView(withId(R.id.search_terms)).check(
+            matches(
+                withText(
+                    StringContainsIgnoreCase(
+                        searchQuery
+                    )
+                )
+            )
+        )
 
-
-        assertAny(R.id.search_result_cell_description, 0,
-                withText(StringContainsIgnoreCase(searchQuery)))
+        assertAny(
+            R.id.search_result_cell_description, 0,
+            withText(StringContainsIgnoreCase(searchQuery))
+        )
     }
 }

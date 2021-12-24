@@ -23,7 +23,12 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, override val layout: Int = R.layout.home_galleries, override val variable: Int = BR.model, override val keyCustomisation: KeyHomeItems = GALLERIES) : DefaultLifecycleObserver, HomeItemViewModel {
+class HomeGalleryViewModel(
+    private val interactor: GetHomeGalleriesInteractor,
+    override val layout: Int = R.layout.home_galleries,
+    override val variable: Int = BR.model,
+    override val keyCustomisation: KeyHomeItems = GALLERIES
+) : DefaultLifecycleObserver, HomeItemViewModel {
     var listener: Listener? = null
 
     val onHomeGalleryLoaded: MutableLiveData<HomeGalleries> = MutableLiveData()
@@ -44,22 +49,19 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, o
 
     fun loadGalleries(isForCheck: Boolean = false, forceLoad: Boolean = false) {
         disposables += interactor.execute(force = forceLoad)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               if (!isForCheck) {
-                                   onSuccess(it)
-                               }
-                               onHomeGalleryLoaded.value = it
-
-                           }, {
-                               if (!isForCheck) {
-                                   onError(it)
-                               }
-                               onHomeGalleryFailed.value = it
-
-                           })
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                if (!isForCheck) {
+                    onSuccess(it)
+                }
+                onHomeGalleryLoaded.value = it
+            }, {
+                if (!isForCheck) {
+                    onError(it)
+                }
+                onHomeGalleryFailed.value = it
+            })
     }
 
     fun onError(t: Throwable) {
@@ -69,12 +71,18 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, o
 
     fun onSuccess(galleries: HomeGalleries) {
         homeGalleryList.clear()
-        //Set list Home
+        // Set list Home
         galleries.homeGallery?.let {
             displayHomeGallery.set(true)
-            homeGalleryList.addAll(it.shops.map {
-                HomeGalleryItemViewModel(gallery = it, layout = R.layout.home_galleries_item, onItemClick = ::onShopSelected)
-            })
+            homeGalleryList.addAll(
+                it.shops.map {
+                    HomeGalleryItemViewModel(
+                        gallery = it,
+                        layout = R.layout.home_galleries_item,
+                        onItemClick = ::onShopSelected
+                    )
+                }
+            )
         } ?: let {
             displayHomeGallery.set(false)
         }
@@ -83,7 +91,6 @@ class HomeGalleryViewModel(private val interactor: GetHomeGalleriesInteractor, o
     fun onShopSelected(homeShop: HomeShop) {
         listener?.onShopSelected(homeShop)
     }
-
 
     /* *****************************************************
      * HomeGallery

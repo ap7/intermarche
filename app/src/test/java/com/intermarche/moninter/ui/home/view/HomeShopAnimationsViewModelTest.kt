@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.content.SharedPreferences
-import android.widget.LinearLayout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -16,66 +15,65 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.withPredicates
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.Mock
-
+import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class HomeShopAnimationsViewModelTest {
-    @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
 
     val listener: HomeShopAnimationsListener = mock()
-    private fun model(animations: List<ShopAnimation>) = HomeShopAnimationsViewModel(animations, listener)
-
+    private fun model(animations: List<ShopAnimation>) =
+        HomeShopAnimationsViewModel(animations, listener)
 
     @Test
     fun should_bind_horizontal_layout_when_1_animation() {
-        //Given
+        // Given
         FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animations = listOf(animation1)
         val layoutId = R.layout.home_shop_animations_item_horizontal
-        //When
+        // When
         val model = model(animations)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(1)
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == animation1
-                    && viewModel.layout == layoutId
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == animation1 &&
+                viewModel.layout == layoutId
         }
-
     }
 
     @Test
     fun should_bind_vertical_layout_when_2_animations() {
-        //Given
+        // Given
         FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
         val animations = listOf(animation1, animation2)
         val layoutId = R.layout.home_shop_animations_item_vertical
-        //When
+        // When
         val model = model(animations)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(2)
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == animation1
-                    && viewModel.layout == layoutId
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == animation1 &&
+                viewModel.layout == layoutId
         }
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == animation2
-                    && viewModel.layout == layoutId
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == animation2 &&
+                viewModel.layout == layoutId
         }
     }
 
     @Test
     fun should_bind_vertical_layout_when_more_than_2_animations() {
-        //Given
+        // Given
         FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
@@ -83,32 +81,31 @@ class HomeShopAnimationsViewModelTest {
         val animations = listOf(animation1, animation2, animation3)
         val layoutId = R.layout.home_shop_animations_item_vertical
         FeatureFlippingLocal.init(mockPrefs)
-        //When
+        // When
         val model = model(animations)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(3)
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == animation1
-                    && viewModel.layout == layoutId
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == animation1 &&
+                viewModel.layout == layoutId
         }
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == animation2
-                    && viewModel.layout == layoutId
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == animation2 &&
+                viewModel.layout == layoutId
         }
     }
 
     @Test
     fun should_have_empty_view_when_animation_is_empty() {
-        //When
+        // When
         val model = model(emptyList())
         FeatureFlippingLocal.init(mockPrefs)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(0)
-
     }
 
     /* *****************************************************
@@ -116,7 +113,7 @@ class HomeShopAnimationsViewModelTest {
      * *****************************************************/
     @Test
     fun should_have_web_cta_when_has_animation_URL() {
-        //Given
+        // Given
         val urlBackground = "http://monimage.com"
         val urlForeground = "http://monimage.com"
         val urlCTA = "http://www.google.com"
@@ -124,42 +121,50 @@ class HomeShopAnimationsViewModelTest {
         val actionType = URL
         FeatureFlippingLocal.init(mockPrefs)
 
-
         val shopAnimation = ShopAnimation(
-                title = "title",
-                text = text,
-                footerText = "footer",
-                order = 1,
-                images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
-                                ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = urlCTA)), id = 12)
+            title = "title",
+            text = text,
+            footerText = "footer",
+            order = 1,
+            images = listOf(
+                ShopAnimationImage(url = urlBackground, type = BACKGROUND),
+                ShopAnimationImage(url = urlForeground, type = FOREGROUND)
+            ),
+            actions = listOf(
+                ShopAnimationAction(
+                    type = actionType,
+                    text = "text du lien",
+                    value = urlCTA
+                )
+            ),
+            id = 12
+        )
         val animations = listOf(shopAnimation)
 
-        //When
+        // When
         val model = model(animations)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(1)
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == shopAnimation
-                    && viewModel.backgroundUrl == urlBackground
-                    && viewModel.foregroundUrl == urlForeground
-                    && viewModel.text == text
-                    && viewModel.currentAction != null
-                    && viewModel.currentAction?.value == urlCTA
-                    && viewModel.currentAction?.type == actionType
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == shopAnimation &&
+                viewModel.backgroundUrl == urlBackground &&
+                viewModel.foregroundUrl == urlForeground &&
+                viewModel.text == text &&
+                viewModel.currentAction != null &&
+                viewModel.currentAction?.value == urlCTA &&
+                viewModel.currentAction?.type == actionType
         }
 
-        val itemViewModel: HomeShopAnimationsItemViewModel = model.animations[0] as HomeShopAnimationsItemViewModel
+        val itemViewModel: HomeShopAnimationsItemViewModel =
+            model.animations[0] as HomeShopAnimationsItemViewModel
         itemViewModel.onLaunchAction()
-
     }
-
 
     @Test
     fun should_have_shop_cta_when_has_animation_SHOP() {
-        //Given
+        // Given
         val urlBackground = "http://monimage.com"
         val urlForeground = "http://monimage.com"
         val valueCTA = "1130"
@@ -167,40 +172,49 @@ class HomeShopAnimationsViewModelTest {
         val actionType = SHOP
         FeatureFlippingLocal.init(mockPrefs)
 
-
         val shopAnimation = ShopAnimation(
-                title = "title",
-                text = text,
-                footerText = "footer",
-                order = 1,
-                images = listOf(ShopAnimationImage(url = urlBackground, type = BACKGROUND),
-                                ShopAnimationImage(url = urlForeground, type = FOREGROUND)),
-                actions = listOf(ShopAnimationAction(type = actionType, text = "text du lien", value = valueCTA)), isJackpotGame = false, consentChecked = false, id = 1)
+            title = "title",
+            text = text,
+            footerText = "footer",
+            order = 1,
+            images = listOf(
+                ShopAnimationImage(url = urlBackground, type = BACKGROUND),
+                ShopAnimationImage(url = urlForeground, type = FOREGROUND)
+            ),
+            actions = listOf(
+                ShopAnimationAction(
+                    type = actionType,
+                    text = "text du lien",
+                    value = valueCTA
+                )
+            ),
+            isJackpotGame = false, consentChecked = false, id = 1
+        )
         val animations = listOf(shopAnimation)
 
-        //When
+        // When
         val model = model(animations)
 
-        //Then
+        // Then
         Truth.assertThat(model.animations).hasSize(1)
         Truth.assertThat(model.animations).withPredicates().contains { viewModel ->
-            viewModel is HomeShopAnimationsItemViewModel
-                    && viewModel.animation == shopAnimation
-                    && viewModel.backgroundUrl == urlBackground
-                    && viewModel.foregroundUrl == urlForeground
-                    && viewModel.text == text
-                    && viewModel.currentAction != null
-                    && viewModel.currentAction?.value == valueCTA
-                    && viewModel.currentAction?.type == actionType
+            viewModel is HomeShopAnimationsItemViewModel &&
+                viewModel.animation == shopAnimation &&
+                viewModel.backgroundUrl == urlBackground &&
+                viewModel.foregroundUrl == urlForeground &&
+                viewModel.text == text &&
+                viewModel.currentAction != null &&
+                viewModel.currentAction?.value == valueCTA &&
+                viewModel.currentAction?.type == actionType
         }
 
-        val itemViewModel: HomeShopAnimationsItemViewModel = model.animations[0] as HomeShopAnimationsItemViewModel
+        val itemViewModel: HomeShopAnimationsItemViewModel =
+            model.animations[0] as HomeShopAnimationsItemViewModel
         itemViewModel.onLaunchAction()
-
     }
 
-
-    private fun shopAnimation(title: String = "Title", text: String = "Text", position: Int = 1) = ShopAnimation(
+    private fun shopAnimation(title: String = "Title", text: String = "Text", position: Int = 1) =
+        ShopAnimation(
             title = title,
             text = text,
             footerText = "footer",
@@ -210,7 +224,5 @@ class HomeShopAnimationsViewModelTest {
             id = 1,
             consentChecked = false,
             isJackpotGame = false
-    )
-
-
+        )
 }

@@ -47,19 +47,19 @@ import com.intermarche.moninter.utils.milliSecondsToTime
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
-import kotlinx.android.synthetic.main.butterfly_layout.view.*
-import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlinx.android.synthetic.main.butterfly_layout.view.*
+import org.threeten.bp.ZonedDateTime
 
 class ProductListAdapter(
-        private val context: Context,
-        private var itemCallBacks: ItemCallBacks?,
-        private val isProductReplace: Boolean,
-        private val isUserConnected: Boolean,
-        private val tagManager: TagManager,
-        private val luckyCartClickListener: LuckyCartClickListener
+    private val context: Context,
+    private var itemCallBacks: ItemCallBacks?,
+    private val isProductReplace: Boolean,
+    private val isUserConnected: Boolean,
+    private val tagManager: TagManager,
+    private val luckyCartClickListener: LuckyCartClickListener
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     private enum class ViewType {
@@ -69,10 +69,10 @@ class ProductListAdapter(
     private var models: ArrayList<ItemListModels> = ArrayList()
     private val countDownTimers = ArrayList<CountDownTimer>()
 
-    //Banner position, unreachable by default.
+    // Banner position, unreachable by default.
     private var bannerPosition = 100000
 
-    //Banner display period, unreachable by default.
+    // Banner display period, unreachable by default.
     private var bannerRepeatAfterPosition = Int.MAX_VALUE
 
     private var luckyCartBanner: LuckyCartAd? = null
@@ -83,7 +83,6 @@ class ProductListAdapter(
     private var dyptiqueViewModel: DyptiqueViewModel? = null
     private var currentPostionButterFlyModel = -1
 
-
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
         bannerRepeatAfterPosition = repeatAfter
@@ -93,15 +92,20 @@ class ProductListAdapter(
 
     private fun setupLuckyCartBanners() {
         if (models.none { it is LuckyCartBannerModel }) {
-            val luckyCartPositions = getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
+            val luckyCartPositions =
+                getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
             addBannersToModules(luckyCartPositions, models) { LuckyCartBannerModel }
         }
     }
 
-    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T): ArrayList<T> {
+    inline fun <T> addBannersToModules(
+        positions: List<Int>,
+        originalItems: ArrayList<T>,
+        itemCreator: () -> T
+    ): ArrayList<T> {
         positions.forEachIndexed { indexInPositions, valueOfPostion ->
-            //When we add a banner it shifts the indexes of the products
-            //We need to take it in count when we add multiple banners
+            // When we add a banner it shifts the indexes of the products
+            // We need to take it in count when we add multiple banners
             originalItems.add(valueOfPostion + indexInPositions, itemCreator.invoke())
         }
         return originalItems
@@ -123,7 +127,8 @@ class ProductListAdapter(
         this.butterFlyModel = butterFlyModel
         if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
             if (models[CRITEO_BANNER_POSITION] is ButterFlyModel) {
-                if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] = butterFlyModel
+                if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] =
+                    butterFlyModel
                 notifyItemChanged(CRITEO_BANNER_POSITION)
             } else {
                 attachButterFly()
@@ -134,7 +139,6 @@ class ProductListAdapter(
     fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
         this.dyptiqueViewModel = dyptiqueViewModel
         updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
-
     }
 
     private fun attachButterFly() {
@@ -144,9 +148,7 @@ class ProductListAdapter(
             }
             notifyDataSetChanged()
         }
-
     }
-
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
@@ -160,26 +162,28 @@ class ProductListAdapter(
                 val model = getItem(position)
                 if (model is CellProductModel) {
                     val viewModel = ProductItemViewModel(
-                            cellModel = model,
-                            listener = addOnProductClickListener(itemClickListener = itemCallBacks, position = position, tagManager = tagManager),
-                            resources = AndroidResources(context),
-                            isUserConnected = isUserConnected,
-                            stoFormat = null,
-                            isProductReplace = isProductReplace)
+                        cellModel = model,
+                        listener = addOnProductClickListener(
+                            itemClickListener = itemCallBacks,
+                            position = position,
+                            tagManager = tagManager
+                        ),
+                        resources = AndroidResources(context),
+                        isUserConnected = isUserConnected,
+                        stoFormat = null,
+                        isProductReplace = isProductReplace
+                    )
                     holder.data = viewModel
                 } else {
                     (model as? AutobindedViewModel)?.let {
                         holder.data = it
                     }
-
                 }
             }
             else -> {
-
             }
         }
     }
-
 
     fun getItems() = models.toList()
 
@@ -192,11 +196,22 @@ class ProductListAdapter(
         return when (viewType) {
             ViewType.LUCKY_CART.ordinal -> {
                 luckyCartBanner?.let {
-                    LuckyCartViewHolder(inflater.inflate(R.layout.compose_view_container, parent, false), luckyCartClickListener)
+                    LuckyCartViewHolder(
+                        inflater.inflate(
+                            R.layout.compose_view_container,
+                            parent,
+                            false
+                        ),
+                        luckyCartClickListener
+                    )
                 } ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {
-                ButterFlyViewHolder(inflater.inflate(R.layout.butterfly_layout, parent, false), isUserConnected, itemCallBacks)
+                ButterFlyViewHolder(
+                    inflater.inflate(R.layout.butterfly_layout, parent, false),
+                    isUserConnected,
+                    itemCallBacks
+                )
             }
             ViewType.PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
@@ -206,12 +221,16 @@ class ProductListAdapter(
             }
 
             ViewType.ALCOHOL_BANNER.ordinal -> {
-                AlcoholBannerViewHolder(inflater.inflate(R.layout.alcohol_banner_layout, parent, false))
+                AlcoholBannerViewHolder(
+                    inflater.inflate(
+                        R.layout.alcohol_banner_layout,
+                        parent,
+                        false
+                    )
+                )
             }
             else -> ErrorViewHolder(inflater.inflate(R.layout.empty_item_layout, parent, false))
         }
-
-
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -227,10 +246,13 @@ class ProductListAdapter(
 
     private fun getItem(position: Int): ItemListModels {
         return models[position]
-
     }
 
-    fun updateData(models: List<CellProductModel>, attachButterFly: Boolean = true, containsAlcohol: Boolean = false) {
+    fun updateData(
+        models: List<CellProductModel>,
+        attachButterFly: Boolean = true,
+        containsAlcohol: Boolean = false
+    ) {
         this.models = models.toJavaArrayList()
 
         this.attachButterFly = attachButterFly
@@ -250,9 +272,11 @@ class ProductListAdapter(
             setupLuckyCartBanners()
         }
 
-
         if (containsAlcohol && FeatureFlippingConfig.isMlAlcoolEnabled()) {
-            addBannersToModules(getAlcoholBannerPositions(this.models.size), this.models) { AlcoholBannerModel }
+            addBannersToModules(
+                getAlcoholBannerPositions(this.models.size),
+                this.models
+            ) { AlcoholBannerModel }
         }
 
         notifyDataSetChanged()
@@ -285,10 +309,20 @@ class ProductListAdapter(
         fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
-        fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, position: Int, stoFormat: StoFormat?)
+        fun onShowDetails(
+            productItemViewModel: ProductItemViewModel,
+            view: ViewGroup,
+            position: Int,
+            stoFormat: StoFormat?
+        )
+
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
+        fun openRedirectButterFly(
+            stoFormatOptionValue: String,
+            stoFormatOptionType: StoFormatOptionType
+        )
+
         fun onRecommendationClick(product: Product)
     }
 
@@ -296,14 +330,17 @@ class ProductListAdapter(
         fun onAdClicked(luckyCartAd: LuckyCartAd)
     }
 
-
     /* ***************** */
     /*     ViewHolder    */
     /* ***************** */
 
     class AlcoholBannerViewHolder(val view: View) : ViewHolder(view)
 
-    inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
+    inner class ButterFlyViewHolder(
+        val view: View,
+        val isUserConnected: Boolean,
+        private val itemClickListener: ItemCallBacks?
+    ) : ViewHolder(view) {
         private val productItemBinding = ProductListItemBinding.bind(view.product_list_item)
         private var sendBrowseTag: Boolean = false
         private var currentStoButtonContentModel: StoButtonContentModel? = null
@@ -315,13 +352,22 @@ class ProductListAdapter(
                     }
                     sendBrowseTag = true
                 }
-                value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
+                value?.product?.toCellModel(
+                    value.itemShoppingCart,
+                    Locale.FRANCE,
+                    AndroidResources(view.context)
+                )?.let { cellModel ->
                     val productItemViewModel = ProductItemViewModel(
-                            cellModel = cellModel,
-                            resources = AndroidResources(context),
-                            listener = addOnProductClickListener(itemClickListener, position = this.adapterPosition, tagManager = tagManager),
-                            stoFormat = butterFlyModel?.stoButterfly,
-                            isUserConnected = isUserConnected)
+                        cellModel = cellModel,
+                        resources = AndroidResources(context),
+                        listener = addOnProductClickListener(
+                            itemClickListener,
+                            position = this.adapterPosition,
+                            tagManager = tagManager
+                        ),
+                        stoFormat = butterFlyModel?.stoButterfly,
+                        isUserConnected = isUserConnected
+                    )
                     productItemBinding.model = productItemViewModel
                     productItemBinding.root.show()
                 } ?: kotlin.run {
@@ -330,20 +376,30 @@ class ProductListAdapter(
                 field = value
             }
 
-
         fun bind(butterFlyModel: ButterFlyModel?) {
-            val buttonsViews: Map<Int, Button> = mapOf(0 to view.button_top_start, 1 to view.button_top_end, 2 to view.button_bottom_start, 3 to view.button_bottom_end)
+            val buttonsViews: Map<Int, Button> = mapOf(
+                0 to view.button_top_start,
+                1 to view.button_top_end,
+                2 to view.button_bottom_start,
+                3 to view.button_bottom_end
+            )
             butterFlyModel?.let { safeButterFlyModel ->
 
                 butterFlyModel.stoButterfly.position = 0
 
-                Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
-                Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
+                Glide.with(view.context)
+                    .load(butterFlyModel.stoButterfly.getBackgroundImageURL(false))
+                    .into(view.banner)
+                Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL)
+                    .into(view.logo_butterfly)
 
                 val foreground = GradientDrawable().apply {
                     shape = GradientDrawable.RECTANGLE
-                    setStroke(view.context?.convertDpToPixel(2)
-                            ?: 2, safeButterFlyModel.stoButterfly.borderColor)
+                    setStroke(
+                        view.context?.convertDpToPixel(2)
+                            ?: 2,
+                        safeButterFlyModel.stoButterfly.borderColor
+                    )
                 }
                 (view.frame_foreground as FrameLayout).foreground = foreground
 
@@ -351,21 +407,30 @@ class ProductListAdapter(
                     val stoFormatOptionType = butterFlyModel.stoButterfly.optionType
                     val stoFormatOptionValue = butterFlyModel.stoButterfly.optionValue
                     if (stoFormatOptionType != null && stoFormatOptionValue != null) {
-                        tagManager.sendOpenOptionTagCriteo(stoFormat = butterFlyModel.stoButterfly, stoFormatOptionType = stoFormatOptionType)
-                        itemClickListener?.openRedirectButterFly(stoFormatOptionValue, stoFormatOptionType)
+                        tagManager.sendOpenOptionTagCriteo(
+                            stoFormat = butterFlyModel.stoButterfly,
+                            stoFormatOptionType = stoFormatOptionType
+                        )
+                        itemClickListener?.openRedirectButterFly(
+                            stoFormatOptionValue,
+                            stoFormatOptionType
+                        )
                     }
                 }
-
 
                 val rootConstraintLayout = (view.root as ConstraintLayout)
                 val set = ConstraintSet()
                 set.clone(rootConstraintLayout)
                 if (safeButterFlyModel.buttonsButterfly.size == 1) {
-                    set.connect(view.logo_butterfly.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
+                    set.connect(
+                        view.logo_butterfly.id,
+                        ConstraintSet.END,
+                        ConstraintSet.PARENT_ID,
+                        ConstraintSet.END
+                    )
                     set.applyTo(rootConstraintLayout)
                     currentStoButtonContentModel = safeButterFlyModel.buttonsButterfly[0]
                     buttonsViews.values.forEach { it.go() }
-
                 } else {
                     set.clear(view.logo_butterfly.id, ConstraintSet.END)
                     set.applyTo(rootConstraintLayout)
@@ -378,7 +443,8 @@ class ProductListAdapter(
                         guidelineTop.setGuidelinePercent(0F)
                         guidelineBottom.setGuidelinePercent(0.5F)
                     }
-                    val filteredList = safeButterFlyModel.buttonsButterfly.filter { it.product != null }
+                    val filteredList =
+                        safeButterFlyModel.buttonsButterfly.filter { it.product != null }
                     buttonsViews.forEach { buttonView ->
                         val index = buttonView.key
                         val view = buttonView.value
@@ -395,22 +461,26 @@ class ProductListAdapter(
                             } else if (index == currentPostionButterFlyModel) {
                                 currentStoButtonContentModel = stoButtonContentModel
                             }
-                            view.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
+                            view.select(
+                                stoButterfly = safeButterFlyModel.stoButterfly,
+                                isSelected = index == currentPostionButterFlyModel
+                            )
                             view.setOnClickListener { _ ->
                                 currentPostionButterFlyModel = index
                                 currentStoButtonContentModel = stoButtonContentModel
                                 buttonsViews.forEach {
                                     if (it.value.visibility == View.VISIBLE) {
-                                        it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                                        it.value.select(
+                                            safeButterFlyModel.stoButterfly,
+                                            it.key == currentPostionButterFlyModel
+                                        )
                                     }
                                 }
                             }
                         }
                     }
-
                 }
             } ?: view.go()
-
         }
 
         private fun Button.select(stoButterfly: StoButterfly, isSelected: Boolean) {
@@ -421,25 +491,30 @@ class ProductListAdapter(
 
     inner class ErrorViewHolder(val view: View) : ViewHolder(view)
 
-
-    class LuckyCartViewHolder(val view: View, private val luckyCartClickListener: LuckyCartClickListener) : ViewHolder(view) {
+    class LuckyCartViewHolder(
+        val view: View,
+        private val luckyCartClickListener: LuckyCartClickListener
+    ) : ViewHolder(view) {
         fun bind(luckyCartAd: LuckyCartAd?) {
             (view as? ComposeView)?.setContent {
-                LuckyCartBannerCompose(luckyCartAd = luckyCartAd, inList = true, onLuckyCartAdCLick = {
-                    luckyCartClickListener.onAdClicked(it)
-                })
+                LuckyCartBannerCompose(
+                    luckyCartAd = luckyCartAd,
+                    inList = true,
+                    onLuckyCartAdCLick = {
+                        luckyCartClickListener.onAdClicked(it)
+                    }
+                )
             }
         }
     }
-
 
     /* ***************** */
     /*      DiffUtil      */
     /* ***************** */
 
     class DiffUtilCallback(
-            private val oldItems: List<CellProductModel>,
-            private val newItems: List<CellProductModel>,
+        private val oldItems: List<CellProductModel>,
+        private val newItems: List<CellProductModel>,
     ) : DiffUtil.Callback() {
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
@@ -461,11 +536,17 @@ class ProductListAdapter(
 
     companion object {
         const val CRITEO_BANNER_POSITION = 3
-        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, position: Int, tagManager: TagManager): FavouriteProductsViewModel.ProductRegularListener {
+        private fun addOnProductClickListener(
+            itemClickListener: ItemCallBacks?,
+            position: Int,
+            tagManager: TagManager
+        ): FavouriteProductsViewModel.ProductRegularListener {
             return object : FavouriteProductsViewModel.ProductRegularListener {
 
-
-                override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+                override fun onShoppingCartQuantityClick(
+                    model: CellProductModel,
+                    stoFormat: StoFormat?
+                ) {
                     itemClickListener?.onShoppingCartQuantityClick(model, stoFormat)
                 }
 
@@ -474,16 +555,26 @@ class ProductListAdapter(
                     tagManager.sendProductAddBasketCriteo(model.product, stoFormat, quantity = 1)
                 }
 
-                override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
-                    itemClickListener?.onShowDetails(productItemViewModel, productCellLayout, position, stoFormat)
-                    tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat)
-
+                override fun onShowDetails(
+                    productItemViewModel: ProductItemViewModel,
+                    productCellLayout: ViewGroup,
+                    stoFormat: StoFormat?
+                ) {
+                    itemClickListener?.onShowDetails(
+                        productItemViewModel,
+                        productCellLayout,
+                        position,
+                        stoFormat
+                    )
+                    tagManager.sendOpenProductCriteo(
+                        productItemViewModel.cellModel.product,
+                        stoFormat
+                    )
                 }
 
                 override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
                     itemClickListener?.onAddToShoppingListClick(product)
                     tagManager.sendAddToListCriteo(stoFormat, product)
-
                 }
 
                 override fun onRecommendationClick(product: Product) {
@@ -492,11 +583,19 @@ class ProductListAdapter(
             }
         }
 
-        fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
+        fun bindFlashSale(
+            hide: () -> Unit,
+            show: () -> Unit,
+            update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit,
+            onFinished: () -> Unit,
+            exprationDate: ZonedDateTime?,
+            flashSale: FlashSale
+        ): CountDownTimer? {
             val endFlashSale = flashSale.endCalendar?.toCalendar()
             val now = Calendar.getInstance()
             if (flashSale.isValid(exprationDate)) {
-                val endDateInMillis = if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis else endFlashSale?.timeInMillis
+                val endDateInMillis =
+                    if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis else endFlashSale?.timeInMillis
                 if (endDateInMillis == null) {
                     hide.invoke()
                     return null
@@ -508,11 +607,11 @@ class ProductListAdapter(
                         }
 
                         override fun onTick(millisUntilFinished: Long) {
-                            val remainingTime = millisUntilFinished.milliSecondsToTime(flashSale.type == PLUSIEURS_JOURS)
+                            val remainingTime =
+                                millisUntilFinished.milliSecondsToTime(flashSale.type == PLUSIEURS_JOURS)
                             update.invoke(remainingTime, flashSale.type == PLUSIEURS_JOURS)
                         }
                     }.start()
-
                 }
             } else {
                 hide.invoke()

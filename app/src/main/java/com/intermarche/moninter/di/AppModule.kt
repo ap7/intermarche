@@ -242,10 +242,10 @@ import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import javax.inject.Singleton
+import net.openid.appauth.AppAuthConfiguration
+import net.openid.appauth.AuthorizationService
 
 @Module
 class AppModule(private val application: Application) {
@@ -274,13 +274,23 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideFormCountries(context: Context): List<Country> {
         return context.resources.getStringArray(R.array.country_code)
-                .zip(context.resources.getStringArray(R.array.countries)) { code, label -> Country(code, label) }
+            .zip(context.resources.getStringArray(R.array.countries)) { code, label ->
+                Country(
+                    code,
+                    label
+                )
+            }
     }
 
     @Provides
     fun provideFormGenders(context: Context): List<Gender> {
         return context.resources.getIntArray(R.array.genders_code)
-                .zip(context.resources.getStringArray(R.array.genders_label)) { code, label -> Gender(code, label) }
+            .zip(context.resources.getStringArray(R.array.genders_label)) { code, label ->
+                Gender(
+                    code,
+                    label
+                )
+            }
     }
 
     @Provides
@@ -298,23 +308,37 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideFusedLocation(context: Context): FusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(context)
+    fun provideFusedLocation(context: Context): FusedLocationProviderClient =
+        LocationServices.getFusedLocationProviderClient(context)
 
     @Provides
     @Singleton
-    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider = AndroidLocationProvider(fusedLocationProviderClient)
+    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider =
+        AndroidLocationProvider(fusedLocationProviderClient)
 
     @Provides
     @Singleton
-    fun provideHighlightUtils(isHighlightShownUseCase: IsHighlightShownUseCase, context: Context): HighlightUtils = HighlightUtils(isHighlightShownUseCase, context)
+    fun provideHighlightUtils(
+        isHighlightShownUseCase: IsHighlightShownUseCase,
+        context: Context
+    ): HighlightUtils = HighlightUtils(isHighlightShownUseCase, context)
 
     @Provides
     @Singleton
-    fun provideLocationSource(context: Context, locationProvider: LocationProvider): LocationSource = AndroidLocationSource(context, locationProvider)
+    fun provideLocationSource(
+        context: Context,
+        locationProvider: LocationProvider
+    ): LocationSource = AndroidLocationSource(context, locationProvider)
 
     @Provides
     @Singleton
-    fun provideGooglePlaces(context: Context, locationProvider: LocationProvider): GooglePlaceSearch = GooglePlaceSearch(geocoder = Geocoder(context, Locale.getDefault()), client = (application as MonInterApplication).placesClient)
+    fun provideGooglePlaces(
+        context: Context,
+        locationProvider: LocationProvider
+    ): GooglePlaceSearch = GooglePlaceSearch(
+        geocoder = Geocoder(context, Locale.getDefault()),
+        client = (application as MonInterApplication).placesClient
+    )
 
     @Provides
     @Singleton
@@ -330,19 +354,41 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideOnlinePreferences(preferencesStorage: PreferencesStorage, gson: Gson): OnlinePreferences {
+    fun provideOnlinePreferences(
+        preferencesStorage: PreferencesStorage,
+        gson: Gson
+    ): OnlinePreferences {
         return IntermarcheOnlinePreferences(preferencesStorage, gson)
     }
 
     @Provides
     @Singleton
-    fun provideUserProfile(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences): UserProfile {
+    fun provideUserProfile(
+        localPreferences: LocalPreferences,
+        onlinePreferences: OnlinePreferences
+    ): UserProfile {
         return IntermarcheUserProfile(localPreferences, onlinePreferences)
     }
 
     @Provides
-    fun provideAccountService(accountApi: AccountApi, authStateRepository: AuthStateRepository, onlinePreferences: OnlinePreferences, userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
-        return NetworkAccountService(accountApi, authStateRepository, onlinePreferences, userLoyaltyStoreInteractor, genders, countries, gson)
+    fun provideAccountService(
+        accountApi: AccountApi,
+        authStateRepository: AuthStateRepository,
+        onlinePreferences: OnlinePreferences,
+        userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+        genders: List<Gender>,
+        countries: List<Country>,
+        gson: Gson
+    ): AccountService {
+        return NetworkAccountService(
+            accountApi,
+            authStateRepository,
+            onlinePreferences,
+            userLoyaltyStoreInteractor,
+            genders,
+            countries,
+            gson
+        )
     }
 
     @Provides
@@ -354,193 +400,291 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideDeliveryShippingViewModelFactory(
-            checkoutAddressesUseCase: CheckoutAddressesUseCase,
-            chooseDeliveryUseCase: ChooseDeliveryUseCase
+        checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        chooseDeliveryUseCase: ChooseDeliveryUseCase
     ): DeliveryShippingViewModelFactory {
         return DeliveryShippingViewModelFactory(checkoutAddressesUseCase, chooseDeliveryUseCase)
     }
 
     @Provides
     @Singleton
-    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, geolocationApi: GeolocationApi, countries: List<Country>, onlinePreferences: OnlinePreferences): UserAddressesRepository {
-        return NetworkUserAddressesRepository(accountApi, storeApi, geolocationApi, countries, onlinePreferences)
+    fun provideUserAddressesRepository(
+        accountApi: AccountApi,
+        storeApi: StoreApi,
+        geolocationApi: GeolocationApi,
+        countries: List<Country>,
+        onlinePreferences: OnlinePreferences
+    ): UserAddressesRepository {
+        return NetworkUserAddressesRepository(
+            accountApi,
+            storeApi,
+            geolocationApi,
+            countries,
+            onlinePreferences
+        )
     }
 
     @Provides
-    fun provideSearchViewModelFactory(networkInfoStream: NetworkInfoStream,
-                                      productSearchRepository: ProductSearchRepository,
-                                      shoppingCart: ShoppingCart,
-                                      storesManager: UserStoresManager,
-                                      locale: Locale,
-                                      resources: AndroidResources,
-                                      exceptionReporter: ExceptionReporter,
-                                      userSession: UserSession,
-                                      tagContext: TagContext,
-                                      homeGalleriesInteractor: GetHomeGalleriesInteractor,
-                                      remoteParamsUseCase: RemoteParamsUseCase,
-                                      luckyCartUseCase: LuckyCartUseCase,
-                                      retailMediaUseCase: RetailMediaUseCase): SearchViewModelFactory {
-        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
+    fun provideSearchViewModelFactory(
+        networkInfoStream: NetworkInfoStream,
+        productSearchRepository: ProductSearchRepository,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        locale: Locale,
+        resources: AndroidResources,
+        exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        homeGalleriesInteractor: GetHomeGalleriesInteractor,
+        remoteParamsUseCase: RemoteParamsUseCase,
+        luckyCartUseCase: LuckyCartUseCase,
+        retailMediaUseCase: RetailMediaUseCase
+    ): SearchViewModelFactory {
+        return SearchViewModelFactory(
+            networkInfoStream,
+            productSearchRepository,
+            shoppingCart,
+            storesManager,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession = userSession,
+            tagContext = tagContext,
+            getHomeGalleriesInteractor = homeGalleriesInteractor,
+            remoteParamsUseCase = remoteParamsUseCase,
+            luckyCartUseCase = luckyCartUseCase,
+            retailMediaUseCase = retailMediaUseCase
+        )
     }
 
     @Provides
     @Singleton
-    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart,
-                                     userProfile: UserProfile,
-                                     userSession: UserSession,
-                                     getDeliveriesUseCase: GetDeliveriesUseCase,
-                                     locale: Locale,
-                                     storesManager: UserStoresManager,
-                                     productCategoryRepository: ProductCategoryRepository,
-                                     androidResources: AndroidResources,
-                                     onlinePreferences: OnlinePreferences,
-                                     tagContext: TagContext,
-                                     recommendationUseCase: RecommendationUseCase,
-                                     localPreferences: LocalPreferences): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart = shoppingCart,
-                                     userProfile = userProfile,
-                                     userSession = userSession,
-                                     userStoresManager = storesManager,
-                                     locale = locale,
-                                     getDeliveriesUseCase = getDeliveriesUseCase,
-                                     productCategoryRepository = productCategoryRepository,
-                                     androidResources = androidResources,
-                                     onlinePreferences = onlinePreferences,
-                                     tagContext = tagContext,
-                                     recommendationUseCase = recommendationUseCase,
-                                     localPreferences = localPreferences)
+    fun provideShoppingCartViewModel(
+        shoppingCart: ShoppingCart,
+        userProfile: UserProfile,
+        userSession: UserSession,
+        getDeliveriesUseCase: GetDeliveriesUseCase,
+        locale: Locale,
+        storesManager: UserStoresManager,
+        productCategoryRepository: ProductCategoryRepository,
+        androidResources: AndroidResources,
+        onlinePreferences: OnlinePreferences,
+        tagContext: TagContext,
+        recommendationUseCase: RecommendationUseCase,
+        localPreferences: LocalPreferences
+    ): ShoppingCartViewModel {
+        return ShoppingCartViewModel(
+            shoppingCart = shoppingCart,
+            userProfile = userProfile,
+            userSession = userSession,
+            userStoresManager = storesManager,
+            locale = locale,
+            getDeliveriesUseCase = getDeliveriesUseCase,
+            productCategoryRepository = productCategoryRepository,
+            androidResources = androidResources,
+            onlinePreferences = onlinePreferences,
+            tagContext = tagContext,
+            recommendationUseCase = recommendationUseCase,
+            localPreferences = localPreferences
+        )
     }
 
     @Provides
-    fun provideOrderDetailViewModel(userProfile: UserProfile,
-                                    ordersPlacedRepository: OrdersPlacedRepository,
-                                    userStoresManager: UserStoresManager,
-                                    shoppingCart: ShoppingCart, userSession: UserSession,
-                                    tagContext: TagContext): OrderDetailViewModel {
-        return OrderDetailViewModel(userProfile = userProfile,
-                orderPlacedRepository = ordersPlacedRepository,
-                userStoresManager = userStoresManager,
-                shoppingCart = shoppingCart,
-                userSession = userSession,
-                tagContext = tagContext)
+    fun provideOrderDetailViewModel(
+        userProfile: UserProfile,
+        ordersPlacedRepository: OrdersPlacedRepository,
+        userStoresManager: UserStoresManager,
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext
+    ): OrderDetailViewModel {
+        return OrderDetailViewModel(
+            userProfile = userProfile,
+            orderPlacedRepository = ordersPlacedRepository,
+            userStoresManager = userStoresManager,
+            shoppingCart = shoppingCart,
+            userSession = userSession,
+            tagContext = tagContext
+        )
     }
 
     @Provides
     @Singleton
     fun provideAccountViewModel(
-            userSession: UserSession,
-            userProfile: UserProfile,
-            storesManager: UserStoresManager,
-            syncAccountInteractor: SyncAccountInteractor,
-            appAuthConfiguration: AppAuthConfiguration,
-            luckyCartUseCase: LuckyCartUseCase,
-            onlinePreferences: OnlinePreferences,
-            accountService: AccountService,
-            signOutUseCase: SignOutUseCase,
-            checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
-            tagManager: TagManager,
-            tagContext: TagContext): AccountViewModel {
+        userSession: UserSession,
+        userProfile: UserProfile,
+        storesManager: UserStoresManager,
+        syncAccountInteractor: SyncAccountInteractor,
+        appAuthConfiguration: AppAuthConfiguration,
+        luckyCartUseCase: LuckyCartUseCase,
+        onlinePreferences: OnlinePreferences,
+        accountService: AccountService,
+        signOutUseCase: SignOutUseCase,
+        checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
+        tagManager: TagManager,
+        tagContext: TagContext
+    ): AccountViewModel {
         return AccountViewModel(
-                userSession = userSession,
-                userProfile = userProfile,
-                storesManager = storesManager,
-                syncAccountInteractor = syncAccountInteractor,
-                appAuthConfiguration = appAuthConfiguration,
-                luckyCartUseCase = luckyCartUseCase,
-                onlinePreferences = onlinePreferences,
-                accountService = accountService,
-                signOutUseCase = signOutUseCase,
-                checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase,
-                tagManager = tagManager,
-                tagContext = tagContext)
+            userSession = userSession,
+            userProfile = userProfile,
+            storesManager = storesManager,
+            syncAccountInteractor = syncAccountInteractor,
+            appAuthConfiguration = appAuthConfiguration,
+            luckyCartUseCase = luckyCartUseCase,
+            onlinePreferences = onlinePreferences,
+            accountService = accountService,
+            signOutUseCase = signOutUseCase,
+            checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase,
+            tagManager = tagManager,
+            tagContext = tagContext
+        )
     }
 
     @Provides
     @Singleton
-    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager) = AccountConnectedViewModelFactory(userProfile, tagManager)
+    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager) =
+        AccountConnectedViewModelFactory(userProfile, tagManager)
 
     @Provides
     @Singleton
-    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository): AccountSavThemesViewModelFactory = AccountSavThemesViewModelFactory(savRepository)
+    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository): AccountSavThemesViewModelFactory =
+        AccountSavThemesViewModelFactory(savRepository)
 
     @Provides
-    fun provideSignInService(onlinePreferences: OnlinePreferences,
-                             gson: Gson,
-                             signInApi: SignInApi,
-                             accountService: AccountService): LegacySignInService {
+    fun provideSignInService(
+        onlinePreferences: OnlinePreferences,
+        gson: Gson,
+        signInApi: SignInApi,
+        accountService: AccountService
+    ): LegacySignInService {
 
-        return DirectAccessSignInService(signInApi = signInApi,
-                                         accountService = accountService,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson)
+        return DirectAccessSignInService(
+            signInApi = signInApi,
+            accountService = accountService,
+            onlinePreferences = onlinePreferences,
+            gson = gson
+        )
     }
 
     @Provides
     @Singleton
-    fun provideUniversesViewModelFactory(usecase: GetUniversesUseCase,
-                                         getDynamicUiUseCase: GetDynamicUiUseCase,
-                                         storesManager: UserStoresManager,
-                                         localPreferences: LocalPreferences): ProductUniversesViewModelFactory {
-        return ProductUniversesViewModelFactory(usecase, getDynamicUiUseCase, storesManager, localPreferences)
+    fun provideUniversesViewModelFactory(
+        usecase: GetUniversesUseCase,
+        getDynamicUiUseCase: GetDynamicUiUseCase,
+        storesManager: UserStoresManager,
+        localPreferences: LocalPreferences
+    ): ProductUniversesViewModelFactory {
+        return ProductUniversesViewModelFactory(
+            usecase,
+            getDynamicUiUseCase,
+            storesManager,
+            localPreferences
+        )
     }
 
     @Provides
-    fun provideHomeUniversesViewModelFactory(usecase: GetUniversesUseCase,
-                                             storesManager: UserStoresManager,
-                                             getDynamicUiUseCase: GetDynamicUiUseCase): HomeUniversesViewModel {
+    fun provideHomeUniversesViewModelFactory(
+        usecase: GetUniversesUseCase,
+        storesManager: UserStoresManager,
+        getDynamicUiUseCase: GetDynamicUiUseCase
+    ): HomeUniversesViewModel {
         return HomeUniversesViewModel(usecase, getDynamicUiUseCase)
     }
 
     @Provides
-    fun provideProductCategoryRefreshStrategy(repository: ProductCategoryRepository,
-                                              storesManager: UserStoresManager): ProductCategoryRefreshStrategy {
+    fun provideProductCategoryRefreshStrategy(
+        repository: ProductCategoryRepository,
+        storesManager: UserStoresManager
+    ): ProductCategoryRefreshStrategy {
         return ProductCategoryRefreshStrategy(repository, storesManager)
     }
 
     @Provides
     @Singleton
-    fun provideSmartConsoRefreshStrategy(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile) = SmartConsoRefreshStrategy(smartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository, userProfile)
+    fun provideSmartConsoRefreshStrategy(
+        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+        smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
+        userProfile: UserProfile
+    ) = SmartConsoRefreshStrategy(
+        smartConsoPreferencesRepository,
+        smartConsoPreferencesQuestionnaireRepository,
+        userProfile
+    )
 
     @Provides
-    fun provideProductShelvesViewModelFactory(productCategoryRepository: ProductCategoryRepository,
-                                              shoppingCart: ShoppingCart,
-                                              storesManager: UserStoresManager): ProductShelvesViewModelFactory {
-        return ProductShelvesViewModelFactory(productCategoryRepository, shoppingCart, storesManager)
+    fun provideProductShelvesViewModelFactory(
+        productCategoryRepository: ProductCategoryRepository,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager
+    ): ProductShelvesViewModelFactory {
+        return ProductShelvesViewModelFactory(
+            productCategoryRepository,
+            shoppingCart,
+            storesManager
+        )
     }
 
     @Provides
-    fun provideShoppingCartToolbarViewModelFactory(shoppingCart: ShoppingCart,
-                                                   storesManager: UserStoresManager): ShoppingCartToolbarViewModelFactory {
+    fun provideShoppingCartToolbarViewModelFactory(
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager
+    ): ShoppingCartToolbarViewModelFactory {
         return ShoppingCartToolbarViewModelFactory(shoppingCart, storesManager)
     }
 
     @Provides
-    fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
-                                        shoppingCart: ShoppingCart,
-                                        storesManager: UserStoresManager,
-                                        userSession: UserSession, tagContext: TagContext,
-                                        retailMediaUseCase: RetailMediaUseCase): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager, userSession = userSession, tagContext = tagContext, retailMediaUseCase = retailMediaUseCase)
+    fun provideProductFamiliesViewModel(
+        productCategoryRepository: ProductCategoryRepository,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        userSession: UserSession,
+        tagContext: TagContext,
+        retailMediaUseCase: RetailMediaUseCase
+    ): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(
+            productCategoryRepository,
+            shoppingCart,
+            storesManager,
+            userSession = userSession,
+            tagContext = tagContext,
+            retailMediaUseCase = retailMediaUseCase
+        )
     }
 
     @Provides
-    fun provideButterflyViewModelFactory(shoppingCart: ShoppingCart,
-                                         storesManager: UserStoresManager, productSearchRepository: ProductSearchRepository): StoFormatViewModelFactory {
+    fun provideButterflyViewModelFactory(
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository
+    ): StoFormatViewModelFactory {
         return StoFormatViewModelFactory(shoppingCart, storesManager, productSearchRepository)
     }
 
     @Provides
-    fun provideProductListViewModelFamilyFactory(productSearchRepository: ProductSearchRepository,
-                                                 shoppingCart: ShoppingCart,
-                                                 locale: Locale,
-                                                 storesManager: UserStoresManager,
-                                                 resources: AndroidResources,
-                                                 exceptionReporter: ExceptionReporter,
-                                                 userSession: UserSession,
-                                                 tagContext: TagContext,
-                                                 luckyCartUseCase: LuckyCartUseCase,
-                                                 remoteParamsUseCase: RemoteParamsUseCase): ProductListViewModelFamilyFactory {
-        return ProductListViewModelFamilyFactory(productSearchRepository = productSearchRepository, shoppingCart = shoppingCart, locale = locale, storesManager = storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, luckyCartUseCase = luckyCartUseCase, remoteParamsUseCase = remoteParamsUseCase)
+    fun provideProductListViewModelFamilyFactory(
+        productSearchRepository: ProductSearchRepository,
+        shoppingCart: ShoppingCart,
+        locale: Locale,
+        storesManager: UserStoresManager,
+        resources: AndroidResources,
+        exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        luckyCartUseCase: LuckyCartUseCase,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): ProductListViewModelFamilyFactory {
+        return ProductListViewModelFamilyFactory(
+            productSearchRepository = productSearchRepository,
+            shoppingCart = shoppingCart,
+            locale = locale,
+            storesManager = storesManager,
+            resources = resources,
+            exceptionReporter = exceptionReporter,
+            userSession = userSession,
+            tagContext = tagContext,
+            luckyCartUseCase = luckyCartUseCase,
+            remoteParamsUseCase = remoteParamsUseCase
+        )
     }
 
     @Singleton
@@ -551,107 +695,171 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideAuthorizationService(context: Context, authConfiguration: AppAuthConfiguration): AuthorizationService {
+    fun provideAuthorizationService(
+        context: Context,
+        authConfiguration: AppAuthConfiguration
+    ): AuthorizationService {
         return AuthorizationService(context, authConfiguration)
     }
 
     @Singleton
     @Provides
-    fun provideCriteoSdkManager(userStoresManager: UserStoresManager, tagContext: TagContext, stoRetrieverInterface: StoRetrieverInterface): CriteoSdkManager {
-        return CriteoSdkManager(userStoresManager = userStoresManager, applicationContext = application, tagContext = tagContext, stoRetrieverInterface = stoRetrieverInterface)
+    fun provideCriteoSdkManager(
+        userStoresManager: UserStoresManager,
+        tagContext: TagContext,
+        stoRetrieverInterface: StoRetrieverInterface
+    ): CriteoSdkManager {
+        return CriteoSdkManager(
+            userStoresManager = userStoresManager,
+            applicationContext = application,
+            tagContext = tagContext,
+            stoRetrieverInterface = stoRetrieverInterface
+        )
     }
 
     @Singleton
     @Provides
     fun provideItmConnectViewModelFactory(
-            manageAuthUseCase: ManageAuthUseCase,
-            authStateManager: AuthStateManager,
-            authorizationService: AuthorizationService,
-            exceptionReporter: ExceptionReporter
+        manageAuthUseCase: ManageAuthUseCase,
+        authStateManager: AuthStateManager,
+        authorizationService: AuthorizationService,
+        exceptionReporter: ExceptionReporter
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
-                manageAuthUseCase,
-                authStateManager,
-                authorizationService,
-                exceptionReporter)
+            manageAuthUseCase,
+            authStateManager,
+            authorizationService,
+            exceptionReporter
+        )
     }
 
     @Provides
     @Singleton
     fun provideSplashViewModel(
-            appVersionManager: AppVersionManager,
-            localStoreRepository: UserLocalStoreRepository,
-            userSession: UserSession,
-            userProfile: UserProfile,
-            remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
+        appVersionManager: AppVersionManager,
+        localStoreRepository: UserLocalStoreRepository,
+        userSession: UserSession,
+        userProfile: UserProfile,
+        remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
     ): SplashViewModel {
-        return SplashViewModel(userLocalStoreRepository = localStoreRepository,
-                               userSession = userSession,
-                               appVersionManager = appVersionManager,
-                               userProfile = userProfile,
-                               remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase)
+        return SplashViewModel(
+            userLocalStoreRepository = localStoreRepository,
+            userSession = userSession,
+            appVersionManager = appVersionManager,
+            userProfile = userProfile,
+            remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase
+        )
     }
 
     @Provides
-    fun provideAppVersionManager(repository: AppVersioningRepository,
-                                 applicationInfo: ApplicationInfo): AppVersionManager {
-        return AppVersionManager(repository = repository,
-                                 applicationInfo = applicationInfo)
+    fun provideAppVersionManager(
+        repository: AppVersioningRepository,
+        applicationInfo: ApplicationInfo
+    ): AppVersionManager {
+        return AppVersionManager(
+            repository = repository,
+            applicationInfo = applicationInfo
+        )
     }
 
     @Provides
-    fun provideTimeSlotsViewModel(storeRepository: StoreRepository, storesManager: UserStoresManager): TimeSlotsViewModel {
+    fun provideTimeSlotsViewModel(
+        storeRepository: StoreRepository,
+        storesManager: UserStoresManager
+    ): TimeSlotsViewModel {
         return TimeSlotsViewModel(storeRepository, storesManager)
     }
 
     @Provides
-    fun provideCheckoutAuthenticationViewModel(shoppingCart: ShoppingCart,
-                                               storesManager: UserStoresManager): CheckoutAuthenticationViewModel {
+    fun provideCheckoutAuthenticationViewModel(
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager
+    ): CheckoutAuthenticationViewModel {
         return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
     }
 
     @Provides
     @Singleton
-    fun provideDeliveryShippingAddressesViewModelFactory(userAddressesRepository: UserAddressesRepository, upsertShippingAddressInteractor: UpsertShippingAddressInteractor): SelectShippingAddressViewModelFactory {
-        return SelectShippingAddressViewModelFactory(userAddressesRepository, upsertShippingAddressInteractor)
+    fun provideDeliveryShippingAddressesViewModelFactory(
+        userAddressesRepository: UserAddressesRepository,
+        upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    ): SelectShippingAddressViewModelFactory {
+        return SelectShippingAddressViewModelFactory(
+            userAddressesRepository,
+            upsertShippingAddressInteractor
+        )
     }
 
     @Provides
     @Singleton
-    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor, userAddressesRepository: UserAddressesRepository): EditShippingAddressAssets {
-        return EditShippingAddressAssets(countries, upsertShippingAddressInteractor, userAddressesRepository)
+    fun provideEditShippingAddressViewModelFactory(
+        countries: List<Country>,
+        upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+        userAddressesRepository: UserAddressesRepository
+    ): EditShippingAddressAssets {
+        return EditShippingAddressAssets(
+            countries,
+            upsertShippingAddressInteractor,
+            userAddressesRepository
+        )
     }
 
     @Provides
     @Singleton
-    fun provideEditBillingAddressViewModelFactory(countries: List<Country>, updateInteractor: UpdateUserBillingAddressInteractor): EditBillingAddressViewModelAssets {
+    fun provideEditBillingAddressViewModelFactory(
+        countries: List<Country>,
+        updateInteractor: UpdateUserBillingAddressInteractor
+    ): EditBillingAddressViewModelAssets {
         return EditBillingAddressViewModelAssets(countries, updateInteractor)
     }
 
     @Provides
     @Singleton
-    fun provideStoreDetailViewModelSupplier(locationSource: LocationSource,
-                                            storesManager: UserStoresManager,
-                                            userProfile: UserProfile,
-                                            syncAccountInteractor: SyncAccountInteractor,
-                                            saveDriveStore: SaveUserDriveStoreInteractor,
-                                            saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
-                                            gasStationUseCase: GasStationUseCase,
-                                            storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                                            tagContext: TagContext,
-                                            shoppingCart: ShoppingCart,
-                                            usualProductsRepository: ProductSearchRepository): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, gasStationUseCase, storeNextTimeSlotInteractor, tagContext, shoppingCart, usualProductsRepository)
+    fun provideStoreDetailViewModelSupplier(
+        locationSource: LocationSource,
+        storesManager: UserStoresManager,
+        userProfile: UserProfile,
+        syncAccountInteractor: SyncAccountInteractor,
+        saveDriveStore: SaveUserDriveStoreInteractor,
+        saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+        gasStationUseCase: GasStationUseCase,
+        storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+        tagContext: TagContext,
+        shoppingCart: ShoppingCart,
+        usualProductsRepository: ProductSearchRepository
+    ): StoreDetailViewModelFactory {
+        return StoreDetailViewModelFactory(
+            locationSource,
+            storesManager,
+            userProfile,
+            syncAccountInteractor,
+            saveDriveStore,
+            saveLoyaltyStore,
+            gasStationUseCase,
+            storeNextTimeSlotInteractor,
+            tagContext,
+            shoppingCart,
+            usualProductsRepository
+        )
     }
 
     @Provides
-    fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,
-                                             ordersPlacedRepository: OrdersPlacedRepository,
-                                             userProfile: UserProfile,
-                                             userLocalStoreRepository: UserLocalStoreRepository,
-                                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) =
-            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, remoteOrderStatusConfigUseCase)
-
+    fun provideAccountOrdersViewModelFactory(
+        resources: AndroidResources,
+        context: Context,
+        ordersPlacedRepository: OrdersPlacedRepository,
+        userProfile: UserProfile,
+        userLocalStoreRepository: UserLocalStoreRepository,
+        remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    ) =
+        AccountOrdersViewModelFactory(
+            resources,
+            context,
+            userProfile,
+            ordersPlacedRepository,
+            userLocalStoreRepository,
+            remoteOrderStatusConfigUseCase
+        )
 
     @Provides
     @Singleton
@@ -661,37 +869,52 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideNotificationsViewModelFactory(getOptInsUseCase: GetOptInsUseCase, updateOptInsUseCase: UpdateOptInsUseCase, notificationManager: MobileNotificationsManager): NotificationsViewModelFactory {
-        return NotificationsViewModelFactory(getOptInsUseCase, updateOptInsUseCase, notificationManager)
+    fun provideNotificationsViewModelFactory(
+        getOptInsUseCase: GetOptInsUseCase,
+        updateOptInsUseCase: UpdateOptInsUseCase,
+        notificationManager: MobileNotificationsManager
+    ): NotificationsViewModelFactory {
+        return NotificationsViewModelFactory(
+            getOptInsUseCase,
+            updateOptInsUseCase,
+            notificationManager
+        )
     }
 
     @Provides
-    fun provideFavouriteProductsViewModelFactory(resources: AndroidResources,
-                                                 context: Context,
-                                                 userProfile: UserProfile,
-                                                 userSession: UserSession,
-                                                 shoppingCart: ShoppingCart,
-                                                 storesManager: UserStoresManager,
-                                                 productCategoryRepository: ProductCategoryRepository,
-                                                 usualProductsRepository: ProductSearchRepository,
-                                                 productLocalPreferences: ProductLocalPreferences,
-                                                 favouriteListsRepository: FavouriteListsRepository,
-                                                 tagContext: TagContext): FavouriteProductsViewModelFactory {
-        return FavouriteProductsViewModelFactory(resources = resources,
-                                                 context = context,
-                                                 userProfile = userProfile,
-                                                 userSession = userSession,
-                                                 storesManager = storesManager,
-                                                 shoppingCart = shoppingCart,
-                                                 productCategoryRepository = productCategoryRepository,
-                                                 usualProductsRepository = usualProductsRepository,
-                                                 productLocalPreferences = productLocalPreferences,
-                                                 favouriteListsRepository = favouriteListsRepository,
-                                                 tagContext = tagContext)
+    fun provideFavouriteProductsViewModelFactory(
+        resources: AndroidResources,
+        context: Context,
+        userProfile: UserProfile,
+        userSession: UserSession,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        productCategoryRepository: ProductCategoryRepository,
+        usualProductsRepository: ProductSearchRepository,
+        productLocalPreferences: ProductLocalPreferences,
+        favouriteListsRepository: FavouriteListsRepository,
+        tagContext: TagContext
+    ): FavouriteProductsViewModelFactory {
+        return FavouriteProductsViewModelFactory(
+            resources = resources,
+            context = context,
+            userProfile = userProfile,
+            userSession = userSession,
+            storesManager = storesManager,
+            shoppingCart = shoppingCart,
+            productCategoryRepository = productCategoryRepository,
+            usualProductsRepository = usualProductsRepository,
+            productLocalPreferences = productLocalPreferences,
+            favouriteListsRepository = favouriteListsRepository,
+            tagContext = tagContext
+        )
     }
 
     @Provides
-    fun provideFavouriteViewModelFactory(storesManager: UserStoresManager, userSession: UserSession): FavouriteViewModelFactory {
+    fun provideFavouriteViewModelFactory(
+        storesManager: UserStoresManager,
+        userSession: UserSession
+    ): FavouriteViewModelFactory {
         return FavouriteViewModelFactory(storesManager = storesManager, userSession = userSession)
     }
 
@@ -701,18 +924,36 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): ChooseBetweenShoppingListsDialogViewModelFactory {
+    fun provideChooseBetweenShoppingListsDialogViewModelFactory(
+        favouriteListsRepository: FavouriteListsRepository
+    ): ChooseBetweenShoppingListsDialogViewModelFactory {
         return ChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository)
     }
 
     @Provides
-    fun provideScoreFormViewModelFactory(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile, smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase): SmartConsoPreferencesQuestionnaireViewModelFactory {
-        return SmartConsoPreferencesQuestionnaireViewModelFactory(smartConsoPreferencesRepository, userProfile, questionnairePreferencesRepository, smartConsoPreferencesUseCase)
+    fun provideScoreFormViewModelFactory(
+        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+        userProfile: UserProfile,
+        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+    ): SmartConsoPreferencesQuestionnaireViewModelFactory {
+        return SmartConsoPreferencesQuestionnaireViewModelFactory(
+            smartConsoPreferencesRepository,
+            userProfile,
+            questionnairePreferencesRepository,
+            smartConsoPreferencesUseCase
+        )
     }
 
     @Provides
-    fun provideSmartConsoOnBoardingViewModelFactory(onlinePreferences: OnlinePreferences, smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository): SmartConsoOnBoardingViewModelFactory {
-        return SmartConsoOnBoardingViewModelFactory(onlinePreferences, smartConsoPreferencesQuestionnaireRepository)
+    fun provideSmartConsoOnBoardingViewModelFactory(
+        onlinePreferences: OnlinePreferences,
+        smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
+    ): SmartConsoOnBoardingViewModelFactory {
+        return SmartConsoOnBoardingViewModelFactory(
+            onlinePreferences,
+            smartConsoPreferencesQuestionnaireRepository
+        )
     }
 
     @Provides
@@ -721,82 +962,149 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFavouriteListCreationDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListCreationDialogViewModelFactory {
+    fun provideFavouriteListCreationDialogViewModelFactory(
+        favouriteListsRepository: FavouriteListsRepository
+    ): FavouriteListCreationDialogViewModelFactory {
         return FavouriteListCreationDialogViewModelFactory(favouriteListsRepository)
     }
 
     @Provides
-    fun provideFavouriteListRenamingDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListRenamingDialogViewModelFactory {
+    fun provideFavouriteListRenamingDialogViewModelFactory(
+        favouriteListsRepository: FavouriteListsRepository
+    ): FavouriteListRenamingDialogViewModelFactory {
         return FavouriteListRenamingDialogViewModelFactory(favouriteListsRepository)
     }
 
     @Provides
-    fun provideSubstitutionViewModelFactory(resources: AndroidResources,
-                                            shoppingCart: ShoppingCart,
-                                            productCategoryRepository: ProductCategoryRepository): SubstitutionViewModelFactory {
-        return SubstitutionViewModelFactory(resources = resources,
-                                            shoppingCart = shoppingCart,
-                                            productCategoryRepository = productCategoryRepository)
+    fun provideSubstitutionViewModelFactory(
+        resources: AndroidResources,
+        shoppingCart: ShoppingCart,
+        productCategoryRepository: ProductCategoryRepository
+    ): SubstitutionViewModelFactory {
+        return SubstitutionViewModelFactory(
+            resources = resources,
+            shoppingCart = shoppingCart,
+            productCategoryRepository = productCategoryRepository
+        )
     }
 
     @Provides
-    fun provideShopViewModel(getShopUseCase: GetShopUseCase,
-                             shoppingCart: ShoppingCart,
-                             storesManager: UserStoresManager,
-                             userSession: UserSession,
-                             luckyCartUseCase: LuckyCartUseCase,
-                             tagContext: TagContext): ShopViewModel {
-        return ShopViewModel(getShopUseCase, shoppingCart, userSession, storesManager, luckyCartUseCase, tagContext)
-    }
-
-    @Provides
-    @Singleton
-    fun provideProductListViewModelShopFactory(shopRepository: ShopRepository,
-                                               shoppingCart: ShoppingCart,
-                                               locale: Locale,
-                                               resources: AndroidResources,
-                                               exceptionReporter: ExceptionReporter,
-                                               userSession: UserSession,
-                                               tagContext: TagContext,
-                                               storesManager: UserStoresManager,
-                                               luckyCartUseCase: LuckyCartUseCase,
-                                               remoteParamsUseCase: RemoteParamsUseCase): ProductListViewModelShopFactory {
-        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, luckyCartUseCase = luckyCartUseCase, storesManager = storesManager, remoteParamsUseCase = remoteParamsUseCase)
-    }
-
-    @Provides
-    @Singleton
-    fun provideMemoSearchListViewModelFactory(productSearchRepository: ProductSearchRepository,
-                                              shoppingCart: ShoppingCart,
-                                              locale: Locale,
-                                              resources: AndroidResources,
-                                              exceptionReporter: ExceptionReporter,
-                                              userSession: UserSession,
-                                              tagContext: TagContext,
-                                              storesManager: UserStoresManager,
-                                              luckyCartUseCase: LuckyCartUseCase): MemoSearchListViewModelFactory {
-        return MemoSearchListViewModelFactory(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager,luckyCartUseCase = luckyCartUseCase)
+    fun provideShopViewModel(
+        getShopUseCase: GetShopUseCase,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        userSession: UserSession,
+        luckyCartUseCase: LuckyCartUseCase,
+        tagContext: TagContext
+    ): ShopViewModel {
+        return ShopViewModel(
+            getShopUseCase,
+            shoppingCart,
+            userSession,
+            storesManager,
+            luckyCartUseCase,
+            tagContext
+        )
     }
 
     @Provides
     @Singleton
-    fun provideMemoSearchViewModelFactory(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext): MemoSearchViewModelFactory {
+    fun provideProductListViewModelShopFactory(
+        shopRepository: ShopRepository,
+        shoppingCart: ShoppingCart,
+        locale: Locale,
+        resources: AndroidResources,
+        exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        storesManager: UserStoresManager,
+        luckyCartUseCase: LuckyCartUseCase,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): ProductListViewModelShopFactory {
+        return ProductListViewModelShopFactory(
+            shopRepository,
+            shoppingCart,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession = userSession,
+            tagContext = tagContext,
+            luckyCartUseCase = luckyCartUseCase,
+            storesManager = storesManager,
+            remoteParamsUseCase = remoteParamsUseCase
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideMemoSearchListViewModelFactory(
+        productSearchRepository: ProductSearchRepository,
+        shoppingCart: ShoppingCart,
+        locale: Locale,
+        resources: AndroidResources,
+        exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        storesManager: UserStoresManager,
+        luckyCartUseCase: LuckyCartUseCase
+    ): MemoSearchListViewModelFactory {
+        return MemoSearchListViewModelFactory(
+            productSearchRepository,
+            shoppingCart,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession,
+            tagContext,
+            storesManager,
+            luckyCartUseCase = luckyCartUseCase
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideMemoSearchViewModelFactory(
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext
+    ): MemoSearchViewModelFactory {
         return MemoSearchViewModelFactory(shoppingCart, userSession, tagContext)
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase, storesManager: UserStoresManager,paramsUseCase: RemoteParamsUseCase): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager,paramsUseCase = paramsUseCase)
+    fun provideLoyaltyViewModelFactory(
+        loyaltyRepository: LoyaltyRepository,
+        userProfile: UserProfile,
+        accountService: AccountService,
+        getUserVouchersInteractor: GetUserVouchersInteractor,
+        localPreferences: LocalPreferences,
+        userSession: UserSession,
+        stickersUseCase: StickersUseCase,
+        storesManager: UserStoresManager,
+        paramsUseCase: RemoteParamsUseCase
+    ): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(
+            loyaltyRepository,
+            userProfile,
+            accountService,
+            getUserVouchersInteractor,
+            localPreferences,
+            userSession,
+            stickersUseCase,
+            storesManager,
+            paramsUseCase = paramsUseCase
+        )
     }
 
     @Provides
     fun provideScanHistoryViewModelFactory(
-            useCase: ScanHistoryUseCase,
-            shoppingCart: ShoppingCart,
-            resources: AndroidResources,
-            userSession: UserSession,
-            tagContext: TagContext,
-            remoteParamsUseCase: RemoteParamsUseCase): ScanHistoryViewModelFactory {
+        useCase: ScanHistoryUseCase,
+        shoppingCart: ShoppingCart,
+        resources: AndroidResources,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): ScanHistoryViewModelFactory {
         return ScanHistoryViewModelFactory(
             useCase,
             shoppingCart,
@@ -809,12 +1117,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideQuickShoppingViewModelFactory(
-            useCase: QuickShoppingUseCase,
-            shoppingCart: ShoppingCart,
-            resources: AndroidResources,
-            userSession: UserSession,
-            tagContext: TagContext,
-            remoteParamsUseCase: RemoteParamsUseCase): QuickShoppingViewModelFactory {
+        useCase: QuickShoppingUseCase,
+        shoppingCart: ShoppingCart,
+        resources: AndroidResources,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): QuickShoppingViewModelFactory {
         return QuickShoppingViewModelFactory(
             useCase,
             shoppingCart,
@@ -827,12 +1136,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideProductAlternativesViewModelFactory(
-            useCase: AlternativesProductUseCase,
-            shoppingCart: ShoppingCart,
-            resources: AndroidResources,
-            userSession: UserSession,
-            tagContext: TagContext,
-            remoteParamsUseCase: RemoteParamsUseCase): AlternativesProductViewModelFactory {
+        useCase: AlternativesProductUseCase,
+        shoppingCart: ShoppingCart,
+        resources: AndroidResources,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): AlternativesProductViewModelFactory {
         return AlternativesProductViewModelFactory(
             useCase,
             shoppingCart,
@@ -845,12 +1155,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideProductsByScoreViewModelFactory(
-            useCase: ProductsByScoreUseCase,
-            shoppingCart: ShoppingCart,
-            resources: AndroidResources,
-            userSession: UserSession,
-            tagContext: TagContext,
-            remoteParamsUseCase: RemoteParamsUseCase): BilanConsoProductByScoreViewModelFactory {
+        useCase: ProductsByScoreUseCase,
+        shoppingCart: ShoppingCart,
+        resources: AndroidResources,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): BilanConsoProductByScoreViewModelFactory {
         return BilanConsoProductByScoreViewModelFactory(
             useCase,
             shoppingCart,
@@ -861,10 +1172,11 @@ class AppModule(private val application: Application) {
         )
     }
 
-
     @Provides
     @Singleton
-    fun provideRequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor: SubmitSmsOptinAndPhoneInteractor): RequestCellPhoneViewModelFactory {
+    fun provideRequestCellPhoneViewModelFactory(
+        submitSmsOptinAndPhoneInteractor: SubmitSmsOptinAndPhoneInteractor
+    ): RequestCellPhoneViewModelFactory {
         return RequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor)
     }
 
@@ -874,19 +1186,59 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideStorePasswordViewModelFactory(saveDriveStore: SaveUserDriveStoreInteractor, localPreferences: LocalPreferences, storeRepository: StoreRepository): PrivateStorePasswordViewModelFactory {
-        return PrivateStorePasswordViewModelFactory(saveDriveStore, localPreferences, storeRepository)
+    fun provideStorePasswordViewModelFactory(
+        saveDriveStore: SaveUserDriveStoreInteractor,
+        localPreferences: LocalPreferences,
+        storeRepository: StoreRepository
+    ): PrivateStorePasswordViewModelFactory {
+        return PrivateStorePasswordViewModelFactory(
+            saveDriveStore,
+            localPreferences,
+            storeRepository
+        )
     }
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository, dynamicPositionsRepository: DynamicPositionsRepository, remoteParamsUseCase: RemoteParamsUseCase): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, remoteParamsUseCase = remoteParamsUseCase)
+    fun provideProductDetailsViewModelFactory(
+        storesManager: UserStoresManager,
+        shoppingCart: ShoppingCart,
+        productDetailsInteractor: GetProductDetailsInteractor,
+        androidResources: AndroidResources,
+        userSession: UserSession,
+        scoreLevelsRepository: ScoreLevelsRepository,
+        dynamicPositionsRepository: DynamicPositionsRepository,
+        remoteParamsUseCase: RemoteParamsUseCase
+    ): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(
+            storesManager,
+            shoppingCart,
+            resources = androidResources,
+            productDetailsInteractor = productDetailsInteractor,
+            userSession = userSession,
+            scoreLevelsRepository = scoreLevelsRepository,
+            dynamicPositionsRepository = dynamicPositionsRepository,
+            remoteParamsUseCase = remoteParamsUseCase
+        )
     }
 
     @Provides
-    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources, quickViewUseCase: QuickViewUseCase): ProductQuickViewViewModelFactory {
-        return ProductQuickViewViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources, quickViewUseCase)
+    fun provideScanResultViewModelFactory(
+        storesManager: UserStoresManager,
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext,
+        resources: AndroidResources,
+        quickViewUseCase: QuickViewUseCase
+    ): ProductQuickViewViewModelFactory {
+        return ProductQuickViewViewModelFactory(
+            storesManager,
+            shoppingCart,
+            userSession,
+            tagContext,
+            resources,
+            quickViewUseCase
+        )
     }
 
     @Provides
@@ -915,22 +1267,54 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAdditivesExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository, getProductDetailsInteractor: GetProductDetailsInteractor): ProductAdditivesExplanationViewModelFactory {
-        return ProductAdditivesExplanationViewModelFactory(scoreLevelsRepository, getProductDetailsInteractor)
+    fun provideAdditivesExplanationViewModelFactory(
+        scoreLevelsRepository: ScoreLevelsRepository,
+        getProductDetailsInteractor: GetProductDetailsInteractor
+    ): ProductAdditivesExplanationViewModelFactory {
+        return ProductAdditivesExplanationViewModelFactory(
+            scoreLevelsRepository,
+            getProductDetailsInteractor
+        )
     }
 
     @Provides
     @Singleton
-    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
-                                                         userProfile: UserProfile,
-                                                         usualProductsRepository: ProductSearchRepository): ChooseBetweenStoresDialogViewModelFactory {
-        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor, userProfile, usualProductsRepository)
+    fun provideChooseBetweenStoresDialogViewModelFactory(
+        saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+        userProfile: UserProfile,
+        usualProductsRepository: ProductSearchRepository
+    ): ChooseBetweenStoresDialogViewModelFactory {
+        return ChooseBetweenStoresDialogViewModelFactory(
+            saveDriveStoreInteractor,
+            userProfile,
+            usualProductsRepository
+        )
     }
 
     @Provides
     @Singleton
-    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences, localProductCategoryRepository: LocalProductCategoryRepository, suggestionsConfigRepository: SuggestionsConfigRepository, androidResources: AndroidResources, shoppingCart: ShoppingCart, userSession: UserSession): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences, localProductCategoryRepository, suggestionsConfigRepository, androidResources, shoppingCart, userSession)
+    fun provideProductSearchAutocompleteViewModelFactory(
+        productSearchRepository: ProductSearchRepository,
+        storesManager: UserStoresManager,
+        lastSearchQueriesRepository: UserLastSearchQueriesRepository,
+        onlinePreferences: OnlinePreferences,
+        localProductCategoryRepository: LocalProductCategoryRepository,
+        suggestionsConfigRepository: SuggestionsConfigRepository,
+        androidResources: AndroidResources,
+        shoppingCart: ShoppingCart,
+        userSession: UserSession
+    ): ProductSearchAutocompleteViewModelFactory {
+        return ProductSearchAutocompleteViewModelFactory(
+            productSearchRepository,
+            storesManager,
+            lastSearchQueriesRepository,
+            onlinePreferences,
+            localProductCategoryRepository,
+            suggestionsConfigRepository,
+            androidResources,
+            shoppingCart,
+            userSession
+        )
     }
 
     @Provides
@@ -941,8 +1325,16 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideVouchersViewModelFactory(getUserVouchersInteractor: GetUserVouchersInteractor, voucherFilteringRules: VoucherFilteringRules, submitUserVouchersInteractor: SubmitUserVouchersInteractor): UserVouchersViewModelFactory {
-        return UserVouchersViewModelFactory(getUserVouchersInteractor, voucherFilteringRules, submitUserVouchersInteractor)
+    fun provideVouchersViewModelFactory(
+        getUserVouchersInteractor: GetUserVouchersInteractor,
+        voucherFilteringRules: VoucherFilteringRules,
+        submitUserVouchersInteractor: SubmitUserVouchersInteractor
+    ): UserVouchersViewModelFactory {
+        return UserVouchersViewModelFactory(
+            getUserVouchersInteractor,
+            voucherFilteringRules,
+            submitUserVouchersInteractor
+        )
     }
 
     @Provides
@@ -953,31 +1345,58 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase, prospectusProductsUseCase: ProspectusProductsUseCase): ProspectusViewModelFactory {
-        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase, prospectusProductsUseCase)
-    }
-
-    @Provides
-    @Singleton
-    fun provideAccountDiscountsViewModelFactory(getCouponsInteractor: GetUserCouponsInteractor, userStoresManager: UserStoresManager, saveUserStoreInteractor: SaveUserDriveStoreInteractor, discountCodesInteractor: GetUserDiscountCodesInteractor): AccountDiscountsViewModelFactory {
-        return AccountDiscountsViewModelFactory(
-                getCouponsInteractor = getCouponsInteractor,
-                userStoresManager = userStoresManager,
-                storeInteractor = saveUserStoreInteractor,
-                discountCodesInteractor = discountCodesInteractor
+    fun provideProspectusViewModelFactory(
+        prospectusProviderUseCase: ProspectusProviderUseCase,
+        userStoresManager: UserStoresManager,
+        getProductDetailsInteractor: GetProductDetailsInteractor,
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase,
+        prospectusProductsUseCase: ProspectusProductsUseCase
+    ): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(
+            prospectusProviderUseCase,
+            userStoresManager,
+            getProductDetailsInteractor,
+            shoppingCart,
+            userSession,
+            tagContext,
+            remoteParamsUseCase,
+            prospectusProductsUseCase
         )
     }
 
     @Provides
     @Singleton
-    fun provideGalleriesViewModelFactory(galleriesInteractor: GetGalleryInteractor,
-                                         shoppingCart: ShoppingCart,
-                                         storesManager: UserStoresManager,
-                                         locale: Locale = Locale.getDefault()): GalleriesViewModelFactory {
-        return GalleriesViewModelFactory(interactor = galleriesInteractor,
-                                         shoppingCart = shoppingCart,
-                                         storesManager = storesManager,
-                                         locale = locale)
+    fun provideAccountDiscountsViewModelFactory(
+        getCouponsInteractor: GetUserCouponsInteractor,
+        userStoresManager: UserStoresManager,
+        saveUserStoreInteractor: SaveUserDriveStoreInteractor,
+        discountCodesInteractor: GetUserDiscountCodesInteractor
+    ): AccountDiscountsViewModelFactory {
+        return AccountDiscountsViewModelFactory(
+            getCouponsInteractor = getCouponsInteractor,
+            userStoresManager = userStoresManager,
+            storeInteractor = saveUserStoreInteractor,
+            discountCodesInteractor = discountCodesInteractor
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideGalleriesViewModelFactory(
+        galleriesInteractor: GetGalleryInteractor,
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager,
+        locale: Locale = Locale.getDefault()
+    ): GalleriesViewModelFactory {
+        return GalleriesViewModelFactory(
+            interactor = galleriesInteractor,
+            shoppingCart = shoppingCart,
+            storesManager = storesManager,
+            locale = locale
+        )
     }
 
     @Provides
@@ -992,81 +1411,105 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideCheckoutConflictViewModelFactory(shoppingCart: ShoppingCart, resources: AndroidResources, locale: Locale, userSession: UserSession): CheckoutConflictViewModelFactory {
+    fun provideCheckoutConflictViewModelFactory(
+        shoppingCart: ShoppingCart,
+        resources: AndroidResources,
+        locale: Locale,
+        userSession: UserSession
+    ): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
-                shoppingCart = shoppingCart,
-                resources = resources,
-                locale = locale,
-                userSession = userSession
+            shoppingCart = shoppingCart,
+            resources = resources,
+            locale = locale,
+            userSession = userSession
         )
     }
 
     @Provides
-    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, remoteParamsUseCase: RemoteParamsUseCase, scanHistoryUseCase: ScanHistoryUseCase): BarCodeViewModeSearchFactory {
-        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext, remoteParamsUseCase = remoteParamsUseCase, scanHistoryUseCase = scanHistoryUseCase)
+    fun provideBarCodeViewModeSearchFactory(
+        barcodeEmitter: PublishSubject<Barcode>,
+        getProductDetailsInteractor: GetProductDetailsInteractor,
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext,
+        remoteParamsUseCase: RemoteParamsUseCase,
+        scanHistoryUseCase: ScanHistoryUseCase
+    ): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(
+            barcodeEmitter,
+            getProductDetailsInteractor,
+            shoppingCart,
+            userSession,
+            tagContext,
+            remoteParamsUseCase = remoteParamsUseCase,
+            scanHistoryUseCase = scanHistoryUseCase
+        )
     }
 
     @Provides
-    fun provideHomeViewModel(shoppingCart: ShoppingCart,
-                             userProfile: UserProfile,
-                             storesManager: UserStoresManager,
-                             prospectusProviderUseCase: ProspectusProviderUseCase,
-                             shopAnimations: ShopAnimationsRepository,
-                             ordersPlacedRepository: OrdersPlacedRepository,
-                             loyaltyRepository: LoyaltyRepository,
-                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                             getUserVouchersInteractor: GetUserVouchersInteractor,
-                             userSession: UserSession,
-                             syncAccountInteractor: SyncAccountInteractor,
-                             androidResources: AndroidResources,
-                             userLocalStoreRepo: UserLocalStoreRepository,
-                             TGTGRepository: TGTGRepository,
-                             luckyCartUseCase: LuckyCartUseCase,
-                             tagContext: TagContext,
-                             remoteHomeRowRepo: RemoteHomeRowRepo,
-                             remoteAssetsRepo: RemoteAssetsRepo,
-                             onlinePreferences: OnlinePreferences,
-                             remoteActionUseCase: RemoteActionUseCase,
-                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
-                             gasStationUseCase: GasStationUseCase,
-                             getDynamicUiUseCase: GetDynamicUiUseCase,
-                             remoteParamsUseCase: RemoteParamsUseCase,
-                             incidentsUseCase: IncidentsUseCase,
-                             productSearchRepository: ProductSearchRepository,
-                             tagManager: TagManager,
-                             getUniversesUseCase: GetUniversesUseCase): HomeViewModel {
-        return HomeViewModel(shoppingCart = shoppingCart,
-                             userProfile = userProfile,
-                             storesManager = storesManager,
-                             prospectusProviderUseCase = prospectusProviderUseCase,
-                             shopAnimationsRepository = shopAnimations,
-                             orderPlacedRepository = ordersPlacedRepository,
-                             loyaltyRepository = loyaltyRepository,
-                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                             userSession = userSession,
-                             getUserVoucherInteractor = getUserVouchersInteractor,
-                             syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo,
-                             tgtgRepository = TGTGRepository,
-                             luckyCartUseCase = luckyCartUseCase,
-                             tagContext = tagContext,
-                             remoteHomeRowRepo = remoteHomeRowRepo,
-                             remoteAssetsRepo = remoteAssetsRepo,
-                             onlinePreferences = onlinePreferences,
-                             remoteActionUseCase = remoteActionUseCase,
-                             remoteOrderStatusConfigUseCase = remoteOrderStatusConfigUseCase,
-                             gasStationUseCase = gasStationUseCase,
-                             getDynamicUiUseCase = getDynamicUiUseCase,
-                             remoteParamsUseCase = remoteParamsUseCase,
-                             incidentsUseCase = incidentsUseCase,
-                             productSearchRepository = productSearchRepository,
-                             tagManager = tagManager,
-                             getUniversesUseCase =getUniversesUseCase )
+    fun provideHomeViewModel(
+        shoppingCart: ShoppingCart,
+        userProfile: UserProfile,
+        storesManager: UserStoresManager,
+        prospectusProviderUseCase: ProspectusProviderUseCase,
+        shopAnimations: ShopAnimationsRepository,
+        ordersPlacedRepository: OrdersPlacedRepository,
+        loyaltyRepository: LoyaltyRepository,
+        storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+        getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+        getUserVouchersInteractor: GetUserVouchersInteractor,
+        userSession: UserSession,
+        syncAccountInteractor: SyncAccountInteractor,
+        androidResources: AndroidResources,
+        userLocalStoreRepo: UserLocalStoreRepository,
+        TGTGRepository: TGTGRepository,
+        luckyCartUseCase: LuckyCartUseCase,
+        tagContext: TagContext,
+        remoteHomeRowRepo: RemoteHomeRowRepo,
+        remoteAssetsRepo: RemoteAssetsRepo,
+        onlinePreferences: OnlinePreferences,
+        remoteActionUseCase: RemoteActionUseCase,
+        remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
+        gasStationUseCase: GasStationUseCase,
+        getDynamicUiUseCase: GetDynamicUiUseCase,
+        remoteParamsUseCase: RemoteParamsUseCase,
+        incidentsUseCase: IncidentsUseCase,
+        productSearchRepository: ProductSearchRepository,
+        tagManager: TagManager,
+        getUniversesUseCase: GetUniversesUseCase
+    ): HomeViewModel {
+        return HomeViewModel(
+            shoppingCart = shoppingCart,
+            userProfile = userProfile,
+            storesManager = storesManager,
+            prospectusProviderUseCase = prospectusProviderUseCase,
+            shopAnimationsRepository = shopAnimations,
+            orderPlacedRepository = ordersPlacedRepository,
+            loyaltyRepository = loyaltyRepository,
+            storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+            getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+            userSession = userSession,
+            getUserVoucherInteractor = getUserVouchersInteractor,
+            syncAccountInteractor = syncAccountInteractor,
+            androidResources = androidResources,
+            userLocalStoreRepository = userLocalStoreRepo,
+            tgtgRepository = TGTGRepository,
+            luckyCartUseCase = luckyCartUseCase,
+            tagContext = tagContext,
+            remoteHomeRowRepo = remoteHomeRowRepo,
+            remoteAssetsRepo = remoteAssetsRepo,
+            onlinePreferences = onlinePreferences,
+            remoteActionUseCase = remoteActionUseCase,
+            remoteOrderStatusConfigUseCase = remoteOrderStatusConfigUseCase,
+            gasStationUseCase = gasStationUseCase,
+            getDynamicUiUseCase = getDynamicUiUseCase,
+            remoteParamsUseCase = remoteParamsUseCase,
+            incidentsUseCase = incidentsUseCase,
+            productSearchRepository = productSearchRepository,
+            tagManager = tagManager,
+            getUniversesUseCase = getUniversesUseCase
+        )
     }
-
 
     @Provides
     fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
@@ -1075,34 +1518,40 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSignOutViewModelFactory(
-            signOutUseCase: SignOutUseCase,
-            appAuthConfiguration: AppAuthConfiguration,
-            luckyCartUseCase: LuckyCartUseCase,
-            tagManager: TagManager,
-            tagContext: TagContext): SignOutViewModelFactory {
+        signOutUseCase: SignOutUseCase,
+        appAuthConfiguration: AppAuthConfiguration,
+        luckyCartUseCase: LuckyCartUseCase,
+        tagManager: TagManager,
+        tagContext: TagContext
+    ): SignOutViewModelFactory {
         return SignOutViewModelFactory(
-                signOutUseCase = signOutUseCase,
-                authConfig = appAuthConfiguration,
-                luckyCartUseCase = luckyCartUseCase,
-                tagManager = tagManager,
-                tagContext = tagContext)
+            signOutUseCase = signOutUseCase,
+            authConfig = appAuthConfiguration,
+            luckyCartUseCase = luckyCartUseCase,
+            tagManager = tagManager,
+            tagContext = tagContext
+        )
     }
 
     @Provides
-    fun provideTwoShoppingCartViewModel(shoppingCart: ShoppingCart,
-                                        userSession: UserSession,
-                                        userStoresManager: UserStoresManager,
-                                        locale: Locale,
-                                        getDeliveriesUseCase: GetDeliveriesUseCase,
-                                        androidResources: AndroidResources,
-                                        tagContext: TagContext): TwoShoppingCartViewModel {
-        return TwoShoppingCartViewModel(shoppingCart,
-                                        userSession,
-                                        userStoresManager,
-                                        locale,
-                                        getDeliveriesUseCase,
-                                        androidResources,
-                                        tagContext)
+    fun provideTwoShoppingCartViewModel(
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        userStoresManager: UserStoresManager,
+        locale: Locale,
+        getDeliveriesUseCase: GetDeliveriesUseCase,
+        androidResources: AndroidResources,
+        tagContext: TagContext
+    ): TwoShoppingCartViewModel {
+        return TwoShoppingCartViewModel(
+            shoppingCart,
+            userSession,
+            userStoresManager,
+            locale,
+            getDeliveriesUseCase,
+            androidResources,
+            tagContext
+        )
     }
 
     @Provides
@@ -1113,49 +1562,76 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application, notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
-        return NotificationCenterViewModelFactory(notificationRepository, context.resources, notificationManager)
+    fun provideNotificationCenterViewModelFactory(
+        notificationRepository: NotificationRepository,
+        context: Application,
+        notificationManager: MobileNotificationsManager
+    ): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(
+            notificationRepository,
+            context.resources,
+            notificationManager
+        )
     }
 
     @Provides
     @Singleton
-    fun provideUriToIntentMapperFactory(userStoresManager: UserStoresManager,
-                                        shopRepository: ShopRepository,
-                                        prospectusProviderUseCase: ProspectusProviderUseCase,
-                                        userSession: UserSession,
-                                        getProductDetailsInteractor: GetProductDetailsInteractor,
-                                        syncer: ShoppingCartSyncer,
-                                        productCategoryRepository: ProductCategoryRepository,
-                                        favouriteListsRepository: FavouriteListsRepository,
-                                        userProfile: UserProfile,
-                                        notificationsManager: MobileNotificationsManager,
-                                        onlinePreferences: OnlinePreferences,
-                                        tagManager: TagManager): UriToIntentMapperFactory {
-        return UriToIntentMapperFactory(userStoresManager,
-                                        shopRepository,
-                                        prospectusProviderUseCase,
-                                        userSession,
-                                        getProductDetailsInteractor,
-                                        syncer,
-                                        productCategoryRepository,
-                                        favouriteListsRepository,
-                                        userProfile,
-                                        notificationsManager,
-                                        onlinePreferences,
-                                        tagManager)
+    fun provideUriToIntentMapperFactory(
+        userStoresManager: UserStoresManager,
+        shopRepository: ShopRepository,
+        prospectusProviderUseCase: ProspectusProviderUseCase,
+        userSession: UserSession,
+        getProductDetailsInteractor: GetProductDetailsInteractor,
+        syncer: ShoppingCartSyncer,
+        productCategoryRepository: ProductCategoryRepository,
+        favouriteListsRepository: FavouriteListsRepository,
+        userProfile: UserProfile,
+        notificationsManager: MobileNotificationsManager,
+        onlinePreferences: OnlinePreferences,
+        tagManager: TagManager
+    ): UriToIntentMapperFactory {
+        return UriToIntentMapperFactory(
+            userStoresManager,
+            shopRepository,
+            prospectusProviderUseCase,
+            userSession,
+            getProductDetailsInteractor,
+            syncer,
+            productCategoryRepository,
+            favouriteListsRepository,
+            userProfile,
+            notificationsManager,
+            onlinePreferences,
+            tagManager
+        )
     }
 
     @Provides
-    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory = AccountSavContactFormThemesViewModelFactory(savRepository)
+    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory =
+        AccountSavContactFormThemesViewModelFactory(savRepository)
 
     @Provides
-    fun provideAccountSavContactDetailsViewModelFactory(savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, userProfile: UserProfile, googlePlaceSearch: GooglePlaceSearch, locationSource: LocationSource): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource)
+    fun provideAccountSavContactDetailsViewModelFactory(
+        savRepository: SavRepository,
+        localStoreRepository: UserLocalStoreRepository,
+        userProfile: UserProfile,
+        googlePlaceSearch: GooglePlaceSearch,
+        locationSource: LocationSource
+    ): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(
+        savRepository,
+        localStoreRepository,
+        userProfile,
+        googlePlaceSearch,
+        locationSource
+    )
 
     @Provides
-    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)
+    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory =
+        InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
-    fun provideGaugeExplanationViewModelFactory(): GaugeExplanationViewModelFactory = GaugeExplanationViewModelFactory()
+    fun provideGaugeExplanationViewModelFactory(): GaugeExplanationViewModelFactory =
+        GaugeExplanationViewModelFactory()
 
     @Provides
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
@@ -1175,18 +1651,37 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences,
-                                               smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                                               androidResources: AndroidResources, syncAccountInteractor: SyncAccountInteractor): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources, syncAccountInteractor)
+    fun provideSmartConsoRecapViewModelFactory(
+        accountService: AccountService,
+        userProfile: UserProfile,
+        onlinePreferences: OnlinePreferences,
+        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+        androidResources: AndroidResources,
+        syncAccountInteractor: SyncAccountInteractor
+    ): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(
+        accountService,
+        userProfile,
+        onlinePreferences,
+        smartConsoPreferencesRepository,
+        questionnairePreferencesRepository,
+        androidResources,
+        syncAccountInteractor
+    )
 
     @Provides
-    fun providePreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): PreferencesNutritionInnitListingViewModelFactory {
+    fun providePreferencesNutritionInnitListingViewModelFactory(
+        scoreLevelsRepository: ScoreLevelsRepository
+    ): PreferencesNutritionInnitListingViewModelFactory {
         return PreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository)
     }
 
     @Provides
     @Singleton
-    fun provideTosViewModelFactory(termsOfServiceApi: TermsOfServiceApi, urlEnvConfig: UrlEnvConfig): TosViewModelFactory {
+    fun provideTosViewModelFactory(
+        termsOfServiceApi: TermsOfServiceApi,
+        urlEnvConfig: UrlEnvConfig
+    ): TosViewModelFactory {
         return TosViewModelFactory(termsOfServiceApi, urlEnvConfig)
     }
 
@@ -1198,85 +1693,140 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSavingsFactory(savingsUseCase: SavingsUseCase, userProfile: UserProfile, storesManager: UserStoresManager): BilanConsoSavingsViewModelFactory {
+    fun provideBilanConsoSavingsFactory(
+        savingsUseCase: SavingsUseCase,
+        userProfile: UserProfile,
+        storesManager: UserStoresManager
+    ): BilanConsoSavingsViewModelFactory {
         return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile, storesManager)
     }
 
     @Provides
     @Singleton
-    fun provideBilanConsoSpendableFactory(savingsUseCase: SavingsUseCase, storesManager: UserStoresManager, userProfile: UserProfile): BilanConsoSpendableViewModelFactory {
+    fun provideBilanConsoSpendableFactory(
+        savingsUseCase: SavingsUseCase,
+        storesManager: UserStoresManager,
+        userProfile: UserProfile
+    ): BilanConsoSpendableViewModelFactory {
         return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager, userProfile)
     }
 
     @Provides
     @Singleton
-    fun provideBilanConsoProductsFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager): BilanConsoReportsViewModelFactory {
+    fun provideBilanConsoProductsFactory(
+        reportsUseCase: ReportsUseCase,
+        storesManager: UserStoresManager
+    ): BilanConsoReportsViewModelFactory {
         return BilanConsoReportsViewModelFactory(reportsUseCase, storesManager)
     }
 
     @Provides
-    fun provideBilanConsoReportFragmentFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager): BilanConsoReportsFragmentViewModelFactory {
+    fun provideBilanConsoReportFragmentFactory(
+        reportsUseCase: ReportsUseCase,
+        storesManager: UserStoresManager
+    ): BilanConsoReportsFragmentViewModelFactory {
         return BilanConsoReportsFragmentViewModelFactory(reportsUseCase, storesManager)
     }
 
     @Provides
     @Singleton
     fun provideStickersViewModelFactory(
-            isHighlightShownUseCase: IsHighlightShownUseCase,
-            stickersUseCase: StickersUseCase
+        isHighlightShownUseCase: IsHighlightShownUseCase,
+        stickersUseCase: StickersUseCase
     ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase)
 
     @Provides
     @Singleton
     fun provideShareStickersViewModelFactory(
-            stickersUseCase: StickersUseCase
+        stickersUseCase: StickersUseCase
     ) = ShareStickersViewModelFactoryBuilder(stickersUseCase)
 
     @Provides
     @Singleton
-    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase,
-                                                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase): MarketPlaceOrdersListFragmentViewModelFactory {
-        return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase, remoteOrderStatusConfigUseCase)
+    fun provideMarketPlaceOrdersListFragmentViewModelFactory(
+        orderPlacedPageUseCase: OrderPlacedPageUseCase,
+        remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    ): MarketPlaceOrdersListFragmentViewModelFactory {
+        return MarketPlaceOrdersListFragmentViewModelFactory(
+            orderPlacedPageUseCase,
+            remoteOrderStatusConfigUseCase
+        )
     }
 
     @Provides
     @Singleton
-    fun provideGroceryMemoViewModelViewModelFactory(userProfile: UserProfile, userMemoCrudUseCase: UserMemoCrudUseCase) = GroceryMemoViewModelViewModelFactory(userProfile, userMemoCrudUseCase)
+    fun provideGroceryMemoViewModelViewModelFactory(
+        userProfile: UserProfile,
+        userMemoCrudUseCase: UserMemoCrudUseCase
+    ) = GroceryMemoViewModelViewModelFactory(userProfile, userMemoCrudUseCase)
 
     @Provides
     @Singleton
-    fun provideMemoInputViewModelFactory(autoCompleteUseCase: AutoCompleteUseCase, storesManager: UserStoresManager): MemoInputViewModelFactory {
+    fun provideMemoInputViewModelFactory(
+        autoCompleteUseCase: AutoCompleteUseCase,
+        storesManager: UserStoresManager
+    ): MemoInputViewModelFactory {
         return MemoInputViewModelFactory(autoCompleteUseCase, storesManager)
     }
 
     @Provides
     @Singleton
-    fun provideOCRViewModelFactory(userProfile: UserProfile, userMemoCrudUseCase: UserMemoCrudUseCase): OCRViewModelFactory {
+    fun provideOCRViewModelFactory(
+        userProfile: UserProfile,
+        userMemoCrudUseCase: UserMemoCrudUseCase
+    ): OCRViewModelFactory {
         return OCRViewModelFactory(userProfile, userMemoCrudUseCase)
     }
 
     @Provides
     @Singleton
-    fun providePDMGeneratorViewModelFactory(tagManager: TagManager) = PDMGeneratorViewModelFactory(tagManager)
+    fun providePDMGeneratorViewModelFactory(tagManager: TagManager) =
+        PDMGeneratorViewModelFactory(tagManager)
 
     @Provides
     @Singleton
-    fun provideRecommendationListViewModelFactory(recommendationUseCase: RecommendationUseCase, shoppingCart: ShoppingCart, androidResources: AndroidResources, userSession: UserSession, tagContext: TagContext) = RecommendationListViewModelFactoryBuilder(recommendationUseCase, shoppingCart, androidResources, userSession, tagContext)
+    fun provideRecommendationListViewModelFactory(
+        recommendationUseCase: RecommendationUseCase,
+        shoppingCart: ShoppingCart,
+        androidResources: AndroidResources,
+        userSession: UserSession,
+        tagContext: TagContext
+    ) = RecommendationListViewModelFactoryBuilder(
+        recommendationUseCase,
+        shoppingCart,
+        androidResources,
+        userSession,
+        tagContext
+    )
 
     @Provides
     @Singleton
     fun provideRecommendationMainViewModelFactoryBuilder(
-            shoppingCart: ShoppingCart,
-            userSession: UserSession,
-            tagContext: TagContext,
-            androidResources: AndroidResources) = RecommendationMainViewModelFactoryBuilder(shoppingCart, userSession, tagContext, androidResources)
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        tagContext: TagContext,
+        androidResources: AndroidResources
+    ) = RecommendationMainViewModelFactoryBuilder(
+        shoppingCart,
+        userSession,
+        tagContext,
+        androidResources
+    )
 
     @Provides
     @Singleton
-    fun providePasswordRestRequestViewModelFactoryBuilder(restPasswordUseCase: ResetPasswordUseCase, emailActivationService: EmailActivationService): PasswordResetRequestViewModelFactoryBuilder = PasswordResetRequestViewModelFactoryBuilder(restPasswordUseCase, emailActivationService)
+    fun providePasswordRestRequestViewModelFactoryBuilder(
+        restPasswordUseCase: ResetPasswordUseCase,
+        emailActivationService: EmailActivationService
+    ): PasswordResetRequestViewModelFactoryBuilder =
+        PasswordResetRequestViewModelFactoryBuilder(restPasswordUseCase, emailActivationService)
 
     @Provides
     @Singleton
-    fun provideMKPOrderDetailViewModelFactoryBuilder(shoppingCart: ShoppingCart, userSession: UserSession, orderPlacedPageUseCase: OrderPlacedPageUseCase): MKPOrderDetailViewModelFactoryBuilder = MKPOrderDetailViewModelFactoryBuilder(shoppingCart, userSession, orderPlacedPageUseCase)
-
+    fun provideMKPOrderDetailViewModelFactoryBuilder(
+        shoppingCart: ShoppingCart,
+        userSession: UserSession,
+        orderPlacedPageUseCase: OrderPlacedPageUseCase
+    ): MKPOrderDetailViewModelFactoryBuilder =
+        MKPOrderDetailViewModelFactoryBuilder(shoppingCart, userSession, orderPlacedPageUseCase)
 }

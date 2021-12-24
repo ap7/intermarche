@@ -3,7 +3,9 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.product.details.InnitNutritionExplanationViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.InnitNutritionExplanationViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -16,7 +18,8 @@
         android:paddingHorizontal="8dp"
         android:paddingVertical="@dimen/value_16dp">
 
-        <TextView android:layout_width="0dp"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
             android:fontFamily="@font/opensans_regular"
@@ -27,7 +30,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView android:id="@+id/icon"
+        <ImageView
+            android:id="@+id/icon"
             android:layout_width="@dimen/value_24dp"
             android:layout_height="@dimen/value_24dp"
             android:src="@drawable/ic_question"

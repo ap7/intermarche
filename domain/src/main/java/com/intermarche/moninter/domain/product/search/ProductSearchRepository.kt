@@ -10,12 +10,16 @@ import io.reactivex.Observable
 import io.reactivex.Single
 
 interface ProductSearchRepository : BaseProductListRepository {
-    fun inValidateSearchProductCache ()
-    fun usualProducts(accountId: String, store: Optional<Store>, noCache: Boolean = false): Single<List<Product>>
+    fun inValidateSearchProductCache()
+    fun usualProducts(
+        accountId: String,
+        store: Optional<Store>,
+        noCache: Boolean = false
+    ): Single<List<Product>>
+
     fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions>
     fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit>
     fun deleteUsualProducts(accountId: String, products: List<String>): Completable
     fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>>
     fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<ProductDetails>>
 }
-

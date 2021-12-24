@@ -18,23 +18,29 @@ class ShoppingCartBenefitsViewModelTest {
 
     @Test
     fun should_useGridLayoutManager_when_twoBenefits() {
-        //Given
-        val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
+        // Given
+        val benefitItemView =
+            BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
         val benefitsList = listOf(benefitItemView, benefitItemView)
-        //When
+        // When
         val viewModel = ShoppingCartBenefitsViewModel(benefitsList)
-        //Then
-        assertThat(viewModel.getAvailableLayoutManager(context = RuntimeEnvironment.application)).isInstanceOf(GridLayoutManager::class.java)
+        // Then
+        assertThat(viewModel.getAvailableLayoutManager(context = RuntimeEnvironment.application)).isInstanceOf(
+            GridLayoutManager::class.java
+        )
     }
 
     @Test
     fun should_useLinearLayoutManager_when_differentThanTwoBenefits() {
-        //Given
-        val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
+        // Given
+        val benefitItemView =
+            BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
         val benefitsList = listOf(benefitItemView, benefitItemView, benefitItemView)
-        //When
+        // When
         val viewModel = ShoppingCartBenefitsViewModel(benefitsList)
-        //Then
-        assertThat(viewModel.getAvailableLayoutManager(context = RuntimeEnvironment.application)).isInstanceOf(LinearLayoutManager::class.java)
+        // Then
+        assertThat(viewModel.getAvailableLayoutManager(context = RuntimeEnvironment.application)).isInstanceOf(
+            LinearLayoutManager::class.java
+        )
     }
 }

@@ -29,7 +29,11 @@ class ToolbarShoppingCartSummary : FrameLayout {
 
     constructor(context: Context) : super(context)
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs)
-    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
+    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    )
 
     private val priceView by bindView<TextView>(R.id.cart_summary_price)
     private val itemCountView: TextSwitcher by unsafeLazy {
@@ -48,20 +52,31 @@ class ToolbarShoppingCartSummary : FrameLayout {
     private val circularEffectLayer by bindView<View>(R.id.cart_summary_circular_effect_layer)
 
     private val addProductAnimations: Pair<Animation, Animation> by lazy {
-        AnimationUtils.loadAnimation(context, R.anim.slide_out_up) to AnimationUtils.loadAnimation(context, R.anim.slide_in_up)
+        AnimationUtils.loadAnimation(context, R.anim.slide_out_up) to AnimationUtils.loadAnimation(
+            context,
+            R.anim.slide_in_up
+        )
     }
 
     private val removeProductAnimations: Pair<Animation, Animation> by lazy {
-        AnimationUtils.loadAnimation(context, R.anim.slide_out_down) to AnimationUtils.loadAnimation(context, R.anim.slide_in_down)
+        AnimationUtils.loadAnimation(
+            context,
+            R.anim.slide_out_down
+        ) to AnimationUtils.loadAnimation(context, R.anim.slide_in_down)
     }
-
 
     /* *********************************************
      * Core methods
      * *********************************************/
     init {
         setOnClickListener {
-            context.activityContext?.let { activity -> activity.goTo(ShoppingCartActivity.createIntent(activity)) }
+            context.activityContext?.let { activity ->
+                activity.goTo(
+                    ShoppingCartActivity.createIntent(
+                        activity
+                    )
+                )
+            }
         }
     }
 
@@ -116,7 +131,13 @@ class ToolbarShoppingCartSummary : FrameLayout {
         val animationCenterX = (itemCountView.x + itemCountView.measuredWidth / 2).toInt()
         val animationCenterY = (itemCountView.y + itemCountView.measuredHeight / 2).toInt()
 
-        val circleAnimation = ViewAnimationUtils.createCircularReveal(circularEffectLayer, animationCenterX, animationCenterY, 0f, measuredHeight.toFloat())
+        val circleAnimation = ViewAnimationUtils.createCircularReveal(
+            circularEffectLayer,
+            animationCenterX,
+            animationCenterY,
+            0f,
+            measuredHeight.toFloat()
+        )
         circleAnimation.addListener(object : AnimatorListener {
             override fun onAnimationRepeat(animation: Animator?) {
             }
@@ -167,6 +188,4 @@ class ToolbarShoppingCartSummary : FrameLayout {
         object UnavailableCart : Model()
         data class FilledCart(val price: String, val productCount: Int) : Model()
     }
-
 }
-

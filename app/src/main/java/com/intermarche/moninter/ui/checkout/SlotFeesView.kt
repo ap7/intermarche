@@ -16,8 +16,10 @@ class SlotFeesView(view: View, fees: List<UiFee>) {
         if (fees.isNotEmpty()) {
             feesHeaderView.show()
             fees.forEach { fee ->
-                if (fee.hasLegend()) feesView.addView(R.layout.delivery_methods_fee_expandable).also { ExpandableFeeViewManager(it).bindFee(fee) }
-                else feesView.addView(R.layout.delivery_methods_fee).also { FeeViewManager(it).bindFee(fee) }
+                if (fee.hasLegend()) feesView.addView(R.layout.delivery_methods_fee_expandable)
+                    .also { ExpandableFeeViewManager(it).bindFee(fee) }
+                else feesView.addView(R.layout.delivery_methods_fee)
+                    .also { FeeViewManager(it).bindFee(fee) }
             }
         }
     }

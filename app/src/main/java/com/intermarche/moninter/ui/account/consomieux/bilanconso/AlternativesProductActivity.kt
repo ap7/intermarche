@@ -20,15 +20,21 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layout.alternatives_product_activity, Type.ACCOUNT),
-        QuantityPickerDialog.OnDialogInteractionListener {
+class AlternativesProductActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.alternatives_product_activity, Type.ACCOUNT),
+    QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
         private const val SOURCE_PRODUCT_KEY = "source_products"
         private const val ORIGIN_PRODUCT_KEY = "origin_product"
         private const val TITLE_PAGE = "title_page"
 
-        fun createIntent(source: Activity, sourceProducts: AlternativesProductSource, originProduct: Product, title: String) = source.intentFor<AlternativesProductActivity>().apply {
+        fun createIntent(
+            source: Activity,
+            sourceProducts: AlternativesProductSource,
+            originProduct: Product,
+            title: String
+        ) = source.intentFor<AlternativesProductActivity>().apply {
             putExtra(SOURCE_PRODUCT_KEY, sourceProducts)
             putExtra(ORIGIN_PRODUCT_KEY, originProduct)
             putExtra(TITLE_PAGE, title)
@@ -53,7 +59,10 @@ class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layou
     }
 
     private fun onStartRequest() {
-        viewModel.getAlternativesFromProduct(intent.getParcelableExtra(ORIGIN_PRODUCT_KEY), (intent.getSerializableExtra(SOURCE_PRODUCT_KEY) as? AlternativesProductSource))
+        viewModel.getAlternativesFromProduct(
+            intent.getParcelableExtra(ORIGIN_PRODUCT_KEY),
+            (intent.getSerializableExtra(SOURCE_PRODUCT_KEY) as? AlternativesProductSource)
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -63,10 +72,10 @@ class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layou
 
     //region Listener Cell
     override fun onQuantityItemPicked(
-            product: Product,
-            newQuantity: Int,
-            oldQuantity: Int,
-            offerId: String?
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         viewModel.updateCellModel(product.idProduit)
@@ -76,51 +85,54 @@ class AlternativesProductActivity : NavigableShoppingCartToolbarActivity(R.layou
         onStartRequest()
     }
 
-    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
-        when (action) {
-            CellProductActions.PRODUCT -> {
-                startActivity(
+    private val listenerCellActions: (
+        actions: CellProductActions,
+        cellProductModel: CellProductModel
+    ) -> Unit =
+        { action, cellProductModel ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    startActivity(
                         ProductDetailsActivity.createIntent(
-                                this,
-                                cellProductModel.product,
-                                null, null,
-                                null, null,
-                                "", null
+                            this,
+                            cellProductModel.product,
+                            null, null,
+                            null, null,
+                            "", null
                         )
-                )
-            }
-            CellProductActions.SHOPPING_LIST -> {
-                tagManager.sendAddToSHoppingListInteractionEvent(
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    tagManager.sendAddToSHoppingListInteractionEvent(
                         this@AlternativesProductActivity,
                         cellProductModel.product.idProduit
-                )
-                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                    )
+                    ChooseBetweenShoppingListsDialogFragment.newInstance(
                         product = cellProductModel.product,
                         fragmentManager = supportFragmentManager
-                )
-            }
-            CellProductActions.ADD_CART -> {
-                addToShoppingCart(
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    addToShoppingCart(
                         cellProductModel.product,
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
                             viewModel.updateCellModel(cellProductModel.product.idProduit)
-                        })
-            }
-            CellProductActions.ADD_CART_QUANTITY -> {
-                QuantityPickerDialog.show(
+                        }
+                    )
+                }
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    QuantityPickerDialog.show(
                         activity = this@AlternativesProductActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
                         offerId = null, stoFormat = null
-                )
-            }
-            else -> {
-
+                    )
+                }
+                else -> {
+                }
             }
         }
-    }
     //endregion
 }
-

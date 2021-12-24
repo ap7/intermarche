@@ -16,25 +16,33 @@ import com.intermarche.moninter.ui.widget.CartFooterView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
-class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
-                         private val emptyView: EmptyCartView,
-                         private val noEcommerceView: NoEcommerceCartView,
-                         private val footerView: CartFooterView,
-                         private val onStateChange: (State) -> Unit) : BaseShoppingCartView() {
+class ShoppingCartViewV2(
+    private val filledView: FilledCartViewV2,
+    private val emptyView: EmptyCartView,
+    private val noEcommerceView: NoEcommerceCartView,
+    private val footerView: CartFooterView,
+    private val onStateChange: (State) -> Unit
+) : BaseShoppingCartView() {
 
-    fun setData(eCommerceAvailable: Boolean, isAlcoholPresent: Boolean, shopppingCartViewData: List<SellerCartViewData>) {
+    fun setData(
+        eCommerceAvailable: Boolean,
+        isAlcoholPresent: Boolean,
+        shopppingCartViewData: List<SellerCartViewData>
+    ) {
         updateViews(eCommerceAvailable, isAlcoholPresent, shopppingCartViewData)
     }
 
-    private fun updateViews(eCommerceAvailable: Boolean,
-                            isAlcoholPresent: Boolean,
-                            sellerCartDataList: List<SellerCartViewData>) {
-
+    private fun updateViews(
+        eCommerceAvailable: Boolean,
+        isAlcoholPresent: Boolean,
+        sellerCartDataList: List<SellerCartViewData>
+    ) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (sellerCartDataList.firstOrNull {
-                    it.uiShoppingCart.items.isNotEmpty()
-                } == null) changeState(EMPTY)
+            it.uiShoppingCart.items.isNotEmpty()
+        } == null
+        ) changeState(EMPTY)
         else changeState(FILLED)
 
         when (state) {
@@ -103,13 +111,14 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
 
     override fun onRecommendationUnSet() {
         footerView.setNextText(R.string.next)
-
     }
 
-    data class SellerCartViewData(val sellerId: String,
-                                  val sellerName: String,
-                                  val uiShoppingCart: UiCartV2,
-                                  val universes: List<ProductCategory>,
-                                  val uiBenefit: UiCartBenefits?,
-                                  val animations: ShoppingCartAnimationsViewModel?)
+    data class SellerCartViewData(
+        val sellerId: String,
+        val sellerName: String,
+        val uiShoppingCart: UiCartV2,
+        val universes: List<ProductCategory>,
+        val uiBenefit: UiCartBenefits?,
+        val animations: ShoppingCartAnimationsViewModel?
+    )
 }

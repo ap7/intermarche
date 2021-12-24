@@ -10,7 +10,7 @@ abstract class MemoDatabase : RoomDatabase() {
 }
 
 fun MemoEntity.toDomaine(): MemoItem {
-    return MemoItem(timeStamp=timeStamp,value = value, done = done, accountId = accountId)
+    return MemoItem(timeStamp = timeStamp, value = value, done = done, accountId = accountId)
 }
 
 fun MemoItem.toEntity(): MemoEntity {

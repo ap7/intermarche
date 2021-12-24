@@ -11,8 +11,10 @@ import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 import timber.log.Timber
 
-class AndroidLocationSource(private val context: Context,
-                            private val locationProvider: LocationProvider) : LocationSource {
+class AndroidLocationSource(
+    private val context: Context,
+    private val locationProvider: LocationProvider
+) : LocationSource {
 
     override fun isLocationEnabled(): Boolean {
         val locationMode: Int
@@ -31,18 +33,18 @@ class AndroidLocationSource(private val context: Context,
 
     override fun observeRawLocation(): Maybe<Location> {
         return Maybe
-                .create<Boolean> { emitter ->
-                    try {
-                        emitter.onSuccess(context.isPermissionGranted(permission.ACCESS_FINE_LOCATION))
-                    } catch (e: Exception) {
-                        emitter.onError(e)
-                    }
+            .create<Boolean> { emitter ->
+                try {
+                    emitter.onSuccess(context.isPermissionGranted(permission.ACCESS_FINE_LOCATION))
+                } catch (e: Exception) {
+                    emitter.onError(e)
                 }
-                .flatMap { granted ->
-                    when {
-                        granted -> locationProvider.observeLastLocation()
-                        else -> Maybe.empty<Location>()
-                    }
+            }
+            .flatMap { granted ->
+                when {
+                    granted -> locationProvider.observeLastLocation()
+                    else -> Maybe.empty<Location>()
                 }
+            }
     }
 }

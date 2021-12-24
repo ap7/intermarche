@@ -7,7 +7,10 @@ import com.intermarche.moninter.domain.versionstatus.VersionStatusModel
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import io.reactivex.Single
 
-class VersionStatusRepoImpl(private val versionStatusApi: VersionStatusApi, private val remoteConfigContract: RemoteConfigContract) : VersionStatusRepo {
+class VersionStatusRepoImpl(
+    private val versionStatusApi: VersionStatusApi,
+    private val remoteConfigContract: RemoteConfigContract
+) : VersionStatusRepo {
 
     companion object {
         const val APP_VERSION_STATUS_REMOTE_KEY = "AppStatus"

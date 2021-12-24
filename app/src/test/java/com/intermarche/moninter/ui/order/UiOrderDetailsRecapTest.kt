@@ -8,12 +8,12 @@ import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Method
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type
 import com.intermarche.moninter.system.AndroidResources
+import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -25,142 +25,147 @@ class UiOrderDetailsRecapTest {
 
     @Test
     fun should_format_pickup_date_time_label() {
-        //given
+        // given
         val order = orderPlaced
         val expected = "Lundi 06/03 à 10:00"
 
-        //then
+        // then
         Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE)).isEqualTo(expected)
     }
 
-
     @Test
     fun should_format_store_name() {
-        //given
-        val order = orderPlaced.copy(store = data.domain.store.copy(tradeName = "Intermarché", model = "Express", city = "Paris"))
-        //then
+        // given
+        val order = orderPlaced.copy(
+            store = data.domain.store.copy(
+                tradeName = "Intermarché",
+                model = "Express",
+                city = "Paris"
+            )
+        )
+        // then
         Truth.assertThat(order.getStoreLabel(resources)).isEqualTo("Express Paris")
     }
 
     @Test
     fun should_format_terminal_payment_label() {
-        //given
+        // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.TERMINAL))
         val expected = "Paiement à la borne"
 
-        //then
+        // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
     }
 
     @Test
     fun should_format_online_payment_label() {
-        //given
+        // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
         val expected = "Paiement en ligne"
 
-        //then
+        // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
     }
 
     @Test
     fun should_format_pickup_payment_label() {
-        //given
+        // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.PICKUP))
         val expected = "Paiement à la réception"
 
-        //then
+        // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
     }
 
     @Test
     fun should_format_delivery_payment_label() {
-        //given
+        // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.DELIVERY))
         val expected = "Paiement à la livraison"
 
-        //then
+        // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
     }
 
     @Test
     fun should_format_cart_details() {
-        //given
+        // given
         val order = orderPlaced
         val expected = "10 produits - 35,95 €"
 
-        //then
+        // then
         Truth.assertThat(order.toCartDetails(resources, Locale.FRANCE)).isEqualTo(expected)
     }
 
     @Test
     fun should_display_barcode_when_order_ready() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.READY)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isTrue()
     }
 
     @Test
     fun should_not_display_barcode_when_order_pending() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_confirmed() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CONFIRMED)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_in_preparation() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.IN_PREPARATION)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_in_delivery() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.IN_DELIVERY)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_delivered() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.DELIVERED)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_denied() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.DENIED)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_canceled() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CANCELED)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 
     @Test
     fun should_not_display_barcode_when_order_in_contact_store_state() {
-        //given
+        // given
         val order = orderPlaced.copy(status = OrderPlaced.Status.CONTACT_STORE)
-        //then
+        // then
         Truth.assertThat(order.canDisplayBarcode).isFalse()
     }
 }

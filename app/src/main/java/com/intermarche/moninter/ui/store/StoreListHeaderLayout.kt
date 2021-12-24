@@ -11,14 +11,14 @@ import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 
-class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
+class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) :
+    LinearLayout(context, attrs) {
 
     private val nbResultsTextView by bindView<TextView>(R.id.store_list_header_nb_results)
     private val filterTextView by bindView<TextView>(R.id.store_list_header_filters)
     private val numberFilterTextView by bindView<TextView>(R.id.store_list_header_filtersNumbers)
     private val displayFavoritesButton by bindView<LoadingButton>(R.id.store_list_header_favorites)
     var nbrSelectedFilter: Int = 0
-
 
     var onFilterClickListener: OnFilterClickListener? = null
     var onFavoriteClickListener: OnFavoriteClickListener? = null
@@ -31,13 +31,18 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
                         favoriteIsLoading = true
                         setTextColor(context.getColorCompat(R.color.intermarche_red))
                         this@StoreListHeaderLayout.favoritesAreDisplayed = true
-                        onFavoriteClickListener?.onFavoriteClick(loadingButton = this, loadFavorite = true)
+                        onFavoriteClickListener?.onFavoriteClick(
+                            loadingButton = this,
+                            loadFavorite = true
+                        )
                     } else {
                         this@StoreListHeaderLayout.favoritesAreDisplayed = false
                         setTextColor(context.getColorCompat(R.color.black))
-                        onFavoriteClickListener?.onFavoriteClick(loadingButton = this, loadFavorite = false)
+                        onFavoriteClickListener?.onFavoriteClick(
+                            loadingButton = this,
+                            loadFavorite = false
+                        )
                     }
-
                 }
             }
         }
@@ -66,7 +71,11 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
         }
 
     fun bind(resultsCount: Int) {
-        nbResultsTextView.wording = context.resources.getQuantityString(R.plurals.store_locator_list_header_nb_results, resultsCount, resultsCount)
+        nbResultsTextView.wording = context.resources.getQuantityString(
+            R.plurals.store_locator_list_header_nb_results,
+            resultsCount,
+            resultsCount
+        )
         if (resultsCount >= 1) {
             filterTextView.apply {
                 visibility = View.VISIBLE
@@ -83,7 +92,6 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
         }
     }
 
-
     interface OnFilterClickListener {
         fun onFilterClick()
     }
@@ -91,5 +99,4 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
     interface OnFavoriteClickListener {
         fun onFavoriteClick(loadingButton: LoadingButton, loadFavorite: Boolean)
     }
-
 }

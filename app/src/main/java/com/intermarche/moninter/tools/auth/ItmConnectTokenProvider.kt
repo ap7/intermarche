@@ -9,11 +9,11 @@ import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
 
-
 class ItmConnectTokenProvider(
-        private val authStateManager: AuthStateManager,
-        private val authorizationService: AuthorizationService,
-        private val reporter: ExceptionReporter) : TokenProvider() {
+    private val authStateManager: AuthStateManager,
+    private val authorizationService: AuthorizationService,
+    private val reporter: ExceptionReporter
+) : TokenProvider() {
     override fun isUserConnected(): Boolean {
         return authStateManager.containsState()
     }

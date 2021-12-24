@@ -18,6 +18,5 @@ class DelegatedFieldTest {
 
         // Then
         assertThat(result).isSameAs(delegateResult)
-
     }
 }

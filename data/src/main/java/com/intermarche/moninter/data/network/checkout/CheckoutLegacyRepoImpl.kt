@@ -9,29 +9,40 @@ import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderResponseLegacy
 import com.intermarche.moninter.domain.checkout.newcheckout.CustomerInfo
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
 class CheckoutLegacyRepoImpl(
-        private val checkoutApi: CheckoutApi) : CheckoutLegacyRepo {
+    private val checkoutApi: CheckoutApi
+) : CheckoutLegacyRepo {
 
-
-    override fun placeOrder(order: OrderPlacement,
-                            cartSnapshot: CartSnapshot,
-                            customerInfo: CustomerInfo): Single<OrderResponseLegacy> {
+    override fun placeOrder(
+        order: OrderPlacement,
+        cartSnapshot: CartSnapshot,
+        customerInfo: CustomerInfo
+    ): Single<OrderResponseLegacy> {
 
         val orderRequestJson = order.toJson(
-                cartSnapshot.toJson(),
-                ZonedDateTime.now().toOffsetDateTime().toString(),
-                true,
-                CustomerInfosJson(customerInfo.firstName ?: "", customerInfo.lastName ?: ""))
+            cartSnapshot.toJson(),
+            ZonedDateTime.now().toOffsetDateTime().toString(),
+            true,
+            CustomerInfosJson(customerInfo.firstName ?: "", customerInfo.lastName ?: "")
+        )
 
         return checkoutApi.placeOrder(orderRequestJson).map {
             OrderResponseLegacy(it.orderNumber, it.url)
         }
     }
 
-    private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, emptyList(), it.privateData), it.quantity, it.comment, it.acceptSubstitution) })
-
+    private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
+        lastSyncDate,
+        this.syncedItems.map {
+            ItemJson(
+                ProductJson(it.productId, emptyList(), it.privateData),
+                it.quantity,
+                it.comment,
+                it.acceptSubstitution
+            )
+        }
+    )
 }

@@ -11,7 +11,7 @@ import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertD
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
 import org.junit.Test
 
-class `10_Loyalty`: BaseTest() {
+class `10_Loyalty` : BaseTest() {
     init {
         startConnected = true
     }
@@ -32,7 +32,6 @@ class `10_Loyalty`: BaseTest() {
         clickOn(R.string.nav_bar_loyalty)
         waitUntilActivityVisible<LoyaltyActivity>()
         takeScreenshot("LoyaltyNotConnected")
-
 
         clickOn(R.string.loyalty_form_create_cta)
         waitUntilActivityVisible<LoyaltyAuthenticationActivity>(mandatory = true)

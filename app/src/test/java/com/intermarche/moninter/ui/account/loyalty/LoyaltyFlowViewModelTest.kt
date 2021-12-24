@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-
 import android.content.SharedPreferences
 import android.os.Build
 import com.google.android.gms.vision.barcode.Barcode
@@ -64,8 +63,12 @@ class LoyaltyFlowViewModelTest {
 
     @Mock
     private lateinit var onlinePreferences: OnlinePreferences
-    @Mock private lateinit var termsOfServiceApi: TermsOfServiceApi
-    @Mock private lateinit var storesManager: UserStoresManager
+
+    @Mock
+    private lateinit var termsOfServiceApi: TermsOfServiceApi
+
+    @Mock
+    private lateinit var storesManager: UserStoresManager
     private lateinit var userProfile: UserProfile
     private val barcodeEmitter = PublishSubject.create<Barcode>()
 
@@ -78,8 +81,9 @@ class LoyaltyFlowViewModelTest {
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
     private lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock private lateinit var mockPreferences: SharedPreferences
 
+    @Mock
+    private lateinit var mockPreferences: SharedPreferences
 
     private val account = onlineAccount
 
@@ -88,21 +92,24 @@ class LoyaltyFlowViewModelTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
-        barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock(), mock(), mock(), mock(),mock(), mock())
+        barcodeViewModel =
+            BarCodeViewModeSearch(barcodeEmitter, mock(), mock(), mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
         loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
-        viewModel = LoyaltyFlowViewModel(mockedAccountService,
-                                         verifyLoyaltyCardUseCase,
-                                         userProfile,
-                                         termsOfServiceApi, UrlEnvConfig.QA,
-                                         form = form,
-                                         storesManager = storesManager,
-                                         shouldResetLoyaltyFlow = true,
-                                         loyaltyRepository = loyaltyRepository,
-                                         localPreferences = localPreferences)
+        viewModel = LoyaltyFlowViewModel(
+            mockedAccountService,
+            verifyLoyaltyCardUseCase,
+            userProfile,
+            termsOfServiceApi, UrlEnvConfig.QA,
+            form = form,
+            storesManager = storesManager,
+            shouldResetLoyaltyFlow = true,
+            loyaltyRepository = loyaltyRepository,
+            localPreferences = localPreferences
+        )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -116,7 +123,11 @@ class LoyaltyFlowViewModelTest {
 
     @Test
     fun should_handle_unexpected_error() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.error(Exception()))
+        given(mockedAccountService.updateAccount(any(), any())).willReturn(
+            Completable.error(
+                Exception()
+            )
+        )
         val observer = TestObserver<Unit>()
         viewModel.updateAccountWithLoyaltyInfo().subscribe(observer)
         observer.assertError(Exception::class.java)
@@ -132,8 +143,10 @@ class LoyaltyFlowViewModelTest {
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When
-        val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             UrlEnvConfig.QA, formModel, storesManager, false, loyaltyRepository, localPreferences)
+        val viewModel = LoyaltyFlowViewModel(
+            mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
+            UrlEnvConfig.QA, formModel, storesManager, false, loyaltyRepository, localPreferences
+        )
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
@@ -155,7 +168,7 @@ class LoyaltyFlowViewModelTest {
         assertThat(viewModel.isAccountMinimal(), equalTo(false))
 
         loyaltyStore.assertValueCount(1)
-                .assertValueAt(0) { it == store }
+            .assertValueAt(0) { it == store }
     }
 
     @Test
@@ -169,7 +182,7 @@ class LoyaltyFlowViewModelTest {
 
         // Then
         observer.assertValueCount(1)
-                .assertValueAt(0) { it === barcode }
+            .assertValueAt(0) { it === barcode }
     }
 
     @Test
@@ -182,19 +195,26 @@ class LoyaltyFlowViewModelTest {
 
         // Then
         loyaltyStore.assertValueCount(1)
-                .assertValueAt(0) { it === store }
+            .assertValueAt(0) { it === store }
         verify(onlinePreferences).saveLoyaltyStore(eq(store))
     }
 
     fun should_verify_loyalty_card() {
         // Given
-        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(
+            Single.just(
+                LoyaltyState(
+                    null,
+                    OK
+                )
+            )
+        )
         form.configure()
         // Then
         viewModel.verifyLoyaltyCard()
-                .test()
-                .assertNoErrors()
-                .assertComplete()
+            .test()
+            .assertNoErrors()
+            .assertComplete()
     }
 
     @Test(expected = Exception::class)
@@ -234,7 +254,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         // -> barCodeviewModel is initialized with account data
         given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
-         viewModel.form.loyaltyCardNumber = "cardNumber"
+        viewModel.form.loyaltyCardNumber = "cardNumber"
         viewModel.flowType = LINKING(false)
 
         // When
@@ -242,17 +262,22 @@ class LoyaltyFlowViewModelTest {
 
         // Then
         test.assertComplete()
-        verify(mockedAccountService).updateAccount(eq("accountId"), argThat {
-            it.firstName == null && it.lastName == null && it.birthDate == null && it.phone == null
-                    && it.loyaltyCardNumber == "cardNumber" && it.isCreatingLoyaltyCard == false && it.listOfTos == emptyList<TosData>() && it.activeCard == null && it.attachLSCard == null
-        })
+        verify(mockedAccountService).updateAccount(
+            eq("accountId"),
+            argThat {
+                it.firstName == null && it.lastName == null && it.birthDate == null && it.phone == null &&
+                    it.loyaltyCardNumber == "cardNumber" && it.isCreatingLoyaltyCard == false && it.listOfTos == emptyList<TosData>() && it.activeCard == null && it.attachLSCard == null
+            }
+        )
     }
 }
 
-private fun FullFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
-                                    firstName: String? = "first name",
-                                    lastName: String? = "last name",
-                                    birthDate: LocalDate? = LocalDate.of(11, 11, 1970)) = let {
+private fun FullFormModel.configure(
+    loyaltyCardNumber: String? = "1234567890123456789",
+    firstName: String? = "first name",
+    lastName: String? = "last name",
+    birthDate: LocalDate? = LocalDate.of(11, 11, 1970)
+) = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName
     this.lastName = lastName

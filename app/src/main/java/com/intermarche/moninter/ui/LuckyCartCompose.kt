@@ -11,12 +11,20 @@ import com.intermarche.moninter.ui.shared.composable.LoadImage
 const val LUCK_BANNER_RATIO_LIST = 0.38
 
 @Composable
-fun LuckyCartBannerCompose(luckyCartAd: LuckyCartAd?, inList: Boolean, onLuckyCartAdCLick: (LuckyCartAd) -> Unit) {
+fun LuckyCartBannerCompose(
+    luckyCartAd: LuckyCartAd?,
+    inList: Boolean,
+    onLuckyCartAdCLick: (LuckyCartAd) -> Unit
+) {
     if (luckyCartAd != null) {
-        val modifier = Modifier.fillMaxWidth().clickable(true, onClick = {
-            onLuckyCartAdCLick(luckyCartAd)
-        })
-        if (inList) {modifier.aspectRatio(LUCK_BANNER_RATIO_LIST.toFloat())}
+        val modifier = Modifier
+            .fillMaxWidth()
+            .clickable(true, onClick = {
+                onLuckyCartAdCLick(luckyCartAd)
+            })
+        if (inList) {
+            modifier.aspectRatio(LUCK_BANNER_RATIO_LIST.toFloat())
+        }
         LoadImage(modifier = modifier, url = luckyCartAd.imageUrl)
     }
 }

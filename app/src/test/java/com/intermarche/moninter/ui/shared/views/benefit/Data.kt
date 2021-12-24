@@ -12,24 +12,31 @@ class Data {
     val domain by lazy { Domain() }
 
     class Domain {
-        val immediateReduction = ImmediateReduction(type = BenefitType.PERCENTAGE,
-                                                    value = 60.0,
-                                                    amount = 6.0,
-                                                    expirationDate = ZonedDateTime.now(),
-                                                    maxAllowedCount = 3)
-        val loyaltyCardBenefit = LoyaltyCardBenefit(type = BenefitType.PERCENTAGE,
-                                                    value = 60.0,
-                                                    amount = 6.0,
-                                                    expirationDate = ZonedDateTime.now(),
-                                                    maxAllowedCount = 3)
-        val bundleDiscount = BundleDiscount(type = BundleDiscount.Type.PERCENTAGE,
-                                            value = 60.0,
-                                            amount = 6.0,
-                                            bundleSize = 3,
-                                            expirationDate = ZonedDateTime.now(),
-                                            maxAllowedCount = 3)
-        val prospectusBenefit = CurrentlyBenefit(maxAllowedCount = 4,
-                                                      expirationDate = ZonedDateTime.now())
-
+        val immediateReduction = ImmediateReduction(
+            type = BenefitType.PERCENTAGE,
+            value = 60.0,
+            amount = 6.0,
+            expirationDate = ZonedDateTime.now(),
+            maxAllowedCount = 3
+        )
+        val loyaltyCardBenefit = LoyaltyCardBenefit(
+            type = BenefitType.PERCENTAGE,
+            value = 60.0,
+            amount = 6.0,
+            expirationDate = ZonedDateTime.now(),
+            maxAllowedCount = 3
+        )
+        val bundleDiscount = BundleDiscount(
+            type = BundleDiscount.Type.PERCENTAGE,
+            value = 60.0,
+            amount = 6.0,
+            bundleSize = 3,
+            expirationDate = ZonedDateTime.now(),
+            maxAllowedCount = 3
+        )
+        val prospectusBenefit = CurrentlyBenefit(
+            maxAllowedCount = 4,
+            expirationDate = ZonedDateTime.now()
+        )
     }
 }

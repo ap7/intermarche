@@ -3,15 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.stickers.StickersViewModel" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.stickers.StickersViewModel" />
     </data>
 
-    <LinearLayout android:id="@+id/root"
+    <LinearLayout
+        android:id="@+id/root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar"
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent">
@@ -19,10 +24,12 @@
             <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
-        <FrameLayout android:layout_width="match_parent"
+        <FrameLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/carousel"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/carousel"
                 android:layout_width="wrap_content"
                 android:minWidth="@dimen/stickers_item_width"
                 verticalSpaceDp="@{16}"
@@ -30,7 +37,8 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_height="match_parent" />
 
-            <com.google.android.material.tabs.TabLayout android:id="@+id/page_indicator"
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/page_indicator"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"

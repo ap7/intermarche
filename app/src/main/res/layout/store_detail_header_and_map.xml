@@ -4,12 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/off_white"
         tools:showIn="@layout/store_detail_activity">
 
-        <Button android:id="@+id/store_tel"
+        <Button
+            android:id="@+id/store_tel"
             style="@style/AppTheme.Button.Borderless"
             visible="@{model.hasPhoneNumber}"
             android:layout_width="wrap_content"
@@ -23,7 +25,8 @@
             app:layout_constraintTop_toBottomOf="@+id/store_address"
             tools:text="0101010101" />
 
-        <Button android:id="@+id/store_cta_goto"
+        <Button
+            android:id="@+id/store_cta_goto"
             style="@style/AppTheme.Button.FABWithText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,7 +39,8 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_map" />
 
-        <TextView android:id="@+id/store_label"
+        <TextView
+            android:id="@+id/store_label"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -50,7 +54,8 @@
             app:layout_constraintTop_toBottomOf="@+id/store_map"
             tools:text="Express Intermarché Paris - Super Alim. Gare de Lyon" />
 
-        <TextView android:id="@+id/store_address"
+        <TextView
+            android:id="@+id/store_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/value_20dp"
@@ -63,7 +68,8 @@
             app:layout_goneMarginBottom="@dimen/value_16dp"
             tools:text="30 Rue du Chemin Vert\n75001 Paris" />
 
-        <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/store_cta_choose"
+        <com.intermarche.moninter.ui.widget.LoadingButton
+            android:id="@+id/store_cta_choose"
             drawableEnd="@{model.isPrivate ? @drawable/ic_lock_inverse : null}"
             loading="@{model.saveInProgress}"
             visible="@{model.canChoose}"
@@ -81,7 +87,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_tel" />
 
-        <fragment android:id="@+id/store_map"
+        <fragment
+            android:id="@+id/store_map"
             class="com.intermarche.moninter.ui.store.TouchableMapFragment"
             android:layout_width="match_parent"
             android:layout_height="160dp"
@@ -92,7 +99,9 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.store.StoreDetailViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreDetailViewModel" />
     </data>
 
 </layout>

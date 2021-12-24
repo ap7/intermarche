@@ -5,4 +5,3 @@ import io.reactivex.Single
 interface RemoteOnboardingTemplatesRepo {
     fun fetchRemoteOnboardingTemplates(): Single<OnboardingTemplates>
 }
-

@@ -1,65 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
 
-	<data>
+    <data>
 
-		<variable
-			name="typeInfo"
-			type="com.intermarche.moninter.ui.product.ProductInfoUnavailableType" />
+        <variable
+            name="typeInfo"
+            type="com.intermarche.moninter.ui.product.ProductInfoUnavailableType" />
 
-		<variable
-			name="model"
-			type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
 
-		<variable
-			name="featureFlippingScan"
-			type="Boolean" />
+        <variable
+            name="featureFlippingScan"
+            type="Boolean" />
 
-		<variable
-			name="productUnavailable"
-			type="Boolean" />
-	</data>
+        <variable
+            name="productUnavailable"
+            type="Boolean" />
+    </data>
 
-	<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-		xmlns:app="http://schemas.android.com/apk/res-auto"
-		xmlns:tools="http://schemas.android.com/tools"
-		visible="@{typeInfo!=null&amp;&amp;featureFlippingScan}"
-		android:transitionName="@string/shared_elt_unavailable"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:paddingVertical="@dimen/value_8dp">
+    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        visible="@{typeInfo!=null&amp;&amp;featureFlippingScan}"
+        android:transitionName="@string/shared_elt_unavailable"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/value_8dp">
 
-		<androidx.constraintlayout.widget.ConstraintLayout
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-			<androidx.constraintlayout.widget.ConstraintLayout
-				android:id="@+id/unavailable_text"
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="@dimen/value_40dp"
-				android:layout_marginHorizontal="@dimen/value_16dp"
-				android:alpha="@{typeInfo.alpha}"
-				android:background="@drawable/background_product_unavailable_details"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/unavailable_text"
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="@dimen/value_40dp"
+                android:layout_marginHorizontal="@dimen/value_16dp"
+                android:alpha="@{typeInfo.alpha}"
+                android:background="@drawable/background_product_unavailable_details"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-				<TextView
-					drawableStartRes="@{typeInfo.picto}"
-					textRes="@{typeInfo.specialLabel}"
-					android:layout_width="wrap_content"
-					android:layout_height="@dimen/value_40dp"
-					android:drawablePadding="@dimen/value_8dp"
-					android:fontFamily="@font/opensans_bold"
-					android:gravity="center"
-					app:layout_constraintBottom_toBottomOf="parent"
-					app:layout_constraintEnd_toEndOf="parent"
-					app:layout_constraintStart_toStartOf="parent"
-					app:layout_constraintTop_toTopOf="parent"
-					tools:drawableStart="@drawable/ic_unavailable_zero_stock"
-					tools:text="Bientôt Disponible" />
-			</androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    drawableStartRes="@{typeInfo.picto}"
+                    textRes="@{typeInfo.specialLabel}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/value_40dp"
+                    android:drawablePadding="@dimen/value_8dp"
+                    android:fontFamily="@font/opensans_bold"
+                    android:gravity="center"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:drawableStart="@drawable/ic_unavailable_zero_stock"
+                    tools:text="Bientôt Disponible" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-		</androidx.constraintlayout.widget.ConstraintLayout>
-	</FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
 </layout>

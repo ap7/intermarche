@@ -52,10 +52,10 @@ internal inline fun <reified T : ViewModel> Fragment.getActivityViewModel(crossi
     }
 }
 
-
 @Suppress("UNCHECKED_CAST")
-internal inline fun <VM : ViewModel> factory(crossinline f: () -> VM) = object : ViewModelProvider.NewInstanceFactory() {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return f() as T
+internal inline fun <VM : ViewModel> factory(crossinline f: () -> VM) =
+    object : ViewModelProvider.NewInstanceFactory() {
+        override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            return f() as T
+        }
     }
-}

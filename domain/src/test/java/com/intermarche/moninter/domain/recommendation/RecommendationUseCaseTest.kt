@@ -7,11 +7,9 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.BDDMockito.any
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import java.lang.Exception
 
 @RunWith(MockitoJUnitRunner::class)
 class RecommendationUseCaseTest {
@@ -28,7 +26,11 @@ class RecommendationUseCaseTest {
 
     @Before
     fun setup() {
-        useCase = RecommendationUseCase(userStoresManager, recommendationRepository, recommendationParamsRepository)
+        useCase = RecommendationUseCase(
+            userStoresManager,
+            recommendationRepository,
+            recommendationParamsRepository
+        )
     }
 
     @Test
@@ -38,7 +40,14 @@ class RecommendationUseCaseTest {
         val productId = "productId"
         val scope = RecommendationScope.PRODUCT
         val value = emptyList<Product>()
-        given(recommendationRepository.getRecommendationByProduct(listOf(productId), scope, dummyStore.id, true)).willReturn(Single.just(value))
+        given(
+            recommendationRepository.getRecommendationByProduct(
+                listOf(productId),
+                scope,
+                dummyStore.id,
+                true
+            )
+        ).willReturn(Single.just(value))
 
         // When
         val res = useCase.getRecommendationByProduct(listOf(productId), scope, true).test()
@@ -60,20 +69,22 @@ class RecommendationUseCaseTest {
 
         // Then
         res.assertError(error)
-
     }
 
     @Test
     fun should_not_get_recommendation_cart_when_user_have_seen_it_before() {
-        //given
+        // given
         given(recommendationParamsRepository.isShouldShowCartRecommendation()).willReturn(false)
-        //when
+        // when
         val productId = "productId"
-        val res = useCase.getRecommendationByProduct(listOf(productId), scope = RecommendationScope.CART, true).test()
-        //Then
+        val res = useCase.getRecommendationByProduct(
+            listOf(productId),
+            scope = RecommendationScope.CART,
+            true
+        ).test()
+        // Then
         res.assertOf {
             it.values().isEmpty()
         }
     }
-
 }

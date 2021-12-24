@@ -21,23 +21,25 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
-
-class PasswordResetRequestActivity : BaseActivity(layoutId = R.layout.activity_password_reset_request) {
+class PasswordResetRequestActivity :
+    BaseActivity(layoutId = R.layout.activity_password_reset_request) {
     companion object {
         const val EMAIL_EXTRA_KEY = "email_extra_key"
         fun createIntent(source: Context, email: String?): Intent {
             return Intent(source, PasswordResetRequestActivity::class.java)
-                    .apply {
-                        putExtra(EMAIL_EXTRA_KEY, email ?: "")
-                    }
+                .apply {
+                    putExtra(EMAIL_EXTRA_KEY, email ?: "")
+                }
         }
     }
 
-    @Inject lateinit var passwordRestRequestViewModelFactoryBuilder: PasswordResetRequestViewModelFactoryBuilder
+    @Inject
+    lateinit var passwordRestRequestViewModelFactoryBuilder: PasswordResetRequestViewModelFactoryBuilder
     val viewModel by viewModels<PasswordResetRequestViewModel> {
-        passwordRestRequestViewModelFactoryBuilder.build(intent.getStringExtra(EMAIL_EXTRA_KEY)
-                                                                 ?: "")
+        passwordRestRequestViewModelFactoryBuilder.build(
+            intent.getStringExtra(EMAIL_EXTRA_KEY)
+                ?: ""
+        )
     }
     val binding by bind<ActivityPasswordResetRequestBinding>(R.id.email_field_password_reset)
 
@@ -53,11 +55,26 @@ class PasswordResetRequestActivity : BaseActivity(layoutId = R.layout.activity_p
         binding.model = viewModel
         viewModel.onEvent.observe(this, {
             when (it) {
-                is ResetPassWordSuccess -> goTo(EmailConfirmationResetPasswordActivity.createIntent(this, email = it.email))
-                is EmailNewActivationRequestEvent -> displaySnackbar(getString(it.messageRes), duration = Snackbar.LENGTH_LONG, actionResId = R.string.email_not_activited_error_action, action = { _ ->
-                    viewModel.requestEmailActivationNewToken(it.email)
-                })
-                is EmailNewActivationSuccess -> goTo(EmailActivationActivity.createFirstStepIntent(this, email = it.email))
+                is ResetPassWordSuccess -> goTo(
+                    EmailConfirmationResetPasswordActivity.createIntent(
+                        this,
+                        email = it.email
+                    )
+                )
+                is EmailNewActivationRequestEvent -> displaySnackbar(
+                    getString(it.messageRes),
+                    duration = Snackbar.LENGTH_LONG,
+                    actionResId = R.string.email_not_activited_error_action,
+                    action = { _ ->
+                        viewModel.requestEmailActivationNewToken(it.email)
+                    }
+                )
+                is EmailNewActivationSuccess -> goTo(
+                    EmailActivationActivity.createFirstStepIntent(
+                        this,
+                        email = it.email
+                    )
+                )
                 is ErrorMessageEvent -> displaySnackbar(it.messageRes)
                 HideKeyBord -> hideKeyBoard()
             }

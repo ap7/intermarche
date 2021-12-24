@@ -6,7 +6,8 @@
     android:layout_marginTop="@dimen/value_8dp"
     android:layout_marginBottom="@dimen/value_8dp">
 
-    <ImageView android:id="@+id/rc_config_background"
+    <ImageView
+        android:id="@+id/rc_config_background"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignTop="@id/rc_config_right"
@@ -15,7 +16,8 @@
         tools:ignore="ContentDescription"
         tools:src="@drawable/ic_home_background_image" />
 
-    <ImageView android:id="@+id/rc_config_image"
+    <ImageView
+        android:id="@+id/rc_config_image"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
@@ -25,7 +27,8 @@
         tools:ignore="ContentDescription,RtlSymmetry"
         tools:src="@mipmap/ic_launcher" />
 
-    <LinearLayout android:id="@+id/rc_config_right"
+    <LinearLayout
+        android:id="@+id/rc_config_right"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
@@ -37,7 +40,8 @@
         tools:ignore="RtlSymmetry">
 
 
-        <TextView android:id="@+id/rc_config_title"
+        <TextView
+            android:id="@+id/rc_config_title"
             style="@style/AppTheme.TextAppearance.Title.H3.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -45,7 +49,8 @@
             android:textColor="@color/white"
             tools:text="Lorem Ipsum" />
 
-        <TextView android:id="@+id/rc_config_message"
+        <TextView
+            android:id="@+id/rc_config_message"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -53,7 +58,8 @@
             android:textColor="@color/white"
             tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
 
-        <Button android:id="@+id/rc_config_button"
+        <Button
+            android:id="@+id/rc_config_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingStart="@dimen/value_24dp"

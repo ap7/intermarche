@@ -9,21 +9,33 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class ChooseBetweenStoresDialogViewModelFactory(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
-                                                private val userProfile: UserProfile,
-                                                private val usualProductsRepository: ProductSearchRepository) {
-    fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(saveDriveStoreInteractor, stores, userProfile, usualProductsRepository)
+class ChooseBetweenStoresDialogViewModelFactory(
+    private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+    private val userProfile: UserProfile,
+    private val usualProductsRepository: ProductSearchRepository
+) {
+    fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(
+        saveDriveStoreInteractor,
+        stores,
+        userProfile,
+        usualProductsRepository
+    )
 }
 
-class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor, val stores: Array<Store>, private val userProfile: UserProfile, private val usualProductsRepository: ProductSearchRepository) : ViewModel() {
+class ChooseBetweenStoresDialogViewModel(
+    private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor,
+    val stores: Array<Store>,
+    private val userProfile: UserProfile,
+    private val usualProductsRepository: ProductSearchRepository
+) : ViewModel() {
     val candidates = stores.map { CandidateStoreViewModel(it) }
 
     val isValid = ObservableBoolean(false)
@@ -34,7 +46,7 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
 
     val isCancelProcessVisible = ObservableBoolean(false)
 
-    //Chose remote pdv account.
+    // Chose remote pdv account.
     fun onCancelClick() {
         val currentAccountStore = stores.firstOrNull { it.id == userProfile.getAccount()?.storeId }
         val oldStore = stores.firstOrNull { it.id != currentAccountStore?.id }
@@ -48,21 +60,22 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
 
     private fun saveRemoteAccount(remoteStore: Store, otherStores: List<Store>) {
         compositeDisposable += saveDriveStoreInteractor.saveStoreLocally(remoteStore)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    error.set(0)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                error.set(0)
+            }
+            .doFinally { isLoading.set(false) }
+            .subscribe(
+                {
+                    inValidateCacheAfterChangeStore(otherStores)
+                    listener?.onStoreChosen(remoteStore)
+                },
+                {
+                    isCancelProcessVisible.set(true)
+                    error.set(it.toCommonErrorStringRes(true))
                 }
-                .doFinally { isLoading.set(false) }
-                .subscribe({
-                               inValidateCacheAfterChangeStore(otherStores)
-                               listener?.onStoreChosen(remoteStore)
-                           },
-                           {
-                               isCancelProcessVisible.set(true)
-                               error.set(it.toCommonErrorStringRes(true))
-                           })
-
+            )
     }
 
     val error = ObservableInt(0)
@@ -78,41 +91,51 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
     fun terminate() {
         val chosenStore = candidates.firstOrNull { it.isChosen.get() }?.store ?: return
         val oldStore = candidates.filter { !it.isChosen.get() }
-                .map { it.store }
+            .map { it.store }
 
         compositeDisposable += chosenStore.let {
             saveDriveStoreInteractor.execute(it)
-                    .subscribeOn(ItmSchedulers.io())
-                    .doOnSubscribe {
-                        isLoading.set(true)
-                        isCancelProcessVisible.set(false)
-                        error.set(0)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe {
+                    isLoading.set(true)
+                    isCancelProcessVisible.set(false)
+                    error.set(0)
+                }
+                .doFinally { isLoading.set(false) }
+                .subscribe(
+                    {
+                        inValidateCacheAfterChangeStore(oldStore)
+                        listener?.onStoreChosen()
+                    },
+                    {
+                        isCancelProcessVisible.set(true)
+                        error.set(it.toCommonErrorStringRes(true))
                     }
-                    .doFinally { isLoading.set(false) }
-                    .subscribe({
-                                   inValidateCacheAfterChangeStore(oldStore)
-                                   listener?.onStoreChosen()
-                               },
-                               {
-                                   isCancelProcessVisible.set(true)
-                                   error.set(it.toCommonErrorStringRes(true))
-                               })
+                )
         }
     }
 
     fun inValidateCacheAfterChangeStore(storeIds: List<Store>) {
         userProfile.getAuthProfile()?.accountId?.let { accountId ->
             Observable.fromIterable(storeIds)
-                    .flatMap {
-                        usualProductsRepository.invalidateCacheUsualProducts(accountId = accountId, store = Optional(it))
+                .flatMap {
+                    usualProductsRepository.invalidateCacheUsualProducts(
+                        accountId = accountId,
+                        store = Optional(it)
+                    )
+                }
+                .subscribe(
+                    {
+                        Timber.e("Entry removed")
+                    },
+                    {
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            it,
+                            "${ChooseBetweenStoresDialogViewModelFactory::class.java.simpleName}inValidateCacheAfterChangeStore"
+                        )
+                        Timber.e(it.toString())
                     }
-                    .subscribe({
-                                   Timber.e("Entry removed")
-                               },
-                               {
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${ChooseBetweenStoresDialogViewModelFactory::class.java.simpleName}inValidateCacheAfterChangeStore")
-                                   Timber.e(it.toString())
-                               })
+                )
         }
     }
 

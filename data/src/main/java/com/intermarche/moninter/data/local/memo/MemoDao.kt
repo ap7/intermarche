@@ -14,7 +14,6 @@ interface MemoDao {
     @Query("select * from memo_item where accountId=:accountId order by timeStamp DESC")
     fun getAllUserMemo(accountId: String): Single<List<MemoEntity>>
 
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertMemo(memoEntity: MemoEntity): Completable
 

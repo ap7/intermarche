@@ -18,20 +18,22 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewHolder
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.fromTimestampToDayMonthYear
 import timber.log.Timber
 
-class BilanConsoReportsFragmentViewModelFactory(private val reportsUseCase: ReportsUseCase,
-                                                private val storesManager: UserStoresManager) : ViewModelProvider.Factory {
+class BilanConsoReportsFragmentViewModelFactory(
+    private val reportsUseCase: ReportsUseCase,
+    private val storesManager: UserStoresManager
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return BilanConsoReportsFragmentViewModel(reportsUseCase, storesManager) as T
     }
 }
 
-class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseCase,
-                                         storesManager: UserStoresManager) : BilanConsoBaseViewModel(reportsUseCase = reportsUseCase, storesManager = storesManager) {
+class BilanConsoReportsFragmentViewModel(
+    private val reportsUseCase: ReportsUseCase,
+    storesManager: UserStoresManager
+) : BilanConsoBaseViewModel(reportsUseCase = reportsUseCase, storesManager = storesManager) {
 
     val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, BilanConsoReportEntry>>>()
     val scoreSelectedList = ObservableArrayList<AutobindedViewModel>()
@@ -67,18 +69,21 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
                         updatedTextVisible.set(!safeReport.isUpToDate)
                     }
                 }
-                disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
-                    if (mapOrdersScore.isEmpty()) {
-                        backgroundColorID.set(R.color.white)
-                    } else {
-                        ordersByScore = mapOrdersScore
-                        ordersSorted.postValue(ordersByScore)
-                        prepareDetailList()
-                        backgroundColorID.set(R.color.grey_init_background)
-                    }
-                }, {
-                    Timber.e(it)
-                }))
+                disposable.add(
+                    reportsUseCase.getMapByScoreAndProducts(safeReport)
+                        .subscribe({ mapOrdersScore ->
+                            if (mapOrdersScore.isEmpty()) {
+                                backgroundColorID.set(R.color.white)
+                            } else {
+                                ordersByScore = mapOrdersScore
+                                ordersSorted.postValue(ordersByScore)
+                                prepareDetailList()
+                                backgroundColorID.set(R.color.grey_init_background)
+                            }
+                        }, {
+                            Timber.e(it)
+                        })
+                )
             } else {
                 prepareDetailList()
                 backgroundColorID.set(R.color.grey_init_background)
@@ -91,7 +96,13 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         pictoGauge.set(currentTab.pictoResid)
         if (currentTab == ReportsNavigationTabs.SCORE) {
             ordersByScore.forEach {
-                scoreSelectedList.add(BilanConsoProductsScoreViewHolder(it.second.totalQuantity, it.first, false))
+                scoreSelectedList.add(
+                    BilanConsoProductsScoreViewHolder(
+                        it.second.totalQuantity,
+                        it.first,
+                        false
+                    )
+                )
             }
         } else {
             subTextID.set(currentTab.subTextID)
@@ -109,8 +120,8 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
         }
     }
 
-    fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-
+    fun getLayoutManager(context: Context) =
+        LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
 
     fun onItemClick(model: AutobindedViewModel?) {
         (model as? BilanConsoProductsScoreViewHolder)?.let { item ->
@@ -123,5 +134,4 @@ class BilanConsoReportsFragmentViewModel(private val reportsUseCase: ReportsUseC
             it.first == scoreLevel
         }?.second
     }
-
 }

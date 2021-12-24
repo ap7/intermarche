@@ -4,8 +4,8 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModel.Listener
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -24,6 +24,7 @@ class RequestCellPhoneViewModelTest {
 
     @Mock
     lateinit var validator: FormValidator
+
     @Mock
     lateinit var submitInteractor: SubmitSmsOptinAndPhoneInteractor
     lateinit var viewModel: RequestCellPhoneViewModel
@@ -31,7 +32,8 @@ class RequestCellPhoneViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        viewModel = RequestCellPhoneViewModel(submitSmsInteractor = submitInteractor, validator = validator)
+        viewModel =
+            RequestCellPhoneViewModel(submitSmsInteractor = submitInteractor, validator = validator)
     }
 
     @Test
@@ -44,7 +46,6 @@ class RequestCellPhoneViewModelTest {
 
         // Then
         verify(submitInteractor, never()).activateSmsOptinWithPhone(any())
-
     }
 
     @Test
@@ -55,7 +56,6 @@ class RequestCellPhoneViewModelTest {
         given(submitInteractor.activateSmsOptinWithPhone(eq("phone"))).willReturn(Completable.complete())
         val listener = mock<Listener>()
         viewModel.listener = listener
-
 
         // When
         viewModel.validate()
@@ -70,10 +70,13 @@ class RequestCellPhoneViewModelTest {
         // Given
         given(validator.validateForm()).willReturn(true)
         viewModel.cellphone.set("phone")
-        given(submitInteractor.activateSmsOptinWithPhone(eq("phone"))).willReturn(Completable.error(RuntimeException("Test error")))
+        given(submitInteractor.activateSmsOptinWithPhone(eq("phone"))).willReturn(
+            Completable.error(
+                RuntimeException("Test error")
+            )
+        )
         val listener = mock<Listener>()
         viewModel.listener = listener
-
 
         // When
         viewModel.validate()

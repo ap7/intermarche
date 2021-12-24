@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -9,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusProductListViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusProductListViewModel" />
     </data>
 
     <FrameLayout
@@ -23,19 +22,19 @@
             android:layout_height="match_parent"
             app:layoutManager="@{model.getLayoutManager(context)}"
             itemDecoration="@{model.getDecorations(context)}"
-            tools:listitem="@layout/prospectus_product_item"/>
+            tools:listitem="@layout/prospectus_product_item" />
 
         <ProgressBar
             visible="@{model.isLoading}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            tools:visibility="gone"/>
+            tools:visibility="gone" />
 
         <include
             layout="@layout/commons_empty_state"
             bind:model="@{model.emptyState}"
-            tools:visibility="gone"/>
+            tools:visibility="gone" />
 
     </FrameLayout>
 

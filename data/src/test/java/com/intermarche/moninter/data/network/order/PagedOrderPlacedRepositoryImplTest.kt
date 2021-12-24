@@ -51,7 +51,6 @@ class PagedOrderPlacedRepositoryImplTest {
                 any()
             )
         ).willReturn(Completable.complete())
-
     }
 
     @After
@@ -67,7 +66,6 @@ class PagedOrderPlacedRepositoryImplTest {
             subOrderId = "OrderId",
             items = listOf(itemFixture)
         ).test()
-
 
         verify(ordersPlacedApi).cancelMkpOrder(
             accountId = "customerId",

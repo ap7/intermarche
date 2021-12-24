@@ -4,23 +4,20 @@ import android.view.View
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_EARN
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.goTo
 
 class StickersItemViewModel(
-        private val model: StickersOperation,
-        private val parentViewModel: StickersViewModel
-        ): AutobindedViewModel {
+    private val model: StickersOperation,
+    private val parentViewModel: StickersViewModel
+) : AutobindedViewModel {
 
-    ///////////////////////////////////////////////////////
+    // /////////////////////////////////////////////////////
     // Exposed fields
-    ///////////////////////////////////////////////////////
+    // /////////////////////////////////////////////////////
     override val layout: Int = R.layout.stickers_item
     override val variable: Int = BR.model
 
@@ -32,7 +29,7 @@ class StickersItemViewModel(
 
     val count: String = model.balance.toString()
     val countLabelRes = if (model.balance <= 1) R.string.stickers_item_counter_label_one
-                        else R.string.stickers_item_counter_label
+    else R.string.stickers_item_counter_label
 
     val countDownIconRes = when (model.status) {
         EARN -> drawable.ic_time_remaining_ok
@@ -47,7 +44,7 @@ class StickersItemViewModel(
 
     val countDownDays: String = countDownDaysValue.toString()
 
-    val countDownLabelRes = when(model.status) {
+    val countDownLabelRes = when (model.status) {
         EARN, END_OF_EARN -> if (countDownDaysValue <= 1)
             R.string.stickers_item_countdown_earn_one
         else R.string.stickers_item_countdown_earn
@@ -71,7 +68,6 @@ class StickersItemViewModel(
         }
     }
 
-
     fun onClickShare(view: View?) {
         if (isShareActive) {
             parentViewModel.goToShare(model)
@@ -85,5 +81,4 @@ class StickersItemViewModel(
             model.modalityUrl?.let { parentViewModel.openUrl(it) }
         }
     }
-
 }

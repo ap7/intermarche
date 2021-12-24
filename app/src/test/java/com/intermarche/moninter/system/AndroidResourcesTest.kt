@@ -29,6 +29,12 @@ class AndroidResourcesTest {
 
     @Test
     fun should_get_string_formatted() {
-        Truth.assertThat(androidResources.getString(R.string.delivery_fragment_full_title, "value1", "value2")).isEqualTo("value1 - value2")
+        Truth.assertThat(
+            androidResources.getString(
+                R.string.delivery_fragment_full_title,
+                "value1",
+                "value2"
+            )
+        ).isEqualTo("value1 - value2")
     }
 }

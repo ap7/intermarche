@@ -13,12 +13,12 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 
-class NewPasswordConfirmationActivity : BaseActivity(layoutId = R.layout.activity_new_password_confiramtion), SignInDialog.Callbacks {
+class NewPasswordConfirmationActivity :
+    BaseActivity(layoutId = R.layout.activity_new_password_confiramtion), SignInDialog.Callbacks {
 
     companion object {
         fun createIntent(source: Context): Intent {
             return Intent(source, NewPasswordConfirmationActivity::class.java)
-
         }
     }
 
@@ -40,5 +40,4 @@ class NewPasswordConfirmationActivity : BaseActivity(layoutId = R.layout.activit
     override fun onSignInFailure() {
         displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
-
 }

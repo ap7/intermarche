@@ -16,7 +16,6 @@ import com.intermarche.moninter.utils.FontProvider.FontType.OPENSANS
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.inflateStub
 
-
 class AlertDialogHelper(private val context: Context) {
 
     private val builder = AlertDialog.Builder(context)
@@ -49,30 +48,43 @@ class AlertDialogHelper(private val context: Context) {
     }
 
     fun setMessage(text: CharSequence, movementMethod: MovementMethod): AlertDialogHelper {
-        builder.setView(inflateBody().apply {
-            setText(text)
-            this.movementMethod = movementMethod
-        })
+        builder.setView(
+            inflateBody().apply {
+                setText(text)
+                this.movementMethod = movementMethod
+            }
+        )
         return this
     }
 
-    fun setPositiveButton(textId: Int, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+    fun setPositiveButton(
+        textId: Int,
+        listener: (DialogInterface, Int) -> Unit
+    ): AlertDialogHelper {
         builder.setPositiveButton(textId, listener)
         return this
     }
 
-    fun setPositiveButton(text: CharSequence, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+    fun setPositiveButton(
+        text: CharSequence,
+        listener: (DialogInterface, Int) -> Unit
+    ): AlertDialogHelper {
         builder.setPositiveButton(text, listener)
         return this
     }
 
-
-    fun setNegativeButton(textId: Int, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+    fun setNegativeButton(
+        textId: Int,
+        listener: (DialogInterface, Int) -> Unit
+    ): AlertDialogHelper {
         builder.setNegativeButton(textId, listener)
         return this
     }
 
-    fun setNegativeButton(text: CharSequence, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+    fun setNegativeButton(
+        text: CharSequence,
+        listener: (DialogInterface, Int) -> Unit
+    ): AlertDialogHelper {
         builder.setNegativeButton(text, listener)
         return this
     }
@@ -82,7 +94,10 @@ class AlertDialogHelper(private val context: Context) {
         return this
     }
 
-    fun setNeutralButton(text: CharSequence, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+    fun setNeutralButton(
+        text: CharSequence,
+        listener: (DialogInterface, Int) -> Unit
+    ): AlertDialogHelper {
         builder.setNeutralButton(text, listener)
         return this
     }
@@ -96,7 +111,6 @@ class AlertDialogHelper(private val context: Context) {
         builder.setOnDismissListener(dismissListener)
         return this
     }
-
 
     fun create(): AlertDialog = builder.apply {
         if (icon != null || title != null) {

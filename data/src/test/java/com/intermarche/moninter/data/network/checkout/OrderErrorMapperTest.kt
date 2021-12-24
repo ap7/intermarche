@@ -18,11 +18,7 @@ import com.intermarche.moninter.domain.order.UnknownSalePointException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentProviderException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentTypeException
 import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -33,9 +29,10 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class OrderErrorMapperTest {
 
-
     lateinit var orderErrorRepository: OrderErrorMapper
-    @Mock private lateinit var mockPreferences: SharedPreferences
+
+    @Mock
+    private lateinit var mockPreferences: SharedPreferences
 
     @Before
     fun setup() {
@@ -74,28 +71,40 @@ class OrderErrorMapperTest {
 
     @Test
     fun should_put_L_for_MaxVolumeExceded() {
-        //GIVIN
-        val badRequestException = BadRequestException(errorBody = "{\n" +
+        // GIVIN
+        val badRequestException = BadRequestException(
+            errorBody = "{\n" +
                 "  \"errors\": [{\n" +
                 "    \"code\": \"MAX_VOLUME_EXCEEDED\",\n" +
                 "    \"message\": \"The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=60}}L\"\n" +
                 "  }]\n" +
-                "}", throwable = Throwable())
-        //WHEN
-        val maxVolumeExceededException = orderErrorRepository.getErrorFromException(badRequestException)
-        //THEN
-        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.formatMaxVolume() == "60 L").isTrue()
-
+                "}",
+            throwable = Throwable()
+        )
+        // WHEN
+        val maxVolumeExceededException =
+            orderErrorRepository.getErrorFromException(badRequestException)
+        // THEN
+        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.formatMaxVolume() == "60 L")
+            .isTrue()
     }
 
-    private fun getMaxVolumeErrorMsg() = "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=62,000}}L"
-    private fun getMaxAmountErrorMsg() = "The maximum order amount {{maxAmount=100}}€ is exceeded {{orderAmount=30}}€"
-    private fun getMinAmountErrorMsg() = "The order amount {{requestedAmount=30}}€ is less than the minimum amount"
+    private fun getMaxVolumeErrorMsg() =
+        "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=62,000}}L"
+
+    private fun getMaxAmountErrorMsg() =
+        "The maximum order amount {{maxAmount=100}}€ is exceeded {{orderAmount=30}}€"
+
+    private fun getMinAmountErrorMsg() =
+        "The order amount {{requestedAmount=30}}€ is less than the minimum amount"
 
     private fun testBadRequest(errorCode: String?, errorMessage: String? = null) {
-        val throwable = orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
+        val throwable =
+            orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(throwable is UnavailableTimeSlotException)
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(
+                throwable is UnavailableTimeSlotException
+            )
             "LOYALTY_BALANCE_EXCEEDED" -> Assert.assertTrue(throwable is LoyaltyBalanceExceededException)
             "MAX_VOLUME_EXCEEDED" -> Assert.assertTrue(throwable is MaxVolumeExceededException)
             "MISSING_REQUEST_PARAMETER" -> Assert.assertTrue(throwable is MissingRequestParameterException)

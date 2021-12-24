@@ -26,10 +26,11 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true) {
+class FavouriteActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true) {
 
-
-    @Inject lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
+    @Inject
+    lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
 
     lateinit var favouriteViewModel: FavouriteViewModel
 
@@ -41,7 +42,6 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
 
     override val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -49,26 +49,39 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
             favouriteViewModelFactory.supply()
         }
         bindings.model = favouriteViewModel
-        favouriteViewModel.callback.observe(this, Observer {
-            when (it) {
-                is HandleStoreState -> handleStoreStatus(it.storeStatus)
-                LaunchFavouriteListsActivity -> goTo(FavouriteShoppingListsActivity.createIntent(this))
-                LaunchFavouriteProductsActivity -> goTo(FavouriteProductsActivity.createIntent(this))
-                OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
-                OnSignInClick -> {
-                    checkLocalCartAndSignIn()
+        favouriteViewModel.callback.observe(
+            this,
+            Observer {
+                when (it) {
+                    is HandleStoreState -> handleStoreStatus(it.storeStatus)
+                    LaunchFavouriteListsActivity -> goTo(
+                        FavouriteShoppingListsActivity.createIntent(
+                            this
+                        )
+                    )
+                    LaunchFavouriteProductsActivity -> goTo(
+                        FavouriteProductsActivity.createIntent(
+                            this
+                        )
+                    )
+                    OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
+                    OnSignInClick -> {
+                        checkLocalCartAndSignIn()
+                    }
+                    OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
+                    LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
+                    FavouriteCallback.LaunchScanHistoryActivity -> goTo(
+                        ScanHistoryActivity.createIntent(
+                            this
+                        )
+                    )
                 }
-                OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
-                LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
-                FavouriteCallback.LaunchScanHistoryActivity -> goTo(ScanHistoryActivity.createIntent(this))
             }
-        })
+        )
     }
 
     override fun onResume() {
         super.onResume()
         tagManager.sendFavouritesBottomBarNavigationTag()
     }
-
-
 }

@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
@@ -26,12 +25,11 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity) {
-
 
     override fun onShouldLogout() {
         tokenRefreshFailedLogOutUser()
@@ -45,23 +43,28 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
         const val ERROR_RES_UNAVAILABLE = -1
 
-        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) = if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            source.intentFor<ShoppingCartActivityV2>().apply {
-                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
-            }
-        } else {
-            (if (FeatureFlippingConfig.isMarketplaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()).apply {
-                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
-            }
-        }
-
-        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType, paymentErrorMsgRes: Int? = null) =
-                source.intentFor<ShoppingCartActivity>().apply {
-                    putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
-                    putExtra(CART_TYPE_EXTRA_KEY, cartType)
+        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) =
+            if (FeatureFlippingConfig.isMkpV2Enabled()) {
+                source.intentFor<ShoppingCartActivityV2>().apply {
                     putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
                 }
+            } else {
+                (if (FeatureFlippingConfig.isMarketplaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()).apply {
+                    putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
+                }
+            }
 
+        fun createIntent(
+            source: Context,
+            doubleCart: Boolean,
+            cartType: CartType,
+            paymentErrorMsgRes: Int? = null
+        ) =
+            source.intentFor<ShoppingCartActivity>().apply {
+                putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
+                putExtra(CART_TYPE_EXTRA_KEY, cartType)
+                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
+            }
     }
 
     private lateinit var menu: Menu
@@ -106,39 +109,50 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
             }
             else -> return
         }
-
     }
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {
         return rootView.let { rootView ->
-            ShoppingCartView(FilledCartView(rootView.findViewById(R.id.filled_view),
-                                            { showQuantityPicker(it) },
-                                            ::onDeleteProduct,
-                                            { showProductCategory(it) },
-                                            ::replaceProduct,
-                                            ::onSubstitutionClicked,
-                                            ::onCommentClicked,
-                                            deleteUnavailableItems = ::onDeleteUnavailableItems,
-                                            onProductClicked = {
-                                                //In case of the user add the product from product details
-                                                if (recommendationsSet){
-                                                    reCallStep1AfterRecommendation = true
-                                                }
-                                                goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
-                                            },
-                                            typeCart = cartType),
-                             EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
-                             NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
-                             FooterCartView(rootView.findViewById(R.id.shopping_cart_footer),
-                                            actionNameResource = R.string.shopping_cart_footer_validate_action,
-                                            actionCart = {
-                                                if (recommendationsSet) {
-                                                    nextStepAfterRecommendation()
-                                                } else {
-                                                    validateUserStatus()
-                                                }
-                                            }),
-                             onStateChange = { invalidateOptionsMenu() })
+            ShoppingCartView(
+                FilledCartView(
+                    rootView.findViewById(R.id.filled_view),
+                    { showQuantityPicker(it) },
+                    ::onDeleteProduct,
+                    { showProductCategory(it) },
+                    ::replaceProduct,
+                    ::onSubstitutionClicked,
+                    ::onCommentClicked,
+                    deleteUnavailableItems = ::onDeleteUnavailableItems,
+                    onProductClicked = {
+                        // In case of the user add the product from product details
+                        if (recommendationsSet) {
+                            reCallStep1AfterRecommendation = true
+                        }
+                        goTo(
+                            ProductDetailsActivity.createIntent(
+                                this,
+                                product = it,
+                                from = FROM_CART
+                            )
+                        )
+                    },
+                    typeCart = cartType
+                ),
+                EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
+                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
+                FooterCartView(
+                    rootView.findViewById(R.id.shopping_cart_footer),
+                    actionNameResource = R.string.shopping_cart_footer_validate_action,
+                    actionCart = {
+                        if (recommendationsSet) {
+                            nextStepAfterRecommendation()
+                        } else {
+                            validateUserStatus()
+                        }
+                    }
+                ),
+                onStateChange = { invalidateOptionsMenu() }
+            )
         }
     }
 
@@ -152,36 +166,38 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         super.onResume()
         var sendBeginChekout = true
         disposables += viewModel.observeShoppingCart(cartType)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations, isAlcoholPresent) ->
-                               (shoppingCartView as ShoppingCartView).setData(shoppingCart,
-                                                                              universes,
-                                                                              eCommerceAvailable,
-                                                                              benefits,
-                                                                              animations,
-                                                                              shoppingCart.price,
-                                                                              isAlcoholPresent)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                { (shoppingCart, universes, eCommerceAvailable, benefits, animations, isAlcoholPresent) ->
+                    (shoppingCartView as ShoppingCartView).setData(
+                        shoppingCart,
+                        universes,
+                        eCommerceAvailable,
+                        benefits,
+                        animations,
+                        shoppingCart.price,
+                        isAlcoholPresent
+                    )
 
-                               if (shoppingCart.items.isEmpty())
-                                   tagManager.sendEmptyCartViewTag()
-                               else
-                                   tagManager.sendCartViewTag()
-                               if (sendBeginChekout) {
-                                   tagManager.sendDisplayCartECom(this, shoppingCart.items.map { it.cartItem })
-                                   sendBeginChekout = false
-                               }
-                               isEcommerceAvailable = eCommerceAvailable
-
-                           },
-                           {
-                               Timber.e(it.toString())
-                               sendBeginChekout = true
-                           }, {
-                               sendBeginChekout = true
-                           })
+                    if (shoppingCart.items.isEmpty())
+                        tagManager.sendEmptyCartViewTag()
+                    else
+                        tagManager.sendCartViewTag()
+                    if (sendBeginChekout) {
+                        tagManager.sendDisplayCartECom(this, shoppingCart.items.map { it.cartItem })
+                        sendBeginChekout = false
+                    }
+                    isEcommerceAvailable = eCommerceAvailable
+                },
+                {
+                    Timber.e(it.toString())
+                    sendBeginChekout = true
+                }, {
+                sendBeginChekout = true
+            }
+            )
     }
-
 
 /* ******************* */
 /*        Menu         */
@@ -209,7 +225,6 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         return super.onPrepareOptionsMenu(menu)
     }
 
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.empty_shop_cart -> {
@@ -231,7 +246,6 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         } else {
             super.onBackPressed()
         }
-
     }
 
     override fun finish() {
@@ -243,14 +257,21 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
 
     override fun validateCart(isRetry: Boolean) {
         tagManager.sendClickOnValidateCart()
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate), eventLabel = "validation::${tagContext.cartId}")
+        tagManager.tagEvent(
+            this,
+            appellant = getString(R.string.interaction_cart_validate),
+            eventLabel = "validation::${tagContext.cartId}"
+        )
         if (cartType == MKP) {
             tagManager.sendMarkerPlaceTunnelDisplayTag()
-            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate_mkp), eventLabel = null)
+            tagManager.tagEvent(
+                this,
+                appellant = getString(R.string.interaction_cart_validate_mkp),
+                eventLabel = null
+            )
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
             validate(isRetry)
         }
     }
-
 }

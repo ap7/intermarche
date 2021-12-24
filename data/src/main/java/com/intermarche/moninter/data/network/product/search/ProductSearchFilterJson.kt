@@ -5,11 +5,12 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class ProductSearchFilterJson(@SerializedName("id") val id: Int,
-                                   @SerializedName("type") val type: Int,
-                                   @SerializedName("libelle") val name: String,
-                                   @SerializedName("nbProduits") val productCount: Int) : Parcelable {
-
+data class ProductSearchFilterJson(
+    @SerializedName("id") val id: Int,
+    @SerializedName("type") val type: Int,
+    @SerializedName("libelle") val name: String,
+    @SerializedName("nbProduits") val productCount: Int
+) : Parcelable {
 
     fun isEqualsTo(other: Any?): Boolean {
         if (this === other) return true
@@ -43,5 +44,4 @@ data class ProductSearchFilterJson(@SerializedName("id") val id: Int,
         result = 31 * result + name.hashCode()
         return result
     }
-
 }

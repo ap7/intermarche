@@ -4,11 +4,28 @@ import io.reactivex.Single
 
 class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepository) {
 
-    fun getHomeProspectuses(storeId: String, forceLoad: Boolean = false): Single<List<HomeProspectus>> {
+    fun getHomeProspectuses(
+        storeId: String,
+        forceLoad: Boolean = false
+    ): Single<List<HomeProspectus>> {
         return prospectusRepository.getHomeProspectuses(storeId, forceLoad)
     }
 
-    fun getProspectusProductsAndFilters(storeId: String, prospectusId: Int, forceLoad: Boolean = false, query: String? = null, universes: List<Int> = emptyList(), brands: List<String> = emptyList()): Single<ProspectusProducts> {
-        return prospectusRepository.getProspectusProductsAndFilters(prospectusId, forceLoad, query, universes, brands, storeId = storeId)
+    fun getProspectusProductsAndFilters(
+        storeId: String,
+        prospectusId: Int,
+        forceLoad: Boolean = false,
+        query: String? = null,
+        universes: List<Int> = emptyList(),
+        brands: List<String> = emptyList()
+    ): Single<ProspectusProducts> {
+        return prospectusRepository.getProspectusProductsAndFilters(
+            prospectusId,
+            forceLoad,
+            query,
+            universes,
+            brands,
+            storeId = storeId
+        )
     }
 }

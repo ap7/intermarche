@@ -10,14 +10,17 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method.CARD
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method.CHECK
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.*
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.PICKUP
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class PaymentMethodViewModel(
-        private val parentViewModel: PaymentViewModel,
-        private val paymentMethodUseCase: PaymentMethodUseCase
-        ): AutobindedViewModel {
+    private val parentViewModel: PaymentViewModel,
+    private val paymentMethodUseCase: PaymentMethodUseCase
+) : AutobindedViewModel {
 
     // *********************************************
     // * Exposed values
@@ -69,7 +72,6 @@ class PaymentMethodViewModel(
     // * Internal
     // *********************************************
 
-
     private fun onPaymentSelection(selectedPaymentType: DeliveryMethod.PaymentOption.Type?) {
         paymentMethodUseCase.setPayment(selectedPaymentType)
 
@@ -82,25 +84,28 @@ class PaymentMethodViewModel(
     }
 
     private fun updatePaymentInfoDescription() {
-        paymentTypeDesc.set(when(selectedPaymentType) {
-            ONLINE -> R.string.payment_type_desc_online
-            TERMINAL -> R.string.payment_type_desc_terminal
-            PICKUP -> R.string.payment_type_desc_pickup
-            DELIVERY -> R.string.payment_type_desc_delivery
-            null -> R.string.empty
-        })
+        paymentTypeDesc.set(
+            when (selectedPaymentType) {
+                ONLINE -> R.string.payment_type_desc_online
+                TERMINAL -> R.string.payment_type_desc_terminal
+                PICKUP -> R.string.payment_type_desc_pickup
+                DELIVERY -> R.string.payment_type_desc_delivery
+                null -> R.string.empty
+            }
+        )
 
         paymentMethodDescVisible.set(selectedPaymentType != null && selectedPaymentType != ONLINE)
         val selectedPaymentMethods = paymentMethodUseCase.getPaymentMethods(selectedPaymentType)
-        paymentMethodDesc.set(when {
-            selectedPaymentMethods.containsAll(listOf(CARD, CHECK)) ->
-                R.string.payment_method_desc_payment_card_check
-            CARD in selectedPaymentMethods -> R.string.payment_method_desc_payment_card
-            CHECK in selectedPaymentMethods -> R.string.payment_method_desc_check
-            else -> R.string.empty
-        })
+        paymentMethodDesc.set(
+            when {
+                selectedPaymentMethods.containsAll(listOf(CARD, CHECK)) ->
+                    R.string.payment_method_desc_payment_card_check
+                CARD in selectedPaymentMethods -> R.string.payment_method_desc_payment_card
+                CHECK in selectedPaymentMethods -> R.string.payment_method_desc_check
+                else -> R.string.empty
+            }
+        )
     }
-
 
     private fun updateIsValid() {
         isValid.value = selectedPaymentType != null

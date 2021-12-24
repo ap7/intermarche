@@ -9,13 +9,13 @@ import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.mock
+import java.util.Currency
 import org.junit.Before
 import org.junit.Test
 import org.mockito.MockitoAnnotations
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Currency
 
 class OrderPlacedTest {
 
@@ -26,26 +26,32 @@ class OrderPlacedTest {
 
     @Test
     fun should_delegate_pickup_time_order() {
-        val start = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val order = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start))
+        val start =
+            ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        val order =
+            orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start))
         Truth.assertThat(order.pickupDateTime).isEqualTo(start)
     }
 
     @Test
     fun should_zoned_date_time_parsing_method_not_affect_time_slot_equals_result() {
-        //given
-        val startDateWithOffset = ZonedDateTime.parse("2017-01-01T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val endDateWithOffset = ZonedDateTime.parse("2017-01-01T12:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        // given
+        val startDateWithOffset =
+            ZonedDateTime.parse("2017-01-01T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        val endDateWithOffset =
+            ZonedDateTime.parse("2017-01-01T12:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
-        val startDateWithZoneId = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
-        val endDateWithZoneId = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
+        val startDateWithZoneId =
+            ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
+        val endDateWithZoneId =
+            ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
         val timeSlotWithOffset = TimeSlot(startDateWithOffset, endDateWithOffset)
         val timeSlotWithZoneId = TimeSlot(startDateWithZoneId, endDateWithZoneId)
-        //when
+        // when
         val isTimeSlotEqual = timeSlotWithOffset.equals(timeSlotWithZoneId)
 
-        //then
+        // then
         Truth.assertThat(startDateWithOffset != startDateWithZoneId).isTrue()
         Truth.assertThat(endDateWithOffset != endDateWithZoneId).isTrue()
         Truth.assertThat(isTimeSlotEqual).isTrue()
@@ -53,38 +59,38 @@ class OrderPlacedTest {
 
     @Test
     fun should_time_slot_equals_return_true_when_compared_with_itself() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
         val timeSlot = TimeSlot(startDate, endDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(timeSlot)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isTrue()
     }
 
     @Test
     fun should_time_slot_equals_return_true_when_same_start_and_end_time() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
         val timeSlot = TimeSlot(startDate, endDate)
         val otherTimeSlot = TimeSlot(startDate, endDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(otherTimeSlot)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isTrue()
     }
 
     @Test
     fun should_time_slot_equals_return_false_when_compared_with_object_of_other_class() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
@@ -92,31 +98,31 @@ class OrderPlacedTest {
 
         data class MockType(val type: Int)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(MockType(5))
 
-        //then
+        // then
         Truth.assertThat(isEqual).isFalse()
     }
 
     @Test
     fun should_time_slot_equals_return_false_when_compared_with_null_object() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
         val timeSlot = TimeSlot(startDate, endDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(null)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isFalse()
     }
 
     @Test
     fun should_time_slot_equals_return_false_when_start_date_different() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
@@ -125,16 +131,16 @@ class OrderPlacedTest {
         val timeSlot = TimeSlot(startDate, endDate)
         val otherTimeSlot = TimeSlot(otherStartDate, endDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(otherTimeSlot)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isFalse()
     }
 
     @Test
     fun should_time_slot_equals_return_false_when_end_date_different() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
@@ -143,16 +149,16 @@ class OrderPlacedTest {
         val timeSlot = TimeSlot(startDate, endDate)
         val otherTimeSlot = TimeSlot(startDate, otherEndDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(otherTimeSlot)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isFalse()
     }
 
     @Test
     fun should_time_slot_equals_return_false_when_different_start_and_end_date() {
-        //given
+        // given
         val startDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 10, 30), ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(LocalDateTime.of(2017, 1, 1, 12, 30), ZONE_ID_PARIS)
 
@@ -162,10 +168,10 @@ class OrderPlacedTest {
         val timeSlot = TimeSlot(startDate, endDate)
         val otherTimeSlot = TimeSlot(otherStartDate, otherEndDate)
 
-        //when
+        // when
         val isEqual = timeSlot.equals(otherTimeSlot)
 
-        //then
+        // then
         Truth.assertThat(isEqual).isFalse()
     }
 
@@ -233,21 +239,23 @@ class OrderPlacedTest {
     }
 
     private val orderPlaced = OrderPlaced(
-            orderNumber = "orderNumber",
-            storeName = "a_store_name",
-            store = mock(),
-            deliveryMethod = Store.AccessMode.DRIVE,
-            status = Status.CONFIRMED,
-            creationDateTime = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),
-            itemCount = 3,
-            pickupTimeSlot = TimeSlot(ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
-                                      ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)),
-            deliveryDateTime = null,
-            paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
-            totalPayable = 35.5,
-            isCancelable = false,
-            items = listOf(),
-            currency = Currency.getInstance("EUR"),
-            invoiceUrl = null)
-
+        orderNumber = "orderNumber",
+        storeName = "a_store_name",
+        store = mock(),
+        deliveryMethod = Store.AccessMode.DRIVE,
+        status = Status.CONFIRMED,
+        creationDateTime = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),
+        itemCount = 3,
+        pickupTimeSlot = TimeSlot(
+            ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
+            ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)
+        ),
+        deliveryDateTime = null,
+        paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
+        totalPayable = 35.5,
+        isCancelable = false,
+        items = listOf(),
+        currency = Currency.getInstance("EUR"),
+        invoiceUrl = null
+    )
 }

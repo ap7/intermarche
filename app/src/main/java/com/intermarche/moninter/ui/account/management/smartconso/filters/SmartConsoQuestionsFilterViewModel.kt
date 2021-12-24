@@ -22,10 +22,16 @@ import com.intermarche.moninter.ui.widget.SmartConsoRadioButton
 import com.intermarche.moninter.utils.convertDpToPixel
 
 class SmartConsoQuestionsFilterViewModelFactory {
-    fun supply(actualFilters: SmartConsoPreferencesQuestionnaireFilters, smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire) = SmartConsoQuestionsFilterViewModel(actualFilters, smartConsoPreferencesQuestionnaire)
+    fun supply(
+        actualFilters: SmartConsoPreferencesQuestionnaireFilters,
+        smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire
+    ) = SmartConsoQuestionsFilterViewModel(actualFilters, smartConsoPreferencesQuestionnaire)
 }
 
-class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreferencesQuestionnaireFilters, val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire) : ViewModel(), LifecycleObserver {
+class SmartConsoQuestionsFilterViewModel(
+    val actualFilters: SmartConsoPreferencesQuestionnaireFilters,
+    val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire
+) : ViewModel(), LifecycleObserver {
 
     // Orientation
     val backgroundHorizontal = ObservableField<Drawable>()
@@ -37,16 +43,18 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
     val areAllThemesSelected = ObservableBoolean(actualFilters.themesSelected.isEmpty())
 
     // Types
-    val areAllAnswersSelected = ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.ALL)
-    val areAnsweredSelected = ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.ANSWERED)
-    val areUnansweredSelected = ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.UNANSWERED)
+    val areAllAnswersSelected =
+        ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.ALL)
+    val areAnsweredSelected =
+        ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.ANSWERED)
+    val areUnansweredSelected =
+        ObservableBoolean(actualFilters.filteredQuestionsType == SmartConsoPreferencesFilterQuestionsType.UNANSWERED)
 
     // Buttons
     val availableQuestionsButton = ObservableString("")
     val availableQuestionsAlpha = ObservableFloat(getAvailableQuestionsAlphaValue())
 
     val validateLiveData = MutableLiveData<Boolean>()
-
 
     //region Orientation
 
@@ -58,9 +66,11 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
     }
 
     private fun setHorizontalBackground(context: Context) {
-        val defaultUnselectedColorTint = ContextCompat.getColor(context, R.color.score_innit_text_background)
+        val defaultUnselectedColorTint =
+            ContextCompat.getColor(context, R.color.score_innit_text_background)
         val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.filter_group)
-        val idColor = if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) defaultSelectedColorTint else defaultUnselectedColorTint
+        val idColor =
+            if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) defaultSelectedColorTint else defaultUnselectedColorTint
         val gradientDrawable = ContextCompat.getDrawable(context, R.drawable.smartconso_filter_tile)
         if (gradientDrawable is GradientDrawable) {
             gradientDrawable.setStroke(context.convertDpToPixel(2), idColor)
@@ -80,9 +90,11 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
     }
 
     private fun setVerticalBackground(context: Context) {
-        val defaultUnselectedColorTint = ContextCompat.getColor(context, R.color.score_innit_text_background)
+        val defaultUnselectedColorTint =
+            ContextCompat.getColor(context, R.color.score_innit_text_background)
         val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.filter_group)
-        val idColor = if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.VERTICAL) defaultSelectedColorTint else defaultUnselectedColorTint
+        val idColor =
+            if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.VERTICAL) defaultSelectedColorTint else defaultUnselectedColorTint
         val gradientDrawable = ContextCompat.getDrawable(context, R.drawable.smartconso_filter_tile)
         if (gradientDrawable is GradientDrawable) {
             gradientDrawable.setStroke(context.convertDpToPixel(2), idColor)
@@ -102,7 +114,11 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
     }
     //endregion
 
-    fun resetFilters(context: Context, allThemesButton: SmartConsoRadioButton, allQuestionsButton: SmartConsoRadioButton) {
+    fun resetFilters(
+        context: Context,
+        allThemesButton: SmartConsoRadioButton,
+        allQuestionsButton: SmartConsoRadioButton
+    ) {
         actualFilters.orientation = SmartConsoPreferencesFilterOrientation.HORIZONTAL
         initOrientationBackground(context)
 
@@ -113,11 +129,16 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
         allQuestionsButton.checkButton()
     }
 
-    fun getAvailableQuestions(context: Context): String = context.resources.getQuantityString(R.plurals.score_filter_button_questions_filtered, getAvailableQuestions(), getAvailableQuestions())
+    fun getAvailableQuestions(context: Context): String = context.resources.getQuantityString(
+        R.plurals.score_filter_button_questions_filtered,
+        getAvailableQuestions(),
+        getAvailableQuestions()
+    )
 
     private fun getAvailableQuestionsAlphaValue() = if (getAvailableQuestions() == 0) 0.5f else 1f
 
-    private fun getAvailableQuestions() = smartConsoPreferencesQuestionnaire.getAvailableQuestions(actualFilters).size
+    private fun getAvailableQuestions() =
+        smartConsoPreferencesQuestionnaire.getAvailableQuestions(actualFilters).size
 
     fun onValidateClick() {
         if (getAvailableQuestions() > 0) {
@@ -129,13 +150,16 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
         override fun onCheckChanged(button: SmartConsoRadioButton) {
             when (button.id) {
                 R.id.radio_all_questions -> {
-                    actualFilters.filteredQuestionsType = SmartConsoPreferencesFilterQuestionsType.ALL
+                    actualFilters.filteredQuestionsType =
+                        SmartConsoPreferencesFilterQuestionsType.ALL
                 }
                 R.id.radio_answered_questions -> {
-                    actualFilters.filteredQuestionsType = SmartConsoPreferencesFilterQuestionsType.ANSWERED
+                    actualFilters.filteredQuestionsType =
+                        SmartConsoPreferencesFilterQuestionsType.ANSWERED
                 }
                 R.id.radio_unanswered_questions -> {
-                    actualFilters.filteredQuestionsType = SmartConsoPreferencesFilterQuestionsType.UNANSWERED
+                    actualFilters.filteredQuestionsType =
+                        SmartConsoPreferencesFilterQuestionsType.UNANSWERED
                 }
                 R.id.radio_all_themes -> {
                     actualFilters.themesSelected.clear()
@@ -148,6 +172,4 @@ class SmartConsoQuestionsFilterViewModel(val actualFilters: SmartConsoPreference
             availableQuestionsAlpha.set(getAvailableQuestionsAlphaValue())
         }
     }
-
-
 }

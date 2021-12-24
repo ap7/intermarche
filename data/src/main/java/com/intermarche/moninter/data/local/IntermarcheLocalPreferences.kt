@@ -9,7 +9,8 @@ import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems
 
-class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage) : LocalPreferences {
+class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage) :
+    LocalPreferences {
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
@@ -27,7 +28,8 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val GAS_PRICES_ORDER = "gas_prices_order"
         private const val ITM_CACHE_KEY = "ITM_CACHE_KEY"
         private const val USER_SHELVES_DISPLAY_CHOICE = "USER_SHELVES_DISPLAY_CHOICE"
-        private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED = "number_of_time_snack_bar_substitution_showed"
+        private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED =
+            "number_of_time_snack_bar_substitution_showed"
         private const val REDO_ORDER_NEW_FEATURE_KEY = "REDO_ORDER_NEW_FEATURE_KEY"
         private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
         private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
@@ -96,7 +98,8 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun hasAnsweredBetaQuestion(feedbackType: FeedbackType): Boolean {
         synchronized(this) {
-            return preferencesStorage.getSet(USER_BETA_QUESTIONS_ANSWERED).contains(feedbackType.name)
+            return preferencesStorage.getSet(USER_BETA_QUESTIONS_ANSWERED)
+                .contains(feedbackType.name)
         }
     }
 
@@ -118,16 +121,13 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-
     override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
         if (preferencesStorage.contains(key.name)) {
             preferencesStorage.remove(key.name)
         } else {
             preferencesStorage.save(key.name, 1)
         }
-
     }
-
 
     override fun initHomeCustomisationPreferences() {
         val currentVersion = preferencesStorage.getLong(VERSION_HOME_CUSTOMISATION_KEY)
@@ -147,7 +147,6 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
         preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, 0)
         initHomeCustomisationPreferences()
-
     }
 
     override fun rearrangeHomeCustomisationPreferences(keys: List<KeyHomeItems>) {
@@ -261,7 +260,8 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun updateNumberOfShowSubstutionAlertUser() {
         synchronized(this) {
-            val lastNumber = preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
+            val lastNumber =
+                preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
             preferencesStorage.save(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED, lastNumber + 1)
         }
     }
@@ -291,7 +291,10 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     }
 
     override fun increaseInnitFeedbackScanNumber() {
-        preferencesStorage.save(SCAN_INNIT_FEEDBACK_NUMBER, (getInnitFeedbackScanNumber() + 1).toLong())
+        preferencesStorage.save(
+            SCAN_INNIT_FEEDBACK_NUMBER,
+            (getInnitFeedbackScanNumber() + 1).toLong()
+        )
     }
 
     override fun getInnitFeedbackScanNumber(): Int {

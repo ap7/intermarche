@@ -11,20 +11,23 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
 class SignUpTypePartFragment : FullFormFragment() {
 
     companion object {
         fun newInstance() = SignUpTypePartFragment()
     }
 
-    @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject
+    override lateinit var viewModel: SignUpViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         tagManager.sendSecondViewCreateAccountParticular()
         return super.onCreateView(inflater, container, savedInstanceState)
     }
-
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -33,16 +36,29 @@ class SignUpTypePartFragment : FullFormFragment() {
 
     override fun onAccountCreated() {
         if (isAdded) {
-            tagManager.tagEvent(requireActivity(), eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_account_creation_identity_create))
+            tagManager.tagEvent(
+                requireActivity(),
+                eventLabel = getString(R.string.event_label_succes),
+                appellant = getString(R.string.interaction_account_creation_identity_create)
+            )
         }
-        requireActivity().goTo(EmailActivationActivity.createFirstStepIntent(requireActivity(), viewModel.form.email!!))
+        requireActivity().goTo(
+            EmailActivationActivity.createFirstStepIntent(
+                requireActivity(),
+                viewModel.form.email!!
+            )
+        )
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
     }
 
     override fun onError(error: Throwable) {
         if (isAdded) {
-            tagManager.tagEvent(requireActivity(), eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
+            tagManager.tagEvent(
+                requireActivity(),
+                eventLabel = getString(R.string.event_label_fail),
+                appellant = getString(R.string.interaction_account_creation_identity_create)
+            )
         }
         super.onError(error)
     }

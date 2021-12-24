@@ -9,33 +9,61 @@ import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.score.*
-import com.intermarche.moninter.domain.smartconso.*
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
+import com.intermarche.moninter.domain.score.getAvailableQuestions
+import com.intermarche.moninter.domain.score.getThemeFromQuestion
+import com.intermarche.moninter.domain.score.hasAnswer
+import com.intermarche.moninter.domain.score.hasTemporaryAnswer
+import com.intermarche.moninter.domain.score.isAnswered
+import com.intermarche.moninter.domain.score.resetTemporaryAnswers
+import com.intermarche.moninter.domain.score.toAnsweredValues
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOrientation
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.questions.QuestionnaireEndCardButtonAction
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesEndQuestionsViewHolder
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
-class SmartConsoPreferencesQuestionnaireViewModelFactory(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase) {
-    fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) = SmartConsoPreferencesQuestionnaireViewModel(smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, screenSize = screenSize, userProfile = userProfile, smartConsoPreferences = smartConsoPreferences, smartConsoPreferencesUseCase = smartConsoPreferencesUseCase)
+class SmartConsoPreferencesQuestionnaireViewModelFactory(
+    private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+    val userProfile: UserProfile,
+    private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+) {
+    fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) =
+        SmartConsoPreferencesQuestionnaireViewModel(
+            smartConsoPreferencesRepository = smartConsoPreferencesRepository,
+            questionnairePreferencesRepository = questionnairePreferencesRepository,
+            screenSize = screenSize,
+            userProfile = userProfile,
+            smartConsoPreferences = smartConsoPreferences,
+            smartConsoPreferencesUseCase = smartConsoPreferencesUseCase
+        )
 }
 
 const val SCROLL_NO_DELAY = 0
 const val SCROLL_SMALL_DELAY = 500
 
-class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                                                  private val screenSize: DisplayMetrics, var smartConsoPreferences: SmartConsoPreferences?, private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
+class SmartConsoPreferencesQuestionnaireViewModel(
+    private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+    val userProfile: UserProfile,
+    val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+    private val screenSize: DisplayMetrics,
+    var smartConsoPreferences: SmartConsoPreferences?,
+    private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
     val compositeDisposable = CompositeDisposable()
     val scrollToPositionAfterUserAction = MutableLiveData<Pair<Int, Int>>()
@@ -55,7 +83,8 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
 
     // Milestone trigger
     val finishedAllQuestionsLiveData = MutableLiveData<Boolean>()
-    val milestoneLiveData = MutableLiveData<Pair<SmartConsoQuestionnaireMilestone, SmartConsoPreferencesQuestionnaire?>>()
+    val milestoneLiveData =
+        MutableLiveData<Pair<SmartConsoQuestionnaireMilestone, SmartConsoPreferencesQuestionnaire?>>()
 
     // End card button triggered
     val endCardButtonLiveData = MutableLiveData<QuestionnaireEndCardButtonAction>()
@@ -64,14 +93,19 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     private val finished = SmartConsoQuestionnaireMilestone.FINISHED
 
     //region Databinding Utils
-    var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
+    var horizontalScroll =
+        ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
     val themePicto = ObservableInt(0)
     val pictoVisibility = ObservableBoolean(true)
     //endregion
 
     //region RecyclerView Helpers
     fun getLayoutManager(context: Context): LinearLayoutManager {
-        return LinearLayoutManager(context, if (horizontalScroll.get()) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL, false)
+        return LinearLayoutManager(
+            context,
+            if (horizontalScroll.get()) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL,
+            false
+        )
     }
     //endregion
 
@@ -109,37 +143,67 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         }
     }
 
-    private fun sortQuestionnairesQuestions(smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>): ArrayList<SmartConsoPreferencesQuestion> {
+    private fun sortQuestionnairesQuestions(
+        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+    ): ArrayList<SmartConsoPreferencesQuestion> {
         val listAnsweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
-            addAll(smartConsoPreferencesQuestions.filter { question ->
-                question.answeredValue.isNotEmpty() || question.answers?.any { answers -> answers.selected } ?: false
-            })
+            addAll(
+                smartConsoPreferencesQuestions.filter { question ->
+                    question.answeredValue.isNotEmpty() || question.answers?.any { answers -> answers.selected } ?: false
+                }
+            )
         }
         val listUnansweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
-            addAll(smartConsoPreferencesQuestions.filter { question ->
-                question.answeredValue.isEmpty() && question.answers?.none { answers -> answers.selected } ?: true
-            })
+            addAll(
+                smartConsoPreferencesQuestions.filter { question ->
+                    question.answeredValue.isEmpty() && question.answers?.none { answers -> answers.selected } ?: true
+                }
+            )
         }
 
-        lastPositionViewed = if (listUnansweredQuestions.size > 0 && listAnsweredQuestions.size > 0) listAnsweredQuestions.size else 0
+        lastPositionViewed =
+            if (listUnansweredQuestions.size > 0 && listAnsweredQuestions.size > 0) listAnsweredQuestions.size else 0
         return arrayListOf<SmartConsoPreferencesQuestion>().apply {
             addAll(listAnsweredQuestions)
             addAll(listUnansweredQuestions)
         }
     }
 
-    private fun transformQuestionsForAdapter(smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>) {
+    private fun transformQuestionsForAdapter(
+        smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+    ) {
         smartConsoPreferencesQuestionnaire?.let {
             val endQuestionCardOffset = if (!hasQuestionsRemaining()) 1 else 0
 
             rawDisplayedQuestionsEntriesList.clear()
-            rawDisplayedQuestionsEntriesList.addAll(sortQuestionnairesQuestions(smartConsoPreferencesQuestions))
+            rawDisplayedQuestionsEntriesList.addAll(
+                sortQuestionnairesQuestions(
+                    smartConsoPreferencesQuestions
+                )
+            )
             displayedQuestionsEntriesList.clear()
-            displayedQuestionsEntriesList.addAll(rawDisplayedQuestionsEntriesList.map { question ->
-                SmartConsoPreferencesQuestionEntryViewModel(question, it, rawDisplayedQuestionsEntriesList.indexOf(question), rawDisplayedQuestionsEntriesList.size + endQuestionCardOffset, screenSize, horizontalScroll.get(), ::onQuestionIgnored, ::onQuestionValidated)
-            })
+            displayedQuestionsEntriesList.addAll(
+                rawDisplayedQuestionsEntriesList.map { question ->
+                    SmartConsoPreferencesQuestionEntryViewModel(
+                        question,
+                        it,
+                        rawDisplayedQuestionsEntriesList.indexOf(question),
+                        rawDisplayedQuestionsEntriesList.size + endQuestionCardOffset,
+                        screenSize,
+                        horizontalScroll.get(),
+                        ::onQuestionIgnored,
+                        ::onQuestionValidated
+                    )
+                }
+            )
             scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
-            displayedQuestionsEntriesList.add(SmartConsoPreferencesEndQuestionsViewHolder(screenSize, horizontalScroll.get(), { action -> endCardButtonLiveData.value = action }))
+            displayedQuestionsEntriesList.add(
+                SmartConsoPreferencesEndQuestionsViewHolder(
+                    screenSize,
+                    horizontalScroll.get(),
+                    { action -> endCardButtonLiveData.value = action }
+                )
+            )
         }
     }
 
@@ -168,8 +232,10 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     fun sendAnswers() {
-        compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
-                ?: 0).subscribe({
+        compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
+            questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
+                ?: 0
+        ).subscribe({
             Timber.d("All prefs answers sent with success")
         }, {
             Timber.e("Error while sending current answers")
@@ -220,7 +286,9 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         }
     }
 
-    private fun goToNextQuestionIfPossible(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
+    private fun goToNextQuestionIfPossible(
+        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion
+    ) {
         getCurrentPositionFromQuestion(smartConsoPreferencesQuestion)?.let { position ->
             val cardsRemaining = position + 1 < displayedQuestionsEntriesList.size
             val penultimatePos = position + 1 == displayedQuestionsEntriesList.size - 1
@@ -247,7 +315,8 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         }
     }
 
-    private fun hasReachedFourthQuestions() = !fourth.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } >= 3
+    private fun hasReachedFourthQuestions() =
+        !fourth.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } >= 3
 
     private fun hasFinishedAllQuestions() = !hasQuestionsRemaining() && !finished.seen
 
@@ -260,12 +329,15 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
 
     private fun hasQuestionsRemaining() = rawDisplayedQuestionsEntriesList.any { !it.isAnswered() }
 
-    private fun getCurrentPositionFromQuestion(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion): Int? {
+    private fun getCurrentPositionFromQuestion(
+        smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion
+    ): Int? {
         return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })
     }
 
     fun shouldDisplayAlertExit(): Boolean {
-        val enoughAnswers = answersFilled.size >= 3 || smartConsoPreferences?.answers?.size ?: 0 >= 3
+        val enoughAnswers =
+            answersFilled.size >= 3 || smartConsoPreferences?.answers?.size ?: 0 >= 3
         return !enoughAnswers
     }
 
@@ -291,5 +363,4 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         }
     }
     //endregion
-
 }

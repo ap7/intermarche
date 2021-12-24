@@ -8,8 +8,8 @@ import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoSource
 import io.reactivex.ObservableEmitter
 
-
-class AndroidNetworkInfoSource(private val connectivityManager: ConnectivityManager) : NetworkInfoSource {
+class AndroidNetworkInfoSource(private val connectivityManager: ConnectivityManager) :
+    NetworkInfoSource {
     override fun subscribe(emitter: ObservableEmitter<NetworkInfo>) {
         val networkRequest = NetworkRequest.Builder().build()
 
@@ -27,4 +27,3 @@ class AndroidNetworkInfoSource(private val connectivityManager: ConnectivityMana
         return NetworkInfo(connectivityManager.activeNetworkInfo?.isConnected ?: false)
     }
 }
-

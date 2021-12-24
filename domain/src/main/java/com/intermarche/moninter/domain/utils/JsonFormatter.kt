@@ -9,6 +9,7 @@ import com.google.gson.JsonNull
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
+import java.lang.reflect.Type
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
@@ -16,7 +17,6 @@ import org.threeten.bp.OffsetDateTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.temporal.Temporal
-import java.lang.reflect.Type
 
 /**
  * This is a generic serializer for Gson, that will help parse and format `java.time` objects.
@@ -24,13 +24,24 @@ import java.lang.reflect.Type
  * `java.time.*.parse()` that constructs the time object instance. (for now, it works upon
  * the `JSR.3-10` backbports of the `java.time` library)
  */
-private class TemporalSerializer<T : Temporal>(private val outFormatter: DateTimeFormatter, private val parse: (String) -> T) :
-        JsonSerializer<T>, JsonDeserializer<T> {
-    override fun serialize(src: T?, typeOfSrc: Type?, context: JsonSerializationContext): JsonElement =
-            src?.let { JsonPrimitive(outFormatter.format(it)) } ?: JsonNull.INSTANCE
+private class TemporalSerializer<T : Temporal>(
+    private val outFormatter: DateTimeFormatter,
+    private val parse: (String) -> T
+) :
+    JsonSerializer<T>, JsonDeserializer<T> {
+    override fun serialize(
+        src: T?,
+        typeOfSrc: Type?,
+        context: JsonSerializationContext
+    ): JsonElement =
+        src?.let { JsonPrimitive(outFormatter.format(it)) } ?: JsonNull.INSTANCE
 
-    override fun deserialize(json: JsonElement, typeOfT: Type?, context: JsonDeserializationContext): T =
-            parse(json.asString!!)
+    override fun deserialize(
+        json: JsonElement,
+        typeOfT: Type?,
+        context: JsonDeserializationContext
+    ): T =
+        parse(json.asString!!)
 }
 
 /**
@@ -43,11 +54,26 @@ fun buildGson(): Gson {
     val dateTime8601 = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
     val time8601 = DateTimeFormatter.ofPattern("HH:mm:ss")
     return GsonBuilder()
-            .enableComplexMapKeySerialization()
-            .registerTypeAdapter(ZonedDateTime::class.java, TemporalSerializer<ZonedDateTime>(offset8601, ZonedDateTime::parse))
-            .registerTypeAdapter(OffsetDateTime::class.java, TemporalSerializer<OffsetDateTime>(offset8601, OffsetDateTime::parse))
-            .registerTypeAdapter(LocalDateTime::class.java, TemporalSerializer<LocalDateTime>(dateTime8601, LocalDateTime::parse))
-            .registerTypeAdapter(LocalDate::class.java, TemporalSerializer<LocalDate>(DateTimeFormatter.ISO_LOCAL_DATE, LocalDate::parse))
-            .registerTypeAdapter(LocalTime::class.java, TemporalSerializer<LocalTime>(time8601, LocalTime::parse))
-            .create()
+        .enableComplexMapKeySerialization()
+        .registerTypeAdapter(
+            ZonedDateTime::class.java,
+            TemporalSerializer<ZonedDateTime>(offset8601, ZonedDateTime::parse)
+        )
+        .registerTypeAdapter(
+            OffsetDateTime::class.java,
+            TemporalSerializer<OffsetDateTime>(offset8601, OffsetDateTime::parse)
+        )
+        .registerTypeAdapter(
+            LocalDateTime::class.java,
+            TemporalSerializer<LocalDateTime>(dateTime8601, LocalDateTime::parse)
+        )
+        .registerTypeAdapter(
+            LocalDate::class.java,
+            TemporalSerializer<LocalDate>(DateTimeFormatter.ISO_LOCAL_DATE, LocalDate::parse)
+        )
+        .registerTypeAdapter(
+            LocalTime::class.java,
+            TemporalSerializer<LocalTime>(time8601, LocalTime::parse)
+        )
+        .create()
 }

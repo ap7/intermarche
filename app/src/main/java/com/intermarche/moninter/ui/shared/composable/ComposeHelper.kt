@@ -11,8 +11,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 
-
-
 val DP_2 = 2.dp
 val DP_4 = 4.dp
 val DP_8 = 8.dp
@@ -34,7 +32,7 @@ fun quantityStringResource(@PluralsRes id: Int, quantity: Int, vararg formatArgs
 @Composable
 @ReadOnlyComposable
 fun toAnnotatedString(label: Any): AnnotatedString {
-    return when(label) {
+    return when (label) {
         is Int -> AnnotatedString(stringResource(label))
         is String -> AnnotatedString(label)
         is AnnotatedString -> label
@@ -46,7 +44,7 @@ fun toAnnotatedString(label: Any): AnnotatedString {
 @ReadOnlyComposable
 fun toNullableAnnotatedString(label: Any?): AnnotatedString? {
     return if (label == null) null
-    else when(label) {
+    else when (label) {
         is Int -> AnnotatedString(stringResource(label))
         is String -> AnnotatedString(label)
         is AnnotatedString -> label
@@ -57,7 +55,7 @@ fun toNullableAnnotatedString(label: Any?): AnnotatedString? {
 @Composable
 @ReadOnlyComposable
 fun toContentDescription(label: Any): String {
-    return when(label) {
+    return when (label) {
         is Int -> stringResource(label)
         is String -> label
         else -> label.toString()

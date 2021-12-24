@@ -9,7 +9,6 @@ import androidx.databinding.InverseBindingListener
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
 import com.intermarche.moninter.ui.shared.views.OptionalSpinnerAdapter
 
-
 /* *********************************************
  * Databinding methods
  * *********************************************/
@@ -20,7 +19,11 @@ fun setPossibleValues(view: Spinner, possibleValues: List<Pair<Any, String>>) {
 }
 
 @BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
-fun bindSpinnerData(view: Spinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
+fun bindSpinnerData(
+    view: Spinner,
+    newSelectedValue: Any?,
+    changeListener: InverseBindingListener?
+) {
     view.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
             changeListener?.onChange()
@@ -29,15 +32,14 @@ fun bindSpinnerData(view: Spinner, newSelectedValue: Any?, changeListener: Inver
         override fun onNothingSelected(parent: AdapterView<*>) {}
     }
     if (newSelectedValue != null) {
-        val pos = (view.adapter as OptionalSpinnerAdapter).possibleValues.indexOfFirst { it.first == newSelectedValue }
+        val pos =
+            (view.adapter as OptionalSpinnerAdapter).possibleValues.indexOfFirst { it.first == newSelectedValue }
         view.setSelection(pos, false)
     }
 }
 
 @InverseBindingAdapter(attribute = "selectedValue", event = "selectedValueAttrChanged")
 fun captureSelectedValue(view: Spinner): Any = view.selectedItem
-
-
 
 @InverseBindingAdapter(attribute = "selectedReportDate")
 fun getSelectedDate(spinner: Spinner): BilanConsoDateSelected {
@@ -48,7 +50,9 @@ fun getSelectedDate(spinner: Spinner): BilanConsoDateSelected {
 
 fun setSpinnerListener(spinner: Spinner, listener: InverseBindingListener) {
     spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = listener.onChange()
+        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) =
+            listener.onChange()
+
         override fun onNothingSelected(adapterView: AdapterView<*>) = listener.onChange()
     }
 }

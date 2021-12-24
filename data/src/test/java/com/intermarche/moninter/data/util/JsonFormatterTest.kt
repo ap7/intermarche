@@ -4,7 +4,13 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Test
-import org.threeten.bp.*
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
+import org.threeten.bp.OffsetDateTime
+import org.threeten.bp.ZoneId
+import org.threeten.bp.ZoneOffset
+import org.threeten.bp.ZonedDateTime
 
 class JsonFormatterTest {
 
@@ -14,12 +20,16 @@ class JsonFormatterTest {
         val gson = buildGson()
 
         // When
-        val zonedDateTime = gson.fromJson("\"2018-02-05T10:56:00+01:00\"", ZonedDateTime::class.java)
-        val offsetDateTime = gson.fromJson("\"2018-02-05T10:56:00+01:00\"", OffsetDateTime::class.java)
+        val zonedDateTime =
+            gson.fromJson("\"2018-02-05T10:56:00+01:00\"", ZonedDateTime::class.java)
+        val offsetDateTime =
+            gson.fromJson("\"2018-02-05T10:56:00+01:00\"", OffsetDateTime::class.java)
 
         // Then
-        Truth.assertThat(zonedDateTime.toInstant()).isEqualTo(ZonedDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZONE_ID_PARIS).toInstant())
-        Truth.assertThat(offsetDateTime).isEqualTo(OffsetDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZoneOffset.ofHours(1)))
+        Truth.assertThat(zonedDateTime.toInstant())
+            .isEqualTo(ZonedDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZONE_ID_PARIS).toInstant())
+        Truth.assertThat(offsetDateTime)
+            .isEqualTo(OffsetDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZoneOffset.ofHours(1)))
     }
 
     @Test
@@ -54,7 +64,6 @@ class JsonFormatterTest {
         // When
         val localTime = gson.fromJson("\"10:56:00\"", LocalTime::class.java)
 
-
         // Then
         Truth.assertThat(localTime).isEqualTo(LocalTime.of(10, 56, 0))
     }
@@ -66,7 +75,8 @@ class JsonFormatterTest {
 
         // When
         val zoneFormatted = gson.toJson(ZonedDateTime.of(2018, 2, 5, 11, 36, 0, 123, ZONE_ID_PARIS))
-        val offsetFormatted = gson.toJson(OffsetDateTime.of(2018, 2, 5, 11, 36, 0, 456, ZoneOffset.ofHours(1)))
+        val offsetFormatted =
+            gson.toJson(OffsetDateTime.of(2018, 2, 5, 11, 36, 0, 456, ZoneOffset.ofHours(1)))
 
         // Then
         Truth.assertThat(zoneFormatted).isEqualTo("\"2018-02-05T11:36:00+01:00\"")
@@ -119,8 +129,29 @@ class JsonFormatterTest {
         val parsed2 = gson.fromJson("\"2018-10-25T16:11:29.354+02:00\"", OffsetDateTime::class.java)
 
         // Then
-        Truth.assertThat(parsed1).isEqualTo(ZonedDateTime.of(2018, 10, 25, 16, 11, 29, 354000000, ZoneId.ofOffset("", ZoneOffset.ofHours(2))))
-        Truth.assertThat(parsed2).isEqualTo(OffsetDateTime.of(2018, 10, 25, 16, 11, 29, 354000000, ZoneOffset.ofHours(2)))
-
+        Truth.assertThat(parsed1).isEqualTo(
+            ZonedDateTime.of(
+                2018,
+                10,
+                25,
+                16,
+                11,
+                29,
+                354000000,
+                ZoneId.ofOffset("", ZoneOffset.ofHours(2))
+            )
+        )
+        Truth.assertThat(parsed2).isEqualTo(
+            OffsetDateTime.of(
+                2018,
+                10,
+                25,
+                16,
+                11,
+                29,
+                354000000,
+                ZoneOffset.ofHours(2)
+            )
+        )
     }
 }

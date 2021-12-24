@@ -23,7 +23,9 @@ class LoadingSpinnerDrawable
  * @param borderWidth The width of the spinning bar
  * @param arcColor The color of the spinning bar
  */
-(private var animatedView: View?, private val borderWidth: Float, arcColor: Int) : Drawable(), Animatable {
+(private var animatedView: View?, private val borderWidth: Float, arcColor: Int) :
+    Drawable(),
+    Animatable {
     private var valueAnimatorAngle: ValueAnimator? = null
     private var valueAnimatorSweep: ValueAnimator? = null
     private val animatorSet: AnimatorSet?
@@ -59,7 +61,6 @@ class LoadingSpinnerDrawable
         fbounds.right = bounds.right - borderWidth / 2f - .5f
         fbounds.top = bounds.top + borderWidth / 2f + .5f
         fbounds.bottom = bounds.bottom - borderWidth / 2f - .5f
-
     }
 
     /**
@@ -135,7 +136,9 @@ class LoadingSpinnerDrawable
         valueAnimatorAngle!!.interpolator = ANGLE_INTERPOLATOR
         valueAnimatorAngle!!.duration = ANGLE_ANIMATOR_DURATION.toLong()
         valueAnimatorAngle!!.repeatCount = ValueAnimator.INFINITE
-        valueAnimatorAngle!!.addUpdateListener { animation -> currentGlobalAngle = animation.animatedValue as Float }
+        valueAnimatorAngle!!.addUpdateListener { animation ->
+            currentGlobalAngle = animation.animatedValue as Float
+        }
 
         valueAnimatorSweep = ValueAnimator.ofFloat(0f, 360f - 2 * MIN_SWEEP_ANGLE)
         valueAnimatorSweep!!.interpolator = SWEEP_INTERPOLATOR
@@ -159,7 +162,6 @@ class LoadingSpinnerDrawable
                 animatedView?.invalidate()
             }
         }
-
     }
 
     /**
@@ -173,7 +175,6 @@ class LoadingSpinnerDrawable
             currentGlobalAngleOffset = (currentGlobalAngleOffset + MIN_SWEEP_ANGLE * 2) % 360
         }
     }
-
 
     fun dispose() {
         if (valueAnimatorAngle != null) {

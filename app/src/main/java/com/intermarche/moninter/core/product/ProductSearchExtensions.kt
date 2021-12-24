@@ -14,26 +14,32 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 private val Filter.uniqueIdentifier: String
     get() = this.id
 
+data class ProductListResult(
+    val products: List<CellProductModel>,
+    val filters: List<Filter>,
+    val totalProductCount: Int,
+    val lastPageIndex: Int,
+    val totPageCount: Int,
+    val recalculatedTotalItemCount: Int = totalProductCount,
+    val containsAlcohol: Boolean
+)
 
-data class ProductListResult(val products: List<CellProductModel>,
-                             val filters: List<Filter>,
-                             val totalProductCount: Int,
-                             val lastPageIndex: Int,
-                             val totPageCount: Int,
-                             val recalculatedTotalItemCount: Int = totalProductCount,
-                             val containsAlcohol: Boolean)
-
-fun ProductList.addPage(newPage: ProductList,
-                        exceptionReporter: ExceptionReporter?): ProductList {
+fun ProductList.addPage(
+    newPage: ProductList,
+    exceptionReporter: ExceptionReporter?
+): ProductList {
     val (_, previousPageIndex, totalPageCount, previousProducts, _) = this
     val (_, newPageIndex, _, newProducts, _) = newPage
 
     return when {
         newPageIndex == 1 -> newPage
-        (newPageIndex == previousPageIndex + 1) && (newPageIndex <= totalPageCount) -> newPage.copy(products = previousProducts + newProducts)
+        (newPageIndex == previousPageIndex + 1) && (newPageIndex <= totalPageCount) -> newPage.copy(
+            products = previousProducts + newProducts
+        )
         else -> {
             exceptionReporter?.reportException(
-                IndexOutOfBoundsException("Paging problem, requested $newPageIndex when previous page was $previousPageIndex."))
+                IndexOutOfBoundsException("Paging problem, requested $newPageIndex when previous page was $previousPageIndex.")
+            )
             if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this
         }
     }

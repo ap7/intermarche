@@ -31,28 +31,56 @@ class NetworkProductCategoryRepositoryTest {
     @Test
     fun should_get_categories() {
         // Given
-        val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
-                                                                     Headers.Builder().add("etag", "").build())
-        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        val response = Response.success<ProductCategoryResponseJson>(
+            ProductCategoryResponseJson(listOf()),
+            Headers.Builder().add("etag", "").build()
+        )
+        given(
+            api.categories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(
+            Single.create<Response<ProductCategoryResponseJson>> { emitter ->
+                emitter.onSuccess(
+                    response
+                )
+            }
+        )
         // Then
         repository.getCategories("", "")
-                .test()
-                .assertNoErrors()
-                .assertComplete()
+            .test()
+            .assertNoErrors()
+            .assertComplete()
     }
 
     @Test
     fun should_nullify_lastHash_when_is_forceLoad() {
-        //Given
-        val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
-                                                                     Headers.Builder().add("etag", "").build())
-        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
-        //When
+        // Given
+        val response = Response.success<ProductCategoryResponseJson>(
+            ProductCategoryResponseJson(listOf()),
+            Headers.Builder().add("etag", "").build()
+        )
+        given(
+            api.categories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(
+            Single.create<Response<ProductCategoryResponseJson>> { emitter ->
+                emitter.onSuccess(
+                    response
+                )
+            }
+        )
+        // When
         val test = repository.getCategories("abcd", "", forceLoad = true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertComplete()
+            .assertComplete()
 
         then(api).should(once()).categories(isNull(), any(), any())
     }
@@ -60,31 +88,57 @@ class NetworkProductCategoryRepositoryTest {
     @Test
     fun should_error_when_get_categories_fails() {
         // Given
-        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onError(Exception()) })
+        given(
+            api.categories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(
+            Single.create<Response<ProductCategoryResponseJson>> { emitter ->
+                emitter.onError(
+                    Exception()
+                )
+            }
+        )
         // Then
         repository.getCategories("", "")
-                .test()
-                .assertError { true }
+            .test()
+            .assertError { true }
     }
 
     @Test
     fun should_not_modified_error_when_categories_fails_for_304() {
         // Given
-        val response = Response.error<ProductCategoryResponseJson>(mock(),
-                                                                   okhttp3.Response.Builder()
-                                                                           .code(304)
-                                                                           .message("")
-                                                                           .protocol(Protocol.HTTP_1_0)
-                                                                           .request(Request.Builder()
-                                                                                            .url("http://ere/e")
-                                                                                            .build())
-                                                                           .build())
-        given(api.categories(any(), any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        val response = Response.error<ProductCategoryResponseJson>(
+            mock(),
+            okhttp3.Response.Builder()
+                .code(304)
+                .message("")
+                .protocol(Protocol.HTTP_1_0)
+                .request(
+                    Request.Builder()
+                        .url("http://ere/e")
+                        .build()
+                )
+                .build()
+        )
+        given(
+            api.categories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(
+            Single.create<Response<ProductCategoryResponseJson>> { emitter ->
+                emitter.onSuccess(
+                    response
+                )
+            }
+        )
         // Then
         repository.getCategories("", "")
-                .test()
-                .assertError { it is NotModifiedException }
+            .test()
+            .assertError { it is NotModifiedException }
     }
-
-
 }

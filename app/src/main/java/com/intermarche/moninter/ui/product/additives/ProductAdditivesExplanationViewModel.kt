@@ -19,11 +19,22 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import timber.log.Timber
 
-class ProductAdditivesExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository, private val getProductDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(additives: List<Additive>) = ProductAdditivesExplanationViewModel(additives, scoreLevelsRepository, getProductDetailsInteractor)
+class ProductAdditivesExplanationViewModelFactory(
+    private val scoreLevelsRepository: ScoreLevelsRepository,
+    private val getProductDetailsInteractor: GetProductDetailsInteractor
+) {
+    fun supply(additives: List<Additive>) = ProductAdditivesExplanationViewModel(
+        additives,
+        scoreLevelsRepository,
+        getProductDetailsInteractor
+    )
 }
 
-class ProductAdditivesExplanationViewModel(private val additives: List<Additive>, private val scoreLevelsRepository: ScoreLevelsRepository, private val getProductDetailsInteractor: GetProductDetailsInteractor) : ViewModel() {
+class ProductAdditivesExplanationViewModel(
+    private val additives: List<Additive>,
+    private val scoreLevelsRepository: ScoreLevelsRepository,
+    private val getProductDetailsInteractor: GetProductDetailsInteractor
+) : ViewModel() {
 
     val observableAdditives = ObservableArrayList<ProductAdditiveViewHolder>()
     var disposable = CompositeDisposable()
@@ -34,26 +45,35 @@ class ProductAdditivesExplanationViewModel(private val additives: List<Additive>
     fun clearDisposable() = disposable.dispose()
 
     fun getAllAdditivesDetails() {
-        disposable.add(Single.zip(
+        disposable.add(
+            Single.zip(
                 scoreLevelsRepository.getScoreAdditiveLevel(),
                 getProductDetailsInteractor.getAdditiveDetails(additives.joinToString { it.key }),
                 BiFunction<List<ScoreAdditiveLevel>, List<AdditiveDetail>, List<ProductAdditiveViewHolder>> { levelDetail, additiveDetail ->
                     additiveDetail.sortedBy {
                         it.level
                     }.mapIndexed { index, detail ->
-                        ProductAdditiveViewHolder(detail, levelDetail.firstOrNull { it.key == detail.level?.key }, listenerAdditiveClick = ::onTileClicked, listenerSeeSources = { detailTest ->
-                            seeSourcesLiveData.value = detailTest
-                            true
-                        }, opened = index == 0)
+                        ProductAdditiveViewHolder(
+                            detail,
+                            levelDetail.firstOrNull { it.key == detail.level?.key },
+                            listenerAdditiveClick = ::onTileClicked,
+                            listenerSeeSources = { detailTest ->
+                                seeSourcesLiveData.value = detailTest
+                                true
+                            },
+                            opened = index == 0
+                        )
                     }
-                })
+                }
+            )
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({
                     observableAdditives.addAll(it)
                 }, {
                     Timber.e(it)
-                }))
+                })
+        )
     }
 
     private fun onTileClicked(detail: AdditiveDetail) {
@@ -64,6 +84,9 @@ class ProductAdditivesExplanationViewModel(private val additives: List<Additive>
         }
     }
 
-    fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-    fun getDecorations(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    fun getLayoutManager(context: Context) =
+        LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+
+    fun getDecorations(context: Context) =
+        listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 }

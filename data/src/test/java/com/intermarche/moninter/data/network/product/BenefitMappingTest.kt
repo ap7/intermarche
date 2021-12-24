@@ -15,7 +15,10 @@ import org.mockito.junit.MockitoJUnitRunner
 class BenefitMappingTest {
 
     private lateinit var data: Data
-    @Mock private lateinit var mockPreferences: SharedPreferences
+
+    @Mock
+    private lateinit var mockPreferences: SharedPreferences
+
     @Before
     fun before() {
         data = Data()
@@ -24,12 +27,14 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_immediate_reduction_with_amount() {
-        Truth.assertThat(data.json.amountImmediateReduction.toBenefit()).isEqualTo(data.domain.amountImmediateReduction)
+        Truth.assertThat(data.json.amountImmediateReduction.toBenefit())
+            .isEqualTo(data.domain.amountImmediateReduction)
     }
 
     @Test
     fun should_map_immediate_reduction_with_percentage() {
-        Truth.assertThat(data.json.percentageImmediateReduction.toBenefit()).isEqualTo(data.domain.percentageImmediateReduction)
+        Truth.assertThat(data.json.percentageImmediateReduction.toBenefit())
+            .isEqualTo(data.domain.percentageImmediateReduction)
     }
 
     @Test(expected = Exception::class)
@@ -39,40 +44,52 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_loyalty_card_benefit_with_amount() {
-        Truth.assertThat(data.json.amountLoyaltyBenefit.toBenefit()).isEqualTo(data.domain.amountLoyaltyCardBenefit)
+        Truth.assertThat(data.json.amountLoyaltyBenefit.toBenefit())
+            .isEqualTo(data.domain.amountLoyaltyCardBenefit)
     }
 
     @Test
     fun should_map_loyalty_card_benefit_with_percentage() {
-        Truth.assertThat(data.json.percentageLoyaltyBenefit.toBenefit()).isEqualTo(data.domain.percentageLoyaltyCardBenefit)
+        Truth.assertThat(data.json.percentageLoyaltyBenefit.toBenefit())
+            .isEqualTo(data.domain.percentageLoyaltyCardBenefit)
     }
 
     @Test
     fun should_map_bundle_discount_with_percentage() {
-        Truth.assertThat(data.json.percentageBundleDiscount.toBenefit()).isEqualTo(data.domain.percentageBundleDiscount)
+        Truth.assertThat(data.json.percentageBundleDiscount.toBenefit())
+            .isEqualTo(data.domain.percentageBundleDiscount)
     }
 
     @Test
     fun should_map_bundle_discount_with_amount() {
-        Truth.assertThat(data.json.amountBundleDiscount.toBenefit()).isEqualTo(data.domain.amountBundleDiscount)
+        Truth.assertThat(data.json.amountBundleDiscount.toBenefit())
+            .isEqualTo(data.domain.amountBundleDiscount)
     }
 
     @Test
     fun should_map_bundle_discount_with_unit() {
-        Truth.assertThat(data.json.unitBundleDiscount.toBenefit()).isEqualTo(data.domain.unitBundleDiscount)
+        Truth.assertThat(data.json.unitBundleDiscount.toBenefit())
+            .isEqualTo(data.domain.unitBundleDiscount)
     }
 
     @Test
     fun should_map_prospectus_benefit() {
-        FeatureFlippingLocal.isTesting=true
-        Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.currentlyBenefit)
+        FeatureFlippingLocal.isTesting = true
+        Truth.assertThat(data.json.prospectusBenefit.toBenefit())
+            .isEqualTo(data.domain.currentlyBenefit)
     }
 
     @Test
     fun should_map_good_deal_benefit() {
-        FeatureFlippingLocal.isTesting=true
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
-        Truth.assertThat(data.json.goodDealBenefit.toBenefit()).isEqualTo(data.domain.goodDealBenefit)
+        FeatureFlippingLocal.isTesting = true
+        given(
+            mockPreferences.getBoolean(
+                FeatureFlippingConfig.getBonPlanId(),
+                false
+            )
+        ).willAnswer { true }
+        Truth.assertThat(data.json.goodDealBenefit.toBenefit())
+            .isEqualTo(data.domain.goodDealBenefit)
     }
 
     @Test(expected = Exception::class)

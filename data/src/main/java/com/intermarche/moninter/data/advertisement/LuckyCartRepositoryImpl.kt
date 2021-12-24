@@ -12,7 +12,11 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartGameResponse
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.Single
 
-class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val luckyCartGameApi: LuckyCartGameApi, val onlinePreferences: OnlinePreferences) : LuckyCartRepository {
+class LuckyCartRepositoryImpl(
+    val luckyCartApi: LuckyCartApi,
+    val luckyCartGameApi: LuckyCartGameApi,
+    val onlinePreferences: OnlinePreferences
+) : LuckyCartRepository {
 
     companion object {
         private const val FALLBACK_USER_ID = "unknown"
@@ -33,30 +37,41 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val luckyCartGameA
             adsEmplacements = it
             Single.just(it)
         }
-
-
     }
 
-    override fun getAd(pdvId: String, pageType: LUCKY_CART_PAGE_TYPE, categoryId: String?): Single<LuckyCartAd> {
+    override fun getAd(
+        pdvId: String,
+        pageType: LUCKY_CART_PAGE_TYPE,
+        categoryId: String?
+    ): Single<LuckyCartAd> {
         return getEmplacements(pdvId)
-                .map {
-                    when (pageType) {
-                        PAGE_HOME -> adsEmplacements?.homepage?.firstOrNull()
-                                ?: throw Throwable("NO LuckyCart for ${pageType.pageName}")
-                        PAGE_CATEGORIES -> it.categories?.firstOrNull { id -> id == "$LUCKY_CART_KEY_CATEGORIES$categoryId" }
-                                ?: throw Throwable("NO LuckyCart for ${pageType.pageName} $categoryId")
-                        PAGE_SHOP -> it.boutiques?.firstOrNull { id -> id == "$LUCKY_CART_KEY_CATEGORIES$categoryId" }
-                                ?: throw Throwable("NO LuckyCart for ${pageType.pageName} $categoryId")
-                        PAGE_DISCOUNT -> it.promotions?.firstOrNull()
-                                ?: throw  Throwable("NO LuckyCart for ${pageType.pageName}")
-                    }
-                }.flatMap {
-                    luckyCartApi.getAd(getUserId(), pageType = pageType.pageName, it)
+            .map {
+                when (pageType) {
+                    PAGE_HOME -> adsEmplacements?.homepage?.firstOrNull()
+                        ?: throw Throwable("NO LuckyCart for ${pageType.pageName}")
+                    PAGE_CATEGORIES -> it.categories?.firstOrNull { id -> id == "$LUCKY_CART_KEY_CATEGORIES$categoryId" }
+                        ?: throw Throwable("NO LuckyCart for ${pageType.pageName} $categoryId")
+                    PAGE_SHOP -> it.boutiques?.firstOrNull { id -> id == "$LUCKY_CART_KEY_CATEGORIES$categoryId" }
+                        ?: throw Throwable("NO LuckyCart for ${pageType.pageName} $categoryId")
+                    PAGE_DISCOUNT -> it.promotions?.firstOrNull()
+                        ?: throw Throwable("NO LuckyCart for ${pageType.pageName}")
                 }
+            }.flatMap {
+                luckyCartApi.getAd(getUserId(), pageType = pageType.pageName, it)
+            }
     }
 
-    override fun trackClick(campaign: String?, space: String?, pdvId: String): Single<List<String>> {
-        return if (!campaign.isNullOrBlank() && !space.isNullOrBlank()) luckyCartApi.trackClick(getUserId(), campaign, space, pdvId) else Single.error<List<String>>(Throwable("Tracking error"))
+    override fun trackClick(
+        campaign: String?,
+        space: String?,
+        pdvId: String
+    ): Single<List<String>> {
+        return if (!campaign.isNullOrBlank() && !space.isNullOrBlank()) luckyCartApi.trackClick(
+            getUserId(),
+            campaign,
+            space,
+            pdvId
+        ) else Single.error<List<String>>(Throwable("Tracking error"))
     }
 
     override fun clear() {
@@ -64,13 +79,11 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val luckyCartGameA
     }
 
     private fun getUserId(): String = onlinePreferences.getAuthProfile()?.accountId
-            ?: FALLBACK_USER_ID
-
+        ?: FALLBACK_USER_ID
 
     override fun getGameAd(optInGame: Boolean): Single<LuckyCartGameResponse> {
         return Single.just(optInGame).flatMap {
             if (it) luckyCartGameApi.getGameAd(getUserId()) else Single.error(Throwable("LuckyCart GAME not enabled"))
-
         }
     }
 }

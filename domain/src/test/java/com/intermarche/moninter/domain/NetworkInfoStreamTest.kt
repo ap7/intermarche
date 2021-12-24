@@ -68,5 +68,4 @@ class NetworkInfoStreamTest {
         stream.add(NetworkInfo(true))
         observer.assertValueCount(2)
     }
-
 }

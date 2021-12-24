@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 
-
 object CriteoProductFetched {
     private val productFetched = mutableMapOf<String, StoProduct>()
     private fun addProduct(product: Product) {
@@ -22,8 +21,6 @@ object CriteoProductFetched {
     fun getStoProductById(id: String): StoProduct? {
         return productFetched[id]
     }
-
-
 }
 
 fun Product.toStoProduct(quantity: Int? = null): StoProduct {

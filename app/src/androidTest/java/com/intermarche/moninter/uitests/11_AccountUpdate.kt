@@ -10,15 +10,14 @@ import com.intermarche.moninter.uitests.utils.BaseTest
 import com.intermarche.moninter.uitests.utils.waitForViewHidden
 import com.intermarche.moninter.uitests.utils.waitUntilActivityVisible
 import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertDisplayed
-import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertNotDisplayed
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
 import com.schibsted.spain.barista.interaction.BaristaEditTextInteractions.writeTo
 import com.schibsted.spain.barista.interaction.BaristaListInteractions.clickListItem
 import com.schibsted.spain.barista.interaction.BaristaSpinnerInteractions.clickSpinnerItem
+import java.util.Date
 import org.junit.Test
-import java.util.*
 
-class `11_AccountUpdate`: BaseTest() {
+class `11_AccountUpdate` : BaseTest() {
     init {
         startConnected = true
     }
@@ -48,7 +47,6 @@ class `11_AccountUpdate`: BaseTest() {
 
         assertDisplayed(uniqueCellPhone)
     }
-
 
     @Test
     fun addAddress() {
@@ -94,6 +92,5 @@ class `11_AccountUpdate`: BaseTest() {
         clickOn(R.id.account_item_info)
         waitUntilActivityVisible<AccountInfoActivity>()
         takeScreenshot("AccountInfoActivity")
-
     }
 }

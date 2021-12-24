@@ -4,14 +4,15 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryIma
 import com.intermarche.moninter.data.network.product.category.ProductCategoryImageFormat.PORTRAIT
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
-internal fun ProductCategoryJson.toCategory() = ProductCategory(categoryId!!,
-                                                                name!!,
-                                                                imageUrl,
-                                                                productCount ?: 0,
-                                                                categories?.isNotEmpty() ?: false,
-                                                                getImageHomeUrl(),
-                                                                isPresentAlcoholProduct)
-
+internal fun ProductCategoryJson.toCategory() = ProductCategory(
+    categoryId!!,
+    name!!,
+    imageUrl,
+    productCount ?: 0,
+    categories?.isNotEmpty() ?: false,
+    getImageHomeUrl(),
+    isPresentAlcoholProduct
+)
 
 fun ProductCategoryJson.getImageHomeUrl() = images?.firstOrNull { it.format == PORTRAIT }?.url
 

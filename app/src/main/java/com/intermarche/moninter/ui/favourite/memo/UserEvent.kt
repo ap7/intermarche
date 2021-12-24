@@ -18,7 +18,10 @@ sealed class UserEvent {
 
     class MemoInputRequest(private val memoItem: MemoItem?) : UserEvent() {
         override fun action(context: Activity) {
-            context.goTo(MemoInputActivity.createIntent(context, memoItem = memoItem), MemoInputActivity.REQUEST_MEMO_INPUT)
+            context.goTo(
+                MemoInputActivity.createIntent(context, memoItem = memoItem),
+                MemoInputActivity.REQUEST_MEMO_INPUT
+            )
         }
     }
 
@@ -28,5 +31,4 @@ sealed class UserEvent {
             Timber.d("UserEvent: OCRRequest -> goto OCRActivity")
         }
     }
-
 }

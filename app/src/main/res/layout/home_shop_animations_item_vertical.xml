@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel"/>
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel" />
     </data>
 
     <LinearLayout
@@ -31,7 +31,7 @@
             android:layout_height="63dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:importantForAccessibility="no"
-            tools:src="@drawable/bg_product_placeholder"/>
+            tools:src="@drawable/bg_product_placeholder" />
 
         <TextView
             android:id="@+id/textView"
@@ -45,7 +45,7 @@
             android:lines="3"
             android:text="@{model.text}"
             android:textAlignment="center"
-            tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
+            tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux" />
     </LinearLayout>
 
 

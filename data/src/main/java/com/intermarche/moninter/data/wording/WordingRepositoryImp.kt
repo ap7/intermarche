@@ -10,7 +10,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import timber.log.Timber
 
-class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContract, val cache: Cache<WordingCache>) : WordingRepository {
+class WordingRepositoryImp(
+    private val remoteConfigContract: RemoteConfigContract,
+    val cache: Cache<WordingCache>
+) : WordingRepository {
 
     companion object {
         const val cacheKey = "wording"
@@ -29,34 +32,32 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
     @SuppressLint("CheckResult")
     override fun syncWording() {
         remoteConfigContract.getRemoteConfigString(REMOTE_WORDING_KEY)
-                .subscribeOn(ItmSchedulers.io())
-                .map {
-                    return@map Gson().fromJson(it, Map::class.java)
+            .subscribeOn(ItmSchedulers.io())
+            .map {
+                return@map Gson().fromJson(it, Map::class.java)
+            }
+            .map {
+                val map: MutableMap<String, String> = mutableMapOf()
+                it.forEach { entry ->
+                    val key = entry.key
+                    val value = entry.value
+                    if (key is String && value is String) map[key] = value
                 }
-                .map {
-                    val map: MutableMap<String, String> = mutableMapOf()
-                    it.forEach { entry ->
-                        val key = entry.key
-                        val value = entry.value
-                        if (key is String && value is String) map[key] = value
-                    }
-                    return@map WordingCache(map)
+                return@map WordingCache(map)
+            }
+            .map {
+                cache.drop(cacheKey)
+                cache.put(cacheKey, it)
+                true
+            }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    Timber.d("sync wording $it")
+                },
+                {
+                    Timber.e(it)
                 }
-                .map {
-                    cache.drop(cacheKey)
-                    cache.put(cacheKey, it)
-                    true
-                }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               Timber.d("sync wording $it")
-                           },
-                           {
-                               Timber.e(it)
-                           })
-
-
+            )
     }
-
-
 }

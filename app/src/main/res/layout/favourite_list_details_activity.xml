@@ -8,54 +8,61 @@
 
         <import type="android.view.View" />
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel" />
-        <variable name="shoppingCartToolbarViewModel"
+
+        <variable
+            name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
 
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/favourite_list_products"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/favourite_list_products"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipChildren="false"
         android:transitionGroup="false">
 
-        <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:transitionGroup="false"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar"
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 android:transitionGroup="true"
                 android:transitionName="@string/shared_elt_toolbar"
                 app:navigationIcon="@drawable/ic_arrow_back">
 
-                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="end">
 
                     <!-- Search View -->
-                    <include layout="@layout/toolbar_search"
+                    <include
+                        layout="@layout/toolbar_search"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:layout_constraintBottom_toBottomOf="parent"
                         bind:model="@{shoppingCartToolbarViewModel}"
                         app:layout_constraintEnd_toStartOf="@+id/cart"
-                        app:layout_constraintTop_toTopOf="parent"
-                        />
+                        app:layout_constraintTop_toTopOf="parent" />
                     <!-- Shopping Cart -->
-                    <include android:id="@+id/cart"
+                    <include
+                        android:id="@+id/cart"
                         layout="@layout/toolbar_shopping_cart_summary"
                         android:layout_width="@dimen/width_shooping_cart_toolbar"
                         bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
                         android:layout_height="match_parent"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        />
+                        app:layout_constraintTop_toTopOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.appcompat.widget.Toolbar>
@@ -63,24 +70,28 @@
         </com.google.android.material.appbar.AppBarLayout>
 
 
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar style="@style/AppTheme.Progress.Horizontal"
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            style="@style/AppTheme.Progress.Horizontal"
             visible="@{model.isLoading}"
             android:indeterminate="true"
             android:transitionGroup="false"
             app:layout_anchor="@+id/toolbar"
             app:layout_anchorGravity="bottom" />
 
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:layout_width="match_parent"
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:enabled="@{model.visibilityPullToRefresh}"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:onRefreshListener="@{() -> model.onRefresh()}"
             app:refreshing="@{model.isLoading}">
 
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <include layout="@layout/commons_scrollable_empty_state"
+                <include
+                    layout="@layout/commons_scrollable_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_gravity="center"
@@ -89,7 +100,8 @@
                     bind:model="@{model.emptyStateViewModel}"
                     tools:visibility="gone" />
 
-                <include android:id="@+id/headerContainer"
+                <include
+                    android:id="@+id/headerContainer"
                     layout="@layout/usual_product_list_header"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/value_40dp"
@@ -102,7 +114,8 @@
 
                     tools:visibility="gone" />
 
-                <androidx.recyclerview.widget.RecyclerView android:id="@+id/products_lists"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/products_lists"
                     autobind="@{model.productsViewModel}"
                     itemDecoration="@{model.itemDecoration}"
                     lastPositionReached="@{() -> model.onLastPositionReached()}"
@@ -118,7 +131,8 @@
                     app:layout_constraintTop_toBottomOf="@+id/headerContainer"
                     tools:listitem="@layout/product_list_item" />
 
-                <include android:id="@+id/add_all_items_section"
+                <include
+                    android:id="@+id/add_all_items_section"
                     layout="@layout/add_all_items_layout"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"

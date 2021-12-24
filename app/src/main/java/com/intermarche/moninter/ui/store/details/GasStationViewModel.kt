@@ -18,8 +18,9 @@ import io.reactivex.rxkotlin.plusAssign
 import java.text.SimpleDateFormat
 
 class GasStationViewModel(
-        val store: Store,
-        val gasStationUseCase: GasStationUseCase) {
+    val store: Store,
+    val gasStationUseCase: GasStationUseCase
+) {
     val isShown = ObservableBoolean(false)
     val isOpen247 = ObservableBoolean(false)
     val hasGasPrices = ObservableBoolean(false)
@@ -40,28 +41,33 @@ class GasStationViewModel(
         hasGasPrices.set(false)
         gasPrices.add(LoaderAutobindedViewModel())
         compositeDisposable += gasStationUseCase.getPrices(store)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ prices ->
-                    gasPrices.clear()
-                    hasGasPrices.set(true)
-                    // All items have the same updateDate, so just take the first.
-                    prices.firstOrNull()?.updateDate?.let {
-                        val formatter = SimpleDateFormat("d MMMM yyyy")
-                        updateDate.set(formatter.format(it))
-                    }
-                    gasPrices.addAll(prices.map { GasPriceViewModel(it) })
-                }, {
-                    gasPrices.clear()
-                    gasPrices.add(EmptyStateViewModel(
-                            titleRes = it.toCommonErrorStringRes(false),
-                            infoRes = R.string.store_detail_gas_prices_error_desc,
-                            actions = listOf(
-                                ActionViewModel(actionRes = R.string.retry,
-                                                isPrimary = true,
-                                                onClick = ::refreshGasPrices))
-                    ))
-                })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ prices ->
+                gasPrices.clear()
+                hasGasPrices.set(true)
+                // All items have the same updateDate, so just take the first.
+                prices.firstOrNull()?.updateDate?.let {
+                    val formatter = SimpleDateFormat("d MMMM yyyy")
+                    updateDate.set(formatter.format(it))
+                }
+                gasPrices.addAll(prices.map { GasPriceViewModel(it) })
+            }, {
+                gasPrices.clear()
+                gasPrices.add(
+                    EmptyStateViewModel(
+                        titleRes = it.toCommonErrorStringRes(false),
+                        infoRes = R.string.store_detail_gas_prices_error_desc,
+                        actions = listOf(
+                            ActionViewModel(
+                                actionRes = R.string.retry,
+                                isPrimary = true,
+                                onClick = ::refreshGasPrices
+                            )
+                        )
+                    )
+                )
+            })
     }
 
     // Lifecycle
@@ -77,5 +83,4 @@ class GasStationViewModel(
     fun onCleared() {
         compositeDisposable.clear()
     }
-
 }

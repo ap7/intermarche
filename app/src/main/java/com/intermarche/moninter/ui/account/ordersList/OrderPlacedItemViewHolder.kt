@@ -19,13 +19,21 @@ import com.intermarche.moninter.ui.marketplace.isDataAvailableToShowDateIndicati
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, val clickOnMkpCommand
-: MutableLiveData<OrderPlacedV2Created>, private val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderPlacedItemViewHolder(
+    private val orderPlaced: OrderPlacedV2Created,
+    val clickOnMkpCommand:
+        MutableLiveData<OrderPlacedV2Created>,
+    private val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
+    override val layout: Int = R.layout.order_placed_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
     val deliveryIcon = orderPlaced.shippingDetails?.shippingTypeEnum?.toImageResource() ?: 0
     val itemsCount = arrayOf(orderPlaced.itemCount)
     val isShippingFree = orderPlaced.shippingDetails?.price == 0.0
-    val shippingPrice = PriceFormatter.format(price = orderPlaced.shippingDetails?.price
-            ?: 0.0)
+    val shippingPrice = PriceFormatter.format(
+        price = orderPlaced.shippingDetails?.price
+            ?: 0.0
+    )
     val transactionId = orderPlaced.id
     val amount = PriceFormatter.format(price = orderPlaced.amount)
     val orderLeadTimeDate = orderPlaced.shippingDetails?.leadTimeToShipDate ?: ""
@@ -36,10 +44,10 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, v
     }
 
     val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status)
-            ?: orderPlaced.status.color
+        ?: orderPlaced.status.color
     val seller = orderPlaced.seller.name
-    val shippingVisible = orderPlaced.status.shouldShowDateIndicative() && orderPlaced.isDataAvailableToShowDateIndicative()
-
+    val shippingVisible =
+        orderPlaced.status.shouldShowDateIndicative() && orderPlaced.isDataAvailableToShowDateIndicative()
 
     fun onClick(view: View) {
         if (orderPlaced.status.hasMoreDataToShow) {
@@ -48,7 +56,12 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, v
     }
 }
 
-class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlacedV2MinimInfo, val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_creation_in_progress_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderPlacedCreationInProgressItemView(
+    private val orderPlaced: OrderPlacedV2MinimInfo,
+    val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
+    override val layout: Int = R.layout.order_placed_creation_in_progress_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
     val transactionId = orderPlaced.id
     fun getStatusText(context: Context): String {
         return orderPlaced.status.toStatusLabel(remoteOrderStatusConfig, AndroidResources(context))
@@ -59,7 +72,5 @@ class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlaced
     }
 
     val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status)
-            ?: orderPlaced.status.color
-
+        ?: orderPlaced.status.color
 }
-

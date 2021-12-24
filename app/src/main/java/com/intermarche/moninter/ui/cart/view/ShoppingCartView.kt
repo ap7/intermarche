@@ -11,30 +11,43 @@ import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.NO_ECOMM
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.UNDEFINED
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 
-class ShoppingCartView(private val filledView: FilledCartView,
-                       private val emptyView: EmptyCartView,
-                       private val noEcommerceView: NoEcommerceCartView,
-                       private val footerView: FooterCartView,
-                       private val onStateChange: (State) -> Unit) : BaseShoppingCartView() {
+class ShoppingCartView(
+    private val filledView: FilledCartView,
+    private val emptyView: EmptyCartView,
+    private val noEcommerceView: NoEcommerceCartView,
+    private val footerView: FooterCartView,
+    private val onStateChange: (State) -> Unit
+) : BaseShoppingCartView() {
 
-
-    fun setData(shoppingCart: UiCart,
-                universes: List<ProductCategory>,
-                eCommerceAvailable: Boolean,
-                uiBenefit: UiCartBenefits?,
-                animations: ShoppingCartAnimationsViewModel?,
-                totalPrice: String,
-                isAlcoholPresent: Boolean = false) {
-        updateViews(shoppingCart, universes, eCommerceAvailable, uiBenefit, animations, totalPrice, isAlcoholPresent)
+    fun setData(
+        shoppingCart: UiCart,
+        universes: List<ProductCategory>,
+        eCommerceAvailable: Boolean,
+        uiBenefit: UiCartBenefits?,
+        animations: ShoppingCartAnimationsViewModel?,
+        totalPrice: String,
+        isAlcoholPresent: Boolean = false
+    ) {
+        updateViews(
+            shoppingCart,
+            universes,
+            eCommerceAvailable,
+            uiBenefit,
+            animations,
+            totalPrice,
+            isAlcoholPresent
+        )
     }
 
-    private fun updateViews(shoppingCart: UiCart,
-                            universes: List<ProductCategory>,
-                            eCommerceAvailable: Boolean,
-                            uiBenefit: UiCartBenefits?,
-                            animations: ShoppingCartAnimationsViewModel?,
-                            totalPrice: String,
-                            isAlcoholPresent: Boolean) {
+    private fun updateViews(
+        shoppingCart: UiCart,
+        universes: List<ProductCategory>,
+        eCommerceAvailable: Boolean,
+        uiBenefit: UiCartBenefits?,
+        animations: ShoppingCartAnimationsViewModel?,
+        totalPrice: String,
+        isAlcoholPresent: Boolean
+    ) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (shoppingCart.items.isEmpty()) changeState(EMPTY)

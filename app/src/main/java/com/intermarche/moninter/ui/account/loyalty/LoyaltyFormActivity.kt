@@ -10,7 +10,6 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
@@ -45,14 +44,14 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.wording
 import javax.inject.Inject
 
-
 class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
     }
 
-    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
+    @Inject
+    override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val optinContainer by bindView<ViewGroup>(R.id.optin_container)
 
@@ -70,7 +69,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
-
     private val optinEmailItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_itm)
     private val optinSmsItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms_itm)
     private val optinEmailPartner by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_partner)
@@ -79,7 +77,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinTitlePartners by bindView<TextView>(R.id.optin_message_partners)
 
     private val tosAgeTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
-
 
     private val button by bindView<Button>(R.id.full_form_next_button)
 
@@ -174,7 +171,12 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             textChangeListener = {
                 viewModel.form.phone = it
             }
-            validator = { value, required -> PhoneField(ANY, { viewModel.form.country }).validate(value, required) }
+            validator = { value, required ->
+                PhoneField(ANY, { viewModel.form.country }).validate(
+                    value,
+                    required
+                )
+            }
         }
 
         buildingInput.apply {
@@ -191,7 +193,9 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         postCodeInput.apply {
             wording = viewModel.form.postCode
             textChangeListener = viewModel.form::postCode::set
-            validator = { value, required -> Field.PostCodeField({ viewModel.form.country }).validate(value, required) }
+            validator = { value, required ->
+                Field.PostCodeField({ viewModel.form.country }).validate(value, required)
+            }
         }
 
         cityInput.apply {
@@ -216,7 +220,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             addOnOptionChangeListener { value -> viewModel.form.optinEmailItm = value }
             viewModel.form.optinEmailItm?.let { value = it }
         }
-        optinSmsPartner.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSmsPartner.validator =
+            SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
         optinSmsPartner.apply {
             addOnOptionChangeListener { value -> viewModel.form.optinSmsPartner = value }
             viewModel.form.optinSmsPartner?.let { value = it }
@@ -232,7 +237,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             viewModel.form.optoutCommunications?.let { isChecked = it }
         }
 
-        optinTitlePartners.text = getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
+        optinTitlePartners.text =
+            getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
         optinTitlePartners.setOnClickListener { openCustomTab(getStringI18N(R.string.optin_account_creation_form_partners_link)) }
     }
 
@@ -248,7 +254,11 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private fun attemptNext() {
         if (formValidator.validateForm()) {
             tagManager.sendAdjustFidCreationEvent()
-            tagManager.tagEvent(this, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_loyalty_create_validate))
+            tagManager.tagEvent(
+                this,
+                eventLabel = getString(R.string.event_label_succes),
+                appellant = getString(R.string.interaction_loyalty_create_validate)
+            )
             goTo(LoyaltyTosActivity.createIntent(this))
         }
     }

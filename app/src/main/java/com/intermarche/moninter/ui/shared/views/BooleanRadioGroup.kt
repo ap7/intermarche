@@ -25,39 +25,48 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.view_boolean_radio_group.view.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.view_boolean_radio_group.view.*
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.error as errorView
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.title as titleView
 
-
 @BindingMethods(
-        BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"),
-        BindingMethod(type = BooleanRadioGroup::class, attribute = "label", method = "setLabel")
+    BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"),
+    BindingMethod(type = BooleanRadioGroup::class, attribute = "label", method = "setLabel")
 )
-@InverseBindingMethods(InverseBindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "getValue"))
-class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : LinearLayout(context, attrs, defStyleAttr), FormInputValidator {
+@InverseBindingMethods(
+    InverseBindingMethod(
+        type = BooleanRadioGroup::class,
+        attribute = "value",
+        method = "getValue"
+    )
+)
+class BooleanRadioGroup @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : LinearLayout(context, attrs, defStyleAttr), FormInputValidator {
 
     companion object {
         val yesIds = listOf(
-                R.id.yes,
-                R.id.full_form_optin_email_yes,
-                R.id.full_form_optin_mail_yes,
-                R.id.full_form_optin_sms_yes,
-                R.id.full_form_optin_email_partner_yes,
-                R.id.full_form_optin_sms_partner_yes,
-                R.id.full_form_optin_groupement_yes,
-                R.id.full_form_optin_share_details_yes
+            R.id.yes,
+            R.id.full_form_optin_email_yes,
+            R.id.full_form_optin_mail_yes,
+            R.id.full_form_optin_sms_yes,
+            R.id.full_form_optin_email_partner_yes,
+            R.id.full_form_optin_sms_partner_yes,
+            R.id.full_form_optin_groupement_yes,
+            R.id.full_form_optin_share_details_yes
         )
         val noIds = listOf(
-                R.id.no,
-                R.id.full_form_optin_email_no,
-                R.id.full_form_optin_mail_no,
-                R.id.full_form_optin_sms_no,
-                R.id.full_form_optin_email_partner_no,
-                R.id.full_form_optin_sms_partner_no,
-                R.id.full_form_optin_groupement_no,
-                R.id.full_form_optin_share_details_no
+            R.id.no,
+            R.id.full_form_optin_email_no,
+            R.id.full_form_optin_mail_no,
+            R.id.full_form_optin_sms_no,
+            R.id.full_form_optin_email_partner_no,
+            R.id.full_form_optin_sms_partner_no,
+            R.id.full_form_optin_groupement_no,
+            R.id.full_form_optin_share_details_no
         )
     }
 
@@ -89,12 +98,14 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             label = attributes.getString(styleable.BooleanRadioGroup_label)
             gaName = attributes.getString(styleable.BooleanRadioGroup_gaName)
 
-            val titleTextAppearance = attributes.getResourceId(R.styleable.BooleanRadioGroup_titleTextAppearance, -1)
+            val titleTextAppearance =
+                attributes.getResourceId(R.styleable.BooleanRadioGroup_titleTextAppearance, -1)
             if (titleTextAppearance != -1) {
                 TextViewCompat.setTextAppearance(titleView, titleTextAppearance)
             }
 
-            val errorTextAppearance = attributes.getResourceId(R.styleable.BooleanRadioGroup_errorTextAppearance, -1)
+            val errorTextAppearance =
+                attributes.getResourceId(R.styleable.BooleanRadioGroup_errorTextAppearance, -1)
             if (errorTextAppearance != -1) {
                 TextViewCompat.setTextAppearance(errorView, errorTextAppearance)
             }
@@ -162,7 +173,8 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
         return radio_group.checkedRadioButtonId == -1
     }
 
-    var validator: Field<Boolean?> = DelegatedField { Either(it != null, R.string.signup_error_field_required) }
+    var validator: Field<Boolean?> =
+        DelegatedField { Either(it != null, R.string.signup_error_field_required) }
 
     override fun validate(checkIfEmpty: Boolean): Boolean {
         if (!checkIfEmpty && value == null) {
@@ -189,7 +201,6 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
 
     override val view: View
         get() = this
-
 }
 
 @BindingAdapter("valueAttrChanged")

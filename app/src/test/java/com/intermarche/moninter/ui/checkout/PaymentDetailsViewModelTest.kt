@@ -7,12 +7,12 @@ import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.utils.given
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import java.util.Locale
 
 @RunWith(MockitoJUnitRunner::class)
 class PaymentDetailsViewModelTest {
@@ -36,11 +36,11 @@ class PaymentDetailsViewModelTest {
 
         // When
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = fees,
-                cashbackValue = cashback,
-                discountValue = discountCode,
-                couponValue = 0.0
+            cartPrice = cartPrice,
+            fees = fees,
+            cashbackValue = cashback,
+            discountValue = discountCode,
+            couponValue = 0.0
         )
 
         // Then
@@ -66,19 +66,19 @@ class PaymentDetailsViewModelTest {
         // Given
         val cartPrice = 25.0
         val fees = listOf(
-                Fee(Fee.Type.PREPARATION, Amount(3.0, false)),
-                Fee(Fee.Type.VOLUME, Amount(0.0, true)),
-                Fee(Fee.Type.LOCATION, Amount(1.0, false))
+            Fee(Fee.Type.PREPARATION, Amount(3.0, false)),
+            Fee(Fee.Type.VOLUME, Amount(0.0, true)),
+            Fee(Fee.Type.LOCATION, Amount(1.0, false))
         )
         val cashback = 0.0
 
         // When
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = fees,
-                cashbackValue = cashback,
-                discountValue = discountCode,
-                couponValue = 0.0
+            cartPrice = cartPrice,
+            fees = fees,
+            cashbackValue = cashback,
+            discountValue = discountCode,
+            couponValue = 0.0
         )
 
         // Then
@@ -114,11 +114,11 @@ class PaymentDetailsViewModelTest {
 
         // When
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = fees,
-                cashbackValue = cashback,
-                discountValue = discountCode,
-                couponValue = 0.0
+            cartPrice = cartPrice,
+            fees = fees,
+            cashbackValue = cashback,
+            discountValue = discountCode,
+            couponValue = 0.0
         )
 
         // Then
@@ -149,11 +149,11 @@ class PaymentDetailsViewModelTest {
 
         // When
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = fees,
-                cashbackValue = cashback,
-                discountValue = discountCode,
-                couponValue = 0.0
+            cartPrice = cartPrice,
+            fees = fees,
+            cashbackValue = cashback,
+            discountValue = discountCode,
+            couponValue = 0.0
         )
 
         // Then
@@ -184,11 +184,11 @@ class PaymentDetailsViewModelTest {
 
         // When
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = fees,
-                cashbackValue = cashback,
-                discountValue = discountCode,
-                couponValue = coupon
+            cartPrice = cartPrice,
+            fees = fees,
+            cashbackValue = cashback,
+            discountValue = discountCode,
+            couponValue = coupon
         )
 
         // Then
@@ -215,23 +215,22 @@ class PaymentDetailsViewModelTest {
 
     @Test
     fun should_ignore_fee_when_free() {
-        //Given
+        // Given
         val cartPrice = 10.0
         val fee = Fee(Fee.Type.DELIVERY, Amount(24.0, true))
         val feeNotFree = Fee(Fee.Type.DELIVERY, Amount(9.0, false))
         val viewModel = PaymentDetailsViewModel(
-                cartPrice = cartPrice,
-                fees = listOf(fee,feeNotFree),
-                cashbackValue = 0.0,
-                discountValue = 0.0,
-                couponValue = 0.0
+            cartPrice = cartPrice,
+            fees = listOf(fee, feeNotFree),
+            cashbackValue = 0.0,
+            discountValue = 0.0,
+            couponValue = 0.0
         )
 
-        //When
+        // When
         val totalPrice = viewModel.totalPrice
 
-        //Then
+        // Then
         assertThat(totalPrice).isEqualTo(19.0)
     }
-
 }

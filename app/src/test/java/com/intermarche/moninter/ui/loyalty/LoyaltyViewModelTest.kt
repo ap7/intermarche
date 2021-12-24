@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -35,7 +34,6 @@ import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
-import com.intermarche.moninter.ui.store.Data.Domain
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -44,6 +42,7 @@ import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -57,9 +56,6 @@ import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
-import java.util.*
-
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class LoyaltyViewModelTest {
@@ -69,27 +65,36 @@ class LoyaltyViewModelTest {
 
     @Mock
     lateinit var loyaltyRepository: LoyaltyRepository
+
     @Mock
     lateinit var userProfile: UserProfile
+
     @Mock
     lateinit var accountService: AccountService
+
     @Mock
     lateinit var storeRepository: StoreRepository
+
     @Mock
     lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
+
     @Mock
     lateinit var localPreferences: LocalPreferences
+
     @Mock
     lateinit var userSession: UserSession
+
     @Mock
     lateinit var stickersUseCase: StickersUseCase
+
     @Mock
     lateinit var mockPrefs: SharedPreferences
+
     @Mock
     lateinit var storesManager: UserStoresManager
+
     @Mock
     lateinit var paramsUseCase: RemoteParamsUseCase
-
 
     lateinit var viewModel: LoyaltyViewModel
 
@@ -100,20 +105,42 @@ class LoyaltyViewModelTest {
         val account = mock<Account>()
         FeatureFlippingLocal.init(mockPrefs)
         given(userProfile.getAccount()).willReturn(account)
-        given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
-        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
+        given(storeRepository.getStoreDetails(any(), any())).willReturn(
+            Single.error(
+                RuntimeException("Test error : mock it yourself !")
+            )
+        )
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(
+            Single.just(
+                DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
+            )
+        )
         given(localPreferences.isLSUpdateRequested()).willReturn(false)
         given(stickersUseCase.getOperationBanner()).willReturn(Single.error(NoDataAvailableException()))
         WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn("Créer ma carte")
-        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn("Activer ma carte")
+        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn(
+            "Créer ma carte"
+        )
+        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn(
+            "Activer ma carte"
+        )
         given(paramsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
+        viewModel = LoyaltyViewModel(
+            loyaltyRepository,
+            userProfile,
+            accountService,
+            getUserVouchersInteractor,
+            localPreferences,
+            userSession,
+            stickersUseCase,
+            storesManager,
+            paramsUseCase
+        )
     }
 
     @Test
     fun should_get_an_empty_state_with_create_car_has_card_when_not_authenticated() {
-        //Given
+        // Given
         given(userSession.isSignedIn()).willReturn(false)
         // When
         viewModel.refresh()
@@ -128,17 +155,16 @@ class LoyaltyViewModelTest {
 
     @Test
     fun should_get_an_empty_state_when_requesting_activation() {
-        //Given
+        // Given
         given(localPreferences.isLSUpdateRequested()).willReturn(true)
 
-        //When
+        // When
         viewModel.refresh()
 
-        //Then
+        // Then
         val emptyState = viewModel.emptyState.value
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
-
     }
 
     @Test
@@ -156,13 +182,23 @@ class LoyaltyViewModelTest {
     @Test
     fun should_format_loyalty_bonus() {
         val now = ZonedDateTime.now()
-        val loyaltyState = createLoyaltyState(visitsInProgress = 2,
-                minVisitsForBonus = 4,
-                dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
-                balance = 5010)
+        val loyaltyState = createLoyaltyState(
+            visitsInProgress = 2,
+            minVisitsForBonus = 4,
+            dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
+            balance = 5010
+        )
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(now), any(), eq(false), any())).willReturn(Single.just(loyaltyState))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(now),
+                any(),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(loyaltyState))
         given(userSession.isSignedIn()).willReturn(true)
         viewModel.refresh()
 
@@ -178,11 +214,25 @@ class LoyaltyViewModelTest {
     @Test
     fun should_map_reset_balance_when_reset_is_present() {
         /* GIVEN */
-        val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        val loyaltyState = createLoyaltyState(
+            reset = BalanceReset(
+                1250,
+                LocalDate.of(2018, 1, 5),
+                LocalDate.of(2018, 1, 7)
+            )
+        )
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
         given(userSession.isSignedIn()).willReturn(true)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), eq(false), any())).willReturn(Single.just(loyaltyState))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(),
+                eq(true),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
         viewModel.refresh()
@@ -205,7 +255,15 @@ class LoyaltyViewModelTest {
         given(userProfile.getAccount()).willReturn(onlineAccount)
         given(userSession.isSignedIn()).willReturn(true)
 
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), eq(false), any())).willReturn(Single.just(loyaltyState))
+        BDDMockito.given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(),
+                eq(true),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
         viewModel.refresh()
@@ -222,7 +280,15 @@ class LoyaltyViewModelTest {
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isPro = true))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userSession.isSignedIn()).willReturn(true)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        eCommerceServices = listOf(mock())
+                    )
+                )
+            )
+        )
 
         // When
         viewModel.refresh()
@@ -238,7 +304,13 @@ class LoyaltyViewModelTest {
     fun should_show_fidInProgress_empty_state_when_fidelity_is_pending() {
         // Given
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isLoyaltyPending = true))
-        given(accountService.fetchAccount(any())).willReturn(Single.just(onlineAccount.copy(isLoyaltyPending = true)))
+        given(accountService.fetchAccount(any())).willReturn(
+            Single.just(
+                onlineAccount.copy(
+                    isLoyaltyPending = true
+                )
+            )
+        )
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
 
@@ -308,8 +380,10 @@ class LoyaltyViewModelTest {
     @Test
     fun should_try_and_reload_data_when_data_is_already_present_but_for_another_account() {
         // Given
-        val loyaltyIdentifier1 = LoyaltyIdentifiers("number1", "firstname", "lastname", LocalDate.now())
-        val loyaltyIdentifier2 = LoyaltyIdentifiers("number2", "firstname", "lastname", LocalDate.now())
+        val loyaltyIdentifier1 =
+            LoyaltyIdentifiers("number1", "firstname", "lastname", LocalDate.now())
+        val loyaltyIdentifier2 =
+            LoyaltyIdentifiers("number2", "firstname", "lastname", LocalDate.now())
 
         val account1 = mock<Account>().apply {
             given(this.firstName).willReturn("firstname")
@@ -328,13 +402,28 @@ class LoyaltyViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(
-                account1, // First call
-                account2 // Second call
+            account1, // First call
+            account2 // Second call
         )
 
-
-        given(loyaltyRepository.getLoyaltyInfos(eq(loyaltyIdentifier1), any(), any(), any(), any())).willReturn(Single.just(loyaltyState1))
-        given(loyaltyRepository.getLoyaltyInfos(eq(loyaltyIdentifier2), any(), any(), any(), any())).willReturn(Single.just(loyaltyState2))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                eq(loyaltyIdentifier1),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(Single.just(loyaltyState1))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                eq(loyaltyIdentifier2),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(Single.just(loyaltyState2))
 
         // When 1
         viewModel.refresh()
@@ -343,8 +432,20 @@ class LoyaltyViewModelTest {
         // Then 2
         assertThat(viewModel.hasData.get()).isTrue()
         assertThat(viewModel.emptyState.value).isNull()
-        verify(loyaltyRepository, once()).getLoyaltyInfos(eq(loyaltyIdentifier1), any(now()), any(), eq(false), any())
-        verify(loyaltyRepository, once()).getLoyaltyInfos(eq(loyaltyIdentifier2), any(now()), any(), eq(false), any())
+        verify(loyaltyRepository, once()).getLoyaltyInfos(
+            eq(loyaltyIdentifier1),
+            any(now()),
+            any(),
+            eq(false),
+            any()
+        )
+        verify(loyaltyRepository, once()).getLoyaltyInfos(
+            eq(loyaltyIdentifier2),
+            any(now()),
+            any(),
+            eq(false),
+            any()
+        )
     }
 
     /* *********************************************
@@ -448,10 +549,17 @@ class LoyaltyViewModelTest {
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(now()), any(), eq(false), any())).willReturn(Single.just(createLoyaltyState()))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(now()),
+                any(),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(createLoyaltyState()))
         given(userSession.isSignedIn()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(true)
-
 
         // When
         viewModel.refreshData(force = true)
@@ -483,12 +591,25 @@ class LoyaltyViewModelTest {
     @Test
     fun should_load_vouchers_when_loyalty_is_available() {
         // Given
-        val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        val loyaltyState = createLoyaltyState(
+            reset = BalanceReset(
+                1250,
+                LocalDate.of(2018, 1, 5),
+                LocalDate.of(2018, 1, 7)
+            )
+        )
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
-        given(loyaltyRepository.getLoyaltyInfos(
-                any(), any(), eq(false), eq(false), any())).willReturn(Single.just(loyaltyState))
-        given(getUserVouchersInteractor.getUserVouchers()).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(), any(), eq(false), eq(false), any()
+            )
+        ).willReturn(Single.just(loyaltyState))
+        given(getUserVouchersInteractor.getUserVouchers()).willReturn(
+            Single.just(
+                DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
+            )
+        )
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -502,14 +623,18 @@ class LoyaltyViewModelTest {
      * Helpers
      * *********************************************/
 
-    private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",
-                                   storeId: String = "12345",
-                                   visitsInProgress: Int = 0,
-                                   minVisitsForBonus: Int = 4,
-                                   dateTime: ZonedDateTime = ZonedDateTime.now(),
-                                   balance: Long = 374,
-                                   reset: BalanceReset? = null): LoyaltyState {
-        return LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
+    private fun createLoyaltyState(
+        loyaltyNumber: String = "1234567890123456789",
+        storeId: String = "12345",
+        visitsInProgress: Int = 0,
+        minVisitsForBonus: Int = 4,
+        dateTime: ZonedDateTime = ZonedDateTime.now(),
+        balance: Long = 374,
+        reset: BalanceReset? = null
+    ): LoyaltyState {
+        return LoyaltyState(
+            infos = LoyaltyState.Infos(
+                loyaltyNumber = loyaltyNumber,
                 visitsInProgress = visitsInProgress,
                 minVisitsForBonus = minVisitsForBonus,
                 balance = balance,
@@ -518,26 +643,40 @@ class LoyaltyViewModelTest {
                 bonusSentence = "Encore 2 visites !!!",
                 balanceReset = reset,
                 operational = true,
-                stickersBalances = emptyList()),
-                status = LoyaltyState.Status.OK)
+                stickersBalances = emptyList()
+            ),
+            status = LoyaltyState.Status.OK
+        )
     }
 
     @Test
     fun should_display_stickers_banners() {
         // Given
         given(stickersUseCase.getOperationBanner()).willReturn(
-                Single.just(Banner(
-                        id = FID_STICKERS,
-                        screen = "fid",
-                        url = "banner.png",
-                        target = "PYR",
-                        startDate = null,
-                        endDate = null)))
+            Single.just(
+                Banner(
+                    id = FID_STICKERS,
+                    screen = "fid",
+                    url = "banner.png",
+                    target = "PYR",
+                    startDate = null,
+                    endDate = null
+                )
+            )
+        )
 
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(now()), any(), eq(false), any())).willReturn(Single.just(createLoyaltyState()))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(now()),
+                any(),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(createLoyaltyState()))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -551,18 +690,30 @@ class LoyaltyViewModelTest {
     fun should_go_to_specific_stickers_operation_when_click() {
         // Given
         given(stickersUseCase.getOperationBanner()).willReturn(
-                Single.just(Banner(
-                        id = FID_STICKERS,
-                        screen = "fid",
-                        url = "banner.png",
-                        target = "PYR",
-                        startDate = null,
-                        endDate = null)))
+            Single.just(
+                Banner(
+                    id = FID_STICKERS,
+                    screen = "fid",
+                    url = "banner.png",
+                    target = "PYR",
+                    startDate = null,
+                    endDate = null
+                )
+            )
+        )
 
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(now()), any(), eq(false), any())).willReturn(Single.just(createLoyaltyState()))
+        given(
+            loyaltyRepository.getLoyaltyInfos(
+                any(),
+                any(now()),
+                any(),
+                eq(false),
+                any()
+            )
+        ).willReturn(Single.just(createLoyaltyState()))
         given(userSession.isSignedIn()).willReturn(true)
 
         // When
@@ -574,4 +725,3 @@ class LoyaltyViewModelTest {
         assertEquals("PYR", viewModel.actionGoToStickersActivity.getEventValue())
     }
 }
-

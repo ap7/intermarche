@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -8,7 +7,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
+            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -29,7 +28,7 @@
             app:imageResource="@{model.accessModeDrawable}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_drive"/>
+            tools:src="@drawable/ic_drive" />
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
@@ -46,7 +45,7 @@
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed"
-            tools:text="Drive Auto"/>
+            tools:text="Drive Auto" />
 
         <TextView
             android:id="@+id/store_access_mode_cell_detail"
@@ -60,7 +59,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
-            tools:text="Lundi 03 Juillet, 09:00 - 18:00"/>
+            tools:text="Lundi 03 Juillet, 09:00 - 18:00" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

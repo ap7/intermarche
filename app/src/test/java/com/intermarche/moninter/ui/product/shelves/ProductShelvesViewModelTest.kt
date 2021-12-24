@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -13,11 +15,9 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
-import java.util.Locale
-import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.store.Data as storeData
 
 class ProductShelvesViewModelTest {
 
@@ -52,8 +52,8 @@ class ProductShelvesViewModelTest {
         observable.onNext(listOf(category2))
         // Then
         observer.assertNoErrors()
-                .assertNotComplete()
-                .assertValueCount(1)
+            .assertNotComplete()
+            .assertValueCount(1)
         then(repository).should(never()).refresh(any(), any())
     }
 
@@ -62,12 +62,18 @@ class ProductShelvesViewModelTest {
         // Given
         val store = storeData.domain.store
         val storeStatusPresent = StorePresent(store)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy((store.copy(eCommerceServices = listOf(mock()))))))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                storeStatusPresent.copy(
+                    (store.copy(eCommerceServices = listOf(mock())))
+                )
+            )
+        )
         // Then
         viewModel.observeSearchAvailability()
-                .test()
-                .assertValueCount(1)
-                .assertValue(true)
+            .test()
+            .assertValueCount(1)
+            .assertValue(true)
     }
 
     @Test
@@ -75,12 +81,18 @@ class ProductShelvesViewModelTest {
         // Given
         val store = storeData.domain.store
         val storeStatusPresent = StorePresent(store)
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store.copy(eCommerceServices = emptyList()))))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                storeStatusPresent.copy(
+                    store.copy(eCommerceServices = emptyList())
+                )
+            )
+        )
         // Then
         viewModel.observeSearchAvailability()
-                .test()
-                .assertValueCount(1)
-                .assertValue(false)
+            .test()
+            .assertValueCount(1)
+            .assertValue(false)
     }
 }
 

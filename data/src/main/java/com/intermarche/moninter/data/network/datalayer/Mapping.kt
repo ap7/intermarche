@@ -5,31 +5,32 @@ import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 
-
 fun DataLayerJson.toDomain(store: Store, account: Account?): DataLayer {
-    return DataLayer(storeCity = storeCity,
-                     storeName = store.fullStoreName,
-                     storeEcommerceStatus = storeEcommerceStatus,
-                     storeIdITM = storeIdITM,
-                     storeIdNTF = storeIdNTF,
-                     storeItmRegion = storeItmRegion,
-                     storeMinimumOrderValues = storeMinimumOrderValues,
-                     storeNextSlots = storeNextSlots,
-                     storeOnlinePaymentServices = storeOnlinePaymentServices,
-                     storeOrderServices = storeOrderServices,
-                     storePostalcode = storePostalcode,
-                     storeVocation = storeVocation ?: store.modelLabel,
-                     userAccountType = userAccountType,
-                     userCardHolder = userCardHolder,
-                     userContactChannelOptin = userContactChannelOptin,
-                     userEcustomerStat = userEcustomerStat,
-                     userId = userId,
-                     userIdWeb = userIdWeb,
-                     userLogin = userLogin,
-                     userEmail = account?.email,
-                     userNewsletterSubscription = userNewsletterSubscription,
-                     userSegRfm = userSegRfm,
-                     rucId = rcuId,
-                     userIdRcuSha256 = userIdRcuSha256,
-                     userIdSha256 = userIdSha256)
+    return DataLayer(
+        storeCity = storeCity,
+        storeName = store.fullStoreName,
+        storeEcommerceStatus = storeEcommerceStatus,
+        storeIdITM = storeIdITM,
+        storeIdNTF = storeIdNTF,
+        storeItmRegion = storeItmRegion,
+        storeMinimumOrderValues = storeMinimumOrderValues,
+        storeNextSlots = storeNextSlots,
+        storeOnlinePaymentServices = storeOnlinePaymentServices,
+        storeOrderServices = storeOrderServices,
+        storePostalcode = storePostalcode,
+        storeVocation = storeVocation ?: store.modelLabel,
+        userAccountType = userAccountType,
+        userCardHolder = userCardHolder,
+        userContactChannelOptin = userContactChannelOptin,
+        userEcustomerStat = userEcustomerStat,
+        userId = userId,
+        userIdWeb = userIdWeb,
+        userLogin = userLogin,
+        userEmail = account?.email,
+        userNewsletterSubscription = userNewsletterSubscription,
+        userSegRfm = userSegRfm,
+        rucId = rcuId,
+        userIdRcuSha256 = userIdRcuSha256,
+        userIdSha256 = userIdSha256
+    )
 }

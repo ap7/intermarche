@@ -19,11 +19,11 @@ import com.intermarche.moninter.utils.DividerViewHolder
 import com.intermarche.moninter.utils.isNullOrEmpty
 
 class SellerPackagesViewModel(
-        private val seller: SynchronizedItems.CartSeller,
-        mainViewModel: PackagesSellerMainViewModel,
-        totalCommandUseCase: TotalCommandUseCase,
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase
-    ): ViewModel(), LifecycleObserver {
+    private val seller: SynchronizedItems.CartSeller,
+    mainViewModel: PackagesSellerMainViewModel,
+    totalCommandUseCase: TotalCommandUseCase,
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase
+) : ViewModel(), LifecycleObserver {
     private val packages = chooseDeliveryUseCase.getSellerPackages(seller.id)
 
     val onAllPackedPicked: MutableLiveData<Boolean> = MutableLiveData(false)
@@ -36,51 +36,65 @@ class SellerPackagesViewModel(
     var isMessageVisible = ObservableBoolean(!chooseDeliveryUseCase.isDeliveryMessageAccepted())
 
     init {
-        autoBindedViewModels.add(CartHeaderViewModel(
+        autoBindedViewModels.add(
+            CartHeaderViewModel(
                 sellerId = seller.id,
-                sellerName = seller.name?: "",
+                sellerName = seller.name ?: "",
                 cartNumber = mainViewModel.getCurrentCartIndex(),
                 cartsCount = totalCommandUseCase.sellerCount,
                 price = seller.amount ?: 0.0,
                 productCount = totalCommandUseCase.getProductCount(seller.id),
-                clearCart = null))
+                clearCart = null
+            )
+        )
 
         packages.filter { !it.allowedShippingTypes.isNullOrEmpty() }.forEachIndexed { index, pack ->
             autoBindedViewModels.add(SellerPackageHeader(index + 1))
 
             chooseDeliveryUseCase.zipWithCartItems(seller.id, pack.items)
-                .forEach {  (packageItem, cartItem) ->
-                autoBindedViewModels.add(SellerPackageProductItem(
-                        label = cartItem.product.decorateLabel,
-                        image = cartItem.product.imageUrl,
-                        quantity = packageItem.quantity))
+                .forEach { (packageItem, cartItem) ->
+                    autoBindedViewModels.add(
+                        SellerPackageProductItem(
+                            label = cartItem.product.decorateLabel,
+                            image = cartItem.product.imageUrl,
+                            quantity = packageItem.quantity
+                        )
+                    )
 
-                autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.grey_border))
-            }
+                    autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.grey_border))
+                }
 
             pack.allowedShippingTypes?.forEach {
-                autoBindedViewModels.add(ShippingPackageChoosePackageItemViewModel(
-                    packId = index,
-                    timeToShip = pack.leadTimeToShip,
-                    shippingType = it,
-                    onPackageChosen = { packId, shippingType ->
-                         autoBindedViewModels
-                            .filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
-                            .filter { item ->
-                                item.packId == packId && shippingType.type != item.shippingType.type }
-                            .forEach { viewModel ->
-                                viewModel.checked.set(false)
-                            }
-                        packages[index].let{ packageItem ->
-                                packageChosenMap[packId] = packageItem.copy(pickedShippingType= shippingType)
+                autoBindedViewModels.add(
+                    ShippingPackageChoosePackageItemViewModel(
+                        packId = index,
+                        timeToShip = pack.leadTimeToShip,
+                        shippingType = it,
+                        onPackageChosen = { packId, shippingType ->
+                            autoBindedViewModels
+                                .filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
+                                .filter { item ->
+                                    item.packId == packId && shippingType.type != item.shippingType.type
+                                }
+                                .forEach { viewModel ->
+                                    viewModel.checked.set(false)
+                                }
+                            packages[index].let { packageItem ->
+                                packageChosenMap[packId] =
+                                    packageItem.copy(pickedShippingType = shippingType)
                                 packageChosenMap.values.toList().let { chosenPacks ->
-                                    chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
+                                    chooseDeliveryUseCase.selectPackageShippingType(
+                                        seller.id,
+                                        chosenPacks
+                                    )
                                     onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
                                 }
                             }
 
-                        mainViewModel.updateRecapItems()
-                        }))
+                            mainViewModel.updateRecapItems()
+                        }
+                    )
+                )
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }
         }
@@ -100,17 +114,16 @@ class SellerPackagesViewModel(
     }
 
     @OnLifecycleEvent(ON_RESUME)
-    fun updatePickedPackages(){
+    fun updatePickedPackages() {
         autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
-                .filter { it.checked.get() }
-                .forEach {
-                    packageChosenMap[it.packId]= packages[it.packId].copy(pickedShippingType= it.shippingType)
-                    packageChosenMap.values.toList().let { chosenPacks ->
-                        chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
-                        onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
-                    }
+            .filter { it.checked.get() }
+            .forEach {
+                packageChosenMap[it.packId] =
+                    packages[it.packId].copy(pickedShippingType = it.shippingType)
+                packageChosenMap.values.toList().let { chosenPacks ->
+                    chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
+                    onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
                 }
+            }
     }
 }
-
-

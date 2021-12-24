@@ -13,7 +13,8 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusProductFiltersViewModelTest {
 
-    @Mock lateinit var onFiltersChangeListener: (Set<String>, Set<ProspectusUniverse>) -> Unit
+    @Mock
+    lateinit var onFiltersChangeListener: (Set<String>, Set<ProspectusUniverse>) -> Unit
 
     val viewModel: ProspectusProductFiltersViewModel by lazy {
         ProspectusProductFiltersViewModel().apply {
@@ -25,20 +26,23 @@ class ProspectusProductFiltersViewModelTest {
     fun should_keep_checked_state_when_checking_and_unchecking_brand_filters() {
         // Given
         viewModel.filters = ProspectusFilters(
-                brands = listOf("Thomson", "Philips"),
-                universes = listOf(ProspectusUniverse(1, "ElectroMénager"),
-                                   ProspectusUniverse(2, "Cuisine"))
+            brands = listOf("Thomson", "Philips"),
+            universes = listOf(
+                ProspectusUniverse(1, "ElectroMénager"),
+                ProspectusUniverse(2, "Cuisine")
+            )
         )
 
         val brandViewModels = viewModel.brands
         brandViewModels[0].checked = true // Checking Thomson
 
-
         // When
         viewModel.filters = ProspectusFilters(
-                brands = listOf("Thomson", "Philips", "Samsung"),
-                universes = listOf(ProspectusUniverse(1, "ElectroMénager"),
-                                   ProspectusUniverse(2, "Cuisine"))
+            brands = listOf("Thomson", "Philips", "Samsung"),
+            universes = listOf(
+                ProspectusUniverse(1, "ElectroMénager"),
+                ProspectusUniverse(2, "Cuisine")
+            )
         )
 
         // Then
@@ -48,28 +52,34 @@ class ProspectusProductFiltersViewModelTest {
         assertThat(newBrands[1].checked).isFalse()
         assertThat(newBrands[2].checked).isFalse()
 
-        verify(onFiltersChangeListener).invoke(argThat { it.size == 1 && it.first() == "Thomson" }, argThat { it.isEmpty() })
+        verify(onFiltersChangeListener).invoke(
+            argThat { it.size == 1 && it.first() == "Thomson" },
+            argThat { it.isEmpty() }
+        )
     }
 
     @Test
     fun should_keep_checked_state_when_checking_and_unchecking_universe_filters() {
         // Given
         viewModel.filters = ProspectusFilters(
-                brands = listOf("Thomson", "Philips"),
-                universes = listOf(ProspectusUniverse(1, "ElectroMénager"),
-                                   ProspectusUniverse(2, "Cuisine"))
+            brands = listOf("Thomson", "Philips"),
+            universes = listOf(
+                ProspectusUniverse(1, "ElectroMénager"),
+                ProspectusUniverse(2, "Cuisine")
+            )
         )
 
         val universeViewModels = viewModel.universes
         universeViewModels[0].checked = true // Checking ÉlectroMénager
 
-
         // When
         viewModel.filters = ProspectusFilters(
-                brands = listOf("Thomson", "Philips"),
-                universes = listOf(ProspectusUniverse(1, "ElectroMénager"),
-                                   ProspectusUniverse(2, "Cuisine"),
-                                   ProspectusUniverse(3, "Barbecues"))
+            brands = listOf("Thomson", "Philips"),
+            universes = listOf(
+                ProspectusUniverse(1, "ElectroMénager"),
+                ProspectusUniverse(2, "Cuisine"),
+                ProspectusUniverse(3, "Barbecues")
+            )
         )
 
         // Then
@@ -79,8 +89,9 @@ class ProspectusProductFiltersViewModelTest {
         assertThat(newUniverses[1].checked).isFalse()
         assertThat(newUniverses[2].checked).isFalse()
 
-        verify(onFiltersChangeListener).invoke(argThat { it.isEmpty() }, argThat { it.size == 1 && it.first().id == 1 })
+        verify(onFiltersChangeListener).invoke(
+            argThat { it.isEmpty() },
+            argThat { it.size == 1 && it.first().id == 1 }
+        )
     }
-
-
 }

@@ -27,8 +27,12 @@ import timber.log.Timber
 /**
  * A spinner that accepts optional values, and that is compatible with validation and FormTextInputLayouts
  */
-class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr: Int = 0, defStyleRes: Int = 0)
-    : LinearLayout(context, attrs), FormInputValidator {
+class OptionalSpinner @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    @AttrRes defStyleAttr: Int = 0,
+    defStyleRes: Int = 0
+) : LinearLayout(context, attrs), FormInputValidator {
 
     private val errorView: TextView by bindView(R.id.error)
     private val spinner: Spinner by bindView(R.id.spinner)
@@ -38,7 +42,10 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         set(value) {
             field = value + if (isRequired) "*" else ""
             hintView.wording = field
-            contentDescription = context.getString(if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc, value)
+            contentDescription = context.getString(
+                if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc,
+                value
+            )
         }
     var isEmptyAllowed = true
     private var isRequired: Boolean = true
@@ -50,7 +57,6 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
             errorView.wording = value
             refreshErrorState()
         }
-
 
     private val compositeListener = object : OnItemSelectedListener {
         private val listeners = mutableListOf<(Any?, Boolean) -> Unit>()
@@ -77,9 +83,15 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         View.inflate(context, R.layout.optional_spinner_view, this)
 
         attrs?.let {
-            val styledAttributes = context.obtainStyledAttributes(it, R.styleable.OptionalSpinner, defStyleAttr, defStyleRes)
+            val styledAttributes = context.obtainStyledAttributes(
+                it,
+                R.styleable.OptionalSpinner,
+                defStyleAttr,
+                defStyleRes
+            )
             isRequired = styledAttributes.getBoolean(R.styleable.OptionalSpinner_isRequired, true)
-            isEmptyAllowed = styledAttributes.getBoolean(R.styleable.OptionalSpinner_isEmptyAllowed, true)
+            isEmptyAllowed =
+                styledAttributes.getBoolean(R.styleable.OptionalSpinner_isEmptyAllowed, true)
             hint = styledAttributes.getString(R.styleable.OptionalSpinner_android_hint)
             styledAttributes.recycle()
         }
@@ -118,8 +130,15 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         }
         get() = spinner.selectedItem
 
-    fun addOnValueChangeListener(notifyOnFirstTime: Boolean = false, listener: (newValue: Any?) -> Unit) {
-        compositeListener += { newValue, isFirstTime -> if (!isFirstTime || notifyOnFirstTime) listener(newValue) }
+    fun addOnValueChangeListener(
+        notifyOnFirstTime: Boolean = false,
+        listener: (newValue: Any?) -> Unit
+    ) {
+        compositeListener += { newValue, isFirstTime ->
+            if (!isFirstTime || notifyOnFirstTime) listener(
+                newValue
+            )
+        }
     }
 
     /* ****************************************
@@ -134,7 +153,6 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
             spinner.background = spinner.background.tint(errorView.currentTextColor)
         }
     }
-
 
     private fun refreshHintState() {
         if (spinner.selectedItem == null && isEmptyAllowed) {
@@ -164,7 +182,6 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
     override val view: View
         get() = this
 
-
     override fun requestFocus(direction: Int, previouslyFocusedRect: Rect?): Boolean {
         return Rect().let {
             getHitRect(it)
@@ -184,11 +201,15 @@ fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, Stri
 
 @BindingAdapter(value = ["possibleValuesRes"])
 fun setPossibleValuesRes(view: OptionalSpinner, possibleValues: List<Pair<Any, Int>>?) {
-    view.values = possibleValues?.map { Pair(it.first, view.context.getString(it.second))}
+    view.values = possibleValues?.map { Pair(it.first, view.context.getString(it.second)) }
 }
 
 @BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
-fun bindSpinnerData(view: OptionalSpinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
+fun bindSpinnerData(
+    view: OptionalSpinner,
+    newSelectedValue: Any?,
+    changeListener: InverseBindingListener?
+) {
     view.addOnValueChangeListener(true) { changeListener?.onChange() }
 
     if (newSelectedValue != null) {

@@ -11,14 +11,24 @@ import retrofit2.http.Query
 
 interface CheckoutTunnelApi {
     @POST("tunnelachat/v1/tunnels/{customerId}/deliveries")
-    fun getDeliveries(@Path("customerId") customerId: String, @Body request: CheckoutRequestV2Json, @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null): Single<SynchronizeCartResponseJson.ShoppingCartJsonV2>
+    fun getDeliveries(
+        @Path("customerId") customerId: String,
+        @Body request: CheckoutRequestV2Json,
+        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null
+    ): Single<SynchronizeCartResponseJson.ShoppingCartJsonV2>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/validate")
-    fun validateOrder(@Path("customerId") customerId: String, @Body orderValidationRequestBody: OrderValidationRequestBody): Single<OrderValidationJson>
+    fun validateOrder(
+        @Path("customerId") customerId: String,
+        @Body orderValidationRequestBody: OrderValidationRequestBody
+    ): Single<OrderValidationJson>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
-    fun placeOrder(@Path("customerId") customerId: String, @Body request: CheckoutRequestV2Json, @Query("fallback") isFallback: Boolean): Single<OrderResponseJson>
-
+    fun placeOrder(
+        @Path("customerId") customerId: String,
+        @Body request: CheckoutRequestV2Json,
+        @Query("fallback") isFallback: Boolean
+    ): Single<OrderResponseJson>
 }
 
 data class OrderValidationRequestBody(@SerializedName("token") val token: String)

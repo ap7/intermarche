@@ -23,9 +23,14 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,7 +39,6 @@ import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -119,17 +123,21 @@ class ShopProductListViewModelTest {
         // Given
         var triggerError = true
         given(shopRepository.getProductByQuery(any(), any(), any()))
-            .willReturn(Single.fromObservable(Observable.fromCallable<ProductList> {
-                when (triggerError) {
-                    true -> {
-                        triggerError = false
-                        throw Exception()
+            .willReturn(
+                Single.fromObservable(
+                    Observable.fromCallable<ProductList> {
+                        when (triggerError) {
+                            true -> {
+                                triggerError = false
+                                throw Exception()
+                            }
+                            else -> {
+                                monoProductList
+                            }
+                        }
                     }
-                    else -> {
-                        monoProductList
-                    }
-                }
-            }))
+                )
+            )
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop.shopId, "12")
         // When
@@ -219,7 +227,6 @@ class ShopProductListViewModelTest {
             ArgumentMatchers.isNull()
         )
     }
-
 
     @Test
     fun should_add_pages_when_invoking_next_page() {
@@ -314,33 +321,45 @@ class ShopProductListViewModelTest {
      * *********************************************/
     private fun givenCart(items: List<ShoppingCart.Item>) {
         given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeItems(CartType.ALL)).willReturn(Observable.create { it.onNext(items) })
+        given(shoppingCart.observeItems(CartType.ALL)).willReturn(
+            Observable.create {
+                it.onNext(
+                    items
+                )
+            }
+        )
     }
 }
 
-private val shop = Shop("id", "title", "imageUrl", emptyList(), emptyList(), ShopImg("imageUrl", "imageUrl"))
-private val category = ProductCategory(id = 12,
-                                       name = "name",
-                                       imageUrl = "url",
-                                       productCount = 23,
-                                       hasSubCategories = true)
+private val shop =
+    Shop("id", "title", "imageUrl", emptyList(), emptyList(), ShopImg("imageUrl", "imageUrl"))
+private val category = ProductCategory(
+    id = 12,
+    name = "name",
+    imageUrl = "url",
+    productCount = 23,
+    hasSubCategories = true
+)
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
 
-private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
+private val monoProductList: ProductList =
+    ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
 
 val store = Store(
-        id = "storeId",
-        tradeNameLabel = "tradeNameLabel",
-        modelLabel = "modelLabel",
-        contact = null,
-        address = Address(address = "address",
-                          latLon = LatLon(0.0, 0.0),
-                          townLabel = "townLabel",
-                          postCode = "12345"),
-        services = emptyList(),
-        eCommerceServices = emptyList(),
-        openingDays = emptyList(),
-        distance = null,
-        exceptionalDates = emptyList()
+    id = "storeId",
+    tradeNameLabel = "tradeNameLabel",
+    modelLabel = "modelLabel",
+    contact = null,
+    address = Address(
+        address = "address",
+        latLon = LatLon(0.0, 0.0),
+        townLabel = "townLabel",
+        postCode = "12345"
+    ),
+    services = emptyList(),
+    eCommerceServices = emptyList(),
+    openingDays = emptyList(),
+    distance = null,
+    exceptionalDates = emptyList()
 )

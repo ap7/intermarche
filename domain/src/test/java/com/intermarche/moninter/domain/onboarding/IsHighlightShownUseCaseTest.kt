@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.onboarding
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.onboarding.Highlights.*
+import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -22,9 +22,14 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class IsHighlightShownUseCaseTest {
 
-    @Mock lateinit var onboardingRepository: OnboardingRepository
-    @Mock lateinit var userSession: UserSession
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var onboardingRepository: OnboardingRepository
+
+    @Mock
+    lateinit var userSession: UserSession
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: IsHighlightShownUseCase
 
@@ -46,7 +51,7 @@ class IsHighlightShownUseCaseTest {
         // When
         val res = useCase.canShowHighlight(key)
 
-        //Then
+        // Then
         assertTrue(res)
     }
 
@@ -60,7 +65,7 @@ class IsHighlightShownUseCaseTest {
         // When
         val res = useCase.canShowHighlight(key)
 
-        //Then
+        // Then
         assertFalse(res)
     }
 
@@ -75,7 +80,7 @@ class IsHighlightShownUseCaseTest {
         // When
         val res = useCase.canShowHighlight(key, true)
 
-        //Then
+        // Then
         assertTrue(res)
     }
 
@@ -89,7 +94,7 @@ class IsHighlightShownUseCaseTest {
         // When
         val res = useCase.canShowHighlight(key, true)
 
-        //Then
+        // Then
         assertFalse(res)
     }
 
@@ -105,5 +110,4 @@ class IsHighlightShownUseCaseTest {
         Mockito.verify(onboardingRepository).seen(capture(arg))
         Assert.assertEquals(STICKERS_MANUAL, arg.value)
     }
-
 }

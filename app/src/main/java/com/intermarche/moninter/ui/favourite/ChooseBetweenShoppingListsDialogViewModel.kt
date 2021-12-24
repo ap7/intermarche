@@ -17,11 +17,19 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class ChooseBetweenShoppingListsDialogViewModelFactory(var favouriteListsRepository: FavouriteListsRepository) {
-    fun supply(product: Product) = ChooseBetweenShoppingListsDialogViewModel(favouriteListsRepository = favouriteListsRepository, product = product)
+class ChooseBetweenShoppingListsDialogViewModelFactory(
+    var favouriteListsRepository: FavouriteListsRepository
+) {
+    fun supply(product: Product) = ChooseBetweenShoppingListsDialogViewModel(
+        favouriteListsRepository = favouriteListsRepository,
+        product = product
+    )
 }
 
-class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsRepository: FavouriteListsRepository, val product: Product) : ViewModel(), LifecycleObserver {
+class ChooseBetweenShoppingListsDialogViewModel(
+    private val favouriteListsRepository: FavouriteListsRepository,
+    val product: Product
+) : ViewModel(), LifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     val isButtonLoading = ObservableBoolean(false)
@@ -35,11 +43,11 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
     @OnLifecycleEvent(ON_RESUME)
     fun refreshShoppingList() {
         disposable += favouriteListsRepository.getFavouriteShoppingLists(force = false)
-                .doOnSubscribe { isLoading.set(true) }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .doFinally { isLoading.set(false) }
-                .subscribe({ onSuccess(it) }, { onFailure(it) })
+            .doOnSubscribe { isLoading.set(true) }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .doFinally { isLoading.set(false) }
+            .subscribe({ onSuccess(it) }, { onFailure(it) })
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -51,9 +59,11 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
         shoppingList.clear()
         isError.set(false)
         isRetryVisible.set(false)
-        shoppingList.addAll(list.map { shoppingListItem ->
-            ListItemViewModel(shoppingListItem)
-        })
+        shoppingList.addAll(
+            list.map { shoppingListItem ->
+                ListItemViewModel(shoppingListItem)
+            }
+        )
     }
 
     private fun onFailure(throwable: Throwable) {
@@ -62,7 +72,6 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
         isRetryVisible.set(true)
         error.set(throwable.toCommonErrorStringRes())
     }
-
 
     fun onRetryClick() {
         refreshShoppingList()
@@ -80,23 +89,27 @@ class ChooseBetweenShoppingListsDialogViewModel(private val favouriteListsReposi
     fun onAddToListClick() {
         val selectedListItem = shoppingList.firstOrNull { it.isChosen.get() }
         selectedListItem?.listId?.let {
-            favouriteListsRepository.updateProductsInList(listId = it.toString(), productList = listOf(product), isAddCall = true)
-                    .doOnSubscribe {
-                        isButtonLoading.set(true)
-                        isRetryVisible.set(false)
-                    }
-                    .doFinally {
-                        isButtonLoading.set(false)
-                    }
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   isError.set(false)
-                                   listener?.onSuccessfullCall(selectedListItem)
-                               }, { throwable ->
-                                   isError.set(true)
-                                   error.set(throwable.toCommonErrorStringRes())
-                               })
+            favouriteListsRepository.updateProductsInList(
+                listId = it.toString(),
+                productList = listOf(product),
+                isAddCall = true
+            )
+                .doOnSubscribe {
+                    isButtonLoading.set(true)
+                    isRetryVisible.set(false)
+                }
+                .doFinally {
+                    isButtonLoading.set(false)
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    isError.set(false)
+                    listener?.onSuccessfullCall(selectedListItem)
+                }, { throwable ->
+                    isError.set(true)
+                    error.set(throwable.toCommonErrorStringRes())
+                })
         }
     }
 

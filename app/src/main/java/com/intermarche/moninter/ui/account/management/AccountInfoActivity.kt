@@ -21,14 +21,13 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
         fun createIntent(source: Context) = source.intentFor<AccountInfoActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
-
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,12 +36,22 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<View>(R.id.account_info_item_profile).setOnClickListener {
-            goTo(AccountProfileActivity.createIntent(this),
-                 AccountProfileActivity.PROFILE_REQUEST_CODE)
+            goTo(
+                AccountProfileActivity.createIntent(this),
+                AccountProfileActivity.PROFILE_REQUEST_CODE
+            )
         }
-        findViewById<View>(R.id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
+        findViewById<View>(R.id.account_info_item_addresses).setOnClickListener {
+            goTo(
+                AccountAddressesActivity.createIntent(this)
+            )
+        }
 
-        findViewById<View>(R.id.account_info_item_credentials).setOnClickListener { goTo(AccountCredentialsActivity.createIntent(this)) }
+        findViewById<View>(R.id.account_info_item_credentials).setOnClickListener {
+            goTo(
+                AccountCredentialsActivity.createIntent(this)
+            )
+        }
     }
 
     override fun onResume() {
@@ -53,7 +62,11 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (AccountProfileActivity.PROFILE_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
-            displaySnackbar(R.string.account_profile_update_success, Snackbar.LENGTH_LONG, contentView)
+            displaySnackbar(
+                R.string.account_profile_update_success,
+                Snackbar.LENGTH_LONG,
+                contentView
+            )
         }
     }
 }

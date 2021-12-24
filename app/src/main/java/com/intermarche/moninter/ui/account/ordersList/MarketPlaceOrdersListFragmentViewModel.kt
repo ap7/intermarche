@@ -27,8 +27,10 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
-                                             private val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : ViewModel() {
+class MarketPlaceOrdersListFragmentViewModel(
+    private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
+    private val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+) : ViewModel() {
     val disposables: CompositeDisposable = CompositeDisposable()
     var pageIndex = 0
     var totalOrder = -1
@@ -38,7 +40,8 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
     private val orderPlacedLoaded: MutableList<OrderPlacedV2> = mutableListOf()
     val isLoading: ObservableBoolean = ObservableBoolean(false)
 
-    val clickForOrder: MutableLiveData<OrderPlacedV2Created> = MutableLiveData<OrderPlacedV2Created>()
+    val clickForOrder: MutableLiveData<OrderPlacedV2Created> =
+        MutableLiveData<OrderPlacedV2Created>()
 
     fun getLayoutManager(context: Context): LayoutManager {
         return LinearLayoutManager(context, RecyclerView.VERTICAL, false)
@@ -61,11 +64,12 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
         if (totalOrder == -1 || totalOrderLoaded < totalOrder) {
             isLoading.set(true)
             disposables += orderPlacedPageUseCase.getNextPage(
-                    page = pageIndex + 1
+                page = pageIndex + 1
             )
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    {
                         isLoading.set(false)
                         pageIndex = it.page
                         totalOrder = it.total
@@ -73,29 +77,37 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
                         orderPlacedLoaded.addAll(it.ordersPlaced)
                         processList()
                     }, {
-                        isLoading.set(false)
-                        if (orderPlacedLoaded.isEmpty()) {
-                            models.clear()
-                            emptyStateViewModel.set(EmptyStateViewModel(
-                                    titleRes = it.toCommonErrorStringRes(),
-                                    actions = listOf(
-                                            ActionViewModel(string.retry, { getNextPage() })
-                                    )))
-                        }
-                        Timber.e(it.toString())
+                    isLoading.set(false)
+                    if (orderPlacedLoaded.isEmpty()) {
+                        models.clear()
+                        emptyStateViewModel.set(
+                            EmptyStateViewModel(
+                                titleRes = it.toCommonErrorStringRes(),
+                                actions = listOf(
+                                    ActionViewModel(string.retry, { getNextPage() })
+                                )
+                            )
+                        )
                     }
-                    )
+                    Timber.e(it.toString())
+                }
+                )
         }
     }
 
     private fun processList() {
         if (orderPlacedLoaded.none { it.status != UNKNOWN }) {
-            emptyStateViewModel.set(EmptyStateViewModel(string.account_mkp_orders_no_history_main_text,
+            emptyStateViewModel.set(
+                EmptyStateViewModel(
+                    string.account_mkp_orders_no_history_main_text,
                     drawable.img_order,
-                    string.account_mkp_orders_no_history_secondary_text))
+                    string.account_mkp_orders_no_history_secondary_text
+                )
+            )
         } else {
             val pendingOrdersLoaded = orderPlacedLoaded.filter { it.status.isPending == true }
-            val historicOrderLoaded: List<OrderPlacedV2> = orderPlacedLoaded.filter { it.status.isPending == false }
+            val historicOrderLoaded: List<OrderPlacedV2> =
+                orderPlacedLoaded.filter { it.status.isPending == false }
             val localModels: MutableList<AutobindedViewModel> = mutableListOf()
             if (pendingOrdersLoaded.isNotEmpty()) {
                 localModels.add(ListHeaderViewModel(string.account_orders_ongoing))
@@ -116,8 +128,15 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
     private fun OrderPlacedV2.toViewHolder(): AutobindedViewModel {
         val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         return when (this) {
-            is OrderPlacedV2Created -> OrderPlacedItemViewHolder(this, clickForOrder, orderStatusConfig)
-            is OrderPlacedV2MinimInfo -> OrderPlacedCreationInProgressItemView(this, orderStatusConfig)
+            is OrderPlacedV2Created -> OrderPlacedItemViewHolder(
+                this,
+                clickForOrder,
+                orderStatusConfig
+            )
+            is OrderPlacedV2MinimInfo -> OrderPlacedCreationInProgressItemView(
+                this,
+                orderStatusConfig
+            )
         }
     }
 
@@ -125,6 +144,4 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
         disposables.clear()
         super.onCleared()
     }
-
 }
-

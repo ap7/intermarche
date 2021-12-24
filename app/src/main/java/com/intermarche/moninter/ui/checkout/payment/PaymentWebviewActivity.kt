@@ -25,17 +25,18 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity, needReWording = false) {
+class PaymentWebViewActivity :
+    CheckoutFlowActivity(R.layout.payment_webview_activity, needReWording = false) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) = source.intentFor<PaymentWebViewActivity>().apply {
-            putExtra(URL_PARAM, url)
-            putExtra(USE_CASHBACK_PARAM, useCashback)
-        }
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) =
+            source.intentFor<PaymentWebViewActivity>().apply {
+                putExtra(URL_PARAM, url)
+                putExtra(USE_CASHBACK_PARAM, useCashback)
+            }
 
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
         const val PAYMENT_ORDER_ID_PARAMETER = "PAYMENT_ORDER_ID_PARAMETER"
@@ -43,14 +44,16 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
     private val webView by bindView<WebView>(R.id.payment_webview)
 
-    @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
 
+    @Inject
+    lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 
-        val url = intent.getStringExtra(URL_PARAM)?: return finish()
+        val url = intent.getStringExtra(URL_PARAM) ?: return finish()
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
@@ -62,7 +65,10 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 return url?.let { shouldOverrideUrl(Uri.parse(url)) } ?: false
             }
 
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                request: WebResourceRequest
+            ): Boolean {
                 return shouldOverrideUrl(request.url)
             }
 
@@ -70,10 +76,16 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 when {
                     url.isPaymentUrl() -> {
                         tagManager.sendOrderWithPaymentConfirmed()
-                        setResult(Activity.RESULT_OK, Intent().apply {
-                            putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)
-                            putExtra(PAYMENT_ORDER_ID_PARAMETER, url.getQueryParameter(ORDER_ID_QUERY_PARAM))
-                        })
+                        setResult(
+                            Activity.RESULT_OK,
+                            Intent().apply {
+                                putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)
+                                putExtra(
+                                    PAYMENT_ORDER_ID_PARAMETER,
+                                    url.getQueryParameter(ORDER_ID_QUERY_PARAM)
+                                )
+                            }
+                        )
                         finish()
                     }
                     url.isCancelUrl() -> {
@@ -83,25 +95,37 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                     }
                     url.isPaymentFailUrl() -> {
                         tagManager.sendPaymentCBFail(FAIL)
-                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
+                        setResult(
+                            RESULT_ERROR,
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) }
+                        )
                         finish()
                     }
                     url.isPaymentFailSecurityUrl() -> {
                         logPayBoxException()
                         tagManager.sendPaymentCBFail(FAIL_SECURITY)
-                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
+                        setResult(
+                            RESULT_ERROR,
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) }
+                        )
                         finish()
                     }
                     url.isPaymentTimeoutUrl() -> {
                         tagManager.sendPaymentCBFail(TIMEOUT)
                         logPayBoxException()
-                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
+                        setResult(
+                            RESULT_ERROR,
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) }
+                        )
                         finish()
                     }
                     url.isPaymentErrorUrl() -> {
                         tagManager.sendPaymentCBFail(ERROR)
                         logPayBoxException()
-                        setResult(RESULT_ERROR, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
+                        setResult(
+                            RESULT_ERROR,
+                            Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) }
+                        )
                         finish()
                     }
                     else -> {
@@ -125,15 +149,23 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             return true
         }
         return super.onOptionsItemSelected(item)
-
     }
 
-    private fun Uri.isPaymentUrl() = this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)
+    private fun Uri.isPaymentUrl() =
+        this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)
+
     private fun Uri.isCancelUrl() = this.toString().contains(BuildConfig.PAYMENT_CANCEL_PATH, true)
-    private fun Uri.isPaymentFailUrl() = this.toString().contains(BuildConfig.PAYMENT_FAIL_PATH, true)
-    private fun Uri.isPaymentFailSecurityUrl() = this.toString().contains(BuildConfig.PAYMENT_FAIL_SECURITY_PATH, true)
-    private fun Uri.isPaymentTimeoutUrl() = this.toString().contains(BuildConfig.PAYMENT_TIMEOUT_PATH, true)
-    private fun Uri.isPaymentErrorUrl() = this.toString().contains(BuildConfig.PAYMENT_ERROR_PATH, true)
+    private fun Uri.isPaymentFailUrl() =
+        this.toString().contains(BuildConfig.PAYMENT_FAIL_PATH, true)
+
+    private fun Uri.isPaymentFailSecurityUrl() =
+        this.toString().contains(BuildConfig.PAYMENT_FAIL_SECURITY_PATH, true)
+
+    private fun Uri.isPaymentTimeoutUrl() =
+        this.toString().contains(BuildConfig.PAYMENT_TIMEOUT_PATH, true)
+
+    private fun Uri.isPaymentErrorUrl() =
+        this.toString().contains(BuildConfig.PAYMENT_ERROR_PATH, true)
 }
 
 private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"

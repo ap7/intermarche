@@ -22,7 +22,7 @@ class MappingTest {
     fun should_map_response_to_orders() {
 
         val orders = data.domain.orders
-        //when
+        // when
         val mapped = data.json.response.toOrders()
         Truth.assertThat(mapped[0]).isEqualTo(orders[0])
         Truth.assertThat(mapped[1]).isEqualTo(orders[1])
@@ -31,11 +31,21 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot() {
-        val timeSlotJson = OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson("2017-03-06", "10:30", "12:30")
+        val timeSlotJson =
+            OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson("2017-03-06", "10:30", "12:30")
 
-        Truth.assertThat(timeSlotJson.toTimeSlot()).isEqualTo(OrderPlaced.TimeSlot(ZonedDateTime.parse("2017-03-06T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                                                                   ZonedDateTime.parse("2017-03-06T12:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)))
-
+        Truth.assertThat(timeSlotJson.toTimeSlot()).isEqualTo(
+            OrderPlaced.TimeSlot(
+                ZonedDateTime.parse(
+                    "2017-03-06T10:30:00+01:00",
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                ),
+                ZonedDateTime.parse(
+                    "2017-03-06T12:30:00+01:00",
+                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
+                )
+            )
+        )
     }
 
     @Test
@@ -90,17 +100,20 @@ class MappingTest {
 
     @Test
     fun should_map_online_payment_type() {
-        Truth.assertThat("EN_LIGNE".toPaymentType()).isEqualTo(OrderPlaced.PaymentOption.Type.ONLINE)
+        Truth.assertThat("EN_LIGNE".toPaymentType())
+            .isEqualTo(OrderPlaced.PaymentOption.Type.ONLINE)
     }
 
     @Test
     fun should_map_pickup_payment_type() {
-        Truth.assertThat("RECEPTION".toPaymentType()).isEqualTo(OrderPlaced.PaymentOption.Type.PICKUP)
+        Truth.assertThat("RECEPTION".toPaymentType())
+            .isEqualTo(OrderPlaced.PaymentOption.Type.PICKUP)
     }
 
     @Test
     fun should_map_delivery_payment_type() {
-        Truth.assertThat("LIVRAISON".toPaymentType()).isEqualTo(OrderPlaced.PaymentOption.Type.DELIVERY)
+        Truth.assertThat("LIVRAISON".toPaymentType())
+            .isEqualTo(OrderPlaced.PaymentOption.Type.DELIVERY)
     }
 
     @Test(expected = IllegalArgumentException::class)
@@ -125,7 +138,8 @@ class MappingTest {
 
     @Test
     fun should_map_cheque_payment_method() {
-        Truth.assertThat("CHEQUE".toPaymentMethod()).isEqualTo(OrderPlaced.PaymentOption.Method.CHECK)
+        Truth.assertThat("CHEQUE".toPaymentMethod())
+            .isEqualTo(OrderPlaced.PaymentOption.Method.CHECK)
     }
 
     @Test

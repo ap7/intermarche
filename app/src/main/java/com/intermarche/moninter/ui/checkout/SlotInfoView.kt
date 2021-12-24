@@ -21,7 +21,13 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, val pickedPartner: DeliveryMethod.ServiceProviderMetaData?, private val showPartnerDescDialog: (() -> Unit)) {
+class SlotInfoView(
+    val view: View,
+    accessMode: AccessMode,
+    timeSlot: TimeSlot,
+    val pickedPartner: DeliveryMethod.ServiceProviderMetaData?,
+    private val showPartnerDescDialog: (() -> Unit)
+) {
 
     private val pickedSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_picked_slot) }
     private val partnerImage by unsafeLazy { view.findViewById<ImageView>(R.id.partner_image) }
@@ -29,12 +35,16 @@ class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, v
 
     init {
         view.apply {
-            findViewById<TextView>(R.id.delivery_access_mode_title).text = accessMode.toLabel(AndroidResources(view.context))
-            view.findViewById<ImageView>(R.id.delivery_access_mode_icon).setImageResource(accessMode.toImageRes())
+            findViewById<TextView>(R.id.delivery_access_mode_title).text =
+                accessMode.toLabel(AndroidResources(view.context))
+            view.findViewById<ImageView>(R.id.delivery_access_mode_icon)
+                .setImageResource(accessMode.toImageRes())
         }
-        pickedSlotView.wording = pickedSlotView.context.getString(R.string.checkout_recap_slots_picked_slot,
-                                                                  timeSlot.start.formatDay(),
-                                                                  timeSlot.formattedSlot)
+        pickedSlotView.wording = pickedSlotView.context.getString(
+            R.string.checkout_recap_slots_picked_slot,
+            timeSlot.start.formatDay(),
+            timeSlot.formattedSlot
+        )
         managePartnerSection()
     }
 

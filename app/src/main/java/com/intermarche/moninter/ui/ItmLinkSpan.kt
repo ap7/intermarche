@@ -30,7 +30,12 @@ fun TextView.setTextUrlSpan(stringId: Int) {
 fun TextView.setTextUrlSpan(string: String) {
     val spannable = string.toHtmlSpanned() as Spannable
     for (urlSpan in spannable.getSpans(0, spannable.length, URLSpan::class.java)) {
-        spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)
+        spannable.setSpan(
+            ItmLinkSpan(),
+            spannable.getSpanStart(urlSpan),
+            spannable.getSpanEnd(urlSpan),
+            0
+        )
     }
     movementMethod = LinkMovementMethod.getInstance()
     wording = spannable

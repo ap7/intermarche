@@ -12,13 +12,15 @@ class Data {
     val filter42 by lazy { Query.Filter("42", Query.Filter.Type.PROMO, "nom42", 420) }
 
     val all by lazy {
-        listOf(filter11,
-               filter21,
-               filter31,
-               filter41,
-               filter12,
-               filter22,
-               filter32,
-               filter42)
+        listOf(
+            filter11,
+            filter21,
+            filter31,
+            filter41,
+            filter12,
+            filter22,
+            filter32,
+            filter42
+        )
     }
 }

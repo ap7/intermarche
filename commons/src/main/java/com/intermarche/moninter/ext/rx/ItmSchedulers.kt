@@ -10,16 +10,17 @@ object ItmSchedulers {
     private lateinit var trampoline: Scheduler
     private lateinit var mainThread: Scheduler
 
-    fun init(computation: Scheduler = RxSchedulers.computation(),
-             io: Scheduler = RxSchedulers.io(),
-             trampoline: Scheduler = RxSchedulers.trampoline(),
-             mainThread: Scheduler = RxSchedulers.trampoline()) {
+    fun init(
+        computation: Scheduler = RxSchedulers.computation(),
+        io: Scheduler = RxSchedulers.io(),
+        trampoline: Scheduler = RxSchedulers.trampoline(),
+        mainThread: Scheduler = RxSchedulers.trampoline()
+    ) {
 
         ItmSchedulers.io = io
         ItmSchedulers.computation = computation
         ItmSchedulers.trampoline = trampoline
         ItmSchedulers.mainThread = mainThread
-
     }
 
     fun computation() = computation
@@ -29,7 +30,9 @@ object ItmSchedulers {
 }
 
 fun ItmSchedulers.initForTests() {
-    init(io = RxSchedulers.trampoline(),
-         computation = RxSchedulers.trampoline(),
-         mainThread = RxSchedulers.trampoline())
+    init(
+        io = RxSchedulers.trampoline(),
+        computation = RxSchedulers.trampoline(),
+        mainThread = RxSchedulers.trampoline()
+    )
 }

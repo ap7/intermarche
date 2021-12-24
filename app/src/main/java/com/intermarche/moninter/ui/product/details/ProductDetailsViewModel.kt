@@ -100,12 +100,12 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.Locale
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
@@ -169,14 +169,27 @@ open class ProductDetailsViewModel(
     private val openedFrom: OpenedFrom?,
     remoteParamsUseCase: RemoteParamsUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
-    LifecycleObserver, TransitionListener {
+    LifecycleObserver,
+    TransitionListener {
 
     private val searchTextVisibility: ObservableBoolean = ObservableBoolean(false)
-    val productUnavailable = ((((productDetails?.product)
-        ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV) || (((productDetails?.product)
-        ?: product).productInfoUnavailableType == PRODUCT_STOCK_ZERO))
-    val productInfoUnavailableType = ((productDetails?.product)
-        ?: product).productInfoUnavailableType
+    val productUnavailable = (
+        (
+            (
+                (productDetails?.product)
+                    ?: product
+                ).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV
+            ) || (
+            (
+                (productDetails?.product)
+                    ?: product
+                ).productInfoUnavailableType == PRODUCT_STOCK_ZERO
+            )
+        )
+    val productInfoUnavailableType = (
+        (productDetails?.product)
+            ?: product
+        ).productInfoUnavailableType
     val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
     val onLabelClicked: MutableLiveData<Pair<Int, Int>> = MutableLiveData()
     val onSimilarOfferUpdated: MutableLiveData<String> = MutableLiveData()
@@ -205,7 +218,8 @@ open class ProductDetailsViewModel(
 
     val imageUrlEnergyClass = ObservableField<String?>()
     val imageUrlRepairIndex = ObservableField<String?>()
-    val francoScoreImageUrl = ObservableField<String?>(buildFrancoScoreImageUrl(product.francoScore))
+    val francoScoreImageUrl =
+        ObservableField<String?>(buildFrancoScoreImageUrl(product.francoScore))
     val francoScoreVisibility: ObservableBoolean = ObservableBoolean(product.francoScore != null)
     /* ****************************************
     * Exposed dynamic vals
@@ -216,7 +230,6 @@ open class ProductDetailsViewModel(
     val storeId = productDetailsInteractor.getStoreId()
     val importantPictoViewModel: ImportantPictoViewModel? =
         product.chooseImportantPictoAsViewModel()
-
 
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
@@ -234,7 +247,6 @@ open class ProductDetailsViewModel(
     override fun onTransitionStart(transition: android.transition.Transition?) {
     }
 
-
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList =
             if (productDetails.product.productsLotList.isNullOrEmpty()) productDetails.productHeterogeneous else productDetails.product.productsLotList
@@ -243,26 +255,28 @@ open class ProductDetailsViewModel(
             return
         }
         lotProductsList?.map {
-            ProductItemViewModel(cellModel = lotProductToCellModel(
-                it,
-                locale = Locale.getDefault(),
-                resources = resources
-            ),
-                                 resources = resources,
-                                 isEditable = false,
-                                 readOnly = true,
-                                 expandedViews = mutableSetOf(),
-                                 listener = object :
-                                     FavouriteProductsViewModel.BaseProductsListListener {
-                                     override fun onShowDetails(
-                                         productItemViewModel: ProductItemViewModel,
-                                         productCellLayout: ViewGroup,
-                                         stoFormat: StoFormat?
-                                     ) {
-                                         tagManager.sendOpenProductCriteo(product, null)
-                                         onLotProductCompositionClick.value = product
-                                     }
-                                 })
+            ProductItemViewModel(
+                cellModel = lotProductToCellModel(
+                    it,
+                    locale = Locale.getDefault(),
+                    resources = resources
+                ),
+                resources = resources,
+                isEditable = false,
+                readOnly = true,
+                expandedViews = mutableSetOf(),
+                listener = object :
+                    FavouriteProductsViewModel.BaseProductsListListener {
+                    override fun onShowDetails(
+                        productItemViewModel: ProductItemViewModel,
+                        productCellLayout: ViewGroup,
+                        stoFormat: StoFormat?
+                    ) {
+                        tagManager.sendOpenProductCriteo(product, null)
+                        onLotProductCompositionClick.value = product
+                    }
+                }
+            )
         }?.map {
             it.isAddToListVisible = false
             lotProductsViewModelList.add(it)
@@ -291,7 +305,6 @@ open class ProductDetailsViewModel(
     val productFullDescription = product.description ?: ""
     val productFullDescriptionVisibility = productFullDescription.isNotBlank()
 
-
     val volume = product.toVolumeLabel()
 
     val qualityPictogramItemViewModel = ObservableArrayList<QualityPictogramItemViewModel>()
@@ -315,15 +328,12 @@ open class ProductDetailsViewModel(
     val liveDataNavigationTabs: MutableLiveData<List<ProductDetailsActivity.NavigationTabs>> =
         MutableLiveData()
 
-
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> =
         ObservableField(Optional(null))
-
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
     val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
-
 
     private var benefits = emptyList<Benefit>()
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
@@ -332,13 +342,11 @@ open class ProductDetailsViewModel(
         ObservableArrayList()
     val hasScoreInnitNutrition: ObservableBoolean = ObservableBoolean(false)
 
-
     var isAddToListVisible =
         ObservableBoolean(!product.isMarketPlace && userSession.isSignedIn() && product.idProduit.isNotBlank())
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
-
 
     open fun updateQuantity(myProductInCart: Item?) {
         if (myProductInCart == null) {
@@ -352,7 +360,6 @@ open class ProductDetailsViewModel(
 
     fun showInnitNutritionInfo(show: Boolean) {
         nutritionFacts.get()?.showInnitMode(show)
-
     }
 
     /* ****************************************
@@ -374,7 +381,6 @@ open class ProductDetailsViewModel(
                     null
             }
         }
-
     }
 
     private fun getBenefitUiList() =
@@ -382,7 +388,6 @@ open class ProductDetailsViewModel(
 
     private fun getBenefitConditionsList() =
         benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
-
 
     /* ****************************************
      * Exposed events (user interactions)
@@ -398,41 +403,41 @@ open class ProductDetailsViewModel(
                 resources = resources,
                 onFinished = {
                     onFinishedFlashSaleCountDown()
-                })
+                }
+            )
         if (productInfoUnavailableType == null) {
             compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({ cart ->
-                               handler.post {
-                                   shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }
-                                       ?.let { lotProductItem ->
-                                           val quantity = lotProductItem.quantity
-                                           if (quantity == 0) {
-                                               currentQuantity.set(null)
-                                               isInCart.set(false)
-                                           } else {
-                                               currentQuantity.set(product.formatQuantity(quantity))
-                                               isInCart.set(true)
-                                           }
-                                       } ?: kotlin.run {
-                                       val myProductInCart = cart.firstOrNull {
-                                           return@firstOrNull if (isMarketPlace) {
-                                               it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
-                                           } else {
-                                               it.product.idProduit == this.product.idProduit
-                                           }
-                                       }
-                                       updateQuantity(myProductInCart)
-                                   }
-                               }
-
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(
-                                   it,
-                                   "${this::class.java.simpleName}.shoppingCart.observeItems()"
-                               )
-                           })
+                    handler.post {
+                        shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }
+                            ?.let { lotProductItem ->
+                                val quantity = lotProductItem.quantity
+                                if (quantity == 0) {
+                                    currentQuantity.set(null)
+                                    isInCart.set(false)
+                                } else {
+                                    currentQuantity.set(product.formatQuantity(quantity))
+                                    isInCart.set(true)
+                                }
+                            } ?: kotlin.run {
+                            val myProductInCart = cart.firstOrNull {
+                                return@firstOrNull if (isMarketPlace) {
+                                    it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                } else {
+                                    it.product.idProduit == this.product.idProduit
+                                }
+                            }
+                            updateQuantity(myProductInCart)
+                        }
+                    }
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.shoppingCart.observeItems()"
+                    )
+                })
         } else {
             updateQuantity(null)
         }
@@ -450,7 +455,6 @@ open class ProductDetailsViewModel(
         onAddToCart.value =
             AddToCartParams(product, currentOfferId, productNutrition = productDetails?.nutrition)
         tagManager.sendAdjustAddToCartEvent(0, 1, product.isMarketPlace)
-
     }
 
     fun onSearch() {
@@ -459,7 +463,7 @@ open class ProductDetailsViewModel(
 
     fun onGotoShoppingCart() {
         when (shoppingCartInfo.get()) {
-            is UnavailableCart -> {/* Do nothing */
+            is UnavailableCart -> { /* Do nothing */
             }
             else -> onGotoShoppingCart.value = Unit
         }
@@ -469,11 +473,14 @@ open class ProductDetailsViewModel(
         onOpenQuantityPicker.value = QuantityUpdateParams(
             product = product,
             quantityIncrementCount = product.marketPlace?.let {
-                shoppingCart[product.getIdProduct(currentOfferId), currentOfferId
-                    ?: ""]?.quantityIncrementCount ?: 0
+                shoppingCart[
+                    product.getIdProduct(currentOfferId), currentOfferId
+                        ?: ""
+                ]?.quantityIncrementCount ?: 0
             } ?: kotlin.run {
                 shoppingCart[product.getIdProduct()]?.quantityIncrementCount ?: 0
-            }, offerId = currentOfferId
+            },
+            offerId = currentOfferId
 
         )
     }
@@ -517,13 +524,12 @@ open class ProductDetailsViewModel(
     val productDetailsInfoVisibility = ObservableBoolean(false)
     val ecoTaxPrice = ObservableField<Double>()
 
-    //Picto Section
+    // Picto Section
     val layoutWeightSum = ObservableField<Float>()
     val lotProductsViewModelList = ObservableArrayList<ProductItemViewModel>()
     val hasLotProduct = ObservableBoolean(false)
     val productQualificationViewModel = ObservableField<ProductQualificationDetailsViewModel>()
     var needRefresh: Boolean = false
-
 
     /* ****************************************
      * Lifecycle
@@ -535,17 +541,17 @@ open class ProductDetailsViewModel(
     fun onResume() {
         compositeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
-                           // We refresh the visibility of the shopping list icon with the new status of the PDV
-                           isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
-                       }, {
-                           Timber.e(it)
-                       })
+                // We refresh the visibility of the shopping list icon with the new status of the PDV
+                isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
+            }, {
+                Timber.e(it)
+            })
         compositeDisposable += observeSearchTextAvailability(storesManager)
             .subscribe({
-                           searchTextVisibility.set(it)
-                       }, {
-                           Timber.e(it)
-                       })
+                searchTextVisibility.set(it)
+            }, {
+                Timber.e(it)
+            })
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
             .subscribeOn(ItmSchedulers.computation())
             .observeOn(ItmSchedulers.mainThread())
@@ -575,9 +581,8 @@ open class ProductDetailsViewModel(
         benefitUi.addAll(getBenefitUiList())
     }
 
-
     private fun loadDetails() {
-        //this happens when coming from prospectus
+        // this happens when coming from prospectus
         if (product.idProduit.isBlank()) {
             return
         }
@@ -589,18 +594,17 @@ open class ProductDetailsViewModel(
                     isLoading.set(true)
                 }
             }.subscribe({
-                            handler.post {
-                                setDetails(it)
-                                isLoading.set(false)
-                            }
-                        }, { error ->
-                            handler.post {
-                                detailsLoadedObservable.postValue(null)
-                                Timber.w(error)
-                                isLoading.set(false)
-                            }
-                        })
-
+                handler.post {
+                    setDetails(it)
+                    isLoading.set(false)
+                }
+            }, { error ->
+                handler.post {
+                    detailsLoadedObservable.postValue(null)
+                    Timber.w(error)
+                    isLoading.set(false)
+                }
+            })
     }
 
     private fun setAlternativeProducts(productDetails: ProductDetails) {
@@ -630,7 +634,6 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onRecommendationClick(product: Product) {
-
                             }
 
                             override fun onShoppingCartClick(
@@ -663,7 +666,6 @@ open class ProductDetailsViewModel(
                                 sendAlternativeProductInteraction()
                                 onShowDetails.value = productItemViewModel.cellModel.product
                             }
-
                         },
                         isUserConnected = isUserSignedIn(),
                         onSwipeItems = {
@@ -677,7 +679,6 @@ open class ProductDetailsViewModel(
             productAlternativesSectionVisibility.set(false)
             productAlternativesContentVisibility.set(false)
             productAlternatives.set(null)
-
         }
     }
 
@@ -694,9 +695,10 @@ open class ProductDetailsViewModel(
         removeFlashSaleFromShoppingCart(productId = product.getIdProduct())
         loadDetails()
     }
-    private fun buildFrancoScoreImageUrl(francoScore:Int?): String? {
-        return if(francoScore!=null){
-              formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$francoScore")
+
+    private fun buildFrancoScoreImageUrl(francoScore: Int?): String? {
+        return if (francoScore != null) {
+            formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$francoScore")
         } else null
     }
 
@@ -729,12 +731,15 @@ open class ProductDetailsViewModel(
                     productInnitLabelsKeys.add(BIO_KEY_JSON)
                 }
             }
-            //In case if we have "one day" avoidables in scroe Standard also
-            productInnitLabelsKeys.addAll(listOf(
-                productScoreInnit.avoidables
-                    ?: emptyList(), productScoreInnit.productInnitQualifications
-                    ?: emptyList()
-            ).flatten().distinct().map { it.key })
+            // In case if we have "one day" avoidables in scroe Standard also
+            productInnitLabelsKeys.addAll(
+                listOf(
+                    productScoreInnit.avoidables
+                        ?: emptyList(),
+                    productScoreInnit.productInnitQualifications
+                        ?: emptyList()
+                ).flatten().distinct().map { it.key }
+            )
 
             if (productInnitLabelsKeys.isNotEmpty()) {
                 productQualificationViewModel.set(
@@ -789,9 +794,11 @@ open class ProductDetailsViewModel(
                 )
             )
 
-            hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
-                productNutritionSection.groups?.map { it } ?: emptyList()
-            }?.flatten()?.any { it.InnitRating != null } ?: false)
+            hasScoreInnitNutrition.set(
+                productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
+                    productNutritionSection.groups?.map { it } ?: emptyList()
+                }?.flatten()?.any { it.InnitRating != null } ?: false
+            )
         } ?: kotlin.run {
             val localProducerImageUrl = product.pictograms.firstOrNull {
                 it.idCategory == QUALITY_LOCAL_PRODUCER.id
@@ -808,7 +815,8 @@ open class ProductDetailsViewModel(
                         },
                         onLabelClicked = { oldValue: Int, newValue: Int ->
                             onLabelClicked.value = Pair(newValue, oldValue)
-                        })
+                        }
+                    )
                 )
             } else {
                 val noAlimentaryQualityLabel = mutableListOf<QualityLabel>()
@@ -845,11 +853,11 @@ open class ProductDetailsViewModel(
                             },
                             onLabelClicked = { oldValue: Int, newValue: Int ->
                                 onLabelClicked.value = Pair(newValue, oldValue)
-                            })
+                            }
+                        )
                     )
                 }
             }
-
         }
         product.privateData = productDetails.product.privateData
         if (openedFrom != FROM_PROSPECTUS) {
@@ -874,22 +882,28 @@ open class ProductDetailsViewModel(
                                     resources = resources,
                                     onFinished = {
                                         onFinishedFlashSaleCountDown()
-                                    })
-                        })
+                                    }
+                                )
+                        }
+                    )
         }
 
         manageLotProductsDisplay(productDetails)
-        hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }
-                                ?: false)
-        similarOfferCountTitle.set(productDetails.product.marketPlace?.offers?.filter {
-            !it.bestOffer
-        }?.size?.let {
-            if (it == 1) {
-                return@let resources.getString(R.string.similar_offer_title_one)
-            } else {
-                return@let resources.getString(R.string.similar_offer_title_plural, it)
-            }
-        } ?: "")
+        hasSimilarOffer.set(
+            productDetails.product.marketPlace?.offers?.any { !it.bestOffer }
+                ?: false
+        )
+        similarOfferCountTitle.set(
+            productDetails.product.marketPlace?.offers?.filter {
+                !it.bestOffer
+            }?.size?.let {
+                if (it == 1) {
+                    return@let resources.getString(R.string.similar_offer_title_one)
+                } else {
+                    return@let resources.getString(R.string.similar_offer_title_plural, it)
+                }
+            } ?: ""
+        )
         product.marketPlace = productDetails.product.marketPlace
         productDetails.product.marketPlace?.offers?.filter {
             !it.bestOffer
@@ -905,7 +919,6 @@ open class ProductDetailsViewModel(
             }?.ecoparticipationDeee
         } else {
             productDetails.ecoparticipationDeee
-
         }?.let {
             ecoTaxPrice.set(it)
         }
@@ -923,15 +936,17 @@ open class ProductDetailsViewModel(
                 productDetails.isPresentAlcoholProduct
             )
         )
-        nutritionFacts.set(productDetails.nutrition?.let {
-            ProductNutritionFactsViewModel(
-                it,
-                scoreLevelsRepository,
-                innit = hasScoreInnitNutrition.get()
-            ) {
-                scoreInnitNutritionExplanationClickedObservable.value = true
+        nutritionFacts.set(
+            productDetails.nutrition?.let {
+                ProductNutritionFactsViewModel(
+                    it,
+                    scoreLevelsRepository,
+                    innit = hasScoreInnitNutrition.get()
+                ) {
+                    scoreInnitNutritionExplanationClickedObservable.value = true
+                }
             }
-        })
+        )
         infoNutritionVisibility.set(productDetails.informations != null || productDetails.origin != null || productDetails.nutrition != null)
 
         showPictograms(productDetails.product.pictograms)
@@ -955,19 +970,27 @@ open class ProductDetailsViewModel(
      */
     private fun getDisplayConditionForTab(tab: ProductDetailsActivity.NavigationTabs): ProductDetailsActivity.NavigationTabs {
         when (tab) {
-            ProductDetailsActivity.NavigationTabs.INFOS -> tab.shouldBeDisplayed =
-                productInfoSectionVisibility.get()
-            ProductDetailsActivity.NavigationTabs.NUTRITION -> tab.shouldBeDisplayed =
-                productNutritionSectionVisibility.get()
-            ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed =
-                productAlternativesSectionVisibility.get()
-            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed =
-                productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false || !isLocalProducerProduct()
-            ProductDetailsActivity.NavigationTabs.INDEXES -> tab.shouldBeDisplayed =
-                productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false && !(scoreInnitViewModel.get()?.isPresent
-                    ?: true) && isLocalProducerProduct()
-            ProductDetailsActivity.NavigationTabs.SELLER -> tab.shouldBeDisplayed =
-                hasMarketPlaceSeller
+            ProductDetailsActivity.NavigationTabs.INFOS ->
+                tab.shouldBeDisplayed =
+                    productInfoSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.NUTRITION ->
+                tab.shouldBeDisplayed =
+                    productNutritionSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.ALTERNATE ->
+                tab.shouldBeDisplayed =
+                    productAlternativesSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.LABELS ->
+                tab.shouldBeDisplayed =
+                    productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false || !isLocalProducerProduct()
+            ProductDetailsActivity.NavigationTabs.INDEXES ->
+                tab.shouldBeDisplayed =
+                    productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false && !(
+                    scoreInnitViewModel.get()?.isPresent
+                        ?: true
+                    ) && isLocalProducerProduct()
+            ProductDetailsActivity.NavigationTabs.SELLER ->
+                tab.shouldBeDisplayed =
+                    hasMarketPlaceSeller
             ProductDetailsActivity.NavigationTabs.OFFERS -> {
                 tab.shouldBeDisplayed = hasSimilarOffer.get()
                 tab.titleTab = similarOfferCountTitle.get()
@@ -976,11 +999,12 @@ open class ProductDetailsViewModel(
         return tab
     }
 
-    private fun isLocalProducerProduct() : Boolean {
-        return  product.pictograms.firstOrNull {
+    private fun isLocalProducerProduct(): Boolean {
+        return product.pictograms.firstOrNull {
             it.idCategory == QUALITY_LOCAL_PRODUCER.id
         }?.imageUrl == CATEGORY_QUALITY_LOCAL_PRODUCER
     }
+
     fun getTabFromIndex(index: Int) = liveDataNavigationTabs.value?.get(index)
 
     private fun showPictograms(productPictos: List<Pictogram>) {
@@ -1010,12 +1034,10 @@ open class ProductDetailsViewModel(
         }
     }
 
-
     private fun getStateSpanned(): Spanned {
         return stateLabel?.let {
             resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
         } ?: "".toHtmlSpanned()
-
     }
 
     /* ****************************************
@@ -1024,7 +1046,6 @@ open class ProductDetailsViewModel(
     val isMarketPlace = product.isMarketPlace
     private var currentPrixBarreMarketPlace: Double? =
         product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
-
 
     var stateLabel: String? = product.marketPlace?.state
     val state: ObservableField<Spanned?> = ObservableField(getStateSpanned())
@@ -1037,23 +1058,28 @@ open class ProductDetailsViewModel(
 
     val sellerReviewCount = ObservableField<String>(
         resources.getString(
-            R.string.count_reviews, product.marketPlace?.seller?.ratings?.reviewsCount
+            R.string.count_reviews,
+            product.marketPlace?.seller?.ratings?.reviewsCount
                 ?: 0
         )
     )
     val deliveryModesMarketPlaceViewModel = ObservableArrayList<AutobindedViewModel>()
-    val hasModesDelivery = ObservableField<Boolean>(product.marketPlace?.delivery?.let {
-        !it.modes.isNullOrEmpty()
-    } ?: false)
+    val hasModesDelivery = ObservableField<Boolean>(
+        product.marketPlace?.delivery?.let {
+            !it.modes.isNullOrEmpty()
+        } ?: false
+    )
     val hasSimilarOffer = ObservableBoolean(false)
     val similarOfferCountTitle = ObservableString("")
 
     val similarOfferViewModels = ObservableArrayList<SimilarOffersItemViewModel>()
 
     private fun updateMarketPlaceDelivery(delivery: Delivery?) {
-        hasModesDelivery.set(delivery?.let {
-            !it.modes.isNullOrEmpty()
-        } ?: false)
+        hasModesDelivery.set(
+            delivery?.let {
+                !it.modes.isNullOrEmpty()
+            } ?: false
+        )
         deliveryModesMarketPlaceViewModel.clear()
         deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.light_separtor))
         delivery?.modes?.filter {
@@ -1080,9 +1106,7 @@ open class ProductDetailsViewModel(
                 )
             )
         }
-
     }
-
 
     var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
     var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
@@ -1095,7 +1119,6 @@ open class ProductDetailsViewModel(
         marketPlaceSeller?.detailSeller?.let {
             onDetailSellerClick.value = it
         }
-
     }
 
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
@@ -1121,7 +1144,8 @@ open class ProductDetailsViewModel(
         sellerRate.set(similarOffer.seller?.ratings?.rate ?: 0.0F)
         sellerReviewCount.set(
             resources.getString(
-                R.string.count_reviews, similarOffer.seller?.ratings?.reviewsCount
+                R.string.count_reviews,
+                similarOffer.seller?.ratings?.reviewsCount
                     ?: 0
             )
         )
@@ -1149,11 +1173,13 @@ open class ProductDetailsViewModel(
         similarOffers.forEach { similarOffer ->
             if (similarOffer != null) {
                 similarOfferViewModels.add(
-                    SimilarOffersItemViewModel(androidResources = resources,
-                                               similarOffer = similarOffer,
-                                               onSimilarOfferClicked = {
-                                                   onSimilarOfferClicked(it)
-                                               })
+                    SimilarOffersItemViewModel(
+                        androidResources = resources,
+                        similarOffer = similarOffer,
+                        onSimilarOfferClicked = {
+                            onSimilarOfferClicked(it)
+                        }
+                    )
                 )
             }
         }
@@ -1173,8 +1199,6 @@ open class ProductDetailsViewModel(
         productQualificationViewModel.get()?.compositeDisposable?.clear()
         productAlternatives.get()?.compositeDisposable?.clear()
     }
-
-
 }
 
 class QualityPictogramItemViewModel(
@@ -1220,7 +1244,6 @@ class DeliveryModeItemViewModel(
             null
         }
     }
-
 }
 
 class SimilarOffersItemViewModel(
@@ -1262,49 +1285,50 @@ fun Benefit?.getCountDownTimerFlashSale(
     product: Product
 ): CountDownTimer? {
     return this?.flashSale?.let {
-        bindFlashSale(hide =
-                      {
-                          flashSaleViewModel.isFlashSale.set(false)
-                          flashSaleViewModel.flashSaleStockText.set("")
-                      },
-                      show = {
-                          flashSaleViewModel.isFlashSale.set(true)
-                          flashSaleViewModel.flashSaleStockText.set(
-                              resources.getString(
-                                  R.string.flash_sale_stock,
-                                  product.stock
-                              )
-                          )
-                      },
-                      update = { remainingTime, needDay ->
-                          if (needDay) {
-                              flashSaleViewModel.flashSaleChronoText.set(
-                                  resources.getString(
-                                      R.string.flash_chrono_withDay,
-                                      remainingTime[DAYS] as Long,
-                                      remainingTime[HOURS] as Long,
-                                      remainingTime[MINUTES] as Long,
-                                      remainingTime[SECONDS] as Long
-                                  )
-                              )
-                          } else {
-                              flashSaleViewModel.flashSaleChronoText.set(
-                                  resources.getString(
-                                      R.string.flash_chrono_withoutDay,
-                                      remainingTime[HOURS] as Long,
-                                      remainingTime[MINUTES] as Long,
-                                      remainingTime[SECONDS] as Long
-                                  )
-                              )
-                          }
-                      },
-                      exprationDate = expirationDate,
-                      flashSale = it,
-                      onFinished = {
-                          flashSaleViewModel.isFlashSale.set(false)
-                          onFinished.invoke()
-
-                      })
+        bindFlashSale(
+            hide =
+            {
+                flashSaleViewModel.isFlashSale.set(false)
+                flashSaleViewModel.flashSaleStockText.set("")
+            },
+            show = {
+                flashSaleViewModel.isFlashSale.set(true)
+                flashSaleViewModel.flashSaleStockText.set(
+                    resources.getString(
+                        R.string.flash_sale_stock,
+                        product.stock
+                    )
+                )
+            },
+            update = { remainingTime, needDay ->
+                if (needDay) {
+                    flashSaleViewModel.flashSaleChronoText.set(
+                        resources.getString(
+                            R.string.flash_chrono_withDay,
+                            remainingTime[DAYS] as Long,
+                            remainingTime[HOURS] as Long,
+                            remainingTime[MINUTES] as Long,
+                            remainingTime[SECONDS] as Long
+                        )
+                    )
+                } else {
+                    flashSaleViewModel.flashSaleChronoText.set(
+                        resources.getString(
+                            R.string.flash_chrono_withoutDay,
+                            remainingTime[HOURS] as Long,
+                            remainingTime[MINUTES] as Long,
+                            remainingTime[SECONDS] as Long
+                        )
+                    )
+                }
+            },
+            exprationDate = expirationDate,
+            flashSale = it,
+            onFinished = {
+                flashSaleViewModel.isFlashSale.set(false)
+                onFinished.invoke()
+            }
+        )
     }
 }
 
@@ -1320,4 +1344,3 @@ data class QuantityUpdateParams(
     val quantityIncrementCount: Int,
     val offerId: String?
 )
-

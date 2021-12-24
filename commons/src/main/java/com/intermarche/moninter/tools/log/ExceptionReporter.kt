@@ -14,5 +14,4 @@ interface ExceptionReporter {
      * Log an exception
      */
     fun reportException(throwable: Throwable, log: String? = null)
-
 }

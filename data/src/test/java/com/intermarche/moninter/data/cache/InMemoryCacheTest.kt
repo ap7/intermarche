@@ -11,5 +11,4 @@ class InMemoryCacheTest : CommonCacheTests() {
     fun setUp() {
         cache = InMemoryCache(defaultTtl = TTL.expiringTomorrow())
     }
-
 }

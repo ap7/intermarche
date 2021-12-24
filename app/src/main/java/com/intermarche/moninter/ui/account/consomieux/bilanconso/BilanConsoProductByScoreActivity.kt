@@ -19,17 +19,22 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import java.util.*
 import javax.inject.Inject
 
-class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_products_score_activity, Type.ACCOUNT) {
+class BilanConsoProductByScoreActivity :
+    NavigableActivity(R.layout.bilan_conso_products_score_activity, Type.ACCOUNT) {
 
     companion object {
         const val SCORE_KEY_PARAM = "score_param"
         const val DATE_KEY_PARAM = "date_param"
         const val PRODUCTS_KEY_PARAM = "products_param"
 
-        fun createIntent(source: Activity, score: ScoreLevel, dateSelected: BilanConsoDateSelected, reportEntry: BilanConsoReportEntry?) = source.intentFor<BilanConsoProductByScoreActivity>().apply {
+        fun createIntent(
+            source: Activity,
+            score: ScoreLevel,
+            dateSelected: BilanConsoDateSelected,
+            reportEntry: BilanConsoReportEntry?
+        ) = source.intentFor<BilanConsoProductByScoreActivity>().apply {
             putExtra(SCORE_KEY_PARAM, score)
             putExtra(DATE_KEY_PARAM, dateSelected)
             reportEntry?.let {
@@ -50,18 +55,28 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         bindings.composeProductsScore.setContent {
-            ProductsByScoreActivityList(viewModel, listenerDeleteAll, listenerRetry, listenerCellActions)
+            ProductsByScoreActivityList(
+                viewModel,
+                listenerDeleteAll,
+                listenerRetry,
+                listenerCellActions
+            )
         }
         startRequest()
     }
 
     private fun startRequest() {
         intent.getParcelableExtra<ScoreLevel>(SCORE_KEY_PARAM)?.let {
-            val reportEntry = intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
+            val reportEntry =
+                intent.getParcelableExtra(PRODUCTS_KEY_PARAM) as BilanConsoReportEntry?
             scoreTitle = it.labelHeader ?: ""
             val totalSizeProducts = reportEntry?.products?.sumOf { it.quantity } ?: 0
             setTitleInToolbar("${it.labelHeader} ($totalSizeProducts)")
-            viewModel.getProductsByScore(it, (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected), reportEntry)
+            viewModel.getProductsByScore(
+                it,
+                (intent.getSerializableExtra(DATE_KEY_PARAM) as BilanConsoDateSelected),
+                reportEntry
+            )
         }
     }
 
@@ -74,36 +89,47 @@ class BilanConsoProductByScoreActivity : NavigableActivity(R.layout.bilan_conso_
         viewModel.updateExplanationState()
     }
 
-    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
-        when (action) {
-            CellProductActions.PRODUCT -> {
-                startActivity(
+    private val listenerCellActions: (
+        actions: CellProductActions,
+        cellProductModel: CellProductModel
+    ) -> Unit =
+        { action, cellProductModel ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    startActivity(
                         ProductDetailsActivity.createIntent(
-                                this,
-                                cellProductModel.product,
-                                null, null,
-                                null, null,
-                                "", null
+                            this,
+                            cellProductModel.product,
+                            null, null,
+                            null, null,
+                            "", null
                         )
-                )
-            }
-            CellProductActions.SHOPPING_LIST -> {
-                tagManager.sendAddToSHoppingListInteractionEvent(
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    tagManager.sendAddToSHoppingListInteractionEvent(
                         this@BilanConsoProductByScoreActivity,
                         cellProductModel.product.idProduit
-                )
-                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                    )
+                    ChooseBetweenShoppingListsDialogFragment.newInstance(
                         product = cellProductModel.product,
                         fragmentManager = supportFragmentManager
-                )
-            }
-            CellProductActions.ALTERNATIVES -> {
-                if (FeatureFlippingConfig.isListeDesAlternatifsConsomieuxEnabled()) {
-                    goTo(AlternativesProductActivity.createIntent(this, AlternativesProductSource.INNIT, cellProductModel.product, scoreTitle))
+                    )
+                }
+                CellProductActions.ALTERNATIVES -> {
+                    if (FeatureFlippingConfig.isListeDesAlternatifsConsomieuxEnabled()) {
+                        goTo(
+                            AlternativesProductActivity.createIntent(
+                                this,
+                                AlternativesProductSource.INNIT,
+                                cellProductModel.product,
+                                scoreTitle
+                            )
+                        )
+                    }
+                }
+                else -> {
                 }
             }
-            else -> {
-            }
         }
-    }
 }

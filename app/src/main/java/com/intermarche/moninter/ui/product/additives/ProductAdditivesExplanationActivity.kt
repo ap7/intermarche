@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.lifecycle.Observer
-import androidx.lifecycle.observe
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductAdditivesActivityBinding
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
@@ -21,9 +20,10 @@ class ProductAdditivesExplanationActivity : BaseActivity(R.layout.product_additi
     companion object {
         const val PRODUCT_INNIT = "product_innit"
 
-        fun createIntent(source: Context, product: ProductScoreInnit) = source.intentFor<ProductAdditivesExplanationActivity>().apply {
-            putExtra(PRODUCT_INNIT, product)
-        }
+        fun createIntent(source: Context, product: ProductScoreInnit) =
+            source.intentFor<ProductAdditivesExplanationActivity>().apply {
+                putExtra(PRODUCT_INNIT, product)
+            }
     }
 
     @Inject
@@ -49,9 +49,12 @@ class ProductAdditivesExplanationActivity : BaseActivity(R.layout.product_additi
 
         viewModel.getAllAdditivesDetails()
 
-        viewModel.seeSourcesLiveData.observe(this, Observer { detail ->
-            goTo(ProductAdditivesExplanationSourcesActivity.createIntent(this, detail))
-        })
+        viewModel.seeSourcesLiveData.observe(
+            this,
+            Observer { detail ->
+                goTo(ProductAdditivesExplanationSourcesActivity.createIntent(this, detail))
+            }
+        )
     }
 
     override fun onBackPressed() {
@@ -64,5 +67,4 @@ class ProductAdditivesExplanationActivity : BaseActivity(R.layout.product_additi
         }
         return true
     }
-
 }

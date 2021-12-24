@@ -4,43 +4,46 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import java.util.Currency
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
-import java.util.Currency
 
 @Parcelize
 data class OrderPlaced(
-        val orderNumber: String,
-        val storeName: String,
-        val deliveryMethod: AccessMode,
-        val status: Status,
-        val creationDateTime: ZonedDateTime,
-        val itemCount: Int,
-        val pickupTimeSlot: TimeSlot,
-        val deliveryDateTime: ZonedDateTime?,
-        val paymentOption: PaymentOption,
-        val store: StoreInfo?,
-        val totalPayable: Double,
-        val isCancelable: Boolean,
-        val items: List<Item>,
-        val currency: Currency,
-        val invoiceUrl: String?,
-        val cancellationDateTime : ZonedDateTime? = null) : Parcelable {
+    val orderNumber: String,
+    val storeName: String,
+    val deliveryMethod: AccessMode,
+    val status: Status,
+    val creationDateTime: ZonedDateTime,
+    val itemCount: Int,
+    val pickupTimeSlot: TimeSlot,
+    val deliveryDateTime: ZonedDateTime?,
+    val paymentOption: PaymentOption,
+    val store: StoreInfo?,
+    val totalPayable: Double,
+    val isCancelable: Boolean,
+    val items: List<Item>,
+    val currency: Currency,
+    val invoiceUrl: String?,
+    val cancellationDateTime: ZonedDateTime? = null
+) : Parcelable {
 
     @Parcelize
-    data class Item(val isProductReplacementOn: Boolean,
-                    val clientInstructions: String?,
-                    val productId: String,
-                    val imageUrl: String?,
-                    val product: Product?,
-                    val label: String,
-                    val brand: String?,
-                    val type: Product.ProductType,
-                    val price: Double,
-                    val firstQuantityIncrement: Int,
-                    val quantityIncrement: Int,
-                    val quantityIncrementCount: Int,
-                    val amountPaid: Double) : Parcelable
+    data class Item(
+        val isProductReplacementOn: Boolean,
+        val clientInstructions: String?,
+        val productId: String,
+        val imageUrl: String?,
+        val product: Product?,
+        val label: String,
+        val brand: String?,
+        val type: Product.ProductType,
+        val price: Double,
+        val firstQuantityIncrement: Int,
+        val quantityIncrement: Int,
+        val quantityIncrementCount: Int,
+        val amountPaid: Double
+    ) : Parcelable
 
     @Parcelize
     data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) : Parcelable {
@@ -55,19 +58,22 @@ data class OrderPlaced(
     }
 
     @Parcelize
-    data class PaymentOption(val method: PaymentOption.Method, val type: PaymentOption.Type) : Parcelable {
+    data class PaymentOption(val method: PaymentOption.Method, val type: PaymentOption.Type) :
+        Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK, NONE }
     }
 
     @Parcelize
-    data class StoreInfo(val storeId: String,
-                         val address: String?,
-                         val zipCode: String?,
-                         val city: String?,
-                         val region: String?,
-                         val tradeName: String,
-                         val model: String) : Parcelable
+    data class StoreInfo(
+        val storeId: String,
+        val address: String?,
+        val zipCode: String?,
+        val city: String?,
+        val region: String?,
+        val tradeName: String,
+        val model: String
+    ) : Parcelable
 
     enum class Status {
         PENDING_VALIDATION,

@@ -27,33 +27,30 @@ import com.intermarche.moninter.utils.ObservableViewModel
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.Locale
+import timber.log.Timber
 
 class GalleriesViewModel(
-        private val interactor: GetGalleryInteractor,
-        private val shoppingCart: ShoppingCart,
-        private val storesManager: UserStoresManager,
-        private val locale: Locale = Locale.getDefault()
+    private val interactor: GetGalleryInteractor,
+    private val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager,
+    private val locale: Locale = Locale.getDefault()
 ) : ObservableViewModel(), LifecycleObserver {
 
-
-    //================================================
+    // ================================================
     // LifeCycle
-    //================================================
+    // ================================================
     private val disposables = CompositeDisposable()
 
-    //fetch galleriesItems
+    // fetch galleriesItems
     @OnLifecycleEvent(Event.ON_CREATE)
     fun refreshData() {
         disposables.clear()
         disposables += interactor.execute(PROMOTIONS, false)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { loading = true }
-                .subscribe(::onResult, ::onError)
-
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { loading = true }
+            .subscribe(::onResult, ::onError)
     }
 
     @OnLifecycleEvent(ON_DESTROY)
@@ -78,7 +75,6 @@ class GalleriesViewModel(
     var emptyState: EmptyStateViewModel? by bindable(null, BR.emptyState)
         private set
 
-
     /* *****************************************************
      *  Internal
      * *****************************************************/
@@ -93,16 +89,16 @@ class GalleriesViewModel(
         listener?.onLoadFinished(gallery.shops)
         emptyState = if (gallery.shops.isEmpty()) {
             EmptyStateViewModel(
-                    titleRes = R.string.home_prospectus_empty,
-                    infoRes = R.string.home_prospectus_empty)
-
+                titleRes = R.string.home_prospectus_empty,
+                infoRes = R.string.home_prospectus_empty
+            )
         } else {
             null
         }
-        galleriesItems = gallery.shops.map { GalleryItemViewModel(gallery = it, onItemClick = ::clickOnShop) }
+        galleriesItems =
+            gallery.shops.map { GalleryItemViewModel(gallery = it, onItemClick = ::clickOnShop) }
         title = gallery.title
         loading = false
-
     }
 
     private fun clickOnShop(shop: HomeShop) {
@@ -112,14 +108,14 @@ class GalleriesViewModel(
     private fun onError(t: Throwable) {
         loading = false
         emptyState = EmptyStateViewModel(
-                titleRes = t.toCommonErrorStringRes(false),
-                actions = listOf(
-                        ActionViewModel(
-                                actionRes = string.retry,
-                                isPrimary = false,
-                                onClick = ::refreshData
-                        )
+            titleRes = t.toCommonErrorStringRes(false),
+            actions = listOf(
+                ActionViewModel(
+                    actionRes = string.retry,
+                    isPrimary = false,
+                    onClick = ::refreshData
                 )
+            )
         )
     }
     /* *****************************************************
@@ -132,29 +128,34 @@ class GalleriesViewModel(
         observeSearchAvailability()
     }
 
-
     val isSearchAvailable = ObservableBoolean(true)
     var shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
 
     val compositeDisposable = CompositeDisposable()
     private fun observeSearchAvailability() {
-        compositeDisposable += com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability(storesManager)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               isSearchAvailable.set(it)
-                           },
-                           { error ->
-                               Timber.w(error)
-                           })
+        compositeDisposable += com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability(
+            storesManager
+        )
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    isSearchAvailable.set(it)
+                },
+                { error ->
+                    Timber.w(error)
+                }
+            )
     }
 
     private fun observeShoppingCart() {
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart, locale)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ cart -> shoppingCartInfo.set(cart) },
-                           Timber::w)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                { cart -> shoppingCartInfo.set(cart) },
+                Timber::w
+            )
     }
 
     fun onSearch() = listener?.onSearch()
@@ -163,13 +164,17 @@ class GalleriesViewModel(
  * Factory
  * *********************************************/
 
-    class GalleriesViewModelFactory(private val interactor: GetGalleryInteractor,
-                                    private val shoppingCart: ShoppingCart,
-                                    private val storesManager: UserStoresManager,
-                                    private val locale: Locale = Locale.getDefault()) {
-        fun supply() = GalleriesViewModel(interactor = interactor,
-                                          shoppingCart = shoppingCart,
-                                          storesManager = storesManager,
-                                          locale = locale)
+    class GalleriesViewModelFactory(
+        private val interactor: GetGalleryInteractor,
+        private val shoppingCart: ShoppingCart,
+        private val storesManager: UserStoresManager,
+        private val locale: Locale = Locale.getDefault()
+    ) {
+        fun supply() = GalleriesViewModel(
+            interactor = interactor,
+            shoppingCart = shoppingCart,
+            storesManager = storesManager,
+            locale = locale
+        )
     }
 }

@@ -4,10 +4,14 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
+import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.uitests.utils.*
+import com.intermarche.moninter.uitests.utils.BaseTest
+import com.intermarche.moninter.uitests.utils.waitForRecyclerViewNotEmpty
+import com.intermarche.moninter.uitests.utils.waitForViewDisplayed
+import com.intermarche.moninter.uitests.utils.waitUntilActivityVisible
+import com.intermarche.moninter.uitests.utils.writeToSearchView
 import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertDisplayed
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
 import com.schibsted.spain.barista.interaction.BaristaDialogInteractions.clickDialogPositiveButton
@@ -17,7 +21,7 @@ import com.schibsted.spain.barista.interaction.BaristaScrollInteractions.scrollT
 import com.schibsted.spain.barista.interaction.BaristaSpinnerInteractions.clickSpinnerItem
 import org.junit.Test
 
-class `05_Checkout`: BaseTest() {
+class `05_Checkout` : BaseTest() {
     init {
         startConnected = true
     }
@@ -39,7 +43,6 @@ class `05_Checkout`: BaseTest() {
 
         waitUntilActivityVisible<ShoppingCartActivity>()
         takeScreenshot("ShoppingCartActivity")
-
 
         assertDisplayed(R.id.footer_count_items, "2 produits")
 
@@ -79,7 +82,6 @@ class `05_Checkout`: BaseTest() {
 
         waitUntilActivityVisible<ShoppingCartActivity>()
         takeScreenshot("ShoppingCartActivity")
-
 
         assertDisplayed(R.id.footer_count_items, "2 produits")
 

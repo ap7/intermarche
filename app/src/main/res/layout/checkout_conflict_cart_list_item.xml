@@ -8,7 +8,8 @@
     android:minHeight="@dimen/product_cell_min_height">
 
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/contentContainer"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contentContainer"
         style="@style/AppTheme.Liftable"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,13 +21,15 @@
 
 
         <!-- Groups -->
-        <androidx.constraintlayout.widget.Group android:id="@+id/cart_item_available"
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/cart_item_available"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price,
         cart_item_quantity, cart_item_quantity, cart_item_total_initial_price" />
 
-        <androidx.constraintlayout.widget.Group android:id="@+id/cart_item_unavailable"
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/cart_item_unavailable"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
@@ -36,14 +39,16 @@
 
 
         <!-- Used to position initial price -->
-        <Space android:id="@+id/origin_price_space"
+        <Space
+            android:id="@+id/origin_price_space"
             android:layout_width="@dimen/width_space_beetwen_product_prices_conflict"
             android:layout_height="@dimen/origin_price_space"
             app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
             app:layout_constraintTop_toTopOf="@id/cart_item_total_price" />
 
         <!-- Image -->
-        <ImageView android:id="@+id/cart_item_image"
+        <ImageView
+            android:id="@+id/cart_item_image"
             android:layout_width="@dimen/value_96dp"
             android:layout_height="@dimen/value_112dp"
             android:contentDescription="@null"
@@ -52,7 +57,8 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_product_no_visual" />
 
-        <Space android:id="@+id/space"
+        <Space
+            android:id="@+id/space"
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
@@ -62,14 +68,16 @@
             android:layout_marginBottom="@dimen/value_16dp" />
 
         <!-- regulationPicto -->
-        <ImageView android:id="@+id/cart_item_product_quality_picto"
+        <ImageView
+            android:id="@+id/cart_item_product_quality_picto"
             style="@style/productCellQualityPictoStyle"
             android:contentDescription="@null"
             app:layout_constraintTop_toTopOf="@id/cart_item_image"
             app:layout_constraintStart_toStartOf="@id/cart_item_image" />
 
         <!-- Product origin -->
-        <TextView android:id="@+id/cart_item_product_origin"
+        <TextView
+            android:id="@+id/cart_item_product_origin"
             style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin.conflict"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -79,7 +87,8 @@
             app:layout_constraintTop_toBottomOf="@id/space"
             tools:text="Origine : Mexique" />
 
-        <TextView android:id="@+id/cart_item_volume"
+        <TextView
+            android:id="@+id/cart_item_volume"
             style="@style/AppTheme.TextAppearence.ProductCell.Volume"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -90,7 +99,8 @@
             tools:text="6x50cl" />
 
         <!-- Description -->
-        <TextView android:id="@+id/cart_item_description"
+        <TextView
+            android:id="@+id/cart_item_description"
             style="@style/AppTheme.TextAppearence.Cart.Item.Description"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -106,7 +116,8 @@
             tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
 
-        <TextView android:id="@+id/cart_item_conditioning"
+        <TextView
+            android:id="@+id/cart_item_conditioning"
             style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -117,7 +128,8 @@
 
 
         <!-- Price -->
-        <TextView android:id="@+id/cart_item_total_initial_price"
+        <TextView
+            android:id="@+id/cart_item_total_initial_price"
             style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -126,7 +138,8 @@
             tools:visibility="gone"
             tools:text="5,45 €" />
 
-        <TextView android:id="@+id/cart_item_total_price"
+        <TextView
+            android:id="@+id/cart_item_total_price"
             style="@style/AppTheme.TextAppearence.ProductCell.Price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -137,7 +150,8 @@
             app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
             tools:text="3,60 €" />
 
-        <TextView android:id="@+id/cart_item_product_price"
+        <TextView
+            android:id="@+id/cart_item_product_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -150,7 +164,8 @@
             tools:text="36,00 €/Kg" />
 
         <!-- Quantity -->
-        <TextView android:id="@+id/cart_item_quantity"
+        <TextView
+            android:id="@+id/cart_item_quantity"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
             android:layout_width="44dp"
             android:layout_height="@dimen/value_40dp"
@@ -166,7 +181,8 @@
 
 
         <!-- Unavailable Product -->
-        <TextView android:id="@+id/cart_item_quantity_unavailable"
+        <TextView
+            android:id="@+id/cart_item_quantity_unavailable"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
             android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
             android:layout_height="@dimen/value_40dp"
@@ -175,7 +191,8 @@
             android:layout_marginBottom="@dimen/value_8dp"
             tools:text="10" />
 
-        <TextView android:id="@+id/cart_unavailable_text"
+        <TextView
+            android:id="@+id/cart_unavailable_text"
             android:layout_width="@dimen/value_0dp"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
@@ -184,7 +201,8 @@
             app:layout_constraintStart_toStartOf="@id/cart_item_image"
             style="@style/unavailable_text_style" />
 
-        <com.intermarche.moninter.ui.widget.GATagButtonView android:id="@+id/cart_item_unavailable_replace"
+        <com.intermarche.moninter.ui.widget.GATagButtonView
+            android:id="@+id/cart_item_unavailable_replace"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             style="@style/ReplaceButton"

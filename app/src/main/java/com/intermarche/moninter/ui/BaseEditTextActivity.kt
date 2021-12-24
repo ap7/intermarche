@@ -22,14 +22,14 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     override fun afterTextChanged(s: Editable?) {
     }
 
-
     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
     }
 
     override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int) {
         comment?.let {
             setLengthCommentIndicator(it.length)
-            length_message.wording = getString(R.string.length_comment, it.length.toString(), maxLength.toString())
+            length_message.wording =
+                getString(R.string.length_comment, it.length.toString(), maxLength.toString())
             if (initialComment == it.toString()) {
                 isCommentChanged = false
                 enableValidateButton(false)
@@ -46,7 +46,6 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
                 }
             }
         }
-
     }
 
     private fun enableValidateButton(enable: Boolean) {
@@ -55,9 +54,9 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     }
 
     private fun setLengthCommentIndicator(length: Int) {
-        length_message.wording = getString(R.string.length_comment, length.toString(), maxLength.toString())
+        length_message.wording =
+            getString(R.string.length_comment, length.toString(), maxLength.toString())
     }
-
 
     open fun init() {
         commentField.setMaxLength(maxLength)
@@ -91,5 +90,3 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
         }
     }
 }
-
-

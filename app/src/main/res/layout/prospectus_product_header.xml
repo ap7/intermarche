@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusProductHeaderViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusProductHeaderViewModel" />
     </data>
 
     <TextView
@@ -15,6 +16,5 @@
         android:background="@color/background_grey_darker"
         android:padding="@dimen/value_16dp"
         tools:text="Bricolage (6)"
-        android:text="@{model.title}"
-        />
+        android:text="@{model.title}" />
 </layout>

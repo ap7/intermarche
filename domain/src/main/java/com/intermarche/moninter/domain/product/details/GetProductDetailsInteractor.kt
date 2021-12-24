@@ -10,49 +10,58 @@ import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 import timber.log.Timber
 
-class GetProductDetailsInteractor(private val productDetailsRepository: ProductDetailsRepository,
-                                  private val storesManager: UserStoresManager,
-                                  private val scoreLevelsRepository: ScoreLevelsRepository) {
+class GetProductDetailsInteractor(
+    private val productDetailsRepository: ProductDetailsRepository,
+    private val storesManager: UserStoresManager,
+    private val scoreLevelsRepository: ScoreLevelsRepository
+) {
 
     fun get(product: Product): Single<ProductDetails> {
-        return getProductById(productId = product.idProduit, isMarketPlace = product.marketPlace != null, tracking = product.tracking)
-                .map {
-                    it.get()
-                }
+        return getProductById(
+            productId = product.idProduit,
+            isMarketPlace = product.marketPlace != null,
+            tracking = product.tracking
+        )
+            .map {
+                it.get()
+            }
     }
 
-
-    fun getProductById(productId: String, isMarketPlace: Boolean = false, fromScan: Boolean = false, tracking: Tracking? = null): Single<Optional<ProductDetails>> {
+    fun getProductById(
+        productId: String,
+        isMarketPlace: Boolean = false,
+        fromScan: Boolean = false,
+        tracking: Tracking? = null
+    ): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn {
-                    Timber.e(it)
-                    emptyList()
-                }.flatMap { scoreLevels ->
-                    storesManager.getStoreOrError()
-                            .flatMap {
-                                productDetailsRepository.getProductDetails(
-                                        storeId = it.id,
-                                        productId = handleEan8IfNeeded(productId),
-                                        isMarketPlace = isMarketPlace,
-                                        scoreLevels = scoreLevels,
-                                        considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false,
-                                        tracking = tracking
-                                )
-                            }
-                }
+            .onErrorReturn {
+                Timber.e(it)
+                emptyList()
+            }.flatMap { scoreLevels ->
+                storesManager.getStoreOrError()
+                    .flatMap {
+                        productDetailsRepository.getProductDetails(
+                            storeId = it.id,
+                            productId = handleEan8IfNeeded(productId),
+                            isMarketPlace = isMarketPlace,
+                            scoreLevels = scoreLevels,
+                            considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false,
+                            tracking = tracking
+                        )
+                    }
+            }
     }
 
     fun getStoreId(): Single<String> {
         return storesManager.getStoreOrError()
-                .map {
-                    it.id
-                }
+            .map {
+                it.id
+            }
     }
 
     fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {
         return productDetailsRepository.getAdditiveDetails(ids)
     }
-
 }
 
 fun handleEan8IfNeeded(ean: String): String {
@@ -64,4 +73,3 @@ fun handleEan8IfNeeded(ean: String): String {
     }
     return ean
 }
-

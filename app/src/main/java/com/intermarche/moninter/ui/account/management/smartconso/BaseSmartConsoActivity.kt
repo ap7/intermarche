@@ -10,7 +10,8 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.utils.goTo
 
-abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) : BaseActivity(layoutId = layoutRes){
+abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) :
+    BaseActivity(layoutId = layoutRes) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTitle(R.string.score_title)
@@ -21,6 +22,7 @@ abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) : BaseActiv
         inflater.inflate(R.menu.smart_conso_menu, menu)
         return true
     }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
 // Handle item selection
         return when (item.itemId) {
@@ -29,10 +31,10 @@ abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) : BaseActiv
                 true
             }
             R.id.cookies -> {
-               goToCookies()
+                goToCookies()
                 true
             }
-            R.id.cgu->{
+            R.id.cgu -> {
                 goToCGU()
                 true
             }

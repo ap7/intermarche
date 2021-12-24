@@ -4,20 +4,26 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class ContactFormTheme(val name: String?,
-                            val type: String?,
-                            val url: String?,
-                            val pictogramName: SavContactFormThemeType?,
-                            val contactTypeList: List<ContactFormType>?,
-                            val underThemesList: List<ContactFormTheme>?) : Parcelable
+data class ContactFormTheme(
+    val name: String?,
+    val type: String?,
+    val url: String?,
+    val pictogramName: SavContactFormThemeType?,
+    val contactTypeList: List<ContactFormType>?,
+    val underThemesList: List<ContactFormTheme>?
+) : Parcelable
 
 @Parcelize
-data class ContactFormType(val name: String?,
-                           val demandList: List<Demand>?) : Parcelable
+data class ContactFormType(
+    val name: String?,
+    val demandList: List<Demand>?
+) : Parcelable
 
 @Parcelize
-data class Demand(val name: String?,
-                  val type: Int?) : Parcelable
+data class Demand(
+    val name: String?,
+    val type: Int?
+) : Parcelable
 
 @Parcelize
 enum class SavContactFormThemeType : Parcelable {

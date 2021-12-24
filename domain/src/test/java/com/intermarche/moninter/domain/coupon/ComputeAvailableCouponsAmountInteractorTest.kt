@@ -26,7 +26,8 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class ComputeAvailableCouponsAmountInteractorTest {
 
-    @Mock private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var userProfile: UserProfile
     private lateinit var interactor: ComputeAvailableCouponsAmountInteractor
 
     @Before
@@ -45,7 +46,6 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Then
         assertThat(availableAmount).isEqualTo(0.0)
         Mockito.verifyZeroInteractions(userProfile)
-
     }
 
     @Test
@@ -53,9 +53,16 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Given
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
-                StoreCoupons(storeId = "MyStoreId", storeName = "My Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
-                ), expiration = now().plusDays(1))
+            StoreCoupons(
+                storeId = "MyStoreId",
+                storeName = "My Store",
+                cityName = "CityName",
+                vocation = "vocation",
+                coupons = listOf(
+                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
+                ),
+                expiration = now().plusDays(1)
+            )
         )
 
         // When
@@ -70,9 +77,20 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Given
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
-                StoreCoupons(storeId = "MyStoreId", storeName = "My Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE24, SHIPPING))
-                ), expiration = now().plusDays(1))
+            StoreCoupons(
+                storeId = "MyStoreId",
+                storeName = "My Store",
+                cityName = "CityName",
+                vocation = "vocation",
+                coupons = listOf(
+                    coupon(
+                        amount = 12.00,
+                        endDate = now().plusDays(1),
+                        accessMode = listOf(DRIVE24, SHIPPING)
+                    )
+                ),
+                expiration = now().plusDays(1)
+            )
         )
 
         // When
@@ -87,9 +105,16 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Given
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
-                StoreCoupons(storeId = "SomeOtherStoreId", storeName = "My Other Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
-                ), expiration = now().plusDays(1))
+            StoreCoupons(
+                storeId = "SomeOtherStoreId",
+                storeName = "My Other Store",
+                cityName = "CityName",
+                vocation = "vocation",
+                coupons = listOf(
+                    coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE))
+                ),
+                expiration = now().plusDays(1)
+            )
         )
 
         // When
@@ -104,9 +129,16 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Given
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
-                StoreCoupons(storeId = "MyStoreId", storeName = "My Other Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
-                        coupon(amount = 12.00, endDate = now().minusDays(1), accessMode = listOf(DRIVE))
-                ), expiration = now().plusDays(1))
+            StoreCoupons(
+                storeId = "MyStoreId",
+                storeName = "My Other Store",
+                cityName = "CityName",
+                vocation = "vocation",
+                coupons = listOf(
+                    coupon(amount = 12.00, endDate = now().minusDays(1), accessMode = listOf(DRIVE))
+                ),
+                expiration = now().plusDays(1)
+            )
         )
 
         // When
@@ -121,12 +153,39 @@ class ComputeAvailableCouponsAmountInteractorTest {
         // Given
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
-                StoreCoupons(storeId = "MyStoreId", storeName = "My Other Store", cityName = "CityName", vocation = "vocation", coupons = listOf(
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = USED),
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = IN_CREATION),
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = EXPIRED),
-                        coupon(amount = 12.00, endDate = now().plusDays(1), accessMode = listOf(DRIVE), status = TECHNICAL_ERROR)
-                ), expiration = now().plusDays(1))
+            StoreCoupons(
+                storeId = "MyStoreId",
+                storeName = "My Other Store",
+                cityName = "CityName",
+                vocation = "vocation",
+                coupons = listOf(
+                    coupon(
+                        amount = 12.00,
+                        endDate = now().plusDays(1),
+                        accessMode = listOf(DRIVE),
+                        status = USED
+                    ),
+                    coupon(
+                        amount = 12.00,
+                        endDate = now().plusDays(1),
+                        accessMode = listOf(DRIVE),
+                        status = IN_CREATION
+                    ),
+                    coupon(
+                        amount = 12.00,
+                        endDate = now().plusDays(1),
+                        accessMode = listOf(DRIVE),
+                        status = EXPIRED
+                    ),
+                    coupon(
+                        amount = 12.00,
+                        endDate = now().plusDays(1),
+                        accessMode = listOf(DRIVE),
+                        status = TECHNICAL_ERROR
+                    )
+                ),
+                expiration = now().plusDays(1)
+            )
         )
 
         // When
@@ -136,26 +195,30 @@ class ComputeAvailableCouponsAmountInteractorTest {
         assertThat(availableAmount).isEqualTo(0.0)
     }
 
-
-
     /* *********************************************
      * Helpers
      * *********************************************/
 
-
-    private fun coupon(amount: Double, endDate: ZonedDateTime, accessMode: List<AccessMode>, couponType: CouponType = DISCOUNT_CODE, status: CouponStatus = ACTIVE): Coupon {
-        return Coupon(id = 1,
-                      orderId = null,
-                      type = couponType,
-                      internalComment = "",
-                      amount = amount,
-                      creationDate = now().minusDays(1),
-                      deliveryModes = accessMode,
-                      emitter = "emitter",
-                      usageDate = null,
-                      endDate = endDate,
-                      motive = "motive",
-                      status = status)
+    private fun coupon(
+        amount: Double,
+        endDate: ZonedDateTime,
+        accessMode: List<AccessMode>,
+        couponType: CouponType = DISCOUNT_CODE,
+        status: CouponStatus = ACTIVE
+    ): Coupon {
+        return Coupon(
+            id = 1,
+            orderId = null,
+            type = couponType,
+            internalComment = "",
+            amount = amount,
+            creationDate = now().minusDays(1),
+            deliveryModes = accessMode,
+            emitter = "emitter",
+            usageDate = null,
+            endDate = endDate,
+            motive = "motive",
+            status = status
+        )
     }
-
 }

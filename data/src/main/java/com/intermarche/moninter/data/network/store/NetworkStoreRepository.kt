@@ -2,32 +2,36 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Single
 
-class NetworkStoreRepository(private val storeApi: StoreApi,
-                             private val accountApi: AccountApi,
-                             private val storeDetailsCache: Cache<Store>,
-                             private val nextSlotsCache: Cache<List<NextTimeSlot>>,
-                             private val onlinePreferences: OnlinePreferences,
-                             private val itmInterceptor: ItmInterceptor) : StoreRepository {
+class NetworkStoreRepository(
+    private val storeApi: StoreApi,
+    private val accountApi: AccountApi,
+    private val storeDetailsCache: Cache<Store>,
+    private val nextSlotsCache: Cache<List<NextTimeSlot>>,
+    private val onlinePreferences: OnlinePreferences,
+    private val itmInterceptor: ItmInterceptor
+) : StoreRepository {
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
-        return storeApi.search(query.zone.northEast.latitude,
-                               query.zone.southWest.longitude,
-                               query.zone.southWest.latitude,
-                               query.zone.northEast.longitude,
-                               query.minResult,
-                               query.latLon.latitude,
-                               query.latLon.longitude).map { response ->
+        return storeApi.search(
+            query.zone.northEast.latitude,
+            query.zone.southWest.longitude,
+            query.zone.southWest.latitude,
+            query.zone.northEast.longitude,
+            query.minResult,
+            query.latLon.latitude,
+            query.latLon.longitude
+        ).map { response ->
             response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
         }
     }
@@ -40,25 +44,24 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         }
 
         return storeApi.storeDetails(id)
-                .map { response ->
-                    val store = response.toStore()
-                    storeDetailsCache.put(id, store)
-                    store
-                }
-
+            .map { response ->
+                val store = response.toStore()
+                storeDetailsCache.put(id, store)
+                store
+            }
     }
 
     override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> {
-        //Don't relaunch service call when 401 error occurs
+        // Don't relaunch service call when 401 error occurs
         itmInterceptor.shouldReturnResponse = true
         return storeApi.checkPassword(storeId, accessCode)
-                .toSingle { true }
-                .onErrorResumeNext { throwable ->
-                    when (throwable) {
-                        is UnauthorizedException -> Single.just(false)
-                        else -> Single.error(throwable)
-                    }
+            .toSingle { true }
+            .onErrorResumeNext { throwable ->
+                when (throwable) {
+                    is UnauthorizedException -> Single.just(false)
+                    else -> Single.error(throwable)
                 }
+            }
     }
 
     override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<List<NextTimeSlot>> {
@@ -69,10 +72,10 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         }
 
         return storeApi.storeNextTimeSlots(storeId)
-                .map { list ->
-                    list.map { it.toNextTimeSlot() }
-                }
-                .doOnSuccess { nextSlotsCache.put(storeId, it) }
+            .map { list ->
+                list.map { it.toNextTimeSlot() }
+            }
+            .doOnSuccess { nextSlotsCache.put(storeId, it) }
     }
 
     override fun storeTimeSlots(storeId: String): Single<DeliveryMethods> {
@@ -87,11 +90,11 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
      */
     override fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>> {
         return storeApi.getStoresShippingInCity(city, zipCode)
-                .map { storeIds ->
-                    storeIds.map {
-                        it.storeId
-                    }
-                }.onErrorReturn { emptyList() }
+            .map { storeIds ->
+                storeIds.map {
+                    it.storeId
+                }
+            }.onErrorReturn { emptyList() }
     }
 
     /**
@@ -101,11 +104,8 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
 
         return onlinePreferences.getAuthProfile()?.let { authProfile ->
             accountApi.getUserFavoriteStores(authProfile.accountId)
-                    .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
+                .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
         }
-                ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
-
+            ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
     }
-
-
 }

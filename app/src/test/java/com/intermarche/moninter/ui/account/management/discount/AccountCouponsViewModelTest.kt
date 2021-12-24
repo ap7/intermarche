@@ -26,9 +26,14 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class AccountCouponsViewModelTest {
 
-    @Mock private lateinit var couponsInteractor: GetUserCouponsInteractor
-    @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var storeInteractor: SaveUserDriveStoreInteractor
+    @Mock
+    private lateinit var couponsInteractor: GetUserCouponsInteractor
+
+    @Mock
+    private lateinit var storesManager: UserStoresManager
+
+    @Mock
+    private lateinit var storeInteractor: SaveUserDriveStoreInteractor
 
     private val viewModel by lazy {
         AccountCouponsViewModel(couponsInteractor, storesManager, storeInteractor)
@@ -59,15 +64,25 @@ class AccountCouponsViewModelTest {
     @Test
     fun should_get_3_coupons_when_2_available_storeCoupons_on_one_store() {
         // Given
-        given(couponsInteractor.getAllCoupons()).willReturn(Single.just(listOf(
-                storeCoupons(currentStore = store.copy(id = "store1"), coupons = listOf(
-                        coupon(id = 1),
-                        coupon(id = 2)
-                )),
-                storeCoupons(currentStore = store.copy("store2"), coupons = listOf(
-                        coupon(id = 3)
-                )))
-        ))
+        given(couponsInteractor.getAllCoupons()).willReturn(
+            Single.just(
+                listOf(
+                    storeCoupons(
+                        currentStore = store.copy(id = "store1"),
+                        coupons = listOf(
+                            coupon(id = 1),
+                            coupon(id = 2)
+                        )
+                    ),
+                    storeCoupons(
+                        currentStore = store.copy("store2"),
+                        coupons = listOf(
+                            coupon(id = 3)
+                        )
+                    )
+                )
+            )
+        )
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
@@ -75,7 +90,6 @@ class AccountCouponsViewModelTest {
 
         // Then
         assertThat(viewModel.count).isEqualTo(3)
-
     }
 
     @Test
@@ -95,10 +109,12 @@ class AccountCouponsViewModelTest {
     @Test
     fun should_instanciate_storeCoupons_with_current_storeId_when_instanciating() {
         // Given
-        val storeCoupons = storeCoupons(currentStore = store,
-                                        coupons = listOf(
-                                                coupon(id = 1)
-                                        ))
+        val storeCoupons = storeCoupons(
+            currentStore = store,
+            coupons = listOf(
+                coupon(id = 1)
+            )
+        )
         given(couponsInteractor.getAllCoupons()).willReturn(Single.just(listOf(storeCoupons)))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
@@ -110,16 +126,17 @@ class AccountCouponsViewModelTest {
         assertThat(viewModel.emptyState).isNull()
         assertThat(viewModel.items).hasSize(1)
         assertThat(viewModel.items[0].currentStoreId).isEqualTo(store.id)
-
     }
 
     @Test
     fun should_update_storeCoupons_with_new_storeId_when_instanciating() {
         // Given
-        val storeCoupons = storeCoupons(currentStore = store,
-                                        coupons = listOf(
-                                                coupon(id = 1)
-                                        ))
+        val storeCoupons = storeCoupons(
+            currentStore = store,
+            coupons = listOf(
+                coupon(id = 1)
+            )
+        )
         given(couponsInteractor.getAllCoupons()).willReturn(Single.just(listOf(storeCoupons)))
         val storeSubject = BehaviorSubject.create<StoreStatus>()
         given(storesManager.observeStoreStatus()).willReturn(storeSubject)
@@ -133,7 +150,6 @@ class AccountCouponsViewModelTest {
         assertThat(viewModel.emptyState).isNull()
         assertThat(viewModel.items).hasSize(1)
         assertThat(viewModel.items[0].currentStoreId).isEqualTo(store.id)
-
     }
 
     @Test
@@ -147,6 +163,5 @@ class AccountCouponsViewModelTest {
         // Then
         verify(storeInteractor).execute(eq("storeId"))
         assertThat(viewModel.isLoading.get()).isFalse()
-
     }
 }

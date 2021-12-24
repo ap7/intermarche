@@ -8,7 +8,10 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 
-abstract class SignUpSuccessBaseActivity(private val signUpMessageRes: Int, private val actionLabel: Int) : BaseActivity(R.layout.signup_success_activity) {
+abstract class SignUpSuccessBaseActivity(
+    private val signUpMessageRes: Int,
+    private val actionLabel: Int
+) : BaseActivity(R.layout.signup_success_activity) {
 
     abstract val onAction: () -> Unit
 

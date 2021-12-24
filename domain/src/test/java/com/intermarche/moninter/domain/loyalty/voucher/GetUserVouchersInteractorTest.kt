@@ -18,23 +18,33 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetUserVouchersInteractorTest {
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var voucherRepository: VoucherRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var voucherRepository: VoucherRepository
     lateinit var interactor: GetUserVouchersInteractor
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         interactor = GetUserVouchersInteractor(
-                voucherRepository = voucherRepository,
-                userProfile = userProfile
+            voucherRepository = voucherRepository,
+            userProfile = userProfile
         )
     }
 
     @Test
     fun should_throw_error_when_loyaltyCard_has_no_storeId() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", null)))
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                loyaltyCard = LoyaltyCard(
+                    "12345",
+                    null
+                )
+            )
+        )
 
         // When
         val test = interactor.getUserVouchers().test()
@@ -61,18 +71,17 @@ class GetUserVouchersInteractorTest {
         val vouchers = DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
 
         given(userProfile.getAccount())
-                .willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId")))
+            .willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId")))
 
         given(voucherRepository.getAvailableVouchers(eq("storeId"), eq("12345"), any()))
-                .willReturn(Single.just(vouchers))
+            .willReturn(Single.just(vouchers))
 
         // When
         val test = interactor.getUserVouchers().test()
 
         // Then
         test.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it == vouchers }
-
+            .assertValueCount(1)
+            .assertValueAt(0) { it == vouchers }
     }
 }

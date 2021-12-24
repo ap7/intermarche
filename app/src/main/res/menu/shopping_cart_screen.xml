@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item android:id="@+id/empty_cart"
-          android:contentDescription="@string/shopping_cart_menu_empty"
-          android:icon="@drawable/ic_trash_query"
-          android:title="@null"
-          app:showAsAction="always"/>
+    <item
+        android:id="@+id/empty_cart"
+        android:contentDescription="@string/shopping_cart_menu_empty"
+        android:icon="@drawable/ic_trash_query"
+        android:title="@null"
+        app:showAsAction="always" />
 
 </menu>

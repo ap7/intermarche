@@ -3,7 +3,9 @@
 
     <data>
 
-        <variable name="visible" type="Boolean" />
+        <variable
+            name="visible"
+            type="Boolean" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -13,7 +15,8 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <ImageView android:id="@+id/imageView3"
+        <ImageView
+            android:id="@+id/imageView3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_24dp"
@@ -22,21 +25,23 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView android:id="@+id/title"
+        <TextView
+            android:id="@+id/title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_24dp"
             android:layout_marginTop="@dimen/value_24dp"
             android:layout_marginEnd="@dimen/value_24dp"
             android:fontFamily="@font/opensans"
-			android:textStyle="bold"
+            android:textStyle="bold"
             android:text="@string/empty_notification_title"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imageView3" />
 
-        <TextView android:layout_width="0dp"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_16dp"
             android:fontFamily="@font/opensans"

@@ -42,7 +42,6 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.createAlertDialog
@@ -72,14 +71,17 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.properties.Delegates
+import timber.log.Timber
 
-
-class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener, PrivateStorePasswordDialogFragment.Callbacks {
+class StoreLocatorActivity :
+    BaseActivity(R.layout.store_locator_activity),
+    OnConnectionFailedListener,
+    PrivateStorePasswordDialogFragment.Callbacks {
 
     companion object {
         const val EXTRA_STORE = "EXTRA_STORE"
@@ -106,34 +108,58 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private lateinit var storeMapManager: StoreMapManager
     private var filterFragment = FilterStoreLocatorFragment.newInstance()
 
-    @Inject lateinit var userProfile: UserProfile
-    @Inject lateinit var accountService: AccountService
-    @Inject lateinit var networkStoreRepository: StoreRepository
-    @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
-    @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
-    @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
-    @Inject lateinit var storesManager: UserStoresManager
-    @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
-    @Inject lateinit var productSearchRepository: ProductSearchRepository
-    @Inject lateinit var shoppingCart: ShoppingCart
+    @Inject
+    lateinit var userProfile: UserProfile
 
+    @Inject
+    lateinit var accountService: AccountService
+
+    @Inject
+    lateinit var networkStoreRepository: StoreRepository
+
+    @Inject
+    lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
+
+    @Inject
+    lateinit var saveDriveStore: SaveUserDriveStoreInteractor
+
+    @Inject
+    lateinit var syncAccountInteractor: SyncAccountInteractor
+
+    @Inject
+    lateinit var storesManager: UserStoresManager
+
+    @Inject
+    lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
+
+    @Inject
+    lateinit var productSearchRepository: ProductSearchRepository
+
+    @Inject
+    lateinit var shoppingCart: ShoppingCart
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
-                locationSource = AndroidLocationSource(this,
-                                                       AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
-                placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient),
-                storeRepository = networkStoreRepository,
-                userProfile = userProfile,
-                userStoreType = storeType,
-                locale = Locale.getDefault(),
-                syncAccountInteractor = syncAccountInteractor,
-                storesFromOrFavoriteInteractor = storesOrFavoriteInteractor,
-                saveUserDriveStoreInteractor = saveDriveStore,
-                saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
-                storesManager = storesManager,
-                usualProductsRepository = productSearchRepository,
-                shoppingCart = shoppingCart)
+            locationSource = AndroidLocationSource(
+                this,
+                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+            ),
+            placeSearch = GooglePlaceSearch(
+                geocoder = Geocoder(this, Locale.getDefault()),
+                client = monInterApplication.placesClient
+            ),
+            storeRepository = networkStoreRepository,
+            userProfile = userProfile,
+            userStoreType = storeType,
+            locale = Locale.getDefault(),
+            syncAccountInteractor = syncAccountInteractor,
+            storesFromOrFavoriteInteractor = storesOrFavoriteInteractor,
+            saveUserDriveStoreInteractor = saveDriveStore,
+            saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
+            storesManager = storesManager,
+            usualProductsRepository = productSearchRepository,
+            shoppingCart = shoppingCart
+        )
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -141,7 +167,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private var shouldCollapseStoresBottomSheet: Boolean by Delegates.observable(false) { _, _, _ ->
 
         tagManager.sendStoreSelector()
-
     }
     private var shouldCenterMap: Boolean = true
     private var minStoreResults = 20
@@ -150,7 +175,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private lateinit var storeType: StoreType
 
-    private val retrySearchOrFavorite = BehaviorSubject.createDefault<Boolean>(true)// True if search, false if favorite
+    private val retrySearchOrFavorite =
+        BehaviorSubject.createDefault<Boolean>(true) // True if search, false if favorite
 
     var storeListHeaderLayout: StoreListHeaderLayout? = null
 
@@ -172,7 +198,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
                 override fun onStoreClick(store: Model) {
                     shouldCenterMap = false
-                    StoreDetailActivity.startForResult(this@StoreLocatorActivity, store.store, storeType, DETAIL_REQUEST_CODE)
+                    StoreDetailActivity.startForResult(
+                        this@StoreLocatorActivity,
+                        store.store,
+                        storeType,
+                        DETAIL_REQUEST_CODE
+                    )
                 }
             }
             userIsLoggedIn = false
@@ -210,13 +241,16 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onQuerySubmit(query: PlaceQuery): Boolean {
                     clearFocus()
                     tagManager.sendStoreSelector()
-                    tagManager.tagEvent(context = this@StoreLocatorActivity, appellant = getString(R.string.interaction_store_locator_search), eventLabel = query.fullText)
+                    tagManager.tagEvent(
+                        context = this@StoreLocatorActivity,
+                        appellant = getString(R.string.interaction_store_locator_search),
+                        eventLabel = query.fullText
+                    )
                     return viewModel.newPlaceQuery(query)
                 }
 
                 override fun onTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
             }
-
         }
 
         when (checkSelfPermission(this, permission.ACCESS_FINE_LOCATION)) {
@@ -230,25 +264,26 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             }
         }
 
-        storeMapManager = StoreMapManager(supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment).apply {
-            onMapReady = { map ->
-                map.apply {
-                    isMyLocationEnabled = locationPermissionGranted
+        storeMapManager =
+            StoreMapManager(supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment).apply {
+                onMapReady = { map ->
+                    map.apply {
+                        isMyLocationEnabled = locationPermissionGranted
 
-                    uiSettings.apply {
-                        isZoomControlsEnabled = false
-                        isMyLocationButtonEnabled = false
+                        uiSettings.apply {
+                            isZoomControlsEnabled = false
+                            isMyLocationButtonEnabled = false
+                        }
+                    }
+                }
+                onTouchMapListener = { _, event ->
+                    if (event.action == MotionEvent.ACTION_DOWN) {
+                        shouldCollapseStoresBottomSheet = false
+                        minStoreResults = 0
+                        storeListLayoutManager.state = STATE_HIDDEN
                     }
                 }
             }
-            onTouchMapListener = { _, event ->
-                if (event.action == MotionEvent.ACTION_DOWN) {
-                    shouldCollapseStoresBottomSheet = false
-                    minStoreResults = 0
-                    storeListLayoutManager.state = STATE_HIDDEN
-                }
-            }
-        }
 
         filterFragment.apply {
             onFilterChangedListener = {
@@ -256,27 +291,30 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 viewModel.filterStores(it)
                 tagManager.sendStoreSelector()
                 storeListLayoutManager.storeHeaderTop.nbrSelectedFilter = it.size
-                storeListLayoutManager.storeHeaderBottom.storeHeaderBottom.nbrSelectedFilter = it.size
+                storeListLayoutManager.storeHeaderBottom.storeHeaderBottom.nbrSelectedFilter =
+                    it.size
             }
         }
-        supportFragmentManager.beginTransaction().add(R.id.store_locator_filter_navigation_view, filterFragment).commit()
-
+        supportFragmentManager.beginTransaction()
+            .add(R.id.store_locator_filter_navigation_view, filterFragment).commit()
     }
 
     fun saveStore(store: Store, force: Boolean) {
         val loadingDialog = loadingDialog()
         loadingDialog.show()
         compositeDisposable += viewModel.saveStore(store, storeType, force)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               loadingDialog.dismiss()
-                               onSuccess(store)
-                           },
-                           {
-                               loadingDialog.dismiss()
-                               manageSaveStoreError(store, it)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    loadingDialog.dismiss()
+                    onSuccess(store)
+                },
+                {
+                    loadingDialog.dismiss()
+                    manageSaveStoreError(store, it)
+                }
+            )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -298,23 +336,31 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             R.id.store_locator_menu_item_my_location -> {
                 searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
-                    //Interaction tag
+                    // Interaction tag
                     storeListLayoutManager.storeAdapter.data?.map { it.store }?.firstOrNull()?.let {
-                        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_store_locator_geolocate), eventLabel = "${it.id}::${it.distance}")
+                        tagManager.tagEvent(
+                            context = this,
+                            appellant = getString(R.string.interaction_store_locator_geolocate),
+                            eventLabel = "${it.id}::${it.distance}"
+                        )
                     }
 
-                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe({ location ->
-                                                                                              if (storeListLayoutManager.isStoreSelected) {
-                                                                                                  storeListLayoutManager.deselectStore()
-                                                                                                  storeMapManager.reset()
-                                                                                              }
-                                                                                              shouldCollapseStoresBottomSheet = true
-                                                                                              minStoreResults = 10
-                                                                                              storeMapManager.centerMap(location, LOCAL_ZOOM)
-                                                                                          }, {
-                                                                                              Timber.e(it)
-                                                                                              CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeLastKnownLocation()")
-                                                                                          })
+                    compositeDisposable += viewModel.observeLastKnownLocation()
+                        .subscribe({ location ->
+                            if (storeListLayoutManager.isStoreSelected) {
+                                storeListLayoutManager.deselectStore()
+                                storeMapManager.reset()
+                            }
+                            shouldCollapseStoresBottomSheet = true
+                            minStoreResults = 10
+                            storeMapManager.centerMap(location, LOCAL_ZOOM)
+                        }, {
+                            Timber.e(it)
+                            CrashlyticsExceptionReporter.reportNotFatalException(
+                                it,
+                                "${this::class.java.simpleName}.observeLastKnownLocation()"
+                            )
+                        })
                 } else {
                     requestPermissions()
                 }
@@ -328,119 +374,161 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         super.onResume()
 
         compositeDisposable += storeMapManager.map.toMaybe()
-                .filter { shouldCenterMap }
-                .flatMap {
-                    viewModel.observeLastKnownLocation()
-                            .map { it to LOCAL_ZOOM }
-                            .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
+            .filter { shouldCenterMap }
+            .flatMap {
+                viewModel.observeLastKnownLocation()
+                    .map { it to LOCAL_ZOOM }
+                    .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
+            }
+            .subscribe({ (latLon, zoom) ->
+                shouldCollapseStoresBottomSheet = !storeListLayoutManager.isStoreSelected
+                storeMapManager.centerMap(latLon, zoom)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.storeMapManager.map()"
+                )
+            })
+
+        compositeDisposable += Observables.combineLatest(
+            storeMapManager.map.toObservable()
+                .flatMap { storeMapManager.observeMapChange() },
+            retrySearchOrFavorite
+        )
+            .doOnNext { (_, isStoreSearch) ->
+                if (isStoreSearch) storeListLayoutManager.isLoading = true
+                else {
+                    storeListLayoutManager.favoritesStoresIsLoading = true
                 }
-                .subscribe({ (latLon, zoom) ->
-                               shouldCollapseStoresBottomSheet = !storeListLayoutManager.isStoreSelected
-                               storeMapManager.centerMap(latLon, zoom)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.storeMapManager.map()")
-                           })
+            }
+            .switchMap { (mapUpdate, isStoreSearch) ->
 
+                val (cameraPosition, latLonBounds) = mapUpdate
+                viewModel.requestStoresNearby(
+                    isStoreSearch,
+                    cameraPosition.target.toLatLon(),
+                    latLonBounds,
+                    minStoreResults
+                )
+                    .onErrorResumeNext(Observable.empty())
+                    .defaultIfEmpty(StoreServiceFilter.Result(listOf(), 0) to isStoreSearch)
+                    .subscribeOn(ItmSchedulers.io())
+            }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ (result, isStoreSearch) ->
+                if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
 
-        compositeDisposable += Observables.combineLatest(storeMapManager.map.toObservable()
-                                                                 .flatMap { storeMapManager.observeMapChange() }, retrySearchOrFavorite)
-                .doOnNext { (_, isStoreSearch) ->
-                    if (isStoreSearch) storeListLayoutManager.isLoading = true
-                    else {
-                        storeListLayoutManager.favoritesStoresIsLoading = true
-                    }
+                storeListLayoutManager.bind(result.filteredStores)
+                storeMapManager.setMarkers(result.filteredStores)
+                filterFragment.setActivatedFilters(
+                    result.activatedFilters,
+                    result.filteredStores.size
+                )
+                storeListLayoutManager.isLoading = false
+                if (shouldCollapseStoresBottomSheet) {
+                    shouldCollapseStoresBottomSheet = false
+                    storeListLayoutManager.state = STATE_COLLAPSED
                 }
-                .switchMap { (mapUpdate, isStoreSearch) ->
-
-                    val (cameraPosition, latLonBounds) = mapUpdate
-                    viewModel.requestStoresNearby(isStoreSearch, cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
-                            .onErrorResumeNext(Observable.empty())
-                            .defaultIfEmpty(StoreServiceFilter.Result(listOf(), 0) to isStoreSearch)
-                            .subscribeOn(ItmSchedulers.io())
-                }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (result, isStoreSearch) ->
-                               if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
-
-                               storeListLayoutManager.bind(result.filteredStores)
-                               storeMapManager.setMarkers(result.filteredStores)
-                               filterFragment.setActivatedFilters(result.activatedFilters, result.filteredStores.size)
-                               storeListLayoutManager.isLoading = false
-                               if (shouldCollapseStoresBottomSheet) {
-                                   shouldCollapseStoresBottomSheet = false
-                                   storeListLayoutManager.state = STATE_COLLAPSED
-                               }
-                               storeListLayoutManager.favoritesStoresIsLoading = false
-                               storeListLayoutManager.favoritesAreDisplayed = !isStoreSearch
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.Observables.combineLatest()")
-                           })
-
+                storeListLayoutManager.favoritesStoresIsLoading = false
+                storeListLayoutManager.favoritesAreDisplayed = !isStoreSearch
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.Observables.combineLatest()"
+                )
+            })
 
         compositeDisposable += viewModel.observePlaceSearchResult()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               it.value?.let {
-                                   shouldCollapseStoresBottomSheet = true
-                                   searchLayoutManager.setQuery(it.getAddressLine(0))
-                                   searchLayoutManager.clearFocus()
-                                   storeMapManager.centerMap(latLon = LatLon(latitude = it.latitude, it.longitude), LOCAL_ZOOM)
-                               } ?: kotlin.run {
-                                   displaySnackbar(R.string.error_unexpected, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")
-
-                           })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                it.value?.let {
+                    shouldCollapseStoresBottomSheet = true
+                    searchLayoutManager.setQuery(it.getAddressLine(0))
+                    searchLayoutManager.clearFocus()
+                    storeMapManager.centerMap(
+                        latLon = LatLon(latitude = it.latitude, it.longitude),
+                        LOCAL_ZOOM
+                    )
+                } ?: kotlin.run {
+                    displaySnackbar(
+                        R.string.error_unexpected,
+                        R.string.search_snackbar_cta_ok,
+                        Snackbar.LENGTH_INDEFINITE
+                    ) { snackbar -> snackbar.dismiss() }
+                }
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observePlaceSearchResult()"
+                )
+            })
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               searchLayoutManager.setPredictions(it)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAutoCompletePlaceResult()")
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                searchLayoutManager.setPredictions(it)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeAutoCompletePlaceResult()"
+                )
+            })
 
         compositeDisposable += viewModel.errorsRelay.subscribe({ error ->
-                                                                       Timber.e(error, "error happened during communication with server ")
-                                                                       val message = error.toCommonErrorString(resources)
-                                                                       displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
-                                                                   }, {
-                                                                       Timber.e(it)
-                                                                       CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeErrors()")
-                                                                   })
+            Timber.e(error, "error happened during communication with server ")
+            val message = error.toCommonErrorString(resources)
+            displaySnackbar(
+                message,
+                R.string.search_snackbar_cta_ok,
+                Snackbar.LENGTH_INDEFINITE
+            ) { snackbar -> snackbar.dismiss() }
+        }, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                it,
+                "${this::class.java.simpleName}.observeErrors()"
+            )
+        })
 
         compositeDisposable += storeMapManager.observeStoreSelection().subscribe({
-                                                                                     searchLayoutManager.clearFocus()
-                                                                                     storeListLayoutManager.selectStore(it)
-                                                                                 }, {
-                                                                                     Timber.e(it)
-                                                                                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreSelection()")
-                                                                                 })
+            searchLayoutManager.clearFocus()
+            storeListLayoutManager.selectStore(it)
+        }, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                it,
+                "${this::class.java.simpleName}.observeStoreSelection()"
+            )
+        })
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe({
-                                                                                   shouldCenterMap = false
-                                                                                   goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
-                                                                               }, {
-                                                                                   Timber.e(it)
-                                                                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreClicked()")
-                                                                               })
+            shouldCenterMap = false
+            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
+        }, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                it,
+                "${this::class.java.simpleName}.observeStoreClicked()"
+            )
+        })
 
         compositeDisposable += viewModel.requestAccountSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               storeListLayoutManager.userIsLoggedIn = true
-                           },
-                           {
-                               storeListLayoutManager.userIsLoggedIn = false
-                               Timber.e(it, "Failed to sync account")
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    storeListLayoutManager.userIsLoggedIn = true
+                },
+                {
+                    storeListLayoutManager.userIsLoggedIn = false
+                    Timber.e(it, "Failed to sync account")
+                }
+            )
     }
 
     override fun onPause() {
@@ -461,7 +549,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         when {
-            drawerLayoutFilter.isDrawerOpen(GravityCompat.END) -> drawerLayoutFilter.closeDrawer(GravityCompat.END)
+            drawerLayoutFilter.isDrawerOpen(GravityCompat.END) -> drawerLayoutFilter.closeDrawer(
+                GravityCompat.END
+            )
             storeListLayoutManager.state == STATE_COLLAPSED -> {
                 super.onBackPressed()
             }
@@ -474,7 +564,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         return true
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {
             storeMapManager.enableMyLocation(true)
@@ -496,7 +590,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private fun createRationaleDialog(): AlertDialog {
         return createAlertDialog {
             setMessage(R.string.store_locator_permission_rationale_msg)
-            setPositiveButton(R.string.ok) { _, _ -> requestPermissions(this@StoreLocatorActivity, arrayOf(permission.ACCESS_FINE_LOCATION), 1) }
+            setPositiveButton(R.string.ok) { _, _ ->
+                requestPermissions(
+                    this@StoreLocatorActivity,
+                    arrayOf(permission.ACCESS_FINE_LOCATION),
+                    1
+                )
+            }
             setNegativeButton(R.string.cancel) { dialog, _ ->
                 dialog.dismiss()
                 searchLayoutManager.requestFocus()
@@ -518,31 +618,37 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     }
                 }
             }
-            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
+                .show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
 
             else -> {
                 Timber.e("Store failed to update: $throwable")
                 showAlertDialog {
                     setTitle(getString(R.string.error_ws))
-                    setMessage(throwable.toCommonErrorString(resources = resources, isWriteOperation = true))
+                    setMessage(
+                        throwable.toCommonErrorString(
+                            resources = resources,
+                            isWriteOperation = true
+                        )
+                    )
                     setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
                 }
             }
         }
     }
 
-
     fun onSuccess(store: Store) {
         Timber.i("Store updated")
         reloadDataLayer()
-        setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
+        setResult(
+            Activity.RESULT_OK,
+            Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) }
+        )
         finish()
     }
-
 
     override fun onStoreSaved(store: Store) = onSuccess(store)
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
-
     }
 }

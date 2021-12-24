@@ -30,36 +30,61 @@ class DataProductCategoryRepositoryTest {
     @Test
     fun should_complete_when_refresh_ok() {
         // Given
-        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(RawProductCategories("", listOf())) })
+        given(
+            networkRepository.getCategories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(
+            Single.create { emitter ->
+                emitter.onSuccess(
+                    RawProductCategories(
+                        "",
+                        listOf()
+                    )
+                )
+            }
+        )
         given(localRepository.getLastHash()).willReturn("")
         // Then
         repository.refresh("")
-                .test()
-                .assertComplete()
-                .assertNoErrors()
+            .test()
+            .assertComplete()
+            .assertNoErrors()
     }
 
     @Test
     fun should_error_when_refresh_fails_network() {
         // Given
-        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.error(Exception()))
+        given(networkRepository.getCategories(any(), any(), any())).willReturn(
+            Single.error(
+                Exception()
+            )
+        )
         // Then
         repository.refresh("")
-                .test()
-                .assertNotComplete()
-                .assertError { true }
+            .test()
+            .assertNotComplete()
+            .assertError { true }
     }
 
     @Test
     fun should_error_when_refresh_fails_database() {
         // Given
-        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
+        given(
+            networkRepository.getCategories(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
         given(localRepository.saveCategories(any(), any())).willThrow(Exception())
         // Then
         repository.refresh("")
-                .test()
-                .assertNotComplete()
-                .assertError { true }
+            .test()
+            .assertNotComplete()
+            .assertError { true }
     }
 
     @Test
@@ -77,10 +102,10 @@ class DataProductCategoryRepositoryTest {
         given(localRepository.observeRootCategories()).willReturn(Observable.just(response))
         // Then
         repository.observeUniverses()
-                .test()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValue(response)
+            .test()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValue(response)
     }
 
     @Test
@@ -90,9 +115,9 @@ class DataProductCategoryRepositoryTest {
         given(localRepository.observeCategories(any())).willReturn(Observable.just(response))
         // Then
         repository.observeCategories(mock())
-                .test()
-                .assertNoErrors()
-                .assertValueCount(1)
-                .assertValue(response)
+            .test()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValue(response)
     }
 }

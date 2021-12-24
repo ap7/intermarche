@@ -19,7 +19,6 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 
-
 class MappingTest {
     private lateinit var data: Data
 
@@ -33,50 +32,64 @@ class MappingTest {
         val checkoutMethods = data.json.responseCheckout.toCheckoutMethods()
 
         Truth.assertThat(checkoutMethods).isEqualTo(
-                DeliveryMethods(isDiscountActive = true,
-                                isLoyaltyActive = true,
-                                deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
-                                                        SHIPPING to data.domain.shippingOption))
+            DeliveryMethods(
+                isDiscountActive = true,
+                isLoyaltyActive = true,
+                deliveryMethods = mapOf(
+                    DRIVE24 to data.domain.drive24Option,
+                    SHIPPING to data.domain.shippingOption
+                )
+            )
         )
     }
 
     @Test
     fun should_map_checkout_response_with_all_methods_to_checkout_methods() {
         // Given
-        val checkoutMethods = data.json.responseCheckout.copy(shipping = data.json.responseShipping,
-                                                              drive24 = data.json.responseDrive24,
-                                                              drive = data.json.responseDrive24,
-                                                              pickup = data.json.responseShipping)
-        val expected = DeliveryMethods(isDiscountActive = true,
-                                       isLoyaltyActive = true,
-                                       deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
-                                                               SHIPPING to data.domain.shippingOption,
-                                                               DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
-                                                               PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)))
+        val checkoutMethods = data.json.responseCheckout.copy(
+            shipping = data.json.responseShipping,
+            drive24 = data.json.responseDrive24,
+            drive = data.json.responseDrive24,
+            pickup = data.json.responseShipping
+        )
+        val expected = DeliveryMethods(
+            isDiscountActive = true,
+            isLoyaltyActive = true,
+            deliveryMethods = mapOf(
+                DRIVE24 to data.domain.drive24Option,
+                SHIPPING to data.domain.shippingOption,
+                DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
+                PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)
+            )
+        )
         // Then
         Truth.assertThat(checkoutMethods.toCheckoutMethods()).isEqualTo(expected)
     }
 
     @Test
     fun should_map_checkout_response_to_empty_delivery_methods() {
-        //when
+        // when
         val checkoutMethods = data.json.responseCheckoutWithZeroDeleiveryOption.toCheckoutMethods()
-        //then
+        // then
         Truth.assertThat(checkoutMethods.deliveryMethods).isEmpty()
     }
 
     @Test
     fun should_map_checkout_response_with_null_values_to_methods() {
         // Given
-        val response = data.json.responseCheckout.copy(isLoyaltyActive = null,
-                                                       isDiscountActive = null,
-                                                       shipping = null,
-                                                       drive = null,
-                                                       drive24 = null,
-                                                       pickup = null)
-        val expected = DeliveryMethods(isDiscountActive = false,
-                                       isLoyaltyActive = false,
-                                       deliveryMethods = mapOf())
+        val response = data.json.responseCheckout.copy(
+            isLoyaltyActive = null,
+            isDiscountActive = null,
+            shipping = null,
+            drive = null,
+            drive24 = null,
+            pickup = null
+        )
+        val expected = DeliveryMethods(
+            isDiscountActive = false,
+            isLoyaltyActive = false,
+            deliveryMethods = mapOf()
+        )
         // Then
         Truth.assertThat(response.toCheckoutMethods()).isEqualTo(expected)
     }
@@ -84,61 +97,65 @@ class MappingTest {
     @Test
     fun should_map_delivery_method_with_null_values() {
         // Given
-        val json = DeliveryMethodJson(serviceStatus = null,
-                                      deliveryType = DRIVE24.value,
-                                      volumeFees = null,
-                                      locationFees = null,
-                                      minAmount = 40.0,
-                                      firstDeliveryMsg = null,
-                                      smallCartThreshold = null,
-                                      bigCartThreshold = null,
-                                      smallCartNormalPricing = null,
-                                      normalCartNormalPricing = null,
-                                      bigCartNormalPricing = null,
-                                      smallCartIncreasedPricing = null,
-                                      normalCartIncreasedPricing = null,
-                                      bigCartIncreasedPricing = null,
-                                      smallCartPromoPricing = null,
-                                      normalCartPromoPricing = null,
-                                      bigCartPromoPricing = null,
-                                      hasLocationExtraCost = null,
-                                      locationExtraCostAmount = null,
-                                      floorType = null,
-                                      hasVolumeExtraCost = null,
-                                      volumeExtraCostAmount = null,
-                                      volumeExtraCost = null,
-                                      daysList = null,
-                                      paymentsList = null,
-                                      hasMobileParking = null,
-                                      isMovingForThePlanet = false)
-        val expected = DeliveryMethod(accessMode = DRIVE24,
-                                      deliveryType = DRIVE24.value,
-                                      serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE,
-                                      volumeFees = 0.0,
-                                      locationFees = 0.0,
-                                      minAmount = 40.0,
-                                      firstDeliveryMsg = null,
-                                      smallCartThreshold = 0,
-                                      bigCartThreshold = 0,
-                                      smallCartNormalPricing = 0.0,
-                                      normalCartNormalPricing = 0.0,
-                                      bigCartNormalPricing = 0.0,
-                                      smallCartIncreasedPricing = 0.0,
-                                      normalCartIncreasedPricing = 0.0,
-                                      bigCartIncreasedPricing = 0.0,
-                                      smallCartPromoPricing = 0.0,
-                                      normalCartPromoPricing = 0.0,
-                                      bigCartPromoPricing = 0.0,
-                                      hasLocationExtraCost = false,
-                                      locationExtraCostAmount = 0.0,
-                                      floorType = 0,
-                                      hasVolumeExtraCost = false,
-                                      volumeExtraCostAmount = 0.0,
-                                      volumeExtraCost = 1,
-                                      daysList = listOf(),
-                                      paymentsList = listOf(),
-                                      hasMobileParking = false,
-                                      isMovingForThePlanet = false)
+        val json = DeliveryMethodJson(
+            serviceStatus = null,
+            deliveryType = DRIVE24.value,
+            volumeFees = null,
+            locationFees = null,
+            minAmount = 40.0,
+            firstDeliveryMsg = null,
+            smallCartThreshold = null,
+            bigCartThreshold = null,
+            smallCartNormalPricing = null,
+            normalCartNormalPricing = null,
+            bigCartNormalPricing = null,
+            smallCartIncreasedPricing = null,
+            normalCartIncreasedPricing = null,
+            bigCartIncreasedPricing = null,
+            smallCartPromoPricing = null,
+            normalCartPromoPricing = null,
+            bigCartPromoPricing = null,
+            hasLocationExtraCost = null,
+            locationExtraCostAmount = null,
+            floorType = null,
+            hasVolumeExtraCost = null,
+            volumeExtraCostAmount = null,
+            volumeExtraCost = null,
+            daysList = null,
+            paymentsList = null,
+            hasMobileParking = null,
+            isMovingForThePlanet = false
+        )
+        val expected = DeliveryMethod(
+            accessMode = DRIVE24,
+            deliveryType = DRIVE24.value,
+            serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE,
+            volumeFees = 0.0,
+            locationFees = 0.0,
+            minAmount = 40.0,
+            firstDeliveryMsg = null,
+            smallCartThreshold = 0,
+            bigCartThreshold = 0,
+            smallCartNormalPricing = 0.0,
+            normalCartNormalPricing = 0.0,
+            bigCartNormalPricing = 0.0,
+            smallCartIncreasedPricing = 0.0,
+            normalCartIncreasedPricing = 0.0,
+            bigCartIncreasedPricing = 0.0,
+            smallCartPromoPricing = 0.0,
+            normalCartPromoPricing = 0.0,
+            bigCartPromoPricing = 0.0,
+            hasLocationExtraCost = false,
+            locationExtraCostAmount = 0.0,
+            floorType = 0,
+            hasVolumeExtraCost = false,
+            volumeExtraCostAmount = 0.0,
+            volumeExtraCost = 1,
+            daysList = listOf(),
+            paymentsList = listOf(),
+            hasMobileParking = false,
+            isMovingForThePlanet = false
+        )
         // Then
         Truth.assertThat(json.toDeliveryMethod(Store.AccessMode.DRIVE24, null)).isEqualTo(expected)
     }
@@ -154,12 +171,14 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot_available_status() {
-        Truth.assertThat("DISPONIBLE".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.AVAILABLE)
+        Truth.assertThat("DISPONIBLE".toSlotStatus())
+            .isEqualTo(DeliveryMethod.TimeSlot.Status.AVAILABLE)
     }
 
     @Test
     fun should_map_time_slot_unavailable_status() {
-        Truth.assertThat("INDISPONIBLE".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
+        Truth.assertThat("INDISPONIBLE".toSlotStatus())
+            .isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
     }
 
     @Test
@@ -179,17 +198,20 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot_exotic_status_to_unavailable() {
-        Truth.assertThat("àCadoc".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
+        Truth.assertThat("àCadoc".toSlotStatus())
+            .isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
     }
 
     @Test
     fun should_map_time_slot_normal_type() {
-        Truth.assertThat("NORMALE".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
+        Truth.assertThat("NORMALE".toSlotType())
+            .isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
     }
 
     @Test
     fun should_map_time_slot_increased_type() {
-        Truth.assertThat("MAJOREE".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.INCREASED)
+        Truth.assertThat("MAJOREE".toSlotType())
+            .isEqualTo(DeliveryMethod.TimeSlot.PeriodType.INCREASED)
     }
 
     @Test
@@ -204,7 +226,8 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot_exotic_type_to_normal() {
-        Truth.assertThat("Caradoc".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
+        Truth.assertThat("Caradoc".toSlotType())
+            .isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
     }
 
     @Test
@@ -214,63 +237,75 @@ class MappingTest {
 
     @Test
     fun should_map_unavailable_service_status() {
-        Truth.assertThat("TEMPORAIREMENT_INDISPO".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+        Truth.assertThat("TEMPORAIREMENT_INDISPO".toServiceStatus())
+            .isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
     }
 
     @Test
     fun should_map_is_not_served_service_status() {
-        Truth.assertThat("NON_DESSERVI".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.IS_NOT_SERVED)
+        Truth.assertThat("NON_DESSERVI".toServiceStatus())
+            .isEqualTo(DeliveryMethod.ServiceStatus.IS_NOT_SERVED)
     }
 
     @Test
     fun should_map_null_service_status() {
-        Truth.assertThat(null.toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+        Truth.assertThat(null.toServiceStatus())
+            .isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
     }
 
     @Test
     fun should_map_exotic_service_status() {
-        Truth.assertThat("Caradoc".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+        Truth.assertThat("Caradoc".toServiceStatus())
+            .isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
     }
 
     @Test
     fun should_map_payment_option_with_null_values() {
         // Given
-        val json = data.json.payment1.copy(isBlockingOrderAmount = null,
-                                           maxOrderAmount = null,
-                                           isBlockingFirstOrderAmount = null,
-                                           maxFirstOrderAmount = null,
-                                           isBlockingAlcoholOrderAmount = null,
-                                           maxAlcoholOrderAmount = null,
-                                           paymentCardsList = null)
-        val expected = data.domain.payment.copy(isBlockingOrderAmount = false,
-                                                maxOrderAmount = 0.0,
-                                                isBlockingFirstOrderAmount = false,
-                                                maxFirstOrderAmount = 0.0,
-                                                isBlockingAlcoholOrderAmount = false,
-                                                maxAlcoholOrderAmount = 0.0,
-                                                paymentCardsList = listOf())
+        val json = data.json.payment1.copy(
+            isBlockingOrderAmount = null,
+            maxOrderAmount = null,
+            isBlockingFirstOrderAmount = null,
+            maxFirstOrderAmount = null,
+            isBlockingAlcoholOrderAmount = null,
+            maxAlcoholOrderAmount = null,
+            paymentCardsList = null
+        )
+        val expected = data.domain.payment.copy(
+            isBlockingOrderAmount = false,
+            maxOrderAmount = 0.0,
+            isBlockingFirstOrderAmount = false,
+            maxFirstOrderAmount = 0.0,
+            isBlockingAlcoholOrderAmount = false,
+            maxAlcoholOrderAmount = 0.0,
+            paymentCardsList = listOf()
+        )
         // Then
         Truth.assertThat(json.toPaymentOption()).isEqualTo(expected)
     }
 
     @Test
     fun should_map_payment_terminal_type() {
-        Truth.assertThat("BORNE".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.TERMINAL)
+        Truth.assertThat("BORNE".toPaymentType())
+            .isEqualTo(DeliveryMethod.PaymentOption.Type.TERMINAL)
     }
 
     @Test
     fun should_map_payment_online_type() {
-        Truth.assertThat("EN_LIGNE".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
+        Truth.assertThat("EN_LIGNE".toPaymentType())
+            .isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
     }
 
     @Test
     fun should_map_payment_pickup_type() {
-        Truth.assertThat("RECEPTION".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.PICKUP)
+        Truth.assertThat("RECEPTION".toPaymentType())
+            .isEqualTo(DeliveryMethod.PaymentOption.Type.PICKUP)
     }
 
     @Test
     fun should_map_payment_delivery_type() {
-        Truth.assertThat("LIVRAISON".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.DELIVERY)
+        Truth.assertThat("LIVRAISON".toPaymentType())
+            .isEqualTo(DeliveryMethod.PaymentOption.Type.DELIVERY)
     }
 
     @Test
@@ -280,7 +315,8 @@ class MappingTest {
 
     @Test
     fun should_map_payment_exotic_type_to_online() {
-        Truth.assertThat("Caradoc".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
+        Truth.assertThat("Caradoc".toPaymentType())
+            .isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
     }
 
     @Test
@@ -290,7 +326,8 @@ class MappingTest {
 
     @Test
     fun should_map_payment_check_method() {
-        Truth.assertThat("CHEQUE".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CHECK)
+        Truth.assertThat("CHEQUE".toPaymentMethod())
+            .isEqualTo(DeliveryMethod.PaymentOption.Method.CHECK)
     }
 
     @Test
@@ -300,82 +337,112 @@ class MappingTest {
 
     @Test
     fun should_map_payment_exotic_method_to_cb() {
-        Truth.assertThat("Caradoc".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CARD)
+        Truth.assertThat("Caradoc".toPaymentMethod())
+            .isEqualTo(DeliveryMethod.PaymentOption.Method.CARD)
     }
 
     @Test
     fun should_map_payment_cards() {
         // Given
-        val json = data.json.payment1.copy(paymentCardsList = listOf("CB", "AMEX", "VISA", "EUROCARD_MASTERCARD"))
-        val expected = data.domain.payment.copy(paymentCardsList = listOf(PaymentCard.CB, PaymentCard.AMEX, PaymentCard.VISA, PaymentCard.MASTERCARD))
+        val json = data.json.payment1.copy(
+            paymentCardsList = listOf(
+                "CB",
+                "AMEX",
+                "VISA",
+                "EUROCARD_MASTERCARD"
+            )
+        )
+        val expected = data.domain.payment.copy(
+            paymentCardsList = listOf(
+                PaymentCard.CB,
+                PaymentCard.AMEX,
+                PaymentCard.VISA,
+                PaymentCard.MASTERCARD
+            )
+        )
 
         // Then
-        Truth.assertThat(json.toPaymentOption().paymentCardsList).isEqualTo(expected.paymentCardsList)
+        Truth.assertThat(json.toPaymentOption().paymentCardsList)
+            .isEqualTo(expected.paymentCardsList)
     }
 
     @Test
     fun should_map_null_start_time_slot_json_to_unavailable_status() {
         val date = LocalDate.of(2018, 1, 18)
-        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(start = null,
-                                                           end = "20:00",
-                                                           id = 1223,
-                                                           fees = 1.0,
-                                                           type = null,
-                                                           status = "DISPONIBLE",
-                                                           freeShipping = false)
+        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(
+            start = null,
+            end = "20:00",
+            id = 1223,
+            fees = 1.0,
+            type = null,
+            status = "DISPONIBLE",
+            freeShipping = false
+        )
 
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).status).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).status)
+            .isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
     }
 
     @Test
     fun should_map_null_end_time_slot_json_to_unavailable_status() {
         val date = LocalDate.of(2018, 1, 18)
-        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(start = "08:00",
-                                                           end = null,
-                                                           id = 1223,
-                                                           fees = 1.0,
-                                                           type = null,
-                                                           status = "DISPONIBLE",
-                                                           freeShipping = false)
+        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(
+            start = "08:00",
+            end = null,
+            id = 1223,
+            fees = 1.0,
+            type = null,
+            status = "DISPONIBLE",
+            freeShipping = false
+        )
 
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).status).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).status)
+            .isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
     }
 
     @Test
     fun should_map_null_time_slot_json_to_default_00_00_value() {
         val date = LocalDate.of(2018, 1, 18)
-        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(start = null,
-                                                           end = null,
-                                                           id = 1223,
-                                                           fees = 1.0,
-                                                           type = null,
-                                                           status = "DISPONIBLE",
-                                                           freeShipping = false)
+        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(
+            start = null,
+            end = null,
+            id = 1223,
+            fees = 1.0,
+            type = null,
+            status = "DISPONIBLE",
+            freeShipping = false
+        )
 
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).start).isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).end).isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).start)
+            .isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).end)
+            .isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
     }
 
     @Test
     fun should_map_time_slot_with_null_values() {
         // Given
         val date = LocalDate.of(2018, 1, 18)
-        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(start = null,
-                                                           end = null,
-                                                           id = 1223,
-                                                           fees = null,
-                                                           type = null,
-                                                           status = "DISPONIBLE",
-                                                           freeShipping = null)
-        val expected = DeliveryMethod.TimeSlot(start = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
-                                               end = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
-                                               id = 1223,
-                                               fees = 0.0,
-                                               minFees = null,
-                                               serviceProviders = emptyList(),
-                                               type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
-                                               status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-                                               freeShipping = false)
+        val timeSlotJson = DeliveryMethodJson.TimeSlotJson(
+            start = null,
+            end = null,
+            id = 1223,
+            fees = null,
+            type = null,
+            status = "DISPONIBLE",
+            freeShipping = null
+        )
+        val expected = DeliveryMethod.TimeSlot(
+            start = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
+            end = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
+            id = 1223,
+            fees = 0.0,
+            minFees = null,
+            serviceProviders = emptyList(),
+            type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+            status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
+            freeShipping = false
+        )
         // Then
         Truth.assertThat(timeSlotJson.toTimeSlot(date)).isEqualTo(expected)
     }
@@ -398,11 +465,18 @@ class MappingTest {
         val json = SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson(
             invalid = SynchronizeCartResponseJson.ShoppingCartJsonV2.CheckoutConflictsJson(
                 volumeConflict = listOf(
-                    SynchronizeCartResponseJson.ShoppingCartJsonV2.VolumeConflict(listOf(
-                        SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryTypeAuthorizedVolume(
-                            deliveryType = "DRIVE",
-                            authorizedVolume = 60))))),
-            unsynchronized = null)
+                    SynchronizeCartResponseJson.ShoppingCartJsonV2.VolumeConflict(
+                        listOf(
+                            SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryTypeAuthorizedVolume(
+                                deliveryType = "DRIVE",
+                                authorizedVolume = 60
+                            )
+                        )
+                    )
+                )
+            ),
+            unsynchronized = null
+        )
 
         // When
         val obtained = json.toDeliveryMethodError(DRIVE)
@@ -410,7 +484,6 @@ class MappingTest {
         // Then
         assertEquals(setOf(DeliveryMethod.Error.VolumeConflict(60)), obtained)
     }
-
 
     @Test
     fun should_map_deliveries_authorized_payment_type_error() {
@@ -421,21 +494,27 @@ class MappingTest {
                     SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "DRIVE"),
+                        deliveryMethod = "DRIVE"
+                    ),
                     SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "DRIVE_24"),
+                        deliveryMethod = "DRIVE_24"
+                    ),
                     SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "STORE_PICK_UP"),
+                        deliveryMethod = "STORE_PICK_UP"
+                    ),
                     SynchronizeCartResponseJson.ShoppingCartJsonV2.InvalidDeliveryMethod(
                         items = null,
                         authorizedPaymentTypes = listOf("EN_LIGNE"),
-                        deliveryMethod = "HOME_DELIVERY"),
-                )),
-            unsynchronized = null)
+                        deliveryMethod = "HOME_DELIVERY"
+                    ),
+                )
+            ),
+            unsynchronized = null
+        )
 
         // When
         val obtainedDrive = json.toDeliveryMethodError(DRIVE)
@@ -444,8 +523,11 @@ class MappingTest {
         val obtainedShipping = json.toDeliveryMethodError(SHIPPING)
 
         // Then
-        val expected = setOf(DeliveryMethod.Error.AuthorizedPaymentTypes(
-            listOf(DeliveryMethod.PaymentOption.Type.ONLINE)))
+        val expected = setOf(
+            DeliveryMethod.Error.AuthorizedPaymentTypes(
+                listOf(DeliveryMethod.PaymentOption.Type.ONLINE)
+            )
+        )
 
         assertEquals(expected, obtainedDrive)
         assertEquals(expected, obtainedDrive24)

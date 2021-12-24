@@ -12,18 +12,18 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.parcelize.Parcelize
 
 data class OrderResponse(
-        //--------> payment offline
-        val amount: Double?,
-        val billingAddress: BillingAddress?,
-        val id: String?,
-        val orders: List<Order>?,
-        val shippingAddress: UserAddress?,
-        val smsInfos: SmsInfos?,
-        val valuations: Valorization?,
-        //<--------
-        val url: String?,
-        val paymentType: String
-        //--------> payment online
+    // --------> payment offline
+    val amount: Double?,
+    val billingAddress: BillingAddress?,
+    val id: String?,
+    val orders: List<Order>?,
+    val shippingAddress: UserAddress?,
+    val smsInfos: SmsInfos?,
+    val valuations: Valorization?,
+    // <--------
+    val url: String?,
+    val paymentType: String
+    // --------> payment online
 ) {
     fun isValidOnline(): Boolean {
         return url != null
@@ -35,20 +35,20 @@ data class OrderResponse(
 
     @Parcelize
     data class Order(
-            val amount: Double?,
-            val backOfficeOrderId: String?,
-            val catalog: CatalogType?,
-            val deliveryType: AccessMode?,
-            val discountCodeAmount: Double?,
-            val id: String?,
-            val itemsNumber: Int?,
-            val selectedPackage: Package?,
-            val seller: CartSeller,
-            val shippingPrice: Double?,
-            val status: OrderStatus?,
-            val usedLoyaltyAmount: Double?,
-            val valuations: Valorization?,
-            val voucherAmount: Double?
+        val amount: Double?,
+        val backOfficeOrderId: String?,
+        val catalog: CatalogType?,
+        val deliveryType: AccessMode?,
+        val discountCodeAmount: Double?,
+        val id: String?,
+        val itemsNumber: Int?,
+        val selectedPackage: Package?,
+        val seller: CartSeller,
+        val shippingPrice: Double?,
+        val status: OrderStatus?,
+        val usedLoyaltyAmount: Double?,
+        val valuations: Valorization?,
+        val voucherAmount: Double?
     ) : Parcelable
 
     enum class OrderStatus {

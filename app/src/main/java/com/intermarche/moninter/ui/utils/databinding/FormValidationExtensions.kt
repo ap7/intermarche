@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.view.ViewGroup
 import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
-import android.view.ViewGroup
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -17,7 +17,11 @@ fun validateWith(view: ViewGroup, validator: FormValidator?) {
 }
 
 @BindingAdapter(value = ["fieldValidator", "validateOnTextChange"], requireAll = false)
-fun <T : Field<String>> setValidator(view: FormTextInputLayout, validator: T, validateOnTextChanged: Boolean?) {
+fun <T : Field<String>> setValidator(
+    view: FormTextInputLayout,
+    validator: T,
+    validateOnTextChanged: Boolean?
+) {
     view.validator = { value: String?, required: Boolean -> validator.validate(value, required) }
     if (validateOnTextChanged == true) {
         view.textChangeListener = { view.validate() }

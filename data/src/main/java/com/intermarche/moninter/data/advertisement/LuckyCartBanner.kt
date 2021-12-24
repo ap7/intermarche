@@ -1,4 +1,3 @@
-
 package com.intermarche.moninter.data.advertisement
 /*
 import android.view.View

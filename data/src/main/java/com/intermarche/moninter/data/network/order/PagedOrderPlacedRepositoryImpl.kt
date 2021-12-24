@@ -47,9 +47,11 @@ class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedAp
         items: List<Item>
     ): Completable {
         return Single.fromCallable {
-            CancelMkpOrderRequest(items = items.map {
-                CancelMkpItemRequest(id = it.id, price = it.price, quantity = it.quantity)
-            })
+            CancelMkpOrderRequest(
+                items = items.map {
+                    CancelMkpItemRequest(id = it.id, price = it.price, quantity = it.quantity)
+                }
+            )
         }.flatMapCompletable { products ->
             ordersPlacedApi.cancelMkpOrder(
                 accountId = customerId,

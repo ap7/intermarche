@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
@@ -19,40 +18,41 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import timber.log.Timber
 
-class NetworkSyncAccountService(private val accountService: AccountService,
-                                private val cartSyncer: ShoppingCartSyncer,
-                                private val onlinePreferences: OnlinePreferences,
-                                private val gson: Gson,
-                                private val authStateManager: AuthStateManager,
-                                private val userCacheService: UserCacheService,
-                                private val userSession: UserSession,
-                                private val batchTagSender: BatchTagSender
-    ) : SyncAccountService {
+class NetworkSyncAccountService(
+    private val accountService: AccountService,
+    private val cartSyncer: ShoppingCartSyncer,
+    private val onlinePreferences: OnlinePreferences,
+    private val gson: Gson,
+    private val authStateManager: AuthStateManager,
+    private val userCacheService: UserCacheService,
+    private val userSession: UserSession,
+    private val batchTagSender: BatchTagSender
+) : SyncAccountService {
 
     @VisibleForTesting
     fun reloadUponTokenChanges(): Observable<Unit> =
-            authStateManager.observeState()
-                    .flatMapMaybe { authState ->
-                        val authTokenJson = authState.accessToken?.toToken()
-                        authTokenJson?.accountId?.let { batchTagSender.sendRcuId(it) }
-                        authState.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
-                    }
-                    .distinctUntilChanged()
-                    .flatMap { (accountId, storeId) ->
-                        if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId || storeId != onlinePreferences.getAccount()?.storeId)) {
-                            syncUserInfo(squashDataOnFailure = false)
-                                    .subscribeOn(ItmSchedulers.io())
-                                    .onErrorComplete()
-                                    .toObservable()
-                        } else {
-                            Observable.empty<Unit>()
-                        }
-                    }
+        authStateManager.observeState()
+            .flatMapMaybe { authState ->
+                val authTokenJson = authState.accessToken?.toToken()
+                authTokenJson?.accountId?.let { batchTagSender.sendRcuId(it) }
+                authState.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
+            }
+            .distinctUntilChanged()
+            .flatMap { (accountId, storeId) ->
+                if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId || storeId != onlinePreferences.getAccount()?.storeId)) {
+                    syncUserInfo(squashDataOnFailure = false)
+                        .subscribeOn(ItmSchedulers.io())
+                        .onErrorComplete()
+                        .toObservable()
+                } else {
+                    Observable.empty<Unit>()
+                }
+            }
 
     init {
         reloadUponTokenChanges()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({}, Timber::e)
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe({}, Timber::e)
     }
 
     override fun syncUserInfo(squashDataOnFailure: Boolean): Completable {
@@ -63,20 +63,25 @@ class NetworkSyncAccountService(private val accountService: AccountService,
         }
         userCacheService.dropUserCache(accountId)
         return accountService.fetchAccount(accountId)
-                .doOnSuccess { account ->
-                    // Save local data
-                    onlinePreferences.saveAccount(account)
-                    onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
-                    cartSyncer.notifyChange()
+            .doOnSuccess { account ->
+                // Save local data
+                onlinePreferences.saveAccount(account)
+                onlinePreferences.saveAuthProfile(
+                    AuthProfile(
+                        authStateManager.currentState.accessToken!!,
+                        accountId
+                    )
+                )
+                cartSyncer.notifyChange()
+            }
+            .doOnError {
+                if (squashDataOnFailure) {
+                    userSession.signOut()
                 }
-                .doOnError {
-                    if (squashDataOnFailure) {
-                       userSession.signOut()
-                    }
-                }
-                .toCompletable()
+            }
+            .toCompletable()
     }
 
-    private fun String.toToken(): AuthTokenJson = gson.fromJson(decodeJwt(), AuthTokenJson::class.java)
+    private fun String.toToken(): AuthTokenJson =
+        gson.fromJson(decodeJwt(), AuthTokenJson::class.java)
 }
-

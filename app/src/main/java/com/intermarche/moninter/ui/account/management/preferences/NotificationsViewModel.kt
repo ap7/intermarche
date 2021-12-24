@@ -20,18 +20,20 @@ import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.atomic.AtomicBoolean
 
-class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
-                             private val updateOptInsUseCase: UpdateOptInsUseCase,
-                             val notificationManager: MobileNotificationsManager) : ViewModel(), LifecycleObserver {
+class NotificationsViewModel(
+    private val getOptInsUseCase: GetOptInsUseCase,
+    private val updateOptInsUseCase: UpdateOptInsUseCase,
+    val notificationManager: MobileNotificationsManager
+) : ViewModel(), LifecycleObserver {
 
     val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
 
@@ -72,25 +74,43 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
     }
 
     private fun initOptOuts() {
-        optOutCommunicationsModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_communication_optout_checkbox_text, R.string.preferences_form_communication_optout_description, onCheckedChanged = {
-            onDataChangedFromUI()
-        }))
-        optOutNavigationModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_navigation_optout_checkbox_text, R.string.preferences_form_navigation_optout_description, onCheckedChanged = {
-            onDataChangedFromUI()
-        }))
-        optOutPubModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_pub_optout_checkbox_text, R.string.preferences_form_pub_optout_description, onCheckedChanged = {
-            onDataChangedFromUI()
-        }))
+        optOutCommunicationsModel.set(
+            CheckBoxWithFoldViewModel(
+                R.string.preferences_form_communication_optout_checkbox_text,
+                R.string.preferences_form_communication_optout_description,
+                onCheckedChanged = {
+                    onDataChangedFromUI()
+                }
+            )
+        )
+        optOutNavigationModel.set(
+            CheckBoxWithFoldViewModel(
+                R.string.preferences_form_navigation_optout_checkbox_text,
+                R.string.preferences_form_navigation_optout_description,
+                onCheckedChanged = {
+                    onDataChangedFromUI()
+                }
+            )
+        )
+        optOutPubModel.set(
+            CheckBoxWithFoldViewModel(
+                R.string.preferences_form_pub_optout_checkbox_text,
+                R.string.preferences_form_pub_optout_description,
+                onCheckedChanged = {
+                    onDataChangedFromUI()
+                }
+            )
+        )
     }
 
     fun refresh(force: Boolean = false) {
         compositeDisposable.clear()
 
         compositeDisposable += getOptInsUseCase.get(force)
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe(::fillForm, ::onError)
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe(::fillForm, ::onError)
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
@@ -108,7 +128,6 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
     val optOutNavigationModel = ObservableField<CheckBoxWithFoldViewModel>()
     val optOutPubModel = ObservableField<CheckBoxWithFoldViewModel>()
 
-
     /* *********************************************
      * Internal
      * *********************************************/
@@ -124,12 +143,18 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
             optinPartnerSms = optinStatus.accountOptins.smsPartner
             optinPartnerEmail = optinStatus.accountOptins.emailPartner
 
-            optOutCommunicationsModel.get()?.isChecked?.set(optinStatus.accountOptOuts.communications.inverseValue()
-                                                                    ?: false)
-            optOutNavigationModel.get()?.isChecked?.set(optinStatus.accountOptOuts.navigation.inverseValue()
-                                                                ?: false)
-            optOutPubModel.get()?.isChecked?.set(optinStatus.accountOptOuts.cibling.inverseValue()
-                                                         ?: false)
+            optOutCommunicationsModel.get()?.isChecked?.set(
+                optinStatus.accountOptOuts.communications.inverseValue()
+                    ?: false
+            )
+            optOutNavigationModel.get()?.isChecked?.set(
+                optinStatus.accountOptOuts.navigation.inverseValue()
+                    ?: false
+            )
+            optOutPubModel.get()?.isChecked?.set(
+                optinStatus.accountOptOuts.cibling.inverseValue()
+                    ?: false
+            )
 
             optinPromo = optinStatus.newsletterOptions.promo?.isActive
             optinDriveInfo = optinStatus.newsletterOptions.driveInfo?.isActive
@@ -146,41 +171,56 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
 
     private fun onDataChangedFromUI() {
         compositeDisposable += updateOptInsUseCase
-                .set(OptinStatus(
-                        accountOptins = Optins(
-                                email = form.optinEmail,
-                                mail = form.optinMail,
-                                sms = form.optinSms,
-                                shareDetails = form.optinShareDetails,
-                                groupement = form.optinGroupement,
-                                smsPartner = form.optinPartnerSms,
-                                emailPartner = form.optinPartnerEmail,
-                                emailItm = form.optinEmail,
-                                smsItm = form.optinSms
+            .set(
+                OptinStatus(
+                    accountOptins = Optins(
+                        email = form.optinEmail,
+                        mail = form.optinMail,
+                        sms = form.optinSms,
+                        shareDetails = form.optinShareDetails,
+                        groupement = form.optinGroupement,
+                        smsPartner = form.optinPartnerSms,
+                        emailPartner = form.optinPartnerEmail,
+                        emailItm = form.optinEmail,
+                        smsItm = form.optinSms
+                    ),
+                    accountOptOuts = OptOuts(
+                        communications = optOutCommunicationsModel.get()?.isChecked?.get()
+                            .inverseValue(),
+                        navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
+                        cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
+                    ),
+                    newsletterOptions = NewsletterOptions(
+                        driveInfo = form.optinDriveInfo?.let {
+                            NewsletterOption(
+                                form.optinDriveInfoTitle
+                                    ?: "",
+                                form.optinDriveInfo ?: false
+                            )
+                        },
+                        promo = NewsletterOption(
+                            form.optinPromoTitle ?: "",
+                            form.optinPromo
+                                ?: false
                         ),
-                        accountOptOuts = OptOuts(
-                                communications = optOutCommunicationsModel.get()?.isChecked?.get().inverseValue(),
-                                navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
-                                cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
+                        fid = NewsletterOption(
+                            form.optinFidTitle ?: "",
+                            form.optinFid
+                                ?: false
                         ),
-                        newsletterOptions = NewsletterOptions(
-                                driveInfo = form.optinDriveInfo?.let {
-                                    NewsletterOption(form.optinDriveInfoTitle
-                                                             ?: "", form.optinDriveInfo ?: false)
-                                },
-                                promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo
-                                        ?: false),
-                                fid = NewsletterOption(form.optinFidTitle ?: "", form.optinFid
-                                        ?: false),
-                                storeNews = NewsletterOption(form.optinStoreNewsTitle ?: "", form.optinStoreNews
-                                    ?: false)
+                        storeNews = NewsletterOption(
+                            form.optinStoreNewsTitle ?: "",
+                            form.optinStoreNews
+                                ?: false
                         )
-                ))
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::onWriteSuccess, ::onError)
+                    )
+                )
+            )
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(::onWriteSuccess, ::onError)
     }
 
     private fun onWriteSuccess() {
@@ -190,12 +230,14 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
     private fun onError(throwable: Throwable) {
         when (throwable) {
             is NoMobilePhoneNumberException -> manageNoMobilePhone()
-            else -> error.set(EmptyStateViewModel(
+            else -> error.set(
+                EmptyStateViewModel(
                     titleRes = throwable.toCommonErrorStringRes(),
                     actions = listOf(
-                            ActionViewModel(R.string.retry, { refresh(true) })
+                        ActionViewModel(R.string.retry, { refresh(true) })
                     )
-            ))
+                )
+            )
         }
     }
 
@@ -218,7 +260,8 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
 /* *********************************************
  * Optin form
  * *********************************************/
-class NotificationsFormModel(private val notificationManager: MobileNotificationsManager) : BaseObservable() {
+class NotificationsFormModel(private val notificationManager: MobileNotificationsManager) :
+    BaseObservable() {
 
     var onUpdateListener: (() -> Unit)? = null
 
@@ -303,6 +346,11 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
  * Factory
  * *********************************************/
 
-class NotificationsViewModelFactory(private val getOptInsUseCase: GetOptInsUseCase, private val updateOptInsUseCase: UpdateOptInsUseCase, private val notificationManager: MobileNotificationsManager) {
-    fun create() = NotificationsViewModel(getOptInsUseCase, updateOptInsUseCase, notificationManager)
+class NotificationsViewModelFactory(
+    private val getOptInsUseCase: GetOptInsUseCase,
+    private val updateOptInsUseCase: UpdateOptInsUseCase,
+    private val notificationManager: MobileNotificationsManager
+) {
+    fun create() =
+        NotificationsViewModel(getOptInsUseCase, updateOptInsUseCase, notificationManager)
 }

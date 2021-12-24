@@ -1,271 +1,270 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-	<data>
+    <data>
 
-		<variable
-			name="modelActivity"
-			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModel" />
+        <variable
+            name="modelActivity"
+            type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModel" />
 
-		<variable
-			name="model"
-			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModel" />
 
-	</data>
+    </data>
 
-	<androidx.core.widget.NestedScrollView
-		android:id="@+id/bilan_reports_fragment_layout"
-		backgroundColorRes="@{model.backgroundColorID}"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:scrollbars="vertical"
-		app:layout_behavior="@string/appbar_scrolling_view_behavior"
-		tools:background="@color/grey_init_background">
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/bilan_reports_fragment_layout"
+        backgroundColorRes="@{model.backgroundColorID}"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:background="@color/grey_init_background">
 
-		<androidx.constraintlayout.widget.ConstraintLayout
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:background="@color/white">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white">
 
-			<androidx.appcompat.widget.AppCompatSpinner
-				android:id="@+id/spinner"
-				style="@style/bilanConsoSpinner"
-				reportDate="@{modelActivity.getDateSpinnerEntries(context, false)}"
-				selectedReportDate="@={modelActivity.dateSelected}"
-				android:layout_width="wrap_content"
-				android:layout_height="@dimen/value_48dp"
-				android:layout_marginTop="@dimen/value_8dp"
-				android:clickable="@{modelActivity.histoEnabled}"
-				android:enabled="@{modelActivity.histoEnabled}"
-				android:entries="@{modelActivity.getDateSpinnerEntries(context, false)}"
-				android:gravity="end"
-				android:spinnerMode="dropdown"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
+            <androidx.appcompat.widget.AppCompatSpinner
+                android:id="@+id/spinner"
+                style="@style/bilanConsoSpinner"
+                reportDate="@{modelActivity.getDateSpinnerEntries(context, false)}"
+                selectedReportDate="@={modelActivity.dateSelected}"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/value_48dp"
+                android:layout_marginTop="@dimen/value_8dp"
+                android:clickable="@{modelActivity.histoEnabled}"
+                android:enabled="@{modelActivity.histoEnabled}"
+                android:entries="@{modelActivity.getDateSpinnerEntries(context, false)}"
+                android:gravity="end"
+                android:spinnerMode="dropdown"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-			<ImageView
-				android:id="@+id/picto_gauge"
-				android:layout_width="@dimen/value_40dp"
-				android:layout_height="0dp"
-				android:layout_marginHorizontal="@dimen/value_16dp"
-				android:layout_marginVertical="@dimen/value_20dp"
-				app:imageResource="@{model.pictoGauge}"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				tools:src="@drawable/ic_gauge_bio" />
+            <ImageView
+                android:id="@+id/picto_gauge"
+                android:layout_width="@dimen/value_40dp"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="@dimen/value_16dp"
+                android:layout_marginVertical="@dimen/value_20dp"
+                app:imageResource="@{model.pictoGauge}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/ic_gauge_bio" />
 
-			<include
-				android:id="@+id/gauge"
-				layout="@layout/bilan_gauge_view"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:background="@color/red_init_explanation"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/spinner"
-				tools:model="@{model}"
-				tools:modelActivity="@{modelActivity}"
-				tools:visibility="gone" />
+            <include
+                android:id="@+id/gauge"
+                layout="@layout/bilan_gauge_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/red_init_explanation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spinner"
+                tools:model="@{model}"
+                tools:modelActivity="@{modelActivity}"
+                tools:visibility="gone" />
 
-			<com.github.mikephil.charting.charts.PieChart
-				android:id="@+id/pie_chart"
-				android:layout_width="0dp"
-				android:layout_height="300dp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/spinner" />
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pie_chart"
+                android:layout_width="0dp"
+                android:layout_height="300dp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spinner" />
 
-			<TextView
-				android:id="@+id/text_type_title"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginBottom="@dimen/value_8dp"
-				android:fontFamily="@font/opensans_regular"
-				android:text="@string/conso_mieux_reports_section_title"
-				android:textSize="@dimen/value_13sp"
-				app:layout_constraintBottom_toTopOf="@id/text_type_selected"
-				app:layout_constraintEnd_toEndOf="@id/pie_chart"
-				app:layout_constraintStart_toStartOf="@id/pie_chart" />
+            <TextView
+                android:id="@+id/text_type_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_8dp"
+                android:fontFamily="@font/opensans_regular"
+                android:text="@string/conso_mieux_reports_section_title"
+                android:textSize="@dimen/value_13sp"
+                app:layout_constraintBottom_toTopOf="@id/text_type_selected"
+                app:layout_constraintEnd_toEndOf="@id/pie_chart"
+                app:layout_constraintStart_toStartOf="@id/pie_chart" />
 
-			<TextView
-				android:id="@+id/text_type_selected"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_12dp"
-				android:drawablePadding="@dimen/value_8dp"
-				android:fontFamily="@font/opensans_bold"
-				android:gravity="center"
-				android:onClick="@{()->modelActivity.onClickCenterPie()}"
-				android:text="@string/conso_mieux_reports_section_score"
-				android:textSize="@dimen/value_16sp"
-				app:layout_constraintBottom_toBottomOf="@id/pie_chart"
-				app:layout_constraintEnd_toEndOf="@id/pie_chart"
-				app:layout_constraintStart_toStartOf="@id/pie_chart"
-				app:layout_constraintTop_toTopOf="@id/pie_chart" />
+            <TextView
+                android:id="@+id/text_type_selected"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_12dp"
+                android:drawablePadding="@dimen/value_8dp"
+                android:fontFamily="@font/opensans_bold"
+                android:gravity="center"
+                android:onClick="@{()->modelActivity.onClickCenterPie()}"
+                android:text="@string/conso_mieux_reports_section_score"
+                android:textSize="@dimen/value_16sp"
+                app:layout_constraintBottom_toBottomOf="@id/pie_chart"
+                app:layout_constraintEnd_toEndOf="@id/pie_chart"
+                app:layout_constraintStart_toStartOf="@id/pie_chart"
+                app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
-			<TextView
-				visible="@{model.updatedTextVisible}"
-				android:layout_width="0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_8dp"
-				android:fontFamily="@font/opensans_italic"
-				android:gravity="center"
-				android:onClick="@{()->modelActivity.onClickCenterPie()}"
-				android:text="@string/conso_mieux_reports_date_last_update"
-				android:textSize="@dimen/value_10sp"
-				app:layout_constraintEnd_toEndOf="@id/text_type_selected"
-				app:layout_constraintStart_toStartOf="@id/text_type_selected"
-				app:layout_constraintTop_toBottomOf="@id/text_type_selected" />
+            <TextView
+                visible="@{model.updatedTextVisible}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_8dp"
+                android:fontFamily="@font/opensans_italic"
+                android:gravity="center"
+                android:onClick="@{()->modelActivity.onClickCenterPie()}"
+                android:text="@string/conso_mieux_reports_date_last_update"
+                android:textSize="@dimen/value_10sp"
+                app:layout_constraintEnd_toEndOf="@id/text_type_selected"
+                app:layout_constraintStart_toStartOf="@id/text_type_selected"
+                app:layout_constraintTop_toBottomOf="@id/text_type_selected" />
 
-			<ImageView
-				android:id="@+id/pie_question"
-				android:layout_width="wrap_content"
-				android:layout_height="0dp"
-				android:layout_marginStart="@dimen/value_2dp"
-				android:onClick="@{()->modelActivity.onClickCenterPie()}"
-				android:src="@drawable/ic_question"
-				app:layout_constraintBottom_toBottomOf="@id/text_type_selected"
-				app:layout_constraintStart_toEndOf="@id/text_type_selected"
-				app:layout_constraintTop_toTopOf="@id/text_type_selected"
-				app:tint="@color/black" />
+            <ImageView
+                android:id="@+id/pie_question"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/value_2dp"
+                android:onClick="@{()->modelActivity.onClickCenterPie()}"
+                android:src="@drawable/ic_question"
+                app:layout_constraintBottom_toBottomOf="@id/text_type_selected"
+                app:layout_constraintStart_toEndOf="@id/text_type_selected"
+                app:layout_constraintTop_toTopOf="@id/text_type_selected"
+                app:tint="@color/black" />
 
-			<View
-				android:id="@+id/clickable_pie_view"
-				android:layout_width="150dp"
-				android:layout_height="150dp"
-				android:onClick="@{()->modelActivity.onClickCenterPie()}"
-				app:layout_constraintBottom_toBottomOf="@id/pie_chart"
-				app:layout_constraintEnd_toEndOf="@id/pie_chart"
-				app:layout_constraintStart_toStartOf="@id/pie_chart"
-				app:layout_constraintTop_toTopOf="@id/pie_chart" />
+            <View
+                android:id="@+id/clickable_pie_view"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:onClick="@{()->modelActivity.onClickCenterPie()}"
+                app:layout_constraintBottom_toBottomOf="@id/pie_chart"
+                app:layout_constraintEnd_toEndOf="@id/pie_chart"
+                app:layout_constraintStart_toStartOf="@id/pie_chart"
+                app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
 
-
-			<androidx.constraintlayout.widget.Group
-				visible="@{model.pieChartVisible}"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				app:constraint_referenced_ids="clickable_pie_view, pie_question, text_type_selected,
+            <androidx.constraintlayout.widget.Group
+                visible="@{model.pieChartVisible}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="clickable_pie_view, pie_question, text_type_selected,
 						text_type_title, pie_chart, text_prefs, cta_redirection" />
 
-			<androidx.constraintlayout.widget.Barrier
-				android:id="@+id/barrier_bottom"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				app:barrierDirection="bottom"
-				app:constraint_referenced_ids="gauge,pie_chart" />
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrier_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="gauge,pie_chart" />
 
-			<androidx.recyclerview.widget.RecyclerView
-				android:id="@id/recycler_view"
-				autobind="@{model.scoreSelectedList}"
-				onItemClick="@{model::onItemClick}"
-				layoutManager="@{model.getLayoutManager(context)}"
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_16dp"
-				android:nestedScrollingEnabled="false"
-				android:paddingBottom="@dimen/value_2dp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/barrier_bottom" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@id/recycler_view"
+                autobind="@{model.scoreSelectedList}"
+                onItemClick="@{model::onItemClick}"
+                layoutManager="@{model.getLayoutManager(context)}"
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="@dimen/value_2dp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barrier_bottom" />
 
-			<View
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="@dimen/value_0dp"
-				android:background="@color/grey_init_background"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/recycler_view" />
+            <View
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="@dimen/value_0dp"
+                android:background="@color/grey_init_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recycler_view" />
 
-			<TextView
-				android:id="@+id/text_prefs"
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginHorizontal="@dimen/value_20dp"
-				android:layout_marginTop="@dimen/value_32dp"
-				android:fontFamily="@font/opensans_regular"
-				android:text="@{modelActivity.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_perso : @string/conso_mieux_reports_questionnaire_fill_standard}"
-				android:textSize="@dimen/value_13sp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/recycler_view"
-				tools:text="@string/conso_mieux_reports_questionnaire_fill_perso" />
+            <TextView
+                android:id="@+id/text_prefs"
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_20dp"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:fontFamily="@font/opensans_regular"
+                android:text="@{modelActivity.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_perso : @string/conso_mieux_reports_questionnaire_fill_standard}"
+                android:textSize="@dimen/value_13sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recycler_view"
+                tools:text="@string/conso_mieux_reports_questionnaire_fill_perso" />
 
-			<Button
-				android:id="@+id/cta_redirection"
-				visible="@{modelActivity.emptyState == null}"
-				whenNotVisible='@{"invisible"}'
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:background="@color/smart_conso_accent_color"
-				android:layout_marginHorizontal="@dimen/value_32dp"
-				android:layout_marginTop="@dimen/value_32dp"
-				android:onClick="@{()->modelActivity.onClickQuestionnaire()}"
-				android:paddingHorizontal="@dimen/value_24dp"
-				android:text="@{modelActivity.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/text_prefs"
-				tools:text="@string/conso_mieux_reports_questionnaire_fill_cta_standard" />
+            <Button
+                android:id="@+id/cta_redirection"
+                visible="@{modelActivity.emptyState == null}"
+                whenNotVisible='@{"invisible"}'
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/smart_conso_accent_color"
+                android:layout_marginHorizontal="@dimen/value_32dp"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:onClick="@{()->modelActivity.onClickQuestionnaire()}"
+                android:paddingHorizontal="@dimen/value_24dp"
+                android:text="@{modelActivity.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_prefs"
+                tools:text="@string/conso_mieux_reports_questionnaire_fill_cta_standard" />
 
-			<TextView
-				android:id="@+id/updated_text_description"
-				visible="@{model.updatedTextVisible}"
-				android:layout_width="0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginHorizontal="@dimen/value_20dp"
-				android:layout_marginTop="@dimen/value_24dp"
-				android:fontFamily="@font/opensans_regular"
-				android:text="@string/conso_mieux_reports_date_explanation"
-				android:textColor="@color/grey_shade"
-				android:textSize="@dimen/value_13sp"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
+            <TextView
+                android:id="@+id/updated_text_description"
+                visible="@{model.updatedTextVisible}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_20dp"
+                android:layout_marginTop="@dimen/value_24dp"
+                android:fontFamily="@font/opensans_regular"
+                android:text="@string/conso_mieux_reports_date_explanation"
+                android:textColor="@color/grey_shade"
+                android:textSize="@dimen/value_13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
 
-			<TextView
-				android:id="@+id/text_gauge_1"
-				format_dynamic_string="@{model.matchingGaugePercent}"
-				load_dynamic_string="@{model.subTextID}"
-				visible="@{!model.pieChartVisible}"
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginHorizontal="@dimen/value_20dp"
-				android:layout_marginTop="@dimen/value_32dp"
-				android:fontFamily="@font/opensans_bold"
-				android:textSize="@dimen/value_13sp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/recycler_view" />
+            <TextView
+                android:id="@+id/text_gauge_1"
+                format_dynamic_string="@{model.matchingGaugePercent}"
+                load_dynamic_string="@{model.subTextID}"
+                visible="@{!model.pieChartVisible}"
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_20dp"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:fontFamily="@font/opensans_bold"
+                android:textSize="@dimen/value_13sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recycler_view" />
 
-			<TextView
-				android:id="@+id/text_gauge_2"
-				visible="@{!model.pieChartVisible}"
-				android:layout_width="@dimen/value_0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginHorizontal="@dimen/value_20dp"
-				android:layout_marginTop="@dimen/value_4dp"
-				android:fontFamily="@font/opensans_regular"
-				android:paddingBottom="@dimen/value_32dp"
-				android:text="@string/conso_mieux_reports_detail_2"
-				android:textSize="@dimen/value_13sp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/text_gauge_1" />
+            <TextView
+                android:id="@+id/text_gauge_2"
+                visible="@{!model.pieChartVisible}"
+                android:layout_width="@dimen/value_0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_20dp"
+                android:layout_marginTop="@dimen/value_4dp"
+                android:fontFamily="@font/opensans_regular"
+                android:paddingBottom="@dimen/value_32dp"
+                android:text="@string/conso_mieux_reports_detail_2"
+                android:textSize="@dimen/value_13sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_gauge_1" />
 
-			<View
-				android:id="@+id/anchor_bottom"
-				android:layout_width="@dimen/value_1dp"
-				android:layout_height="@dimen/value_1dp"
-				android:layout_marginTop="@dimen/value_32dp"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/updated_text_description" />
+            <View
+                android:id="@+id/anchor_bottom"
+                android:layout_width="@dimen/value_1dp"
+                android:layout_height="@dimen/value_1dp"
+                android:layout_marginTop="@dimen/value_32dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/updated_text_description" />
 
-		</androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-	</androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </layout>

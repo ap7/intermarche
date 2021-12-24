@@ -108,33 +108,58 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
-import net.openid.appauth.browser.BrowserSelector
-import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
-
+import net.openid.appauth.browser.BrowserSelector
+import timber.log.Timber
 
 abstract class BaseActivity(
     private val layoutId: Int = 0,
     val needReWording: Boolean = true,
     val remoteConfigFetchEnabled: Boolean = false
 ) : NetworkBaseActivity() {
-    @Inject lateinit var appVersionManager: AppVersionManager
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var tagContext: TagContext
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    @Inject lateinit var onlinePreferences: OnlinePreferences
-    @Inject lateinit var remoteConfigContract: RemoteConfigContract
-    @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
-    @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
-    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
-    @Inject lateinit var highlightUtils: HighlightUtils
-    @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
-    @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
-    @Inject lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
-    @Inject lateinit var exceptionReporter: ExceptionReporter
+    @Inject
+    lateinit var appVersionManager: AppVersionManager
 
+    @Inject
+    lateinit var tagManager: TagManager
+
+    @Inject
+    lateinit var tagContext: TagContext
+
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+
+    @Inject
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Inject
+    lateinit var remoteConfigContract: RemoteConfigContract
+
+    @Inject
+    lateinit var featureFlippingRepository: FeatureFlippingRepository
+
+    @Inject
+    lateinit var appVersionStatusManager: AppVersionStatusManager
+
+    @Inject
+    lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
+
+    @Inject
+    lateinit var highlightUtils: HighlightUtils
+
+    @Inject
+    lateinit var restAppDataUseCase: ResetAppDataUseCase
+
+    @Inject
+    lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+
+    @Inject
+    lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
+
+    @Inject
+    lateinit var exceptionReporter: ExceptionReporter
 
     lateinit var signOutViewModel: SignOutViewModel
 
@@ -167,11 +192,10 @@ abstract class BaseActivity(
     private val closerFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_FORM)
     private val closerCampaignFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_CAMPAIGN)
 
-    //When a mandatory update is requested but not displayed
-    //because the activity was not visible, this object will be set to the value of the dialog.
-    //otherwise it will be null
+    // When a mandatory update is requested but not displayed
+    // because the activity was not visible, this object will be set to the value of the dialog.
+    // otherwise it will be null
     var requestedMandatoryUpdate: MandatoryUpdateDialog? = null
-
 
     var lastShakeTimeStamp: Long? = null
     lateinit var sensorManager: SensorManager
@@ -224,7 +248,6 @@ abstract class BaseActivity(
                 }
             }
         }
-
     }
 
     private val usabillaReceiverClosePassive: BroadcastReceiver = object : BroadcastReceiver() {
@@ -277,13 +300,12 @@ abstract class BaseActivity(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               displayBlockedDialog(it)
-                           }, {
-                               Timber.e(it)
-                           })
+                    displayBlockedDialog(it)
+                }, {
+                    Timber.e(it)
+                })
         }
     }
-
 
     fun showLoyaltyCardCanceled() {
         tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
@@ -294,7 +316,6 @@ abstract class BaseActivity(
                 dialogLoyaltyCanceled?.show()
             }
         }
-
     }
 
     fun showBusinessExceptionDialog(
@@ -326,9 +347,9 @@ abstract class BaseActivity(
                     baseCompositeDisposable += checkCartBeforeAuthUseCase.deleteLocalCartAndEvents()
                         .doOnComplete { launchSignInFragment() }
                         .subscribe({
-                                   }, {
-                                       Timber.e(it)
-                                   })
+                        }, {
+                            Timber.e(it)
+                        })
                 }
             }
         } else launchSignInFragment()
@@ -362,7 +383,6 @@ abstract class BaseActivity(
                         )
                     )
                 }
-
             }
             setNegativeButton(getString(R.string.rating_dialog_dissmis)) { DialogInterface, Int ->
                 DialogInterface.dismiss()
@@ -373,7 +393,6 @@ abstract class BaseActivity(
 
     fun goToCookies() {
         openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
-
     }
 
     fun goToCGU() {
@@ -403,7 +422,6 @@ abstract class BaseActivity(
         if ((requestCode == REQUEST_SHOW_SAV) && (resultCode == Activity.RESULT_OK)) {
             showPopUpSucceedMessageSent()
         }
-
     }
 
     fun showPopUpSucceedMessageSent() {
@@ -423,15 +441,15 @@ abstract class BaseActivity(
             setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
             setPositiveButton(getString(R.string.card_loyalty_canceled_button_positive_dialog)) { _, _ ->
                 startActivity(LoyaltyActivity.createIntent(this@BaseActivity))
-
             }
             setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { dialog, _ ->
                 dialog.dismiss()
             }
-            setOnDismissListener(DialogInterface.OnDismissListener {
-                dialogLoyaltyCanceled = null
-            })
-
+            setOnDismissListener(
+                DialogInterface.OnDismissListener {
+                    dialogLoyaltyCanceled = null
+                }
+            )
         }
     }
 
@@ -488,7 +506,6 @@ abstract class BaseActivity(
         UsabillaKeysUtils.displayUsabillaEventIfNeeded(this)
         requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
         requestedMandatoryUpdate = null
-
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
@@ -505,23 +522,23 @@ abstract class BaseActivity(
     private fun observeOnRemoteConfig() {
         if (!remoteConfigFetchEnabled) return
         baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread()).subscribeBy(
-                        onComplete = ::syncWithRemoteConfig,
-                        onError = ::syncWithRemoteConfig
-                )
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribeBy(
+                onComplete = ::syncWithRemoteConfig,
+                onError = ::syncWithRemoteConfig
+            )
     }
 
     open fun syncWithRemoteConfig(error: Throwable? = null) {
         if (error != null) {
             // Look in the cause, because throwable is always hiden type
             // com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
-            when(error.cause) {
+            when (error.cause) {
                 // Means no network, nothing to report.
                 is java.net.SocketTimeoutException,
                 is java.net.UnknownHostException,
-                is javax.net.ssl.SSLHandshakeException -> {}
+                is javax.net.ssl.SSLHandshakeException -> {
+                }
                 else -> exceptionReporter.reportException(error)
             }
         }
@@ -576,9 +593,9 @@ abstract class BaseActivity(
         /**
          *  feedback fab removed because it blocks the automation test
 
-        if (USE_APPTENTIVE && !mustHideFeedbackButton) {
-        ApptentiveViewDecorator.injectApptentiveButton(rootView)
-        }
+         if (USE_APPTENTIVE && !mustHideFeedbackButton) {
+         ApptentiveViewDecorator.injectApptentiveButton(rootView)
+         }
          */
     }
 
@@ -588,7 +605,6 @@ abstract class BaseActivity(
         }
 
         layoutInflater.inflate(layoutResID, rootView)
-
 
         usabillaButton = TextView(this).apply {
             layoutParams =
@@ -607,9 +623,11 @@ abstract class BaseActivity(
             id = R.id.usabilla_frame
         }
 
-        rootView.addView(VerticalLayout(this, 100F, 20F).apply {
-            addView(usabillaButton)
-        })
+        rootView.addView(
+            VerticalLayout(this, 100F, 20F).apply {
+                addView(usabillaButton)
+            }
+        )
         rootView.addView(usabillaFrame)
 
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
@@ -643,36 +661,37 @@ abstract class BaseActivity(
 
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
-            Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
-                override fun formLoadSuccess(formClient: FormClient) {
-                    Timber.i("Usabilla formLoadSuccess")
-                    if (!isFinishing) {
-                        usabillaButton?.text = buttonTitle
-                        usabillaButton?.show(true)
-                        usabillaFragment = formClient.fragment
+            Usabilla.loadFeedbackForm(
+                formId, null, null,
+                object : UsabillaFormCallback {
+                    override fun formLoadSuccess(formClient: FormClient) {
+                        Timber.i("Usabilla formLoadSuccess")
+                        if (!isFinishing) {
+                            usabillaButton?.text = buttonTitle
+                            usabillaButton?.show(true)
+                            usabillaFragment = formClient.fragment
 
-                        usabillaButton?.setOnClickListener {
-                            if (!isFinishing) {
-                                usabillaFragmentManager.beginTransaction().replace(
-                                    containerUsabillaID,
-                                    formClient.fragment,
-                                    USABILLA_FRAME_TAG
-                                ).commit()
+                            usabillaButton?.setOnClickListener {
+                                if (!isFinishing) {
+                                    usabillaFragmentManager.beginTransaction().replace(
+                                        containerUsabillaID,
+                                        formClient.fragment,
+                                        USABILLA_FRAME_TAG
+                                    ).commit()
+                                }
                             }
                         }
                     }
 
-                }
+                    override fun mainButtonTextUpdated(p0: String?) {
+                        Timber.i("Usabilla mainButtonTextUpdated")
+                    }
 
-                override fun mainButtonTextUpdated(p0: String?) {
-                    Timber.i("Usabilla mainButtonTextUpdated")
+                    override fun formLoadFail() {
+                        Timber.i("Usabilla formLoadFail")
+                    }
                 }
-
-                override fun formLoadFail() {
-                    Timber.i("Usabilla formLoadFail")
-                }
-
-            })
+            )
         }
     }
 
@@ -685,23 +704,30 @@ abstract class BaseActivity(
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
             onUsabillaFragmentDismissed = onFragmentDismissed
-            Usabilla.loadFeedbackForm(formId, screenShot, null, object : UsabillaFormCallback {
-                override fun formLoadSuccess(formClient: FormClient) {
-                    if (!isFinishing) {
-                        usabillaFragment = formClient.fragment
-                        usabillaFragmentManager.beginTransaction()
-                            .replace(containerUsabillaID, formClient.fragment, USABILLA_FRAME_TAG)
-                            .commit()
+            Usabilla.loadFeedbackForm(
+                formId, screenShot, null,
+                object : UsabillaFormCallback {
+                    override fun formLoadSuccess(formClient: FormClient) {
+                        if (!isFinishing) {
+                            usabillaFragment = formClient.fragment
+                            usabillaFragmentManager.beginTransaction()
+                                .replace(
+                                    containerUsabillaID,
+                                    formClient.fragment,
+                                    USABILLA_FRAME_TAG
+                                )
+                                .commit()
+                        }
+                    }
+
+                    override fun mainButtonTextUpdated(p0: String?) {}
+
+                    override fun formLoadFail() {
+                        Timber.e("Usabilla formLoadFail")
+                        onLoadFail.invoke()
                     }
                 }
-
-                override fun mainButtonTextUpdated(p0: String?) {}
-
-                override fun formLoadFail() {
-                    Timber.e("Usabilla formLoadFail")
-                    onLoadFail.invoke()
-                }
-            })
+            )
         }
     }
 
@@ -710,16 +736,18 @@ abstract class BaseActivity(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                           tagManager.resetAppData()
-                           goTo(WelcomeActivity.createIntent(this).apply {
-                               this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                           })
-                           finish()
-                       }, {
-                           //force clear app data and  kill it
-                           (getSystemService(ACTIVITY_SERVICE) as? ActivityManager)?.clearApplicationUserData()
-                               ?: finish()
-                       })
+                tagManager.resetAppData()
+                goTo(
+                    WelcomeActivity.createIntent(this).apply {
+                        this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                )
+                finish()
+            }, {
+                // force clear app data and  kill it
+                (getSystemService(ACTIVITY_SERVICE) as? ActivityManager)?.clearApplicationUserData()
+                    ?: finish()
+            })
     }
 
     fun getScreenshotBitmapFromView(view: View?): Bitmap? {
@@ -871,7 +899,7 @@ abstract class BaseActivity(
     private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) {
         if (lifecycle.currentState.isAtLeast(RESUMED)) {
             MandatoryUpdateDialog.newInstance(message, updateUrl)
-                    .show(supportFragmentManager, "MandatoryUpdateDialog")
+                .show(supportFragmentManager, "MandatoryUpdateDialog")
         } else {
             requestedMandatoryUpdate = MandatoryUpdateDialog.newInstance(message, updateUrl)
         }
@@ -906,9 +934,11 @@ abstract class BaseActivity(
                         nextStepAction?.invoke()
                     }
                     LINK -> setPositiveButton(button.label) { dialog, _ ->
-                        startActivity(Intent(Intent.ACTION_VIEW).apply {
-                            data = Uri.parse(button.value)
-                        })
+                        startActivity(
+                            Intent(Intent.ACTION_VIEW).apply {
+                                data = Uri.parse(button.value)
+                            }
+                        )
                         finishAffinity()
                     }
                 }
@@ -934,7 +964,6 @@ abstract class BaseActivity(
 
     fun logoutSessionEnded(isRestData: Boolean = false) {
         goTo(SignOutActivity.createIntent(this, isRestData))
-
     }
 
     fun reloadDataLayer() {
@@ -967,7 +996,6 @@ abstract class BaseActivity(
             startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCHE_MESSENGER))
         } catch (e: ActivityNotFoundException) {
             openCustomTab(INTER_MARCHE_MESSENGER)
-
         }
     }
 
@@ -984,7 +1012,6 @@ abstract class BaseActivity(
                 true
             }
         } ?: false
-
     }
 
     fun requestAuthentication(intent: Intent? = null) {
@@ -1025,11 +1052,12 @@ abstract class BaseActivity(
         if (FeatureFlippingConfig.isScanExtendedEnabled()) {
             goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
         } else {
-            goTo(Intent(this, SearchActivity::class.java).apply {
-                putExtra(SearchActivity.ARG_START_SCAN, true)
-            })
+            goTo(
+                Intent(this, SearchActivity::class.java).apply {
+                    putExtra(SearchActivity.ARG_START_SCAN, true)
+                }
+            )
         }
-
     }
 
     fun openEmailsApps() {
@@ -1051,21 +1079,19 @@ abstract class BaseActivity(
     fun checkRecpatcha(actionAfterRecpatcha: (token: String?) -> Unit) {
         if (FeatureFlippingConfig.isRecaptchaEnabled()) {
             SafetyNet.getClient(this).verifyWithRecaptcha(BuildConfig.SAFETYNET_KEY)
-                    .addOnSuccessListener(this) { response ->
-                        // Indicates communication with reCAPTCHA service was
-                        // successful.
-                        val userResponseToken = response.tokenResult
-                        actionAfterRecpatcha(userResponseToken)
-
-                    }
-                    .addOnFailureListener(this) { e ->
-                        Timber.e(e.toString())
-                        actionAfterRecpatcha(null)
-                    }
+                .addOnSuccessListener(this) { response ->
+                    // Indicates communication with reCAPTCHA service was
+                    // successful.
+                    val userResponseToken = response.tokenResult
+                    actionAfterRecpatcha(userResponseToken)
+                }
+                .addOnFailureListener(this) { e ->
+                    Timber.e(e.toString())
+                    actionAfterRecpatcha(null)
+                }
         } else actionAfterRecpatcha(null)
     }
 }
-
 
 class MandatoryUpdateDialog : DialogFragment() {
 
@@ -1119,15 +1145,10 @@ class MandatoryUpdateDialog : DialogFragment() {
             dialog.getButton(Dialog.BUTTON_POSITIVE)
                 .setOnClickListener { delegate?.onUpdate(updateUrl) }
         }
-
     }
-
 
     interface Delegate {
         fun onUpdate(url: String)
         fun onCancel()
     }
-
-
 }
-

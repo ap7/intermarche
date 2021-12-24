@@ -10,9 +10,24 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.utils.RadioButtonContainer
 import com.intermarche.moninter.utils.convertDpToPixel
 
-@BindingAdapter("radioButtonValues", "radioButtonTint", "radioButtonFont", "radioGroupListener", requireAll = false)
-fun setRadioAnswers(radioGroup: RadioGroup, radioButtonValues: List<RadioButtonContainer>?, radioButtonTint: Int?, radioButtonFont: Typeface?, radioGroupListener: ((Any) -> Unit)?) {
-    val colorStateList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_enabled)), intArrayOf(radioButtonTint ?: R.color.black))
+@BindingAdapter(
+    "radioButtonValues",
+    "radioButtonTint",
+    "radioButtonFont",
+    "radioGroupListener",
+    requireAll = false
+)
+fun setRadioAnswers(
+    radioGroup: RadioGroup,
+    radioButtonValues: List<RadioButtonContainer>?,
+    radioButtonTint: Int?,
+    radioButtonFont: Typeface?,
+    radioGroupListener: ((Any) -> Unit)?
+) {
+    val colorStateList = ColorStateList(
+        arrayOf(intArrayOf(android.R.attr.state_enabled)),
+        intArrayOf(radioButtonTint ?: R.color.black)
+    )
 
     var rprms: RadioGroup.LayoutParams
     radioGroup.removeAllViews()
@@ -32,7 +47,10 @@ fun setRadioAnswers(radioGroup: RadioGroup, radioButtonValues: List<RadioButtonC
             radioButton.isChecked = it
         }
 
-        rprms = RadioGroup.LayoutParams(RadioGroup.LayoutParams.MATCH_PARENT, RadioGroup.LayoutParams.WRAP_CONTENT)
+        rprms = RadioGroup.LayoutParams(
+            RadioGroup.LayoutParams.MATCH_PARENT,
+            RadioGroup.LayoutParams.WRAP_CONTENT
+        )
         rprms.topMargin = radioGroup.context.convertDpToPixel(8)
         radioGroup.addView(radioButton, rprms)
     }

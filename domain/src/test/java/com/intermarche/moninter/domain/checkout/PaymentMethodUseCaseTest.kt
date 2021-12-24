@@ -10,7 +10,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
-import org.mockito.BDDMockito
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito
@@ -32,7 +31,6 @@ class PaymentMethodUseCaseTest {
 
         checkoutDataBehavior.onNext(Data.checkoutData)
         given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData)
-
 
         useCase = PaymentMethodUseCase(checkoutInfosRepository)
     }

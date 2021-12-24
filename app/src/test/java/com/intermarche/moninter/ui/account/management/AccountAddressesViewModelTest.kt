@@ -23,19 +23,28 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class AccountAddressesViewModelTest {
 
-    @Mock private lateinit var addressesRepository: UserAddressesRepository
-    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    @Mock
+    private lateinit var addressesRepository: UserAddressesRepository
+
+    @Mock
+    private lateinit var onlinePreferences: OnlinePreferences
 
     private lateinit var viewModel: AccountAddressesViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(addressesRepository.getUserAddresses()).willReturn(Single.just(UserAddresses(emptyList(), emptyList())))
+        given(addressesRepository.getUserAddresses()).willReturn(
+            Single.just(
+                UserAddresses(
+                    emptyList(),
+                    emptyList()
+                )
+            )
+        )
         viewModel = AccountAddressesViewModel(addressesRepository, onlinePreferences)
     }
 
@@ -56,13 +65,14 @@ class AccountAddressesViewModelTest {
         assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
+            Data.onlineAccount.address
+        )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
         assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(EmptyStateViewModel::class.java)
-
     }
 
     @Test
@@ -85,16 +95,22 @@ class AccountAddressesViewModelTest {
         assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
+            Data.onlineAccount.address
+        )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
         assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address2)
+        assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
+            address2
+        )
 
         assertThat(viewModel.addressItems[4]).isInstanceOf(ShippingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address3)
+        assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
+            address3
+        )
     }
 
     @Test
@@ -139,7 +155,9 @@ class AccountAddressesViewModelTest {
         assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
+            Data.onlineAccount.address
+        )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
         assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
@@ -149,7 +167,7 @@ class AccountAddressesViewModelTest {
     }
 
     @Test
-    fun should_refresh_trigger_data_fetching(){
+    fun should_refresh_trigger_data_fetching() {
         // Given
         val address1 = address
         val address2 = address.copy(id = 98765)
@@ -168,15 +186,21 @@ class AccountAddressesViewModelTest {
         assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
 
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(
+            Data.onlineAccount.address
+        )
 
         assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
         assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address2)
+        assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
+            address2
+        )
 
         assertThat(viewModel.addressItems[4]).isInstanceOf(ShippingUserAddressViewModel::class.java)
-        assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address3)
+        assertThat((viewModel.addressItems[4] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(
+            address3
+        )
     }
 }

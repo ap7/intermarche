@@ -7,5 +7,6 @@ import io.reactivex.Completable
 
 class EmailActivationRepositoryImp(val accountApi: AccountApi) : EmailActivationRepository {
     override fun emailActivation(token: String) = accountApi.activationEmail(token)
-    override fun requestNewActivationToken(email: String): Completable = accountApi.requestNewActivationEmailToken(EmailRequestJson(email))
+    override fun requestNewActivationToken(email: String): Completable =
+        accountApi.requestNewActivationEmailToken(EmailRequestJson(email))
 }

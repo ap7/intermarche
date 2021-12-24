@@ -22,8 +22,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetUserCouponsInteractorTest {
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var couponRepository: CouponRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var couponRepository: CouponRepository
 
     private val interactor: GetUserCouponsInteractor by lazy {
         GetUserCouponsInteractor(couponRepository, userProfile)
@@ -52,9 +55,26 @@ class GetUserCouponsInteractorTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
 
-        val coupons = StoreCoupons("storeId", "storeName", "cityName", "vocation", listOf(
-                Coupon(123, 0, 1.0, "comment", now(), now(), now(), "emitter", "motive", ACTIVE, COMMERCIAL_GESTURE, emptyList())
-        ), now().plusDays(1))
+        val coupons = StoreCoupons(
+            "storeId", "storeName", "cityName", "vocation",
+            listOf(
+                Coupon(
+                    123,
+                    0,
+                    1.0,
+                    "comment",
+                    now(),
+                    now(),
+                    now(),
+                    "emitter",
+                    "motive",
+                    ACTIVE,
+                    COMMERCIAL_GESTURE,
+                    emptyList()
+                )
+            ),
+            now().plusDays(1)
+        )
         given(couponRepository.getCoupons(eq("accountId"))).willReturn(Single.just(listOf(coupons)))
 
         // When
@@ -62,11 +82,10 @@ class GetUserCouponsInteractorTest {
 
         // Then
         test.assertValueCount(1)
-                .assertNoErrors()
-                .check(0) {
-                    assertThat(it).hasSize(1)
-                    assertThat(it[0]).isEqualTo(coupons)
-                }
+            .assertNoErrors()
+            .check(0) {
+                assertThat(it).hasSize(1)
+                assertThat(it[0]).isEqualTo(coupons)
+            }
     }
-
 }

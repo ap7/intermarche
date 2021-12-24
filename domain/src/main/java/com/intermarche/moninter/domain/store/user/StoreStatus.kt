@@ -8,12 +8,16 @@ sealed class StoreStatus
 /**
  * Store is present and determined completely.
  */
-data class StorePresent(val store: Store,val loyaltyException: LoyaltyException?=null) : StoreStatus()
+data class StorePresent(val store: Store, val loyaltyException: LoyaltyException? = null) :
+    StoreStatus()
 
 /**
  * User should choose between local-chosen store and distant server-chosen store
  */
-data class UserShouldChooseBetween(val stores: List<Store>, val loyaltyException: LoyaltyException? = null) : StoreStatus()
+data class UserShouldChooseBetween(
+    val stores: List<Store>,
+    val loyaltyException: LoyaltyException? = null
+) : StoreStatus()
 
 /**
  * User should choose a store on store selector.
@@ -30,15 +34,15 @@ class StoreStatusUnknown(val throwable: Throwable) : StoreStatus()
  * *********************************************/
 @Throws(StoreStatusException::class)
 fun StoreStatus.toStoreOrException(): Store = (this as? StorePresent)?.store
-        ?: throw StoreStatusException(this)
+    ?: throw StoreStatusException(this)
 
 /* *********************************************
  * Exception wrapper
  * *********************************************/
-class StoreStatusException(val storeStatus: StoreStatus) : Exception("Store is not present. User action is expected : $storeStatus")
+class StoreStatusException(val storeStatus: StoreStatus) :
+    Exception("Store is not present. User action is expected : $storeStatus")
 
-
-fun StoreStatus.getStoreMessageHome():String?{
+fun StoreStatus.getStoreMessageHome(): String? {
     return if (this is StorePresent) {
         this.store.storeNewsList?.firstOrNull()?.message
     } else {

@@ -4,5 +4,4 @@ interface ProductLocalPreferences {
 
     var userHasClosedUsualProductsTutorial: Boolean
     var userHasClosedSubstitutionTutorial: Boolean
-
 }

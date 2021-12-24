@@ -20,15 +20,14 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.NavigationMenuBinding
 
 class VoucherCountAvailableAndFiltersViewModel(
-        val voucherFilterRules: VoucherFilteringRules,
-        private val onOpenFilterClick: (() -> Unit)? = null,
-        private val onFilterButtonClick: (() -> Unit)? = null,
-        private val onNewFilterSelected: (() -> Unit)? = null,
-        private val onBackClick: (() -> Unit)? = null
+    val voucherFilterRules: VoucherFilteringRules,
+    private val onOpenFilterClick: (() -> Unit)? = null,
+    private val onFilterButtonClick: (() -> Unit)? = null,
+    private val onNewFilterSelected: (() -> Unit)? = null,
+    private val onBackClick: (() -> Unit)? = null
 ) : BaseObservable() {
 
     var allVouchers = emptyList<DownloadableVoucher>()
-
 
     var available: List<DownloadableVoucher> = emptyList()
         set(value) {
@@ -51,8 +50,11 @@ class VoucherCountAvailableAndFiltersViewModel(
     /**
      * Filters
      */
-    @VisibleForTesting var brandsFiltersList: List<VoucherFilter> = emptyList()
-    @VisibleForTesting var categoriesFiltersList: List<VoucherFilter> = emptyList()
+    @VisibleForTesting
+    var brandsFiltersList: List<VoucherFilter> = emptyList()
+
+    @VisibleForTesting
+    var categoriesFiltersList: List<VoucherFilter> = emptyList()
 
     val addedFiltersList = mutableListOf<VoucherFilter>()
 
@@ -65,9 +67,7 @@ class VoucherCountAvailableAndFiltersViewModel(
         notifyChange()
     }
 
-
     val isDrawerOpen = ObservableBoolean(false)
-
 
     var titleTextRes = R.string.voucher_filters_filter
         set(value) {
@@ -79,7 +79,6 @@ class VoucherCountAvailableAndFiltersViewModel(
     val validateButtonTextArg: Array<Any>
         get() = arrayOf(availableCount)
     val validateButtonTextIsPlural = true
-
 
     @get:Bindable
     val hasCategories: Boolean
@@ -95,8 +94,8 @@ class VoucherCountAvailableAndFiltersViewModel(
 
     @get:Bindable
     val categoriesSelected: String
-        get() = addedFiltersList.filter { it.type == CATEGORY }.joinToString(separator = ", ") { it.name }
-
+        get() = addedFiltersList.filter { it.type == CATEGORY }
+            .joinToString(separator = ", ") { it.name }
 
     @get:Bindable
     val hasBrandsSelected: Boolean
@@ -104,13 +103,13 @@ class VoucherCountAvailableAndFiltersViewModel(
 
     @get:Bindable
     val brandsSelected: String
-        get() = addedFiltersList.filter { it.type == BRAND }.joinToString(separator = ", ") { it.name }
+        get() = addedFiltersList.filter { it.type == BRAND }
+            .joinToString(separator = ", ") { it.name }
 
-    fun getItemDecoration(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-
+    fun getItemDecoration(context: Context) =
+        listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     val loadedFilters = ObservableArrayList<AutobindedViewModel>()
-
 
     fun openFilters() {
         onFilterButtonClick?.invoke()
@@ -119,63 +118,106 @@ class VoucherCountAvailableAndFiltersViewModel(
     fun openCategories() {
         updateCategoriesList()
         titleTextRes = R.string.voucher_filters_categories
-        setFiltersMenuOption(R.string.voucher_filters_delete, hasCategoriesSelected, MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } })
+        setFiltersMenuOption(
+            R.string.voucher_filters_delete,
+            hasCategoriesSelected,
+            MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } }
+        )
         onOpenFilterClick?.invoke()
     }
 
-    private fun setFiltersMenuOption(title: Int, isEnabled: Boolean, clickListener: OnMenuItemClickListener) {
-        filterMenuBinding = listOf(NavigationMenuBinding(
+    private fun setFiltersMenuOption(
+        title: Int,
+        isEnabled: Boolean,
+        clickListener: OnMenuItemClickListener
+    ) {
+        filterMenuBinding = listOf(
+            NavigationMenuBinding(
                 titleRes = title,
                 isEnabled = isEnabled,
-                listener = clickListener))
+                listener = clickListener
+            )
+        )
     }
 
     private fun updateCategoriesList() {
-        val categoriesThatHasVouchers = voucherFilterRules.getRelevantFilters(allVouchers, addedFiltersList, categoriesFiltersList, CATEGORY)
+        val categoriesThatHasVouchers = voucherFilterRules.getRelevantFilters(
+            allVouchers,
+            addedFiltersList,
+            categoriesFiltersList,
+            CATEGORY
+        )
         loadedFilters.clear()
-        loadedFilters.addAll(categoriesThatHasVouchers.sortedBy { (item, _) -> item.name }.map { (item, count) ->
-            VouchersFilterItemViewModel(item = item,
-                                        count = count,
-                                        type = CATEGORY,
-                                        onItemClick = ::addOrRemoveFilter)
-                    .apply {
-                        isSelected = addedFiltersList.contains(item)
-                    }
-        })
+        loadedFilters.addAll(
+            categoriesThatHasVouchers.sortedBy { (item, _) -> item.name }
+                .map { (item, count) ->
+                    VouchersFilterItemViewModel(
+                        item = item,
+                        count = count,
+                        type = CATEGORY,
+                        onItemClick = ::addOrRemoveFilter
+                    )
+                        .apply {
+                            isSelected = addedFiltersList.contains(item)
+                        }
+                }
+        )
     }
 
     fun openBrands() {
         updateBrandsList()
         titleTextRes = R.string.voucher_filters_brands
-        setFiltersMenuOption(R.string.voucher_filters_delete, hasBrandsSelected, MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } })
+        setFiltersMenuOption(
+            R.string.voucher_filters_delete,
+            hasBrandsSelected,
+            MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } }
+        )
         onOpenFilterClick?.invoke()
     }
 
     private fun updateBrandsList() {
-        val categoriesThatHasVouchers = voucherFilterRules.getRelevantFilters(allVouchers, addedFiltersList, brandsFiltersList, BRAND)
+        val categoriesThatHasVouchers = voucherFilterRules.getRelevantFilters(
+            allVouchers,
+            addedFiltersList,
+            brandsFiltersList,
+            BRAND
+        )
         loadedFilters.clear()
-        loadedFilters.addAll(categoriesThatHasVouchers.sortedBy { (item, _) -> item.name }.map { (item, count) ->
-            VouchersFilterItemViewModel(item = item,
-                                        count = count,
-                                        type = BRAND,
-                                        onItemClick = ::addOrRemoveFilter)
-                    .apply {
-                        isSelected = addedFiltersList.contains(item)
-                    }
-        })
-
+        loadedFilters.addAll(
+            categoriesThatHasVouchers.sortedBy { (item, _) -> item.name }
+                .map { (item, count) ->
+                    VouchersFilterItemViewModel(
+                        item = item,
+                        count = count,
+                        type = BRAND,
+                        onItemClick = ::addOrRemoveFilter
+                    )
+                        .apply {
+                            isSelected = addedFiltersList.contains(item)
+                        }
+                }
+        )
     }
 
     @VisibleForTesting
     fun addOrRemoveFilter(voucherFilter: VoucherFilter, isSelected: Boolean) {
 
-        if (isSelected && !addedFiltersList.contains(voucherFilter)) addedFiltersList.add(voucherFilter) else addedFiltersList.removeAll { it == voucherFilter }
+        if (isSelected && !addedFiltersList.contains(voucherFilter)) addedFiltersList.add(
+            voucherFilter
+        ) else addedFiltersList.removeAll { it == voucherFilter }
         onNewFilterSelected?.invoke()
         if (voucherFilter.type == BRAND)
-            setFiltersMenuOption(R.string.voucher_filters_delete, hasBrandsSelected, MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } })
+            setFiltersMenuOption(
+                R.string.voucher_filters_delete,
+                hasBrandsSelected,
+                MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } }
+            )
         else
-            setFiltersMenuOption(R.string.voucher_filters_delete, hasCategoriesSelected, MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } })
-
+            setFiltersMenuOption(
+                R.string.voucher_filters_delete,
+                hasCategoriesSelected,
+                MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } }
+            )
     }
 
     fun closeDrawer() {
@@ -190,34 +232,38 @@ class VoucherCountAvailableAndFiltersViewModel(
     fun deleteAllFilters() {
         addedFiltersList.clear()
         onNewFilterSelected?.invoke()
-
     }
 
     @get:Bindable
     val mainMenuBinding: List<NavigationMenuBinding>
-        get() = listOf(NavigationMenuBinding(
+        get() = listOf(
+            NavigationMenuBinding(
                 titleRes = R.string.voucher_filters_delete_all,
                 isEnabled = addedFiltersList.isNotEmpty(),
-                listener = MenuItem.OnMenuItemClickListener { deleteAllFilters().let { true } }))
-
+                listener = MenuItem.OnMenuItemClickListener { deleteAllFilters().let { true } }
+            )
+        )
 
     var filterMenuBinding = emptyList<NavigationMenuBinding>()
-
 
     fun deleteFilter(type: FilterType) {
         addedFiltersList.removeAll { it.type == type }
         onNewFilterSelected?.invoke()
         if (type == BRAND) {
             updateBrandsList()
-            setFiltersMenuOption(R.string.voucher_filters_delete, hasBrandsSelected, MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } })
-
+            setFiltersMenuOption(
+                R.string.voucher_filters_delete,
+                hasBrandsSelected,
+                MenuItem.OnMenuItemClickListener { deleteFilter(BRAND).let { true } }
+            )
         }
         if (type == CATEGORY) {
             updateCategoriesList()
-            setFiltersMenuOption(R.string.voucher_filters_delete, hasCategoriesSelected, MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } })
+            setFiltersMenuOption(
+                R.string.voucher_filters_delete,
+                hasCategoriesSelected,
+                MenuItem.OnMenuItemClickListener { deleteFilter(CATEGORY).let { true } }
+            )
         }
     }
-
-
 }
-

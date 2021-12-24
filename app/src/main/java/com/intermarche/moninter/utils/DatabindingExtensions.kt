@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import kotlin.properties.ObservableProperty
 import kotlin.reflect.KProperty
 
-
 /**
  * ViewModel with ability to be dataBinded without using Observable* fields. Instead use [notifyChange] or
  * [notifyPropertyChanged] to tell the view that some data has to be refreshed on screen.
@@ -20,11 +19,15 @@ abstract class ObservableViewModel : ViewModel(), Observable {
         PropertyChangeRegistry()
     }
 
-    override fun addOnPropertyChangedCallback(@NonNull callback: Observable.OnPropertyChangedCallback) {
+    override fun addOnPropertyChangedCallback(
+        @NonNull callback: Observable.OnPropertyChangedCallback
+    ) {
         mCallbacks.add(callback)
     }
 
-    override fun removeOnPropertyChangedCallback(@NonNull callback: Observable.OnPropertyChangedCallback) {
+    override fun removeOnPropertyChangedCallback(
+        @NonNull callback: Observable.OnPropertyChangedCallback
+    ) {
         mCallbacks.remove(callback)
     }
 
@@ -35,16 +38,17 @@ abstract class ObservableViewModel : ViewModel(), Observable {
     fun notifyPropertyChanged(fieldId: Int) {
         mCallbacks.notifyCallbacks(this, fieldId, null)
     }
-
 }
 
 class BindableProperty<T>(
-        initialValue: T,
-        private val notifyPropertyChanged: (Int) -> Unit,
-        private val propertyId: Int,
-        private val onChange: ((T) -> Unit)? = null) : ObservableProperty<T>(initialValue) {
+    initialValue: T,
+    private val notifyPropertyChanged: (Int) -> Unit,
+    private val propertyId: Int,
+    private val onChange: ((T) -> Unit)? = null
+) : ObservableProperty<T>(initialValue) {
 
-    override fun beforeChange(property: KProperty<*>, oldValue: T, newValue: T) = oldValue != newValue
+    override fun beforeChange(property: KProperty<*>, oldValue: T, newValue: T) =
+        oldValue != newValue
 
     override fun afterChange(property: KProperty<*>, oldValue: T, newValue: T) {
         onChange?.invoke(newValue)
@@ -52,16 +56,21 @@ class BindableProperty<T>(
     }
 }
 
-fun <T> BaseObservable.bindable(initialValue: T, propertyId: Int, onChange: ((T) -> Unit)? = null) = BindableProperty(
+fun <T> BaseObservable.bindable(initialValue: T, propertyId: Int, onChange: ((T) -> Unit)? = null) =
+    BindableProperty(
         initialValue = initialValue,
         notifyPropertyChanged = this::notifyPropertyChanged,
         propertyId = propertyId,
         onChange = onChange
-)
+    )
 
-fun <T> ObservableViewModel.bindable(initialValue: T, propertyId: Int, onChange: ((T) -> Unit)? = null) = BindableProperty(
-        initialValue = initialValue,
-        notifyPropertyChanged = this::notifyPropertyChanged,
-        propertyId = propertyId,
-        onChange = onChange
+fun <T> ObservableViewModel.bindable(
+    initialValue: T,
+    propertyId: Int,
+    onChange: ((T) -> Unit)? = null
+) = BindableProperty(
+    initialValue = initialValue,
+    notifyPropertyChanged = this::notifyPropertyChanged,
+    propertyId = propertyId,
+    onChange = onChange
 )

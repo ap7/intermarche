@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.domain.utils.buildGson
+import java.util.concurrent.TimeUnit.SECONDS
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
 import okhttp3.logging.HttpLoggingInterceptor
@@ -9,7 +10,6 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.util.concurrent.TimeUnit.SECONDS
 
 class HttpApiFactory(baseUrl: String) {
 
@@ -20,12 +20,14 @@ class HttpApiFactory(baseUrl: String) {
 
     private object HttpClient {
         val client: OkHttpClient = Builder()
-                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
-                .readTimeout(READ_TIMEOUT, SECONDS)
-                .addInterceptor(HttpLoggingInterceptor().apply {
+            .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
+            .readTimeout(READ_TIMEOUT, SECONDS)
+            .addInterceptor(
+                HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                })
-                .build()
+                }
+            )
+            .build()
     }
 
     private object HttpApiCache {
@@ -37,14 +39,15 @@ class HttpApiFactory(baseUrl: String) {
     }
 
     private val retrofit: Retrofit = Retrofit.Builder()
-            .client(HttpClient.client)
-            .baseUrl(baseUrl)
-            .addConverterFactory(GsonConverterFactory.create(buildGson()))
-            .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
-            .build()
+        .client(HttpClient.client)
+        .baseUrl(baseUrl)
+        .addConverterFactory(GsonConverterFactory.create(buildGson()))
+        .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
+        .build()
 
     fun <T> createHttpAPi(service: Class<T>): T {
-        return HttpApiCache.getService(service) ?: retrofit.create(service).apply { HttpApiCache.putService(service, this) }
+        return HttpApiCache.getService(service) ?: retrofit.create(service)
+            .apply { HttpApiCache.putService(service, this) }
     }
 
     fun clearCache() = HttpApiCache.clear()

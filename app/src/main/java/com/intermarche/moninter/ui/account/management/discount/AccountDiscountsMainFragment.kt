@@ -26,15 +26,24 @@ class AccountDiscountsMainFragment : BaseFragment(), TitledFragment {
 
     private lateinit var binding: AccountDiscountsMainFragmentBinding
 
-    @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: AccountDiscountsViewModelFactory
 
     private lateinit var model: AccountDiscountsViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.account_discounts_main_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.account_discounts_main_fragment,
+            container,
+            false
+        )
         return binding.root
     }
-
 
     override fun onAttach(context: Context) {
         super.onAttach(context)

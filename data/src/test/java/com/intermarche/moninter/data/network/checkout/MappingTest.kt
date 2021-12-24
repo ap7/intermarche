@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.product.Data as ProductData
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -13,7 +14,6 @@ import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.ZonedDateTime
-import com.intermarche.moninter.data.network.product.Data as ProductData
 
 class MappingTest {
 
@@ -26,63 +26,84 @@ class MappingTest {
 
     @Test
     fun should_map_order_placement_to_request() {
-        //given
+        // given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(null,
-                                                    shoppingCartJson,
-                                                    storeId = "storeId",
-                                                    slotId = 1234,
-                                                    usingLoyalty = 0.0,
-                                                    smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
-                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
-                                                    paymentOptionId = "BORNE",
-                                                    orderTypeId = "COMMANDE")
+        val shoppingCartJson = ShoppingCartJson(
+            cartSnapshot = cartSnapshot,
+            events = listOf(),
+            dateClient = dateClient
+        )
+        val orderRequestExpected = OrderRequestJson(
+            null,
+            shoppingCartJson,
+            storeId = "storeId",
+            slotId = 1234,
+            usingLoyalty = 0.0,
+            smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
+            deliveryMethodId = Store.AccessMode.DRIVE.value,
+            paymentOptionId = "BORNE",
+            orderTypeId = "COMMANDE"
+        )
         val orderPlacement = data.domain.orderPlacement
-        //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
+        // then
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient))
+            .isEqualTo(orderRequestExpected)
     }
 
     @Test
     fun should_map_order_placement_coupons_to_request() {
-        //given
+        // given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(null,
-                                                    shoppingCartJson,
-                                                    storeId = "storeId",
-                                                    slotId = 1234,
-                                                    usingLoyalty = 0.0,
-                                                    smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
-                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
-                                                    paymentOptionId = "BORNE",
-                                                    orderTypeId = "COMMANDE",
-                                                    useCoupons = true)
+        val shoppingCartJson = ShoppingCartJson(
+            cartSnapshot = cartSnapshot,
+            events = listOf(),
+            dateClient = dateClient
+        )
+        val orderRequestExpected = OrderRequestJson(
+            null,
+            shoppingCartJson,
+            storeId = "storeId",
+            slotId = 1234,
+            usingLoyalty = 0.0,
+            smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
+            deliveryMethodId = Store.AccessMode.DRIVE.value,
+            paymentOptionId = "BORNE",
+            orderTypeId = "COMMANDE",
+            useCoupons = true
+        )
         val orderPlacement = data.domain.orderPlacement.copy(useCoupons = true)
-        //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
+        // then
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient))
+            .isEqualTo(orderRequestExpected)
     }
 
     @Test
     fun should_map_order_placement_with_null_values_to_request() {
-        //given
+        // given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
-        val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(null,
-                                                    shoppingCartJson,
-                                                    storeId = "storeId",
-                                                    slotId = 1234,
-                                                    smsInfos = null,
-                                                    usingLoyalty = 0.0,
-                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
-                                                    paymentOptionId = "BORNE",
-                                                    orderTypeId = "COMMANDE")
+        val shoppingCartJson = ShoppingCartJson(
+            cartSnapshot = cartSnapshot,
+            events = listOf(),
+            dateClient = dateClient
+        )
+        val orderRequestExpected = OrderRequestJson(
+            null,
+            shoppingCartJson,
+            storeId = "storeId",
+            slotId = 1234,
+            smsInfos = null,
+            usingLoyalty = 0.0,
+            deliveryMethodId = Store.AccessMode.DRIVE.value,
+            paymentOptionId = "BORNE",
+            orderTypeId = "COMMANDE"
+        )
         val orderPlacement = data.domain.orderPlacement.copy(smsInfos = null)
-        //then
-        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient)).isEqualTo(orderRequestExpected)
+        // then
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot, dateClient))
+            .isEqualTo(orderRequestExpected)
     }
 
     @Test
@@ -123,7 +144,8 @@ class MappingTest {
         val product = ProductData().domain.puProduct
         val cartItem = Item(product, 12, product.isSubstitutable, true)
         val items = listOf(cartItem)
-        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap("cartId", items)).isEqualTo(OrderRecap("orderNumber", items, "cartId"))
+        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap("cartId", items))
+            .isEqualTo(OrderRecap("orderNumber", items, "cartId"))
     }
 
     @Test
@@ -131,6 +153,11 @@ class MappingTest {
         val product = ProductData().domain.puProduct
         val cartItem = Item(product, 12, product.isSubstitutable, true)
         val items = listOf(cartItem)
-        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection("cartId", items)).isEqualTo(OrderPaymentRedirection("uneurl", items, "cartId"))
+        Truth.assertThat(
+            OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection(
+                "cartId",
+                items
+            )
+        ).isEqualTo(OrderPaymentRedirection("uneurl", items, "cartId"))
     }
 }

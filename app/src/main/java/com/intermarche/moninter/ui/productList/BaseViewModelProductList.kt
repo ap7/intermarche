@@ -41,22 +41,28 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.Locale
+import timber.log.Timber
 
 open class BaseViewModelProductList<T>(
-        productListRepository: BaseProductListRepository,
-        override val shoppingCart: ShoppingCart,
-        private val locale: Locale,
-        private val resources: AndroidResources,
-        private val exceptionReporter: ExceptionReporter,
-        userSession: UserSession,
-        tagContext: TagContext,
-        private val storesManager: UserStoresManager,
-        val luckyCartUseCase: LuckyCartUseCase,
-        private val modeFilter: Mode,
-        override val remoteParamsUseCase: RemoteParamsUseCase? = null,
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext = tagContext, remoteParamsUseCase = remoteParamsUseCase), FiltrableProductListUseCase {
+    productListRepository: BaseProductListRepository,
+    override val shoppingCart: ShoppingCart,
+    private val locale: Locale,
+    private val resources: AndroidResources,
+    private val exceptionReporter: ExceptionReporter,
+    userSession: UserSession,
+    tagContext: TagContext,
+    private val storesManager: UserStoresManager,
+    val luckyCartUseCase: LuckyCartUseCase,
+    private val modeFilter: Mode,
+    override val remoteParamsUseCase: RemoteParamsUseCase? = null,
+) : QuantityUpdateViewModel(
+    shoppingCart,
+    userSession,
+    tagContext = tagContext,
+    remoteParamsUseCase = remoteParamsUseCase
+),
+    FiltrableProductListUseCase {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
@@ -77,7 +83,6 @@ open class BaseViewModelProductList<T>(
 
     companion object {
         const val PROMOTIONS_ID = "1332"
-
     }
 
     override val isSortable: Boolean = true
@@ -86,10 +91,10 @@ open class BaseViewModelProductList<T>(
     override val filtersState = productListSubject.map {
         when (it) {
             is State.Success -> RequestState.Success(
-                    ProductsFilters(
-                            filters = it.data.filters,
-                            totalProductCount = it.data.totalProductCount
-                    )
+                ProductsFilters(
+                    filters = it.data.filters,
+                    totalProductCount = it.data.totalProductCount
+                )
             )
             is State.Loading -> RequestState.Loading()
             is State.Error -> RequestState.Error(it.throwable)
@@ -103,69 +108,78 @@ open class BaseViewModelProductList<T>(
         return lastProductList.addPage(productList, exceptionReporter)
     }
 
-
-    protected val queryParams: BehaviorRelay<QueryParams> = BehaviorRelay.createDefault<QueryParams>(InValidQueryParams()).also { queryRelay ->
-       compositeDisposable += queryRelay.filter { it.isValid }
+    protected val queryParams: BehaviorRelay<QueryParams> =
+        BehaviorRelay.createDefault<QueryParams>(InValidQueryParams()).also { queryRelay ->
+            compositeDisposable += queryRelay.filter { it.isValid }
                 .map { it.toQuery() }
                 .switchMap { query ->
                     storesManager.getStoreOrError().flatMap {
-                        productListRepository.getProductByQuery(it.id, query, withCache = withSearchCache.get())
+                        productListRepository.getProductByQuery(
+                            it.id,
+                            query,
+                            withCache = withSearchCache.get()
+                        )
                     }
-                            .toObservable()
-                            .subscribeOn(ItmSchedulers.io())
-                            .map {
-                                onProductListUpdated(it)
-                            }
-                            .doOnNext { productList -> lastProductList = productList }
-                            .switchMap { productList ->
-                                productList.products
-                                        .combineWithShoppingCart(shoppingCart, locale, resources)
-                                        .map { products ->
-                                            filters = if (filters.isEmpty()) {
-                                                productList.filters.map {
-                                                    it.copy(state = Query.FilterState.ENABLED)
-                                                }
-                                            } else {
-                                                updateFiltersWithResponse(productList.filters)
-                                            }
-                                            // Clear selected filters which becomes unavailables with the current selection.
-                                            val selectedFiltersCount = filters.count { it.state == Query.FilterState.SELECTED }
-                                            val refineState = if (products.isEmpty()
-                                                    || productList.totalCount == 1 && selectedFiltersCount == 0)
-                                                RefineFABState.NoRefine
-                                            else
-                                                RefineFABState.RefineAvailable(
-                                                        selectedFiltersCount,
-                                                        (filtersFabState.value as?
-                                                                RefineFABState.RefineAvailable)?.expanded
-                                                                ?: true)
-
-                                            filtersFabState.postValue(refineState)
-
-                                            totalProductsCount.postValue(productList.totalCount)
-                                            ProductListResult(products = products,
-                                                              filters = filters,
-                                                              totalProductCount = productList.totalCount,
-                                                              lastPageIndex = productList.lastPageIndex,
-                                                              containsAlcohol = productList.containsAlcohol,
-                                                              totPageCount = productList.totalPageCount
-                                            )
+                        .toObservable()
+                        .subscribeOn(ItmSchedulers.io())
+                        .map {
+                            onProductListUpdated(it)
+                        }
+                        .doOnNext { productList -> lastProductList = productList }
+                        .switchMap { productList ->
+                            productList.products
+                                .combineWithShoppingCart(shoppingCart, locale, resources)
+                                .map { products ->
+                                    filters = if (filters.isEmpty()) {
+                                        productList.filters.map {
+                                            it.copy(state = Query.FilterState.ENABLED)
                                         }
-                            }
-                            .mapStateWithRetry(retry)
+                                    } else {
+                                        updateFiltersWithResponse(productList.filters)
+                                    }
+                                    // Clear selected filters which becomes unavailables with the current selection.
+                                    val selectedFiltersCount =
+                                        filters.count { it.state == Query.FilterState.SELECTED }
+                                    val refineState = if (products.isEmpty() ||
+                                        productList.totalCount == 1 && selectedFiltersCount == 0
+                                    )
+                                        RefineFABState.NoRefine
+                                    else
+                                        RefineFABState.RefineAvailable(
+                                            selectedFiltersCount,
+                                            (
+                                                filtersFabState.value as?
+                                                    RefineFABState.RefineAvailable
+                                                )?.expanded
+                                                ?: true
+                                        )
+
+                                    filtersFabState.postValue(refineState)
+
+                                    totalProductsCount.postValue(productList.totalCount)
+                                    ProductListResult(
+                                        products = products,
+                                        filters = filters,
+                                        totalProductCount = productList.totalCount,
+                                        lastPageIndex = productList.lastPageIndex,
+                                        containsAlcohol = productList.containsAlcohol,
+                                        totPageCount = productList.totalPageCount
+                                    )
+                                }
+                        }
+                        .mapStateWithRetry(retry)
                 }
                 .doOnError { Timber.e(it) }
-                .subscribeBy (
+                .subscribeBy(
                     onError = productListSubject::onError,
                     onNext = productListSubject::onNext,
                     onComplete = productListSubject::onComplete
                 )
-    }
-
+        }
 
     fun setCategory(
-            shopId: String,
-            categoryId: String,
+        shopId: String,
+        categoryId: String,
     ) {
         isShop = true
         var currentQueryParams = queryParams.value
@@ -195,7 +209,6 @@ open class BaseViewModelProductList<T>(
                 return
             }
         }
-
     }
 
     fun setSearchQuery(query: String) {
@@ -273,10 +286,12 @@ open class BaseViewModelProductList<T>(
         }
     }
 
-
     open fun loadLuckyCartBanner(categoryId: String): Single<LuckyCartAd> {
         val pair = if (isShop) {
-            if (categoryId == PROMOTIONS_ID) Pair(LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT, null) else Pair(PAGE_SHOP, categoryId)
+            if (categoryId == PROMOTIONS_ID) Pair(
+                LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT,
+                null
+            ) else Pair(PAGE_SHOP, categoryId)
         } else Pair(PAGE_CATEGORIES, categoryId)
         return luckyCartUseCase.getLuckyCartAd(pair.first, pair.second)
     }
@@ -285,6 +300,6 @@ open class BaseViewModelProductList<T>(
 
     override fun onCleared() {
         super.onCleared()
-       compositeDisposable.clear()
+        compositeDisposable.clear()
     }
 }

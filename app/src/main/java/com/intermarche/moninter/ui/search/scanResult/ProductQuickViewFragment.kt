@@ -51,8 +51,10 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     @Inject
     lateinit var tagManager: TagManager
+
     @Inject
     lateinit var tagContext: TagContext
+
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
     var toolbarExpanded = false
@@ -79,27 +81,39 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             viewModel = getViewModel {
                 productQuickViewViewModelFactory.supply(productDetails)
             }
-            shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
-            shoppingCartToolbarViewModel.searchClicked.observe(this, Observer { searchType ->
-                // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
-                dismiss()
-            })
+            shoppingCartToolbarViewModel =
+                shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
+            shoppingCartToolbarViewModel.searchClicked.observe(
+                this,
+                Observer { searchType ->
+                    // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
+                    dismiss()
+                }
+            )
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
             context?.let {
                 tagManager.tagScreenView(it, this.javaClass.simpleName)
-                tagManager.sendProductScanECom(it, productDetails.product, productNutrition = productDetails.nutrition)
+                tagManager.sendProductScanECom(
+                    it,
+                    productDetails.product,
+                    productNutrition = productDetails.nutrition
+                )
             }
         } ?: kotlin.run {
             dismiss()
         }
         setHasOptionsMenu(true)
-
     }
 
     var initialProductCellHeight: Int? = null
     var behavior: BottomSheetBehavior<FrameLayout>? = null
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding =
+            DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
         binding.model = viewModel
         binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
         dialog?.setOnShowListener {
@@ -111,75 +125,91 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 binding.scanResultRoot.viewTreeObserver.addOnGlobalLayoutListener {
                     val heightQuickView = binding.scanResultRoot[0].bottom
                     bottomSheetBehavior.peekHeight = heightQuickView
-                    if (heightQuickView > 0 && childFragmentManager.findFragmentByTag(ScanProductDetailsFragment.TAG) == null) {
+                    if (heightQuickView > 0 && childFragmentManager.findFragmentByTag(
+                            ScanProductDetailsFragment.TAG
+                        ) == null
+                    ) {
                         // We add the product detail fragment to the BottomSheet only once the quickview finished settling
                         // This avoids the graphical glitch where the peek view is defined shortly after the fragment transaction,
                         // and where the whole screen blinks (Bottomsheet is first full screen because of the product details fragment,
                         // then on a second time the cell quickview is used to define the peek height, thus blinking)
-                        val productDetailsFragment = ScanProductDetailsFragment.newInstance(viewModel.productDetails)
+                        val productDetailsFragment =
+                            ScanProductDetailsFragment.newInstance(viewModel.productDetails)
                         childFragmentManager.beginTransaction()
-                                .replace(R.id.product_details_fragment, productDetailsFragment, ScanProductDetailsFragment.TAG)
-                                .commit()
+                            .replace(
+                                R.id.product_details_fragment,
+                                productDetailsFragment,
+                                ScanProductDetailsFragment.TAG
+                            )
+                            .commit()
                         binding.productDetailsFragment.show(false)
                     }
                 }
 
-                bottomSheetBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
-                    override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                        viewModel.alphaProductDetails.set(slideOffset)
-                        val quickView = bottomSheet.findViewById<View>(R.id.quick_view)
-                        val productDetails = bottomSheet.findViewById<View>(R.id.product_details)
-                        quickView?.let {
-                            if (initialProductCellHeight == null) {
-                                initialProductCellHeight = quickView.height
-                            }
-                            productDetails?.let {
-                                val layoutParamsProductDetails = productDetails.layoutParams as? MarginLayoutParams
-                                layoutParamsProductDetails?.setMargins(0, (-initialProductCellHeight!! * correctSlideOffset(slideOffset)).toInt(), 0, 0)
-                                it.layoutParams = layoutParamsProductDetails
-                            }
-
-                        }
-                    }
-
-                    private fun correctSlideOffset(slideOffset: Float): Float {
-                        return if (slideOffset > 1.0f)
-                            1.0f
-                        else {
-                            if (slideOffset < 0.0) 0.0F else slideOffset
-                        }
-                    }
-
-                    override fun onStateChanged(bottomSheet: View, newState: Int) {
-                        //Here listen all of action bottomsheet
-                        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(newState)
-                        when (newState) {
-                            STATE_EXPANDED -> {
-                                bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
-                                    toolbarExpanded = true
+                bottomSheetBehavior.addBottomSheetCallback(object :
+                        BottomSheetBehavior.BottomSheetCallback() {
+                        override fun onSlide(bottomSheet: View, slideOffset: Float) {
+                            viewModel.alphaProductDetails.set(slideOffset)
+                            val quickView = bottomSheet.findViewById<View>(R.id.quick_view)
+                            val productDetails = bottomSheet.findViewById<View>(R.id.product_details)
+                            quickView?.let {
+                                if (initialProductCellHeight == null) {
+                                    initialProductCellHeight = quickView.height
                                 }
-                                previousState = newState
-                                (activity as? BaseActivity)?.let { baseActivity ->
-                                    baseActivity.setSupportActionBar(bottomSheet.findViewById(R.id.toolbar_scan))
-                                    baseActivity.displayUpAsBack(true)
+                                productDetails?.let {
+                                    val layoutParamsProductDetails =
+                                        productDetails.layoutParams as? MarginLayoutParams
+                                    layoutParamsProductDetails?.setMargins(
+                                        0,
+                                        (-initialProductCellHeight!! * correctSlideOffset(slideOffset)).toInt(),
+                                        0,
+                                        0
+                                    )
+                                    it.layoutParams = layoutParamsProductDetails
                                 }
-                            }
-                            STATE_DRAGGING -> {
-                                (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(newState)
-                                if (previousState == STATE_EXPANDED) {
-                                    bottomSheet.findViewById<View>(R.id.app_bar_layout).collapse()
-                                }
-                                previousState = newState
-                            }
-
-                            STATE_COLLAPSED -> {
-                                previousState = newState
                             }
                         }
 
+                        private fun correctSlideOffset(slideOffset: Float): Float {
+                            return if (slideOffset > 1.0f)
+                                1.0f
+                            else {
+                                if (slideOffset < 0.0) 0.0F else slideOffset
+                            }
+                        }
 
-                    }
-                })
+                        override fun onStateChanged(bottomSheet: View, newState: Int) {
+                            // Here listen all of action bottomsheet
+                            (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
+                                newState
+                            )
+                            when (newState) {
+                                STATE_EXPANDED -> {
+                                    bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
+                                        toolbarExpanded = true
+                                    }
+                                    previousState = newState
+                                    (activity as? BaseActivity)?.let { baseActivity ->
+                                        baseActivity.setSupportActionBar(bottomSheet.findViewById(R.id.toolbar_scan))
+                                        baseActivity.displayUpAsBack(true)
+                                    }
+                                }
+                                STATE_DRAGGING -> {
+                                    (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
+                                        newState
+                                    )
+                                    if (previousState == STATE_EXPANDED) {
+                                        bottomSheet.findViewById<View>(R.id.app_bar_layout).collapse()
+                                    }
+                                    previousState = newState
+                                }
+
+                                STATE_COLLAPSED -> {
+                                    previousState = newState
+                                }
+                            }
+                        }
+                    })
             }
             viewModel.checkFeedbackAvailability()
         }
@@ -188,42 +218,92 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
-            addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
-                viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
-            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
-            tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
-        })
+        viewModel.onAddToCart.observe(
+            viewLifecycleOwner,
+            Observer { addToCartParams ->
+                addToShoppingCart(
+                    addToCartParams.product,
+                    tagManager = tagManager,
+                    isInDetails = true,
+                    productNutrition = addToCartParams.productNutrition,
+                    action = { quantity ->
+                        viewModel.updateItemQuantity(
+                            addToCartParams.product,
+                            quantity,
+                            offerId = addToCartParams.offerId
+                        )
+                    },
+                    isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                        listOf(addToCartParams.product)
+                    )
+                )
+                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
+            }
+        )
         viewModel.onTrackingProductReady.observe(viewLifecycleOwner, { value ->
             activity?.let { context ->
                 tagManager.tagScreenView(context, value)
             }
-
         })
-        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
-            activity?.let { context ->
-                productLocal?.let {
-                    goTo(ProductDetailsActivity.createIntent(context, productLocal, from = if (productLocal.addToCartRules != null) FROM_PROSPECTUS else null))
+        viewModel.onShowDetails.observe(
+            viewLifecycleOwner,
+            Observer { productLocal ->
+                activity?.let { context ->
+                    productLocal?.let {
+                        goTo(
+                            ProductDetailsActivity.createIntent(
+                                context,
+                                productLocal,
+                                from = if (productLocal.addToCartRules != null) FROM_PROSPECTUS else null
+                            )
+                        )
+                    }
                 }
             }
-        })
-        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer { quantityUpdateParams ->
-            activity?.let { context ->
-                quantityUpdateParams?.let { paramas ->
-                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = null)
+        )
+        viewModel.onOpenQuantityPicker.observe(
+            viewLifecycleOwner,
+            Observer { quantityUpdateParams ->
+                activity?.let { context ->
+                    quantityUpdateParams?.let { paramas ->
+                        QuantityPickerDialog.show(
+                            context,
+                            paramas.product,
+                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
+                                ?: paramas.quantityIncrementCount,
+                            offerId = paramas.offerId,
+                            stoFormat = null
+                        )
+                    }
                 }
             }
-        })
-        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer { params ->
-            activity?.let { context ->
-                params?.let {
-                    tagManager.sendAddToCartECom(it.product, context, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = it.productNutrition)
-                    tagManager.sendAddToSHoppingListInteractionEvent(context, it.product.idProduit)
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(product = it.product, fragmentManager = context.supportFragmentManager)
+        )
+        viewModel.onAddToShoppingListClick.observe(
+            viewLifecycleOwner,
+            Observer { params ->
+                activity?.let { context ->
+                    params?.let {
+                        tagManager.sendAddToCartECom(
+                            it.product,
+                            context,
+                            1,
+                            0,
+                            form = SHOPPING_LIST,
+                            isInDetails = true,
+                            productNutrition = it.productNutrition
+                        )
+                        tagManager.sendAddToSHoppingListInteractionEvent(
+                            context,
+                            it.product.idProduit
+                        )
+                        ChooseBetweenShoppingListsDialogFragment.newInstance(
+                            product = it.product,
+                            fragmentManager = context.supportFragmentManager
+                        )
+                    }
                 }
             }
-        })
+        )
         viewModel.shouldAskFeedbackLiveData.observe(viewLifecycleOwner, {
             if (it) showFeedbackDialog()
         })
@@ -236,7 +316,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
         binding.quickView.productCell.background = null
     }
-
 
     private fun showFeedbackDialog() {
         tagManager.logScanSmartConso()
@@ -277,8 +356,4 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         }
         super.onDestroyView()
     }
-
-
 }
-
-

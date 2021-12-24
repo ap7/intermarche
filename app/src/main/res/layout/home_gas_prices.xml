@@ -2,32 +2,36 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
-<data>
-    <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel" />
-</data>
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel" />
+    </data>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         visibleRecyclerView="@{model.isShown()}"
         android:paddingTop="@dimen/value_16dp"
-        android:paddingBottom="@dimen/value_16dp"
-        >
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="@style/AppTheme.TextAppearance.Title.H3"
-        android:paddingEnd="@dimen/value_8dp"
-        android:paddingStart="@dimen/value_8dp"
-        android:paddingBottom="@dimen/value_8dp"
-        android:text="@string/home_gas_prices_title"
-        />
+        android:paddingBottom="@dimen/value_16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:paddingEnd="@dimen/value_8dp"
+            android:paddingStart="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_8dp"
+            android:text="@string/home_gas_prices_title" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/gas_prices_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            >
+            android:layout_height="wrap_content">
+
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -38,8 +42,7 @@
                 drawableRes="@{model.defaultImageRes}"
                 onErrorRes="@{model.defaultImageRes}"
                 placeholderRes="@{model.defaultImageRes}"
-                tools:src="@drawable/bg_gas_price"
-                />
+                tools:src="@drawable/bg_gas_price" />
 
             <TextView
                 android:id="@+id/open_247"
@@ -55,10 +58,10 @@
                 android:paddingStart="@dimen/value_16dp"
                 android:paddingEnd="@dimen/value_16dp"
                 visible="@{model.isOpen247}"
-                whenNotVisible='@{"invisible"}'
-                />
+                whenNotVisible='@{"invisible"}' />
 
-            <ImageView android:id="@+id/edit_order"
+            <ImageView
+                android:id="@+id/edit_order"
                 android:layout_width="@dimen/value_32dp"
                 android:layout_height="@dimen/value_32dp"
                 drawableRes="@{model.editOrderRes}"
@@ -69,8 +72,7 @@
                 app:layout_constraintTop_toTopOf="@+id/open_247"
                 app:layout_constraintBottom_toBottomOf="@+id/open_247"
 
-                android:onClick="@{model::onClickEditOrder}"
-                />
+                android:onClick="@{model::onClickEditOrder}" />
 
             <TextView
                 android:id="@+id/home_gas_prices_update"
@@ -84,8 +86,8 @@
                 android:layout_marginBottom="@dimen/value_4dp"
                 app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_source"
                 android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp"
-                />
+                android:paddingEnd="@dimen/value_16dp" />
+
             <TextView
                 android:id="@+id/home_gas_prices_source"
                 android:layout_width="match_parent"
@@ -98,8 +100,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="@dimen/value_8dp"
                 android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp"
-                />
+                android:paddingEnd="@dimen/value_16dp" />
 
             <!-- AppBarLayout$ScrollingViewBehavior of parent needs nestedScrollingEnabled=false -->
             <androidx.recyclerview.widget.RecyclerView
@@ -118,8 +119,7 @@
                 android:layout_gravity="center_horizontal"
                 itemTouchHelper="@{model.dragNDropHelper}"
                 attachItemTouchHelper="@{model.isDragNDropActive}"
-                itemsAnimationRes="@{model.itemsAnimation}"
-                />
+                itemsAnimationRes="@{model.itemsAnimation}" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>

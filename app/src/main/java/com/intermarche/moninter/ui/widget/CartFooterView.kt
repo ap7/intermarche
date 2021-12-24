@@ -14,7 +14,11 @@ class CartFooterView : FrameLayout {
 
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
 
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    )
 
     private val price: MutableLiveData<Double> = MutableLiveData(0.0)
     private val count: MutableLiveData<Int> = MutableLiveData(0)
@@ -23,21 +27,21 @@ class CartFooterView : FrameLayout {
     private val isLoading: MutableLiveData<Boolean> = MutableLiveData(false)
 
     private val viewModel = CartFooterViewModel(
-            price,
-            count,
-            savings,
-            MutableLiveData(R.string.next),
-            isValid,
-            isLoading,
-            null
+        price,
+        count,
+        savings,
+        MutableLiveData(R.string.next),
+        isValid,
+        isLoading,
+        null
     )
-    private val binding: CartFooterViewBinding = CartFooterViewBinding.inflate(LayoutInflater.from(context), this, true)
+    private val binding: CartFooterViewBinding =
+        CartFooterViewBinding.inflate(LayoutInflater.from(context), this, true)
 
     init {
         binding.viewModel = viewModel
         binding.executePendingBindings()
     }
-
 
     fun setLifecycleOwner(lifecycleOwner: LifecycleOwner) {
         binding.lifecycleOwner = lifecycleOwner
@@ -73,7 +77,6 @@ class CartFooterView : FrameLayout {
     fun setNextAction(clickAction: (() -> Unit)?) {
         viewModel.clickAction = clickAction
     }
-
 
     fun setLoading(isLoading: Boolean) {
         this.isLoading.value = isLoading

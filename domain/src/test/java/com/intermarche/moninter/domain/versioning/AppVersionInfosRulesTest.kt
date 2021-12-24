@@ -28,5 +28,4 @@ class AppVersionInfosRulesTest {
         val infos = AppVersionInfos(AppVersionInfos.Status.UP_TO_DATE, "version", "url", null)
         Truth.assertThat(infos.isUpdateAvailable).isFalse()
     }
-
 }

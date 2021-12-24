@@ -5,7 +5,12 @@ import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
-import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.InvalidEmailException
+import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
@@ -14,7 +19,8 @@ import io.reactivex.rxkotlin.plusAssign
 
 abstract class FullFormViewModel(
     protected val accountService: AccountService,
-    val form: FullFormModel) {
+    val form: FullFormModel
+) {
 
     abstract val isCreation: Boolean
 
@@ -102,7 +108,7 @@ abstract class FullFormViewModel(
                 smsItm = form.optinSmsItm
             }
             optouts {
-                //If checked then optout -> false otherwise it's true (in reverse)
+                // If checked then optout -> false otherwise it's true (in reverse)
                 communication = form.optoutCommunications?.not() ?: true
             }
         }

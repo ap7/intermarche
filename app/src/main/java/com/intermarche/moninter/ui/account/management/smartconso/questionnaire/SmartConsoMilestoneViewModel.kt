@@ -8,26 +8,32 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIR
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_50
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlin.math.roundToInt
 
-
 class SmartConsoMilestoneDialogViewModelFactory {
-    fun supply(type: SmartConsoQuestionnaireMilestone, questionnaire: SmartConsoPreferencesQuestionnaire) = SmartConsoMilestoneDialogViewModel(type, questionnaire)
+    fun supply(
+        type: SmartConsoQuestionnaireMilestone,
+        questionnaire: SmartConsoPreferencesQuestionnaire
+    ) = SmartConsoMilestoneDialogViewModel(type, questionnaire)
 }
 
-class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilestone, val questionnaire: SmartConsoPreferencesQuestionnaire) : ViewModel(), LifecycleObserver {
+class SmartConsoMilestoneDialogViewModel(
+    val type: SmartConsoQuestionnaireMilestone,
+    val questionnaire: SmartConsoPreferencesQuestionnaire
+) : ViewModel(), LifecycleObserver {
 
     val buttonGoShoppingClick = MutableLiveData<Boolean>()
     val buttonContinueClick = MutableLiveData<Boolean>()
     val buttonBackClick = MutableLiveData<Boolean>()
 
     private val nbQuestions = questionnaire.smartConsoPreferencesQuestions.count()
-    private val questionsAnswered = questionnaire.smartConsoPreferencesQuestions.count { it.isAnswered() }
+    private val questionsAnswered =
+        questionnaire.smartConsoPreferencesQuestions.count { it.isAnswered() }
 
     val isFinished = type == SmartConsoQuestionnaireMilestone.FINISHED
-    val nbQuestionsText = "${questionsAnswered}/$nbQuestions questions"
-    val textCta = if (isFinished) R.string.milestone_finished_title_cta else R.string.milestone_continue
+    val nbQuestionsText = "$questionsAnswered/$nbQuestions questions"
+    val textCta =
+        if (isFinished) R.string.milestone_finished_title_cta else R.string.milestone_continue
     val getHorizontalBiasThumb = (questionsAnswered.toFloat() / nbQuestions.toFloat())
 
     fun percentQuestionsText(): String {
@@ -51,4 +57,3 @@ class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilest
         return if (type == SmartConsoQuestionnaireMilestone.FINISHED) SCREEN_QUESTIONNAIRE_100 else SCREEN_QUESTIONNAIRE_50
     }
 }
-

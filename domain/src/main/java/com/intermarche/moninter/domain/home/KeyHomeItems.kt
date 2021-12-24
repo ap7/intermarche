@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.subjects.BehaviorSubject
 
-
 object HomeCustomisation {
     val items: MutableList<KeyHomeItems> = mutableListOf()
 
@@ -32,7 +31,6 @@ object HomeCustomisation {
         items.add(SHOPANIMATION)
     }
 }
-
 
 enum class KeyHomeItems {
     RAYONS, PROSPECTUS, GALLERIES, SHOPANIMATION, LOYALTY, GAS_PRICES

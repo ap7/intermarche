@@ -6,10 +6,11 @@
         android:icon="@null"
         android:title="@string/faq"
         app:showAsAction="never" />
-    <item android:id="@+id/cgu"
+    <item
+        android:id="@+id/cgu"
         android:icon="@null"
         android:title="@string/smart_conso_cgu_more_menu"
-        app:showAsAction="never"/>
+        app:showAsAction="never" />
 
     <item
         android:id="@+id/cookies"

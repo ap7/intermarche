@@ -6,11 +6,12 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepos
 import io.reactivex.Single
 
 class OrderValidationRepositoryImpl(
-        private val checkoutTunnelApi: CheckoutTunnelApi,
-        private val countries: List<Account.Country>) : OrderValidationRepository {
+    private val checkoutTunnelApi: CheckoutTunnelApi,
+    private val countries: List<Account.Country>
+) : OrderValidationRepository {
 
     override fun validateOrder(token: String, rcId: String): Single<OrderData> {
         return checkoutTunnelApi.validateOrder(rcId, OrderValidationRequestBody(token))
-                .map { it.toOrderRecap(countries) }
+            .map { it.toOrderRecap(countries) }
     }
 }

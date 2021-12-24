@@ -12,10 +12,10 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
 
     fun appComponent(): AppComponent = application.component
 
-        fun signUpComponent(): SignUpComponent {
+    fun signUpComponent(): SignUpComponent {
         return signUpComponent ?: application.component.signUpComponentBuilder()
-                .signUpModule(SignUpModule())
-                .build().apply { signUpComponent = this }
+            .signUpModule(SignUpModule())
+            .build().apply { signUpComponent = this }
     }
 
     fun releaseSignUpComponent() {
@@ -24,22 +24,24 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
 
     fun signInComponent(): SignInComponent {
         return signInComponent ?: application.component.signInComponentBuilder()
-                .signInModule(SignInModule())
-                .build()
+            .signInModule(SignInModule())
+            .build()
     }
 
     fun checkoutComponent(): CheckoutComponent {
         return checkoutComponent?.let { it }
-                ?: throw UninitializedComponent("Checkout component need to be initialized, use initializeCheckoutComponent()")
+            ?: throw UninitializedComponent("Checkout component need to be initialized, use initializeCheckoutComponent()")
     }
 
-    fun initializeCheckoutComponent(deliveries: GetDeliveriesUseCase.Deliveries,
-                                    cartSummary: ShoppingCartSummary): CheckoutComponent {
+    fun initializeCheckoutComponent(
+        deliveries: GetDeliveriesUseCase.Deliveries,
+        cartSummary: ShoppingCartSummary
+    ): CheckoutComponent {
         return application.component.checkoutComponentBuilder()
-                .checkoutModule(CheckoutModule())
-                .setDeliveries(deliveries)
-                .setCartSummary(cartSummary)
-                .build().apply { checkoutComponent = this }
+            .checkoutModule(CheckoutModule())
+            .setDeliveries(deliveries)
+            .setCartSummary(cartSummary)
+            .build().apply { checkoutComponent = this }
     }
 
     fun releaseCheckoutComponent() {
@@ -47,5 +49,4 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
     }
 
     data class UninitializedComponent(val msg: String) : Exception(msg)
-
 }

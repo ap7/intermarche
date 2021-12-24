@@ -6,16 +6,18 @@ import org.junit.Test
 
 class LoyaltyStateRulesTest {
 
-    val commonInfo = LoyaltyState.Infos(loyaltyNumber = "number",
-                                        bonusSentence = null,
-                                        balance = 10,
-                                        dateTime = now(),
-                                        storeId = "storeId",
-                                        balanceReset = null,
-                                        minVisitsForBonus = 4,
-                                        visitsInProgress = 0,
-                                        operational = true,
-                                        stickersBalances = emptyList())
+    val commonInfo = LoyaltyState.Infos(
+        loyaltyNumber = "number",
+        bonusSentence = null,
+        balance = 10,
+        dateTime = now(),
+        storeId = "storeId",
+        balanceReset = null,
+        minVisitsForBonus = 4,
+        visitsInProgress = 0,
+        operational = true,
+        stickersBalances = emptyList()
+    )
 
     @Test
     fun should_get_5percent_bonus_when_loyalty_info_has_0_visits_in_progress() {

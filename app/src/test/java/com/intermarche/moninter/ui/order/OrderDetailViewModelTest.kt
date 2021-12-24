@@ -29,113 +29,120 @@ class OrderDetailViewModelTest {
         ordersPlacedRepository = mock()
         userStoresManager = mock()
         shoppingCart = mock()
-        viewModel = OrderDetailViewModel(userProfile, ordersPlacedRepository, userStoresManager, shoppingCart, mock(),tagContext = mock())
+        viewModel = OrderDetailViewModel(
+            userProfile,
+            ordersPlacedRepository,
+            userStoresManager,
+            shoppingCart,
+            mock(),
+            tagContext = mock()
+        )
     }
-
 
     @Test
     fun should_succeed_to_cancel_order() {
-        //given
+        // given
         given(ordersPlacedRepository.cancelOrder(any(), any())).willReturn(Completable.complete())
         given(userProfile.getAuthProfile()!!.accountId).willReturn("accountId")
-        //when
+        // when
         viewModel.cancelOrder("orderNumber")
-                .test()
-                //then
-                .assertNoErrors()
-                .assertComplete()
+            .test()
+            // then
+            .assertNoErrors()
+            .assertComplete()
     }
 
     @Test
     fun should_fail_to_cancel_order() {
-        //given
-        given(ordersPlacedRepository.cancelOrder(any(), any())).willReturn(Completable.error(Throwable()))
+        // given
+        given(ordersPlacedRepository.cancelOrder(any(), any())).willReturn(
+            Completable.error(
+                Throwable()
+            )
+        )
         given(userProfile.getAuthProfile()!!.accountId).willReturn("accountId")
-        //when
+        // when
         viewModel.cancelOrder("orderNumber")
-                .test()
-                //then
-                .assertError(Throwable::class.java)
-                .assertNotComplete()
+            .test()
+            // then
+            .assertError(Throwable::class.java)
+            .assertNotComplete()
     }
 
     @Test
     fun should_show_fullscreen_barcode_when_in_landscape() {
-        //given
+        // given
         val isLandscape = true
-        //then
+        // then
         Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isTrue()
     }
 
-
     @Test
     fun should_not_show_fullscreen_barcode_when_in_portrait() {
-        //given
+        // given
         val isLandscape = false
-        //then
+        // then
         Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isFalse()
     }
 
     @Test
     fun should_not_try_to_show_fullscreen_barcode_when_already_in_landscape() {
-        //given
+        // given
         val isLandscape = true
         viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)
-        //then
+        // then
         Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isFalse()
     }
 
     @Test
     fun should_return_no_available_products() {
-        //When
+        // When
         viewModel.getAvailableProductsNumber(orderWithNoAvailableProducts)
-                //Then
-                .test()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValueAt(0) {
-                    it == 0
-                }
+            // Then
+            .test()
+            .assertNotComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it == 0
+            }
     }
 
     @Test
     fun should_return_one_available_product() {
-        //When
+        // When
         viewModel.getAvailableProductsNumber(orderWithAvailableProducts)
-                //Then
-                .test()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValueAt(0) {
-                    it == 1
-                }
+            // Then
+            .test()
+            .assertNotComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it == 1
+            }
     }
 
     @Test
     fun should_return_total_price() {
-        //When
+        // When
         viewModel.getAvailableProductsTotalPrice(orderWithAvailableProducts)
-                //Then
-                .test()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValueAt(0) {
-                    it == 37.15
-                }
+            // Then
+            .test()
+            .assertNotComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it == 37.15
+            }
     }
 
     @Test
     fun should_return_zero_for_total_price() {
-        //When
+        // When
         viewModel.getAvailableProductsTotalPrice(orderWithNoAvailableProducts)
-                //Then
-                .test()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValueAt(0) {
-                    it == 0.0
-                }
+            // Then
+            .test()
+            .assertNotComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it == 0.0
+            }
     }
-
-
 }

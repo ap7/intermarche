@@ -4,10 +4,8 @@ import android.content.res.Resources
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.wording.WordingRepository
-import com.intermarche.moninter.utils.getResourceIdName
 import com.jcminarro.philology.PhilologyRepository
 import javax.inject.Inject
 
@@ -16,7 +14,7 @@ object WordingServiceImp : WordingService() {
         return wordingRepository.getStringByName(name)
     }
 
-    fun getPlurals(key: String, quantityString: String): String?  {
+    fun getPlurals(key: String, quantityString: String): String? {
         try {
             val idField = R.plurals::class.java.getDeclaredField(key)
             idField.getInt(idField)
@@ -32,36 +30,48 @@ object WordingServiceImp : WordingService() {
     }
 
     fun getStringI18N(resources: Resources, @StringRes stringRes: Int): String {
-        return getStringByName(resources.getResourceEntryName(stringRes)) ?:
-            resources.getString(stringRes)
+        return getStringByName(resources.getResourceEntryName(stringRes))
+            ?: resources.getString(stringRes)
     }
 
-    fun getStringI18N(resources: Resources, @StringRes stringRes: Int, vararg formatArgs: Any): String {
-        return (getStringByName(resources.getResourceEntryName(stringRes))
-            ?: resources.getString(stringRes))
+    fun getStringI18N(
+        resources: Resources,
+        @StringRes stringRes: Int,
+        vararg formatArgs: Any
+    ): String {
+        return (
+            getStringByName(resources.getResourceEntryName(stringRes))
+                ?: resources.getString(stringRes)
+            )
             .format(*formatArgs)
     }
 
-
-
-    private fun Int.getQuantityString():String{
+    private fun Int.getQuantityString(): String {
         return when (this) {
             0 -> "zero"
             1 -> "one"
             else -> "other"
         }
     }
-    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int): String {
+
+    fun getQuantityStringI18N(
+        resources: Resources,
+        @PluralsRes pluralsRes: Int,
+        quantity: Int
+    ): String {
         val quantityString = quantity.getQuantityString()
         return getPlurals(resources.getResourceEntryName(pluralsRes), quantityString)
-                ?: resources.getQuantityString(pluralsRes, quantity)
-
+            ?: resources.getQuantityString(pluralsRes, quantity)
     }
 
-    fun getQuantityStringI18N(resources: Resources, @PluralsRes pluralsRes: Int, quantity: Int, vararg formatArgs: Any): String {
-      return  getQuantityStringI18N(resources,pluralsRes,quantity).format(*formatArgs)
+    fun getQuantityStringI18N(
+        resources: Resources,
+        @PluralsRes pluralsRes: Int,
+        quantity: Int,
+        vararg formatArgs: Any
+    ): String {
+        return getQuantityStringI18N(resources, pluralsRes, quantity).format(*formatArgs)
     }
-
 }
 
 object PhilologyRepositoryImp : PhilologyRepository {
@@ -102,4 +112,3 @@ abstract class WordingService {
         wordingRepository.syncWording()
     }
 }
-

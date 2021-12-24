@@ -17,37 +17,45 @@ class ShoppingCartBenefitViewModelTest {
 
     @Test
     fun should_displayImageViewForCollector_when_showingCollectorWithUrl() {
-        //Given
-        val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
+        // Given
+        val benefitItemView =
+            BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = "url")
 
-        //When
+        // When
         val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3, {})
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.collectorImageVisibility).isTrue()
     }
 
     @Test
     fun should_hideImageViewForCollector_when_showingCollectorUrlIsNull() {
-        //Given
-        val benefitItemView = BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = null)
+        // Given
+        val benefitItemView =
+            BenefitItemView(COLLECTOR, "5", "Masterchef", collectorPictoUrl = null)
 
-        //When
+        // When
         val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 3, {})
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.collectorImageVisibility).isFalse()
     }
 
     @Test
     fun should_shouldDisableItem_when_noFidelityCard() {
-        //Given
-        val benefitItemView = BenefitItemView(CARD_BENEFIT, "0.12", "en avantages carte", R.drawable.ic_cart_loyalty, isCardEnabled = false)
+        // Given
+        val benefitItemView = BenefitItemView(
+            CARD_BENEFIT,
+            "0.12",
+            "en avantages carte",
+            R.drawable.ic_cart_loyalty,
+            isCardEnabled = false
+        )
 
-        //When
+        // When
         val viewModel = ShoppingCartBenefitViewModel(benefitItemView, 2, {})
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.isEnabled).isTrue()
         Truth.assertThat(viewModel.collectorImageVisibility).isFalse()
     }

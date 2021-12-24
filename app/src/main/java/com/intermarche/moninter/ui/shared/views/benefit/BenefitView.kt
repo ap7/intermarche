@@ -2,16 +2,10 @@ package com.intermarche.moninter.ui.shared.views.benefit
 
 import android.content.Context
 import android.os.Build
-import android.os.Build.VERSION
-import android.os.Build.VERSION_CODES
 import android.util.AttributeSet
-import android.util.TypedValue
-import android.view.ViewGroup.LayoutParams
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import com.apptentive.android.sdk.view.AutoResizeTextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.Benefit
@@ -29,7 +23,11 @@ open class BenefitView : LinearLayout {
 
     constructor(context: Context) : super(context)
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    )
 
     private val leftView by bindView<TextView>(R.id.benefit_left)
     private val rightView by bindView<TextView>(R.id.benefit_right)
@@ -50,7 +48,7 @@ open class BenefitView : LinearLayout {
             oneTextView.show()
             oneTextView.wording = benefit.rightText
             updateWidth(true)
-         } else {
+        } else {
             leftView.show()
             rightView.show()
             oneTextView.go()
@@ -61,22 +59,25 @@ open class BenefitView : LinearLayout {
             rightView.wording = benefit.rightText
             updateWidth(false)
         }
-
     }
 
     private fun updateWidth(oneText: Boolean) {
         val updateLayoutParams = this.layoutParams
         if (oneText) {
             updateLayoutParams.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-        }else{
-            updateLayoutParams.width=this.context.convertDpToPixel(96)
+        } else {
+            updateLayoutParams.width = this.context.convertDpToPixel(96)
         }
         this.layoutParams = updateLayoutParams
         requestLayout()
     }
 }
 
-class BindableBenefitView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : BenefitView(context, attrs, defStyleAttr) {
+class BindableBenefitView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : BenefitView(context, attrs, defStyleAttr) {
 
     init {
         orientation = HORIZONTAL
@@ -88,10 +89,14 @@ class BindableBenefitView @JvmOverloads constructor(context: Context, attrs: Att
     }
 
     private fun setDummyBenefitForDebug() {
-        val discountBenefit = UiBenefit(backgroundTint = ContextCompat.getColor(context, R.color.benefit_immediate_reduction),
-                                        leftText = "10%".toSpannable(),
-                                        rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
-                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction).toInt())
+        val discountBenefit = UiBenefit(
+            backgroundTint = ContextCompat.getColor(context, R.color.benefit_immediate_reduction),
+            leftText = "10%".toSpannable(),
+            rightText = resources.getString(R.string.benefit_immediate_reduction_text)
+                .toSpannable(),
+            leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction)
+                .toInt()
+        )
         bindBenefit(discountBenefit)
     }
 

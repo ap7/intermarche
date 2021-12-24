@@ -1,14 +1,13 @@
 package com.intermarche.moninter.utils
 
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import org.threeten.bp.LocalDate
 import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.text.DateFormat
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 object DateFormatter {
 
@@ -31,8 +30,9 @@ object DateFormatter {
     fun format(date: LocalDate, showDayName: Boolean = false): String {
         return if (showDayName) date.format(formatterDayName) else date.format(formatter)
     }
-    fun format(calendar: Calendar,format:String): String? {
-        val dateFormatter = SimpleDateFormat(format,Locale.getDefault())
+
+    fun format(calendar: Calendar, format: String): String? {
+        val dateFormatter = SimpleDateFormat(format, Locale.getDefault())
         return dateFormatter.format(calendar.time)
     }
 
@@ -47,7 +47,6 @@ object DateFormatter {
     fun formatParcelTag(dateTime: ZonedDateTime): String {
         return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(dateParcel)
     }
-
 
     fun formatItemPatternFrTag(dateTime: ZonedDateTime): String {
         return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(dateItemPatternFr)

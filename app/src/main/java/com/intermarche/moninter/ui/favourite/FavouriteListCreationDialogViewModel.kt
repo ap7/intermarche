@@ -4,18 +4,20 @@ import android.content.Context
 import android.text.Editable
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.ConflictNameSoppingListException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 
-class FavouriteListCreationDialogViewModelFactory(val favouriteListsRepository: FavouriteListsRepository) {
-    fun supply() = FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)
+class FavouriteListCreationDialogViewModelFactory(
+    val favouriteListsRepository: FavouriteListsRepository
+) {
+    fun supply() =
+        FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)
 }
 
-class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : ShoppingListEditTextDialogViewModel() {
+class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) :
+    ShoppingListEditTextDialogViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -37,7 +39,6 @@ class FavouriteListCreationDialogViewModel(val favouriteListsRepository: Favouri
     override var isButtonLoading = ObservableBoolean(false)
     override var isSubmitButtonEnabled = ObservableBoolean(false)
 
-
     override fun afterTextChanged(text: Editable?) {
         text?.toString()?.let {
             if (it.isEmpty()) {
@@ -51,22 +52,22 @@ class FavouriteListCreationDialogViewModel(val favouriteListsRepository: Favouri
 
     override fun onSubmitButtonClick() {
         compositeDisposable += favouriteListsRepository.createNewFavouriteShoppingList(newListName)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    isButtonLoading.set(true)
-                }
-                .doFinally {
-                    isButtonLoading.set(false)
-                }
-                .subscribe({
-                               showError.set(false)
-                               callback?.closePopup()
-                               callback?.launchChooseBetweenShoppingListsDialog()
-                           }, { throwable ->
-                               showError.set(true)
-                               handelError(throwable = throwable, editTextValue = newListName)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                isButtonLoading.set(true)
+            }
+            .doFinally {
+                isButtonLoading.set(false)
+            }
+            .subscribe({
+                showError.set(false)
+                callback?.closePopup()
+                callback?.launchChooseBetweenShoppingListsDialog()
+            }, { throwable ->
+                showError.set(true)
+                handelError(throwable = throwable, editTextValue = newListName)
+            })
     }
 
     override fun onCleared() {

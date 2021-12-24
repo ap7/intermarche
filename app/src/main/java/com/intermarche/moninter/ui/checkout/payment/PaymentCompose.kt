@@ -20,14 +20,19 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.composable.*
+import com.intermarche.moninter.ui.shared.composable.BodyText
+import com.intermarche.moninter.ui.shared.composable.DP_16
+import com.intermarche.moninter.ui.shared.composable.H4
+import com.intermarche.moninter.ui.shared.composable.PrimaryButton
+import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PaymentFallbackDialog(
     dialogState: MutableState<Boolean>,
     primaryAction: () -> Unit,
-    secondaryAction: () -> Unit) {
+    secondaryAction: () -> Unit
+) {
 
     val dismiss = { dialogState.value = false }
 

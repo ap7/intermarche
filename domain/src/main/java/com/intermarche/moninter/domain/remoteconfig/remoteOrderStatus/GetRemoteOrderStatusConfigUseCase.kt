@@ -4,18 +4,20 @@ import android.annotation.SuppressLint
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import timber.log.Timber
 
-class GetRemoteOrderStatusConfigUseCase(private val remoteOrderStatusRepository: RemoteOrderStatusRepository) {
+class GetRemoteOrderStatusConfigUseCase(
+    private val remoteOrderStatusRepository: RemoteOrderStatusRepository
+) {
 
     var remoteOrderStatusConfig: RemoteOrderStatusConfig? = null
 
     @SuppressLint("CheckResult")
     fun execute() {
         remoteOrderStatusRepository.fetchRemoteOrderStatusConfig()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({
-                               remoteOrderStatusConfig = it
-                           }, {
-                               Timber.e(it)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe({
+                remoteOrderStatusConfig = it
+            }, {
+                Timber.e(it)
+            })
     }
 }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.form
 
 import androidx.annotation.StringRes
-import android.util.Patterns
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.isMobilePhone
@@ -14,12 +13,17 @@ sealed class Field<T> {
 
     companion object {
         private const val allowedChars = "[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' \u00a0-]"
-        const val emailValidatorPattern = "(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])"
+        const val emailValidatorPattern =
+            "(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])"
     }
 
     abstract fun validate(value: T?, required: Boolean): Either<Boolean, Int>
 
-    protected inline fun validateRequired(value: T?, required: Boolean, f: (T) -> Either<Boolean, Int>): Either<Boolean, Int> {
+    protected inline fun validateRequired(
+        value: T?,
+        required: Boolean,
+        f: (T) -> Either<Boolean, Int>
+    ): Either<Boolean, Int> {
         return when (value) {
             is String? -> {
                 val isEmpty = value?.isBlank() ?: true
@@ -33,14 +37,19 @@ sealed class Field<T> {
             }
             else -> {
                 value?.let { f(it) }
-                        ?: if (required) Either(false, R.string.signup_error_field_required) else Either.OK
+                    ?: if (required) Either(
+                        false,
+                        R.string.signup_error_field_required
+                    ) else Either.OK
             }
         }
     }
 
-    class CompositeField<T>(private val field: Field<T>,
-                            private val validate: (T?) -> Boolean,
-                            private val errorMessage: Int) : Field<T>() {
+    class CompositeField<T>(
+        private val field: Field<T>,
+        private val validate: (T?) -> Boolean,
+        private val errorMessage: Int
+    ) : Field<T>() {
         override fun validate(value: T?, required: Boolean): Either<Boolean, Int> {
             field.validate(value, required).apply { if (!isOk) return this }
             return if (validate(value)) Either.OK
@@ -52,7 +61,6 @@ sealed class Field<T> {
         override fun validate(value: Any?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) { Either.OK }
         }
-
     }
 
     object EmailField : Field<String>() {
@@ -69,7 +77,10 @@ sealed class Field<T> {
                 when {
                     it.length < 8 -> Either(false, R.string.signup_error_password_too_short)
                     it.length > 64 -> Either(false, R.string.signup_error_password_too_long)
-                    !Pattern.matches("^[a-zA-Z0-9]*\$", it) -> Either(false, R.string.signup_error_invalid_password)
+                    !Pattern.matches("^[a-zA-Z0-9]*\$", it) -> Either(
+                        false,
+                        R.string.signup_error_invalid_password
+                    )
                     else -> Either.OK
                 }
             }
@@ -90,11 +101,26 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 when {
-                    !StrongPasswordConditions.LENGTH.isValid(it) -> Either(false, R.string.signup_error_password_too_short)
-                    !StrongPasswordConditions.UPPERCASE.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
-                    !StrongPasswordConditions.LOWERCASE.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
-                    !StrongPasswordConditions.NUMERIC.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
-                    !StrongPasswordConditions.SPECIALCHAR.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
+                    !StrongPasswordConditions.LENGTH.isValid(it) -> Either(
+                        false,
+                        R.string.signup_error_password_too_short
+                    )
+                    !StrongPasswordConditions.UPPERCASE.isValid(it) -> Either(
+                        false,
+                        R.string.signup_error_invalid_password
+                    )
+                    !StrongPasswordConditions.LOWERCASE.isValid(it) -> Either(
+                        false,
+                        R.string.signup_error_invalid_password
+                    )
+                    !StrongPasswordConditions.NUMERIC.isValid(it) -> Either(
+                        false,
+                        R.string.signup_error_invalid_password
+                    )
+                    !StrongPasswordConditions.SPECIALCHAR.isValid(it) -> Either(
+                        false,
+                        R.string.signup_error_invalid_password
+                    )
                     else -> Either.OK
                 }
             }
@@ -109,7 +135,8 @@ sealed class Field<T> {
         fun isValid(phoneNumber: String): Boolean = pattern.matcher(phoneNumber).matches()
     }
 
-    class PhoneField(private val phoneType: PhoneType, private val getCountry: (() -> Country?)) : Field<String>() {
+    class PhoneField(private val phoneType: PhoneType, private val getCountry: (() -> Country?)) :
+        Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 val formattedPhone = it.replace(" ", "")
@@ -128,7 +155,7 @@ sealed class Field<T> {
     object FirstNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,16}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,16}\$", it)) {
                     Either(false, R.string.signup_error_firstname)
                 } else {
                     Either.OK
@@ -140,7 +167,7 @@ sealed class Field<T> {
     object LastNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,32}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
                     Either(false, R.string.signup_error_lastname)
                 } else {
                     Either.OK
@@ -149,11 +176,10 @@ sealed class Field<T> {
         }
     }
 
-
     object CompanyNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,32}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
                     Either(false, R.string.signup_error_company_name)
                 } else {
                     Either.OK
@@ -177,7 +203,7 @@ sealed class Field<T> {
     object AddressField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
                     Either(false, R.string.signup_error_address)
                 } else {
                     Either.OK
@@ -189,7 +215,7 @@ sealed class Field<T> {
     object BuildingField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
                     Either(false, R.string.signup_error_building)
                 } else {
                     Either.OK
@@ -198,19 +224,20 @@ sealed class Field<T> {
         }
     }
 
-    class ControlledLengthField(private val minLength: Int = 0,
-                                @StringRes private val minLengthMessage: Int = R.string.signup_error_field_required,
-                                private val maxLength: Int = Int.MAX_VALUE,
-                                @StringRes private val maxLengthMessage: Int = R.string.validation_error_too_long)
-        : Field<String>() {
+    class ControlledLengthField(
+        private val minLength: Int = 0,
+        @StringRes private val minLengthMessage: Int = R.string.signup_error_field_required,
+        private val maxLength: Int = Int.MAX_VALUE,
+        @StringRes private val maxLengthMessage: Int = R.string.validation_error_too_long
+    ) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> =
-                validateRequired(value, required) {
-                    when {
-                        it.length < minLength -> Either(false, minLengthMessage)
-                        it.length > maxLength -> Either(false, maxLengthMessage)
-                        else -> Either.OK
-                    }
+            validateRequired(value, required) {
+                when {
+                    it.length < minLength -> Either(false, minLengthMessage)
+                    it.length > maxLength -> Either(false, maxLengthMessage)
+                    else -> Either.OK
                 }
+            }
     }
 
     class CountryField(private val countries: List<Country>) : Field<Country>() {
@@ -228,7 +255,7 @@ sealed class Field<T> {
     object SublocalityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
                     Either(false, R.string.signup_error_sublocality)
                 } else {
                     Either.OK
@@ -240,7 +267,7 @@ sealed class Field<T> {
     object CityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
+                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
                     Either(false, R.string.signup_error_locality)
                 } else {
                     Either.OK
@@ -275,7 +302,10 @@ sealed class Field<T> {
         }
     }
 
-    class SmsOptinField(private val getCountry: () -> Country?, private val getPhone: () -> String?) : Field<Boolean?>() {
+    class SmsOptinField(
+        private val getCountry: () -> Country?,
+        private val getPhone: () -> String?
+    ) : Field<Boolean?>() {
         override fun validate(value: Boolean?, required: Boolean): Either<Boolean, Int> {
             return when {
                 value == null -> Either(false, R.string.signup_error_field_required)
@@ -289,4 +319,3 @@ sealed class Field<T> {
         override fun validate(value: T?, required: Boolean): Either<Boolean, Int> = delegate(value)
     }
 }
-

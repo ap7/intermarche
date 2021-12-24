@@ -8,8 +8,8 @@ import com.queue_it.androidsdk.QueueITEngine
 import com.queue_it.androidsdk.QueueITException
 import com.queue_it.androidsdk.QueueListener
 import com.queue_it.androidsdk.QueuePassedInfo
-import timber.log.Timber
 import java.util.Locale
+import timber.log.Timber
 
 class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
 
@@ -35,13 +35,19 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
         lunchApp()
     }
 
-
     var queueDisplayed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val engine = QueueITEngine(this, BuildConfig.QUEUE_CUSTOMER_ID, BuildConfig.QUEUE_EVENT_ALIAS, "", Locale.FRANCE.language, this)
+        val engine = QueueITEngine(
+            this,
+            BuildConfig.QUEUE_CUSTOMER_ID,
+            BuildConfig.QUEUE_EVENT_ALIAS,
+            "",
+            Locale.FRANCE.language,
+            this
+        )
         try {
             engine.run(this)
         } catch (e: QueueITException) {
@@ -56,6 +62,4 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
             finish()
         }
     }
-
-
 }

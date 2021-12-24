@@ -9,8 +9,12 @@ import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-
-class OderRecapBenefitsInfoViewHolder(private val uiCartBenefits: UiCartBenefits?, val isGrayBackground: Boolean = false, override val layout: Int = R.layout.order_benefit_view_layout, override val variable: Int = BR.viewModel) : AutobindedViewModel {
+class OderRecapBenefitsInfoViewHolder(
+    private val uiCartBenefits: UiCartBenefits?,
+    val isGrayBackground: Boolean = false,
+    override val layout: Int = R.layout.order_benefit_view_layout,
+    override val variable: Int = BR.viewModel
+) : AutobindedViewModel {
 
     val uiVisibility = ObservableBoolean(false)
 
@@ -24,5 +28,4 @@ class OderRecapBenefitsInfoViewHolder(private val uiCartBenefits: UiCartBenefits
             return ShoppingCartBenefitsViewModel(emptyList())
         }
     }
-
 }

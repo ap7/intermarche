@@ -14,17 +14,17 @@ import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import java.util.Currency
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Currency
-import java.util.Locale
-import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -35,239 +35,282 @@ class UiOrderDetailsProductTest {
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val currency = Currency.getInstance("EUR")
 
-    private val orderProductItem = data.domain.orderProductItem.copy(product = productData.domain.product)
+    private val orderProductItem =
+        data.domain.orderProductItem.copy(product = productData.domain.product)
 
     private val mockPreferences = mock<SharedPreferences>()
 
     @Before
-    fun setup(){
+    fun setup() {
         FeatureFlippingLocal.init(mockPreferences)
     }
 
     @Test
     fun should_format_product_description() {
-        //given
+        // given
         val item = orderProductItem.copy(brand = "labeyrie", label = "Saumon fumé BIO")
-        //when
+        // when
         val decorateLabel = item.decorateLabel
-        //then
+        // then
         Truth.assertThat(decorateLabel.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
     }
 
     @Test
     fun should_apply_bold_to_brand_product_description() {
-        //given
+        // given
         val item = orderProductItem.copy(brand = "labeyrie", label = "Saumon fumé BIO")
         val brandLastCharIndex = "labeyrie -".length
-        //when
+        // when
         val decorateLabel = item.decorateLabel
-        //then
-        val styleSpan = (decorateLabel as Spannable).getSpans(0, brandLastCharIndex, StyleSpan::class.java)
+        // then
+        val styleSpan =
+            (decorateLabel as Spannable).getSpans(0, brandLastCharIndex, StyleSpan::class.java)
         Truth.assertThat((styleSpan[0].style)).isEqualTo(Typeface.BOLD)
         Truth.assertThat((styleSpan.size)).isEqualTo(1)
     }
 
     @Test
     fun should_not_apply_bold_to_label_in_product_description() {
-        //given
+        // given
         val item = orderProductItem.copy(brand = "labeyrie", label = "Saumon fumé BIO")
         val labelFirstCharIndex = "labeyrie - ".length
-        //when
+        // when
         val decorateLabel = item.decorateLabel
-        //then
-        val styleSpan = (decorateLabel as Spannable).getSpans(labelFirstCharIndex, decorateLabel.length, StyleSpan::class.java)
+        // then
+        val styleSpan = (decorateLabel as Spannable).getSpans(
+            labelFirstCharIndex,
+            decorateLabel.length,
+            StyleSpan::class.java
+        )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
 
     @Test
     fun should_not_apply_bold_to_label_in_product_description_when_no_brand() {
-        //given
+        // given
         val item = orderProductItem.copy(brand = null, label = "Saumon fumé BIO")
-        //when
+        // when
         val decorateLabel = item.decorateLabel
-        //then
+        // then
         Truth.assertThat(decorateLabel is Spannable).isFalse()
     }
 
     @Test
     fun should_format_quantity_label_for_pu() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PU),
-                                         quantityIncrementCount = 5)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(type = Product.ProductType.PU),
+            quantityIncrementCount = 5
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
 
     @Test
     fun should_format_quantity_label_for_puv() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PUV),
-                                         quantityIncrementCount = 5)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(type = Product.ProductType.PUV),
+            quantityIncrementCount = 5
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
 
     @Test
     fun should_format_quantity_label_for_pup() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PUP),
-                                         quantityIncrementCount = 5)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(type = Product.ProductType.PUP),
+            quantityIncrementCount = 5
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
 
     @Test
     fun should_format_quantity_label_for_ppv() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PPV),
-                                         quantityIncrementCount = 5)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(type = Product.ProductType.PPV),
+            quantityIncrementCount = 5
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
 
     @Test
     fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
-        //given
-        val item = orderProductItem.copy(type = Product.ProductType.PVI,
-                                         firstQuantityIncrement = 500,
-                                         quantityIncrement = 250,
-                                         quantityIncrementCount = 5)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 500,
+            quantityIncrement = 250,
+            quantityIncrementCount = 5
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5 kg")
     }
 
     @Test
     fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
-        //given
-        val item = orderProductItem.copy(type = Product.ProductType.PVI,
-                                         firstQuantityIncrement = 500,
-                                         quantityIncrement = 250,
-                                         quantityIncrementCount = 1)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 500,
+            quantityIncrement = 250,
+            quantityIncrementCount = 1
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500 g")
     }
 
     @Test
     fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
-        //given
-        val item = orderProductItem.copy(type = Product.ProductType.PVI,
-                                         firstQuantityIncrement = 500,
-                                         quantityIncrement = 250,
-                                         quantityIncrementCount = 3)
-        //then
+        // given
+        val item = orderProductItem.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 500,
+            quantityIncrement = 250,
+            quantityIncrementCount = 3
+        )
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
     }
 
     @Test
     fun should_not_format_quantity_when_product_is_null() {
-        //given
+        // given
         val item = orderProductItem.copy(product = null, quantityIncrementCount = 45)
-        //then
+        // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("45")
     }
 
     @Test
     fun should_format_price() {
-        //given
+        // given
         val item = orderProductItem.copy(amountPaid = 216.15)
-        //when
+        // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(decoratePrice.toString()).isEqualTo("216,15 €")
     }
 
     @Test
     fun should_apply_size_span_to_integer_portion_of_price() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30))
+        // given
+        val item =
+            orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30))
         val decimalSeparatorIndex = 2
-        //when
+        // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decimalSeparatorIndex - 1, RelativeSizeSpan::class.java)
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decimalSeparatorIndex - 1, RelativeSizeSpan::class.java)
         Truth.assertThat((styleSpan[0].sizeChange)).isEqualTo(1f)
     }
 
     @Test
     fun should_not_apply_size_span_to_fraction_portion_of_price() {
-        //given
+        // given
         val item = orderProductItem.copy(amountPaid = 35.30)
         val decimalSeparatorIndex = 2
-        //when
+        // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(decimalSeparatorIndex, decoratePrice.length, RelativeSizeSpan::class.java)
+        // then
+        val styleSpan = decoratePrice.getSpans(
+            decimalSeparatorIndex,
+            decoratePrice.length,
+            RelativeSizeSpan::class.java
+        )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
+
     @Test
     fun should_not_apply_color_span_to_price_when_no_benefits() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = emptyList()))
-        //when
+        // given
+        val item =
+            orderProductItem.copy(product = productData.domain.product.copy(benefits = emptyList()))
+        // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
 
     @Test
     fun should_not_apply_color_span_to_price_when_no_product_is_null() {
-        //given
+        // given
         val item = orderProductItem.copy(product = null)
-        //when
+        // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
 
     @Test
     fun should_compute_initial_price_if_discount_present() {
-        //given
+        // given
         val discount = mock<Discount>()
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
-        val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = listOf(discount), initialPrice = 37.00),
-                                         quantityIncrementCount = 2)
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(
+                benefits = listOf(discount),
+                initialPrice = 37.00
+            ),
+            quantityIncrementCount = 2
+        )
         val expected = "74,00 €"
-        //when
+        // when
         val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
     }
 
     @Test
     fun should_apply_strikethrough_to_initial_price_if_discount_present() {
-        //given
+        // given
         val discount = mock<Discount>()
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
-        val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = listOf(discount)))
-        //when
+        val item = orderProductItem.copy(
+            product = productData.domain.product.copy(
+                benefits = listOf(discount)
+            )
+        )
+        // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
-        val styleSpan = decorateTotalPrice!!.getSpans(0, decorateTotalPrice.length, StrikethroughSpan::class.java)
+        // then
+        val styleSpan = decorateTotalPrice!!.getSpans(
+            0,
+            decorateTotalPrice.length,
+            StrikethroughSpan::class.java
+        )
         Truth.assertThat((styleSpan[0] is StrikethroughSpan)).isTrue()
     }
 
     @Test
     fun should_return_null_for_total_price_before_discount_when_none() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = emptyList()))
-        //when
+        // given
+        val item =
+            orderProductItem.copy(product = productData.domain.product.copy(benefits = emptyList()))
+        // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(decorateTotalPrice).isNull()
     }
 
     @Test
     fun should_return_null_for_total_price_before_discount_when_product_null() {
-        //given
+        // given
         val item = orderProductItem.copy(product = null)
-        //when
+        // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(decorateTotalPrice).isNull()
     }
-
 }

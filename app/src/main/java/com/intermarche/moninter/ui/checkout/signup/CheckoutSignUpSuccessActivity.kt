@@ -13,8 +13,12 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.checkout_sign_up_success_message,
-                                                                actionLabel = R.string.checkout_sign_up_success_action), SignInDialog.Callbacks {
+class CheckoutSignUpSuccessActivity :
+    SignUpSuccessBaseActivity(
+        signUpMessageRes = R.string.checkout_sign_up_success_message,
+        actionLabel = R.string.checkout_sign_up_success_action
+    ),
+    SignInDialog.Callbacks {
 
     companion object {
 
@@ -43,9 +47,11 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
     }
 
     private fun goBackToShoppingCart() {
-        goTo(ShoppingCartActivity.createIntent(this).apply {
-            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        })
+        goTo(
+            ShoppingCartActivity.createIntent(this).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            }
+        )
         overridePendingTransition(0, R.anim.slide_out_right)
     }
 
@@ -54,9 +60,9 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
         finish()
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()

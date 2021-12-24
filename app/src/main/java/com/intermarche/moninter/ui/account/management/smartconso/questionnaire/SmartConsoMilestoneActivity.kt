@@ -22,7 +22,11 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         const val QUESTIONNAIRE_KEY = "QUESTIONNAIRE_KEY"
         const val MILESTONE_TYPE_KEY = "MILESTONE_KEY"
 
-        fun createIntent(source: Context, type: SmartConsoQuestionnaireMilestone, questionnaire: SmartConsoPreferencesQuestionnaire?) = source.intentFor<SmartConsoMilestoneActivity>().apply {
+        fun createIntent(
+            source: Context,
+            type: SmartConsoQuestionnaireMilestone,
+            questionnaire: SmartConsoPreferencesQuestionnaire?
+        ) = source.intentFor<SmartConsoMilestoneActivity>().apply {
             putExtra(QUESTIONNAIRE_KEY, questionnaire)
             putExtra(MILESTONE_TYPE_KEY, type)
         }
@@ -51,7 +55,11 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         observeViewModels()
 
         if (viewModel.isFinished) {
-            tagManager.tagEvent(this, getString(R.string.interaction_my_score_complete), questionnaire.smartConsoPreferencesQuestions.size.toString())
+            tagManager.tagEvent(
+                this,
+                getString(R.string.interaction_my_score_complete),
+                questionnaire.smartConsoPreferencesQuestions.size.toString()
+            )
         }
     }
 
@@ -70,21 +78,33 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
     private fun finishScreen() {
         if (viewModel.isFinished) {
             val intent = Intent()
-            setResult(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE, intent)
+            setResult(
+                SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE,
+                intent
+            )
         }
         finish()
     }
 
     private fun observeViewModels() {
-        viewModel.buttonContinueClick.observe(this, Observer {
-            finish()
-        })
-        viewModel.buttonGoShoppingClick.observe(this, Observer {
-            goTo(ProductUniversesActivity.createIntent(this))
-            finish()
-        })
-        viewModel.buttonBackClick.observe(this, Observer {
-            finishScreen()
-        })
+        viewModel.buttonContinueClick.observe(
+            this,
+            Observer {
+                finish()
+            }
+        )
+        viewModel.buttonGoShoppingClick.observe(
+            this,
+            Observer {
+                goTo(ProductUniversesActivity.createIntent(this))
+                finish()
+            }
+        )
+        viewModel.buttonBackClick.observe(
+            this,
+            Observer {
+                finishScreen()
+            }
+        )
     }
 }

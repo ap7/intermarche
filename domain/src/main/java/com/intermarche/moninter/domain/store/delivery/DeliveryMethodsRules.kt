@@ -14,22 +14,26 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import org.threeten.bp.LocalDate
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
 
 private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
 private var simpleDateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy")
-@SuppressLint("ConstantLocale")val fullDatePackgesFormatter = SimpleDateFormat("EEEE dd MMMM", Locale.getDefault())
-@SuppressLint("ConstantLocale")val datePackgesFormatter = SimpleDateFormat("dd MMMM", Locale.getDefault())
+
+@SuppressLint("ConstantLocale")
+val fullDatePackgesFormatter = SimpleDateFormat("EEEE dd MMMM", Locale.getDefault())
+
+@SuppressLint("ConstantLocale")
+val datePackgesFormatter = SimpleDateFormat("dd MMMM", Locale.getDefault())
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 val DeliveryMethod.firstAvailableSlot: TimeSlot?
     get() = dayWithAvailableSlotsList
-            .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == AVAILABLE }
+        .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == AVAILABLE }
 
 val DeliveryMethod.dayWithAvailableSlotsList
     get() = daysList.filter { it.timeSlots.any { it.status == AVAILABLE } }
@@ -45,7 +49,6 @@ fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
         get(AccessMode.SHIPPING)?.let { add(it) }
     }
 }.toList()
-
 
 /**
  * Returns the position associated with the [accessMode]
@@ -72,12 +75,19 @@ fun Day.format(locale: Locale = Locale.getDefault()): String {
     return date.formatDay(locale)
 }
 
-fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLocalDate().formatDay(locale)
+fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String =
+    toLocalDate().formatDay(locale)
 
-fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
-fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String = format(simpleDateFormatter.withLocale(locale))
+fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String =
+    format(fullDateFormatter.withLocale(locale))
 
-fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider? = null): List<Fee> {
+fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String =
+    format(simpleDateFormatter.withLocale(locale))
+
+fun DeliveryMethod.getFees(
+    timeSlot: TimeSlot,
+    serviceProvider: ServiceProvider? = null
+): List<Fee> {
     var feesList = mutableListOf<Fee>()
     feesList = serviceProvider?.let {
         // With FF mpkV2 we want to display FREE delivery costs.
@@ -97,19 +107,25 @@ fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider?
 
 private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().apply {
     // With FF mpkV2 we want to display FREE delivery costs.
-    if (timeSlot.fees > 0.0 || timeSlot.freeShipping||FeatureFlippingConfig.isMkpV2Enabled()) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    if (timeSlot.fees > 0.0 || timeSlot.freeShipping || FeatureFlippingConfig.isMkpV2Enabled()) this += Fee(
+        accessMode.toFeeType(),
+        Amount(timeSlot.fees, timeSlot.freeShipping)
+    )
     volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
     locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
 }
 
 fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION
 
-
-fun formatDeliveryDatePackages(leadTimeToShip:Int?, fullDate:Boolean,date:Calendar?=null):String?{
+fun formatDeliveryDatePackages(
+    leadTimeToShip: Int?,
+    fullDate: Boolean,
+    date: Calendar? = null
+): String? {
     return leadTimeToShip?.let {
-        val baseDate:Calendar = date?: Calendar.getInstance()
+        val baseDate: Calendar = date ?: Calendar.getInstance()
         baseDate.add(Calendar.DATE, it)
-        (if (fullDate) fullDatePackgesFormatter else datePackgesFormatter ).format(baseDate.time) ?:"$leadTimeToShip jour(s)"
+        (if (fullDate) fullDatePackgesFormatter else datePackgesFormatter).format(baseDate.time)
+            ?: "$leadTimeToShip jour(s)"
     }
-
 }

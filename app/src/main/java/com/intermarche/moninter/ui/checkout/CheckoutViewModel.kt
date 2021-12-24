@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -83,45 +84,54 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.Locale
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 
 @Deprecated("Since 2021-01 : use or create domains usecases instead.")
-class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
-                        var checkoutMethods: DeliveryMethods?,
-                        val packages: Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
-                        private val couponRepository: CouponRepository,
-                        private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
-                        private val storeRepository: StoreRepository,
-                        var shoppingCartSummary: ShoppingCartSummary,
-                        shoppingCart: ShoppingCart,
-                        private val placeOrderService: PlaceOrderService,
-                        private val orderAnimationsInteractor: GetOrderRecapAnimationsInteractor,
-                        private val userProfile: UserProfile,
-                        val storesManager: UserStoresManager,
-                        private val androidResources: AndroidResources,
-                        userSession: UserSession,
-                        country: Account.Country,
-                        private val usualProductsRepository: ProductSearchRepository,
-                        getDeliveriesUseCase: GetDeliveriesUseCase,
-                        val onlinePreferences: OnlinePreferences,
-                        tagContext: TagContext,
-                        val tagManager: TagManager,
-                        val luckyCartUseCase: LuckyCartUseCase,
-                        val orderErrorMapper: ErrorMapper,
-                        val paymentUseCase: PaymentUseCase) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
+class CheckoutViewModel(
+    val checkoutInfosRepository: CheckoutInfosRepository,
+    var checkoutMethods: DeliveryMethods?,
+    val packages: Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
+    private val couponRepository: CouponRepository,
+    private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+    private val storeRepository: StoreRepository,
+    var shoppingCartSummary: ShoppingCartSummary,
+    shoppingCart: ShoppingCart,
+    private val placeOrderService: PlaceOrderService,
+    private val orderAnimationsInteractor: GetOrderRecapAnimationsInteractor,
+    private val userProfile: UserProfile,
+    val storesManager: UserStoresManager,
+    private val androidResources: AndroidResources,
+    userSession: UserSession,
+    country: Account.Country,
+    private val usualProductsRepository: ProductSearchRepository,
+    getDeliveriesUseCase: GetDeliveriesUseCase,
+    val onlinePreferences: OnlinePreferences,
+    tagContext: TagContext,
+    val tagManager: TagManager,
+    val luckyCartUseCase: LuckyCartUseCase,
+    val orderErrorMapper: ErrorMapper,
+    val paymentUseCase: PaymentUseCase
+) : BaseShoppingCartViewModel(
+    shoppingCart,
+    locale = Locale.FRANCE,
+    userStoresManager = storesManager,
+    userSession = userSession,
+    tagContext = tagContext,
+    deliveriesUseCase = getDeliveriesUseCase
+) {
 
-    val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
-                                 country = country)
+    val form = CheckoutFormModel(
+        orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
+        country = country
+    )
 
     /**
      * Need to be a calculated val because [checkoutMethods]
      * can change after delivery address change
      */
     var sortedDeliveryMethodList: List<DeliveryMethod>? = checkoutMethods?.toSortedList()
-
 
     var productCount: Int = shoppingCartSummary.itemCount
 
@@ -138,7 +148,8 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
 
     var currentBenefitCode: PaymentBenefit? = null
 
-    fun totalPayableLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
+    fun totalPayableLabel(locale: Locale = Locale.getDefault()) =
+        PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
 
     val isSingleMode = sortedDeliveryMethodList?.size == 1
 
@@ -167,14 +178,17 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         totalPayableObservable.value = total
     }
 
-
-    var orderRecap: OrderRecap? = null // The cart and total price is a snap we get locally and not from the WS.
+    var orderRecap: OrderRecap? =
+        null // The cart and total price is a snap we get locally and not from the WS.
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
     val hasMkpDeliveries get() = !packages.isNullOrEmpty() && shoppingCart.countUniqueMkp > 0
 
-    fun setCartSellerPickedPackage(cartSeller: CartSeller, pickedPackageRequest: List<Delivery.Package>) {
+    fun setCartSellerPickedPackage(
+        cartSeller: CartSeller,
+        pickedPackageRequest: List<Delivery.Package>
+    ) {
         form.pickedPackages.put(cartSeller, pickedPackageRequest)
         computeTotalPayable()
     }
@@ -194,19 +208,19 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
     fun isPackageAlreadyPicked(pack: Delivery.Package): Boolean {
-        return form.pickedPackages.values.flatten().any { it.id == pack.id && it.pickedShippingType == pack.pickedShippingType }
+        return form.pickedPackages.values.flatten()
+            .any { it.id == pack.id && it.pickedShippingType == pack.pickedShippingType }
     }
-
 
     fun isItmCartPresent(): Boolean {
         return if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.isItmSellerPresent() else true
     }
 
-
     val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMkpV2Enabled())
         shoppingCart.lastValorisationForCartsV2.value?.values?.sumOf {
-            it.totalDiscount ?: 0.0 } ?: 0.0
-        else uiCartBenefits?.totalDiscountSource ?: 0.0
+            it.totalDiscount ?: 0.0
+        } ?: 0.0
+    else uiCartBenefits?.totalDiscountSource ?: 0.0
 
     var benefitUiVisibility = ObservableBoolean(false)
 
@@ -231,21 +245,23 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     var blockRefreshTimeSlot = true
 
     var onOrderPlaced: (String) -> Unit = {
-        tagManager.sendOrderConfirmation(orderId = it,
-                totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
-                        ?: cartAmount,
-                orderType = "",
-                itmOrderValue = 0.0,
-                itmOrderId = "",
-                emptyList())
+        tagManager.sendOrderConfirmation(
+            orderId = it,
+            totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                ?: cartAmount,
+            orderType = "",
+            itmOrderValue = 0.0,
+            itmOrderId = "",
+            emptyList()
+        )
     }
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
-                .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.minOrNull()
-    }.minOrNull()//TODO Test unitaire CF PR 694
+            .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.minOrNull()
+    }.minOrNull() // TODO Test unitaire CF PR 694
 
-    fun onDeliveryMethodSelection(){
+    fun onDeliveryMethodSelection() {
         form.pickedDeliveryMethod = null
         deliveryServiceProviderPicked = null
     }
@@ -255,46 +271,51 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
             emptyList()
         } else {
             shoppingCart.getItems()
-                    .filter {
-                        it.product.idProduit in listEan
-                    }
+                .filter {
+                    it.product.idProduit in listEan
+                }
         }
     }
 
-    fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
-        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate?.isBefore(timeSlotStart) ?: false }
-    }
+    fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) =
+        shoppingCart.getItems().filter {
+            it.product.benefits.any { benefit ->
+                benefit is LoyaltyCardBenefit && benefit.expirationDate?.isBefore(
+                    timeSlotStart
+                ) ?: false
+            }
+        }
 
     fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
-            loyaltyBenefitExpirationItemList(timeSlot).sumOf { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
+        loyaltyBenefitExpirationItemList(timeSlot).sumOf { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
 
     fun hasLoyaltyCard() = userProfile.hasLoyaltyCard()
 
-    //================================================
+    // ================================================
     // Operations
-    //================================================
-
+    // ================================================
 
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {
         return paymentUseCase.placeOrderOffline()
-                .map {
-                    orderRecap = it as OrderRecap
-                    orderTag = OrderTag(orderId = it.orderId,
-                                        orderShipping = getShippingFees(),
-                                        shoppingCartItems = it.cartItemsSnap,
-                                        orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
-                                        orderCoupon = paymentDetailsViewModel?.couponDiscount
-                    )
-                    buildOrderPurchaseTag(it.orderId, false)
-                    onOrderPlaced.invoke(it.orderId)
-                    onlinePreferences.removeConsentAnimation()
-                }
-                .onErrorResumeNext {
-                    Single.error(orderErrorMapper.getErrorFromException(it))
-                }
-                .toCompletable()
+            .map {
+                orderRecap = it as OrderRecap
+                orderTag = OrderTag(
+                    orderId = it.orderId,
+                    orderShipping = getShippingFees(),
+                    shoppingCartItems = it.cartItemsSnap,
+                    orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                    orderCoupon = paymentDetailsViewModel?.couponDiscount
+                )
+                buildOrderPurchaseTag(it.orderId, false)
+                onOrderPlaced.invoke(it.orderId)
+                onlinePreferences.removeConsentAnimation()
+            }
+            .onErrorResumeNext {
+                Single.error(orderErrorMapper.getErrorFromException(it))
+            }
+            .toCompletable()
     }
 
     private fun getShippingFees(): Double {
@@ -305,58 +326,61 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
 
     fun observePlacingOrderWithPayment(): Completable {
         return paymentUseCase.placeOrderOnline(deliveryServiceProviderPicked?.first)
-                .onErrorResumeNext {
-                    Single.error(orderErrorMapper.getErrorFromException(it))
-                }
-                .doOnSuccess {
-                    orderPaymentRedirection = it as OrderPaymentRedirection
-                    orderTag = OrderTag(
-                            orderShipping = getShippingFees(),
-                            shoppingCartItems = it.cartItemsSnap,
-                            orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
-                            orderCoupon = paymentDetailsViewModel?.couponDiscount
-                    )
-                    buildOrderPurchaseTag(null, true)
-                }
-                .toCompletable()
+            .onErrorResumeNext {
+                Single.error(orderErrorMapper.getErrorFromException(it))
+            }
+            .doOnSuccess {
+                orderPaymentRedirection = it as OrderPaymentRedirection
+                orderTag = OrderTag(
+                    orderShipping = getShippingFees(),
+                    shoppingCartItems = it.cartItemsSnap,
+                    orderTotal = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+                    orderCoupon = paymentDetailsViewModel?.couponDiscount
+                )
+                buildOrderPurchaseTag(null, true)
+            }
+            .toCompletable()
     }
 
-    //TODO: Test
+    // TODO: Test
     fun updateAddressWithShippingInstructions(): Completable {
         return pickedShippingAddress?.let {
             upsertShippingAddressInteractor.execute(
-                    id = it.id,
-                    label = it.label,
-                    isMainAddress = it.isMainAddress,
-                    addressInfo = it.addressInfo.copy(adviceForDeliveryMan = shippingInstructions))
-        } ?: Completable.complete() //Should this error be handled at the form validation step
+                id = it.id,
+                label = it.label,
+                isMainAddress = it.isMainAddress,
+                addressInfo = it.addressInfo.copy(adviceForDeliveryMan = shippingInstructions)
+            )
+        } ?: Completable.complete() // Should this error be handled at the form validation step
     }
 
     private fun buildOrderPurchaseTag(orderId: String?, isWithPayment: Boolean) {
         orderPurchaseTag = OrderPurchaseTag(
-                orderId = orderId,
-                orderTotalValue = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
-                orderCouponValue = paymentDetailsViewModel?.couponValue ?: 0.0,
-                orderDiscountCodeValue = paymentDetailsViewModel?.discountValue ?: 0.0,
-                orderPreparationFee = fees.firstOrNull { fee -> fee.type == PREPARATION }?.amount?.value,
-                orderDeliveryValue = fees.firstOrNull { fee -> fee.type == DELIVERY }?.amount?.value
-                        ?: 0.0,
-                orderDeliveryExtraCost = fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }.map { fee -> fee.amount.value }.sum(),
-                orderRefundValue = paymentDetailsViewModel?.cashbackValue,
-                orderPaymentOption = if (isWithPayment) "CB" else "borne",
-                orderSlotTime = form.pickedSlot?.startTime?.let {
-                    formatSlotTag(it)
-                },
-                orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
-                orderProductQuantity = shoppingCart.getItems().size,
-                orderItemQuantity = shoppingCart.getItems(ITM).sumOf { item -> item.quantityIncrementCount },
-                pickedDeliveryPartner = deliveryServiceProviderPicked?.second?.label
+            orderId = orderId,
+            orderTotalValue = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
+            orderCouponValue = paymentDetailsViewModel?.couponValue ?: 0.0,
+            orderDiscountCodeValue = paymentDetailsViewModel?.discountValue ?: 0.0,
+            orderPreparationFee = fees.firstOrNull { fee -> fee.type == PREPARATION }?.amount?.value,
+            orderDeliveryValue = fees.firstOrNull { fee -> fee.type == DELIVERY }?.amount?.value
+                ?: 0.0,
+            orderDeliveryExtraCost = fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }
+                .map { fee -> fee.amount.value }.sum(),
+            orderRefundValue = paymentDetailsViewModel?.cashbackValue,
+            orderPaymentOption = if (isWithPayment) "CB" else "borne",
+            orderSlotTime = form.pickedSlot?.startTime?.let {
+                formatSlotTag(it)
+            },
+            orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
+            orderProductQuantity = shoppingCart.getItems().size,
+            orderItemQuantity = shoppingCart.getItems(ITM)
+                .sumOf { item -> item.quantityIncrementCount },
+            pickedDeliveryPartner = deliveryServiceProviderPicked?.second?.label
         )
     }
 
-    //================================================
+    // ================================================
     // Form update
-    //================================================
+    // ================================================
 
     /**
      * Prepare data for the CheckoutRecapActivity
@@ -371,9 +395,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         tagContext.updateStoreDeliveryPartners(getDeliveryServicesProvidersMetaDatas())
 
         // Update user choices.
-        val selectedMethod = data.deliveries.itmDeliveryMethods?.deliveryMethods?.get(data.chosenAccessMode)
+        val selectedMethod =
+            data.deliveries.itmDeliveryMethods?.deliveryMethods?.get(data.chosenAccessMode)
         val selectedSlot = selectedMethod?.daysList?.flatMap { it.timeSlots }
-                ?.find { it.id == data.chosenSlotId }
+            ?.find { it.id == data.chosenSlotId }
         if (selectedMethod != null && selectedSlot != null) {
             updateSlot(selectedMethod, selectedSlot)
         }
@@ -385,14 +410,17 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         form.needBag = data.needBag
 
         // Payment
-        form.paymentMethod = data.getMethod()?.paymentsList?.firstOrNull { it.type == data.paymentType }?.toUiPaymentOption(androidResources)
+        form.paymentMethod =
+            data.getMethod()?.paymentsList?.firstOrNull { it.type == data.paymentType }
+                ?.toUiPaymentOption(androidResources)
         form.paymentCard = data.paymentCard
 
         if (paymentDetailsViewModel != null) {
             this.paymentDetailsViewModel = paymentDetailsViewModel
         }
         data.orderId?.let { orderId ->
-            orderRecap = OrderRecap(orderId, shoppingCart.getItems(ITM).toList(), shoppingCart.cartId)
+            orderRecap =
+                OrderRecap(orderId, shoppingCart.getItems(ITM).toList(), shoppingCart.cartId)
         }
     }
 
@@ -414,10 +442,14 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {
         form.pickedDeliveryMethod = method
         if (timeSlot.serviceProviders.size == 1) {
-            deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
+            deliveryServiceProviderPicked = Pair(
+                timeSlot.serviceProviders[0],
+                method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id }
+            )
             fees = method.getFees(timeSlot, timeSlot.serviceProviders[0])
         } else fees = method.getFees(timeSlot)
-        form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
+        form.pickedSlot =
+            TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
     }
 
     fun updateLocalShippingAddress(address: UserAddress?) {
@@ -426,70 +458,101 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         if (address != null && lastAddressId != address.id && !blockRefreshTimeSlot) {
             blockRefreshTimeSlot = false
             compositeDisposable +=
-                    storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
-                            .subscribeOn(ItmSchedulers.io())
-                            .subscribe({ newCheckoutMethods ->
-                                           checkoutMethods = newCheckoutMethods
-                                           val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
-                                           tagContext.updateStoreDeliveryPartners(deliveryPartners)
-                                           reinitValues()
-                                       },
-                                       Timber::e)
+                storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribe(
+                        { newCheckoutMethods ->
+                            checkoutMethods = newCheckoutMethods
+                            val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
+                            tagContext.updateStoreDeliveryPartners(deliveryPartners)
+                            reinitValues()
+                        },
+                        Timber::e
+                    )
         }
     }
 
-    //TODO: Test
+    // TODO: Test
     fun updateLocalShippingInstructions(instructions: String?) {
         shippingInstructions = instructions
     }
 
-    //TODO: Test
+    // TODO: Test
     fun updateLocalShippingInstructionsSwitch(isOn: Boolean) {
         shippingInstructionsSwitch = isOn
     }
 
     fun paymentSummary(): UiPaymentSummary {
-        return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+        return UiPaymentSummary(
+            paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map {
+                it.toUiPaymentOption(
+                    androidResources
+                )
+            }
+        )
     }
 
-    fun orderSummary(onAnimationClick: (url: String) -> Unit, locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
-        Single.zip(storesManager.getStoreOrError(), orderAnimationsInteractor.execute(recap.orderId), BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
-            if (orderTag?.orderId == null) orderTag?.orderId = recap.orderId
-            if (orderPurchaseTag?.orderId == null) orderPurchaseTag?.orderId = recap.orderId
-            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderId),
-                           totalPayableLabel = androidResources.getString(string.order_recap_total_commande, PriceFormatter.format(locale, currency, paymentDetailsViewModel?.totalPriceWithoutLoyalty
-                                   ?: 0.0)),
-                           cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
-                           slotLabel = form.pickedSlot!!.toLabel(locale),
-                           accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
-                           accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
-                           storeLabel = store.tradeNameLabel,
-                           storeAddressLabel = store.fullAddress,
-                           paymentOptionLabel = form.paymentMethod!!.label,
-                           store = store,
+    fun orderSummary(
+        onAnimationClick: (url: String) -> Unit,
+        locale: Locale = Locale.getDefault()
+    ): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
+        Single.zip(
+            storesManager.getStoreOrError(),
+            orderAnimationsInteractor.execute(recap.orderId),
+            BiFunction<Store, List<ShopAnimation>, UiOrderSummary> { store, animations ->
+                if (orderTag?.orderId == null) orderTag?.orderId = recap.orderId
+                if (orderPurchaseTag?.orderId == null) orderPurchaseTag?.orderId = recap.orderId
+                UiOrderSummary(
+                    orderNumber = androidResources.getString(
+                        R.string.order_recap_number,
+                        recap.orderId
+                    ),
+                    totalPayableLabel = androidResources.getString(
+                        string.order_recap_total_commande,
+                        PriceFormatter.format(
+                            locale, currency,
+                            paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                                ?: 0.0
+                        )
+                    ),
+                    cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
+                    slotLabel = form.pickedSlot!!.toLabel(locale),
+                    accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                    accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
+                    storeLabel = store.tradeNameLabel,
+                    storeAddressLabel = store.fullAddress,
+                    paymentOptionLabel = form.paymentMethod!!.label,
+                    store = store,
                     // TAG NEEDS
-                           cartItemCount = shoppingCartSummary.itemCount,
-                           totalFees = fees.sumOf { if (it.amount.isFree) .0 else it.amount.value },
-                           totalPayable = totalPayable,
-                           orderRecap = recap,
-                           orderPlacement = form.toOrderPlacement(store.id, null, deliveryServiceProviderPicked?.first),
-                           shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
-        }).toMaybe()
+                    cartItemCount = shoppingCartSummary.itemCount,
+                    totalFees = fees.sumOf { if (it.amount.isFree) .0 else it.amount.value },
+                    totalPayable = totalPayable,
+                    orderRecap = recap,
+                    orderPlacement = form.toOrderPlacement(
+                        store.id,
+                        null,
+                        deliveryServiceProviderPicked?.first
+                    ),
+                    shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick)
+                )
+            }
+        ).toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
         if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts)
     }
 
-    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
+    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter =
+        shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
 
     fun updateNeedBag(newValue: Boolean?) {
         form.needBag = newValue
     }
 
-    //================================================
+    // ================================================
     // Validation
-    //================================================
+    // ================================================
     fun validateDeliveryMethod(): Either<Boolean, Int> {
         val isAddressOk = pickedShippingAddress != null
         val accessMode = form.pickedDeliveryMethod?.accessMode
@@ -520,15 +583,16 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         return Either.OK
     }
 
-    fun isOnlinePayment() = form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE
+    fun isOnlinePayment() =
+        form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE
 
-    //TODO: Test
+    // TODO: Test
     val needsShippingAddressUpdate: Boolean
         get() = shippingInstructionsSwitch && pickedShippingAddress?.addressInfo?.adviceForDeliveryMan != shippingInstructions
 
-    //================================================
+    // ================================================
     // Form
-    //================================================
+    // ================================================
 
     class CheckoutFormModel(var orderPhoneNumber: String?, val country: Account.Country) {
         var orderPhoneOptin: Boolean? = null
@@ -541,24 +605,31 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         val pickedPackages: MutableMap<CartSeller, List<Delivery.Package>> = mutableMapOf()
     }
 
-    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?, serviceProvider: ServiceProvider?) = OrderPlacement(
-            storeId = driveStoreId,
-            slotId = pickedSlot!!.timeSlot.id,
-            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
-                                                       ?: false, orderPhoneNumber),
-            deliveryMethod = pickedDeliveryMethod!!.deliveryType,
-            paymentType = paymentMethod!!.value.type,
-            usingLoyalty = cashbackAmount,
-            discountCode = currentBenefitCode?.code,
-            paymentCard = paymentCard,
-            idJackpotAccepted = idJackPotAccepted,
-            useCoupons = useCoupons,
-            serviceProvider = serviceProvider,
-            needBag = needBag)
+    private fun CheckoutFormModel.toOrderPlacement(
+        driveStoreId: String,
+        idJackPotAccepted: List<Int>?,
+        serviceProvider: ServiceProvider?
+    ) = OrderPlacement(
+        storeId = driveStoreId,
+        slotId = pickedSlot!!.timeSlot.id,
+        smsInfos = OrderPlacement.SmsInfos(
+            orderPhoneOptin?.let { it }
+                ?: false,
+            orderPhoneNumber
+        ),
+        deliveryMethod = pickedDeliveryMethod!!.deliveryType,
+        paymentType = paymentMethod!!.value.type,
+        usingLoyalty = cashbackAmount,
+        discountCode = currentBenefitCode?.code,
+        paymentCard = paymentCard,
+        idJackpotAccepted = idJackPotAccepted,
+        useCoupons = useCoupons,
+        serviceProvider = serviceProvider,
+        needBag = needBag
+    )
 
-    //TODO: Test
+    // TODO: Test
     private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount() ?: .0)
-
 
     // TODO : Test
     var userCoupons: List<StoreCoupons> = emptyList()
@@ -571,10 +642,12 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     init {
         userProfile.getAuthProfile()?.accountId?.let { userId ->
             compositeDisposable += couponRepository.getCoupons(userId)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.io())
-                    .subscribe({ userCoupons = it },
-                               Timber::e)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.io())
+                .subscribe(
+                    { userCoupons = it },
+                    Timber::e
+                )
         }
     }
 
@@ -588,10 +661,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
     fun orderWasPaid(): Completable = placeOrderService.orderWasPaid()
-            .onErrorComplete()
-            .doOnComplete {
-                onlinePreferences.removeConsentAnimation()
-            }
+        .onErrorComplete()
+        .doOnComplete {
+            onlinePreferences.removeConsentAnimation()
+        }
 
     fun reinitValues() {
         sortedDeliveryMethodList = checkoutMethods?.toSortedList()
@@ -623,8 +696,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     fun setDeliveryServiceProviderPicked(id: String?) {
         id?.let {
             checkoutMethods?.deliveryMethods?.let { deliveryMethods ->
-                val serviceProvider = form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
-                val serviceProviderMetaData = deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
+                val serviceProvider =
+                    form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
+                val serviceProviderMetaData =
+                    deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
                 if (serviceProvider != null && serviceProviderMetaData != null) {
                     deliveryServiceProviderPicked = Pair(serviceProvider, serviceProviderMetaData)
                     form.pickedSlot?.timeSlot?.let { slot ->
@@ -633,7 +708,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                     form.pickedSlot?.fees = fees.map { it.toUiFee(androidResources) }
                 }
             }
-
         }
     }
 
@@ -649,7 +723,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     fun getLocationFeeAmount(): Amount? {
         return fees.firstOrNull { it.type == LOCATION }?.amount
     }
-
 }
 
 interface DeliveryMethodAvailabilityStatus {
@@ -664,10 +737,8 @@ class DeliveryMethodAvailable : DeliveryMethodAvailabilityStatus {
     }
 }
 
-
 class MinAmountNotReached(val minAmount: String?) : DeliveryMethodAvailabilityStatus {
     override fun isEmptyView() = true
-
 
     override fun getMessage(context: Context?): String? {
         return context?.getString(R.string.delivery_empty_state_title, minAmount)
@@ -678,67 +749,78 @@ class MinAmountNotReached(val minAmount: String?) : DeliveryMethodAvailabilitySt
     }
 }
 
-
-fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
+fun PaymentBenefit.reductionAmount() =
+    if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
-    return if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
+    return if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(
+        minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount)
+    )
 }
 
-internal fun DeliveryMethod.isAboveMinimumOrder(amountCart: Double): Boolean = minAmount <= amountCart
+internal fun DeliveryMethod.isAboveMinimumOrder(amountCart: Double): Boolean =
+    minAmount <= amountCart
+
 fun Collection<Item>.extractCumbersome(): List<Item> {
     return filter { it.product.isCumbersome }
 }
 
 data class UiPaymentSummary(val paymentOptions: List<UiPaymentOption>)
 
-data class UiOrderSummary(val orderNumber: String,
-                          val totalPayableLabel: String,
-                          val cartItemCountLabel: String,
-                          val slotLabel: String,
-                          val accessModeLabel: String,
-                          val accesModeImageRes: Int,
-                          val storeLabel: String,
-                          val storeAddressLabel: String?,
-                          val paymentOptionLabel: String,
-                          val store: Store,
-        //Tag Infos
-                          val cartItemCount: Int,
-                          val totalFees: Double,
-                          val totalPayable: Double,
-                          val orderRecap: OrderRecap,
-                          val orderPlacement: OrderPlacement,
-                          val shopAnimations: CheckoutShopAnimationsViewModel?)
+data class UiOrderSummary(
+    val orderNumber: String,
+    val totalPayableLabel: String,
+    val cartItemCountLabel: String,
+    val slotLabel: String,
+    val accessModeLabel: String,
+    val accesModeImageRes: Int,
+    val storeLabel: String,
+    val storeAddressLabel: String?,
+    val paymentOptionLabel: String,
+    val store: Store,
+    // Tag Infos
+    val cartItemCount: Int,
+    val totalFees: Double,
+    val totalPayable: Double,
+    val orderRecap: OrderRecap,
+    val orderPlacement: OrderPlacement,
+    val shopAnimations: CheckoutShopAnimationsViewModel?
+)
 
-data class CheckoutShopAnimationsViewModel(val animationViewModels: List<CheckoutShopAnimationViewModel>)
+data class CheckoutShopAnimationsViewModel(
+    val animationViewModels: List<CheckoutShopAnimationViewModel>
+)
 
-data class CheckoutShopAnimationViewModel(val title: String,
-                                          val text: String,
-                                          val footer: String?,
-                                          val actionName: String,
-                                          val imageUrl: String?,
-                                          val action: () -> Unit,
-                                          override val layout: Int = R.layout.order_recap_shop_animation_item,
-                                          override val variable: Int = BR.model) : AutobindedViewModel {
+data class CheckoutShopAnimationViewModel(
+    val title: String,
+    val text: String,
+    val footer: String?,
+    val actionName: String,
+    val imageUrl: String?,
+    val action: () -> Unit,
+    override val layout: Int = R.layout.order_recap_shop_animation_item,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val formattedText = text.toHtmlSpanned()
 }
 
-private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit) = CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
+private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url: String) -> Unit) =
+    CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
 
     val action = actions.firstOrNull() { it.type == URL }
-    return CheckoutShopAnimationViewModel(title = title,
-                                          text = text,
-                                          footer = footerText,
-                                          actionName = action?.text ?: "",
-                                          imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
-                                          action = {
-                                              if (action != null) {
-                                                  onAnimationClick(action.value)
-                                              }
-                                          })
+    return CheckoutShopAnimationViewModel(
+        title = title,
+        text = text,
+        footer = footerText,
+        actionName = action?.text ?: "",
+        imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
+        action = {
+            if (action != null) {
+                onAnimationClick(action.value)
+            }
+        }
+    )
 }
-
-

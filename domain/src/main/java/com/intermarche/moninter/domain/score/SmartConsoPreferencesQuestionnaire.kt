@@ -7,9 +7,18 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionn
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class SmartConsoPreferencesQuestionnaire(val questionnaireId: Int, val label: String, val description: String, val themes: List<SmartConsoPreferencesThemes>, val responseType: List<SmartConsoPreferencesResponseType>, var smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>) : Parcelable
+data class SmartConsoPreferencesQuestionnaire(
+    val questionnaireId: Int,
+    val label: String,
+    val description: String,
+    val themes: List<SmartConsoPreferencesThemes>,
+    val responseType: List<SmartConsoPreferencesResponseType>,
+    var smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>
+) : Parcelable
 
-fun SmartConsoPreferencesQuestionnaire.getAvailableQuestions(filters: SmartConsoPreferencesQuestionnaireFilters): List<SmartConsoPreferencesQuestion> {
+fun SmartConsoPreferencesQuestionnaire.getAvailableQuestions(
+    filters: SmartConsoPreferencesQuestionnaireFilters
+): List<SmartConsoPreferencesQuestion> {
     return smartConsoPreferencesQuestions.filter {
         if (filters.themesSelected.isEmpty()) {
             true
@@ -48,12 +57,20 @@ fun SmartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(typeId: Int):
 }
 
 @Parcelize
-data class SmartConsoPreferencesThemes(val themeId: Int, val name: String, val description: String?, val color: String) : Parcelable
+data class SmartConsoPreferencesThemes(
+    val themeId: Int,
+    val name: String,
+    val description: String?,
+    val color: String
+) : Parcelable
 
 fun SmartConsoPreferencesThemes.getColorFromTheme() = Color.parseColor(color)
 
 @Parcelize
-data class SmartConsoPreferencesResponseType(val responseTypeId: Int, val typeSmartConsoPreferencesAnswer: SmartConsoPreferencesAnswerResponseType) : Parcelable
+data class SmartConsoPreferencesResponseType(
+    val responseTypeId: Int,
+    val typeSmartConsoPreferencesAnswer: SmartConsoPreferencesAnswerResponseType
+) : Parcelable
 
 @Parcelize
 enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
@@ -63,8 +80,18 @@ enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
 }
 
 @Parcelize
-data class SmartConsoPreferencesQuestion(val questionId: Int, val label: String, val description: String?, val responseTypeId: Int, val themeId: Int, val answers: List<SmartConsoPreferencesQuestionAnswer>?, val style: SmartConsoPreferencesQuestionStyleType, val mandatory: Boolean,
-                                         var answeredValue: String = "", var temporaryAnsweredValue: String? = null) : Parcelable
+data class SmartConsoPreferencesQuestion(
+    val questionId: Int,
+    val label: String,
+    val description: String?,
+    val responseTypeId: Int,
+    val themeId: Int,
+    val answers: List<SmartConsoPreferencesQuestionAnswer>?,
+    val style: SmartConsoPreferencesQuestionStyleType,
+    val mandatory: Boolean,
+    var answeredValue: String = "",
+    var temporaryAnsweredValue: String? = null
+) : Parcelable
 
 fun SmartConsoPreferencesQuestion.isAnswered(): Boolean {
     return (answeredValue.isNotEmpty() || temporaryAnsweredValue != null) || (answers?.any { it.selected } == true || answers?.any { it.temporarySelected != null } == true)
@@ -101,13 +128,15 @@ enum class SmartConsoPreferencesQuestionStyleType : Parcelable {
 }
 
 @Parcelize
-data class SmartConsoPreferencesQuestionAnswer(val answerId: Int, val label: String, val picto: String?, var exclusive: Boolean = false, var selected: Boolean = false, var temporarySelected: Boolean? = null) : Parcelable
+data class SmartConsoPreferencesQuestionAnswer(
+    val answerId: Int,
+    val label: String,
+    val picto: String?,
+    var exclusive: Boolean = false,
+    var selected: Boolean = false,
+    var temporarySelected: Boolean? = null
+) : Parcelable
 
 fun SmartConsoPreferencesQuestionAnswer.getChosenValue(): Boolean {
     return (temporarySelected ?: selected)
 }
-
-
-
-
-

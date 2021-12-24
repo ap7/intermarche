@@ -1,9 +1,11 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:bind="http://schemas.android.com/tools">
-    
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModel" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -14,13 +16,14 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+
             <androidx.appcompat.widget.Toolbar
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                app:layout_constraintEnd_toEndOf="parent" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <ProgressBar
@@ -28,8 +31,7 @@
             android:layout_height="wrap_content"
             visible="@{model.isLoading}"
             app:layout_constraintTop_toBottomOf="@+id/toolbar"
-            android:layout_gravity="center"
-            />
+            android:layout_gravity="center" />
 
         <ScrollView
             android:layout_width="match_parent"
@@ -39,15 +41,16 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:fillViewport="true"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
             <LinearLayout
                 android:id="@+id/items"
                 autobind="@{model.orderRecapViewHoldersList}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                visible="@{model.pageVisibility}"/>
+                visible="@{model.pageVisibility}" />
         </ScrollView>
-        
+
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-    
+
 </layout>

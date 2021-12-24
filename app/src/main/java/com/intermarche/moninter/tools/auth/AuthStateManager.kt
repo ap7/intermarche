@@ -5,13 +5,18 @@ import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
-import net.openid.appauth.*
-import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
+import net.openid.appauth.AuthState
+import net.openid.appauth.AuthorizationException
+import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.RegistrationResponse
+import net.openid.appauth.TokenResponse
+import timber.log.Timber
 
-
-class AuthStateManager(private val preferencesStorage: PreferencesStorage,
-                       private val exceptionReporter: ExceptionReporter) : AuthStateRepository {
+class AuthStateManager(
+    private val preferencesStorage: PreferencesStorage,
+    private val exceptionReporter: ExceptionReporter
+) : AuthStateRepository {
 
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
     val currentState: AuthState
@@ -22,7 +27,6 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage,
     private var stateObservable = BehaviorSubject.create<AuthState>()
 
     override fun isAuthorized(): Observable<Boolean> = stateObservable.map { it.isAuthorized() }
-
 
     fun saveCurrent() {
         writeState(currentState)
@@ -47,7 +51,10 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage,
         removeState()
     }
 
-    fun updateAfterAuthorization(response: AuthorizationResponse?, ex: AuthorizationException?): AuthState {
+    fun updateAfterAuthorization(
+        response: AuthorizationResponse?,
+        ex: AuthorizationException?
+    ): AuthState {
         val current = currentState
         current.update(response, ex)
         return replace(current)
@@ -59,7 +66,10 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage,
         return replace(current)
     }
 
-    fun updateAfterRegistration(response: RegistrationResponse, ex: AuthorizationException?): AuthState {
+    fun updateAfterRegistration(
+        response: RegistrationResponse,
+        ex: AuthorizationException?
+    ): AuthState {
         val current = currentState
         if (ex != null) {
             return current

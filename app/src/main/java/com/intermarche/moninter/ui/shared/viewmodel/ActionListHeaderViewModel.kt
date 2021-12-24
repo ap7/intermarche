@@ -9,5 +9,10 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 /**
  * List header with onClick capabilities
  */
-class ActionListHeaderViewModel(@StringRes val title: Int, @DrawableRes val drawableRes: Int, val onClick: () -> Unit,
-                                override val layout: Int = R.layout.commons_list_header_with_action, override val variable: Int = BR.model) : AutobindedViewModel
+class ActionListHeaderViewModel(
+    @StringRes val title: Int,
+    @DrawableRes val drawableRes: Int,
+    val onClick: () -> Unit,
+    override val layout: Int = R.layout.commons_list_header_with_action,
+    override val variable: Int = BR.model
+) : AutobindedViewModel

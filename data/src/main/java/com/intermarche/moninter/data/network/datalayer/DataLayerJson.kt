@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.datalayer
 
-
 import com.google.gson.annotations.SerializedName
 
 data class DataLayerJson(
@@ -47,8 +46,8 @@ data class DataLayerJson(
     @SerializedName("rcu_id")
     val rcuId: String?,
     @SerializedName("user_id_rcu_sha256")
-    val userIdRcuSha256:String?,
+    val userIdRcuSha256: String?,
     @SerializedName("user_id_sha256")
-    val userIdSha256:String?
+    val userIdSha256: String?
 
 )

@@ -9,7 +9,11 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -25,11 +29,13 @@ class LuckyCartUseCaseTest {
 
     @Mock
     lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var mockPrefs : SharedPreferences
+
+    @Mock
+    private lateinit var mockPrefs: SharedPreferences
 
     @Before
-    fun setup(){
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getDidomiId(),false)).willReturn(true)
+    fun setup() {
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getDidomiId(), false)).willReturn(true)
         FeatureFlippingLocal.init(mockPrefs)
     }
 
@@ -46,11 +52,10 @@ class LuckyCartUseCaseTest {
     fun should_interact_with_repository_when_optin_on() {
         DidomiFeatureFlipping.luckyCartEnabled = true
         val useCase = LuckyCartUseCase(luckyCartRepository, storesManager)
-        given(storesManager.getStoreOrError()).willReturn(Single.just(Data.store.copy(id="01039")))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(Data.store.copy(id = "01039")))
         useCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_HOME, null).test().assertOf {
-            Mockito.verify(luckyCartRepository, once()).getAd(eq("01039"), eq(LUCKY_CART_PAGE_TYPE.PAGE_HOME), any())
+            Mockito.verify(luckyCartRepository, once())
+                .getAd(eq("01039"), eq(LUCKY_CART_PAGE_TYPE.PAGE_HOME), any())
         }
     }
-
-
 }

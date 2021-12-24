@@ -5,9 +5,11 @@ import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
-data class HomeProspectus(val name: String,
-                          val thumbnailUrl: String,
-                          val validityStartDate: ZonedDateTime,
-                          val validityEndDate: ZonedDateTime,
-                          val catalogUrl: String,
-                          val catalogId: Int) : Parcelable
+data class HomeProspectus(
+    val name: String,
+    val thumbnailUrl: String,
+    val validityStartDate: ZonedDateTime,
+    val validityEndDate: ZonedDateTime,
+    val catalogUrl: String,
+    val catalogId: Int
+) : Parcelable

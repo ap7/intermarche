@@ -29,15 +29,15 @@ class ErrorJsonTest {
 
         // Then
         Assert.assertEquals(0, values.size)
-
     }
-    @Test
-    fun should_get_name_shopping_form_error(){
-        // Given
-        val errorText ="Shopping list {{name=test}} already exists"
-        //when
-        val name = errorText.getErrorTextValues()[ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY]
-        Truth.assertThat(name).isEqualTo("test")
 
+    @Test
+    fun should_get_name_shopping_form_error() {
+        // Given
+        val errorText = "Shopping list {{name=test}} already exists"
+        // when
+        val name =
+            errorText.getErrorTextValues()[ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY]
+        Truth.assertThat(name).isEqualTo("test")
     }
 }

@@ -17,7 +17,9 @@ abstract class SignUpFlowActivity(layoutId: Int) : PagerViewBaseActivity(layoutI
                 finish()
             }
         } catch (e: UninitializedPropertyAccessException) {
-            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(e)
+            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(
+                e
+            )
         }
     }
 }

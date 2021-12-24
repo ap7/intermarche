@@ -5,13 +5,13 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.system.AndroidResources
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -28,17 +28,20 @@ class ShoppingCartSummaryTest {
 
     @Test
     fun should_format_multiple_items_count_to_label() {
-        Truth.assertThat(ShoppingCartSummary(2.2, 3).toItemCountLabel(androidResources)).isEqualTo("3 produits")
+        Truth.assertThat(ShoppingCartSummary(2.2, 3).toItemCountLabel(androidResources))
+            .isEqualTo("3 produits")
     }
 
     @Test
     fun should_format_single_item_count_to_label() {
-        Truth.assertThat(ShoppingCartSummary(2.2, 1).toItemCountLabel(androidResources)).isEqualTo("1 produit")
+        Truth.assertThat(ShoppingCartSummary(2.2, 1).toItemCountLabel(androidResources))
+            .isEqualTo("1 produit")
     }
 
     @Test
     fun should_format_single_item_count_to_label_0() {
-        Truth.assertThat(ShoppingCartSummary(2.2, 0).toItemCountLabel(androidResources)).isEqualTo("0 produit")
+        Truth.assertThat(ShoppingCartSummary(2.2, 0).toItemCountLabel(androidResources))
+            .isEqualTo("0 produit")
     }
 
     @Test
@@ -55,7 +58,7 @@ class ShoppingCartSummaryTest {
     fun should_format_shopping_cart_summary_to_cart_ui_model() {
         val shoppingCartSummary = ShoppingCartSummary(24.2, 12)
         val expected = UiCartFooter("24,20 €", "12 produits")
-        Truth.assertThat(shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)).isEqualTo(expected)
+        Truth.assertThat(shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale))
+            .isEqualTo(expected)
     }
-
 }

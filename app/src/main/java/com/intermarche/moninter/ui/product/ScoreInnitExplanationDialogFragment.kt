@@ -21,16 +21,23 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
     private var nutritionMode: Boolean = false
     private var customScore: Boolean = false
     private var bilanConso: Boolean = false
-    @Inject lateinit var viewModelFactory: InnitExplanationViewModelFactory
-    lateinit var viewModel: InnitExplanationViewModel
-    @Inject lateinit var tagManager: TagManager
 
+    @Inject
+    lateinit var viewModelFactory: InnitExplanationViewModelFactory
+    lateinit var viewModel: InnitExplanationViewModel
+
+    @Inject
+    lateinit var tagManager: TagManager
 
     companion object {
         const val NUTRITION_MODE_KEY = "nutrition_mode_key"
         const val CUSTOM_SCORE_MODE_KEY = "custom_score_mode_key"
         const val BILAN_CONSO_MODE_KEY = "bilan_conso_mode_key"
-        fun newInstance(nutritionMode: Boolean = false, customScore: Boolean = false, bilanConso: Boolean = false): ScoreInnitExplanationDialogFragment {
+        fun newInstance(
+            nutritionMode: Boolean = false,
+            customScore: Boolean = false,
+            bilanConso: Boolean = false
+        ): ScoreInnitExplanationDialogFragment {
             return ScoreInnitExplanationDialogFragment().apply {
                 arguments = Bundle().apply {
                     this.putBoolean(NUTRITION_MODE_KEY, nutritionMode)
@@ -38,7 +45,6 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
                     this.putBoolean(BILAN_CONSO_MODE_KEY, bilanConso)
                 }
             }
-
         }
 
         const val screenNameGA = "ScoreInnitExplanationDialogFragment"
@@ -63,24 +69,40 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return if (nutritionMode) {
-            val nutritionBinding = DataBindingUtil.inflate<InnitExplanationsNutritionDialogBinding>(inflater, R.layout.innit_explanations_nutrition_dialog, container, false)
+            val nutritionBinding = DataBindingUtil.inflate<InnitExplanationsNutritionDialogBinding>(
+                inflater,
+                R.layout.innit_explanations_nutrition_dialog,
+                container,
+                false
+            )
             nutritionBinding.model = viewModel as NutritionInnitExplanationViewModel
             nutritionBinding.root
         } else {
-            val scoreBinding = DataBindingUtil.inflate<InnitExplanationsDialogBinding>(inflater, R.layout.innit_explanations_dialog, container, false)
+            val scoreBinding = DataBindingUtil.inflate<InnitExplanationsDialogBinding>(
+                inflater,
+                R.layout.innit_explanations_dialog,
+                container,
+                false
+            )
             scoreBinding.model = viewModel as ScoreInnitExplanationViewModel
             scoreBinding.root
         }
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.closeDialogClicked.observe(this, Observer {
-            if (it == true) dismiss()
-        })
+        viewModel.closeDialogClicked.observe(
+            this,
+            Observer {
+                if (it == true) dismiss()
+            }
+        )
     }
 
     override fun onResume() {
@@ -90,14 +112,15 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             setGravity(Gravity.CENTER)
         }
         activity?.let {
-            tagManager.tagScreenView(context = it.baseContext,
-                                     appellant = if (nutritionMode) screenNameNutritionGA else screenNameGA,
-                                     contentSquareScreenName = if (nutritionMode) {
-                                         screenNameNutritionContentSquare
-                                     } else {
-                                         if (customScore) screenNameCustomScoreContentSquare else screenNameContentSquare
-                                     })
+            tagManager.tagScreenView(
+                context = it.baseContext,
+                appellant = if (nutritionMode) screenNameNutritionGA else screenNameGA,
+                contentSquareScreenName = if (nutritionMode) {
+                    screenNameNutritionContentSquare
+                } else {
+                    if (customScore) screenNameCustomScoreContentSquare else screenNameContentSquare
+                }
+            )
         }
-
     }
 }

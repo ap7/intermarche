@@ -23,14 +23,19 @@ import com.intermarche.moninter.R.drawable
  * action of removing the item from the recycler is not done automatically by this callback, the action has to be
  * performed inside the [deleteItem] action.
  */
-class SwipeDismissCallbacks(context: Context,
-                            private val isDismissable: (Int) -> Boolean,
-                            private val deleteItem: (Int) -> Unit) : Callback() {
+class SwipeDismissCallbacks(
+    context: Context,
+    private val isDismissable: (Int) -> Boolean,
+    private val deleteItem: (Int) -> Unit
+) : Callback() {
 
     private val dismissDrawable = ContextCompat.getDrawable(context, drawable.ic_trash_white)
-    private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
-    private val drawableWidth = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
-    private val hMargins = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
+    private val drawableHeight =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
+    private val drawableWidth =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
+    private val hMargins =
+        context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
     private val bgRect = Rect()
     private val bgPaint = Paint().apply {
         color = ContextCompat.getColor(context, R.color.intermarche_red)
@@ -45,13 +50,25 @@ class SwipeDismissCallbacks(context: Context,
         }
     }
 
-    override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder): Boolean = false // Not handled
+    override fun onMove(
+        recyclerView: RecyclerView,
+        viewHolder: ViewHolder,
+        target: ViewHolder
+    ): Boolean = false // Not handled
 
     override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
         deleteItem(viewHolder.adapterPosition)
     }
 
-    override fun onChildDraw(c: Canvas, recyclerView: RecyclerView, viewHolder: ViewHolder, dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean) {
+    override fun onChildDraw(
+        c: Canvas,
+        recyclerView: RecyclerView,
+        viewHolder: ViewHolder,
+        dX: Float,
+        dY: Float,
+        actionState: Int,
+        isCurrentlyActive: Boolean
+    ) {
         val itemView = viewHolder.itemView
         val itemHeight = itemView.bottom - itemView.top
 

@@ -5,7 +5,6 @@ import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
-
 class CheckoutSignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
 
     companion object {

@@ -11,8 +11,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.*
+import androidx.compose.material.ExperimentalMaterialApi
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
@@ -25,16 +24,18 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
-    //================================================
+    // ================================================
     // Companion object
-    //================================================
+    // ================================================
 
     companion object {
         private const val LOYALTY_PENDING_SCREEN_NAME = "screen_loyalty_pending"
@@ -42,16 +43,17 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
         private const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
-        fun createIntent(source: Context, customContext: Type? = null) = source.intentFor<LoyaltyActivity>().apply {
-            customContext?.let {
-                putExtra(CUSTOM_CONTEXT, it)
+        fun createIntent(source: Context, customContext: Type? = null) =
+            source.intentFor<LoyaltyActivity>().apply {
+                customContext?.let {
+                    putExtra(CUSTOM_CONTEXT, it)
+                }
             }
-        }
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     private var loyaltyReceiver: LoyaltyCardActivationReceiver? = null
 
@@ -64,9 +66,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private lateinit var viewModel: LoyaltyViewModel
     private val bindings by bind<LoyaltyActivityBinding>(R.id.loyalty_layout)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     private var alertDialog: AlertDialog? = null
 
@@ -115,11 +117,19 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         bindings.lifecycleOwner = this
         if (FeatureFlippingConfig.isOptimFidEnabled()) {
             bindings.composeLoyalty.setContent {
-                LoyaltyInfo(viewModel, onClickDiscount = { showAdvantages() }, onLowBudgetClicked = { openCustomTab(Uri.parse(getString(R.string.loyalty_low_budget_url))) })
+                LoyaltyInfo(
+                    viewModel,
+                    onClickDiscount = { showAdvantages() },
+                    onLowBudgetClicked = { openCustomTab(Uri.parse(getString(R.string.loyalty_low_budget_url))) }
+                )
             }
         }
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
-            tagManager.tagEvent(this, eventLabel = getString(R.string.interaction_loyalty_show_card_paysage), appellant = getString(R.string.interaction_loyalty_show_card))
+            tagManager.tagEvent(
+                this,
+                eventLabel = getString(R.string.interaction_loyalty_show_card_paysage),
+                appellant = getString(R.string.interaction_loyalty_show_card)
+            )
             showFullScreen()
         }
 
@@ -144,7 +154,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             onLinkLoyalty(false, null)
         }
         viewModel.actionGoToCreateLoyalty.observe(this) {
-            tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
+            tagManager.tagEvent(
+                this,
+                getString(R.string.interaction_loyalty_has_card_association),
+                null
+            )
             onCreateLoyalty(false, null)
         }
         viewModel.actionShowFullScreenCard.observe(this, ::showFullScreen)
@@ -159,9 +173,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
 
         viewModel.actionShowAuthenticateOrSigintUp.observe(this) {
-            goTo(LoyaltyAuthenticationActivity.createIntent(
+            goTo(
+                LoyaltyAuthenticationActivity.createIntent(
                     this,
-                    viewModel.cardCreationRequestNotAuth ?: false), REQUEST_SIGN_IN)
+                    viewModel.cardCreationRequestNotAuth ?: false
+                ),
+                REQUEST_SIGN_IN
+            )
         }
 
         viewModel.actionShowCreationLoyaltyFlow.observe(this) {
@@ -202,7 +220,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         loyaltyReceiver = viewModel.loyaltyActivationReceiverRegistration {
             viewModel.refreshData(true)
         }?.also {
-            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+            registerReceiver(
+                it,
+                IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED)
+            )
         }
     }
 
@@ -250,7 +271,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 true
             }
             R.id.loyalty_delete_menu_item_delete -> {
-                startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
+                startActivityForResult(
+                    LoyaltyDeleteActivity.createIntent(this),
+                    DELETE_REQUEST_CODE
+                )
                 true
             }
             R.id.loyalty_menu_conditions -> {
@@ -258,7 +282,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 true
             }
             R.id.loyalty_activate_new_card -> {
-                tagManager.tagEvent(this, getString(R.string.interaction_sscard_activate), eventLabel = null)
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_sscard_activate),
+                    eventLabel = null
+                )
                 startActivity(LoyaltyLinkingActivity.createIntent(this))
                 true
             }
@@ -266,32 +294,43 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
-//================================================
+// ================================================
     // BaseActivity
-    //================================================
+    // ================================================
 
     override fun shouldLockOrientation() = false
 
-    //================================================
+    // ================================================
     // Private methods
-    //================================================
+    // ================================================
 
     private fun showFullScreen() = goTo(FullScreenLoyaltyCardActivity.createIntent(this))
 
     override fun sendScreenTag() {
-        //Send tag manually
+        // Send tag manually
     }
 
-
-    fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle, customContext = intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type))
+    fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(
+        LoyaltyLinkingActivity.createIntent(
+            source = this,
+            flowAccountCreation = flowAccountCreation,
+            credentialsBundle = credentialsBundle,
+            customContext = intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type
+        )
+    )
 
     fun onCreateLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) {
-        tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
-        goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
+        tagManager.tagEvent(
+            this,
+            getString(R.string.interaction_loyalty_has_card_association),
+            null
+        )
+        goTo(
+            LoyaltyStoreActivity.createIntent(
+                source = this,
+                flowAccountCreation = flowAccountCreation,
+                credentialsBundle = credentialsBundle
+            )
+        )
     }
 }
-
-
-
-
-

@@ -3,14 +3,12 @@ package com.intermarche.moninter.i_processor
 import com.intermarche.moninter.i_annotation.FeatureFlippingSource
 import com.squareup.kotlinpoet.FileSpec
 import java.io.File
-import java.lang.IllegalStateException
 import java.net.URI
 import javax.annotation.processing.AbstractProcessor
 import javax.annotation.processing.RoundEnvironment
 import javax.annotation.processing.SupportedSourceVersion
 import javax.lang.model.SourceVersion
 import javax.lang.model.element.TypeElement
-
 
 @SupportedSourceVersion(SourceVersion.RELEASE_8)
 class Processor : AbstractProcessor() {
@@ -21,30 +19,38 @@ class Processor : AbstractProcessor() {
     }
 
     override fun getSupportedAnnotationTypes() =
-            mutableSetOf(FeatureFlippingSource::class.java.canonicalName)
+        mutableSetOf(FeatureFlippingSource::class.java.canonicalName)
 
-    override fun process(annotations: MutableSet<out TypeElement>?,
-                         roundEnv: RoundEnvironment): Boolean {
+    override fun process(
+        annotations: MutableSet<out TypeElement>?,
+        roundEnv: RoundEnvironment
+    ): Boolean {
         val kaptKotlinGeneratedDir =
-                processingEnv.options[KAPT_KOTLIN_GENERATED_OPTION_NAME]
-                        ?: return false
+            processingEnv.options[KAPT_KOTLIN_GENERATED_OPTION_NAME]
+                ?: return false
 
         roundEnv.getElementsAnnotatedWith(FeatureFlippingSource::class.java)
-                .forEach {
-                    val annotation = it.getAnnotation(FeatureFlippingSource::class.java)
+            .forEach {
+                val annotation = it.getAnnotation(FeatureFlippingSource::class.java)
 
+                val featureFlippingFile = findResource(annotation.source)
 
-                    val featureFlippingFile = findResource(annotation.source)
-
-                    if (!featureFlippingFile.exists()){
-                        throw IllegalStateException("Resource file with the name ${annotation.source} does not exist")
-                    }
-
-                    FileSpec.builder(processingEnv.elementUtils.getPackageOf(it).toString(), FEATURE_FLIPPING_CONFIG_FILE_NAME)
-                            .addType(ConfigBuilder(featureFlippingFile).build(FEATURE_FLIPPING_CONFIG_FILE_NAME))
-                            .build()
-                            .writeTo(File(kaptKotlinGeneratedDir))
+                if (!featureFlippingFile.exists()) {
+                    throw IllegalStateException("Resource file with the name ${annotation.source} does not exist")
                 }
+
+                FileSpec.builder(
+                    processingEnv.elementUtils.getPackageOf(it).toString(),
+                    FEATURE_FLIPPING_CONFIG_FILE_NAME
+                )
+                    .addType(
+                        ConfigBuilder(featureFlippingFile).build(
+                            FEATURE_FLIPPING_CONFIG_FILE_NAME
+                        )
+                    )
+                    .build()
+                    .writeTo(File(kaptKotlinGeneratedDir))
+            }
         return true // 5
     }
 
@@ -61,9 +67,9 @@ class Processor : AbstractProcessor() {
         }
         val cleanURI = URI(dummySourceFilePath)
         val dummyFile = File(cleanURI)
-        val projectRoot = dummyFile.parentFile.parentFile.parentFile.parentFile.parentFile.parentFile
+        val projectRoot =
+            dummyFile.parentFile.parentFile.parentFile.parentFile.parentFile.parentFile
 
         return File(projectRoot.absolutePath + "/src/main/resources/$filename")
     }
-
 }

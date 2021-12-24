@@ -5,8 +5,8 @@ import android.content.SharedPreferences
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import io.reactivex.Single
-import timber.log.Timber
 import java.util.UUID
+import timber.log.Timber
 
 class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
     private var sessionId: String? = null
@@ -16,8 +16,8 @@ class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
         private const val AD_CLIENT_SHARED_PREF = "AD_CLIENT_SHARED_PREF"
     }
 
-    private val adIdClientSharedPref: SharedPreferences = context.getSharedPreferences(AD_CLIENT_SHARED_PREF, Context.MODE_PRIVATE)
-
+    private val adIdClientSharedPref: SharedPreferences =
+        context.getSharedPreferences(AD_CLIENT_SHARED_PREF, Context.MODE_PRIVATE)
 
     private fun randomUUID() = UUID.randomUUID().toString()
 

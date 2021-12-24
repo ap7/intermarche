@@ -4,17 +4,19 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Gender
 import io.reactivex.Completable
+import java.util.concurrent.atomic.AtomicReference
 import org.threeten.bp.Duration
 import org.threeten.bp.LocalDate
 import org.threeten.bp.temporal.ChronoUnit
 import timber.log.Timber
-import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Process an account synchronization : fetch data from network, store it inside local storage.
  */
-class SyncAccountInteractor(private val syncAccountService: SyncAccountService,
-                            private val cacheDuration: Duration = Duration.of(30, ChronoUnit.SECONDS)) {
+class SyncAccountInteractor(
+    private val syncAccountService: SyncAccountService,
+    private val cacheDuration: Duration = Duration.of(30, ChronoUnit.SECONDS)
+) {
 
     private val lastTry = AtomicReference<Pair<Long, Completable>>(Pair(0, Completable.complete()))
 
@@ -33,14 +35,14 @@ class SyncAccountInteractor(private val syncAccountService: SyncAccountService,
         }
 
         return syncAccountService.syncUserInfo(squashDataOnFailure = false)
-                .cache() // When user attaches to this completable
-                .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
+            .cache() // When user attaches to this completable
+            .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
     }
-    fun reinitCache(){
+
+    fun reinitCache() {
         lastTry.set(Pair(0, Completable.complete()))
     }
 }
-
 
 /**
  * Interactor to submit at the same time :
@@ -48,32 +50,43 @@ class SyncAccountInteractor(private val syncAccountService: SyncAccountService,
  * - the user's choice to activate the SMS optin
  * This atomicity is interesting to guarantee conformity with GRPD : cell number is not saved if optin activation fails
  */
-class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePreferences, private val accountService: AccountService) {
+class SubmitSmsOptinAndPhoneInteractor(
+    private val onlinePreferences: OnlinePreferences,
+    private val accountService: AccountService
+) {
     fun activateSmsOptinWithPhone(cellPhone: String): Completable {
         val accountId = onlinePreferences.getAuthProfile()?.accountId
-                ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
+            ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
 
-        return accountService.updateAccount(accountId, AccountRequestBuilder.createAccountRequest {
-            this.cellPhone = cellPhone
-            optins {
-                smsItm = true
+        return accountService.updateAccount(
+            accountId,
+            AccountRequestBuilder.createAccountRequest {
+                this.cellPhone = cellPhone
+                optins {
+                    smsItm = true
+                }
             }
-        })
+        )
     }
 }
 
-class UpdateProfileInteractor(private val accountService: AccountService, private val userProfile: UserProfile) {
+class UpdateProfileInteractor(
+    private val accountService: AccountService,
+    private val userProfile: UserProfile
+) {
 
-    fun doUpdate(gender: Gender,
-                 phone: String?,
-                 cellPhone: String?,
-                 birthDate: LocalDate?,
-                 companyName: String?,
-                 siren: String?,
-                 removeLoyaltyOnConflict: Boolean = false): Completable {
+    fun doUpdate(
+        gender: Gender,
+        phone: String?,
+        cellPhone: String?,
+        birthDate: LocalDate?,
+        companyName: String?,
+        siren: String?,
+        removeLoyaltyOnConflict: Boolean = false
+    ): Completable {
 
         val account = userProfile.getAccount()
-                ?: return Completable.error(IllegalStateException("An account should be set at that point"))
+            ?: return Completable.error(IllegalStateException("An account should be set at that point"))
 
         val conflictOnLoyalty = when {
             !account.isLoyaltyPending && account.loyaltyCard == null -> false
@@ -105,5 +118,6 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
         }
     }
 
-    class WarningOnLostLoyaltyException : Exception("Loyalty will be lost because a loyalty-bound data has changed ! Use force=true to bypass (and lose the loyalty card).")
+    class WarningOnLostLoyaltyException :
+        Exception("Loyalty will be lost because a loyalty-bound data has changed ! Use force=true to bypass (and lose the loyalty card).")
 }

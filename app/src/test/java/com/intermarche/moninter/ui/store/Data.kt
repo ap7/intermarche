@@ -15,25 +15,32 @@ class Data {
 
     class Domain {
 
-        val store = Store(id = "storeId",
-                          tradeNameLabel = "tradeNameLabel",
-                          modelLabel = "modelLabel",
-                          contact = Store.Contact("tel", "mail", "fax", "mobile"),
-                          address = Store.Address("address", null,
-                                                  LatLon(0.0, 0.0),
-                                                  "postCode",
-                                                  "townLabel",
-                                                  "region"),
-                          services = listOf(Store.Service("serviceCode", "serviceName")),
-                          eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = emptyList(),
-                          distance = 1,
-                          geoIdentity = null,
-                          exceptionalDates = null)
+        val store = Store(
+            id = "storeId",
+            tradeNameLabel = "tradeNameLabel",
+            modelLabel = "modelLabel",
+            contact = Store.Contact("tel", "mail", "fax", "mobile"),
+            address = Store.Address(
+                "address", null,
+                LatLon(0.0, 0.0),
+                "postCode",
+                "townLabel",
+                "region"
+            ),
+            services = listOf(Store.Service("serviceCode", "serviceName")),
+            eCommerceServices = listOf(
+                Store.ECommerceService(Store.AccessMode.DRIVE),
+                Store.ECommerceService(Store.AccessMode.DRIVE24)
+            ),
+            openingDays = emptyList(),
+            distance = 1,
+            geoIdentity = null,
+            exceptionalDates = null
+        )
     }
 
-
     private val cal = Calendar.getInstance()
+
     init {
         cal.set(Calendar.YEAR, 2020)
         cal.set(Calendar.MONTH, 8)
@@ -46,27 +53,29 @@ class Data {
 
     val gasPricesUpdateDate = cal.time
     val gasPrices = listOf(
-            GasPrice(
-                    type = E10,
-                    name = "E10",
-                    price = 1.275,
-                    updateDate = gasPricesUpdateDate),
-            GasPrice(
-                    type = SP98,
-                    name = "SP98",
-                    price = 1.349,
-                    updateDate = gasPricesUpdateDate),
-            GasPrice(
-                    type = SP95,
-                    name = "SP95",
-                    price = 1.329,
-                    updateDate = gasPricesUpdateDate),
-            GasPrice(
-                    type = GAZOLE,
-                    name = "Gazole",
-                    price = 1.179,
-                    updateDate = gasPricesUpdateDate)
+        GasPrice(
+            type = E10,
+            name = "E10",
+            price = 1.275,
+            updateDate = gasPricesUpdateDate
+        ),
+        GasPrice(
+            type = SP98,
+            name = "SP98",
+            price = 1.349,
+            updateDate = gasPricesUpdateDate
+        ),
+        GasPrice(
+            type = SP95,
+            name = "SP95",
+            price = 1.329,
+            updateDate = gasPricesUpdateDate
+        ),
+        GasPrice(
+            type = GAZOLE,
+            name = "Gazole",
+            price = 1.179,
+            updateDate = gasPricesUpdateDate
+        )
     )
-
 }
-

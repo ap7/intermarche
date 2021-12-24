@@ -3,9 +3,9 @@ package com.intermarche.moninter.utils
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.exceptions.UndeliverableException
 import io.reactivex.plugins.RxJavaPlugins
-import timber.log.Timber
 import java.io.IOException
 import java.net.SocketException
+import timber.log.Timber
 
 object RxErrorHandlerManager {
     var isHandlerInitialized = false
@@ -49,5 +49,4 @@ object RxErrorHandlerManager {
             isHandlerInitialized = true
         }
     }
-
 }

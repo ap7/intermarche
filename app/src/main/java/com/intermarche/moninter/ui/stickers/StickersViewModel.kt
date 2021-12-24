@@ -19,13 +19,14 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.security.InvalidParameterException
+import timber.log.Timber
 
 class StickersViewModel(
-        private val isHighlightShownUseCase: IsHighlightShownUseCase,
-        private val stickersUseCase: StickersUseCase,
-        private val filterOperationCode: String?) : ViewModel() {
+    private val isHighlightShownUseCase: IsHighlightShownUseCase,
+    private val stickersUseCase: StickersUseCase,
+    private val filterOperationCode: String?
+) : ViewModel() {
 
     val actionShowOnboarding = EmptyLiveEvent()
 
@@ -54,10 +55,11 @@ class StickersViewModel(
             return when (modelClass) {
                 StickersManualViewModel::class.java ->
                     StickersManualViewModel(
-                            this@StickersViewModel,
-                            isHighlightShownUseCase,
-                            stickersUseCase,
-                            isShowManualOnStart)
+                        this@StickersViewModel,
+                        isHighlightShownUseCase,
+                        stickersUseCase,
+                        isShowManualOnStart
+                    )
                 else -> throw InvalidParameterException()
             } as T
         }
@@ -77,15 +79,17 @@ class StickersViewModel(
 
     fun refreshBalances() {
         compositeDisposable += stickersUseCase.refreshBalances()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::displayOperations, ::displayError)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(::displayOperations, ::displayError)
     }
 
     fun hasSeenManual() {
         isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_MANUAL)
         if (isHighlightShownUseCase.canShowHighlight(
-                        Highlights.STICKERS_HIGHLIGHT_ONBOARDING)) {
+                Highlights.STICKERS_HIGHLIGHT_ONBOARDING
+            )
+        ) {
             actionShowOnboarding.pushEvent()
         }
     }
@@ -103,48 +107,57 @@ class StickersViewModel(
                 StickersItemViewModel(it, this)
             }
         } else {
-            stickers.value = listOf(EmptyStateViewModel(
+            stickers.value = listOf(
+                EmptyStateViewModel(
                     titleRes = R.string.stickers_nocampaign_title,
                     imageRes = drawable.img_stickers_fid,
                     infoRes = R.string.stickers_nocampaign_desc,
-                    actions = emptyList()))
+                    actions = emptyList()
+                )
+            )
         }
     }
 
     private fun displayError(throwable: Throwable) {
         Timber.e(throwable)
-        stickers.value = listOf(EmptyStateViewModel(
+        stickers.value = listOf(
+            EmptyStateViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = drawable.img_warning_connect,
-                actions = emptyList()))
+                actions = emptyList()
+            )
+        )
     }
 
     init {
         compositeDisposable += stickersUseCase.isPilotPdv()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isPilotPdv ->
-                    highlightBalanceDesc = if (isPilotPdv)
-                            R.string.stickers_highlights_balance
-                        else R.string.stickers_highlights_balance_nopilot
-                 },{ Timber.e(it) })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ isPilotPdv ->
+                highlightBalanceDesc = if (isPilotPdv)
+                    R.string.stickers_highlights_balance
+                else R.string.stickers_highlights_balance_nopilot
+            }, { Timber.e(it) })
 
         compositeDisposable += stickersUseCase.getOperations()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::displayOperations, ::displayError)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(::displayOperations, ::displayError)
     }
 }
 
-
 class StickersViewModelFactoryBuilder(
-        private val isHighlightShownUseCase: IsHighlightShownUseCase,
-        private val stickersUseCase: StickersUseCase
+    private val isHighlightShownUseCase: IsHighlightShownUseCase,
+    private val stickersUseCase: StickersUseCase
 ) {
     fun build(operationCode: String?): Factory {
-        return object: Factory {
+        return object : Factory {
             override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-                return StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode) as T
+                return StickersViewModel(
+                    isHighlightShownUseCase,
+                    stickersUseCase,
+                    operationCode
+                ) as T
             }
         }
     }

@@ -18,17 +18,22 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.concurrent.TimeUnit
+import timber.log.Timber
 
-class MemoInputViewModelFactory(private val autoCompleteUseCase: AutoCompleteUseCase, private val storesManager: UserStoresManager) : ViewModelProvider.Factory {
+class MemoInputViewModelFactory(
+    private val autoCompleteUseCase: AutoCompleteUseCase,
+    private val storesManager: UserStoresManager
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return MemoInputViewModel(autoCompleteUseCase, storesManager) as T
     }
-
 }
 
-class MemoInputViewModel(private val autoCompleteUseCase: AutoCompleteUseCase, private val storesManager: UserStoresManager) : ViewModel() {
+class MemoInputViewModel(
+    private val autoCompleteUseCase: AutoCompleteUseCase,
+    private val storesManager: UserStoresManager
+) : ViewModel() {
     private var currentStoreId: String? = null
 
     private val _state = MutableLiveData<State>()
@@ -41,49 +46,58 @@ class MemoInputViewModel(private val autoCompleteUseCase: AutoCompleteUseCase, p
 
     private val currentTermsBehavior = BehaviorSubject.createDefault<String>("")
 
-
     fun getDecorations(context: Context): Collection<RecyclerView.ItemDecoration> = listOf(
-            DividerItemDecoration(context, RecyclerView.VERTICAL).apply {
-                ContextCompat.getDrawable(context, R.drawable.recyclerview_memo_horizontal_divider)?.let {
+        DividerItemDecoration(context, RecyclerView.VERTICAL).apply {
+            ContextCompat.getDrawable(context, R.drawable.recyclerview_memo_horizontal_divider)
+                ?.let {
                     setDrawable(it)
                 }
-            }
+        }
     )
 
     init {
         compositeDisposable += currentTermsBehavior
-                .debounce(ProductSearchAutocompleteViewModel.debounceAutoComplete, TimeUnit.MILLISECONDS)
-                .subscribe({ keyWord ->
-                    if (keyWord.length > 2) {
-                        observerStoreId()
-                                .flatMap { storeId ->
-                                    autoCompleteUseCase.execute(storeId = storeId, keyWord = keyWord)
-                                }
-                                .map { results ->
-                                    results.map { SearchSuggestionPropositionsViewHolder(suggestion = it, searchTerm = keyWord, onChoose = ::onChooseProposition) }
-                                }
-                                .subscribeOn(ItmSchedulers.io())
-                                .observeOn(ItmSchedulers.mainThread())
-                                .doOnSubscribe {
-                                    _state.postValue(State.Loading(_state.value?.suggestionsLoaded
-                                            ?: emptyList()))
-                                }.subscribe({
-                                    _state.value = State.SuggestionsState(it)
-                                }, {
-                                    Timber.e(it.toString())
-                                    _state.value = State.SuggestionsState(_state.value?.suggestionsLoaded
-                                            ?: emptyList())
-                                })
-
-                    }
-
-                }, {
-
-                })
-
-
+            .debounce(
+                ProductSearchAutocompleteViewModel.debounceAutoComplete,
+                TimeUnit.MILLISECONDS
+            )
+            .subscribe({ keyWord ->
+                if (keyWord.length > 2) {
+                    observerStoreId()
+                        .flatMap { storeId ->
+                            autoCompleteUseCase.execute(storeId = storeId, keyWord = keyWord)
+                        }
+                        .map { results ->
+                            results.map {
+                                SearchSuggestionPropositionsViewHolder(
+                                    suggestion = it,
+                                    searchTerm = keyWord,
+                                    onChoose = ::onChooseProposition
+                                )
+                            }
+                        }
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .doOnSubscribe {
+                            _state.postValue(
+                                State.Loading(
+                                    _state.value?.suggestionsLoaded
+                                        ?: emptyList()
+                                )
+                            )
+                        }.subscribe({
+                            _state.value = State.SuggestionsState(it)
+                        }, {
+                            Timber.e(it.toString())
+                            _state.value = State.SuggestionsState(
+                                _state.value?.suggestionsLoaded
+                                    ?: emptyList()
+                            )
+                        })
+                }
+            }, {
+            })
     }
-
 
     fun dispatchUserIntent(userIntent: UserIntent) {
         when (userIntent) {
@@ -96,13 +110,12 @@ class MemoInputViewModel(private val autoCompleteUseCase: AutoCompleteUseCase, p
     private fun observerStoreId(): Single<String> {
         return if (currentStoreId != null) {
             Single.just(currentStoreId)
-
         } else {
             storesManager.getStoreOrError()
-                    .map {
-                        currentStoreId = it.id
-                        it.id
-                    }
+                .map {
+                    currentStoreId = it.id
+                    it.id
+                }
         }
     }
 
@@ -119,10 +132,20 @@ class MemoInputViewModel(private val autoCompleteUseCase: AutoCompleteUseCase, p
         super.onCleared()
     }
 
+    sealed class State(
+        val isLoading: Boolean,
+        open val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+    ) {
+        data class Loading(
+            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+        ) :
+            State(isLoading = true, suggestionsLoaded = suggestionsLoaded)
 
-    sealed class State(val isLoading: Boolean, open val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>) {
-        data class Loading(override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>) : State(isLoading = true, suggestionsLoaded = suggestionsLoaded)
-        data class SuggestionsState(override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>) : State(isLoading = false, suggestionsLoaded = suggestionsLoaded)
+        data class SuggestionsState(
+            override val suggestionsLoaded: List<SearchSuggestionPropositionsViewHolder>
+        ) :
+            State(isLoading = false, suggestionsLoaded = suggestionsLoaded)
+
         object Empty : State(false, emptyList())
     }
 
@@ -134,4 +157,3 @@ class MemoInputViewModel(private val autoCompleteUseCase: AutoCompleteUseCase, p
         data class ClickAutoComlepteItem(val text: String) : UserEvent()
     }
 }
-

@@ -4,14 +4,18 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.tagdebug.TagDebugDetailModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.tagdebug.TagDebugDetailModel" />
     </data>
 
-    <androidx.cardview.widget.CardView android:layout_width="match_parent"
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/value_8dp">
 
-        <TextView style="@style/AppTheme.TextAppearance.Title.H3.Regular"
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H3.Regular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/value_8dp"

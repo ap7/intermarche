@@ -1,20 +1,13 @@
 package com.intermarche.moninter.ui.widget
 
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
-import androidx.annotation.ColorRes
-import androidx.annotation.Dimension
 import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.tint
-
 
 class FilterChip : LinearLayout {
 
@@ -27,7 +20,11 @@ class FilterChip : LinearLayout {
         init()
     }
 
-    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    ) {
         init()
     }
 
@@ -37,7 +34,6 @@ class FilterChip : LinearLayout {
     private fun init() {
         inflate(R.layout.chip_view, true)
     }
-
 
     override fun onFinishInflate() {
         chipText = findViewById(R.id.chip_view_text)

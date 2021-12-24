@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-    >
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel" />
     </data>
 
     <androidx.cardview.widget.CardView
@@ -22,8 +21,7 @@
             android:background="@drawable/bg_craft_texture"
             android:importantForAccessibility="no"
             android:adjustViewBounds="true"
-            android:scaleType="centerCrop"
-            />
+            android:scaleType="centerCrop" />
 
         <LinearLayout
             visible="@{model != null}"
@@ -42,7 +40,7 @@
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/bg_round_rectangle"
                 android:paddingEnd="@dimen/value_8dp"
-                android:paddingStart="@dimen/value_8dp"/>
+                android:paddingStart="@dimen/value_8dp" />
 
             <TextView
                 android:id="@+id/loyalty_discounts_sentence"
@@ -52,8 +50,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="@dimen/value_8dp"
                 android:layout_weight="1"
-                android:text="@string/loyalty_discounts_contents"
-                />
+                android:text="@string/loyalty_discounts_contents" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

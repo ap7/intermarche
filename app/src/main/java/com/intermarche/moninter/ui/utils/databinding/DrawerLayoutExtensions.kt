@@ -9,7 +9,11 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
 
 @BindingAdapter("isOpen", "changeEvent", requireAll = false)
-fun openDrawerLayout(drawerLayout: DrawerLayout, isOpen: Boolean, changeEvent: InverseBindingListener?) {
+fun openDrawerLayout(
+    drawerLayout: DrawerLayout,
+    isOpen: Boolean,
+    changeEvent: InverseBindingListener?
+) {
     if (isOpen) drawerLayout.openDrawer(GravityCompat.END)
     else drawerLayout.closeDrawer(GravityCompat.END)
 

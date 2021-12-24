@@ -13,15 +13,16 @@ import io.reactivex.Single
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class GetOrderValidationUseCase(
-        private val paymentRepository: PaymentRepository,
-        private val orderValidationRepository: OrderValidationRepository,
-        private val onlinePreferences: OnlinePreferences,
-        private val shoppingCartRepository: ShoppingCartRepository,
-        private val checkoutInfosRepository: CheckoutInfosRepository,
-        private val errorMapper: ErrorMapper) {
+    private val paymentRepository: PaymentRepository,
+    private val orderValidationRepository: OrderValidationRepository,
+    private val onlinePreferences: OnlinePreferences,
+    private val shoppingCartRepository: ShoppingCartRepository,
+    private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val errorMapper: ErrorMapper
+) {
 
     companion object {
-        private const val VALIDATION_DEBOUNCE_TIME : Long = 1000
+        private const val VALIDATION_DEBOUNCE_TIME: Long = 1000
     }
 
     fun validateOrder(token: String): Completable {
@@ -34,22 +35,22 @@ class GetOrderValidationUseCase(
             val rcId = onlinePreferences.getAuthProfile()?.accountId
             rcId?.let {
                 orderValidationRepository.validateOrder(token, it)
-                        .onErrorResumeNext {
-                            Single.error(errorMapper.getErrorFromException(it))
-                        }
-                        .toObservable()
-                        .debounce(VALIDATION_DEBOUNCE_TIME, MILLISECONDS)
-                        .flatMapCompletable {
-                            checkoutInfosRepository.setOrderRecap(it)
-                            orderWasPaid()
-                        }
+                    .onErrorResumeNext {
+                        Single.error(errorMapper.getErrorFromException(it))
+                    }
+                    .toObservable()
+                    .debounce(VALIDATION_DEBOUNCE_TIME, MILLISECONDS)
+                    .flatMapCompletable {
+                        checkoutInfosRepository.setOrderRecap(it)
+                        orderWasPaid()
+                    }
             } ?: Completable.error(Throwable("no account found"))
         } else {
             paymentRepository.getCommandValidation(token)
-                    .flatMapCompletable {
-                        checkoutInfosRepository.setOrderRecap(null, it.commandId)
-                        orderWasPaid()
-                    }
+                .flatMapCompletable {
+                    checkoutInfosRepository.setOrderRecap(null, it.commandId)
+                    orderWasPaid()
+                }
         }
     }
 
@@ -73,5 +74,4 @@ class GetOrderValidationUseCase(
     fun getAccountId(): String? {
         return onlinePreferences.getAuthProfile()?.accountId
     }
-
 }

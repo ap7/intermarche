@@ -9,7 +9,11 @@ import org.hamcrest.TypeSafeMatcher
 
 private const val NO_VIEW_ID: Int = -1
 
-fun atPositionOnFixedList(@IdRes listId: Int, position: Int, @IdRes targetViewId: Int = NO_VIEW_ID): Matcher<View> {
+fun atPositionOnFixedList(
+    @IdRes listId: Int,
+    position: Int,
+    @IdRes targetViewId: Int = NO_VIEW_ID
+): Matcher<View> {
     return object : TypeSafeMatcher<View>() {
         override fun describeTo(description: Description) {
             description.appendText("not found in list with id $listId at position $position")

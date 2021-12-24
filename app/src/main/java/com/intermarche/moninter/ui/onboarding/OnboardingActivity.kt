@@ -15,20 +15,22 @@ import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.Onboardi
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.PagerViewBaseActivity
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toJavaArrayList
 import com.pixelcan.inkpageindicator.InkPageIndicator
-import java.util.ArrayList
-
 
 class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     override var id: Int? = R.id.onboarding_pager
     override var screenNamesList: List<String>? = emptyList()
 
     companion object {
-        fun createIntent(source: Activity, isUpdate: Boolean, templatesList: List<PageTemplate>) = source.intentFor<OnboardingActivity>().apply {
-            putParcelableArrayListExtra(ONBOARDING_TEMPLATES, templatesList.toJavaArrayList())
-            putExtra(ONBOARDING_UPDATE, isUpdate)
-        }
+        fun createIntent(source: Activity, isUpdate: Boolean, templatesList: List<PageTemplate>) =
+            source.intentFor<OnboardingActivity>().apply {
+                putParcelableArrayListExtra(ONBOARDING_TEMPLATES, templatesList.toJavaArrayList())
+                putExtra(ONBOARDING_UPDATE, isUpdate)
+            }
 
         const val SHOW_ON_BOARDING_REQUEST = 1300
         const val ONBOARDING_TEMPLATES = "ONBOARDING_TEMPLATES"
@@ -48,16 +50,26 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         pagerView?.apply {
-            val templates = intent.extras?.getParcelableArrayList<PageTemplate>(ONBOARDING_TEMPLATES)!!
+            val templates =
+                intent.extras?.getParcelableArrayList<PageTemplate>(ONBOARDING_TEMPLATES)!!
             val isUpdate = intent.extras?.getBoolean(ONBOARDING_UPDATE, false) ?: false
             screenNamesList = templates.mapNotNull { it.gaScreenName }
             val dataset = getDatasetFromState(templates, isUpdate)
             viewModel.updateDataset(dataset)
-            adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager, dataset)
+            adapter = OnboardingFragmentPagerAdapter(
+                this@OnboardingActivity,
+                supportFragmentManager,
+                dataset
+            )
 
             addOnPageChangeListener(object : OnPageChangeListener {
                 override fun onPageScrollStateChanged(state: Int) {}
-                override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
+                override fun onPageScrolled(
+                    position: Int,
+                    positionOffset: Float,
+                    positionOffsetPixels: Int
+                ) {
+                }
 
                 override fun onPageSelected(position: Int) {
                     viewModel.updateCurrentPosition(position)
@@ -66,39 +78,58 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
             pagerIndicator.setViewPager(pagerView)
         }
 
-        viewModel.actionLiveData.observe(this, Observer {
-            when (it) {
-                OnboardingActions.FINISH -> {
-                    finish()
-                }
-                OnboardingActions.NEXT -> {
-                    pagerView?.apply {
-                        currentItem++
+        viewModel.actionLiveData.observe(
+            this,
+            Observer {
+                when (it) {
+                    OnboardingActions.FINISH -> {
+                        finish()
                     }
-                }
-                OnboardingActions.REDIRECTION -> {
-                    val intentRedirection = Intent()
-                    intentRedirection.apply {
-                        putExtra(ONBOARDING_REDIRECTION_KEY, it.dataId)
+                    OnboardingActions.NEXT -> {
+                        pagerView?.apply {
+                            currentItem++
+                        }
                     }
-                    setResult(RESULT_OK, intentRedirection)
-                    finish()
+                    OnboardingActions.REDIRECTION -> {
+                        val intentRedirection = Intent()
+                        intentRedirection.apply {
+                            putExtra(ONBOARDING_REDIRECTION_KEY, it.dataId)
+                        }
+                        setResult(RESULT_OK, intentRedirection)
+                        finish()
+                    }
                 }
             }
-        })
+        )
         viewModel.updateCurrentPosition(0)
     }
 
-    private fun getDatasetFromState(templates: ArrayList<PageTemplate>, isUpdate: Boolean): List<OnBoardingFragmentViewHolder> {
+    private fun getDatasetFromState(
+        templates: ArrayList<PageTemplate>,
+        isUpdate: Boolean
+    ): List<OnBoardingFragmentViewHolder> {
         return arrayListOf<OnBoardingFragmentViewHolder>().apply {
             templates.map {
-                add(OnBoardingFragmentViewHolder(it.image, it.title, it.description, it.firstCta, it.secondCta, isUpdate))
+                add(
+                    OnBoardingFragmentViewHolder(
+                        it.image,
+                        it.title,
+                        it.description,
+                        it.firstCta,
+                        it.secondCta,
+                        isUpdate
+                    )
+                )
             }
         }
     }
 }
 
-class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager, private val steps: List<OnBoardingFragmentViewHolder>) : BaseFragmentPagerAdapter(fragmentManager) {
+class OnboardingFragmentPagerAdapter(
+    val context: Context,
+    fragmentManager: FragmentManager,
+    private val steps: List<OnBoardingFragmentViewHolder>
+) : BaseFragmentPagerAdapter(fragmentManager) {
 
     override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(steps[position])
     override fun getCount() = steps.size

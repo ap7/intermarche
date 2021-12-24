@@ -14,18 +14,19 @@ class ProductLocalSharedPreferences(application: Application) : ProductLocalPref
         const val SUBSTITUTION_TUTO = "SUBSTITUTION_TUTO"
     }
 
-    private val preferences: SharedPreferences = application.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val preferences: SharedPreferences =
+        application.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    //TODO test
+    // TODO test
     override var userHasClosedSubstitutionTutorial: Boolean
         get() = preferences.getBoolean(SUBSTITUTION_TUTO, false)
         set(value) = preferences.edit()
-                .putBoolean(SUBSTITUTION_TUTO, value)
-                .apply()
+            .putBoolean(SUBSTITUTION_TUTO, value)
+            .apply()
 
     override var userHasClosedUsualProductsTutorial: Boolean
         get() = preferences.getBoolean(USUAL_PRODUCTS_TUTO, false)
         set(value) = preferences.edit()
-                .putBoolean(USUAL_PRODUCTS_TUTO, value)
-                .apply()
+            .putBoolean(USUAL_PRODUCTS_TUTO, value)
+            .apply()
 }

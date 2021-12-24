@@ -20,18 +20,19 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
+import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.times
 import org.mockito.junit.MockitoJUnitRunner
-import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(MockitoJUnitRunner::class)
 class ProductCategoryRefreshStrategyTest {
 
-    @Mock private lateinit var storesManager: UserStoresManager
+    @Mock
+    private lateinit var storesManager: UserStoresManager
 
     lateinit var repository: ProductCategoryRepository
 
@@ -44,11 +45,17 @@ class ProductCategoryRefreshStrategyTest {
     @Test
     fun should_observe_store_and_update_catalog() {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
                 StorePresent(store), StorePresent(store), StorePresent(store), StorePresent(store)
-        ))
+            )
+        )
         given(repository.refresh(any(), any()))
-                .willReturn(Completable.complete(), Completable.error(Exception()), Completable.complete())
+            .willReturn(
+                Completable.complete(),
+                Completable.error(Exception()),
+                Completable.complete()
+            )
 
         // When
         ProductCategoryRefreshStrategy(repository, storesManager).work()
@@ -64,12 +71,12 @@ class ProductCategoryRefreshStrategyTest {
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
         given(repository.refresh(any(), any()))
-                .willReturn(
-                        Completable.create { emitter ->
-                            calls.incrementAndGet()
-                            emitter.onError(NotModifiedException())
-                        }
-                )
+            .willReturn(
+                Completable.create { emitter ->
+                    calls.incrementAndGet()
+                    emitter.onError(NotModifiedException())
+                }
+            )
 
         // When
         ProductCategoryRefreshStrategy(repository, storesManager).work()
@@ -86,12 +93,12 @@ class ProductCategoryRefreshStrategyTest {
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
         given(repository.refresh(any(), any()))
-                .willReturn(
-                        Completable.create { emitter ->
-                            calls.incrementAndGet()
-                            emitter.onError(RuntimeException("Test error"))
-                        }
-                )
+            .willReturn(
+                Completable.create { emitter ->
+                    calls.incrementAndGet()
+                    emitter.onError(RuntimeException("Test error"))
+                }
+            )
 
         // When
         ProductCategoryRefreshStrategy(repository, storesManager).work()
@@ -107,15 +114,15 @@ class ProductCategoryRefreshStrategyTest {
         val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
         given(repository.refresh(any(), any()))
-                .willReturn(
-                        Completable.create { emitter ->
-                            if (calls.incrementAndGet() > 1) {
-                                emitter.onComplete()
-                            } else {
-                                emitter.onError(RuntimeException("Test error"))
-                            }
-                        }
-                )
+            .willReturn(
+                Completable.create { emitter ->
+                    if (calls.incrementAndGet() > 1) {
+                        emitter.onComplete()
+                    } else {
+                        emitter.onError(RuntimeException("Test error"))
+                    }
+                }
+            )
 
         // When
         ProductCategoryRefreshStrategy(repository, storesManager).work()
@@ -125,6 +132,17 @@ class ProductCategoryRefreshStrategyTest {
     }
 }
 
-
 private val storeAddress = Store.Address("", null, LatLon(1.0, 1.0), null, "", null)
-private val store = Store("storeId", "", "", null, storeAddress, emptyList(), listOf(ECommerceService(PICKUP)), emptyList(), null, distance = 1, geoIdentity = mock())
+private val store = Store(
+    "storeId",
+    "",
+    "",
+    null,
+    storeAddress,
+    emptyList(),
+    listOf(ECommerceService(PICKUP)),
+    emptyList(),
+    null,
+    distance = 1,
+    geoIdentity = mock()
+)

@@ -9,8 +9,12 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
-class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.Deliveries, private val shoppingCartSummary: ShoppingCartSummary) : CheckoutInfosRepository {
-    private val data: BehaviorSubject<CheckoutData> = BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
+class CheckoutInfosLocalRepository(
+    private val deliveries: GetDeliveriesUseCase.Deliveries,
+    private val shoppingCartSummary: ShoppingCartSummary
+) : CheckoutInfosRepository {
+    private val data: BehaviorSubject<CheckoutData> =
+        BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
 
     override val checkoutDataObservable: Observable<CheckoutData> = data
     override val checkoutData: CheckoutData get() = data.value!!
@@ -26,10 +30,9 @@ class CheckoutInfosLocalRepository(private val deliveries: GetDeliveriesUseCase.
     }
 
     override fun hasOrderRecap(): Boolean {
-        return (FeatureFlippingConfig.isMkpV2Enabled() && checkoutData.orderRecap != null)
-                || checkoutData.orderId != null
+        return (FeatureFlippingConfig.isMkpV2Enabled() && checkoutData.orderRecap != null) ||
+            checkoutData.orderId != null
     }
-
 
     override fun reset() {
         data.onNext(CheckoutData(checkoutData.deliveries, checkoutData.shoppingCartSummary))

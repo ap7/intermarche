@@ -4,28 +4,27 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.ProductAdditivesActivityBinding
 import com.intermarche.moninter.databinding.ProductAdditivesSourcesActivityBinding
 import com.intermarche.moninter.domain.product.AdditiveDetail
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 
-class ProductAdditivesExplanationSourcesActivity : BaseActivity(R.layout.product_additives_sources_activity) {
+class ProductAdditivesExplanationSourcesActivity :
+    BaseActivity(R.layout.product_additives_sources_activity) {
 
     companion object {
         const val PRODUCT_ADDITIVE_DETAIL = "product_innit_additive_detail"
 
-        fun createIntent(source: Context, additiveDetail: AdditiveDetail) = source.intentFor<ProductAdditivesExplanationSourcesActivity>().apply {
-            putExtra(PRODUCT_ADDITIVE_DETAIL, additiveDetail)
-        }
+        fun createIntent(source: Context, additiveDetail: AdditiveDetail) =
+            source.intentFor<ProductAdditivesExplanationSourcesActivity>().apply {
+                putExtra(PRODUCT_ADDITIVE_DETAIL, additiveDetail)
+            }
     }
 
-    val factory =  ProductAdditivesExplanationSourcesViewModelFactory()
+    val factory = ProductAdditivesExplanationSourcesViewModelFactory()
     lateinit var viewModel: ProductAdditivesExplanationSourcesViewModel
 
     private val bindings by bind<ProductAdditivesSourcesActivityBinding>(R.id.additives_layout)
@@ -56,5 +55,4 @@ class ProductAdditivesExplanationSourcesActivity : BaseActivity(R.layout.product
         }
         return true
     }
-
 }

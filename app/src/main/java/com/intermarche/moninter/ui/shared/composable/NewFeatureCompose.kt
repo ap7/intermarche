@@ -17,14 +17,20 @@ import com.intermarche.moninter.R.string
 
 @Composable
 fun NewFeatureCompose(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.background(colorResource(id = color.red_itm),
-        shape = RoundedCornerShape(24.dp))
-        .padding(horizontal = 12.dp, vertical = 4.dp)) {
-        Text(text = stringResource(id = string.new_feature_section_title),
-             fontSize = 13.sp,
-             fontFamily = boldOpen,
-             color = colorResource(id = color.white))
-
+    Box(
+        modifier = modifier
+            .background(
+                colorResource(id = color.red_itm),
+                shape = RoundedCornerShape(24.dp)
+            )
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+    ) {
+        Text(
+            text = stringResource(id = string.new_feature_section_title),
+            fontSize = 13.sp,
+            fontFamily = boldOpen,
+            color = colorResource(id = color.white)
+        )
     }
 }
 

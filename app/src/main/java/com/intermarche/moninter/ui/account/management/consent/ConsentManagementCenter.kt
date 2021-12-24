@@ -27,7 +27,6 @@ class ConsentManagementCenter(
         didomi.takeIf { it.isReady }?.showPreferences(hostActivity)
     }
 
-
     private fun handleUserChangeConsent() {
         hostActivity.displaySnackbar(R.string.account_consent_update_infos_message)
     }

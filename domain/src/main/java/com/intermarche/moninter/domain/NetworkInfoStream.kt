@@ -13,10 +13,10 @@ class NetworkInfoStream(source: (ObservableEmitter<NetworkInfo>) -> Unit) {
     constructor(source: NetworkInfoSource) : this(source::subscribe)
 
     private val networkInfoObservable = Observable
-            .create<NetworkInfo>(source)
-            .distinctUntilChanged()
-            .replay(1)
-            .refCount()
+        .create<NetworkInfo>(source)
+        .distinctUntilChanged()
+        .replay(1)
+        .refCount()
 
     fun observeNetworkInfo(): Observable<NetworkInfo> = networkInfoObservable
 }

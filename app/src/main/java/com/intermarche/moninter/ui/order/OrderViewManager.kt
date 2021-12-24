@@ -27,31 +27,45 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
-import org.threeten.bp.format.DateTimeFormatter
 import java.util.Currency
 import java.util.Locale
-import com.intermarche.moninter.utils.capitalize
+import org.threeten.bp.format.DateTimeFormatter
 
-class OrderViewManager(private val view: RecyclerView,
-                       private val isEcommerceAvailable: Boolean,
-                       onCancelOrderClicked: (orderNumber: String) -> Unit,
-                       onAddReminderClicked: (order: OrderPlaced) -> Unit,
-                       onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit,
-                       onRelaunchButtonClicked: () -> Unit
+class OrderViewManager(
+    private val view: RecyclerView,
+    private val isEcommerceAvailable: Boolean,
+    onCancelOrderClicked: (orderNumber: String) -> Unit,
+    onAddReminderClicked: (order: OrderPlaced) -> Unit,
+    onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit,
+    onRelaunchButtonClicked: () -> Unit
 ) {
 
     private val orderAdapter by unsafeLazy {
-        ArrayAdapter<Item>(MixedDelegate(
-                Binder(R.id.type_order_details_recap_item,
-                       R.layout.order_details_list_recap_item
-                ) { view -> OrderDetailsRecapView(view, isEcommerceAvailable, onCancelOrderClicked, onAddReminderClicked, onDisplayInvoiceClicked, onRelaunchButtonClicked) },
-                Binder(R.id.type_read_only_product_item,
-                       R.layout.product_list_item_read_only
+        ArrayAdapter<Item>(
+            MixedDelegate(
+                Binder(
+                    R.id.type_order_details_recap_item,
+                    R.layout.order_details_list_recap_item
+                ) { view ->
+                    OrderDetailsRecapView(
+                        view,
+                        isEcommerceAvailable,
+                        onCancelOrderClicked,
+                        onAddReminderClicked,
+                        onDisplayInvoiceClicked,
+                        onRelaunchButtonClicked
+                    )
+                },
+                Binder(
+                    R.id.type_read_only_product_item,
+                    R.layout.product_list_item_read_only
                 ) { view -> ReadOnlyProductView(view, true) }
-        )).also { view.adapter = it }
+            )
+        ).also { view.adapter = it }
     }
 
     init {
@@ -71,8 +85,13 @@ class OrderViewManager(private val view: RecyclerView,
 
     fun setData(order: OrderPlaced, remoteOrderStatusConfig: RemoteOrderStatusConfig?) {
         val resources = AndroidResources(view.context)
-        val itemList = mutableListOf<Item>(order.toUiOrderDetailsRecap(resources, remoteOrderStatusConfig = remoteOrderStatusConfig))
-                .apply { addAll(order.toProductList(resources = resources)) }
+        val itemList = mutableListOf<Item>(
+            order.toUiOrderDetailsRecap(
+                resources,
+                remoteOrderStatusConfig = remoteOrderStatusConfig
+            )
+        )
+            .apply { addAll(order.toProductList(resources = resources)) }
 
         orderAdapter.setItems(itemList)
     }
@@ -90,45 +109,56 @@ class OrderViewManager(private val view: RecyclerView,
     }
 }
 
-fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
-                                      locale: Locale = Locale.getDefault(),
-                                      remoteOrderStatusConfig: RemoteOrderStatusConfig? = null) =
-        UiOrderDetailsRecap(recapItem = this,
-                            orderNumber = orderNumber,
-                            statusLabel = toStatusLabel(remoteOrderStatusConfig),
-                            statusColorRes = toStatusColorRes(resources, remoteOrderStatusConfig),
-                            pickUpDateTime = toPickUpDateTimeLabel(locale),
-                            accessModeLabel = deliveryMethod.toLabel(resources),
-                            accessModeImageRes = deliveryMethod.toImageRes(),
-                            storeLabel = this.getStoreLabel(resources),
-                            storeAddress = storeAddress,
-                            paymentLabel = toPaymentLabel(resources),
-                            cartDetails = toCartDetails(resources, locale),
-                            shouldShowCancellationStatus = isActive,
-                            isCancelable = isCancelable,
-                            canHaveEventReminder = canHaveReminder,
-                            canDisplayInvoice = canDisplayInvoice,
-                            canDisplayBarcode = canDisplayBarcode,
-                            canDisplayRelaunchOrder = canDisplayRelaunchOrder,
-                            invoiceUrl = invoiceUrl)
+fun OrderPlaced.toUiOrderDetailsRecap(
+    resources: AndroidResources,
+    locale: Locale = Locale.getDefault(),
+    remoteOrderStatusConfig: RemoteOrderStatusConfig? = null
+) =
+    UiOrderDetailsRecap(
+        recapItem = this,
+        orderNumber = orderNumber,
+        statusLabel = toStatusLabel(remoteOrderStatusConfig),
+        statusColorRes = toStatusColorRes(resources, remoteOrderStatusConfig),
+        pickUpDateTime = toPickUpDateTimeLabel(locale),
+        accessModeLabel = deliveryMethod.toLabel(resources),
+        accessModeImageRes = deliveryMethod.toImageRes(),
+        storeLabel = this.getStoreLabel(resources),
+        storeAddress = storeAddress,
+        paymentLabel = toPaymentLabel(resources),
+        cartDetails = toCartDetails(resources, locale),
+        shouldShowCancellationStatus = isActive,
+        isCancelable = isCancelable,
+        canHaveEventReminder = canHaveReminder,
+        canDisplayInvoice = canDisplayInvoice,
+        canDisplayBarcode = canDisplayBarcode,
+        canDisplayRelaunchOrder = canDisplayRelaunchOrder,
+        invoiceUrl = invoiceUrl
+    )
 
-fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
-                              resources: AndroidResources): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
+fun OrderPlaced.toProductList(
+    locale: Locale = Locale.getDefault(),
+    resources: AndroidResources
+): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
-fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiReadOnlyProduct {
-    return UiReadOnlyProduct(product = product,
-                             description = decorateLabel,
-                             imageUrl = imageUrl,
-                             totalPriceLabel = decorateTotalPrice(resources, locale, currency),
-                             totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
-                             quantityLabel = getQuantityLabel(locale),
-                             locale = locale,
-                             currency = currency,
-                             resources = resources,
-                             quantityIncrementCount = quantityIncrementCount,
-                             status = "")
+fun OrderPlaced.Item.toProduct(
+    locale: Locale,
+    currency: Currency,
+    resources: AndroidResources
+): UiReadOnlyProduct {
+    return UiReadOnlyProduct(
+        product = product,
+        description = decorateLabel,
+        imageUrl = imageUrl,
+        totalPriceLabel = decorateTotalPrice(resources, locale, currency),
+        totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
+        quantityLabel = getQuantityLabel(locale),
+        locale = locale,
+        currency = currency,
+        resources = resources,
+        quantityIncrementCount = quantityIncrementCount,
+        status = ""
+    )
 }
-
 
 internal val OrderPlaced.canHaveReminder: Boolean
     get() = when (status) {
@@ -151,16 +181,25 @@ internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefa
 }
 
 fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
-    Product.ProductType.PVI -> formatQuantity(resolveQuantity(firstQuantityIncrement, quantityIncrement, quantityIncrementCount), type, locale)
+    Product.ProductType.PVI -> formatQuantity(
+        resolveQuantity(
+            firstQuantityIncrement,
+            quantityIncrement,
+            quantityIncrementCount
+        ),
+        type, locale
+    )
     Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP, Product.ProductType.PU -> quantityIncrementCount.toString()
 }
 
-val OrderPlaced.Item.decorateLabel
-        : CharSequence
+val OrderPlaced.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brand)
 
-fun OrderPlaced.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency)
-        : Spannable {
+fun OrderPlaced.Item.decorateTotalPrice(
+    resources: AndroidResources,
+    locale: Locale,
+    currency: Currency
+): Spannable {
     return decoratePrice(amountPaid, locale, currency, resources, null)
 }
 

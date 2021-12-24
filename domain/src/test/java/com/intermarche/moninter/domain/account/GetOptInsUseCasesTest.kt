@@ -17,24 +17,45 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetOptInsUseCasesTest {
 
-    @Mock lateinit var newsletterService: NewsletterService
-    @Mock lateinit var accountService: AccountService
-    @Mock lateinit var userPreferences: OnlinePreferences
+    @Mock
+    lateinit var newsletterService: NewsletterService
+
+    @Mock
+    lateinit var accountService: AccountService
+
+    @Mock
+    lateinit var userPreferences: OnlinePreferences
 
     private val useCase by lazy {
         GetOptInsUseCase(accountService, newsletterService, userPreferences)
     }
 
-
     @Test
     fun should_combine_optins_from_account_and_newsletter_when_exists() {
         // Given
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
+        val account = Data.partAccount.copy(
+            optins = Optins(
+                email = true,
+                sms = true,
+                mail = true,
+                groupement = true,
+                shareDetails = true,
+                emailItm = false,
+                emailPartner = false,
+                smsItm = false,
+                smsPartner = false
+            )
+        )
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
-        given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
+        val newsletterOptions =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        given(newsletterService.getNewsletterOptions(eq(false))).willReturn(
+            Single.just(
+                newsletterOptions
+            )
+        )
         given(userPreferences.getAccount()).willReturn(account)
 
         // When
@@ -42,13 +63,12 @@ class GetOptInsUseCasesTest {
 
         // Then
         test.assertValueCount(1)
-                .assertNoErrors()
-                .check(0) {
-                    assertThat(it).isNotNull()
-                    assertThat(it.accountOptins).isEqualTo(account.optins)
-                    assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
-                }
-
+            .assertNoErrors()
+            .check(0) {
+                assertThat(it).isNotNull()
+                assertThat(it.accountOptins).isEqualTo(account.optins)
+                assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
+            }
     }
 
     @Test
@@ -58,8 +78,13 @@ class GetOptInsUseCasesTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
-        given(newsletterService.getNewsletterOptions(eq(false))).willReturn(Single.just(newsletterOptions))
+        val newsletterOptions =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        given(newsletterService.getNewsletterOptions(eq(false))).willReturn(
+            Single.just(
+                newsletterOptions
+            )
+        )
         given(userPreferences.getAccount()).willReturn(account)
 
         // When
@@ -67,27 +92,44 @@ class GetOptInsUseCasesTest {
 
         // Then
         test.assertValueCount(1)
-                .assertNoErrors()
-                .check(0) {
-                    assertThat(it).isNotNull()
-                    assertThat(it.accountOptins.email).isNull()
-                    assertThat(it.accountOptins.shareDetails).isNull()
-                    assertThat(it.accountOptins.sms).isNull()
-                    assertThat(it.accountOptins.mail).isNull()
-                    assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
-                }
+            .assertNoErrors()
+            .check(0) {
+                assertThat(it).isNotNull()
+                assertThat(it.accountOptins.email).isNull()
+                assertThat(it.accountOptins.shareDetails).isNull()
+                assertThat(it.accountOptins.sms).isNull()
+                assertThat(it.accountOptins.mail).isNull()
+                assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
+            }
     }
 
     @Test
     fun should_get_data_from_accountService_and_force_newsletter_when_force_is_set() {
         // Given
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
+        val account = Data.partAccount.copy(
+            optins = Optins(
+                email = true,
+                sms = true,
+                mail = true,
+                groupement = true,
+                shareDetails = true,
+                emailItm = false,
+                emailPartner = false,
+                smsItm = false,
+                smsPartner = false
+            )
+        )
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        val newsletterOptions =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(newsletterService.getNewsletterOptions(eq(true))).willReturn(Single.just(newsletterOptions))
+        given(newsletterService.getNewsletterOptions(eq(true))).willReturn(
+            Single.just(
+                newsletterOptions
+            )
+        )
         given(accountService.fetchAccount(eq("accountId"))).willReturn(Single.just(account))
 
         // When
@@ -95,39 +137,77 @@ class GetOptInsUseCasesTest {
 
         // Then
         test.assertValueCount(1)
-                .assertNoErrors()
-                .check(0) {
-                    assertThat(it).isNotNull()
-                    assertThat(it.accountOptins).isEqualTo(account.optins)
-                    assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
-                }
+            .assertNoErrors()
+            .check(0) {
+                assertThat(it).isNotNull()
+                assertThat(it.accountOptins).isEqualTo(account.optins)
+                assertThat(it.newsletterOptions).isEqualTo(newsletterOptions)
+            }
     }
-
 
     @Test
     fun should_not_fail_on_newsletter_options_when_email_is_inactive() {
-        val account = Data.partAccount.copy(optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
+        val account = Data.partAccount.copy(
+            optins = Optins(
+                email = false,
+                sms = true,
+                mail = true,
+                groupement = true,
+                shareDetails = true,
+                emailItm = false,
+                emailPartner = false,
+                smsItm = false,
+                smsPartner = false
+            )
+        )
         given(userPreferences.getAccount()).willReturn(account)
-        given(newsletterService.getNewsletterOptions(any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(newsletterService.getNewsletterOptions(any())).willReturn(
+            Single.error(
+                RuntimeException("Test error")
+            )
+        )
 
         // When
         val test = useCase.get().test()
 
         // Then
         test.assertValueCount(1)
-                .assertNoErrors()
-                .check(0) {
-                    assertThat(it).isNotNull()
-                    assertThat(it.accountOptins).isEqualTo(account.optins)
-                    assertThat(it.newsletterOptions).isEqualTo(NewsletterOptions(null, null, null, null))
-                }
+            .assertNoErrors()
+            .check(0) {
+                assertThat(it).isNotNull()
+                assertThat(it.accountOptins).isEqualTo(account.optins)
+                assertThat(it.newsletterOptions).isEqualTo(
+                    NewsletterOptions(
+                        null,
+                        null,
+                        null,
+                        null
+                    )
+                )
+            }
     }
 
     @Test
     fun should_fail_on_newsletter_options_when_newsletter_call_failed_and_email_is_active() {
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
+        val account = Data.partAccount.copy(
+            optins = Optins(
+                email = true,
+                sms = true,
+                mail = true,
+                groupement = true,
+                shareDetails = true,
+                emailItm = false,
+                emailPartner = false,
+                smsItm = false,
+                smsPartner = false
+            )
+        )
         given(userPreferences.getAccount()).willReturn(account)
-        given(newsletterService.getNewsletterOptions(any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(newsletterService.getNewsletterOptions(any())).willReturn(
+            Single.error(
+                RuntimeException("Test error")
+            )
+        )
 
         // When
         val test = useCase.get(force = false).test()

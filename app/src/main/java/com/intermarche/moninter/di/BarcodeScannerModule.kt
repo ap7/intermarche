@@ -11,7 +11,6 @@ import dagger.Provides
 import io.reactivex.subjects.PublishSubject
 import javax.inject.Singleton
 
-
 @Module
 class BarcodeScannerModule {
 
@@ -39,20 +38,22 @@ class BarcodeScannerModule {
 
     @Provides
     @Singleton
-    fun provideBarcodeDetector(context: Context, processor: Detector.Processor<Barcode>): BarcodeDetector {
-        return BarcodeDetector.Builder(context).setBarcodeFormats(Barcode.EAN_13 or Barcode.CODE_128 or Barcode.EAN_8)
-                .build().apply { setProcessor(processor) }
+    fun provideBarcodeDetector(
+        context: Context,
+        processor: Detector.Processor<Barcode>
+    ): BarcodeDetector {
+        return BarcodeDetector.Builder(context)
+            .setBarcodeFormats(Barcode.EAN_13 or Barcode.CODE_128 or Barcode.EAN_8)
+            .build().apply { setProcessor(processor) }
     }
 
     @Provides
     @Singleton
     fun provideCameraSource(context: Context, barcodeDetector: BarcodeDetector): CameraSource {
         return CameraSource.Builder(context, barcodeDetector)
-                .setRequestedPreviewSize(640, 480)
-                .setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO)
-                .setRequestedFps(15.0f)
-                .build()
+            .setRequestedPreviewSize(640, 480)
+            .setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO)
+            .setRequestedFps(15.0f)
+            .build()
     }
-
-
 }

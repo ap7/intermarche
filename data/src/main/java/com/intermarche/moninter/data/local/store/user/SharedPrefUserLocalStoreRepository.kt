@@ -5,10 +5,11 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
+import timber.log.Timber
 
-class SharedPrefUserLocalStoreRepository(application: Application, private val gson: Gson) : UserLocalStoreRepository {
+class SharedPrefUserLocalStoreRepository(application: Application, private val gson: Gson) :
+    UserLocalStoreRepository {
 
     companion object {
         private const val STORE_PREFERENCES = "STORE_PREFERENCES"
@@ -36,13 +37,12 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
     }
 
     override fun saveLocalStore(store: Store) = prefs.edit()
-            .putString(LOCAL_STORE, gson.toJson(store))
-            .apply()
-            .also { storeRef.set(store) }
+        .putString(LOCAL_STORE, gson.toJson(store))
+        .apply()
+        .also { storeRef.set(store) }
 
     override fun clear() {
         storeRef.set(null)
         prefs.edit().clear().apply()
     }
-
 }

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.product.details.ProductNutriscoreViewModel"/>
+            type="com.intermarche.moninter.ui.product.details.ProductNutriscoreViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -32,8 +32,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="Pour 100mL"
-                />
+                tools:text="Pour 100mL" />
 
             <TextView
                 android:id="@+id/product_details_nutriscore_tab_quantity_kcal"
@@ -44,7 +43,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="34 kcal"/>
+                tools:text="34 kcal" />
 
             <View
                 android:id="@+id/view_separator"
@@ -54,7 +53,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/product_details_nutriscore_tab_quantity_percent"
@@ -64,7 +63,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_tab_quantity_ml"
                 app:layout_constraintTop_toBottomOf="@+id/view_separator"
-                tools:text="1%"/>
+                tools:text="1%" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
@@ -73,6 +72,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/product_details_nutriscore_table_layout"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Apport de référence pour un adulte type : 8400 Kj/2000 KI"/>
+            tools:text="Apport de référence pour un adulte type : 8400 Kj/2000 KI" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

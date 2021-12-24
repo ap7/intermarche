@@ -21,26 +21,37 @@ import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
-class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
-                        private val storeRepository: StoreRepository,
-                        private val onlinePreferences: OnlinePreferences,
-                        private val loyaltyRepository: LoyaltyRepository,
-                        private val accountService: AccountService) {
+class UserStoresManager(
+    private val userLocalStoreRepository: UserLocalStoreRepository,
+    private val storeRepository: StoreRepository,
+    private val onlinePreferences: OnlinePreferences,
+    private val loyaltyRepository: LoyaltyRepository,
+    private val accountService: AccountService
+) {
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
 
-    fun observeStoreStatus(forceLoad: Boolean = false, updateStoreInfo: Boolean = false): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
+    fun observeStoreStatus(
+        forceLoad: Boolean = false,
+        updateStoreInfo: Boolean = false
+    ): Observable<StoreStatus> =
+        Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .switchMapSingle { (optAccount, _) ->
                 getStoreStatus(optAccount.value, forceLoad, updateStoreInfo)
-                        .onErrorReturn { if (it is StoreStatusException) throw it else StoreStatusUnknown(it) }
+                    .onErrorReturn {
+                        if (it is StoreStatusException) throw it else StoreStatusUnknown(
+                            it
+                        )
+                    }
             }
 
-    fun getStoreOrError(forceLoad: Boolean = false): Single<Store> = getStoreStatus(onlinePreferences.getAccount(), forceLoad).flatMap { status ->
-        when (status) {
-            is StorePresent -> Single.just(status.store)
-            else -> Single.error(StoreStatusException(status))
+    fun getStoreOrError(forceLoad: Boolean = false): Single<Store> =
+        getStoreStatus(onlinePreferences.getAccount(), forceLoad).flatMap { status ->
+            when (status) {
+                is StorePresent -> Single.just(status.store)
+                else -> Single.error(StoreStatusException(status))
+            }
         }
-    }
 
     fun getStoreSafe(): Single<Optional<Store>> {
         return getStoreStatus(onlinePreferences.getAccount()).flatMap { status ->
@@ -51,17 +62,16 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         }
     }
 
-
     /**
      * Save store to local storage and to RCU if necessary
      */
     fun saveStore(store: Store): Completable =
-            saveToServerIfNecessary(store)
-                    .doOnComplete {
-                        if (saveToLocalStorageIfNecessary(store)) {
-                            onNewLocalStorage.onNext(Unit)
-                        }
-                    }
+        saveToServerIfNecessary(store)
+            .doOnComplete {
+                if (saveToLocalStorageIfNecessary(store)) {
+                    onNewLocalStorage.onNext(Unit)
+                }
+            }
 
     fun saveStoreToLocalStorage(store: Store): Completable {
         return Completable.fromCallable {
@@ -76,7 +86,11 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
  * ****************************************/
 
     @SuppressLint("CheckResult")
-    private fun getStoreStatus(account: Account?, forceLoad: Boolean = false, updateStoreInfo: Boolean = false): Single<StoreStatus> {
+    private fun getStoreStatus(
+        account: Account?,
+        forceLoad: Boolean = false,
+        updateStoreInfo: Boolean = false
+    ): Single<StoreStatus> {
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
@@ -84,47 +98,67 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             accountStoreId == null -> {
                 manageNoStoreAccount()
             }
-            forceLoad -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
+            forceLoad -> manageGetAccountStore(
+                accountStoreId,
+                checkLoyaltyStatus(account),
+                forceLoad
+            )
             localStore != null && accountStoreId == localStore.id -> {
                 if (updateStoreInfo) {
                     Timber.e("updateStoreInfo")
                     storeRepository.getStoreDetails(localStore.id, forceLoad = true)
-                            .map {
-                                saveToLocalStorageIfNecessary(store = it, forceLoad = true)
-                                it
-                            }.onErrorReturn {
-                                localStore
-                            }
+                        .map {
+                            saveToLocalStorageIfNecessary(store = it, forceLoad = true)
+                            it
+                        }.onErrorReturn {
+                            localStore
+                        }
                 } else {
                     Single.just(localStore)
                 }.map {
-                    StorePresent(it,
-                            checkLoyaltyStatus(account))
+                    StorePresent(
+                        it,
+                        checkLoyaltyStatus(account)
+                    )
                 }
             }
-            localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
+            localStore == null -> manageGetAccountStore(
+                accountStoreId,
+                checkLoyaltyStatus(account),
+                forceLoad
+            )
             else -> {
-                manageLocalStoreAndAccountStore(accountStoreId, localStore, checkLoyaltyStatus(account), forceLoad)
+                manageLocalStoreAndAccountStore(
+                    accountStoreId,
+                    localStore,
+                    checkLoyaltyStatus(account),
+                    forceLoad
+                )
             }
         }
     }
 
-
     @SuppressLint("CheckResult")
     private fun checkLoyaltyStatus(account: Account): LoyaltyException? {
         return if (account.storeLoyaltyStatus == false || account.loyaltyStatus == false) {
-            loyaltyRepository.deleteLoyaltyCard(accountId = onlinePreferences.getAuthProfile()?.accountId
-                    ?: "", firstName = account.firstName
-                    ?: "", lastName = account.lastName, oldCartNumber = account.loyaltyCard?.cardNumber
-                    ?: "")
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-
+            loyaltyRepository.deleteLoyaltyCard(
+                accountId = onlinePreferences.getAuthProfile()?.accountId
+                    ?: "",
+                firstName = account.firstName
+                    ?: "",
+                lastName = account.lastName,
+                oldCartNumber = account.loyaltyCard?.cardNumber
+                    ?: ""
+            )
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    {
                     },
-                            {
-                                Timber.e(it.toString())
-                            })
+                    {
+                        Timber.e(it.toString())
+                    }
+                )
             LoyaltyException(type = CANCELED)
         } else null
     }
@@ -136,7 +170,11 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         } ?: Single.just(UserShouldChoose) as Single<StoreStatus>
     }
 
-    private fun manageGetAccountStore(storeId: String, loyaltyException: LoyaltyException?, forceLoad: Boolean = false): Single<StoreStatus> {
+    private fun manageGetAccountStore(
+        storeId: String,
+        loyaltyException: LoyaltyException?,
+        forceLoad: Boolean = false
+    ): Single<StoreStatus> {
         return getStore(storeId, forceLoad).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store, forceLoad = true)
             Single.just(StorePresent(store, loyaltyException))
@@ -147,14 +185,18 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         val localStore = userLocalStoreRepository.getLocalStore()
         return if (localStore == null) Single.just(UserShouldChoose)
         else {
-            Single.just(StorePresent(localStore)).flatMap { single -> updateAccount(localStore.id).andThen(Single.just(single)) }
+            Single.just(StorePresent(localStore))
+                .flatMap { single -> updateAccount(localStore.id).andThen(Single.just(single)) }
         }
-
-
     }
 
     // If 2 store different return userShouldChooseBetween
-    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store, loyaltyException: LoyaltyException?, forceLoad: Boolean = false): Single<StoreStatus> {
+    private fun manageLocalStoreAndAccountStore(
+        accountStoreId: String,
+        localStore: Store,
+        loyaltyException: LoyaltyException?,
+        forceLoad: Boolean = false
+    ): Single<StoreStatus> {
         return getStore(accountStoreId, forceLoad).flatMap { store: Store ->
             Single.just(UserShouldChooseBetween(listOf(localStore, store), loyaltyException))
         }
@@ -162,15 +204,18 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     fun updateAccount(storeId: String? = null): Completable {
         return onlinePreferences.getAuthProfile()?.accountId?.let {
-            accountService.updateAccount(it, AccountRequestBuilder.createAccountRequest {
-                this.storeId = storeId
-
-            })
+            accountService.updateAccount(
+                it,
+                AccountRequestBuilder.createAccountRequest {
+                    this.storeId = storeId
+                }
+            )
         } ?: Completable.error(IllegalStateException("Auth should be present"))
     }
 
     fun getStore(storeId: String, forceLoad: Boolean = false): Single<Store> {
-        if (!forceLoad) userLocalStoreRepository.getLocalStore()?.let { if (it.id == storeId) return Single.just(it) }
+        if (!forceLoad) userLocalStoreRepository.getLocalStore()
+            ?.let { if (it.id == storeId) return Single.just(it) }
         return storeRepository.getStoreDetails(storeId, forceLoad)
     }
 
@@ -181,15 +226,15 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             authProfile == null && account == null -> Completable.complete()
             account != null && account.storeId == store.id && !store.eCommerceIsAvailable() -> Completable.complete()
             authProfile != null && account != null ->
-                accountService.updateAccount(authProfile.accountId,
-                        AccountRequestBuilder.createAccountRequest {
-                            if (store.eCommerceIsAvailable()) {
-                                this.storeId = store.id
-
-                            } else
-                                this.storeId = store.id
-
-                        })
+                accountService.updateAccount(
+                    authProfile.accountId,
+                    AccountRequestBuilder.createAccountRequest {
+                        if (store.eCommerceIsAvailable()) {
+                            this.storeId = store.id
+                        } else
+                            this.storeId = store.id
+                    }
+                )
             else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
         }
     }
@@ -202,5 +247,4 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         }
         return false
     }
-
 }

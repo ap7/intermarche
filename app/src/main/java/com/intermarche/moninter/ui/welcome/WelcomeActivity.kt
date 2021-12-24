@@ -28,21 +28,24 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         fun createIntent(source: Activity) = source.intentFor<WelcomeActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
     private val signInButton by bindView<Button>(R.id.sign_in_button)
 
     private val disposable = CompositeDisposable()
 
-    @Inject lateinit var viewModel: SignInViewModel
-    @Inject lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Inject
+    lateinit var viewModel: SignInViewModel
 
-    //================================================
+    @Inject
+    lateinit var userLocalStoreRepository: UserLocalStoreRepository
+
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,9 +82,9 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         disposable.clear()
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun startShopping() {
 
@@ -102,9 +105,9 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         goTo(SignUpCredentialsActivity.createIntent(this, true))
         finish()
     }
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()

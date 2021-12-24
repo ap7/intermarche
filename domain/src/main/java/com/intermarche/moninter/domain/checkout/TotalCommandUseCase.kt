@@ -1,22 +1,22 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 
 class TotalCommandUseCase(
-        private val checkoutInfosRepository: CheckoutInfosRepository,
-        private val shoppingCart: ShoppingCart) {
+    private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val shoppingCart: ShoppingCart
+) {
 
-    val totalPayable: Observable<Double> = checkoutInfosRepository.checkoutDataObservable.map(::computeTotalPayable).distinctUntilChanged()
+    val totalPayable: Observable<Double> =
+        checkoutInfosRepository.checkoutDataObservable.map(::computeTotalPayable)
+            .distinctUntilChanged()
 
     val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
 
@@ -33,7 +33,6 @@ class TotalCommandUseCase(
     val count get() = shoppingCart.getTotalItemsCount()
 
     val sellerCount get() = shoppingCart.getSellerCount()
-
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
         return if (!FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -60,7 +59,7 @@ class TotalCommandUseCase(
         total += data.pickedPackages.values.flatten().sumOf { it.pickedShippingType?.price ?: 0.0 }
 
         total += getFees(data)
-        //fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
+        // fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
 
         // itm reductions :
         total -= data.usedLoyalty
@@ -75,13 +74,14 @@ class TotalCommandUseCase(
         val method = data.getMethod()
         val selectedSlot = data.getSlot()
         if (method != null && selectedSlot != null) {
-            return method.getFees(selectedSlot,
-                                  selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId })
+            return method.getFees(
+                selectedSlot,
+                selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId }
+            )
                 .sumOf { if (it.amount.isFree) .0 else it.amount.value }
         } else return 0.0
     }
 }
-
 
 fun PaymentBenefit.computeImmediateAmount(itmCartPrice: Double): Double {
     return if (this is BenefitCode.DiscountBenefit && isImmediate) {

@@ -2,9 +2,6 @@ package com.intermarche.moninter.ui.home.v2.customView
 
 import android.content.Context
 import android.graphics.Point
-import android.transition.Fade
-import android.transition.Fade.IN
-import android.transition.Fade.OUT
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
@@ -18,18 +15,17 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import androidx.appcompat.widget.Toolbar
-import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.appbar.AppBarLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.utils.hide
 
-
-class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs), AppBarLayout.OnOffsetChangedListener {
+class HeadCollapsing(context: Context, attrs: AttributeSet?) :
+    FrameLayout(context, attrs),
+    AppBarLayout.OnOffsetChangedListener {
 
     private val expandedImageSize: Float
     private val collapsedImageSize: Float
@@ -39,15 +35,15 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
     private var valuesCalculatedAlready = false
     private lateinit var toolbar: Toolbar
-    private var toolbarSearchContainer: View?=null
+    private var toolbarSearchContainer: View? = null
     private lateinit var icnNavigationToolbar: ImageView
     private var searchIsVisible = false
     private var isSearchAvailable = false
-    private var animationsSearch :Pair<Animation,Animation>?= null
+    private var animationsSearch: Pair<Animation, Animation>? = null
 
-    var searchType : SearchType = NOT_AVAILABLE
+    var searchType: SearchType = NOT_AVAILABLE
         set(value) {
-            field=value
+            field = value
             isSearchAvailable = value.visibleToolbar
             findViews()
         }
@@ -76,9 +72,7 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         val size = Point()
         display.getSize(size)
         screenWidth = (size.x).toFloat()
-
     }
-
 
     private fun findParentAppBarLayout(): AppBarLayout {
         val parent = this.parent
@@ -98,28 +92,40 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
     private fun findViews() {
         appBarLayout = findParentAppBarLayout()
         toolbar = findSiblingToolbar()
-        if (toolbarSearchContainer!=null){
+        if (toolbarSearchContainer != null) {
             toolbarSearchContainer?.hide()
         }
         val toolbarLayout = toolbar.findViewById<RelativeLayout>(R.id.toolbarLayout)
-        toolbarSearchContainer = when(searchType){
+        toolbarSearchContainer = when (searchType) {
             SCAN_ONLY -> {
-                animationsSearch = Pair(AlphaAnimation(toolbarLayout.findViewById<ImageButton>(R.id.home_scan_toolbar).alpha,1.0F).apply {
-                    this.fillAfter=true
-                 }, AlphaAnimation(toolbarLayout.findViewById<ImageButton>(R.id.home_scan_toolbar).alpha,0.0F).apply {
-                    this.fillAfter=true
-                 })
+                animationsSearch = Pair(
+                    AlphaAnimation(
+                        toolbarLayout.findViewById<ImageButton>(R.id.home_scan_toolbar).alpha,
+                        1.0F
+                    ).apply {
+                        this.fillAfter = true
+                    },
+                    AlphaAnimation(
+                        toolbarLayout.findViewById<ImageButton>(R.id.home_scan_toolbar).alpha,
+                        0.0F
+                    ).apply {
+                        this.fillAfter = true
+                    }
+                )
 
                 toolbarLayout.findViewById(R.id.home_scan_toolbar)
             }
             TEXT_AND_SCAN -> {
-                animationsSearch = Pair(TranslateAnimation(screenWidth, 0f, 0f, 0f).apply {
-                    this.fillAfter=true
-                    this.duration=ANIMATION_DELAY
-                },TranslateAnimation(0f, screenWidth, 0f, 0f).apply {
-                    this.fillAfter=true
-                    this.duration=ANIMATION_DELAY
-                })
+                animationsSearch = Pair(
+                    TranslateAnimation(screenWidth, 0f, 0f, 0f).apply {
+                        this.fillAfter = true
+                        this.duration = ANIMATION_DELAY
+                    },
+                    TranslateAnimation(0f, screenWidth, 0f, 0f).apply {
+                        this.fillAfter = true
+                        this.duration = ANIMATION_DELAY
+                    }
+                )
                 toolbarLayout.findViewById(R.id.toolbarSearchContainer)
             }
             NOT_AVAILABLE -> null
@@ -160,11 +166,10 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
         maxOffset = expandedHeight
     }
 
-
     private fun updateViews(updatePercentage: Float) {
         val inversePercentage = 1 - updatePercentage
         val searchView = toolbarSearchContainer
-        if (isSearchAvailable && searchView!=null) {
+        if (isSearchAvailable && searchView != null) {
             if (inversePercentage > 0.72) {
                 showToolBarSearch(searchView)
             } else {
@@ -182,7 +187,6 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
             searchIsVisible = false
         }
-
     }
 
     private fun showToolBarSearch(toolbarSearchContainer: View?) {
@@ -192,10 +196,8 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
             toolbarSearchContainer?.visibility = View.VISIBLE
             changeNavigationIconWithAnimation(R.drawable.ic_logo_intermarche)
             searchIsVisible = true
-
         }
     }
-
 
     private fun changeNavigationIconWithAnimation(drawableID: Int) {
         val fadeOut = AnimationUtils.loadAnimation(context, R.anim.fade_out)
@@ -213,8 +215,5 @@ class HeadCollapsing(context: Context, attrs: AttributeSet?) : FrameLayout(conte
 
             override fun onAnimationRepeat(animation: Animation) {}
         })
-
     }
-
-
 }

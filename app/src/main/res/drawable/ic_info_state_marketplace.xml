@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-        android:width="17dp"
-        android:height="17dp"
-        android:viewportWidth="17"
-        android:viewportHeight="17">
+    android:width="17dp"
+    android:height="17dp"
+    android:viewportWidth="17"
+    android:viewportHeight="17">
 
     <group
         android:translateX="-158.000000"
         android:translateY="-370.000000">
-        <group
-            android:translateY="80.000000">
+        <group android:translateY="80.000000">
             <group
                 android:translateX="151.000000"
                 android:translateY="284.000000">

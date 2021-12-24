@@ -18,10 +18,10 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class PaymentVouchersViewModel(
-        private val availableAmount: Double,
-        private val androidResources: AndroidResources,
-        private val reductionsUseCase: UseItmReductionsUseCase
-     ): AutobindedViewModel {
+    private val availableAmount: Double,
+    private val androidResources: AndroidResources,
+    private val reductionsUseCase: UseItmReductionsUseCase
+) : AutobindedViewModel {
 
     /* ****************************************
      * Exposed values
@@ -49,7 +49,6 @@ class PaymentVouchersViewModel(
             showMaxAmountReached()
         }
     }
-
 
     /* ****************************************
      * Internal
@@ -82,21 +81,28 @@ class PaymentVouchersViewModel(
     }
 
     private fun showText(shownAmount: Double) {
-        val price = PriceFormatter.format(round = true,
-                                          price = shownAmount)
-        val priceSpan = SpannableString(androidResources.getString(R.string.coupon_use_amount, price)).apply {
-            setSpan(StyleSpan(Typeface.BOLD), 0, this.length, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
-        }
+        val price = PriceFormatter.format(
+            round = true,
+            price = shownAmount
+        )
+        val priceSpan =
+            SpannableString(androidResources.getString(R.string.coupon_use_amount, price)).apply {
+                setSpan(
+                    StyleSpan(Typeface.BOLD),
+                    0,
+                    this.length,
+                    Spannable.SPAN_INCLUSIVE_INCLUSIVE
+                )
+            }
 
         SpannableStringBuilder()
-                .append(androidResources.getString(R.string.coupon_use_title))
-                .append("\n")
-                .append(priceSpan)
-                .let { span ->
-                    text.set(span)
-                }
+            .append(androidResources.getString(R.string.coupon_use_title))
+            .append("\n")
+            .append(priceSpan)
+            .let { span ->
+                text.set(span)
+            }
     }
-
 
     /* ****************************************
      * Lifecycle
@@ -113,5 +119,4 @@ class PaymentVouchersViewModel(
     override fun onCleared() {
         compositeDisposable.clear()
     }
-
 }

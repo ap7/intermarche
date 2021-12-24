@@ -12,27 +12,30 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class AccountOrdersListWithMarketPlaceActivity : NavigableActivity(R.layout.activity_account_orderds_list_with_market_place, Type.ACCOUNT), TagManagerInterfaceOrderList {
+class AccountOrdersListWithMarketPlaceActivity :
+    NavigableActivity(R.layout.activity_account_orderds_list_with_market_place, Type.ACCOUNT),
+    TagManagerInterfaceOrderList {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
+        fun createIntent(source: Context) =
+            source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val sectionsPagerAdapter = SectionsPagerAdapter(
-                arrayOf(
-                        getString(R.string.orders_list_intermarcher),
-                        getString(R.string.orders_list_marketPlace)),
-                supportFragmentManager)
+            arrayOf(
+                getString(R.string.orders_list_intermarcher),
+                getString(R.string.orders_list_marketPlace)
+            ),
+            supportFragmentManager
+        )
         val viewPager: ViewPager = findViewById(R.id.view_pager)
         viewPager.adapter = sectionsPagerAdapter
         val tabs: TabLayout = findViewById(R.id.tabs)
         tabs.setupWithViewPager(viewPager)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -49,7 +52,6 @@ class AccountOrdersListWithMarketPlaceActivity : NavigableActivity(R.layout.acti
 
     override fun emptyStateDisplayed() {
         tagManager.sendAccountOrdersEmptyViewTag()
-
     }
 
     override fun OrdersDislayed() {

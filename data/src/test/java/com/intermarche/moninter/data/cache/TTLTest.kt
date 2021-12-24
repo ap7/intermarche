@@ -24,7 +24,6 @@ class TTLTest {
         val tomorrow = ZonedDateTime.ofInstant(ttl.expiration(), ZONE_ID_PARIS)
         Truth.assertThat(tomorrow.toLocalDate().minusDays(1)).isEqualTo(LocalDate.now())
         Truth.assertThat(tomorrow.toLocalTime()).isEqualTo(LocalTime.of(0, 0, 0, 0))
-
     }
 
     @Test
@@ -39,7 +38,6 @@ class TTLTest {
             isLessThan(1001)
             isGreaterThan(900)
         }
-
     }
 
     @Test
@@ -52,7 +50,6 @@ class TTLTest {
 
         // Then
         assertThat(expiringAt.expiration()).isEqualTo(instant)
-
     }
 
     @Test
@@ -68,6 +65,5 @@ class TTLTest {
             isAtLeast(0)
             isAtMost(60)
         }
-
     }
 }

@@ -7,7 +7,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
@@ -22,10 +21,14 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import io.reactivex.subjects.PublishSubject
+import timber.log.Timber
 
-class NotificationCenterViewModel(private val notificationRepository: NotificationRepository, val resources: Resources, private val notificationsManager: MobileNotificationsManager) : ViewModel(), LifecycleObserver {
+class NotificationCenterViewModel(
+    private val notificationRepository: NotificationRepository,
+    val resources: Resources,
+    private val notificationsManager: MobileNotificationsManager
+) : ViewModel(), LifecycleObserver {
 
     val disposable = CompositeDisposable()
 
@@ -39,7 +42,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         get() = notificationRepository.getAvailableNotifications().isNotEmpty()
 
     var redirectObservable: PublishSubject<Uri> = PublishSubject.create()
-    var landingMessageObservable :PublishSubject<BatchLandingMessage> = PublishSubject.create()
+    var landingMessageObservable: PublishSubject<BatchLandingMessage> = PublishSubject.create()
     var emptyStateViewModel = ObservableField<EmptyStateViewModel>().apply {
         this.set(null)
     }
@@ -58,34 +61,35 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         headerViewModel.set(null)
         val availableNotifications = notificationRepository.getAvailableNotifications()
         disposable += notificationRepository
-                .fetchNotifications()
-                .onErrorReturn {
-                    if (availableNotifications.isEmpty()) {
-                        throw  it
-                    } else {
-                        availableNotifications
-                    }
+            .fetchNotifications()
+            .onErrorReturn {
+                if (availableNotifications.isEmpty()) {
+                    throw it
+                } else {
+                    availableNotifications
                 }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               isLoading.set(false)
-                               updateData(notificationItems = it)
-                           }, {
-                               Timber.e(it)
-                               isLoading.set(false)
-                               emptyStateViewModel.set(it.toNotificationCenterErrorState())
-
-                           })
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                isLoading.set(false)
+                updateData(notificationItems = it)
+            }, {
+                Timber.e(it)
+                isLoading.set(false)
+                emptyStateViewModel.set(it.toNotificationCenterErrorState())
+            })
     }
 
     private fun updateData(notificationItems: List<NotificationModel>) {
         if (notificationItems.isNotEmpty()) {
             emptyStateViewModel.set(null)
             if (!notificationsManager.isSystemNotificationEnabled()) {
-                headerViewModel.set(NotificationCenterHeaderViewModel(enableNotification = {
-                    enableNotification()
-                }))
+                headerViewModel.set(
+                    NotificationCenterHeaderViewModel(enableNotification = {
+                        enableNotification()
+                    })
+                )
             }
             addItems(notificationItems)
         } else {
@@ -96,37 +100,41 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     private fun addItems(notificationItems: List<NotificationModel>) {
         notificationsModels.clear()
         var addedSwipeIndicatorFlag = false
-        notificationsModels.addAll(notificationItems.map { notification ->
-            notification.toItemModel(!addedSwipeIndicatorFlag && enableSwipeIndicator).also {
-                addedSwipeIndicatorFlag = true
-                enableSwipeIndicator = false
+        notificationsModels.addAll(
+            notificationItems.map { notification ->
+                notification.toItemModel(!addedSwipeIndicatorFlag && enableSwipeIndicator).also {
+                    addedSwipeIndicatorFlag = true
+                    enableSwipeIndicator = false
+                }
             }
-        })
+        )
     }
 
     private fun NotificationModel.toItemModel(shouldShowIndicator: Boolean): NotificationItemViewModel {
-        return NotificationItemViewModel(resources,
-                                         notificationId = notificationId,
-                                         title = title,
-                                         body = message,
-                                         source = imageUrl,
-                                         unread = isUnread,
-                                         notificationDate = date,
-                                         shouldShowIndicator = shouldShowIndicator,
-                                         clickAction = {
-                                             notificationClickAction(this)
-                                         },
-                                         deleteAction = { notificationItem ->
-                                             notificationRepository.markNotificationAsDeleted(notificationItem.notificationId)
-                                             notificationsModels.remove(notificationItem)
-                                             if (!hasNotification) {
-                                                 headerViewModel.set(null)
-                                                 emptyStateViewModel.set(buildEmptyState())
-                                             }
-                                         },
-                                         markAsReadAction = {
-                                             markNotificationAsRead(this)
-                                         })
+        return NotificationItemViewModel(
+            resources,
+            notificationId = notificationId,
+            title = title,
+            body = message,
+            source = imageUrl,
+            unread = isUnread,
+            notificationDate = date,
+            shouldShowIndicator = shouldShowIndicator,
+            clickAction = {
+                notificationClickAction(this)
+            },
+            deleteAction = { notificationItem ->
+                notificationRepository.markNotificationAsDeleted(notificationItem.notificationId)
+                notificationsModels.remove(notificationItem)
+                if (!hasNotification) {
+                    headerViewModel.set(null)
+                    emptyStateViewModel.set(buildEmptyState())
+                }
+            },
+            markAsReadAction = {
+                markNotificationAsRead(this)
+            }
+        )
     }
 
     private fun notificationClickAction(notification: NotificationModel) {
@@ -144,7 +152,9 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     private fun markNotificationAsRead(notification: NotificationModel) {
         notificationRepository.markNotificationAsRead(notification.notificationId)
         notificationsModels.clear()
-        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel(false) })
+        notificationsModels.addAll(
+            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) }
+        )
     }
 
     fun markNotificationAsRead(position: Int) {
@@ -164,15 +174,14 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     fun markAsAllRead() {
         notificationRepository.markAllNotificationsAsRead()
         notificationsModels.clear()
-        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel(false) })
-
+        notificationsModels.addAll(
+            notificationRepository.getAvailableNotifications().map { it.toItemModel(false) }
+        )
     }
-
 
     fun onSwipeToRefresh() {
         checkNotifications()
     }
-
 
     override fun onCleared() {
         disposable.clear()
@@ -180,25 +189,34 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     }
 
     private fun Throwable.toNotificationCenterErrorState(): EmptyStateViewModel {
-        return EmptyStateViewModel(titleRes = this.toCommonErrorStringRes(),
-                                   actions = listOf(ActionViewModel(R.string.retry, {
-                                       checkNotifications()
-                                   })))
+        return EmptyStateViewModel(
+            titleRes = this.toCommonErrorStringRes(),
+            actions = listOf(
+                ActionViewModel(R.string.retry, {
+                    checkNotifications()
+                })
+            )
+        )
     }
 
     private fun buildEmptyState(): EmptyStateViewModel {
         val notificationEnabled = notificationsManager.isSystemNotificationEnabled()
-        return EmptyStateViewModel(titleRes = R.string.empty_notification_title,
-                                   imageRes = R.drawable.ic_notifications_empty_state,
-                                   infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg,
-                                   actions = if (!notificationEnabled)
-                                       listOf(ActionViewModel(R.string.empty_notification_inactive_cta,
-                                                              {
-                                                                  enableNotification()
-                                                              }))
-                                   else {
-                                       emptyList()
-                                   }
+        return EmptyStateViewModel(
+            titleRes = R.string.empty_notification_title,
+            imageRes = R.drawable.ic_notifications_empty_state,
+            infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg,
+            actions = if (!notificationEnabled)
+                listOf(
+                    ActionViewModel(
+                        R.string.empty_notification_inactive_cta,
+                        {
+                            enableNotification()
+                        }
+                    )
+                )
+            else {
+                emptyList()
+            }
         )
     }
 
@@ -210,13 +228,15 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         }
         checkNotifications()
     }
-
 }
 
-class NotificationCenterViewModelFactory(private val notificationRepository: NotificationRepository, val resources: Resources, private val notificationsManager: MobileNotificationsManager) {
+class NotificationCenterViewModelFactory(
+    private val notificationRepository: NotificationRepository,
+    val resources: Resources,
+    private val notificationsManager: MobileNotificationsManager
+) {
     fun supply(): NotificationCenterViewModel {
 
         return NotificationCenterViewModel(notificationRepository, resources, notificationsManager)
     }
 }
-

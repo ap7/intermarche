@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.auth
 
-
 import io.reactivex.Observable
 
 interface AuthStateRepository {
@@ -10,5 +9,4 @@ interface AuthStateRepository {
     fun isAuthorized(): Observable<Boolean>
     fun removeAuthState()
     fun askForAFreshToken()
-
 }

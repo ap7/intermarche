@@ -4,7 +4,6 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDate
-import java.util.Date
 
 @Parcelize
 data class Banner(
@@ -14,8 +13,9 @@ data class Banner(
     val target: String?,
     val startDate: LocalDate?,
     val endDate: LocalDate?
-): Parcelable {
+) : Parcelable {
     enum class Type {
-        @SerializedName("fid_stickers") FID_STICKERS
+        @SerializedName("fid_stickers")
+        FID_STICKERS
     }
 }

@@ -16,15 +16,24 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetHomeShopsUseCaseTest {
 
-    @Mock lateinit var shopRepository: ShopRepository
-    @Mock lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var shopRepository: ShopRepository
+
+    @Mock
+    lateinit var storesManager: UserStoresManager
 
     lateinit var useCase: GetHomeShopsUseCase
 
     @Test
     fun should_return_not_empty_home_shops() {
         // given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(homeShops))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
@@ -33,15 +42,21 @@ class GetHomeShopsUseCaseTest {
 
         // then
         testObserver.assertNoErrors()
-                .assertComplete()
-                .assertValue { homeShops -> !homeShops.regularShops.isEmpty() }
-                .assertValue { homeShops -> homeShops.promotionShop != null }
+            .assertComplete()
+            .assertValue { homeShops -> !homeShops.regularShops.isEmpty() }
+            .assertValue { homeShops -> homeShops.promotionShop != null }
     }
 
     @Test
     fun should_return_empty_home_shops() {
         // given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when
@@ -49,9 +64,9 @@ class GetHomeShopsUseCaseTest {
 
         // then
         testObserver.assertNoErrors()
-                .assertComplete()
-                .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
-                .assertValue { homeShops -> homeShops.promotionShop == null }
+            .assertComplete()
+            .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
+            .assertValue { homeShops -> homeShops.promotionShop == null }
     }
 
     @Test
@@ -65,18 +80,37 @@ class GetHomeShopsUseCaseTest {
 
         // then
         testObserver.assertNoErrors()
-                .assertComplete()
-                .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
-                .assertValue { homeShops -> homeShops.promotionShop == null }
+            .assertComplete()
+            .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
+            .assertValue { homeShops -> homeShops.promotionShop == null }
     }
 
     @Test
     fun should_notReturn_regular_shops_when_image_is_null() {
         // given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         val currentHomeShops = HomeShops(
-                listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", HomeShop.ShopImages("http://image.org", "header.png")),
-                       HomeShop("01", "Mangez des pommes", "C'est bon les pommes", HomeShop.ShopImages(null, null))))
+            listOf(
+                HomeShop(
+                    "PROMOTIONS",
+                    "PROMOTIONS",
+                    "C'est bon les pommes",
+                    HomeShop.ShopImages("http://image.org", "header.png")
+                ),
+                HomeShop(
+                    "01",
+                    "Mangez des pommes",
+                    "C'est bon les pommes",
+                    HomeShop.ShopImages(null, null)
+                )
+            )
+        )
         given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(currentHomeShops))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
@@ -85,29 +119,50 @@ class GetHomeShopsUseCaseTest {
 
         // then
         testObserver.assertNoErrors()
-                .assertComplete()
-                .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
-                .assertValue { homeShops -> homeShops.promotionShop != null }
+            .assertComplete()
+            .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
+            .assertValue { homeShops -> homeShops.promotionShop != null }
     }
 
     private val homeShops =
-            HomeShops(listOf(HomeShop("PROMOTIONS", "PROMOTIONS", "C'est bon les pommes", HomeShop.ShopImages("http://image.org", "header.png")),
-                             HomeShop("01", "Mangez des pommes", "C'est bon les pommes", HomeShop.ShopImages("http://image1.org", "header1.png"))))
+        HomeShops(
+            listOf(
+                HomeShop(
+                    "PROMOTIONS",
+                    "PROMOTIONS",
+                    "C'est bon les pommes",
+                    HomeShop.ShopImages("http://image.org", "header.png")
+                ),
+                HomeShop(
+                    "01",
+                    "Mangez des pommes",
+                    "C'est bon les pommes",
+                    HomeShop.ShopImages("http://image1.org", "header1.png")
+                )
+            )
+        )
 
-    private val eCommerceStore = Store(id = "storeId",
-                                       tradeNameLabel = "tradeNameLabel",
-                                       modelLabel = "modelLabel",
-                                       contact = Store.Contact("tel", "mail", "fax", "mobile"),
-                                       address = Store.Address("address", null,
-                                                               LatLon(0.0, 0.0),
-                                                               "postCode",
-                                                               "townLabel",
-                                                               "region"),
-                                       services = listOf(Store.Service("serviceCode", "serviceName")),
-                                       eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                                       openingDays = emptyList(),
-                                       distance = 1,
-                                       exceptionalDates = emptyList())
+    private val eCommerceStore = Store(
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = Store.Contact("tel", "mail", "fax", "mobile"),
+        address = Store.Address(
+            "address", null,
+            LatLon(0.0, 0.0),
+            "postCode",
+            "townLabel",
+            "region"
+        ),
+        services = listOf(Store.Service("serviceCode", "serviceName")),
+        eCommerceServices = listOf(
+            Store.ECommerceService(Store.AccessMode.DRIVE),
+            Store.ECommerceService(Store.AccessMode.DRIVE24)
+        ),
+        openingDays = emptyList(),
+        distance = 1,
+        exceptionalDates = emptyList()
+    )
 
     private val noECommerceStore = eCommerceStore.copy(eCommerceServices = emptyList())
 }

@@ -12,19 +12,36 @@ import com.intermarche.moninter.utils.HighlightUtils
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import timber.log.Timber
 import javax.inject.Inject
+import timber.log.Timber
 
 abstract class BaseFlutterActivity : FlutterFragmentActivity() {
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var tagContext: TagContext
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    @Inject lateinit var onlinePreferences: OnlinePreferences
-    @Inject lateinit var remoteConfigContract: RemoteConfigContract
-    @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
-    @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
-    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
-    @Inject lateinit var highlightUtils: HighlightUtils
+    @Inject
+    lateinit var tagManager: TagManager
+
+    @Inject
+    lateinit var tagContext: TagContext
+
+    @Inject
+    lateinit var signOutViewModelFactory: SignOutViewModelFactory
+
+    @Inject
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Inject
+    lateinit var remoteConfigContract: RemoteConfigContract
+
+    @Inject
+    lateinit var featureFlippingRepository: FeatureFlippingRepository
+
+    @Inject
+    lateinit var appVersionStatusManager: AppVersionStatusManager
+
+    @Inject
+    lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
+
+    @Inject
+    lateinit var highlightUtils: HighlightUtils
     lateinit var screenName: String
 
     companion object {
@@ -36,7 +53,10 @@ abstract class BaseFlutterActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_ANALYTICS).setMethodCallHandler { call, result ->
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            CHANNEL_ANALYTICS
+        ).setMethodCallHandler { call, result ->
             if (call.method == SET_SCREEN_METHOD) {
                 call.argument<String>(SCREEN_NAME_KEY)?.let {
                     screenName = it
@@ -52,9 +72,7 @@ abstract class BaseFlutterActivity : FlutterFragmentActivity() {
                         }
                     }
                 }
-
             }
-
         }
     }
 

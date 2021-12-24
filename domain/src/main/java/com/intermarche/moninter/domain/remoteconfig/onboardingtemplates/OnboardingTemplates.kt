@@ -7,8 +7,8 @@ import org.threeten.bp.LocalDateTime
 
 @Parcelize
 data class OnboardingTemplates(
-        val installTemplates: OnboardingPages,
-        val updateTemplates: OnboardingPages
+    val installTemplates: OnboardingPages,
+    val updateTemplates: OnboardingPages
 ) : Parcelable {
 
     companion object {
@@ -30,7 +30,7 @@ data class OnboardingTemplates(
         val description: String,
         val gaScreenName: String? = null,
         val isDelayedDisplay: Boolean,
-        val storeIdCondition:String?=null,
+        val storeIdCondition: String? = null,
         val rank: Int,
         val firstCta: PageButton? = null,
         val secondCta: PageButton? = null,
@@ -56,5 +56,4 @@ data class OnboardingTemplates(
     data class DisplayRuleFeatureFlipping(val ffKey: String) : DisplayRule() {
         override fun isFullFiled() = FeatureFlippingLocal.isFeatureActivated(ffKey)
     }
-
 }

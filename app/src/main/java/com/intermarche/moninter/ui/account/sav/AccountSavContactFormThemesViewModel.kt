@@ -22,10 +22,21 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class AccountSavContactFormThemesViewModelFactory(private val savRepository: SavRepository) {
-    fun supply(onSavContactFormThemeClick: (ContactFormTheme) -> Unit, underThemesList: List<ContactFormTheme>?) = AccountSavContactFormThemesViewModel(savRepository, onSavContactFormThemeClick, underThemesList)
+    fun supply(
+        onSavContactFormThemeClick: (ContactFormTheme) -> Unit,
+        underThemesList: List<ContactFormTheme>?
+    ) = AccountSavContactFormThemesViewModel(
+        savRepository,
+        onSavContactFormThemeClick,
+        underThemesList
+    )
 }
 
-class AccountSavContactFormThemesViewModel(private val savRepository: SavRepository, private val onSavContactFormThemeClick: (ContactFormTheme) -> Unit, val underThemesList: List<ContactFormTheme>?) : ViewModel(), LifecycleObserver {
+class AccountSavContactFormThemesViewModel(
+    private val savRepository: SavRepository,
+    private val onSavContactFormThemeClick: (ContactFormTheme) -> Unit,
+    val underThemesList: List<ContactFormTheme>?
+) : ViewModel(), LifecycleObserver {
 
     val savContactFormThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -43,11 +54,11 @@ class AccountSavContactFormThemesViewModel(private val savRepository: SavReposit
             onThemesSuccess(it)
         } ?: kotlin.run {
             compositeDisposable += savRepository.getContactFormThemes()
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribeOn(ItmSchedulers.io())
-                    .doOnSubscribe { isProgressVisible.set(true) }
-                    .doFinally { isProgressVisible.set(false) }
-                    .subscribe(::onThemesSuccess, ::onErrorResponse)
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isProgressVisible.set(true) }
+                .doFinally { isProgressVisible.set(false) }
+                .subscribe(::onThemesSuccess, ::onErrorResponse)
         }
     }
 
@@ -59,9 +70,11 @@ class AccountSavContactFormThemesViewModel(private val savRepository: SavReposit
     private fun onThemesSuccess(themesList: List<ContactFormTheme>) {
         emptyState.set(null)
         savContactFormThemesList.clear()
-        savContactFormThemesList.addAll(themesList.map {
-            AccountSavContactFormThemeViewModel(it, ::onThemeClick)
-        })
+        savContactFormThemesList.addAll(
+            themesList.map {
+                AccountSavContactFormThemeViewModel(it, ::onThemeClick)
+            }
+        )
     }
 
     private fun onThemeClick(contactFormTheme: ContactFormTheme) {
@@ -70,8 +83,14 @@ class AccountSavContactFormThemesViewModel(private val savRepository: SavReposit
 
     private fun onErrorResponse(throwable: Throwable) {
         Timber.e(throwable)
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = R.string.retry, onClick = ::onResume)
-        )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = throwable.toCommonErrorStringRes(),
+                imageRes = R.drawable.img_warning_connect,
+                actions = listOf(
+                    ActionViewModel(actionRes = R.string.retry, onClick = ::onResume)
+                )
+            )
+        )
     }
 }

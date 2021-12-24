@@ -11,9 +11,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 
 class CheckoutAddressesUseCase(
-        private val checkoutInfosRepository: CheckoutInfosRepository,
-        private val userAddressesRepository: UserAddressesRepository,
-        private val userLocalStoreRepository: UserLocalStoreRepository
+    private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val userAddressesRepository: UserAddressesRepository,
+    private val userLocalStoreRepository: UserLocalStoreRepository
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -23,26 +23,27 @@ class CheckoutAddressesUseCase(
     val isItmOnly = data.isItmOnly
 
     fun isShippingMode(): Boolean {
-        //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
-        return data.chosenAccessMode == Store.AccessMode.SHIPPING
-                || isMkpShippingMode()
+        // panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
+        return data.chosenAccessMode == Store.AccessMode.SHIPPING ||
+            isMkpShippingMode()
     }
 
     private fun isMkpShippingMode() = data.pickedPackages.values.any { packages ->
         packages.any {
-            it.pickedShippingType?.let { shippingType -> shippingType.type != ShippingTypeEnum.RETPDV } ?: false
+            it.pickedShippingType?.let { shippingType -> shippingType.type != ShippingTypeEnum.RETPDV }
+                ?: false
         }
     }
 
     fun isDriveMode(): Boolean {
-        return data.chosenAccessMode != null && data.chosenAccessMode != Store.AccessMode.SHIPPING
-                || data.pickedPackages.values.any { packages ->
-            packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
-        }
+        return data.chosenAccessMode != null && data.chosenAccessMode != Store.AccessMode.SHIPPING ||
+            data.pickedPackages.values.any { packages ->
+                packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
+            }
     }
 
     fun isEditAddressRestrictedToStore(): Boolean {
-        return  data.chosenAccessMode == Store.AccessMode.SHIPPING
+        return data.chosenAccessMode == Store.AccessMode.SHIPPING
     }
 
     fun getStore(): Store? {
@@ -51,19 +52,20 @@ class CheckoutAddressesUseCase(
 
     fun getCandidatesShippingAddresses(): Single<Pair<List<CandidateUserAddress>, BillingAddress?>> {
         return userAddressesRepository.getShippableAddressesForCurrentStore()
-                .flatMap { addresses ->
-                    if (addresses.isNotEmpty()) {
-                        Single.just(addresses to null)
-                    } else {
-                        val billingAddress = userAddressesRepository.getBillingAddress()
-                                ?: return@flatMap Single.just(addresses to null)
-                        userAddressesRepository.isAvailableForCurrentStore(
-                                billingAddress.city, billingAddress.zipCode)
+            .flatMap { addresses ->
+                if (addresses.isNotEmpty()) {
+                    Single.just(addresses to null)
+                } else {
+                    val billingAddress = userAddressesRepository.getBillingAddress()
+                        ?: return@flatMap Single.just(addresses to null)
+                    userAddressesRepository.isAvailableForCurrentStore(
+                        billingAddress.city, billingAddress.zipCode
+                    )
                         .map { available ->
                             addresses to if (available) billingAddress else null
                         }
-                    }
                 }
+            }
     }
 
     fun loadShippingAddress(): Single<UserAddress> {
@@ -71,16 +73,16 @@ class CheckoutAddressesUseCase(
             Single.just(pickedShippingAddress)
         } else {
             userAddressesRepository.getShippableAddressesForCurrentStore()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .map {
-                        if (it.isEmpty()) {
-                            throw EmptyAddressesException()
-                        } else {
-                            pickedShippingAddress = it[0].userAddress
-                            pickedShippingAddress!!
-                        }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .map {
+                    if (it.isEmpty()) {
+                        throw EmptyAddressesException()
+                    } else {
+                        pickedShippingAddress = it[0].userAddress
+                        pickedShippingAddress!!
                     }
+                }
         }
     }
 

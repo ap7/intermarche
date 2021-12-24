@@ -8,5 +8,3 @@ class CurrentThreadExecutor() : Executor {
         runnable?.run()
     }
 }
-
-

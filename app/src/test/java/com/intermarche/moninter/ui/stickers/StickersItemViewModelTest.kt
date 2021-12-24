@@ -1,34 +1,29 @@
 package com.intermarche.moninter.ui.stickers
 
 import android.os.Build
-import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_EARN
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import junit.framework.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.BDDMockito
 import org.mockito.Mock
-import org.mockito.Mockito
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class StickersItemViewModelTest {
 
-    @Mock private lateinit var parentViewModel: StickersViewModel
+    @Mock
+    private lateinit var parentViewModel: StickersViewModel
 
     lateinit var viewModel: StickersItemViewModel
 
@@ -125,8 +120,9 @@ class StickersItemViewModelTest {
     fun should_go_to_url_when_click_details() {
         // Given
         val operation = Data.stickersOperation.copy(
-                shortName = "PYREX",
-                landingUrl = "http://landingpyrex")
+            shortName = "PYREX",
+            landingUrl = "http://landingpyrex"
+        )
 
         viewModel = StickersItemViewModel(operation, parentViewModel)
         // When
@@ -141,8 +137,9 @@ class StickersItemViewModelTest {
     fun should_hide_modalities_when_not_set() {
         // Given
         val operation = Data.stickersOperation.copy(
-                shortName = "PYREX",
-                modalityUrl = null)
+            shortName = "PYREX",
+            modalityUrl = null
+        )
 
         // When
         viewModel = StickersItemViewModel(operation, parentViewModel)
@@ -155,8 +152,9 @@ class StickersItemViewModelTest {
     fun should_go_to_url_when_click_modalities() {
         // Given
         val operation = Data.stickersOperation.copy(
-                shortName = "PYREX",
-                modalityUrl = "http://modalitiespyrex")
+            shortName = "PYREX",
+            modalityUrl = "http://modalitiespyrex"
+        )
 
         viewModel = StickersItemViewModel(operation, parentViewModel)
         // When
@@ -170,8 +168,9 @@ class StickersItemViewModelTest {
     fun should_go_to_shop_when_click_shop() {
         // Given
         val operation = Data.stickersOperation.copy(
-                shortName = "PYREX",
-                associatedStoreId = "1234")
+            shortName = "PYREX",
+            associatedStoreId = "1234"
+        )
 
         viewModel = StickersItemViewModel(operation, parentViewModel)
         // When
@@ -182,13 +181,13 @@ class StickersItemViewModelTest {
         verify(parentViewModel).goToShop(eq("1234"))
     }
 
-
     @Test
     fun should_hide_shop_when_not_set() {
         // Given
         val operation = Data.stickersOperation.copy(
-                shortName = "PYREX",
-                associatedStoreId = null)
+            shortName = "PYREX",
+            associatedStoreId = null
+        )
 
         // When
         viewModel = StickersItemViewModel(operation, parentViewModel)

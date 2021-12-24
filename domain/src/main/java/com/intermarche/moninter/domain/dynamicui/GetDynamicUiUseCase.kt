@@ -6,9 +6,12 @@ import io.reactivex.Single
 
 class GetDynamicUiUseCase(private val dynamicUiRepository: DynamicUiRepository) {
 
-    fun getCategoryDynamicUi(categoryId: String, dynamicUiType: DYNAMIC_UI_TYPE):Single<Optional<DynamicUiItem>>{
-        return dynamicUiRepository.getCategoryDynamicUi(categoryId,dynamicUiType)
-                .map { Optional(it) }
-                .onErrorReturn {empty()}
+    fun getCategoryDynamicUi(
+        categoryId: String,
+        dynamicUiType: DYNAMIC_UI_TYPE
+    ): Single<Optional<DynamicUiItem>> {
+        return dynamicUiRepository.getCategoryDynamicUi(categoryId, dynamicUiType)
+            .map { Optional(it) }
+            .onErrorReturn { empty() }
     }
 }

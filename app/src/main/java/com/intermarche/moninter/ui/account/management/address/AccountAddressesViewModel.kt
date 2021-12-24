@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -26,18 +25,23 @@ import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class AccountAddressesViewModelFactory(private val addressesRepository: UserAddressesRepository,
-                                       private val onlinePreferences: OnlinePreferences) {
+class AccountAddressesViewModelFactory(
+    private val addressesRepository: UserAddressesRepository,
+    private val onlinePreferences: OnlinePreferences
+) {
     fun supply() = AccountAddressesViewModel(addressesRepository, onlinePreferences)
 }
 
 /**
  * Show user addresses (billing and shipping)
  */
-class AccountAddressesViewModel(private val addressesRepository: UserAddressesRepository,
-                                private val onlinePreferences: OnlinePreferences) : ViewModel(), LifecycleObserver {
+class AccountAddressesViewModel(
+    private val addressesRepository: UserAddressesRepository,
+    private val onlinePreferences: OnlinePreferences
+) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -68,50 +72,63 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         }
 
         // Shipping addresses or empty
-        addressItems.add(ActionListHeaderViewModel(string.account_addresses_delivery_addresses, R.drawable.ic_add, ::onNewShippingAddress))
+        addressItems.add(
+            ActionListHeaderViewModel(
+                string.account_addresses_delivery_addresses,
+                R.drawable.ic_add,
+                ::onNewShippingAddress
+            )
+        )
         addressItems.addAll(
-                when {
-                    state.success -> {
-                        if (billingAddress == null && state.asSuccess().data.isEmpty()) {
-                            hasNoAddress.set(true)
-                        } else {
-                            hasNoAddress.set(false)
-                        }
-                        state.asSuccess().data.toSuccessViewModels()
+            when {
+                state.success -> {
+                    if (billingAddress == null && state.asSuccess().data.isEmpty()) {
+                        hasNoAddress.set(true)
+                    } else {
+                        hasNoAddress.set(false)
                     }
-                    state.error -> {
-                        if (billingAddress == null && state.asSuccess().data.isEmpty()) {
-                            hasNoAddress.set(true)
-                        } else {
-                            hasNoAddress.set(false)
-                        }
-                        state.asError().throwable.toErrorViewModels()
-                    }
-                    else -> throw IllegalStateException("Unexpected state $state")
+                    state.asSuccess().data.toSuccessViewModels()
                 }
+                state.error -> {
+                    if (billingAddress == null && state.asSuccess().data.isEmpty()) {
+                        hasNoAddress.set(true)
+                    } else {
+                        hasNoAddress.set(false)
+                    }
+                    state.asError().throwable.toErrorViewModels()
+                }
+                else -> throw IllegalStateException("Unexpected state $state")
+            }
         )
     }
 
     private fun Throwable.toErrorViewModels(): List<AutobindedViewModel> =
-            listOf(EmptyStateViewModel(
-                    titleRes = toCommonErrorStringRes(),
-                    imageRes = drawable.img_warning_connect,
-                    actions = listOf(
-                            ActionViewModel(actionRes = R.string.retry, onClick = { fetchData() }, isPrimary = false)
+        listOf(
+            EmptyStateViewModel(
+                titleRes = toCommonErrorStringRes(),
+                imageRes = drawable.img_warning_connect,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.retry,
+                        onClick = { fetchData() },
+                        isPrimary = false
                     )
-            ))
+                )
+            )
+        )
 
     private fun List<UserAddress>.toSuccessViewModels(): List<AutobindedViewModel> =
-            if (isEmpty()) {
-                listOf(EmptyStateViewModel(
-                        titleRes = string.account_addresses_no_delivery_address_title,
-                        imageRes = drawable.img_shipping,
-                        infoRes = string.account_addresses_no_delivery_address_desc
-                ))
-            } else {
-                map { ShippingUserAddressViewModel(it, ::onEditShippingAddress) }
-            }
-
+        if (isEmpty()) {
+            listOf(
+                EmptyStateViewModel(
+                    titleRes = string.account_addresses_no_delivery_address_title,
+                    imageRes = drawable.img_shipping,
+                    infoRes = string.account_addresses_no_delivery_address_desc
+                )
+            )
+        } else {
+            map { ShippingUserAddressViewModel(it, ::onEditShippingAddress) }
+        }
 
     /* ****************************************
      * Listeners
@@ -140,16 +157,16 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     internal fun fetchData() {
         compositeDisposable.clear()
         compositeDisposable += addressesRepository.getUserAddresses()
-                .toObservable()
-                .subscribeOn(ItmSchedulers.io())
-                .map { it.shippingAddresses }
-                .mapState()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               onState(it)
-                           }, {
-                               Timber.e(it.toString())
-                           })
+            .toObservable()
+            .subscribeOn(ItmSchedulers.io())
+            .map { it.shippingAddresses }
+            .mapState()
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                onState(it)
+            }, {
+                Timber.e(it.toString())
+            })
     }
 
     override fun onCleared() {
@@ -169,4 +186,3 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         fun oncompleteProfile()
     }
 }
-

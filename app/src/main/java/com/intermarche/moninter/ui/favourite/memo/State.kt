@@ -62,7 +62,12 @@ sealed class State(val items: List<MemoItemViewHolder>, val loading: Boolean) {
         } else true
     }
 
-    private fun getItemsSelectedCount() = items.filter { !it.done.get() }.count { it.isSelected.get() }
-    data class MemoState(val itemsLoaded: List<MemoItemViewHolder>) : State(items = itemsLoaded, loading = false)
-    data class LoadingState(val lastItemsLoaded: List<MemoItemViewHolder>) : State(lastItemsLoaded, true)
+    private fun getItemsSelectedCount() =
+        items.filter { !it.done.get() }.count { it.isSelected.get() }
+
+    data class MemoState(val itemsLoaded: List<MemoItemViewHolder>) :
+        State(items = itemsLoaded, loading = false)
+
+    data class LoadingState(val lastItemsLoaded: List<MemoItemViewHolder>) :
+        State(lastItemsLoaded, true)
 }

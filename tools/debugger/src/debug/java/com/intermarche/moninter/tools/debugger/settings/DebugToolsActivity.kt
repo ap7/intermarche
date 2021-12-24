@@ -15,17 +15,18 @@ class DebugToolsActivity : AppCompatActivity() {
         setContentView(R.layout.settings_activity)
         if (savedInstanceState == null) {
             supportFragmentManager
-                    .beginTransaction()
-                    .replace(R.id.settings, SettingsFragment())
-                    .commit()
+                .beginTransaction()
+                .replace(R.id.settings, SettingsFragment())
+                .commit()
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         findViewById<Button>(R.id.restartApplication)?.apply {
             setOnClickListener {
                 RestartApplicationActivity.restartApplication(
-                        context = context, applicationPackageName =
-                applicationContext.packageName, killProcessPid = Process.myPid()
+                    context = context,
+                    applicationPackageName = applicationContext.packageName,
+                    killProcessPid = Process.myPid()
                 )
             }
         }

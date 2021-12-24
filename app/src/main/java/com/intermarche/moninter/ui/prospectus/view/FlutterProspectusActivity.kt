@@ -41,22 +41,21 @@ import com.intermarche.moninter.utils.intentFor
 import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
-import kotlin.collections.forEach
-import kotlin.collections.mutableListOf
-import kotlin.collections.toList
 
+class FlutterProspectusActivity :
+    BaseShoppingCartToolbarActivity(R.layout.flutter_prospectus_activity),
+    OnDialogInteractionListener,
+    ChooseBetweenShoppingListsDialogFragmentCallback {
 
-class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutter_prospectus_activity), OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
-
-
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
     override val bindings by bind<FlutterProspectusActivityBinding>(R.id.flutter_prospectus_activty)
 
-    @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
     private lateinit var homeProspectus: HomeProspectus
     private lateinit var prospectusChannel: MethodChannel
@@ -64,17 +63,17 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
     private lateinit var userSessionChannel: MethodChannel
     private lateinit var configChannel: MethodChannel
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     @SuppressLint("CheckResult")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
-        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)?: return finish()
-        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)?: return finish()
+        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: return finish()
+        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA) ?: return finish()
         tagContext.updatePageProspectusName(homeProspectus.name)
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -101,29 +100,57 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                 val products = mutableListOf<ProspectusProduct>()
                 it.prospectusProducts?.products?.forEach { product ->
                     val advantage = product.advantage
-                    products.add(product.copy(advantage = null, benefitUi = advantage?.toFlutter(AndroidResources(this), Locale.getDefault(), currency)))
+                    products.add(
+                        product.copy(
+                            advantage = null,
+                            benefitUi = advantage?.toFlutter(
+                                AndroidResources(this),
+                                Locale.getDefault(),
+                                currency
+                            )
+                        )
+                    )
                 }
-                val prospectusJsonElement = gson.toJsonTree(it.copy(prospectusProducts = it.prospectusProducts?.copy(products = products)))
+                val prospectusJsonElement = gson.toJsonTree(
+                    it.copy(
+                        prospectusProducts = it.prospectusProducts?.copy(products = products)
+                    )
+                )
                 prospectusJsonElement.asJsonObject.addProperty("title", viewModel.title)
                 prospectusChannel.invokeMethod(SET_DATA_METHOD, gson.toJson(prospectusJsonElement))
             }
         })
-        viewModel.onCartChanged.observe(this, Observer { listJson ->
-            cartChannel.invokeMethod(CART_CHANGED_METHOD, listJson)
-        })
-
-        viewModel.alertUserToConnect.observe(this, Observer {
-            if (it == true) {
-                displaySnackbar(string.alert_to_connect_add_to_cart)
+        viewModel.onCartChanged.observe(
+            this,
+            Observer { listJson ->
+                cartChannel.invokeMethod(CART_CHANGED_METHOD, listJson)
             }
-        })
+        )
+
+        viewModel.alertUserToConnect.observe(
+            this,
+            Observer {
+                if (it == true) {
+                    displaySnackbar(string.alert_to_connect_add_to_cart)
+                }
+            }
+        )
 
         viewModel.prospectusProductsListUpdate.observe(this, {
             val products = mutableListOf<ProspectusProduct>()
             val gson = Gson()
             it.products.forEach { product ->
                 val advantage = product.advantage
-                products.add(product.copy(advantage = null, benefitUi = advantage?.toFlutter(AndroidResources(this), Locale.getDefault(), currency)))
+                products.add(
+                    product.copy(
+                        advantage = null,
+                        benefitUi = advantage?.toFlutter(
+                            AndroidResources(this),
+                            Locale.getDefault(),
+                            currency
+                        )
+                    )
+                )
             }
             val prospectusJsonElement = gson.toJson(it.copy(products.toList()))
             prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
@@ -139,14 +166,17 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
 
     override fun onSupportNavigateUp() = handleBack().let { true }
 
-
     private fun configureFlutterEngine() {
-        val flutterEngine = FlutterEngineCache.getInstance().get(MonInterApplication.PROSPECTUS_ENGINE)
+        val flutterEngine =
+            FlutterEngineCache.getInstance().get(MonInterApplication.PROSPECTUS_ENGINE)
         flutterEngine?.let {
-            prospectusChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_PROSPECTUS)
+            prospectusChannel =
+                MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_PROSPECTUS)
             cartChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CART)
-            userSessionChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_USER_SESSION)
-            configChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONFIG)
+            userSessionChannel =
+                MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_USER_SESSION)
+            configChannel =
+                MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONFIG)
 
             prospectusChannel.invokeMethod(RESET_DATA_METHOD, "")
             prospectusChannel.setMethodCallHandler { call, result ->
@@ -154,7 +184,13 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                     CLICK_PRODUCT_METHOD -> {
                         call.argument<Int>(ARGUMENT_ID)?.let {
                             viewModel.getProductById(it.toLong())?.let {
-                                goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_PROSPECTUS))
+                                goTo(
+                                    ProductDetailsActivity.createIntent(
+                                        this,
+                                        product = it,
+                                        from = FROM_PROSPECTUS
+                                    )
+                                )
                             }
                         }
                     }
@@ -166,7 +202,10 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                     ADD_TO_SHOPPING_LIST -> {
                         call.argument<String>(ARGUMENT_EAN13)?.let {
                             viewModel.getProductByEan(it)?.let {
-                                ChooseBetweenShoppingListsDialogFragment.newInstance(product = it, fragmentManager = supportFragmentManager)
+                                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                                    product = it,
+                                    fragmentManager = supportFragmentManager
+                                )
                             }
                         }
                     }
@@ -174,7 +213,10 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                         onBackPressed()
                     }
                     CLICK_FILTER_METHOD -> {
-                        FiltersFragment.show(viewModel.getFiltersViewModelFactory(), supportFragmentManager)
+                        FiltersFragment.show(
+                            viewModel.getFiltersViewModelFactory(),
+                            supportFragmentManager
+                        )
                     }
                 }
             }
@@ -189,43 +231,54 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
                         val lastQuantity = call.argument<Int>("lastQuantity") ?: 0
                         viewModel.getProductByItemId(it)?.let { product ->
                             if (lastQuantity == 0) {
-                                addToShoppingCart(product, tagManager = tagManager, action = { quantity ->
-                                    viewModel.updateItemQuantity(product, quantity)
-                                })
+                                addToShoppingCart(
+                                    product,
+                                    tagManager = tagManager,
+                                    action = { quantity ->
+                                        viewModel.updateItemQuantity(product, quantity)
+                                    }
+                                )
                             } else {
-                                QuantityPickerDialog.show(this, product, lastQuantity, offerId = null, stoFormat = null)
+                                QuantityPickerDialog.show(
+                                    this,
+                                    product,
+                                    lastQuantity,
+                                    offerId = null,
+                                    stoFormat = null
+                                )
                             }
                         }
-
                     }
                 }
             }
             configChannel.setMethodCallHandler { call, result ->
                 when (call.method) {
                     GET_WORDINGS_METHOD -> result.success(
-                            mapOf(
-                                    "prospectus_product" to getString(R.string.prospectus_product),
-                                    "prospectus_products" to getString(R.string.prospectus_products),
-                                    "prospectus_filter" to getString(R.string.prospectus_filter),
-                                    "mention_prospectus_product" to getString(R.string.mention_prospectus_product),
-                            )
+                        mapOf(
+                            "prospectus_product" to getString(R.string.prospectus_product),
+                            "prospectus_products" to getString(R.string.prospectus_products),
+                            "prospectus_filter" to getString(R.string.prospectus_filter),
+                            "mention_prospectus_product" to getString(R.string.mention_prospectus_product),
                         )
-                    }
+                    )
                 }
-
+            }
         }
     }
 
-
     companion object {
 
-        fun createIntent(source: Activity, title: String, id: Int, homeProspectus: HomeProspectus): Intent {
+        fun createIntent(
+            source: Activity,
+            title: String,
+            id: Int,
+            homeProspectus: HomeProspectus
+        ): Intent {
             return source.intentFor<FlutterProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
                 putExtra(PROSPECTUS_ID_EXTRA, id)
                 putExtra(HOME_PROSPECTUS_EXTRA, homeProspectus)
             }
-
         }
 
         const val CHANNEL_PROSPECTUS = "com.intermarche.fluttermodule/prospectus"
@@ -233,7 +286,7 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         const val CHANNEL_USER_SESSION = "com.intermarche.fluttermodule/userSession"
         const val CHANNEL_CONFIG = "com.intermarche.fluttermodule/config"
         const val SET_DATA_METHOD = "setData"
-        const val UP_DATE_LIST ="updateList"
+        const val UP_DATE_LIST = "updateList"
         const val RESET_DATA_METHOD = "resetData"
         const val CLICK_PRODUCT_METHOD = "clickProduct"
         const val CLICK_ZOOM_METHOD = "clickZoom"
@@ -252,7 +305,6 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         const val ARGUMENT_ID = "id"
         const val ARGUMENT_ZOOMID = "zoomId"
         const val ARGUMENT_EAN13 = "ean13"
-
     }
 
     @SuppressLint("CheckResult")
@@ -263,29 +315,35 @@ class FlutterProspectusActivity : BaseShoppingCartToolbarActivity(R.layout.flutt
         }
     }
 
-
     private fun showQuickViewFragment(bottomSheetDialogFragment: BottomSheetDialogFragment) {
         dismissBottomSheet()
         if (!isFinishing) {
-            bottomSheetDialogFragment.show(supportFragmentManager, SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG)
+            bottomSheetDialogFragment.show(
+                supportFragmentManager,
+                SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG
+            )
         }
     }
 
     private fun dismissBottomSheet() {
-        supportFragmentManager.findFragmentByTag(SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG)?.let { fragment ->
-            if (fragment is BottomSheetDialogFragment) {
-                fragment.dismiss()
+        supportFragmentManager.findFragmentByTag(SearchBarCodeScannerActivity.BOTTOM_SHEET_TAG)
+            ?.let { fragment ->
+                if (fragment is BottomSheetDialogFragment) {
+                    fragment.dismiss()
+                }
             }
-        }
     }
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
     }
-
 }
-

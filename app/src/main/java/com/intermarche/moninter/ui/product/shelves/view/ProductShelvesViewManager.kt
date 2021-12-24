@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.product.shelves.view
 
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.ui.shared.views.loadUrl
@@ -27,8 +27,12 @@ class ProductShelvesViewManager(view: View, onCategoryClick: (UiCategory) -> Uni
         }
     }
     private val adapter by unsafeLazy {
-        ArrayAdapter(SimpleDelegate(R.layout.product_shelves_item,
-                                    { view -> ItemView(view, onCategoryClick) })).also { listView.adapter = it }
+        ArrayAdapter(
+            SimpleDelegate(
+                R.layout.product_shelves_item,
+                { view -> ItemView(view, onCategoryClick) }
+            )
+        ).also { listView.adapter = it }
     }
     private val emptyView by unsafeLazy { view.findViewById<View>(R.id.shelve_empty_view) }
 
@@ -36,13 +40,14 @@ class ProductShelvesViewManager(view: View, onCategoryClick: (UiCategory) -> Uni
         adapter.setItems(items)
     }
 
-
     /* ***************** */
     /*      ItemView     */
     /* ***************** */
 
-    class ItemView(override val view: View,
-                   private val onClick: (UiCategory) -> Unit) : ViewHolderDelegate<UiCategory> {
+    class ItemView(
+        override val view: View,
+        private val onClick: (UiCategory) -> Unit
+    ) : ViewHolderDelegate<UiCategory> {
         private val nameView by view.bindView<TextView>(R.id.shelve_name)
         private val imageView by view.bindView<ImageView>(R.id.shelve_image)
 

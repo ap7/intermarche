@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.local.feedback
 
 import com.intermarche.moninter.domain.feedback.FeedbackType
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class MappingTest {

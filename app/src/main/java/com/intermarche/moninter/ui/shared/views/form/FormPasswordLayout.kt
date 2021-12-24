@@ -8,22 +8,18 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.databinding.Bindable
 import androidx.databinding.BindingAdapter
-import androidx.databinding.BindingMethod
-import androidx.databinding.BindingMethods
-import androidx.databinding.InverseBindingAdapter
-import androidx.databinding.InverseBindingListener
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
-import java.util.regex.Pattern
+import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.use
+import com.intermarche.moninter.utils.wording
 import kotlin.properties.Delegates
 
-class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs), FormInputValidator {
+class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
+    LinearLayout(context, attrs), FormInputValidator {
 
     private var isRequired: Boolean = false
 
@@ -50,14 +46,19 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
     init {
         context.obtainStyledAttributes(attrs, R.styleable.FormPasswordLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormPasswordLayout_isRequiredPwd, false)
-            addStarSuffix = isRequired && getBoolean(R.styleable.FormPasswordLayout_hasStarSuffixPwd, isRequired)
-
+            addStarSuffix = isRequired && getBoolean(
+                R.styleable.FormPasswordLayout_hasStarSuffixPwd,
+                isRequired
+            )
         }
     }
 
     override fun validate(checkIfEmpty: Boolean): Boolean {
         updateViews(textInputLayout.editText?.wording)
-        return (!checkIfEmpty && isEmpty()) || validator.invoke(textInputLayout.wording!!, isRequired).let { result ->
+        return (!checkIfEmpty && isEmpty()) || validator.invoke(
+            textInputLayout.wording!!,
+            isRequired
+        ).let { result ->
             textInputLayout.error = if (result.value) null else " "
             if (textInputLayout.getChildCount() == 2) {
                 textInputLayout.getChildAt(1).visibility = View.GONE
@@ -94,10 +95,8 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
             }
         })
 
-
         // Workaround for hints that don't have correct font when edit text mode is newPassword
         textInputLayout.editText?.let { textInputLayout.setTypeface(it.typeface) }
-
     }
 
     override fun isEmpty(): Boolean {
@@ -111,49 +110,78 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) : Linear
         updatePasswordCondition(strongPasswordConditionLowerCase, isEmpty)
         updatePasswordCondition(strongPasswordConditionNumber, isEmpty)
         updatePasswordCondition(strongPasswordConditionSpecialChar, isEmpty)
-        textInputLayout.boxStrokeColor = ContextCompat.getColor(context, R.color.text_input_layout_border_default)
-        textInputLayout.hintTextColor = ContextCompat.getColorStateList(context, R.color.gray_default)
-        textInputLayout.endIconDrawable = ContextCompat.getDrawable(context, R.drawable.password_toggle)
+        textInputLayout.boxStrokeColor =
+            ContextCompat.getColor(context, R.color.text_input_layout_border_default)
+        textInputLayout.hintTextColor =
+            ContextCompat.getColorStateList(context, R.color.gray_default)
+        textInputLayout.endIconDrawable =
+            ContextCompat.getDrawable(context, R.drawable.password_toggle)
 
         var shouldBeFive = 0
 
         if (s != null) {
-            if (Field.StrongPasswordConditions.LENGTH.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionLength, shouldBeFive)
-            if (Field.StrongPasswordConditions.UPPERCASE.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionUpperCase, shouldBeFive)
-            if (Field.StrongPasswordConditions.LOWERCASE.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionLowerCase, shouldBeFive)
-            if (Field.StrongPasswordConditions.NUMERIC.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionNumber, shouldBeFive)
-            if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) shouldBeFive = setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
+            if (Field.StrongPasswordConditions.LENGTH.isValid(s.toString())) shouldBeFive =
+                setPasswordConditionValid(strongPasswordConditionLength, shouldBeFive)
+            if (Field.StrongPasswordConditions.UPPERCASE.isValid(s.toString())) shouldBeFive =
+                setPasswordConditionValid(strongPasswordConditionUpperCase, shouldBeFive)
+            if (Field.StrongPasswordConditions.LOWERCASE.isValid(s.toString())) shouldBeFive =
+                setPasswordConditionValid(strongPasswordConditionLowerCase, shouldBeFive)
+            if (Field.StrongPasswordConditions.NUMERIC.isValid(s.toString())) shouldBeFive =
+                setPasswordConditionValid(strongPasswordConditionNumber, shouldBeFive)
+            if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) shouldBeFive =
+                setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
         }
         isValid = (shouldBeFive == 5)
         if (shouldBeFive == 5) {
-            textInputLayout.boxStrokeColor = ContextCompat.getColor(context, R.color.text_input_layout_border_valid)
-            textInputLayout.hintTextColor = ContextCompat.getColorStateList(context, R.color.text_input_layout_border_valid)
-            textInputLayout.endIconDrawable = ContextCompat.getDrawable(context, R.drawable.ic_check_pwd)
+            textInputLayout.boxStrokeColor =
+                ContextCompat.getColor(context, R.color.text_input_layout_border_valid)
+            textInputLayout.hintTextColor =
+                ContextCompat.getColorStateList(context, R.color.text_input_layout_border_valid)
+            textInputLayout.endIconDrawable =
+                ContextCompat.getDrawable(context, R.drawable.ic_check_pwd)
         }
     }
 
     private fun updatePasswordCondition(strongPasswordTextView: TextView, isEmpty: Boolean) {
         if (isEmpty) {
             strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.black))
-            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_default, 0, 0, 0)
+            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                R.drawable.ic_check_mdp_default,
+                0,
+                0,
+                0
+            )
         } else {
             strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.red_error))
-            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_error, 0, 0, 0)
+            strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                R.drawable.ic_check_mdp_error,
+                0,
+                0,
+                0
+            )
         }
     }
 
-    private fun setPasswordConditionValid(strongPasswordTextView: TextView, shouldBeFive: Int): Int {
+    private fun setPasswordConditionValid(
+        strongPasswordTextView: TextView,
+        shouldBeFive: Int
+    ): Int {
         val shouldBeFiveReturn = shouldBeFive + 1
         strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.green_valid))
-        strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_mdp_good, 0, 0, 0)
+        strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            R.drawable.ic_check_mdp_good,
+            0,
+            0,
+            0
+        )
         return shouldBeFiveReturn
     }
-
 }
 
-
 @BindingAdapter("validationListener")
-fun setValidationListener(fromPasswordLayout: FormPasswordLayout, validationListener: (Boolean) -> Unit) {
+fun setValidationListener(
+    fromPasswordLayout: FormPasswordLayout,
+    validationListener: (Boolean) -> Unit
+) {
     fromPasswordLayout.validationListener = validationListener
-
 }

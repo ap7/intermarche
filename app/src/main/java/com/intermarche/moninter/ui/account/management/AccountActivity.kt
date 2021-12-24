@@ -26,16 +26,18 @@ import com.intermarche.moninter.utils.show
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
 import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
-import javax.inject.Inject
 
-class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
-        AccountConnectedFragment.Callbacks, AccountNotConnectedFragment.Callbacks {
+class AccountActivity :
+    NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
+    AccountConnectedFragment.Callbacks,
+    AccountNotConnectedFragment.Callbacks {
 
-    //================================================
+    // ================================================
     // Companion Object
-    //================================================
+    // ================================================
 
     companion object {
         private const val EXTRA_OPEN_ORDER_AFTER_SIGNIN = "EXTRA_OPEN_ORDER_AFTER_SIGNIN"
@@ -44,16 +46,17 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
         fun createIntent(source: Context, openOrdersActivityAfterSignIn: Boolean = false) =
-                source.intentFor<AccountActivity>().apply {
-                    putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, openOrdersActivityAfterSignIn)
-                }
+            source.intentFor<AccountActivity>().apply {
+                putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, openOrdersActivityAfterSignIn)
+            }
     }
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
-    @Inject lateinit var viewModel: AccountViewModel
+    @Inject
+    lateinit var viewModel: AccountViewModel
 
     private val disposable = CompositeDisposable()
 
@@ -73,14 +76,17 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         if (FeatureFlippingConfig.isChatbotEnabled()) {
             messenger?.show(true)
             messenger?.setOnClickListener {
-                tagManager.tagEvent(this, getString(R.string.interaction_start_chatbot), eventLabel = null)
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_start_chatbot),
+                    eventLabel = null
+                )
                 tagManager.setStartTimeChatBot()
                 openMessenger()
             }
         }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
         loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
-
     }
 
     override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
@@ -91,28 +97,38 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onResume() {
         super.onResume()
         if (tagManager.isUserInChatBot()) {
-            tagManager.tagEvent(this, getString(R.string.interaction_finish_chatbot), eventLabel = null)
-            tagManager.tagEvent(this, getString(R.string.interaction_chatbot_duration), eventLabel = tagManager.getDurationChatBot().toString())
+            tagManager.tagEvent(
+                this,
+                getString(R.string.interaction_finish_chatbot),
+                eventLabel = null
+            )
+            tagManager.tagEvent(
+                this,
+                getString(R.string.interaction_chatbot_duration),
+                eventLabel = tagManager.getDurationChatBot().toString()
+            )
         }
 
         updateNotificationBell()
 
         disposable += viewModel.observeStoreStatus()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               lastStoreStatus = it
-                               invalidateOptionsMenu()
-                               handleStoreStatus(it)
-                           },
-                           { t -> Timber.e(t) })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    lastStoreStatus = it
+                    invalidateOptionsMenu()
+                    handleStoreStatus(it)
+                },
+                { t -> Timber.e(t) }
+            )
 
         toggleFragment()
     }
 
     private fun updateNotificationBell() {
         val unreadNotificationCount = notificationRepository.getAvailableNotifications()
-                .count { it.isUnread }
+            .count { it.isUnread }
         if (unreadNotificationCount == 0) {
             toolbar_notification_count.go()
         } else {
@@ -184,8 +200,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         }
 
         supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder, AccountConnectedFragment.newInstance(), TAG_FRAGMENT_CONNECTED)
-                .commit()
+            .replace(
+                R.id.fragment_placeholder,
+                AccountConnectedFragment.newInstance(),
+                TAG_FRAGMENT_CONNECTED
+            )
+            .commit()
     }
 
     private fun showNotConnectedFragment() {
@@ -194,7 +214,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         }
 
         supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder, AccountNotConnectedFragment.newInstance(), TAG_FRAGMENT_NOT_CONNECTED)
-                .commit()
+            .replace(
+                R.id.fragment_placeholder,
+                AccountNotConnectedFragment.newInstance(),
+                TAG_FRAGMENT_NOT_CONNECTED
+            )
+            .commit()
     }
 }

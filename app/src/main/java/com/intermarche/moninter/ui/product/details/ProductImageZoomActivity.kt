@@ -18,9 +18,9 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
         private const val EXTRA_POSITION = "EXTRA_POSITION"
 
         fun createIntent(source: FragmentActivity, imageUrls: Array<String>, position: Int) =
-                source.intentFor<ProductImageZoomActivity>()
-                        .putExtra(EXTRA_IMAGE_URLS, imageUrls)
-                        .putExtra(EXTRA_POSITION, position)
+            source.intentFor<ProductImageZoomActivity>()
+                .putExtra(EXTRA_IMAGE_URLS, imageUrls)
+                .putExtra(EXTRA_POSITION, position)
     }
 
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
@@ -41,12 +41,16 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
             position = intent.getIntExtra(EXTRA_POSITION, 0)
         }
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(imageUrls, supportFragmentManager, isClickable = false,gray = false)
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(
+            imageUrls,
+            supportFragmentManager,
+            isClickable = false,
+            gray = false
+        )
         imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
         pagerView.currentItem = position
 
         closeButton.setOnClickListener { onBackPressed() }
     }
-
 }

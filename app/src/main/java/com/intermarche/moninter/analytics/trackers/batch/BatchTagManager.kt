@@ -9,8 +9,7 @@ import org.threeten.bp.LocalTime
 
 class BatchTagManager(private val sender: BatchTagSender) {
 
-
-    fun sendSmartConsoOptin(optin:Boolean?){
+    fun sendSmartConsoOptin(optin: Boolean?) {
         optin?.let {
             sender.sendSmartConsoOptin(optin)
         } ?: kotlin.run {
@@ -18,10 +17,10 @@ class BatchTagManager(private val sender: BatchTagSender) {
         }
     }
 
-
     private val batchDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger: String = "BATCH"
-        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+        override fun Pair<String, String>.format(): Pair<String, List<String>> =
+            first to listOf(second)
     }
 
     fun getDebugger() = batchDebug
@@ -34,17 +33,22 @@ class BatchTagManager(private val sender: BatchTagSender) {
         sender.resetAppData()
     }
 
-
     private fun otherPageView(pageName: String) {
         val id = "visited_page"
         batchDebug.addTag(id to pageName)
-        return sender.logEvent(id = id , tagLabel = pageName)
+        return sender.logEvent(id = id, tagLabel = pageName)
     }
 
     /* *********************************************
      * Shopping
      * *********************************************/
-    fun addToCartFromUniverse(universe: String, shelf: String, family: String, product: String, brand: String?) {
+    fun addToCartFromUniverse(
+        universe: String,
+        shelf: String,
+        family: String,
+        product: String,
+        brand: String?
+    ) {
     }
 
     fun addToCartFromSearch(product: String, brand: String?) {
@@ -72,13 +76,10 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun shelfVisited(shelfName: String) {
     }
 
-
     fun familyVisited(familyName: String) {
     }
 
-
     fun quickViewVisited(productName: String, productBrand: String?) {
-
     }
 
     fun usedQuantityPicker() {
@@ -102,10 +103,8 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun searchProduct() {
     }
 
-
     fun filterProducts() {
     }
-
 
     /* *********************************************
      * Checkout
@@ -118,6 +117,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun scanFeedback() {
         otherPageView("scan_smart_conso")
     }
+
     /* *********************************************
      * Account
      * *********************************************/
@@ -147,8 +147,8 @@ class BatchTagManager(private val sender: BatchTagSender) {
         BatchTagSender.removeAttribute(id)
     }
 
-    private fun buildStickersId(stickersBalance: StickersBalance)
-        = "fid_stickers_nb_${stickersBalance.code.lowercase()}"
+    private fun buildStickersId(stickersBalance: StickersBalance) =
+        "fid_stickers_nb_${stickersBalance.code.lowercase()}"
 
     /* *********************************************
      * Store

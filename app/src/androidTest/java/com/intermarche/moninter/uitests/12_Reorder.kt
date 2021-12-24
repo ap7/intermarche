@@ -36,7 +36,6 @@ class `12_Reorder` : BaseTest() {
 
         clickOn(R.string.order_relaunch_order)
 
-
         takeScreenshot("PopupReorder")
         clickOn(R.string.order_relaunch_poduct_add_all)
 
@@ -64,5 +63,4 @@ class `12_Reorder` : BaseTest() {
         waitForViewDisplayed(R.id.empty_action)
         assertDisplayed(R.id.empty_action)
     }
-
 }

@@ -5,22 +5,33 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class AdditiveDetail(
-        val name: AdditiveDetailName?,
-        val type: AdditiveDetailType?,
-        val level: AdditiveDetailLevel?,
-        val sources: List<AdditiveDetailSource>?) : Parcelable
+    val name: AdditiveDetailName?,
+    val type: AdditiveDetailType?,
+    val level: AdditiveDetailLevel?,
+    val sources: List<AdditiveDetailSource>?
+) : Parcelable
 
 @Parcelize
-data class AdditiveDetailName(val key: String, val display: String,
-                              val code: String, val description: String) : Parcelable
+data class AdditiveDetailName(
+    val key: String,
+    val display: String,
+    val code: String,
+    val description: String
+) : Parcelable
 
 @Parcelize
-data class AdditiveDetailType(val key: String, val displayGroup: String,
-                              val display: String, val description: String,
-                              val image: String) : Parcelable
+data class AdditiveDetailType(
+    val key: String,
+    val displayGroup: String,
+    val display: String,
+    val description: String,
+    val image: String
+) : Parcelable
 
 @Parcelize
-data class AdditiveDetailLevel(val key: String, val display: String) : Parcelable, Comparable<AdditiveDetailLevel> {
+data class AdditiveDetailLevel(val key: String, val display: String) :
+    Parcelable,
+    Comparable<AdditiveDetailLevel> {
     override fun compareTo(other: AdditiveDetailLevel): Int {
         val currentLevel = getLevelPriority()
         val compareLevel = other.getLevelPriority()
@@ -46,5 +57,9 @@ fun AdditiveDetailLevel.getLevelPriority(): Int {
 }
 
 @Parcelize
-data class AdditiveDetailSource(val title: String, val author: String,
-                                val publisher: String, val year: String) : Parcelable
+data class AdditiveDetailSource(
+    val title: String,
+    val author: String,
+    val publisher: String,
+    val year: String
+) : Parcelable

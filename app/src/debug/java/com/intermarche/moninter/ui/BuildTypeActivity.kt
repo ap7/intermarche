@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui
 
-
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,9 +46,18 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
-import com.intermarche.moninter.ui.shared.composable.*
+import com.intermarche.moninter.ui.shared.composable.DesignSystem
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.PresentEmptyStates
+import com.intermarche.moninter.ui.shared.composable.PreviewNewFeatureCompose
+import com.intermarche.moninter.ui.shared.composable.SecondaryButton
+import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 const val FF_DEBUG_STARTING_POSITION = 200
@@ -82,14 +89,20 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         appFeatures = FeatureFlippingLocal.appFeatures
         val debugContainerView = inflate(R.layout.debug_drawer_layout, null, false)
         val debugContentView = debugContainerView.findViewById<FrameLayout>(R.id.debug_content_view)
-        nestedView?.let { debugContentView.addView(it, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
+        nestedView?.let {
+            debugContentView.addView(
+                it,
+                ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+            )
+        }
         initializeFeatureToggleSection(debugContainerView)
         return debugContainerView
     }
 
     private fun initializeFeatureToggleSection(debugContainerView: View) {
         var i = 0
-        val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
+        val debugNavigationView =
+            debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         populateFeatureFlippingSubMenu(debugContainerView)
         val resetAllButton = debugNavigationView.menu.findItem(R.id.reset_all_features_button)
         resetAllButton.apply {
@@ -111,7 +124,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
-        val resetInstallOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_install_onboarding)
+        val resetInstallOnboardingButton =
+            debugNavigationView.menu.findItem(R.id.reset_install_onboarding)
         resetInstallOnboardingButton.apply {
             setOnMenuItemClickListener {
                 profile.shouldShowOnboarding(true)
@@ -120,7 +134,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
-        val resetUpdateOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_update_onboarding)
+        val resetUpdateOnboardingButton =
+            debugNavigationView.menu.findItem(R.id.reset_update_onboarding)
         resetUpdateOnboardingButton.apply {
             setOnMenuItemClickListener {
                 profile.deleteOnboardingUpdateData()
@@ -129,7 +144,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
-        val resetLocalUserChoicesButton = debugNavigationView.menu.findItem(R.id.reset_local_user_choices)
+        val resetLocalUserChoicesButton =
+            debugNavigationView.menu.findItem(R.id.reset_local_user_choices)
         resetLocalUserChoicesButton.apply {
             setOnMenuItemClickListener {
                 profile.resetUserChoices()
@@ -175,11 +191,17 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             if (menuItem.groupId == R.id.env_group) {
                 // Add a toggle button to each environment menu item
                 val menuItemSwitchView = Switch(this)
-                menuItemSwitchView.setOnClickListener { _ -> updateEnvironment(debugNavigationView.menu, menuItem) }
+                menuItemSwitchView.setOnClickListener { _ ->
+                    updateEnvironment(
+                        debugNavigationView.menu,
+                        menuItem
+                    )
+                }
                 menuItem.actionView = menuItemSwitchView
 
                 // Display selected environment
-                menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
+                menuItemSwitchView.isChecked =
+                    LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
             } else if (menuItem.order == FF_DEBUG_STARTING_POSITION) {
                 val editSearch = EditText(this)
                 if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
@@ -191,11 +213,16 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                         if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                             debugNavigationView.menu.iterator().forEach {
                                 if (view.text.toString().isNotEmpty()) {
-                                    if (it.groupId == R.id.features_flipping_group && it.order != FF_DEBUG_STARTING_POSITION) {
-                                        it.isVisible = it.title.contains(view.text.toString(), true)
+                                    if (it.groupId == R.id.features_flipping_group &&
+                                        it.order != FF_DEBUG_STARTING_POSITION
+                                    ) {
+                                        it.isVisible =
+                                            it.title.contains(view.text.toString(), true)
                                     }
                                 } else {
-                                    if (it.groupId == R.id.features_flipping_group && it.order != FF_DEBUG_STARTING_POSITION) {
+                                    if (it.groupId == R.id.features_flipping_group &&
+                                        it.order != FF_DEBUG_STARTING_POSITION
+                                    ) {
                                         it.isVisible = true
                                     }
                                 }
@@ -208,7 +235,6 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     }
                     editSearch.imeOptions = EditorInfo.IME_ACTION_SEARCH
                     menuItem.actionView = editSearch
-
                 }
             } else if (menuItem.groupId == R.id.features_flipping_group) {
                 val menuItemSwitchView = Switch(this)
@@ -220,7 +246,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                     // Display toggled features as checked in the menu
                 }
-                val currentFeature = appFeatures.firstOrNull { it.name == menuItem.title.toString() }
+                val currentFeature =
+                    appFeatures.firstOrNull { it.name == menuItem.title.toString() }
                 currentFeature?.let {
                     menuItemSwitchView.isChecked = FeatureFlippingLocal.isFeatureActivated(it.id)
                 }
@@ -231,7 +258,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
     private fun populateFeatureFlippingSubMenu(debugContainerView: View) {
         val groupId = R.id.features_flipping_group
-        val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
+        val debugNavigationView =
+            debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         var i = FF_DEBUG_STARTING_POSITION
         debugNavigationView.menu.add(groupId, Menu.NONE, i++, "Recherche")
         appFeatures.map {
@@ -244,7 +272,6 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val clickedFeature = appFeatures.firstOrNull { it.name == menuItem.title.toString() }
         clickedFeature?.let {
             FeatureFlippingLocal.updateFeature(it.id, menuItemSwitchView.isChecked)
-
         }
     }
 
@@ -256,7 +283,12 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 menuItemSwitchView.isChecked = menu.getItem(i) == menuItem
 
                 if (menu.getItem(i) == menuItem) {
-                    LocalEnvironmentSwitch.updateSelectedEnvironment(Environment(menuItem.itemId.environment(), menuItemSwitchView.isChecked))
+                    LocalEnvironmentSwitch.updateSelectedEnvironment(
+                        Environment(
+                            menuItem.itemId.environment(),
+                            menuItemSwitchView.isChecked
+                        )
+                    )
                 }
             }
             i++
@@ -290,13 +322,18 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             Column(
                 modifier = Modifier
                     .background(Color.White)
-                    .verticalScroll(rememberScrollState())) {
-                TopAppBarBack({ (view.parent as ViewGroup).removeView(view) },
-                    stringResource(R.string.debug_designsystem_title))
+                    .verticalScroll(rememberScrollState())
+            ) {
+                TopAppBarBack(
+                    { (view.parent as ViewGroup).removeView(view) },
+                    stringResource(R.string.debug_designsystem_title)
+                )
 
-                SecondaryButton(R.string.debug_graphical_charter_title,
+                SecondaryButton(
+                    R.string.debug_graphical_charter_title,
                     onClick = { showGraphicCharterView(view.parent as ViewGroup) },
-                    modifier = Modifier.padding(16.dp))
+                    modifier = Modifier.padding(16.dp)
+                )
 
                 DesignSystem()
 
@@ -314,24 +351,32 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     }
 
     @Composable
-    private fun SecondaryDesignSystemView(title: String, view: ComposeView, content: @Composable () -> Unit) {
-        SecondaryButton(label = title,
+    private fun SecondaryDesignSystemView(
+        title: String,
+        view: ComposeView,
+        content: @Composable () -> Unit
+    ) {
+        SecondaryButton(
+            label = title,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             onClick = {
-            view.setContent {
-                MonInterTheme {
-                    Column(modifier = Modifier
-                        .background(Color.White)
-                        .verticalScroll(rememberScrollState())) {
-                        TopAppBarBack(
-                            { view.setContent { MainDesignSystemView(view) } },
-                            title
-                        )
-                        content()
+                view.setContent {
+                    MonInterTheme {
+                        Column(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            TopAppBarBack(
+                                { view.setContent { MainDesignSystemView(view) } },
+                                title
+                            )
+                            content()
+                        }
                     }
                 }
             }
-        })
+        )
     }
 
     private fun showGraphicCharterView(parentView: ViewGroup): View {

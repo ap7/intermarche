@@ -13,13 +13,14 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-
-class ScanStoreNoEcommerceEmptyStateActivity : BaseActivity(layoutId = R.layout.scan_empty_state_layout) {
+class ScanStoreNoEcommerceEmptyStateActivity :
+    BaseActivity(layoutId = R.layout.scan_empty_state_layout) {
     companion object {
         const val BAR_CODE_EXTRA = "bar_code"
-        fun createIntent(source: Context, barCode: String) = source.intentFor<ScanStoreNoEcommerceEmptyStateActivity>().apply {
-            this.putExtra(BAR_CODE_EXTRA, barCode)
-        }
+        fun createIntent(source: Context, barCode: String) =
+            source.intentFor<ScanStoreNoEcommerceEmptyStateActivity>().apply {
+                this.putExtra(BAR_CODE_EXTRA, barCode)
+            }
     }
 
     val binding by bind<ScanEmptyStateLayoutBinding>(R.id.root_empty_scan)
@@ -38,7 +39,6 @@ class ScanStoreNoEcommerceEmptyStateActivity : BaseActivity(layoutId = R.layout.
         } ?: kotlin.run {
             finish()
         }
-
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -46,5 +46,3 @@ class ScanStoreNoEcommerceEmptyStateActivity : BaseActivity(layoutId = R.layout.
         return true
     }
 }
-
-

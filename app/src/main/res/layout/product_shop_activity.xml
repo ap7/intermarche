@@ -4,29 +4,29 @@
     xmlns:bind="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-	<data>
+    <data>
 
-		<variable
-			name="model"
-			type="com.intermarche.moninter.ui.store.shop.ShopViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.shop.ShopViewModel" />
 
-		<variable
-			name="emptyStateViewModel"
-			type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel" />
+        <variable
+            name="emptyStateViewModel"
+            type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel" />
 
-		<variable
-			name="isGlobalLoading"
-			type="Boolean" />
+        <variable
+            name="isGlobalLoading"
+            type="Boolean" />
 
 
-		<variable
-			name="shoppingCartToolbarViewModel"
-			type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+        <variable
+            name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
 
-		<variable
-			name="noEcommerceViewHolder"
-			type="com.intermarche.moninter.ui.NoEcommerceViewHolder" />
-	</data>
+        <variable
+            name="noEcommerceViewHolder"
+            type="com.intermarche.moninter.ui.NoEcommerceViewHolder" />
+    </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/product_shop_activity"
@@ -65,7 +65,7 @@
                     android:focusable="true"
                     android:onClick="@{() -> model.onBannerImageClick()}"
                     app:layout_collapseMode="parallax"
-                    tools:src="@drawable/bg_shop_promotion"/>
+                    tools:src="@drawable/bg_shop_promotion" />
 
                 <!-- Toolbar -->
                 <androidx.appcompat.widget.Toolbar
@@ -83,11 +83,13 @@
                         android:layout_gravity="center_vertical|end"
                         android:orientation="horizontal">
                         <!-- Search View -->
-                        <include layout="@layout/toolbar_search"
-                                 bind:model="@{shoppingCartToolbarViewModel}"/>
+                        <include
+                            layout="@layout/toolbar_search"
+                            bind:model="@{shoppingCartToolbarViewModel}" />
                         <!-- Shopping Cart -->
-                        <include layout="@layout/toolbar_shopping_cart_summary"
-                            bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"/>
+                        <include
+                            layout="@layout/toolbar_shopping_cart_summary"
+                            bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
                     </LinearLayout>
 
                 </androidx.appcompat.widget.Toolbar>
@@ -113,20 +115,19 @@
                 android:elevation="@dimen/value_8dp"
                 android:visibility="visible"
                 app:tabGravity="center"
-                app:tabMode="scrollable"/>
+                app:tabMode="scrollable" />
 
             <me.zhanghai.android.materialprogressbar.MaterialProgressBar
                 style="@style/AppTheme.Progress.Horizontal"
                 visible="@{isGlobalLoading}"
-                android:indeterminate="true"/>
+                android:indeterminate="true" />
 
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/families_pager"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:nestedScrollingEnabled="true"
-                />
+                android:nestedScrollingEnabled="true" />
         </LinearLayout>
 
         <include
@@ -136,27 +137,25 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/families_app_bar"
-            bind:model="@{emptyStateViewModel}"
-            />
+            bind:model="@{emptyStateViewModel}" />
 
 
         <!-- Not ECommerce view -->
         <include
             android:id="@+id/not_ecommerce_view"
             layout="@layout/not_ecommerce_layout"
-			bind:model="@{noEcommerceViewHolder}"
+            bind:model="@{noEcommerceViewHolder}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
+            app:layout_constraintTop_toBottomOf="@id/families_app_bar" />
 
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/fab_filter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            />
+            android:layout_gravity="bottom" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

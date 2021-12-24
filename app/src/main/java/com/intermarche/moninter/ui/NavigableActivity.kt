@@ -9,15 +9,11 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.domain.advertisement.TYPE_ACTION_BOUTIQUES
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.tint
@@ -29,18 +25,21 @@ import javax.inject.Inject
 const val CUSTOM_CONTEXT = "custom_context_key"
 
 abstract class NavigableActivity(
-        private val layoutId: Int,
-        protected var type: Type,
-        private var isRootActivity: Boolean = false,
-        private val useNavigableCoordinatorLayout: Boolean = true,
-        remoteConfigFetchEnabled: Boolean = false,
-) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled), OnTabSelectedListener {
+    private val layoutId: Int,
+    protected var type: Type,
+    private var isRootActivity: Boolean = false,
+    private val useNavigableCoordinatorLayout: Boolean = true,
+    remoteConfigFetchEnabled: Boolean = false,
+) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
+    OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
-    @Inject lateinit var notificationRepository: NotificationRepository
+
+    @Inject
+    lateinit var notificationRepository: NotificationRepository
     val notifDisposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,27 +47,31 @@ abstract class NavigableActivity(
         injector.appComponent().inject(this)
         if (layoutId > 0) {
             if (useNavigableCoordinatorLayout) {
-                inflate(R.layout.navigable_coordinator_layout, findViewById(R.id.nav_bar_view_container), true)
+                inflate(
+                    R.layout.navigable_coordinator_layout,
+                    findViewById(R.id.nav_bar_view_container),
+                    true
+                )
                 inflate(layoutId, findViewById(R.id.navigable_coordinator_layout), true)
             } else {
                 inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
             }
         }
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
-                .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
     }
 
     private fun notificationStatus() {
         notifDisposable += notificationRepository.fetchNotifications()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               checkAvailableNotifications()
-                           }, {
-                               checkAvailableNotifications()
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                checkAvailableNotifications()
+            }, {
+                checkAvailableNotifications()
+            })
     }
 
     private fun checkAvailableNotifications() {
@@ -154,7 +157,6 @@ abstract class NavigableActivity(
         tab.decorateWithSelectedDrawable()
     }
 
-
     private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.accent)
 
     private fun TabLayout.selectTabView(type: Type) {
@@ -162,7 +164,8 @@ abstract class NavigableActivity(
             select()
             decorateWithSelectedDrawable()
         }
-        Type.values().forEach { if (it != type) getTabAt(it.index)?.decorateWithUnselectedDrawable() }
+        Type.values()
+            .forEach { if (it != type) getTabAt(it.index)?.decorateWithUnselectedDrawable() }
     }
 
     private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.text_light)
@@ -188,6 +191,4 @@ abstract class NavigableActivity(
     enum class Type(val index: Int) {
         STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
     }
-
-
 }

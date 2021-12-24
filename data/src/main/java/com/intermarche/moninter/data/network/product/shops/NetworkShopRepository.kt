@@ -15,12 +15,13 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import io.reactivex.Single
 
-
-class NetworkShopRepository(private val productApi: ProductSearchApi,
-                            private val homeShopsCache: Cache<HomeShops>,
-                            private val shopCache: Cache<Shop>,
-                            private val galleryCache: Cache<Gallery>,
-                            private val scoreLevelsRepository: ScoreLevelsRepository) : ShopRepository {
+class NetworkShopRepository(
+    private val productApi: ProductSearchApi,
+    private val homeShopsCache: Cache<HomeShops>,
+    private val shopCache: Cache<Shop>,
+    private val galleryCache: Cache<Gallery>,
+    private val scoreLevelsRepository: ScoreLevelsRepository
+) : ShopRepository {
 
     override fun getHomeShops(storeId: String, forceLoad: Boolean): Single<HomeShops> {
         if (!forceLoad) {
@@ -30,15 +31,22 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
         }
 
         return productApi.shopsLight(storeId)
-                .map { it.toHomeShops() }
-                .doOnSuccess { homeShopsCache.put(storeId, it) }
-                .onErrorReturn {
-                    (homeShopsCache.get(storeId)
-                            ?: HomeShops(emptyList())).apply { failedToRefresh = true }
-                }
+            .map { it.toHomeShops() }
+            .doOnSuccess { homeShopsCache.put(storeId, it) }
+            .onErrorReturn {
+                (
+                    homeShopsCache.get(storeId)
+                        ?: HomeShops(emptyList())
+                    ).apply { failedToRefresh = true }
+            }
     }
 
-    override fun getShop(storeId: String, shopId: String, imageUrl: String?, forceLoad: Boolean): Single<Shop> {
+    override fun getShop(
+        storeId: String,
+        shopId: String,
+        imageUrl: String?,
+        forceLoad: Boolean
+    ): Single<Shop> {
         val cacheKey = "$storeId:$shopId"
 
         if (!forceLoad) {
@@ -47,51 +55,68 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
             }
         }
         return scoreLevelsRepository.getScoreLevels().flatMap { scoreLevels ->
-            productApi.shop(storeId = storeId,
-                            shopId = shopId,
-                            body = Query().toJson())
-                    .map { it.toShop(imageUrl, scoreLevels = scoreLevels) }
-                    .doOnSuccess { shopCache.put(cacheKey, it) }
+            productApi.shop(
+                storeId = storeId,
+                shopId = shopId,
+                body = Query().toJson()
+            )
+                .map { it.toShop(imageUrl, scoreLevels = scoreLevels) }
+                .doOnSuccess { shopCache.put(cacheKey, it) }
         }
-
     }
 
-    override fun getProductByQuery(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
+    override fun getProductByQuery(
+        storeId: String,
+        query: Query,
+        withCache: Boolean
+    ): Single<ProductList> {
         return scoreLevelsRepository.getScoreLevels()
-                .flatMap { scoreLevels ->
-                    productApi.shopProductsByCategory(storeId = storeId,
-                                                      shopId = query.shopCategory!!.shopId,
-                                                      categoryId = query.shopCategory!!.categoryId,
-                                                      body = query.toJson())
-                            .map { category ->
-                                // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
-                                if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
-                                    category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }?.sumOf { filter -> filter.productCount }
-                                            ?: 0,
-                                                           currentPage = query.pageIndex, scoreLevels = scoreLevels)
-                                else
-                                // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
-                                    category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }?.sumOf { filter -> filter.productCount }
-                                            ?: 0,
-                                                           currentPage = query.pageIndex, scoreLevels = scoreLevels)
-                            }
-                }
-
+            .flatMap { scoreLevels ->
+                productApi.shopProductsByCategory(
+                    storeId = storeId,
+                    shopId = query.shopCategory!!.shopId,
+                    categoryId = query.shopCategory!!.categoryId,
+                    body = query.toJson()
+                )
+                    .map { category ->
+                        // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
+                        if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                            category.toProductList(
+                                newTotalCountProduct = category.filters?.filter { filter ->
+                                    filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }
+                                        .any { it.isEqualsTo(filter) }
+                                }?.sumOf { filter -> filter.productCount }
+                                    ?: 0,
+                                currentPage = query.pageIndex, scoreLevels = scoreLevels
+                            )
+                        else
+                        // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                            category.toProductList(
+                                newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }
+                                    ?.sumOf { filter -> filter.productCount }
+                                    ?: 0,
+                                currentPage = query.pageIndex, scoreLevels = scoreLevels
+                            )
+                    }
+            }
     }
 
-
-    override fun getShopGallery(storeId: String, galleryType: String, forceLoad: Boolean): Single<Gallery> {
+    override fun getShopGallery(
+        storeId: String,
+        galleryType: String,
+        forceLoad: Boolean
+    ): Single<Gallery> {
         val cacheName = "$storeId$galleryType"
         val cache = if (forceLoad) null else galleryCache.get(cacheName)
 
         return if (cache != null) Single.just(cache)
         else productApi.shopGallery(storeId, galleryType)
-                .map { it.toGallery() }
-                .doOnSuccess { galleryCache.put(cacheName, it) }
-                .onErrorResumeNext { t ->
-                    galleryCache.get(cacheName)?.let { cache -> Single.just(cache) }
-                            ?: Single.error(t)
-                }
+            .map { it.toGallery() }
+            .doOnSuccess { galleryCache.put(cacheName, it) }
+            .onErrorResumeNext { t ->
+                galleryCache.get(cacheName)?.let { cache -> Single.just(cache) }
+                    ?: Single.error(t)
+            }
     }
 
     override fun getShopGalleries(storeId: String, forceLoad: Boolean): Single<HomeGalleries> {
@@ -103,36 +128,37 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
             if (promoCache == null || homeCache == null) {
                 null
             } else {
-                HomeGalleries(promoGallery = promoCache,
-                              homeGallery = homeCache)
+                HomeGalleries(
+                    promoGallery = promoCache,
+                    homeGallery = homeCache
+                )
             }
         }
 
         return if (cache != null) Single.just(cache)
         else productApi.shopGalleries(storeId)
-                .map { it.toGalleries() }
-                .doOnSuccess {
-                    it.promoGallery?.let { galleryCache.put(cachePromoName, it) }
-                            ?: galleryCache.drop(cachePromoName)
-                    it.homeGallery?.let { galleryCache.put(cacheHomeName, it) }
-                            ?: galleryCache.drop(cacheHomeName)
+            .map { it.toGalleries() }
+            .doOnSuccess {
+                it.promoGallery?.let { galleryCache.put(cachePromoName, it) }
+                    ?: galleryCache.drop(cachePromoName)
+                it.homeGallery?.let { galleryCache.put(cacheHomeName, it) }
+                    ?: galleryCache.drop(cacheHomeName)
+            }
+            .onErrorResumeNext { t ->
+                val promoCache = galleryCache.get(cachePromoName)
+                val homeCache = galleryCache.get(cacheHomeName)
+                if (promoCache == null && homeCache == null) {
+                    Single.error(t)
+                } else {
+                    Single.just(
+                        HomeGalleries(
+                            promoGallery = promoCache,
+                            homeGallery = homeCache
+                        )
+                    )
                 }
-                .onErrorResumeNext { t ->
-                    val promoCache = galleryCache.get(cachePromoName)
-                    val homeCache = galleryCache.get(cacheHomeName)
-                    if (promoCache == null && homeCache == null) {
-                        Single.error(t)
-                    } else {
-                        Single.just(HomeGalleries(promoGallery = promoCache,
-                                                  homeGallery = homeCache))
-                    }
-
-                }
-
-
+            }
     }
-
-
 }
 
 const val FILTER_TYPE_BRAND = 1

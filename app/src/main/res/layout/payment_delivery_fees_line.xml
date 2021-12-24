@@ -4,13 +4,17 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.payment.PaymentDeliveryFeesLineViewModel" />
     </data>
 
-    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-        <TextView style="@style/AppTheme.TextAppearance.black"
+        <TextView
+            style="@style/AppTheme.TextAppearance.black"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="start|center_vertical"
@@ -18,7 +22,8 @@
             android:textSize="13sp"
             tools:text="- Frais de préparation" />
 
-        <TextView style="@style/AppTheme.TextAppearance.Bold"
+        <TextView
+            style="@style/AppTheme.TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"

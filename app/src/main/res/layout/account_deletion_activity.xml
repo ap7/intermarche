@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <include layout="@layout/toolbar"/>
+    <include layout="@layout/toolbar" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_warning"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/account_deletion_1"
@@ -37,7 +37,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_1"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_warning"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_warning" />
 
             <TextView
                 android:id="@+id/account_deletion_2"
@@ -49,7 +49,7 @@
                 android:paddingStart="@dimen/value_32dp"
                 android:paddingTop="@dimen/value_16dp"
                 android:text="@string/account_deletion_2"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_1"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_1" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/account_deletion_details"
@@ -58,7 +58,7 @@
                 android:background="@color/off_white"
                 app:constraint_referenced_ids="account_deletion_3, account_deletion_4, account_deletion_5"
                 app:layout_constraintBottom_toTopOf="@id/account_deletion_confirmation"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_2"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_2" />
 
             <TextView
                 android:id="@+id/account_deletion_3"
@@ -69,7 +69,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_3"
-                app:layout_constraintTop_toTopOf="@id/account_deletion_details"/>
+                app:layout_constraintTop_toTopOf="@id/account_deletion_details" />
 
             <TextView
                 android:id="@+id/account_deletion_4"
@@ -81,13 +81,14 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_4"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_3"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_3" />
 
-            <View android:id="@+id/account_deletion_loyalty_section"
-                  style="@style/separatorHorizontal"
-                  android:layout_marginEnd="@dimen/value_32dp"
-                  android:layout_marginStart="@dimen/value_32dp"
-                  app:layout_constraintTop_toBottomOf="@id/account_deletion_4"/>
+            <View
+                android:id="@+id/account_deletion_loyalty_section"
+                style="@style/separatorHorizontal"
+                android:layout_marginEnd="@dimen/value_32dp"
+                android:layout_marginStart="@dimen/value_32dp"
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_4" />
 
             <TextView
                 android:id="@+id/account_deletion_5"
@@ -98,7 +99,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_5"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_loyalty_section"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_loyalty_section" />
 
             <TextView
                 android:id="@+id/account_deletion_loyalty_text"
@@ -111,7 +112,7 @@
                 android:paddingStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_6"
                 app:layout_constraintBottom_toBottomOf="@id/account_deletion_details"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_5"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_5" />
 
             <TextView
                 android:id="@+id/account_deletion_confirmation"
@@ -123,7 +124,7 @@
                 android:paddingStart="@dimen/value_32dp"
                 android:paddingTop="@dimen/value_16dp"
                 android:text="@string/account_deletion_7"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_details"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_details" />
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/account_deletion_action"
@@ -132,7 +133,7 @@
                 android:layout_marginEnd="@dimen/value_32dp"
                 android:layout_marginStart="@dimen/value_32dp"
                 android:text="@string/account_deletion_action"
-                app:layout_constraintTop_toBottomOf="@id/account_deletion_confirmation"/>
+                app:layout_constraintTop_toBottomOf="@id/account_deletion_confirmation" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 </LinearLayout>

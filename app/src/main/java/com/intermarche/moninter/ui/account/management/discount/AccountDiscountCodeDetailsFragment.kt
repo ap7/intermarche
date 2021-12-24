@@ -13,8 +13,8 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.TitledFragment
 import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
-import timber.log.Timber
 import javax.inject.Inject
+import timber.log.Timber
 
 class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
 
@@ -25,19 +25,20 @@ class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
     companion object {
         private const val ARG_CODE = "ARG_CODE"
 
-        fun newInstance(code: BenefitCode): AccountDiscountCodeDetailsFragment = AccountDiscountCodeDetailsFragment().apply {
-            arguments = Bundle().apply {
-                putString(ARG_CODE, code.code)
+        fun newInstance(code: BenefitCode): AccountDiscountCodeDetailsFragment =
+            AccountDiscountCodeDetailsFragment().apply {
+                arguments = Bundle().apply {
+                    putString(ARG_CODE, code.code)
+                }
             }
-        }
     }
 
     private lateinit var codeCode: String
 
     private lateinit var binding: AccountDiscountCodeDetailsFragmentBinding
 
-    @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
-
+    @Inject
+    lateinit var viewModelFactory: AccountDiscountsViewModelFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +50,17 @@ class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
         injector.appComponent().inject(this)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.account_discount_code_details_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.account_discount_code_details_fragment,
+            container,
+            false
+        )
         return binding.root
     }
 

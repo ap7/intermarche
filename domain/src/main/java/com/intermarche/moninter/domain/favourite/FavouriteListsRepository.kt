@@ -6,11 +6,15 @@ import io.reactivex.Completable
 import io.reactivex.Single
 
 interface FavouriteListsRepository {
-    fun getFavouriteShoppingLists(force:Boolean): Single<List<ShoppingListItem>>
+    fun getFavouriteShoppingLists(force: Boolean): Single<List<ShoppingListItem>>
 
     fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>>
 
-    fun updateProductsInList(listId: String, productList: List<Product>, isAddCall: Boolean): Completable
+    fun updateProductsInList(
+        listId: String,
+        productList: List<Product>,
+        isAddCall: Boolean
+    ): Completable
 
     fun dropFavouriteShoppingListsCache()
 

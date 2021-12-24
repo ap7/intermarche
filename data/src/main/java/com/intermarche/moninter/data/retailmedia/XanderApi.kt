@@ -7,6 +7,8 @@ import retrofit2.http.POST
 
 interface XanderApi {
     @POST("/ut/v3")
-    fun fetchAdds(@Body request: XanderAdsRequestJson, @Header("User-Agent") userAgents: String = ""): Single<XanderAdsResponse>
+    fun fetchAdds(
+        @Body request: XanderAdsRequestJson,
+        @Header("User-Agent") userAgents: String = ""
+    ): Single<XanderAdsResponse>
 }
-

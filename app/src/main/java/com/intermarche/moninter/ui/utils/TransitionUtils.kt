@@ -10,17 +10,18 @@ import android.transition.TransitionSet
 import android.view.Window
 import androidx.fragment.app.Fragment
 
-
-fun <T : Fragment> T.applyDefaultTransitions(enter: Transition = Slide(),
-                                             enterStartOffset: Long? = null,
-                                             reenter: Transition = Explode(),
-                                             reenterStartOffset: Long? = null,
-                                             exit: Transition = Explode(),
-                                             exitStartOffset: Long? = null,
-                                             sharedElementsEnter: Transition = sharedEltsTransition(),
-                                             sharedElementsEnterStartOffset: Long? = null,
-                                             sharedElementsReturn: Transition = sharedEltsTransition(),
-                                             sharedElementsReturnStartOffset: Long? = null): T = apply {
+fun <T : Fragment> T.applyDefaultTransitions(
+    enter: Transition = Slide(),
+    enterStartOffset: Long? = null,
+    reenter: Transition = Explode(),
+    reenterStartOffset: Long? = null,
+    exit: Transition = Explode(),
+    exitStartOffset: Long? = null,
+    sharedElementsEnter: Transition = sharedEltsTransition(),
+    sharedElementsEnterStartOffset: Long? = null,
+    sharedElementsReturn: Transition = sharedEltsTransition(),
+    sharedElementsReturnStartOffset: Long? = null
+): T = apply {
     this.enterTransition = enter.apply {
         enterStartOffset?.let { setStartDelay(it) }
     }
@@ -38,17 +39,18 @@ fun <T : Fragment> T.applyDefaultTransitions(enter: Transition = Slide(),
     }
 }
 
-
-fun Window.applyDefaultTransitions(enter: Transition = Fade(),
-                                   enterStartOffset: Long? = null,
-                                   reenter: Transition = Explode(),
-                                   reenterStartOffset: Long? = null,
-                                   exit: Transition = Explode(),
-                                   exitStartOffset: Long? = null,
-                                   sharedElementsEnter: Transition = sharedEltsTransition(),
-                                   sharedElementsEnterStartOffset: Long? = null,
-                                   sharedElementsReturn: Transition = sharedEltsTransition(),
-                                   sharedElementsReturnStartOffset: Long? = null): Window = apply {
+fun Window.applyDefaultTransitions(
+    enter: Transition = Fade(),
+    enterStartOffset: Long? = null,
+    reenter: Transition = Explode(),
+    reenterStartOffset: Long? = null,
+    exit: Transition = Explode(),
+    exitStartOffset: Long? = null,
+    sharedElementsEnter: Transition = sharedEltsTransition(),
+    sharedElementsEnterStartOffset: Long? = null,
+    sharedElementsReturn: Transition = sharedEltsTransition(),
+    sharedElementsReturnStartOffset: Long? = null
+): Window = apply {
     this.enterTransition = enter.apply {
         enterStartOffset?.let { setStartDelay(it) }
         excludeTarget(android.R.id.statusBarBackground, true)
@@ -73,5 +75,5 @@ fun Window.applyDefaultTransitions(enter: Transition = Fade(),
 }
 
 private fun sharedEltsTransition() = TransitionSet()
-        .addTransition(ChangeImageTransform())
-        .addTransition(ChangeBounds())
+    .addTransition(ChangeImageTransform())
+    .addTransition(ChangeBounds())

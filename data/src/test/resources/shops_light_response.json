@@ -1,5 +1,5 @@
 {
-  "boutiques":[
+  "boutiques": [
     {
       "id": "PROMOTIONS",
       "titre": "PROMOTIONS",
@@ -11,20 +11,20 @@
       }
     },
     {
-      "id":"985",
-      "titre":"Les nouveautés",
-      "description":"",
-      "groupe":"Menu",
+      "id": "985",
+      "titre": "Les nouveautés",
+      "description": "",
+      "groupe": "Menu",
       "images": {
         "boutiqueFond": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png",
         "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"
       }
     },
     {
-      "id":"222",
-      "titre":"Notre sélection Bio",
-      "description":"",
-      "groupe":"Menu",
+      "id": "222",
+      "titre": "Notre sélection Bio",
+      "description": "",
+      "groupe": "Menu",
       "images": {
         "boutiqueFond": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png",
         "principale": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"

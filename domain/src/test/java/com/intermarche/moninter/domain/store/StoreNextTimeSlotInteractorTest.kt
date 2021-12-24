@@ -27,8 +27,11 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class StoreNextTimeSlotInteractorTest {
 
-    @Mock lateinit var storesManager: UserStoresManager
-    @Mock lateinit var storeRepository: StoreRepository
+    @Mock
+    lateinit var storesManager: UserStoresManager
+
+    @Mock
+    lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: StoreNextTimeSlotInteractor
 
@@ -46,8 +49,7 @@ class StoreNextTimeSlotInteractorTest {
         val observer = interactor.execute().test()
 
         observer.assertComplete()
-                .assertValue(listOf(timeSlot))
-
+            .assertValue(listOf(timeSlot))
     }
 
     @Test
@@ -57,7 +59,7 @@ class StoreNextTimeSlotInteractorTest {
         val observer = interactor.execute().test()
 
         observer.assertNoErrors()
-                .assertValue(emptyList())
+            .assertValue(emptyList())
     }
 
     @Test
@@ -66,8 +68,8 @@ class StoreNextTimeSlotInteractorTest {
         val storeStatus = BehaviorSubject.create<StoreStatus>()
         given(storesManager.observeStoreStatus()).willReturn(storeStatus)
         given(storeRepository.getNextTimeSlot(any(), any()))
-                .willReturn(Single.error(RuntimeException("Test error")))
-                .willReturn(Single.just(listOf(timeSlot)))
+            .willReturn(Single.error(RuntimeException("Test error")))
+            .willReturn(Single.just(listOf(timeSlot)))
 
         // When
         val test = interactor.execute().test()
@@ -76,18 +78,23 @@ class StoreNextTimeSlotInteractorTest {
 
         // Then
         test.assertValueCount(2)
-                .assertValueAt(0) { it.isEmpty() }
-                .assertValueAt(1) { it == listOf(timeSlot) }
-
+            .assertValueAt(0) { it.isEmpty() }
+            .assertValueAt(1) { it == listOf(timeSlot) }
     }
 
     @Test
     fun should_update_when_retry() {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.create { emitter -> emitter.onNext(StorePresent(Data.store)) })
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.create { emitter ->
+                emitter.onNext(
+                    StorePresent(Data.store)
+                )
+            }
+        )
         given(storeRepository.getNextTimeSlot(any(), any()))
-                .willReturn(Single.error(RuntimeException("Test error")))
-                .willReturn(Single.just(listOf(timeSlot)))
+            .willReturn(Single.error(RuntimeException("Test error")))
+            .willReturn(Single.just(listOf(timeSlot)))
 
         val retry = PublishSubject.create<Unit>()
 
@@ -97,18 +104,21 @@ class StoreNextTimeSlotInteractorTest {
 
         // Then
         test.assertValueCount(2)
-                .assertValueAt(0) { it.isEmpty() }
-                .assertValueAt(1) { it == listOf(timeSlot) }
-
+            .assertValueAt(0) { it.isEmpty() }
+            .assertValueAt(1) { it == listOf(timeSlot) }
     }
 
-    private val timeSlot = NextTimeSlot(timeSlot = TimeSlot(start = ZonedDateTime.now(),
-                                                            end = ZonedDateTime.now().plusHours(2),
-                                                            id = 1223,
-                                                            fees = 1.0,
-                                                            type = NORMAL,
-                                                            status = Status.AVAILABLE,
-                                                            freeShipping = false, rayonTimeSlots = emptyList(),
-                                                            minFees = null),
-                                        accessMode = DRIVE)
+    private val timeSlot = NextTimeSlot(
+        timeSlot = TimeSlot(
+            start = ZonedDateTime.now(),
+            end = ZonedDateTime.now().plusHours(2),
+            id = 1223,
+            fees = 1.0,
+            type = NORMAL,
+            status = Status.AVAILABLE,
+            freeShipping = false, rayonTimeSlots = emptyList(),
+            minFees = null
+        ),
+        accessMode = DRIVE
+    )
 }

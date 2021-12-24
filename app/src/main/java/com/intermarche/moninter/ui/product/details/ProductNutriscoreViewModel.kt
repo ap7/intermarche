@@ -9,8 +9,10 @@ import com.intermarche.moninter.ui.product.details.NutriscoreIdValues.B
 import com.intermarche.moninter.ui.product.details.NutriscoreIdValues.C
 import com.intermarche.moninter.ui.product.details.NutriscoreIdValues.D
 
-
-class ProductNutriscoreViewModel(val productNutriscore: ProductNutriscore?, nutrition: ProductNutrition?) {
+class ProductNutriscoreViewModel(
+    val productNutriscore: ProductNutriscore?,
+    nutrition: ProductNutrition?
+) {
     val hasNutriscore: Boolean
         get() = firstSectionVisibility || secondSectionVisibility
     val firstSectionVisibility = productNutriscore?.id?.isNotEmpty() == true
@@ -18,9 +20,11 @@ class ProductNutriscoreViewModel(val productNutriscore: ProductNutriscore?, nutr
     val nutriScoreFirstTabImage = productNutriscore?.toNutriScorePictoRes()
     val nutriScoreSecondTabValuesDescription = productNutriscore?.details?.label
     val nutriScoreSecondTabUnitRefText = productNutriscore?.details?.referenceUnit
-    val nutriScoreSecondTabKcalValue = nutrition?.sections?.firstOrNull()?.groups?.firstOrNull()?.lastOrNull()?.value
+    val nutriScoreSecondTabKcalValue =
+        nutrition?.sections?.firstOrNull()?.groups?.firstOrNull()?.lastOrNull()?.value
 
-    fun getNutriScoreSecondTabPercentage(context: Context): String = context.getString(R.string.percent, getPercentage(context, productNutriscore))
+    fun getNutriScoreSecondTabPercentage(context: Context): String =
+        context.getString(R.string.percent, getPercentage(context, productNutriscore))
 }
 
 fun getPercentage(context: Context, productNutriscore: ProductNutriscore?): String {
@@ -31,7 +35,6 @@ fun getPercentage(context: Context, productNutriscore: ProductNutriscore?): Stri
         } else percentage.toString()
     } ?: ""
 }
-
 
 private fun ProductNutriscore.toNutriScorePictoRes(): Int = when (this.id) {
     A.toString() -> R.drawable.ic_nutri_score_a

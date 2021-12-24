@@ -12,9 +12,10 @@ class OwnBagsChoiceUseCase(
 
     fun applySavedUserChoice() {
         val checkoutData = checkoutInfosRepository.checkoutData
-        if (checkoutData.chosenAccessMode in accessModesWithBagManagement
-            && checkoutData.getMethod()?.isMovingForThePlanet == true
-            && localPreferences.isUseOwnBagsChoiceSaved()) {
+        if (checkoutData.chosenAccessMode in accessModesWithBagManagement &&
+            checkoutData.getMethod()?.isMovingForThePlanet == true &&
+            localPreferences.isUseOwnBagsChoiceSaved()
+        ) {
             setUseOwnBags(localPreferences.isUseOwnBags(), false)
         } else {
             resetUseOwnBags()
@@ -50,18 +51,18 @@ class OwnBagsChoiceUseCase(
 
     fun userHasToChoose(): Boolean {
         val chosenDeliveryMethod = checkoutInfosRepository.checkoutData.getMethod()
-        return chosenDeliveryMethod != null
-                && chosenDeliveryMethod.accessMode in accessModesWithBagManagement
-                && chosenDeliveryMethod.isMovingForThePlanet
-                && checkoutInfosRepository.checkoutData.needBag == null
+        return chosenDeliveryMethod != null &&
+            chosenDeliveryMethod.accessMode in accessModesWithBagManagement &&
+            chosenDeliveryMethod.isMovingForThePlanet &&
+            checkoutInfosRepository.checkoutData.needBag == null
     }
 
     fun userCanChangeChoice(accessMode: Store.AccessMode): Boolean {
         if (accessMode !in accessModesWithBagManagement) return false
 
         val deliveryMethod = checkoutInfosRepository.checkoutData.getMethod(accessMode)
-        return deliveryMethod != null
-                && deliveryMethod.isMovingForThePlanet
-                && localPreferences.isUseOwnBagsChoiceSaved()
+        return deliveryMethod != null &&
+            deliveryMethod.isMovingForThePlanet &&
+            localPreferences.isUseOwnBagsChoiceSaved()
     }
 }

@@ -4,6 +4,8 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class SavTheme(val type: String,
-                    val label: String,
-                    val commande: Boolean) : Parcelable
+data class SavTheme(
+    val type: String,
+    val label: String,
+    val commande: Boolean
+) : Parcelable

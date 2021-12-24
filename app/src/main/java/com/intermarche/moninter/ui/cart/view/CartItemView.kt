@@ -28,30 +28,41 @@ import com.intermarche.moninter.utils.setonClickDebounced
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 
-
-class CartItemView(override val view: View, private val callbacks: Callbacks, val typeCart: CartType) : ViewHolderDelegate<UiCartItem> {
+class CartItemView(
+    override val view: View,
+    private val callbacks: Callbacks,
+    val typeCart: CartType
+) : ViewHolderDelegate<UiCartItem> {
 
     private val descriptionView = view.findViewById<TextView>(R.id.cart_item_description)
     private val conditioningView = view.findViewById<TextView>(R.id.cart_item_conditioning)
     private val benefitView = view.findViewById<BenefitView>(R.id.cart_item_benefit)
     private val imageView = view.findViewById<ImageView>(R.id.cart_item_image)
     private val productOriginView = view.findViewById<TextView>(R.id.cart_item_product_origin)
-    private val productRegulationPicto = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
-    private val productRegulationPictoLocalProducer = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto_local_producer)
+    private val productRegulationPicto =
+        view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
+    private val productRegulationPictoLocalProducer =
+        view.findViewById<ImageView>(R.id.cart_item_product_quality_picto_local_producer)
     private val volumeView = view.findViewById<TextView>(R.id.cart_item_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
-    private val totalInitialPriceView = view.findViewById<TextView>(R.id.cart_item_total_initial_price)
+    private val totalInitialPriceView =
+        view.findViewById<TextView>(R.id.cart_item_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.cart_item_quantity)
-    private val quantityReadOnlyView = view.findViewById<TextView>(R.id.cart_item_quantity_unavailable)
+    private val quantityReadOnlyView =
+        view.findViewById<TextView>(R.id.cart_item_quantity_unavailable)
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val replaceView = view.findViewById<Button>(R.id.cart_item_unavailable_replace)
-    private val importantPictoContainer = view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
-    private val importantPictoForAnimations = view.findViewById<ImageView>(R.id.product_important_picto_icon_animations)
+    private val importantPictoContainer =
+        view.findViewById<LinearLayout>(R.id.cart_item_important_picto)
+    private val importantPictoForAnimations =
+        view.findViewById<ImageView>(R.id.product_important_picto_icon_animations)
     private val importantPictoIcon = view.findViewById<ImageView>(R.id.product_important_picto_icon)
-    private val importantPictoPointNbr = view.findViewById<TextView>(R.id.product_important_picto_point)
-    private val importantPictoLabel = view.findViewById<TextView>(R.id.product_important_picto_label)
+    private val importantPictoPointNbr =
+        view.findViewById<TextView>(R.id.product_important_picto_point)
+    private val importantPictoLabel =
+        view.findViewById<TextView>(R.id.product_important_picto_label)
     private val moreMenuCartPictoIcon = view.findViewById<ImageView>(R.id.more_menu_cart_item)
     private val productCommentPictoIcon = view.findViewById<ImageView>(R.id.product_comment_icon)
     private val marketPlaceSellerView = view.findViewById<TextView>(R.id.market_place_seller)
@@ -81,7 +92,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 wording = volume
                 if (volume == null) go() else show()
             }
-            imageView.loadUrl(imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
+            imageView.loadUrl(
+                imageUrl,
+                ImageOption.placeholder(R.drawable.bg_product_placeholder),
+                ImageOption.error(R.drawable.ic_product_error)
+            )
             productOriginView.apply {
                 productOrigin?.let {
                     wording = it
@@ -89,24 +104,27 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 } ?: go()
             }
             productRegulationPicto.apply {
-                cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
-                    loadUrl(it.imageUrl)
-                    show()
-                } ?: go()
+                cartItem.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }
+                    ?.let {
+                        loadUrl(it.imageUrl)
+                        show()
+                    } ?: go()
             }
             productRegulationPictoLocalProducer.apply {
                 cartItem.product.pictograms.firstOrNull {
-                    it.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.let {
+                    it.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+                }?.let {
                     loadUrl(it.imageUrl)
                     show()
-                    } ?: go()
+                } ?: go()
             }
             if (importantPicto == null || !isAvailable) {
                 importantPictoContainer.go()
             } else {
                 importantPictoIcon.apply {
                     if (!importantPicto.points.isNullOrBlank()) {
-                        importantPictoContainer.background = context.getDrawable(R.drawable.product_collector_shape)
+                        importantPictoContainer.background =
+                            context.getDrawable(R.drawable.product_collector_shape)
                         loadUrl(importantPicto.imageUrl)
                         show()
                     } else {
@@ -136,14 +154,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
             if (isAvailable) {
                 productPrice?.let {
-                    productPriceView.wording = if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
+                    productPriceView.wording =
+                        if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
                 } ?: kotlin.run {
                     productPriceView.go()
                 }
                 availableView.show()
                 unavailableView.hide()
                 benefitView.show()
-
 
                 totalPriceView.apply {
                     wording = totalPrice
@@ -218,7 +236,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
 
             marketPlaceSeller?.let {
-                marketPlaceSellerView.wording = view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
+                marketPlaceSellerView.wording =
+                    view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
                 marketPlaceSellerView.show()
             } ?: run {
                 marketPlaceSellerView.go()
@@ -226,12 +245,12 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
             unitsPerWeightView.apply {
                 val cartItem = item.cartItem
-                val unitsPerWeight = cartItem.product.getUnitsPerWeight(cartItem.product.getQuantity(cartItem.quantityIncrementCount))
+                val unitsPerWeight =
+                    cartItem.product.getUnitsPerWeight(cartItem.product.getQuantity(cartItem.quantityIncrementCount))
                 unitsPerWeight?.let {
                     show()
                     text = it
                 } ?: go()
-
             }
         }
     }

@@ -6,17 +6,18 @@ import com.intermarche.moninter.data.network.product.category.getImageHomeUrl
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
 fun ProductCategoryEntity.toCategory() = ProductCategory(
-        categoryId,
-        name,
-        imageUrl,
-        productCount,
-        hasChildren,
-        imageHomeUrl,
-        isPresentAlcoholProduct,
-        imageGridUrl
+    categoryId,
+    name,
+    imageUrl,
+    productCount,
+    hasChildren,
+    imageHomeUrl,
+    isPresentAlcoholProduct,
+    imageGridUrl
 )
 
-internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) = ProductCategoryEntity(
+internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =
+    ProductCategoryEntity(
         categoryId = categoryId!!,
         name = name!!,
         imageUrl = imageUrl,
@@ -27,14 +28,16 @@ internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) = P
         order = order,
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
         imageGridUrl = getImageGridUrl()
-)
+    )
 
-internal fun Iterable<ProductCategoryJson>.toEntities(parentId: Int? = null,
-                                                      destination: MutableList<ProductCategoryEntity> = mutableListOf())
-        : List<ProductCategoryEntity> = destination.also { destination ->
-    var order = 0
-    forEach {
-        destination.add(it.toEntity(order++, parentId))
-        it.categories?.toEntities(it.categoryId, destination)
+internal fun Iterable<ProductCategoryJson>.toEntities(
+    parentId: Int? = null,
+    destination: MutableList<ProductCategoryEntity> = mutableListOf()
+): List<ProductCategoryEntity> =
+    destination.also { destination ->
+        var order = 0
+        forEach {
+            destination.add(it.toEntity(order++, parentId))
+            it.categories?.toEntities(it.categoryId, destination)
+        }
     }
-}

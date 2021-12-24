@@ -29,7 +29,8 @@ import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
 
-class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
+class ProductFamilyFragment :
+    BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
 
     companion object {
         private const val ARG_FAMILY_CATEGORY = "x-family-category"
@@ -37,7 +38,12 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         private const val ARG_SHELF_CATEGORY = "x-shelf-category"
         private const val ARG_UNIVERSE_ID_CATEGORY = "x-shelf-univer-id"
 
-        fun newInstance(category: SimplifiedProductCategory, shelf: SimplifiedProductCategory, universe: String, universeId: Int) = ProductFamilyFragment().apply {
+        fun newInstance(
+            category: SimplifiedProductCategory,
+            shelf: SimplifiedProductCategory,
+            universe: String,
+            universeId: Int
+        ) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(ARG_FAMILY_CATEGORY, category)
                 putParcelable(ARG_SHELF_CATEGORY, shelf)
@@ -45,9 +51,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
                 putInt(ARG_UNIVERSE_ID_CATEGORY, universeId)
             }
         }
-
     }
-
 
     private lateinit var family: SimplifiedProductCategory
     private lateinit var shelf: SimplifiedProductCategory
@@ -61,7 +65,6 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
     private var dyptiqueViewModel: DyptiqueViewModel? = null
 
     val compositeDisposable = CompositeDisposable()
-
 
     /* ***************** */
     /*     Life cycle    */
@@ -89,48 +92,74 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         if (dyptiqueViewModel != null) return
         activityViewModel?.let { viewModel ->
             val userAgent = activity?.getXanderUserAgent()
-            compositeDisposable += viewModel.fetchRetailMedia(RetailMediaRequest(firstCategoryId = universeId.toString(), secondCategoryId = shelf.id.toString(), thirdCategoryId = family.id.toString(), filterId = selectedFilters.firstOrNull()?.id, userAgent = userAgent))
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ dyptique ->
-                        dyptiqueViewModel = DyptiqueViewModel(dyptique = dyptique,
-                                shoppingCart = viewModel.shoppingCart,
-                                androidResources = AndroidResources(requireContext()),
-                                isUserConnected = viewModel.userSession.isSignedIn(),
-                                dyptiqueListener = object : DyptiqueListener {
+            compositeDisposable += viewModel.fetchRetailMedia(
+                RetailMediaRequest(
+                    firstCategoryId = universeId.toString(),
+                    secondCategoryId = shelf.id.toString(),
+                    thirdCategoryId = family.id.toString(),
+                    filterId = selectedFilters.firstOrNull()?.id,
+                    userAgent = userAgent
+                )
+            )
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ dyptique ->
+                    dyptiqueViewModel = DyptiqueViewModel(
+                        dyptique = dyptique,
+                        shoppingCart = viewModel.shoppingCart,
+                        androidResources = AndroidResources(requireContext()),
+                        isUserConnected = viewModel.userSession.isSignedIn(),
+                        dyptiqueListener = object : DyptiqueListener {
 
-                                    override fun onRedirectionClicked(shopId: String) {
-                                        activity?.handleShopRedirection(shopId)
-                                    }
+                            override fun onRedirectionClicked(shopId: String) {
+                                activity?.handleShopRedirection(shopId)
+                            }
 
-                                    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-                                        (this@ProductFamilyFragment).onShoppingCartClick(model)
-                                    }
+                            override fun onShoppingCartClick(
+                                model: CellProductModel,
+                                stoFormat: StoFormat?
+                            ) {
+                                (this@ProductFamilyFragment).onShoppingCartClick(model)
+                            }
 
-                                    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-                                        this@ProductFamilyFragment.onShoppingCartQuantityClick(model, stoFormat)
-                                    }
+                            override fun onShoppingCartQuantityClick(
+                                model: CellProductModel,
+                                stoFormat: StoFormat?
+                            ) {
+                                this@ProductFamilyFragment.onShoppingCartQuantityClick(
+                                    model,
+                                    stoFormat
+                                )
+                            }
 
-                                    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-                                        this@ProductFamilyFragment.onAddToFavouriteListClick(product)
-                                    }
+                            override fun onAddToFavouriteListClick(
+                                product: Product,
+                                stoFormat: StoFormat?
+                            ) {
+                                this@ProductFamilyFragment.onAddToFavouriteListClick(product)
+                            }
 
-                                    override fun onRecommendationClick(product: Product) {
+                            override fun onRecommendationClick(product: Product) {
+                            }
 
-                                    }
-
-                                    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
-                                        this@ProductFamilyFragment.onShowDetails(productItemViewModel, productCellLayout,null)
-                                    }
-
-                                }).also {
-                            productListViewManager.setDyptique(it)
-                            tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                            override fun onShowDetails(
+                                productItemViewModel: ProductItemViewModel,
+                                productCellLayout: ViewGroup,
+                                stoFormat: StoFormat?
+                            ) {
+                                this@ProductFamilyFragment.onShowDetails(
+                                    productItemViewModel,
+                                    productCellLayout,
+                                    null
+                                )
+                            }
                         }
-                    }, {
-
-                    })
-
+                    ).also {
+                        productListViewManager.setDyptique(it)
+                        tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                    }
+                }, {
+                })
         }
     }
 
@@ -147,7 +176,6 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         super.onPause()
         activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
     }
-
 
     override fun onDestroy() {
         dyptiqueViewModel?.dispose()
@@ -172,12 +200,11 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
     }
 
     override fun sendAddToCart(product: Product) {
-        tagManager.sendAddToCartFromUniverses(product = product,
-                familyName = family.name,
-                shelfName = shelf.name,
-                universeName = universeName
+        tagManager.sendAddToCartFromUniverses(
+            product = product,
+            familyName = family.name,
+            shelfName = shelf.name,
+            universeName = universeName
         )
     }
-
-
 }

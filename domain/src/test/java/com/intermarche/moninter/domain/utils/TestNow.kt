@@ -12,4 +12,3 @@ class TestNow(private val zonedDateTime: ZonedDateTime = ZonedDateTime.now()) : 
     override fun localTime(): LocalTime = zonedDateTime.toLocalTime()
     override fun localDateTime(): LocalDateTime = zonedDateTime.toLocalDateTime()
 }
-

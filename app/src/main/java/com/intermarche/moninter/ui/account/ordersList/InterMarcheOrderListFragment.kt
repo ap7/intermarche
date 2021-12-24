@@ -27,7 +27,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
 /**
  * A simple [Fragment] subclass.
  * Activities that contain this fragment must implement the
@@ -40,15 +39,25 @@ import javax.inject.Inject
 class InterMarcheOrderListFragment : BaseFragment() {
 
     private lateinit var binding: FragmentInterMarcheOrderListBinding
-    @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
+
+    @Inject
+    lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
     var listener: TagManagerInterfaceOrderList? = null
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         // Inflate the layout for this fragment
 
-        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_inter_marche_order_list, container, false)
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.fragment_inter_marche_order_list,
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -61,7 +70,10 @@ class InterMarcheOrderListFragment : BaseFragment() {
         binding.model?.listener = object : AccountOrdersViewModel.Listener {
             override fun onClick(order: OrderPlaced) {
                 if (isAdded) {
-                    goTo(OrderDetailActivity.createIntent(requireActivity(), order), AccountOrdersActivity.DETAIL_REQUEST_CODE)
+                    goTo(
+                        OrderDetailActivity.createIntent(requireActivity(), order),
+                        AccountOrdersActivity.DETAIL_REQUEST_CODE
+                    )
                 }
             }
 
@@ -73,7 +85,6 @@ class InterMarcheOrderListFragment : BaseFragment() {
                 listener?.OrdersDislayed()
             }
         }
-
     }
 
     override fun onAttach(context: Context) {
@@ -94,8 +105,10 @@ class InterMarcheOrderListFragment : BaseFragment() {
         if (requestCode == Companion.DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             accountOrderViewModel.refreshData()
             if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
-                activity?.displaySnackbar(getString(R.string.order_relaunch_poduct_successfully_added),
-                                          Snackbar.LENGTH_LONG, ERROR)?.apply {
+                activity?.displaySnackbar(
+                    getString(R.string.order_relaunch_poduct_successfully_added),
+                    Snackbar.LENGTH_LONG, ERROR
+                )?.apply {
                     setAction(getString(R.string.order_details_see_cart)) {
                         dismiss()
                         if (isAdded) {
@@ -107,8 +120,6 @@ class InterMarcheOrderListFragment : BaseFragment() {
             }
         }
     }
-
-
 }
 
 interface TagManagerInterfaceOrderList {

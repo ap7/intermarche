@@ -30,24 +30,26 @@ class ProspectusProductFiltersViewModel {
     val brands: List<ProspectusFilterViewModel>
         get() = filters?.brands.orEmpty().map { brand ->
             ProspectusFilterViewModel(
-                    filterName = brand,
-                    isCheckedClosure = { checkedBrands.contains(brand) },
-                    onCheckClosure = { isChecked ->
-                        if (isChecked) checkedBrands.add(brand) else checkedBrands.remove(brand)
-                        onFiltersChange(checkedBrands, checkedUniverses)
-                    }
+                filterName = brand,
+                isCheckedClosure = { checkedBrands.contains(brand) },
+                onCheckClosure = { isChecked ->
+                    if (isChecked) checkedBrands.add(brand) else checkedBrands.remove(brand)
+                    onFiltersChange(checkedBrands, checkedUniverses)
+                }
             )
         }
 
     val universes: List<ProspectusFilterViewModel>
         get() = filters?.universes.orEmpty().map { universe ->
             ProspectusFilterViewModel(
-                    filterName = universe.name,
-                    isCheckedClosure = { checkedUniverses.contains(universe) },
-                    onCheckClosure = { isChecked ->
-                        if (isChecked) checkedUniverses.add(universe) else checkedUniverses.remove(universe)
-                        onFiltersChange(checkedBrands, checkedUniverses)
-                    }
+                filterName = universe.name,
+                isCheckedClosure = { checkedUniverses.contains(universe) },
+                onCheckClosure = { isChecked ->
+                    if (isChecked) checkedUniverses.add(universe) else checkedUniverses.remove(
+                        universe
+                    )
+                    onFiltersChange(checkedBrands, checkedUniverses)
+                }
             )
         }
 
@@ -64,17 +66,18 @@ class ProspectusProductFiltersViewModel {
      * *********************************************/
     val checkedBrands = HashSet<String>()
     val checkedUniverses = HashSet<ProspectusUniverse>()
-
 }
 
 /* *********************************************
  * Prospectus filter
  * *********************************************/
-class ProspectusFilterViewModel(val filterName: CharSequence,
-                                val isCheckedClosure: () -> Boolean,
-                                val onCheckClosure: (Boolean) -> Unit,
-                                override val layout: Int = R.layout.prospectus_filter_view,
-                                override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
+class ProspectusFilterViewModel(
+    val filterName: CharSequence,
+    val isCheckedClosure: () -> Boolean,
+    val onCheckClosure: (Boolean) -> Unit,
+    override val layout: Int = R.layout.prospectus_filter_view,
+    override val variable: Int = BR.model
+) : AutobindedViewModel, BaseObservable() {
     @get:Bindable
     var checked: Boolean
         get() = isCheckedClosure()
@@ -82,5 +85,4 @@ class ProspectusFilterViewModel(val filterName: CharSequence,
             onCheckClosure(value)
             notifyPropertyChanged(BR.checked)
         }
-
 }

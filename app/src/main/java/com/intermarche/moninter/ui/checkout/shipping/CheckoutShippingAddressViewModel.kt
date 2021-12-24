@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -26,13 +25,14 @@ import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 class DeliveryShippingViewModelFactory(
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase
-        ) {
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase
+) {
     fun supply() = CheckoutShippingAddressViewModel(checkoutAddressesUseCase, chooseDeliveryUseCase)
 }
 
@@ -40,9 +40,9 @@ class DeliveryShippingViewModelFactory(
  * View Model of the shipping step inside the checkout workflow.
  */
 class CheckoutShippingAddressViewModel(
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase
-        ) : ViewModel(), LifecycleObserver {
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase
+) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -54,8 +54,8 @@ class CheckoutShippingAddressViewModel(
     val emptyState = ObservableField<EmptyStateViewModel>()
     val goToCartObserver = MutableLiveData<Unit>()
 
+    fun isEditAddressRestrictedToStore() = checkoutAddressesUseCase.isEditAddressRestrictedToStore()
 
-    fun  isEditAddressRestrictedToStore() = checkoutAddressesUseCase.isEditAddressRestrictedToStore()
     /**
      * Force address changed (manual user operation)
      */
@@ -80,7 +80,8 @@ class CheckoutShippingAddressViewModel(
     /**
      * Retrocomp observer to connect with huge checkout ViewModel
      */
-    fun observeAddress(): Observable<Optional<UserAddress>> = deliveryAddressSubject.distinctUntilChanged()
+    fun observeAddress(): Observable<Optional<UserAddress>> =
+        deliveryAddressSubject.distinctUntilChanged()
 
     /**
      * Retrocomp observer to connect with huge checkout ViewModel
@@ -95,12 +96,14 @@ class CheckoutShippingAddressViewModel(
     /**
      * When user presses button to change address
      */
-    fun onEditShippingAddress() = listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value?.value) }
+    fun onEditShippingAddress() =
+        listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value?.value) }
 
     /* *********************************************
      * Internal
      * *********************************************/
-    private val deliveryAddressSubject = BehaviorSubject.createDefault<Optional<UserAddress>>(empty())
+    private val deliveryAddressSubject =
+        BehaviorSubject.createDefault<Optional<UserAddress>>(empty())
 
     private val shippingInstructionsSubject = BehaviorSubject.create<String>()
 
@@ -110,27 +113,30 @@ class CheckoutShippingAddressViewModel(
         address1.value?.let {
             val userAddressViewModel = UserAddressViewModel(it)
             userAddressViewModel.observeInstructionsChange()
-            compositeDisposable += userAddressViewModel.observeInstructionsChange().subscribe({ res ->
-                                                                                                  shippingInstructionsSubject.onNext(res)
-                                                                                              }, { throwable ->
-                                                                                                  Timber.e(throwable)
-                                                                                                  CrashlyticsExceptionReporter.reportNotFatalException(throwable, "${this::class.java.simpleName}.observeInstructionsChange()")
-
-                                                                                              })
+            compositeDisposable += userAddressViewModel.observeInstructionsChange()
+                .subscribe({ res ->
+                    shippingInstructionsSubject.onNext(res)
+                }, { throwable ->
+                    Timber.e(throwable)
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        throwable,
+                        "${this::class.java.simpleName}.observeInstructionsChange()"
+                    )
+                })
 
             compositeDisposable += userAddressViewModel.observeInstructionSwitch().subscribe({
-                                                                                                 shippingInstructionsSwitchSubject.onNext(it)
-                                                                                             }, {
-                                                                                                 Timber.e(it)
-                                                                                                 CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeInstructionSwitch()")
-
-                                                                                             })
+                shippingInstructionsSwitchSubject.onNext(it)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeInstructionSwitch()"
+                )
+            })
 
             checkoutAddressesUseCase.pickedShippingAddress = it
             deliveryAddress.set(userAddressViewModel)
-
         } ?: deliveryAddress.set(null)
-
     }
 
     init {
@@ -147,31 +153,32 @@ class CheckoutShippingAddressViewModel(
      */
     @OnLifecycleEvent(ON_CREATE)
     fun refreshData() {
-        if (isLoading.get()){
+        if (isLoading.get()) {
             return
         }
 
         emptyState.set(null)
         isLoading.set(true)
         compositeDisposable += checkoutAddressesUseCase.getCandidatesShippingAddresses()
-                .subscribeOn(ItmSchedulers.io())
-                .doFinally { isLoading.set(false) }
-                .subscribe(
-                        ::setDefaultAddress,
-                        ::manageError
-                )
+            .subscribeOn(ItmSchedulers.io())
+            .doFinally { isLoading.set(false) }
+            .subscribe(
+                ::setDefaultAddress,
+                ::manageError
+            )
     }
 
     private fun setDefaultAddress(result: Pair<List<CandidateUserAddress>, BillingAddress?>) {
         val (addresses, shippableBillingAddress) = result
         when {
-            addresses.isEmpty() && shippableBillingAddress != null -> showConvertBillingAddress(shippableBillingAddress)
+            addresses.isEmpty() && shippableBillingAddress != null -> showConvertBillingAddress(
+                shippableBillingAddress
+            )
             addresses.isEmpty() -> showNoAddress()
             addresses[0].isDelivered -> showPrincipalAddress(addresses[0])
             addresses.any { it.isDelivered } -> showSelectOtherAddress()
             else -> showNoAvailableAddress()
         }
-
     }
 
     private fun showPrincipalAddress(candidateUserAddress: CandidateUserAddress) {
@@ -179,78 +186,93 @@ class CheckoutShippingAddressViewModel(
         emptyState.set(null)
     }
 
-
     private fun showNoAddress() {
         deliveryAddressSubject.onNext(empty())
-        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_address_state,
-                                           imageRes = R.drawable.img_shipping,
-                                           actions = listOf(
-                                                   ActionViewModel(
-                                                           actionRes = R.string.delivery_shipping_address_add_address,
-                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
-                                                   )
-                                           )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = R.string.delivery_shipping_address_no_address_state,
+                imageRes = R.drawable.img_shipping,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.delivery_shipping_address_add_address,
+                        onClick = { listeners.forEach { it.onCreateAddress() } }
+                    )
+                )
+            )
+        )
     }
 
     private fun showNoAvailableAddress() {
         deliveryAddressSubject.onNext(empty())
-        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
-                                           imageRes = R.drawable.img_shipping,
-                                           actions = listOf(
-                                                   ActionViewModel(
-                                                           actionRes = R.string.delivery_shipping_address_add_address,
-                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
-                                                   )
-                                           )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
+                imageRes = R.drawable.img_shipping,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.delivery_shipping_address_add_address,
+                        onClick = { listeners.forEach { it.onCreateAddress() } }
+                    )
+                )
+            )
+        )
     }
 
     private fun showConvertBillingAddress(shippableBillingAddress: BillingAddress) {
         deliveryAddressSubject.onNext(empty())
-        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_convert_billing_address_title,
-                                           imageRes = R.drawable.img_shipping,
-                                           infoRes = R.string.delivery_shipping_address_convert_billing_address_body,
-                                           actions = listOf(
-                                                   ActionViewModel(
-                                                           actionRes = R.string.delivery_shipping_address_convert_billing_address_action,
-                                                           onClick = { listeners.forEach { it.onCreateAddress(shippableBillingAddress.toUserAddressTemplate()) } }
-                                                   ),
-                                                   ActionViewModel(
-                                                           actionRes = R.string.delivery_shipping_address_add_address,
-                                                           isPrimary = false,
-                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
-                                                   )
-                                           )))
-
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = R.string.delivery_shipping_address_convert_billing_address_title,
+                imageRes = R.drawable.img_shipping,
+                infoRes = R.string.delivery_shipping_address_convert_billing_address_body,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.delivery_shipping_address_convert_billing_address_action,
+                        onClick = { listeners.forEach { it.onCreateAddress(shippableBillingAddress.toUserAddressTemplate()) } }
+                    ),
+                    ActionViewModel(
+                        actionRes = R.string.delivery_shipping_address_add_address,
+                        isPrimary = false,
+                        onClick = { listeners.forEach { it.onCreateAddress() } }
+                    )
+                )
+            )
+        )
     }
 
     private fun manageError(throwable: Throwable) {
         Timber.e(throwable, "Could not fetch user addresses")
         deliveryAddressSubject.onNext(empty())
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(),
-                                           actions = listOf(
-                                                   ActionViewModel(
-                                                           actionRes = R.string.retry,
-                                                           isPrimary = false,
-                                                           onClick = ::refreshData
-                                                   )
-                                           )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = throwable.toCommonErrorStringRes(),
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.retry,
+                        isPrimary = false,
+                        onClick = ::refreshData
+                    )
+                )
+            )
+        )
     }
-
 
     private fun showSelectOtherAddress() {
         deliveryAddressSubject.onNext(empty())
-        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_principal_not_served,
-                                           imageRes = R.drawable.img_shipping,
-                                           actions = listOf(
-                                                   ActionViewModel(
-                                                           actionRes = R.string.delivery_shipping_address_choose_other,
-                                                           onClick = { listeners.forEach { it.onChooseAnotherAddress() } }
-                                                   )
-                                           )
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = R.string.delivery_shipping_address_principal_not_served,
+                imageRes = R.drawable.img_shipping,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.delivery_shipping_address_choose_other,
+                        onClick = { listeners.forEach { it.onChooseAnotherAddress() } }
+                    )
+                )
 
-        ))
+            )
+        )
     }
-
 
     /* *********************************************
      * Lifecycle
@@ -278,7 +300,6 @@ class CheckoutShippingAddressViewModel(
         listeners -= listener
     }
 
-
     interface Listener {
         /**
          * Invoked when user presses the address cell for edition.
@@ -293,25 +314,27 @@ class CheckoutShippingAddressViewModel(
 }
 
 private fun BillingAddress.toUserAddressTemplate(): UserAddress =
-        UserAddress(label = "",
-                    isMainAddress = true,
-                    userInfo = UserInfo(
-                            firstName = "",
-                            lastName = "",
-                            mobilePhoneNumber = null,
-                            homePhoneNumber = null
-                    ),
-                    addressInfo = UserAddressInfo(
-                            floor = this.floor,
-                            cityName = this.city,
-                            zipCode = this.zipCode,
-                            adviceForDeliveryMan = null,
-                            digiCode = null,
-                            hasElevator = false,
-                            isFlat = false,
-                            isGroundFloor = true,
-                            country = this.country,
-                            postBox = this.sublocality,
-                            mainAddress = this.address,
-                            building = this.building
-                    ))
+    UserAddress(
+        label = "",
+        isMainAddress = true,
+        userInfo = UserInfo(
+            firstName = "",
+            lastName = "",
+            mobilePhoneNumber = null,
+            homePhoneNumber = null
+        ),
+        addressInfo = UserAddressInfo(
+            floor = this.floor,
+            cityName = this.city,
+            zipCode = this.zipCode,
+            adviceForDeliveryMan = null,
+            digiCode = null,
+            hasElevator = false,
+            isFlat = false,
+            isGroundFloor = true,
+            country = this.country,
+            postBox = this.sublocality,
+            mainAddress = this.address,
+            building = this.building
+        )
+    )

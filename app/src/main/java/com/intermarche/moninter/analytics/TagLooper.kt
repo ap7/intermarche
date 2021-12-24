@@ -3,7 +3,6 @@ package com.intermarche.moninter.analytics
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
-
 class TagLooper {
 
     private val tagsQueue = LinkedBlockingQueue<() -> Unit>()

@@ -5,6 +5,7 @@ import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
 import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsData
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
@@ -31,7 +32,6 @@ import org.threeten.bp.DayOfWeek.THURSDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
-import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsData
 
 class MappingTest {
     private lateinit var data: Data
@@ -82,28 +82,50 @@ class MappingTest {
 
     @Test
     fun should_have_null_when_store_news_empty() {
-        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = data.json.emptyNewsJson))
+        val storeJson = data.json.storeJson.copy(
+            eCommerce = data.json.driveAnd24ECommerce.copy(
+                configurationStoreJson = data.json.emptyNewsJson
+            )
+        )
         val store = storeJson.toStore()
         Truth.assertThat(store.getStoreNews()).isNull()
     }
 
     @Test
     fun should_have_null_when_store_news_out_date() {
-        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJsonOutDate, data.json.newsJsonDisabled))))
+        val storeJson = data.json.storeJson.copy(
+            eCommerce = data.json.driveAnd24ECommerce.copy(
+                configurationStoreJson = ConfigurationStoreJson(
+                    listOf(data.json.newsJsonOutDate, data.json.newsJsonDisabled)
+                )
+            )
+        )
         val store = storeJson.toStore()
         Truth.assertThat(store.getStoreNews()).isNull()
     }
 
     @Test
     fun should_have_the_prio_message_when_store_have_mix_messages() {
-        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJson1, data.json.newsJson2, data.json.newsJsonPriority))))
+        val storeJson = data.json.storeJson.copy(
+            eCommerce = data.json.driveAnd24ECommerce.copy(
+                configurationStoreJson = ConfigurationStoreJson(
+                    listOf(data.json.newsJson1, data.json.newsJson2, data.json.newsJsonPriority)
+                )
+            )
+        )
         val store = storeJson.toStore()
         Truth.assertThat(store.getStoreNews()).isEqualTo("test message priority")
     }
 
     @Test
     fun should_have_first_message_when_store_have_many_messages() {
-        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJson1, data.json.newsJson2))))
+        val storeJson = data.json.storeJson.copy(
+            eCommerce = data.json.driveAnd24ECommerce.copy(
+                configurationStoreJson = ConfigurationStoreJson(
+                    listOf(data.json.newsJson1, data.json.newsJson2)
+                )
+            )
+        )
         val store = storeJson.toStore()
         Truth.assertThat(store.getStoreNews()).isEqualTo("test message 1")
     }
@@ -112,34 +134,74 @@ class MappingTest {
     fun should_parse_opening_hours_when_multiple_time_slots() {
         val storeJson = data.json.multipleSlotsPerDayStoreJson
         val store = storeJson.toStore()
-        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(TUESDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                                                             OpeningDay(THURSDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(FRIDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(SATURDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(
+            listOf(
+                OpeningDay(
+                    MONDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    TUESDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                OpeningDay(
+                    THURSDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    FRIDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    SATURDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))
+            )
+        )
     }
 
     @Test
     fun should_parse_opening_hours_when_same_day_time_slots_split() {
         val storeJson = data.json.sameDayMultipleSlotEntriesStoreJson
         val store = storeJson.toStore()
-        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(TUESDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                                                             OpeningDay(THURSDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(FRIDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(SATURDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
-                                                             OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))))
-
+        Truth.assertThat(store.openingDays).isEqualTo(
+            listOf(
+                OpeningDay(
+                    MONDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    TUESDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                OpeningDay(
+                    THURSDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    FRIDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(
+                    SATURDAY,
+                    mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))
+                ),
+                OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))
+            )
+        )
     }
 
     @Test
     fun should_not_fail_when_time_format_changed() {
-        val strangelyFormatted = CalendarJson(openings = listOf(
+        val strangelyFormatted = CalendarJson(
+            openings = listOf(
                 OpeningJson(daysRepresentation = "1111111", startHour = "01h00", endHour = "23h00")
-        ), exceptionalDates = null)
+            ),
+            exceptionalDates = null
+        )
 
         val openingDays = strangelyFormatted.toOpeningDays()
 
@@ -153,71 +215,92 @@ class MappingTest {
 
     @Test
     fun should_not_fail_when_start_hour_is_null() {
-        val nullDate = CalendarJson(openings = listOf(
+        val nullDate = CalendarJson(
+            openings = listOf(
                 OpeningJson(daysRepresentation = "1111111", startHour = null, endHour = "23h00"),
                 OpeningJson(daysRepresentation = "0000001", startHour = "14h00", endHour = "23h00")
-        ), exceptionalDates = null)
+            ),
+            exceptionalDates = null
+        )
 
         val openingDays = nullDate.toOpeningDays()
 
-        assertThat(openingDays).hasSize(1)//If Start hour is null, the days are not returned
-
+        assertThat(openingDays).hasSize(1) // If Start hour is null, the days are not returned
     }
-
 
     @Test
     fun should_not_fail_when_end_hour_is_null() {
-        val nullDate = CalendarJson(openings = listOf(
+        val nullDate = CalendarJson(
+            openings = listOf(
                 OpeningJson(daysRepresentation = "1111111", startHour = "14h00", endHour = null),
                 OpeningJson(daysRepresentation = "0000001", startHour = "14h00", endHour = "23h00")
-        ), exceptionalDates = null)
+            ),
+            exceptionalDates = null
+        )
 
         val openingDays = nullDate.toOpeningDays()
 
-        assertThat(openingDays).hasSize(1)//If Start hour is null, the days are not returned
-
+        assertThat(openingDays).hasSize(1) // If Start hour is null, the days are not returned
     }
 
     @Test
     fun should_map_deliveryModes_correctly() {
         // Given
-        val valuesFromSwagger = listOf("CONSIGNE", "DRIVE", "DRIVE_PIETON", "A_DOMICILE", "DRIVE_LIGHT", "DRIVE_SOLO", "?????")
-        val expectedMappings = listOf(DRIVE24, DRIVE, PICKUP, SHIPPING, DRIVE, DRIVE /* And unknown will be evicted */)
+        val valuesFromSwagger = listOf(
+            "CONSIGNE",
+            "DRIVE",
+            "DRIVE_PIETON",
+            "A_DOMICILE",
+            "DRIVE_LIGHT",
+            "DRIVE_SOLO",
+            "?????"
+        )
+        val expectedMappings =
+            listOf(DRIVE24, DRIVE, PICKUP, SHIPPING, DRIVE, DRIVE /* And unknown will be evicted */)
 
         // When
         val transformed = valuesFromSwagger.toEcommerceServices().map { it.accessMode }
 
         // Then
         assertThat(transformed).isEqualTo(expectedMappings)
-
     }
 
     @Test
     fun should_observe_time_slots() {
-        //given
+        // given
         val storeApi = mock<StoreApi>()
         val accountApi = mock<AccountApi>()
 
         val mockPreferences = mock<SharedPreferences>()
         val onlinePreferences = mock<OnlinePreferences>()
-        val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences, mock())
+        val repository = NetworkStoreRepository(
+            storeApi,
+            accountApi,
+            noCache(),
+            noCache(),
+            onlinePreferences,
+            mock()
+        )
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
         FeatureFlippingLocal.init(sharedPreferences = mockPreferences)
         FeatureFlippingLocal.isTesting = true
         given(mockPreferences.getBoolean("lad", false)).willAnswer { false }
-        given(storeApi.storeTimeSlots(any(), lad = isNull())).willReturn(Single.just(responseCheckout))
+        given(storeApi.storeTimeSlots(any(), lad = isNull())).willReturn(
+            Single.just(
+                responseCheckout
+            )
+        )
 
-        //when
+        // when
         val observer = repository.storeTimeSlots("storeId").test()
 
-        //then
+        // then
         observer.assertComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
+            .assertNoErrors()
+            .assertValueCount(1)
     }
 
     private fun timeSlot(from: String, to: String): TimeSlot {
         return TimeSlot(LocalTime.parse(from), LocalTime.parse(to))
     }
 }
-

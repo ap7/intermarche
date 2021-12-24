@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
@@ -39,17 +38,27 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.Locale
+import timber.log.Timber
 
-class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
-                               userSession: UserSession,
-                               userStoresManager: UserStoresManager,
-                               locale: Locale,
-                               getDeliveriesUseCase: GetDeliveriesUseCase,
-                               private val androidResources: AndroidResources,
-                               tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, locale, userStoresManager, getDeliveriesUseCase, userSession, tagContext = tagContext) {
+class TwoShoppingCartViewModel(
+    override val shoppingCart: ShoppingCart,
+    userSession: UserSession,
+    userStoresManager: UserStoresManager,
+    locale: Locale,
+    getDeliveriesUseCase: GetDeliveriesUseCase,
+    private val androidResources: AndroidResources,
+    tagContext: TagContext
+) : BaseShoppingCartViewModel(
+    shoppingCart,
+    locale,
+    userStoresManager,
+    getDeliveriesUseCase,
+    userSession,
+    tagContext = tagContext
+) {
 
     val isLoading = ObservableBoolean()
     val numberProductIntermarche = ObservableString("")
@@ -69,7 +78,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     val compositeDisposable = CompositeDisposable()
     var shouldLogoutListener: ShouldLogoutListener? = null
     var emptyStateCartViewModel: ObservableField<EmptyStateCartViewModel> = ObservableField()
-    var shouldSendScreenTag: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
+    var shouldSendScreenTag: BehaviorSubject<Boolean> =
+        BehaviorSubject.create<Boolean>().apply { this.onNext(false) }
     var notECommerceViewModel: ObservableField<NotECommerceViewModel> = ObservableField()
     fun observeShoppingCart(isFirstStart: Boolean = false, withSync: Boolean = false) {
         if (isFirstStart) {
@@ -79,139 +89,193 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
         val syncSingle: Single<SYNC_STATE> = if (withSync) {
             shoppingCart.syncBlocking()
-                    .toSingleDefault(OK)
-                    .onErrorResumeNext {
-                        return@onErrorResumeNext Single.just(SYNC_STATE.ERROR)
-                    }
+                .toSingleDefault(OK)
+                .onErrorResumeNext {
+                    return@onErrorResumeNext Single.just(SYNC_STATE.ERROR)
+                }
         } else {
             Single.just(ABORT)
         }
         compositeDisposable +=
-                syncSingle.flatMapObservable {
-                    Observables.combineLatest(
-                            observeStoreEcommerceStatus(),
-                            Observable.just(shoppingCart.lastValorisationITM),
-                            Observable.just(shoppingCart.lastValorisationMKP),
-                            userStoresManager.getStoreOrError()
-                                    .flatMapObservable {
-                                        Observable.just(it.eCommerceServices)
-                                    }
-                    )
-                    { eCommerceStatus, preOrderStatusItm, preOrderStatusMkp, eCommerceServices ->
-
-                        val discountItm = preOrderStatusItm.value?.let {
-                            it.totalDiscount ?: 0.0
-                        } ?: 0.0
-                        val discountMkp = preOrderStatusMkp.value?.let {
-                            it.totalDiscount ?: 0.0
-                        } ?: 0.0
-                        var numberProductMkp = shoppingCart.getItems(MKP).size
-                        var mkpTotalCart = shoppingCart.totalPriceMkp
-                        var interMarcheTotalCart = shoppingCart.totalPriceItm
-                        var numberProductItm = shoppingCart.getItems(ITM).size
-                        if (it == OK && userSession.isSignedIn()) {
-                            val detailsPaniersMkpTotalCart = shoppingCart.detailsPaniers?.markertPlaceCart?.montantTotalPanier
-                            val detailsPaniersNumberProductMkp = shoppingCart.detailsPaniers?.markertPlaceCart?.nombreArticles
-                            val detailsPaniersItmTotlalCart = shoppingCart.detailsPaniers?.pdvCar?.montantTotalPanier
-                            val detailsPaniersNumberProductItm = shoppingCart.detailsPaniers?.pdvCar?.nombreArticles
-                            if (detailsPaniersNumberProductMkp != null) numberProductMkp = detailsPaniersNumberProductMkp
-                            if (detailsPaniersMkpTotalCart != null) mkpTotalCart = detailsPaniersMkpTotalCart
-                            if (detailsPaniersItmTotlalCart != null) interMarcheTotalCart = detailsPaniersItmTotlalCart
-                            if (detailsPaniersNumberProductItm != null) numberProductItm = detailsPaniersNumberProductItm
+            syncSingle.flatMapObservable {
+                Observables.combineLatest(
+                    observeStoreEcommerceStatus(),
+                    Observable.just(shoppingCart.lastValorisationITM),
+                    Observable.just(shoppingCart.lastValorisationMKP),
+                    userStoresManager.getStoreOrError()
+                        .flatMapObservable {
+                            Observable.just(it.eCommerceServices)
                         }
-                        UiTwoShopping(isEcommerce = eCommerceStatus, numberProductIntermarche = numberProductItm, numberProductMkp = numberProductMkp, eCommerceServices = eCommerceServices, discountItm = discountItm, discountMkp = discountMkp, interMarcheTotalCart = interMarcheTotalCart, mkpTotalCart = mkpTotalCart)
+                ) { eCommerceStatus, preOrderStatusItm, preOrderStatusMkp, eCommerceServices ->
+
+                    val discountItm = preOrderStatusItm.value?.let {
+                        it.totalDiscount ?: 0.0
+                    } ?: 0.0
+                    val discountMkp = preOrderStatusMkp.value?.let {
+                        it.totalDiscount ?: 0.0
+                    } ?: 0.0
+                    var numberProductMkp = shoppingCart.getItems(MKP).size
+                    var mkpTotalCart = shoppingCart.totalPriceMkp
+                    var interMarcheTotalCart = shoppingCart.totalPriceItm
+                    var numberProductItm = shoppingCart.getItems(ITM).size
+                    if (it == OK && userSession.isSignedIn()) {
+                        val detailsPaniersMkpTotalCart =
+                            shoppingCart.detailsPaniers?.markertPlaceCart?.montantTotalPanier
+                        val detailsPaniersNumberProductMkp =
+                            shoppingCart.detailsPaniers?.markertPlaceCart?.nombreArticles
+                        val detailsPaniersItmTotlalCart =
+                            shoppingCart.detailsPaniers?.pdvCar?.montantTotalPanier
+                        val detailsPaniersNumberProductItm =
+                            shoppingCart.detailsPaniers?.pdvCar?.nombreArticles
+                        if (detailsPaniersNumberProductMkp != null) numberProductMkp =
+                            detailsPaniersNumberProductMkp
+                        if (detailsPaniersMkpTotalCart != null) mkpTotalCart =
+                            detailsPaniersMkpTotalCart
+                        if (detailsPaniersItmTotlalCart != null) interMarcheTotalCart =
+                            detailsPaniersItmTotlalCart
+                        if (detailsPaniersNumberProductItm != null) numberProductItm =
+                            detailsPaniersNumberProductItm
                     }
+                    UiTwoShopping(
+                        isEcommerce = eCommerceStatus,
+                        numberProductIntermarche = numberProductItm,
+                        numberProductMkp = numberProductMkp,
+                        eCommerceServices = eCommerceServices,
+                        discountItm = discountItm,
+                        discountMkp = discountMkp,
+                        interMarcheTotalCart = interMarcheTotalCart,
+                        mkpTotalCart = mkpTotalCart
+                    )
                 }
-                        .firstOrError()
-                        .subscribeOn(ItmSchedulers.io())
-                        .doFinally {
+            }
+                .firstOrError()
+                .subscribeOn(ItmSchedulers.io())
+                .doFinally {
+                    firstStart.set(false)
+                    isLoading.set(false)
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ uiTwoShopping ->
+                    val stateCart = getStateCart(uiTwoShopping)
+                    stateCart.screenName?.let {
+                        listener?.updateScreenName(it)
+                    }
+                    when (stateCart) {
+                        NOT_ECOMERCE -> {
+                            emptyStateCartViewModel.set(null)
+                            notECommerceViewModel.set(
+                                NotECommerceViewModel {
+                                    listener?.onStoreSelectorClick()
+                                }
+                            )
                             firstStart.set(false)
-                            isLoading.set(false)
+                            isNotECommerce.set(true)
+                            isEmptyCarts.set(false)
+                            visibilityItmCart.set(false)
+                            visibilityMarketPlaceCartPlace.set(false)
+                            shouldSendScreenTag.onNext(true)
                         }
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe({ uiTwoShopping ->
-                                       val stateCart = getStateCart(uiTwoShopping)
-                                       stateCart.screenName?.let {
-                                           listener?.updateScreenName(it)
-                                       }
-                                       when (stateCart) {
-                                           NOT_ECOMERCE -> {
-                                               emptyStateCartViewModel.set(null)
-                                               notECommerceViewModel.set(NotECommerceViewModel {
-                                                   listener?.onStoreSelectorClick()
-                                               })
-                                               firstStart.set(false)
-                                               isNotECommerce.set(true)
-                                               isEmptyCarts.set(false)
-                                               visibilityItmCart.set(false)
-                                               visibilityMarketPlaceCartPlace.set(false)
-                                               shouldSendScreenTag.onNext(true)
-                                           }
-                                           DOUBLE -> {
-                                               listener?.showPaymentErrorMessage()
-                                               emptyStateCartViewModel.set(null)
-                                               firstStart.set(false)
-                                               isNotECommerce.set(false)
-                                               isEmptyCarts.set(false)
-                                               visibilityItmCart.set(true)
-                                               visibilityMarketPlaceCartPlace.set(true)
-                                               eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
-                                               eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
-                                               priceCartInterMarche.set(decorateTotalCartPrice(uiTwoShopping.interMarcheTotalCart, locale, pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)))
-                                               numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
-                                               if (uiTwoShopping.discountItm > 0) {
-                                                   discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
-                                               }
-                                               if (uiTwoShopping.discountMkp > 0) {
-                                                   discountMkp.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountMkp, locale, resources = androidResources))
-                                               }
-                                               priceCartMarketPlace.set(decorateTotalCartPrice(uiTwoShopping.mkpTotalCart, locale, pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)))
+                        DOUBLE -> {
+                            listener?.showPaymentErrorMessage()
+                            emptyStateCartViewModel.set(null)
+                            firstStart.set(false)
+                            isNotECommerce.set(false)
+                            isEmptyCarts.set(false)
+                            visibilityItmCart.set(true)
+                            visibilityMarketPlaceCartPlace.set(true)
+                            eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
+                            eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
+                            priceCartInterMarche.set(
+                                decorateTotalCartPrice(
+                                    uiTwoShopping.interMarcheTotalCart,
+                                    locale,
+                                    pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)
+                                )
+                            )
+                            numberProductIntermarche.set(
+                                androidResources.getPluralString(
+                                    R.plurals.product_list_header_results_nbr,
+                                    uiTwoShopping.numberProductIntermarche,
+                                    uiTwoShopping.numberProductIntermarche
+                                )
+                            )
+                            if (uiTwoShopping.discountItm > 0) {
+                                discountInterMarche.set(
+                                    decorateDiscountTwoShoppingCart(
+                                        uiTwoShopping.discountItm,
+                                        locale,
+                                        resources = androidResources
+                                    )
+                                )
+                            }
+                            if (uiTwoShopping.discountMkp > 0) {
+                                discountMkp.set(
+                                    decorateDiscountTwoShoppingCart(
+                                        uiTwoShopping.discountMkp,
+                                        locale,
+                                        resources = androidResources
+                                    )
+                                )
+                            }
+                            priceCartMarketPlace.set(
+                                decorateTotalCartPrice(
+                                    uiTwoShopping.mkpTotalCart,
+                                    locale,
+                                    pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)
+                                )
+                            )
 
-                                               numberProductMarketPlace.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductMkp, uiTwoShopping.numberProductMkp))
-                                               shouldSendScreenTag.onNext(true)
-                                           }
-                                           MKP_ONLY -> {
-                                               emptyStateCartViewModel.set(null)
-                                               listener?.onMarketPlaceCartClick(true)
-                                               shouldSendScreenTag.onNext(false)
-                                           }
-                                           PDV_ONLY -> {
-                                               emptyStateCartViewModel.set(null)
-                                               listener?.showInterMarcheShoppingCart(true)
-                                               shouldSendScreenTag.onNext(false)
-                                           }
+                            numberProductMarketPlace.set(
+                                androidResources.getPluralString(
+                                    R.plurals.product_list_header_results_nbr,
+                                    uiTwoShopping.numberProductMkp,
+                                    uiTwoShopping.numberProductMkp
+                                )
+                            )
+                            shouldSendScreenTag.onNext(true)
+                        }
+                        MKP_ONLY -> {
+                            emptyStateCartViewModel.set(null)
+                            listener?.onMarketPlaceCartClick(true)
+                            shouldSendScreenTag.onNext(false)
+                        }
+                        PDV_ONLY -> {
+                            emptyStateCartViewModel.set(null)
+                            listener?.showInterMarcheShoppingCart(true)
+                            shouldSendScreenTag.onNext(false)
+                        }
 
-                                           EMPTY -> {
-                                               listener?.showPaymentErrorMessage()
-                                               shouldSendScreenTag.onNext(true)
-                                               firstStart.set(false)
-                                               visibilityItmCart.set(false)
-                                               visibilityMarketPlaceCartPlace.set(false)
-                                               isNotECommerce.set(false)
-                                               isEmptyCarts.set(true)
-                                               emptyStateCartViewModel.set(EmptyStateCartViewModel(userSession.isSignedIn()) {
-                                                   listener?.onEmptyCartStateClick(userSession.isSignedIn())
-                                               })
-                                           }
-                                       }
-
-
-                                   }, {
-                                       Timber.e(it.toString())
-                                       isEmptyCarts.set(true)
-                                       visibilityItmCart.set(false)
-                                       visibilityMarketPlaceCartPlace.set(false)
-                                       emptyStateCartViewModel.set(EmptyStateCartViewModel(userSession.isSignedIn()) {
-                                           listener?.onEmptyCartStateClick(userSession.isSignedIn())
-                                       })
-                                       firstStart.set(false)
-                                       if (it is NeedReLoggingException) {
-                                           signOut()
-                                           shouldLogoutListener?.onShouldLogout()
-                                       }
-                                   })
-
-
+                        EMPTY -> {
+                            listener?.showPaymentErrorMessage()
+                            shouldSendScreenTag.onNext(true)
+                            firstStart.set(false)
+                            visibilityItmCart.set(false)
+                            visibilityMarketPlaceCartPlace.set(false)
+                            isNotECommerce.set(false)
+                            isEmptyCarts.set(true)
+                            emptyStateCartViewModel.set(
+                                EmptyStateCartViewModel(userSession.isSignedIn()) {
+                                    listener?.onEmptyCartStateClick(userSession.isSignedIn())
+                                }
+                            )
+                        }
+                    }
+                }, {
+                    Timber.e(it.toString())
+                    isEmptyCarts.set(true)
+                    visibilityItmCart.set(false)
+                    visibilityMarketPlaceCartPlace.set(false)
+                    emptyStateCartViewModel.set(
+                        EmptyStateCartViewModel(userSession.isSignedIn()) {
+                            listener?.onEmptyCartStateClick(userSession.isSignedIn())
+                        }
+                    )
+                    firstStart.set(false)
+                    if (it is NeedReLoggingException) {
+                        signOut()
+                        shouldLogoutListener?.onShouldLogout()
+                    }
+                })
     }
 
     fun onRefresh() {
@@ -219,11 +283,13 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         observeShoppingCart(withSync = true)
     }
 
-
     private fun getAccessModeLabel(eCommerceServices: List<ECommerceService>): String {
-        return androidResources.getString(R.string.shopping_cart_partenair_access_mode_label, eCommerceServices.map {
-            it.accessMode.toLabel(androidResources)
-        }.joinToString())
+        return androidResources.getString(
+            R.string.shopping_cart_partenair_access_mode_label,
+            eCommerceServices.map {
+                it.accessMode.toLabel(androidResources)
+            }.joinToString()
+        )
     }
 
     private fun getECommerceServiceImageRes(eCommerceServices: List<ECommerceService>): Int {
@@ -248,12 +314,10 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun onInterMarcheCartClick() {
         listener?.showInterMarcheShoppingCart()
-
     }
 
     fun onMarketPlaceCartClick() {
         listener?.onMarketPlaceCartClick()
-
     }
 
     override fun onCleared() {
@@ -269,7 +333,10 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 }
 
 enum class STATE_CART(val screenName: String? = null) {
-    DOUBLE(screenName = SCREEN_NAME_TWO_SHOPPING_CART), MKP_ONLY, PDV_ONLY, EMPTY(SCREEN_NAME_EMPTY_STATE), NOT_ECOMERCE(SCREEN_NAME_NO_E_COMMERCE)
+    DOUBLE(screenName = SCREEN_NAME_TWO_SHOPPING_CART), MKP_ONLY, PDV_ONLY, EMPTY(
+        SCREEN_NAME_EMPTY_STATE
+    ),
+    NOT_ECOMERCE(SCREEN_NAME_NO_E_COMMERCE)
 }
 
 interface TwoShoppingCartListener {
@@ -279,7 +346,7 @@ interface TwoShoppingCartListener {
     fun onStoreSelectorClick()
     fun updateScreenName(screenName: String)
 
-    //In case of a payment error, and the user has to stay on this screen, display the payment error message.
+    // In case of a payment error, and the user has to stay on this screen, display the payment error message.
     fun showPaymentErrorMessage()
 }
 
@@ -316,4 +383,13 @@ enum class SYNC_STATE {
     OK, ABORT, ERROR
 }
 
-data class UiTwoShopping(val isEcommerce: Boolean, val numberProductIntermarche: Int, val numberProductMkp: Int, val interMarcheTotalCart: Double, val mkpTotalCart: Double, val eCommerceServices: List<ECommerceService>, val discountItm: Double, val discountMkp: Double)
+data class UiTwoShopping(
+    val isEcommerce: Boolean,
+    val numberProductIntermarche: Int,
+    val numberProductMkp: Int,
+    val interMarcheTotalCart: Double,
+    val mkpTotalCart: Double,
+    val eCommerceServices: List<ECommerceService>,
+    val discountItm: Double,
+    val discountMkp: Double
+)

@@ -28,25 +28,31 @@ class ProspectusSortedListFragment : BaseFragment() {
                 }
             }
         }
-
     }
 
-    @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: ProspectusViewModelFactory
     lateinit var viewModel: ProspectusViewModel
     lateinit var bindings: ProspectusSortedListFragmentBinding
-
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.prospectus_sorted_list_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.prospectus_sorted_list_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
-
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -55,5 +61,4 @@ class ProspectusSortedListFragment : BaseFragment() {
         viewModel = getActivityViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         bindings.model = viewModel.productsViewModel
     }
-
 }

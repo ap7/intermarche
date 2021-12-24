@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.tagdebug
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
@@ -24,10 +23,10 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
         return tagManager
     }
 
-    fun getFirebaseTagSize() : Int {
+    fun getFirebaseTagSize(): Int {
         return tagManager.getFirebaseDebuggers().run {
             var counter = 0
-            forEach{
+            forEach {
                 counter += it.getTags().size
             }
             counter
@@ -37,22 +36,24 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
     fun selectDebugger(vararg tagDebug: TagDebug<out Any>) {
         debugList.clear()
         debugList.addAll(tagDebug)
-        if (debugList.isEmpty()){
-            error.set(EmptyStateViewModel(
+        if (debugList.isEmpty()) {
+            error.set(
+                EmptyStateViewModel(
                     titleRes = R.string.tag_detail_empty,
                     actions = listOf(
-                            ActionViewModel(string.close_dialog, {
-                                error.set(null)
-                                isDebuggerSelected.set(false)
-                            })
+                        ActionViewModel(string.close_dialog, {
+                            error.set(null)
+                            isDebuggerSelected.set(false)
+                        })
                     )
-            ))
+                )
+            )
         }
 
         isDebuggerSelected.set(true)
     }
 
-    fun selectDebugger(tagDebug: List<TagDebug<out Any>>){
+    fun selectDebugger(tagDebug: List<TagDebug<out Any>>) {
         selectDebugger(*tagDebug.toTypedArray())
     }
 
@@ -61,8 +62,6 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
         error.set(null)
         isDebuggerSelected.set(false)
     }
-
-
 }
 
 class TagDebugViewModelFactory(private val tagManager: TagManager) {

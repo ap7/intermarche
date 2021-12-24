@@ -32,55 +32,63 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Currency
 import java.util.Locale
 
+data class UiCartV2(
+    val sellerName: String,
+    val totalPrice: Double,
+    val totalEconomies: Double,
+    val totalCount: String,
+    val items: Collection<UiCartItem>,
+    val uiSubstitution: UiSubstitution?
+)
 
-data class UiCartV2(val sellerName: String,
-                    val totalPrice: Double,
-                    val totalEconomies: Double,
-                    val totalCount: String,
-                    val items: Collection<UiCartItem>,
-                    val uiSubstitution: UiSubstitution?)
+data class UiCart(
+    val price: String,
+    val itemCount: String,
+    val items: Collection<UiCartItem>,
+    val uiSubstitution: UiSubstitution?
+)
 
-data class UiCart(val price: String,
-                  val itemCount: String,
-                  val items: Collection<UiCartItem>,
-                  val uiSubstitution: UiSubstitution?)
-
-
-data class UiCartItem(val cartItem: Item,
-                      val id: String,
-                      val description: CharSequence,
-                      val conditioning: String?,
-                      val imageUrl: String?,
-                      val quantity: String,
-                      val productPrice: String?,
-                      val totalPrice: Spannable,
-                      val totalInitialPrice: Spannable?,
-                      val volume: String?,
-                      val productOrigin: String?,
-                      val benefit: UiBenefit?,
-                      val importantPicto: ImportantPictoViewModel?,
-                      val isAvailable: Boolean,
-                      val marketPlaceSeller: String?,
-                      val marketPlaceDelivery: String?,
-                      val productCategory: String? = null) : MixedDelegate.Item {
+data class UiCartItem(
+    val cartItem: Item,
+    val id: String,
+    val description: CharSequence,
+    val conditioning: String?,
+    val imageUrl: String?,
+    val quantity: String,
+    val productPrice: String?,
+    val totalPrice: Spannable,
+    val totalInitialPrice: Spannable?,
+    val volume: String?,
+    val productOrigin: String?,
+    val benefit: UiBenefit?,
+    val importantPicto: ImportantPictoViewModel?,
+    val isAvailable: Boolean,
+    val marketPlaceSeller: String?,
+    val marketPlaceDelivery: String?,
+    val productCategory: String? = null
+) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
- data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
-                          val totalDiscount: String?,
-                          val userHasLoyaltyCard: Boolean,
-                          val totalDiscountSource: Double? = 0.0,
-                          val collectors: List<Collector> = emptyList()) : MixedDelegate.Item {
+data class UiCartBenefits(
+    val totalLoyaltyCardBenefit: String?,
+    val totalDiscount: String?,
+    val userHasLoyaltyCard: Boolean,
+    val totalDiscountSource: Double? = 0.0,
+    val collectors: List<Collector> = emptyList()
+) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_benefits
 }
 
-data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
-                           val value: String? = null,
-                           val libelle: String? = null,
-                           val picto: Int? = null,
-                           val collectorPictoUrl: String? = null,
-                           val isCardEnabled: Boolean = true,
-                           val isInfoAvailable: Boolean = false) : MixedDelegate.Item {
+data class BenefitItemView(
+    val benefitType: BenefitType = CARD_BENEFIT,
+    val value: String? = null,
+    val libelle: String? = null,
+    val picto: Int? = null,
+    val collectorPictoUrl: String? = null,
+    val isCardEnabled: Boolean = true,
+    val isInfoAvailable: Boolean = false
+) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_benefits
 
@@ -91,28 +99,31 @@ data class BenefitItemView(val benefitType: BenefitType = CARD_BENEFIT,
     }
 }
 
-
-class UiConflictCartItem(val cartItem: Item,
-                         val id: String,
-                         val description: CharSequence,
-                         val conditioning: String?,
-                         val imageUrl: String?,
-                         var quantity: String,
-                         val productPrice: String?,
-                         val totalPrice: Spannable,
-                         val volume: String?,
-                         val productOrigin: String?,
-                         val benefit: UiBenefit?,
-                         val isAvailable: Boolean, typeConflict: ConflictItemType, isHeaderView: Boolean) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
+class UiConflictCartItem(
+    val cartItem: Item,
+    val id: String,
+    val description: CharSequence,
+    val conditioning: String?,
+    val imageUrl: String?,
+    var quantity: String,
+    val productPrice: String?,
+    val totalPrice: Spannable,
+    val volume: String?,
+    val productOrigin: String?,
+    val benefit: UiBenefit?,
+    val isAvailable: Boolean,
+    typeConflict: ConflictItemType,
+    isHeaderView: Boolean
+) : UiConflictCartHeaderItem(typeConflict, isHeaderView) {
     override val viewType = R.id.type_shopping_cart_item
 }
 
 open class UiConflictCartHeaderItem(
-        val typeConflict: ConflictItemType,
-        val isHeaderView: Boolean) : MixedDelegate.Item {
+    val typeConflict: ConflictItemType,
+    val isHeaderView: Boolean
+) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
-
 
 enum class ConflictItemType(val readOnly: Boolean) {
     NO_STOCK(false),
@@ -120,7 +131,6 @@ enum class ConflictItemType(val readOnly: Boolean) {
     INVALID_ADVANTAGE(true),
     STOCK_CHANGED(true)
 }
-
 
 fun BenefitItemView.toValueColorRes() = when (this.benefitType) {
     CARD_BENEFIT -> if (this.isCardEnabled) R.color.shopping_cart_benefit_loyalty else R.color.grey_shade
@@ -152,102 +162,150 @@ fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
 } ?: false
 
 sealed class UiSubstitution {
-    data class UiSubstitutionV2(val userAcceptsGlobalSubstitution: Boolean) : MixedDelegate.Item, UiSubstitution() {
+    data class UiSubstitutionV2(val userAcceptsGlobalSubstitution: Boolean) : MixedDelegate.Item,
+        UiSubstitution() {
         override val viewType = R.id.type_shopping_cart_substitution
     }
 
-    data class UiSubstitutionLegacy(val hasASubstitutableItem: Boolean, val numberOfChosenItems: Int, val containsAvailableItems: Boolean = false) : MixedDelegate.Item, UiSubstitution() {
+    data class UiSubstitutionLegacy(
+        val hasASubstitutableItem: Boolean,
+        val numberOfChosenItems: Int,
+        val containsAvailableItems: Boolean = false
+    ) : MixedDelegate.Item, UiSubstitution() {
         val isAvailable = numberOfChosenItems > 0
         override val viewType = R.id.type_shopping_cart_substitution_legacy
     }
 }
 
-
 /* ***************** */
 /*      Mapping      */
 /* ***************** */
 
-fun Collection<Item>.toUiCart(locale: Locale,
-                              currency: Currency,
-                              resources: AndroidResources,
-                              totalPrice: Double,
-                              isUserSignedIn: Boolean): UiCart {
+fun Collection<Item>.toUiCart(
+    locale: Locale,
+    currency: Currency,
+    resources: AndroidResources,
+    totalPrice: Double,
+    isUserSignedIn: Boolean
+): UiCart {
     val hasASubstitutableItem = this.substitutables.count() > 0
     val numberOfChosenItems = this.substitutables.count { it.acceptsSubstitution }
     val containsAvailableItems = this.any { it.product.isAvailable }
-    val uiSubstitution = if (isUserSignedIn) UiSubstitution.UiSubstitutionLegacy(hasASubstitutableItem,
-            numberOfChosenItems,
-            containsAvailableItems
+    val uiSubstitution = if (isUserSignedIn) UiSubstitution.UiSubstitutionLegacy(
+        hasASubstitutableItem,
+        numberOfChosenItems,
+        containsAvailableItems
     ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable
     }.size
     val countItem = if ((size - sizeUnavailableItems) < 0) 0 else size - sizeUnavailableItems
-    return UiCart(price = PriceFormatter.format(locale, currency, totalPrice),
-            itemCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countItem, countItem),
-            items = map { it.toUiCartItem(locale, currency, resources) },
-            uiSubstitution = uiSubstitution)
+    return UiCart(
+        price = PriceFormatter.format(locale, currency, totalPrice),
+        itemCount = resources.getPluralString(
+            R.plurals.shopping_cart_item_count,
+            countItem,
+            countItem
+        ),
+        items = map { it.toUiCartItem(locale, currency, resources) },
+        uiSubstitution = uiSubstitution
+    )
 }
 
-fun Collection<Item>.toUiCartV2(sellerName: String, locale: Locale,
-                                currency: Currency,
-                                resources: AndroidResources,
-                                economies: Double,
-                                totalPrice: Double,
-                                isUserSignedIn: Boolean,
-                                cartAcceptsSubstationOptional: Optional<Boolean>): UiCartV2 {
-    val uiSubstitution = if (isUserSignedIn && cartAcceptsSubstationOptional.isPresent) UiSubstitution.UiSubstitutionV2(cartAcceptsSubstationOptional.get()
-    ) else null
+fun Collection<Item>.toUiCartV2(
+    sellerName: String,
+    locale: Locale,
+    currency: Currency,
+    resources: AndroidResources,
+    economies: Double,
+    totalPrice: Double,
+    isUserSignedIn: Boolean,
+    cartAcceptsSubstationOptional: Optional<Boolean>
+): UiCartV2 {
+    val uiSubstitution =
+        if (isUserSignedIn && cartAcceptsSubstationOptional.isPresent) UiSubstitution.UiSubstitutionV2(
+            cartAcceptsSubstationOptional.get()
+        ) else null
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable
     }.size
     val countItem = if ((size - sizeUnavailableItems) < 0) 0 else size - sizeUnavailableItems
-    return UiCartV2(sellerName,
-            totalPrice,
-            economies,
-            totalCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countItem, countItem),
-            items = map { it.toUiCartItem(locale, currency, resources) },
-            uiSubstitution = uiSubstitution)
+    return UiCartV2(
+        sellerName,
+        totalPrice,
+        economies,
+        totalCount = resources.getPluralString(
+            R.plurals.shopping_cart_item_count,
+            countItem,
+            countItem
+        ),
+        items = map { it.toUiCartItem(locale, currency, resources) },
+        uiSubstitution = uiSubstitution
+    )
 }
 
-fun PreOrderStatus.toUiCartBenefits(locale: Locale,
-                                    currency: Currency,
-                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNullOrEmpty()) null
-else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
-        totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
-        userHasLoyaltyCard = userHasLoyalTyCard,
-        totalDiscountSource = totalDiscount,
-        collectors = collectors)
-
-fun Item.toUiCartItem(locale: Locale,
-                      currency: Currency,
-                      resources: AndroidResources,
-                      isAvailable: Boolean = product.isAvailable) = UiCartItem(cartItem = this,
-        id = product.idProduit,
-        description = product.decorateLabel,
-        conditioning = product.conditioning,
-        imageUrl = product.imageUrl,
-        quantity = getQuantityLabel(locale),
-        productPrice = product.toPricePerUnitLabel(locale),
-        totalPrice = decoratePrice(resources, locale, currency),
-        totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
-        volume = product.toVolumeLabel(locale),
-        productOrigin = product.productOrigin?.formatOrigin() ?: "",
-        benefit = getBenefit()?.toUiBenefit(resources, locale, currency),
-        isAvailable = isAvailable, //don't have Stock
-        importantPicto = product.chooseImportantPictoAsViewModel(),
-        productCategory = product.category,
-        marketPlaceSeller = if (product.isMarketPlace) {
-            product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.seller?.name
-                    ?: kotlin.run {
-                        product.marketPlace?.seller?.name
-                    }
-        } else null,
-        marketPlaceDelivery = product.getDeliveryLabel(resources, offerId)
+fun PreOrderStatus.toUiCartBenefits(
+    locale: Locale,
+    currency: Currency,
+    userHasLoyalTyCard: Boolean
+) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNullOrEmpty()) null
+else UiCartBenefits(
+    totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let {
+        PriceFormatter.format(
+            locale,
+            currency,
+            it,
+            round = true
+        )
+    },
+    totalDiscount = totalDiscount?.let {
+        PriceFormatter.format(
+            locale,
+            currency,
+            it,
+            round = true
+        )
+    },
+    userHasLoyaltyCard = userHasLoyalTyCard,
+    totalDiscountSource = totalDiscount,
+    collectors = collectors
 )
 
+fun Item.toUiCartItem(
+    locale: Locale,
+    currency: Currency,
+    resources: AndroidResources,
+    isAvailable: Boolean = product.isAvailable
+) = UiCartItem(
+    cartItem = this,
+    id = product.idProduit,
+    description = product.decorateLabel,
+    conditioning = product.conditioning,
+    imageUrl = product.imageUrl,
+    quantity = getQuantityLabel(locale),
+    productPrice = product.toPricePerUnitLabel(locale),
+    totalPrice = decoratePrice(resources, locale, currency),
+    totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
+    volume = product.toVolumeLabel(locale),
+    productOrigin = product.productOrigin?.formatOrigin() ?: "",
+    benefit = getBenefit()?.toUiBenefit(resources, locale, currency),
+    isAvailable = isAvailable, // don't have Stock
+    importantPicto = product.chooseImportantPictoAsViewModel(),
+    productCategory = product.category,
+    marketPlaceSeller = if (product.isMarketPlace) {
+        product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.seller?.name
+            ?: kotlin.run {
+                product.marketPlace?.seller?.name
+            }
+    } else null,
+    marketPlaceDelivery = product.getDeliveryLabel(resources, offerId)
+)
 
-fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
+fun ShoppingCart.Item.decoratePrice(
+    resources: AndroidResources,
+    locale: Locale,
+    currency: Currency
+): Spannable {
     product.marketPlace?.offerId = offerId
     return decoratePrice(price, locale, currency, resources, product)
 }
@@ -256,25 +314,26 @@ fun ShoppingCart.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Curr
     return product.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount, true)
 }
 
-fun Item.toUiConflictCartItem(type: ConflictItemType,
-                              isHeader: Boolean,
-                              locale: Locale,
-                              currency: Currency,
-                              resources: AndroidResources,
-                              isAvailable: Boolean = product.isAvailable) = UiConflictCartItem(cartItem = this,
-        id = product.idProduit,
-        description = product.decorateLabel,
-        conditioning = product.conditioning,
-        imageUrl = product.imageUrl,
-        quantity = getQuantityLabel(locale),
-        productPrice = product.toPricePerUnitLabel(locale),
-        totalPrice = decoratePrice(resources, locale, currency),
-        volume = product.toVolumeLabel(locale),
-        productOrigin = product.productOrigin.formatOrigin(),
-        benefit = product.benefit?.toUiBenefit(resources, locale, currency),
-        isAvailable = isAvailable, //don't have Stock
-        typeConflict = type,
-        isHeaderView = isHeader
+fun Item.toUiConflictCartItem(
+    type: ConflictItemType,
+    isHeader: Boolean,
+    locale: Locale,
+    currency: Currency,
+    resources: AndroidResources,
+    isAvailable: Boolean = product.isAvailable
+) = UiConflictCartItem(
+    cartItem = this,
+    id = product.idProduit,
+    description = product.decorateLabel,
+    conditioning = product.conditioning,
+    imageUrl = product.imageUrl,
+    quantity = getQuantityLabel(locale),
+    productPrice = product.toPricePerUnitLabel(locale),
+    totalPrice = decoratePrice(resources, locale, currency),
+    volume = product.toVolumeLabel(locale),
+    productOrigin = product.productOrigin.formatOrigin(),
+    benefit = product.benefit?.toUiBenefit(resources, locale, currency),
+    isAvailable = isAvailable, // don't have Stock
+    typeConflict = type,
+    isHeaderView = isHeader
 )
-
-

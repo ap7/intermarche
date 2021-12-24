@@ -20,7 +20,8 @@ class UserAddressViewModel(val rawAddress: UserAddress) {
 
     val city = "${rawAddress.addressInfo.zipCode} ${rawAddress.addressInfo.cityName}"
     val country = rawAddress.addressInfo.country.label
-    val deliveryInstructions = ObservableField<String>(rawAddress.addressInfo.adviceForDeliveryMan.nullIfEmpty())
+    val deliveryInstructions =
+        ObservableField<String>(rawAddress.addressInfo.adviceForDeliveryMan.nullIfEmpty())
 
     val isDeliveryInstructionsOn = ObservableBoolean(true)
 
@@ -35,7 +36,6 @@ class UserAddressViewModel(val rawAddress: UserAddress) {
     fun observeInstructionsChange() = deliveryInstructions.observe()
 
     fun observeInstructionSwitch() = isDeliveryInstructionsOn.observe()
-
 }
 
 private val Floor.resId: Int

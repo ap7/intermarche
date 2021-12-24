@@ -8,12 +8,22 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 fun ShoppingCartSummary.toItemCountLabel(androidResources: AndroidResources): String =
-        getItemsCountLabel(androidResources, itemCount)
+    getItemsCountLabel(androidResources, itemCount)
 
-fun getItemsCountLabel(androidResources: AndroidResources, itemsNumber: Int): String = when (itemsNumber) {
-    0 -> androidResources.getString(R.string.shopping_cart_item_zero_count)
-    else -> androidResources.getPluralString(R.plurals.shopping_cart_item_count, itemsNumber, itemsNumber)
-}
+fun getItemsCountLabel(androidResources: AndroidResources, itemsNumber: Int): String =
+    when (itemsNumber) {
+        0 -> androidResources.getString(R.string.shopping_cart_item_zero_count)
+        else -> androidResources.getPluralString(
+            R.plurals.shopping_cart_item_count,
+            itemsNumber,
+            itemsNumber
+        )
+    }
 
-fun ShoppingCartSummary.toPriceLabel(locale: Locale = Locale.getDefault()): String = PriceFormatter.format(locale, currency, price)
-fun ShoppingCartSummary.toUiShoppingCartSummary(androidResources: AndroidResources, locale: Locale = Locale.getDefault()) = UiCartFooter(toPriceLabel(locale), toItemCountLabel(androidResources))
+fun ShoppingCartSummary.toPriceLabel(locale: Locale = Locale.getDefault()): String =
+    PriceFormatter.format(locale, currency, price)
+
+fun ShoppingCartSummary.toUiShoppingCartSummary(
+    androidResources: AndroidResources,
+    locale: Locale = Locale.getDefault()
+) = UiCartFooter(toPriceLabel(locale), toItemCountLabel(androidResources))

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    style="@style/AppTheme.CardView.Shop"
+<androidx.cardview.widget.CardView style="@style/AppTheme.CardView.Shop"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -17,7 +16,7 @@
             android:id="@+id/home_shop_image"
             android:layout_width="@dimen/value_224dp"
             android:layout_height="@dimen/value_208dp"
-            android:contentDescription="@null"/>
+            android:contentDescription="@null" />
 
         <View
             android:id="@+id/home_shop_opacity_view"
@@ -26,7 +25,7 @@
             android:background="#73000000"
             app:layout_constraintBottom_toBottomOf="@id/home_shop_image"
             app:layout_constraintLeft_toLeftOf="@id/home_shop_image"
-            app:layout_constraintRight_toRightOf="@id/home_shop_image"/>
+            app:layout_constraintRight_toRightOf="@id/home_shop_image" />
 
         <TextView
             android:id="@+id/home_shop_title"
@@ -44,7 +43,7 @@
             app:layout_constraintLeft_toLeftOf="@id/home_shop_opacity_view"
             app:layout_constraintRight_toRightOf="@id/home_shop_opacity_view"
             app:layout_constraintTop_toTopOf="@id/home_shop_opacity_view"
-            tools:text="Le mois de la beauté"/>
+            tools:text="Le mois de la beauté" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

@@ -13,13 +13,12 @@ import com.intermarche.moninter.system.AppVersionManager
 import io.reactivex.Single
 
 class SplashViewModel(
-        private val appVersionManager: AppVersionManager,
-        private val userLocalStoreRepository: UserLocalStoreRepository,
-        private val userSession: UserSession,
-        private val userProfile: UserProfile,
-        private val remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase
+    private val appVersionManager: AppVersionManager,
+    private val userLocalStoreRepository: UserLocalStoreRepository,
+    private val userSession: UserSession,
+    private val userProfile: UserProfile,
+    private val remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase
 ) {
-
 
     var deepLink: Uri? = null
     var shortcut: String? = null
@@ -37,7 +36,8 @@ class SplashViewModel(
 
     fun getAppOnboarding(): Single<OnBoardingResultType> =
         remoteOnboardingTemplatesUseCase.getAppOnboarding(
-            BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION)
+            BuildConfig.VERSION_CODE.toString(), BuildConfig.HEADER_VERSION
+        )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
 }

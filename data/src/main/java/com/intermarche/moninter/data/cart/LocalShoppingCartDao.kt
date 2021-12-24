@@ -12,7 +12,13 @@ import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.Update
 import com.google.gson.Gson
-import com.intermarche.moninter.data.cart.DaoCartEventType.*
+import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION
+import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
+import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
+import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -29,7 +35,6 @@ import org.threeten.bp.ZonedDateTime
  *
  */
 class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context: Context) {
-
 
     companion object {
         private const val SUBSTITUTABLE = "substitutable"
@@ -95,30 +100,37 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         it.onComplete()
     }
 
-    fun getSellerQuantityEvents(sellerId: String): Single<List<DaoCartEvent>> = Single.create<List<DaoCartEvent>> { emitter ->
-        val events = wrappedDao.getSellerQuantityEvent(sellerId)
-        emitter.onSuccess(events)
-    }
+    fun getSellerQuantityEvents(sellerId: String): Single<List<DaoCartEvent>> =
+        Single.create<List<DaoCartEvent>> { emitter ->
+            val events = wrappedDao.getSellerQuantityEvent(sellerId)
+            emitter.onSuccess(events)
+        }
 
     fun insertEvent(event: DaoCartEvent) {
         wrappedDao.insertAll(event)
     }
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->
-        val sortedEvents = (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents())
-                .sortedWith(Comparator { event1, event2 ->
-                    when {
-                        event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(event2.id)
-                        event1.type == SNAPSHOT -> -1
-                        event2.type == SNAPSHOT -> 1
-                        else -> event1.id.compareTo(event2.id)
+        val sortedEvents =
+            (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents())
+                .sortedWith(
+                    Comparator { event1, event2 ->
+                        when {
+                            event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(
+                                event2.id
+                            )
+                            event1.type == SNAPSHOT -> -1
+                            event2.type == SNAPSHOT -> 1
+                            else -> event1.id.compareTo(event2.id)
+                        }
                     }
-                })
+                )
         emitter.onSuccess(sortedEvents)
     }
 
     fun isStillEventsToProcess(): Single<Boolean> = Single.create {
-        val events = (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
+        val events =
+            (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
         it.onSuccess(!events.isNullOrEmpty())
     }
 
@@ -130,15 +142,17 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         wrappedDao.removeQuantityEvents()
     }
 
-    fun replaceSnapshot(validatedEventIds: List<Long>,
-                        newEvents: List<DaoCartEvent>,
-                        lastSnapshotDate: ZonedDateTime?,
-                        substitutionStatus: Boolean,
-                        snapshotPrice: Double?,
-                        detailsPaniers: DetailsPaniers?,
-                        isUserConnected: Boolean,
-                        cartId: String?,
-                        isPresentAlcoholProduct: Boolean) = Completable.create { emitter ->
+    fun replaceSnapshot(
+        validatedEventIds: List<Long>,
+        newEvents: List<DaoCartEvent>,
+        lastSnapshotDate: ZonedDateTime?,
+        substitutionStatus: Boolean,
+        snapshotPrice: Double?,
+        detailsPaniers: DetailsPaniers?,
+        isUserConnected: Boolean,
+        cartId: String?,
+        isPresentAlcoholProduct: Boolean
+    ) = Completable.create { emitter ->
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
@@ -155,22 +169,24 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         emitter.onComplete()
     }
 
-
     private fun writeSubstitutable(substitutable: Boolean) {
         sharedPref.edit().putBoolean(SUBSTITUTABLE, substitutable).apply()
     }
 
     private fun writeLastSnapshotDate(lastSnapshotDate: ZonedDateTime?) {
-        sharedPref.edit().putLong(LAST_SNAPSHOT_DATE, lastSnapshotDate?.toEpochMilli()
-                ?: -1).apply()
+        sharedPref.edit().putLong(
+            LAST_SNAPSHOT_DATE,
+            lastSnapshotDate?.toEpochMilli()
+                ?: -1
+        ).apply()
     }
-
 
     fun writeSnapshotPrice(snapshotPrice: Double?) {
         if (snapshotPrice == null) {
             sharedPref.edit().remove(SNAPSHOT_PRICE).apply()
         } else {
-            sharedPref.edit().putLong(SNAPSHOT_PRICE, (snapshotPrice * PRICE_FACTOR).toLong()).apply()
+            sharedPref.edit().putLong(SNAPSHOT_PRICE, (snapshotPrice * PRICE_FACTOR).toLong())
+                .apply()
         }
     }
 
@@ -185,13 +201,9 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             sharedPref.edit().putString(CART_DETAILS, detailsPaniersJson).apply()
         } ?: kotlin.run {
             sharedPref.edit().putString(CART_DETAILS, "").apply()
-
         }
-
     }
-
 }
-
 
 @Dao
 abstract class ShoppingCartItemsDao {
@@ -208,7 +220,11 @@ abstract class ShoppingCartItemsDao {
     abstract fun getSellerEvents(sellerId: String, type: DaoCartEventType): List<DaoCartEvent>
 
     @Transaction
-    open fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>, isUserConnected: Boolean) {
+    open fun replaceSnapshot(
+        validatedEventIds: List<Long>,
+        newEvents: List<DaoCartEvent>,
+        isUserConnected: Boolean
+    ) {
         if (isUserConnected) {
             removeEntriesWithType(SNAPSHOT)
             removeEntries(validatedEventIds)
@@ -255,7 +271,6 @@ abstract class ShoppingCartItemsDao {
 
     @Query("DELETE FROM dao_cart_event")
     abstract fun deleteAll()
-
 }
 
 /**
@@ -267,187 +282,239 @@ abstract class ShoppingCartItemsDao {
  */
 @Entity(tableName = "dao_cart_event")
 data class DaoCartEvent(
-        /**
-         * The identifier of the product that was added (if any)
-         */
-        @ColumnInfo(name = "product_id") val productId: String,
+    /**
+     * The identifier of the product that was added (if any)
+     */
+    @ColumnInfo(name = "product_id") val productId: String,
 
-        /**
-         * The private data of the product that was added (if any)
-         */
-        @ColumnInfo(name = "private_data") val privateData: String,
+    /**
+     * The private data of the product that was added (if any)
+     */
+    @ColumnInfo(name = "private_data") val privateData: String,
 
-        /**
-         * The json of the product that was operated on (if any)
-         */
-        @ColumnInfo(name = "product_json") val productJson: String,
+    /**
+     * The json of the product that was operated on (if any)
+     */
+    @ColumnInfo(name = "product_json") val productJson: String,
 
-        /**
-         * The difference of quantity that was requested for this item
-         */
-        @ColumnInfo(name = "quantity") val quantityDiff: Int,
+    /**
+     * The difference of quantity that was requested for this item
+     */
+    @ColumnInfo(name = "quantity") val quantityDiff: Int,
 
-        /**
-         * The status of per-item substitution acceptance
-         */
-        @ColumnInfo(name = "accept_substitution") val acceptsSubstitution: Boolean,
-        /**
-         * Amount is present when the price of an item was computed on server side
-         */
-        @ColumnInfo(name = "amount") val amount: Double?,
-        /**
-         * The type of event :
-         * - SNAPSHOT -> this item was validated on server-side and its price/status is known
-         * - QUANTITY -> an operation was done locally to add/remove quantities on this item
-         * - SUBSTITUTION -> the substitution status was changed locally
-         * - CLEAR -> a request to clear the contents of the cart was emitted locally
-         */
-        @ColumnInfo(name = "type") val type: DaoCartEventType,
+    /**
+     * The status of per-item substitution acceptance
+     */
+    @ColumnInfo(name = "accept_substitution") val acceptsSubstitution: Boolean,
+    /**
+     * Amount is present when the price of an item was computed on server side
+     */
+    @ColumnInfo(name = "amount") val amount: Double?,
+    /**
+     * The type of event :
+     * - SNAPSHOT -> this item was validated on server-side and its price/status is known
+     * - QUANTITY -> an operation was done locally to add/remove quantities on this item
+     * - SUBSTITUTION -> the substitution status was changed locally
+     * - CLEAR -> a request to clear the contents of the cart was emitted locally
+     */
+    @ColumnInfo(name = "type") val type: DaoCartEventType,
 
-        /**
-         * The date of this event, expressed in milliseconds since Epoch
-         */
-        @ColumnInfo(name = "date") val date: Long,
-        @ColumnInfo(name = "comment") val comment: String?,
-        @ColumnInfo(name = "quantity_global") val quantityGlobal: Int? = null,
-        @ColumnInfo(name = "offer_id") val offerId: String? = null,
-        @ColumnInfo(name = "item_id") val itemId: String? = null,
-        @ColumnInfo(name = "item_parent_id") val itemParentId: String? = null,
-        @ColumnInfo(name = "catalog") val catalog: CatalogType? = null,
-        @ColumnInfo(name = "seller_id") val sellerId: String? = null,
-        @ColumnInfo(name = "last_quantity") val lastQuantity: Int? = null,
-        /**
-         * Auto-generated increment-only identifier.
-         */
-        @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0)
+    /**
+     * The date of this event, expressed in milliseconds since Epoch
+     */
+    @ColumnInfo(name = "date") val date: Long,
+    @ColumnInfo(name = "comment") val comment: String?,
+    @ColumnInfo(name = "quantity_global") val quantityGlobal: Int? = null,
+    @ColumnInfo(name = "offer_id") val offerId: String? = null,
+    @ColumnInfo(name = "item_id") val itemId: String? = null,
+    @ColumnInfo(name = "item_parent_id") val itemParentId: String? = null,
+    @ColumnInfo(name = "catalog") val catalog: CatalogType? = null,
+    @ColumnInfo(name = "seller_id") val sellerId: String? = null,
+    @ColumnInfo(name = "last_quantity") val lastQuantity: Int? = null,
+    /**
+     * Auto-generated increment-only identifier.
+     */
+    @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0
+)
 
 /**
  * Create a quantity event.
  */
-fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null, sellerId: String? = null, lastQuantity: Int? = null) = DaoCartEvent(
-        productId = productId,
-        privateData = privateData,
-        productJson = productJson,
-        quantityDiff = quantityDiff,
-        acceptsSubstitution = true,
-        amount = null,
-        type = QUANTITY,
-        comment = comment,
-        date = date,
-        itemId = itemId,
-        itemParentId = itemParentId,
-        catalog = catalog,
-        sellerId = sellerId,
-        lastQuantity = lastQuantity
+fun quantityEvent(
+    productId: String,
+    privateData: String,
+    productJson: String,
+    quantityDiff: Int,
+    date: Long,
+    comment: String = "",
+    itemId: String? = null,
+    itemParentId: String? = null,
+    catalog: CatalogType? = null,
+    sellerId: String? = null,
+    lastQuantity: Int? = null
+) = DaoCartEvent(
+    productId = productId,
+    privateData = privateData,
+    productJson = productJson,
+    quantityDiff = quantityDiff,
+    acceptsSubstitution = true,
+    amount = null,
+    type = QUANTITY,
+    comment = comment,
+    date = date,
+    itemId = itemId,
+    itemParentId = itemParentId,
+    catalog = catalog,
+    sellerId = sellerId,
+    lastQuantity = lastQuantity
 )
 
 /**
  * Create a comment event.
  */
-fun commentEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null) = DaoCartEvent(
-        productId = productId,
-        privateData = privateData,
-        productJson = productJson,
-        quantityDiff = 0,
-        acceptsSubstitution = acceptsSubstitution,
-        amount = null,
-        type = COMMENT,
-        comment = comment,
-        date = date,
-        itemId = itemId,
-        itemParentId = itemParentId,
-        catalog = catalog,
-        sellerId = ITM_SELLER_ID
+fun commentEvent(
+    productId: String,
+    privateData: String,
+    productJson: String,
+    acceptsSubstitution: Boolean,
+    date: Long,
+    comment: String = "",
+    itemId: String? = null,
+    itemParentId: String? = null,
+    catalog: CatalogType? = null
+) = DaoCartEvent(
+    productId = productId,
+    privateData = privateData,
+    productJson = productJson,
+    quantityDiff = 0,
+    acceptsSubstitution = acceptsSubstitution,
+    amount = null,
+    type = COMMENT,
+    comment = comment,
+    date = date,
+    itemId = itemId,
+    itemParentId = itemParentId,
+    catalog = catalog,
+    sellerId = ITM_SELLER_ID
 )
 
 /**
  * Create a snapshot event.
  */
-fun snapshotEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, acceptsSubstitution: Boolean, amount: Double, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null, sellerId: String? = null) = DaoCartEvent(
-        productId = productId,
-        privateData = privateData,
-        productJson = productJson,
-        quantityDiff = quantityDiff,
-        acceptsSubstitution = acceptsSubstitution,
-        amount = amount,
-        type = SNAPSHOT,
-        date = date,
-        comment = comment,
-        itemId = itemId,
-        itemParentId = itemParentId,
-        catalog = catalog,
-        sellerId = sellerId
+fun snapshotEvent(
+    productId: String,
+    privateData: String,
+    productJson: String,
+    quantityDiff: Int,
+    acceptsSubstitution: Boolean,
+    amount: Double,
+    date: Long,
+    comment: String = "",
+    itemId: String? = null,
+    itemParentId: String? = null,
+    catalog: CatalogType? = null,
+    sellerId: String? = null
+) = DaoCartEvent(
+    productId = productId,
+    privateData = privateData,
+    productJson = productJson,
+    quantityDiff = quantityDiff,
+    acceptsSubstitution = acceptsSubstitution,
+    amount = amount,
+    type = SNAPSHOT,
+    date = date,
+    comment = comment,
+    itemId = itemId,
+    itemParentId = itemParentId,
+    catalog = catalog,
+    sellerId = sellerId
 )
 
 /**
  * Create a quantity event.
  */
-fun substitutionEvent(productId: String, privateData: String, productJson: String, acceptsSubstitution: Boolean, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null) = DaoCartEvent(
-        productId = productId,
-        privateData = privateData,
-        productJson = productJson,
-        quantityDiff = 0,
-        acceptsSubstitution = acceptsSubstitution,
-        amount = null,
-        type = SUBSTITUTION,
-        comment = comment,
-        date = date,
-        itemId = itemId,
-        itemParentId = itemParentId,
-        catalog = catalog,
-        sellerId = ITM_SELLER_ID
+fun substitutionEvent(
+    productId: String,
+    privateData: String,
+    productJson: String,
+    acceptsSubstitution: Boolean,
+    date: Long,
+    comment: String = "",
+    itemId: String? = null,
+    itemParentId: String? = null,
+    catalog: CatalogType? = null
+) = DaoCartEvent(
+    productId = productId,
+    privateData = privateData,
+    productJson = productJson,
+    quantityDiff = 0,
+    acceptsSubstitution = acceptsSubstitution,
+    amount = null,
+    type = SUBSTITUTION,
+    comment = comment,
+    date = date,
+    itemId = itemId,
+    itemParentId = itemParentId,
+    catalog = catalog,
+    sellerId = ITM_SELLER_ID
 )
 
 fun substitutionCartEvent(date: Long, acceptsSubstitution: Boolean) = DaoCartEvent(
-        productId = "",
-        privateData = "",
-        productJson = "",
-        quantityDiff = 0,
-        acceptsSubstitution = acceptsSubstitution,
-        amount = null,
-        type = CART_SUBSTITUTION,
-        comment = "",
-        date = date,
-        itemId = if (isMkpV2Enabled()) "" else null,
-        itemParentId = null,
-        catalog = CatalogType.PDV,
-        sellerId = ITM_SELLER_ID
+    productId = "",
+    privateData = "",
+    productJson = "",
+    quantityDiff = 0,
+    acceptsSubstitution = acceptsSubstitution,
+    amount = null,
+    type = CART_SUBSTITUTION,
+    comment = "",
+    date = date,
+    itemId = if (isMkpV2Enabled()) "" else null,
+    itemParentId = null,
+    catalog = CatalogType.PDV,
+    sellerId = ITM_SELLER_ID
 )
 
 /**
  * Create a clear event.
  */
 fun clearEvent(date: Long, sellerId: String? = null) = DaoCartEvent(
-        productId = "",
-        privateData = "",
-        productJson = "",
-        quantityDiff = 0,
-        acceptsSubstitution = true,
-        amount = null,
-        type = CLEAR,
-        comment = "",
-        date = date,
-        itemId = if (isMkpV2Enabled()) "" else null,
-        itemParentId = null,
-        catalog = null,
-        sellerId = sellerId
+    productId = "",
+    privateData = "",
+    productJson = "",
+    quantityDiff = 0,
+    acceptsSubstitution = true,
+    amount = null,
+    type = CLEAR,
+    comment = "",
+    date = date,
+    itemId = if (isMkpV2Enabled()) "" else null,
+    itemParentId = null,
+    catalog = null,
+    sellerId = sellerId
 )
 
-fun quantityMkpEvent(date: Long, offerId: String, quantityDiff: Int, quantityGlobal: Int, productId: String) = DaoCartEvent(
-        productId = productId,
-        offerId = offerId,
-        quantityDiff = quantityDiff,
-        quantityGlobal = quantityGlobal,
-        privateData = "",
-        productJson = "",
-        acceptsSubstitution = true,
-        amount = null,
-        type = QUANTITY_MKP,
-        comment = "",
-        date = date,
-        itemId = null,
-        itemParentId = null,
-        catalog = null
+fun quantityMkpEvent(
+    date: Long,
+    offerId: String,
+    quantityDiff: Int,
+    quantityGlobal: Int,
+    productId: String
+) = DaoCartEvent(
+    productId = productId,
+    offerId = offerId,
+    quantityDiff = quantityDiff,
+    quantityGlobal = quantityGlobal,
+    privateData = "",
+    productJson = "",
+    acceptsSubstitution = true,
+    amount = null,
+    type = QUANTITY_MKP,
+    comment = "",
+    date = date,
+    itemId = null,
+    itemParentId = null,
+    catalog = null
 )
 
 enum class DaoCartEventType {

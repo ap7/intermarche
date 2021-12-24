@@ -3,7 +3,8 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.packages.ShippingPackageChoosePackageItemViewModel" />
     </data>
 
@@ -19,7 +20,8 @@
         android:paddingEnd="@dimen/value_12dp"
         android:paddingBottom="@dimen/value_16dp">
 
-        <RadioButton android:id="@+id/radio"
+        <RadioButton
+            android:id="@+id/radio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="@={model.checked}"
@@ -28,7 +30,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout android:id="@+id/packages_delivery_item_container"
+        <LinearLayout
+            android:id="@+id/packages_delivery_item_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -39,7 +42,8 @@
             app:layout_constraintTop_toTopOf="parent">
 
 
-            <TextView android:id="@+id/packages_delivery_item_title"
+            <TextView
+                android:id="@+id/packages_delivery_item_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_2dp"
@@ -48,7 +52,8 @@
                 android:textSize="@dimen/value_13sp"
                 tools:text="Livraison dans votre magasin intermarché" />
 
-            <TextView android:id="@+id/time"
+            <TextView
+                android:id="@+id/time"
                 textHtml="@{@string/lead_time_to_delivery_packages(model.minDateDelivery)}"
                 visible="@{model.minDateDeliveryVisibility}"
                 android:layout_width="wrap_content"
@@ -58,7 +63,8 @@
         </LinearLayout>
 
 
-        <TextView android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"

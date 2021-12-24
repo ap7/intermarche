@@ -19,7 +19,10 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.layout.activity_grocery_memo, type = Type.FAVOURITES) {
+class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(
+    layoutId = R.layout.activity_grocery_memo,
+    type = Type.FAVOURITES
+) {
     companion object {
         fun createIntent(source: Context) = source.intentFor<GroceryMemoActivity>()
     }
@@ -34,13 +37,14 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
      */
     private val itemTouchHelper by lazy {
         ItemTouchHelper(
-            SwipeLeftRightCallbacks(context = this,
+            SwipeLeftRightCallbacks(
+                context = this,
                 leftImageRes = R.drawable.ic_trash_white,
                 rightImageRes = R.drawable.ic_edit,
                 onLeftSwipe = { viewModel.dispatchUserIntent(UserIntent.DeleteMemo(it)) },
-                onRightSwipe = { viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it)) })
+                onRightSwipe = { viewModel.dispatchUserIntent(UserIntent.RenameMemoRequest(it)) }
+            )
         )
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,9 +56,12 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         bindings.model = viewModel
         viewModel.dispatchUserIntent(UserIntent.LoadMemo)
-        viewModel.event.observe(this, Observer {
-            it.action(this)
-        })
+        viewModel.event.observe(
+            this,
+            Observer {
+                it.action(this)
+            }
+        )
         itemTouchHelper.attachToRecyclerView(bindings.items)
     }
 
@@ -77,7 +84,6 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(layoutId = R.la
             }
             itemTouchHelper.attachToRecyclerView(null)
             itemTouchHelper.attachToRecyclerView(bindings.items)
-
         } else if (requestCode == OCRActivity.REQUEST_OCR && resultCode == RESULT_OK) {
             viewModel.dispatchUserIntent(UserIntent.LoadMemo)
         }

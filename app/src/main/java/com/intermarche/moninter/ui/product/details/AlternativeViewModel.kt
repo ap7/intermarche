@@ -22,19 +22,20 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.*
+import java.util.Locale
 import kotlin.properties.Delegates
 
 class AlternativeViewModel(
-        private val alternativeProductsList: List<Product>,
-        private val shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        private val dynamicPositionsRepository: DynamicPositionsRepository,
-        private val onIncentiveBlockSmartConsoClicked: () -> Unit,
-        private val onSwipeItems: () -> Unit,
-        val showIncentiveBlock: Boolean,
-        private val productListener: ProductRegularListener,
-        private val isUserConnected: Boolean) {
+    private val alternativeProductsList: List<Product>,
+    private val shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    private val dynamicPositionsRepository: DynamicPositionsRepository,
+    private val onIncentiveBlockSmartConsoClicked: () -> Unit,
+    private val onSwipeItems: () -> Unit,
+    val showIncentiveBlock: Boolean,
+    private val productListener: ProductRegularListener,
+    private val isUserConnected: Boolean
+) {
 
     val compositeDisposable = CompositeDisposable()
     var visible: ObservableBoolean = ObservableBoolean(false)
@@ -42,14 +43,20 @@ class AlternativeViewModel(
     val items: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     private var incentiveBlockPosition by Delegates.notNull<Int>()
 
-
-    fun getAvailableLayoutManager(context: Context) = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
+    fun getAvailableLayoutManager(context: Context) =
+        LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
 
     fun getItemDecoration(): List<RecyclerView.ItemDecoration> {
         return listOf<RecyclerView.ItemDecoration>(object : RecyclerView.ItemDecoration() {
-            override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+            override fun getItemOffsets(
+                outRect: Rect,
+                view: View,
+                parent: RecyclerView,
+                state: RecyclerView.State
+            ) {
                 with(outRect) {
-                    val space = parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
+                    val space =
+                        parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
                     val position = parent.getChildAdapterPosition(view)
                     val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
                     left = if (position == 0) space else space / 2
@@ -73,7 +80,6 @@ class AlternativeViewModel(
                     isScrollStarted = false
                     onSwipeItems.invoke()
                 }
-
             }
         })
     }
@@ -81,51 +87,59 @@ class AlternativeViewModel(
     init {
         observeShoppingCartChange()
         compositeDisposable += dynamicPositionsRepository.getSmartConsoIncentiveBlockPortion()
-                .map {
-                    incentiveBlockPosition = it
-                }
-                .subscribe({
-                    buildItems()
-                }, {
-                    buildItems()
-                })
+            .map {
+                incentiveBlockPosition = it
+            }
+            .subscribe({
+                buildItems()
+            }, {
+                buildItems()
+            })
     }
 
-
     private fun observeShoppingCartChange() {
-        compositeDisposable.add(shoppingCart.observeChanges(CartType.ITM)
+        compositeDisposable.add(
+            shoppingCart.observeChanges(CartType.ITM)
                 .distinctUntilChanged()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     buildItems()
                 }, {
-
-                }))
-
+                })
+        )
     }
 
     private fun buildItems() {
         val newItems: MutableList<AutobindedViewModel> = mutableListOf()
-        newItems.addAll(alternativeProductsList.map {
-            AlternativeProductItemViewHolder(
+        newItems.addAll(
+            alternativeProductsList.map {
+                AlternativeProductItemViewHolder(
                     it.toCellModel(shoppingCart[it.getIdProduct()], Locale.getDefault(), resources),
-                    resources = resources, listener = productListener, isUserConnected = isUserConnected)
-        })
+                    resources = resources,
+                    listener = productListener,
+                    isUserConnected = isUserConnected
+                )
+            }
+        )
         if (showIncentiveBlock) {
-            newItems.add(if (alternativeProductsList.isNotEmpty()) incentiveBlockPosition else 0, IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked))
+            newItems.add(
+                if (alternativeProductsList.isNotEmpty()) incentiveBlockPosition else 0,
+                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked)
+            )
         }
         if (items.isNotEmpty()) items.clear()
         items.addAll(newItems)
         if (!visible.get() && items.isNotEmpty()) visible.set(true)
     }
-
 }
 
-class IncentiveBlockSmartConso(val onIncentiveBlockSmartConsoClicked: () -> Unit, override val layout: Int = R.layout.incentive_item_smart_conso_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class IncentiveBlockSmartConso(
+    val onIncentiveBlockSmartConsoClicked: () -> Unit,
+    override val layout: Int = R.layout.incentive_item_smart_conso_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     fun onIncentiveButtonClick() {
         onIncentiveBlockSmartConsoClicked()
     }
-
 }
-

@@ -77,7 +77,6 @@ class OCRViewModel(userProfile: UserProfile, private val userMemoCrudUseCase: Us
                     e.printStackTrace()
                 }
         }
-
     }
 
     private val _onAddMemoItemClicked: MutableLiveData<Unit> = MutableLiveData()

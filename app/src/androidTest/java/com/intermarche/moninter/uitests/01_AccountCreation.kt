@@ -45,8 +45,8 @@ class `01_AccountCreation` : BaseTest() {
         waitUntilActivityVisible<SignUpTypeActivity>()
         takeScreenshot("SignupTypeActivity")
 
-        //TODO: Doesn't work consistently yet.
-        //clickSpinnerItem(R.id.full_form_gender_autocomplete, 1)
+        // TODO: Doesn't work consistently yet.
+        // clickSpinnerItem(R.id.full_form_gender_autocomplete, 1)
 
         writeTo(R.id.full_form_firstname, "Android")
         pressImeActionButton()
@@ -76,11 +76,8 @@ class `01_AccountCreation` : BaseTest() {
         clickOn("Non", 3)
         takeScreenshot("FormCompleted")
 
-
         clickOn(R.id.full_form_next_button)
         assertDisplayed(R.string.signup_form_alert_title)
 //        waitUntilActivityVisible<EmailActivationActivity>()
-
     }
-
 }

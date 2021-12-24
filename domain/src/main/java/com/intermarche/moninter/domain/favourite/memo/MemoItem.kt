@@ -10,5 +10,3 @@ data class MemoItem(
     val done: Boolean,
     val accountId: String
 ) : Parcelable
-
-

@@ -9,13 +9,17 @@ import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.wording
 
-class ProfessionalFormViewManager(view: View,
-                                  form: AccountProfileViewModel.FormModel,
-                                  genders: List<Account.Gender>,
-                                  submitForm: () -> Unit) : BaseFormViewManager(view,
-                                                                                form,
-                                                                                genders,
-                                                                                submitForm) {
+class ProfessionalFormViewManager(
+    view: View,
+    form: AccountProfileViewModel.FormModel,
+    genders: List<Account.Gender>,
+    submitForm: () -> Unit
+) : BaseFormViewManager(
+    view,
+    form,
+    genders,
+    submitForm
+) {
 
     private val companyNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_company_name)
     private val companyIdView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_company_id)
@@ -41,6 +45,5 @@ class ProfessionalFormViewManager(view: View,
 
         firstNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_firstname)
         lastNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_lastname)
-
     }
 }

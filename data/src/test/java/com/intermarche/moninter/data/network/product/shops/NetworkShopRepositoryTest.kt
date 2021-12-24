@@ -31,29 +31,50 @@ class NetworkShopRepositoryTest {
     private val data = Data()
     private lateinit var repository: NetworkShopRepository
 
-    @Mock private lateinit var api: ProductSearchApi
-    @Mock private lateinit var homeShopsCache: Cache<HomeShops>
-    @Mock private lateinit var shopCache: Cache<Shop>
-    @Mock private lateinit var galleryCache: Cache<Gallery>
-    @Mock private lateinit var scoreLevelsRepository: ScoreLevelsRepository
+    @Mock
+    private lateinit var api: ProductSearchApi
+
+    @Mock
+    private lateinit var homeShopsCache: Cache<HomeShops>
+
+    @Mock
+    private lateinit var shopCache: Cache<Shop>
+
+    @Mock
+    private lateinit var galleryCache: Cache<Gallery>
+
+    @Mock
+    private lateinit var scoreLevelsRepository: ScoreLevelsRepository
 
     @Before
     fun before() {
         FeatureFlippingLocal.init(mock())
-        repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache, scoreLevelsRepository)
+        repository = NetworkShopRepository(
+            api,
+            homeShopsCache,
+            shopCache,
+            galleryCache,
+            scoreLevelsRepository
+        )
         given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
     }
 
     @Test
     fun should_get_home_shops() {
         // Given
-        given(api.shopsLight("storeId")).willReturn(Single.create<ShopsLightJson> { emitter -> emitter.onSuccess(data.json.shopsLightResponse) })
+        given(api.shopsLight("storeId")).willReturn(
+            Single.create<ShopsLightJson> { emitter ->
+                emitter.onSuccess(
+                    data.json.shopsLightResponse
+                )
+            }
+        )
         // Then
         repository.getHomeShops("storeId")
-                .test()
-                .assertValue(data.domain.homeShops)
-                .assertNoErrors()
-                .assertComplete()
+            .test()
+            .assertValue(data.domain.homeShops)
+            .assertNoErrors()
+            .assertComplete()
         verify(homeShopsCache).put(eq("storeId"), eq(data.domain.homeShops), any())
     }
 
@@ -64,12 +85,12 @@ class NetworkShopRepositoryTest {
 
         // When
         val test = repository.getHomeShops("storeId")
-                .test()
+            .test()
 
         // Then
         test.assertValue(data.domain.homeShops)
-                .assertNoErrors()
-                .assertComplete()
+            .assertNoErrors()
+            .assertComplete()
 
         verifyZeroInteractions(api)
     }
@@ -77,20 +98,25 @@ class NetworkShopRepositoryTest {
     @Test
     fun should_not_get_result_from_cache_when_forceLoad_is_set() {
         // Given
-        given(api.shopsLight("storeId")).willReturn(Single.create<ShopsLightJson> { emitter -> emitter.onSuccess(data.json.shopsLightResponse) })
+        given(api.shopsLight("storeId")).willReturn(
+            Single.create<ShopsLightJson> { emitter ->
+                emitter.onSuccess(
+                    data.json.shopsLightResponse
+                )
+            }
+        )
 
         // When
         val test = repository.getHomeShops("storeId", forceLoad = true).test()
 
         // Then
         test
-                .assertValue(data.domain.homeShops)
-                .assertNoErrors()
-                .assertComplete()
+            .assertValue(data.domain.homeShops)
+            .assertNoErrors()
+            .assertComplete()
         verify(homeShopsCache).put(eq("storeId"), eq(data.domain.homeShops), any())
         verify(homeShopsCache, never()).get(any())
     }
-
 
     @Test
     fun should_get_homeShops_cache_when_forceLoad_failed() {
@@ -103,20 +129,26 @@ class NetworkShopRepositoryTest {
 
         // Then
         test.assertValue(data.domain.homeShops.copy(failedToRefresh = true))
-                .assertComplete()
+            .assertComplete()
         verify(homeShopsCache, once()).get("storeId")
     }
 
     @Test
     fun should_get_shop() {
         // Given
-        given(api.shop("storeId", "PROMOTIONS", Query().toJson())).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
+        given(
+            api.shop(
+                "storeId",
+                "PROMOTIONS",
+                Query().toJson()
+            )
+        ).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
         // Then
         repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain)
-                .test()
-                .assertValue(data.domain.shop)
-                .assertNoErrors()
-                .assertComplete()
+            .test()
+            .assertValue(data.domain.shop)
+            .assertNoErrors()
+            .assertComplete()
         verify(shopCache).put(eq("storeId:PROMOTIONS"), eq(data.domain.shop), any())
     }
 
@@ -126,27 +158,40 @@ class NetworkShopRepositoryTest {
         given(shopCache.get("storeId:PROMOTIONS")).willReturn(data.domain.shop)
 
         // When
-        val test = repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain).test()
+        val test =
+            repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain)
+                .test()
 
         // Then
         test.assertValue(data.domain.shop)
-                .assertNoErrors()
-                .assertComplete()
+            .assertNoErrors()
+            .assertComplete()
         verifyZeroInteractions(api)
     }
 
     @Test
     fun should_not_request_shop_cache_when_forceLoad() {
         // Given
-        given(api.shop("storeId", "PROMOTIONS", Query().toJson())).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
+        given(
+            api.shop(
+                "storeId",
+                "PROMOTIONS",
+                Query().toJson()
+            )
+        ).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
 
         // When
-        val test = repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain, forceLoad = true).test()
+        val test = repository.getShop(
+            "storeId",
+            "PROMOTIONS",
+            data.json.benefits.imageUrls?.shopMain,
+            forceLoad = true
+        ).test()
 
         // Then
         test.assertValue(data.domain.shop)
-                .assertNoErrors()
-                .assertComplete()
+            .assertNoErrors()
+            .assertComplete()
         verify(shopCache).put(eq("storeId:PROMOTIONS"), eq(data.domain.shop), any())
         verify(shopCache, never()).get(any())
     }
@@ -154,99 +199,219 @@ class NetworkShopRepositoryTest {
     @Test
     fun should_get_products_by_category() {
         // Given
-        given(api.shopProductsByCategory("storeId", "14421", "2875", Query(pageIndex = 1, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")).toJson()))
-                .willReturn(Single.just(data.json.shopProductsByCategory))
+        given(
+            api.shopProductsByCategory(
+                "storeId",
+                "14421",
+                "2875",
+                Query(
+                    pageIndex = 1,
+                    shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
+                ).toJson()
+            )
+        )
+            .willReturn(Single.just(data.json.shopProductsByCategory))
 
         // Then
-        repository.getProductByQuery("storeId", Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875")))
-                .test()
-                .assertValue(data.domain.productList)
-                .assertNoErrors()
-                .assertComplete()
+        repository.getProductByQuery(
+            "storeId",
+            Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875"))
+        )
+            .test()
+            .assertValue(data.domain.productList)
+            .assertNoErrors()
+            .assertComplete()
     }
 
-
-    //================================================
+    // ================================================
     // A partir de là uniquement des test sur le hack de pagination
-    //================================================
+    // ================================================
 
     @Ignore // TODO remove when total count and pagination will be available
     @Test
     fun should_get_products_by_category_with_totalCountProduct_equals_sizePlus1_when_first_page_and_size_equals_page_size() {
-        //Given
+        // Given
         val pageSize = 2
         val pageIndex = 1
         val expectedSize = 3
-        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product, data.json.product))
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", Query(pageIndex = pageIndex, pageSize = pageSize).toJson()))
-                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+        val shopProductReturn = data.json.shopProductsByCategory.copy(
+            products = listOf(
+                data.json.product,
+                data.json.product
+            )
+        )
+        given(
+            api.shopProductsByCategory(
+                "storeId",
+                "PROMOTIONS",
+                "2875",
+                Query(pageIndex = pageIndex, pageSize = pageSize).toJson()
+            )
+        )
+            .willReturn(
+                Single.create<ShopJson.CategoryJson> { emitter ->
+                    emitter.onSuccess(
+                        shopProductReturn
+                    )
+                }
+            )
 
-        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
-        //When
-        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
-                .test()
+        val expected = data.domain.productList.copy(
+            totalCount = expectedSize,
+            lastPageIndex = pageIndex,
+            products = listOf(data.domain.product, data.domain.product)
+        )
+        // When
+        val expectedValue = repository.getProductByQuery(
+            "storeId",
+            Query(
+                pageSize = pageSize,
+                pageIndex = pageIndex,
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
+            )
+        )
+            .test()
 
-        //Then
+        // Then
         expectedValue.assertValue(expected)
     }
 
     @Ignore
     @Test
     fun should_get_products_by_category_with_totalCountProduct_equals_size_when_first_page_and_size_superior_page_size() {
-        //Given
+        // Given
         val pageSize = 2
         val pageIndex = 1
         val expectedSize = 1
-        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", Query(pageSize = pageSize, pageIndex = pageIndex).toJson()))
-                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+        val shopProductReturn =
+            data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
+        given(
+            api.shopProductsByCategory(
+                "storeId",
+                "PROMOTIONS",
+                "2875",
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
+            )
+        )
+            .willReturn(
+                Single.create<ShopJson.CategoryJson> { emitter ->
+                    emitter.onSuccess(
+                        shopProductReturn
+                    )
+                }
+            )
 
-        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
-        //When
-        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
-                .test()
+        val expected = data.domain.productList.copy(
+            totalCount = expectedSize,
+            lastPageIndex = pageIndex,
+            products = listOf(data.domain.product)
+        )
+        // When
+        val expectedValue = repository.getProductByQuery(
+            "storeId",
+            Query(
+                pageSize = pageSize,
+                pageIndex = pageIndex,
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
+            )
+        )
+            .test()
 
-        //Then
+        // Then
         expectedValue.assertValue(expected)
     }
 
     @Ignore
     @Test
     fun should_get_products_by_category_with_totalCountProduct_equals_previousSizePlusSizePlus1_when_next_page_and_size_equals_page_size() {
-        //Given
+        // Given
         val pageSize = 2
         val pageIndex = 2
         val expectedSize = 5
-        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product, data.json.product))
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", Query(pageSize = pageSize, pageIndex = pageIndex).toJson()))
-                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+        val shopProductReturn = data.json.shopProductsByCategory.copy(
+            products = listOf(
+                data.json.product,
+                data.json.product
+            )
+        )
+        given(
+            api.shopProductsByCategory(
+                "storeId",
+                "PROMOTIONS",
+                "2875",
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
+            )
+        )
+            .willReturn(
+                Single.create<ShopJson.CategoryJson> { emitter ->
+                    emitter.onSuccess(
+                        shopProductReturn
+                    )
+                }
+            )
 
-        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
-        //When
-        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
-                .test()
+        val expected = data.domain.productList.copy(
+            totalCount = expectedSize,
+            lastPageIndex = pageIndex,
+            products = listOf(data.domain.product, data.domain.product)
+        )
+        // When
+        val expectedValue = repository.getProductByQuery(
+            "storeId",
+            Query(
+                pageSize = pageSize,
+                pageIndex = pageIndex,
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
+            )
+        )
+            .test()
 
-        //Then
+        // Then
         expectedValue.assertValue(expected)
     }
 
     @Ignore
     @Test
     fun should_get_products_by_category_with_totalCountProduct_equals_previousSizePlusSize_when_next_page_and_size_superior_page_size() {
-        //Given
+        // Given
         val pageSize = 2
         val pageIndex = 2
         val expectedSize = 3
-        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", Query(pageSize = pageSize, pageIndex = pageIndex).toJson()))
-                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+        val shopProductReturn =
+            data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
+        given(
+            api.shopProductsByCategory(
+                "storeId",
+                "PROMOTIONS",
+                "2875",
+                Query(pageSize = pageSize, pageIndex = pageIndex).toJson()
+            )
+        )
+            .willReturn(
+                Single.create<ShopJson.CategoryJson> { emitter ->
+                    emitter.onSuccess(
+                        shopProductReturn
+                    )
+                }
+            )
 
-        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
-        //When
-        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
-                .test()
+        val expected = data.domain.productList.copy(
+            totalCount = expectedSize,
+            lastPageIndex = pageIndex,
+            products = listOf(data.domain.product)
+        )
+        // When
+        val expectedValue = repository.getProductByQuery(
+            "storeId",
+            Query(
+                pageSize = pageSize,
+                pageIndex = pageIndex,
+                shopCategory = Query.ShopCategory("PROMOTIONS", "2875")
+            )
+        )
+            .test()
 
-        //Then
+        // Then
         expectedValue.assertValue(expected)
     }
 
@@ -255,14 +420,14 @@ class NetworkShopRepositoryTest {
      * *****************************************************/
     @Test
     fun should_get_galleries_from_cache_when_force_false_and_have_cache() {
-        //Given
+        // Given
         val gallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(gallery)
 
-        //When
+        // When
         val test = repository.getShopGallery("storeId", "PROMOTIONS", false).test()
 
-        //Then
+        // Then
         test.assertNoErrors().assertValueAt(0) {
             it == gallery
         }
@@ -271,15 +436,20 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_get_galleries_from_cache_when_true_ws_failed() {
-        //Given
+        // Given
         val gallery = data.domain.gallery
         given(galleryCache.get(eq("storeId" + "PROMOTIONS"))).willReturn(gallery)
-        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.error(Throwable()))
+        given(
+            api.shopGallery(
+                eq("storeId"),
+                eq("PROMOTIONS")
+            )
+        ).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors().assertValueAt(0) {
             it == gallery
         }
@@ -289,15 +459,20 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_throwable_when_ws_failed_and_no_cache() {
-        //Given
+        // Given
         val gallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
-        given(api.shopGallery(eq("storeId"), eq("PROMOTIONS"))).willReturn(Single.error(Throwable()))
+        given(
+            api.shopGallery(
+                eq("storeId"),
+                eq("PROMOTIONS")
+            )
+        ).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGallery("storeId", "PROMOTIONS", true).test()
 
-        //Then
+        // Then
         test.assertError {
             it is Throwable
         }
@@ -311,103 +486,111 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_get_galleries_from_ws_when_force_true() {
-        //Given
+        // Given
         val galleries = data.domain.galleries
         val homeGallery = data.domain.gallery
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
-        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+            .assertValueAt(0) {
+                it == galleries
+            }
+        verify(galleryCache, once()).put(
+            eq("storeIdPROMOTIONS"),
+            eq(galleries.promoGallery!!),
+            any()
+        )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
-
     }
 
     @Test
     fun should_get_galleries_from_cache_when_force_false_and_both_gallery_are_set() {
-        //Given
+        // Given
         val galleries = data.domain.galleries
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
 
-
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", false).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
-
-
+            .assertValueAt(0) {
+                it == galleries
+            }
     }
 
     @Test
     fun should_get_galleries_from_ws_when_force_false_and_cachePROMO_null() {
-        //Given
+        // Given
         val galleries = data.domain.galleries
         val homeGallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", false).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
-        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+            .assertValueAt(0) {
+                it == galleries
+            }
+        verify(galleryCache, once()).put(
+            eq("storeIdPROMOTIONS"),
+            eq(galleries.promoGallery!!),
+            any()
+        )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
     }
 
     @Test
     fun should_get_galleries_from_ws_when_force_false_and_cacheHOME_null() {
-        //Given
+        // Given
         val galleries = data.domain.galleries
         val homeGallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(data.json.galleries))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", false).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
-        verify(galleryCache, once()).put(eq("storeIdPROMOTIONS"), eq(galleries.promoGallery!!), any())
+            .assertValueAt(0) {
+                it == galleries
+            }
+        verify(galleryCache, once()).put(
+            eq("storeIdPROMOTIONS"),
+            eq(galleries.promoGallery!!),
+            any()
+        )
         verify(galleryCache, once()).put(eq("storeIdHOME"), eq(homeGallery), any())
     }
 
     @Test
     fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_both_cache_not_null() {
-        //Given
+        // Given
         val galleries = data.domain.galleries
         val homeGallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
+            .assertValueAt(0) {
+                it == galleries
+            }
         verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
         verify(galleryCache, once()).get(eq("storeIdHOME"))
         verify(api, once()).shopGalleries(any())
@@ -415,21 +598,21 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_home_cache_null() {
-        //Given
+        // Given
         val galleries = HomeGalleries(promoGallery = data.domain.promoGallery, homeGallery = null)
         val homeGallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(data.domain.promoGallery)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
+            .assertValueAt(0) {
+                it == galleries
+            }
         verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
         verify(galleryCache, once()).get(eq("storeIdHOME"))
         verify(api, once()).shopGalleries(any())
@@ -437,21 +620,21 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_promo_cache_null() {
-        //Given
+        // Given
         val galleries = HomeGalleries(promoGallery = null, homeGallery = data.domain.gallery)
         val homeGallery = data.domain.gallery
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(data.domain.gallery)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
+            .assertValueAt(0) {
+                it == galleries
+            }
         verify(galleryCache, once()).get(eq("storeIdPROMOTIONS"))
         verify(galleryCache, once()).get(eq("storeIdHOME"))
         verify(api, once()).shopGalleries(any())
@@ -459,16 +642,16 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_get_galleries_from_cache_when_Ws_Erreur_and_force_true_and_both_cache_null() {
-        //Given
+        // Given
 
         given(galleryCache.get(eq("storeIdPROMOTIONS"))).willReturn(null)
         given(galleryCache.get(eq("storeIdHOME"))).willReturn(null)
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.error(Throwable()))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertError {
             it is Throwable
         }
@@ -479,24 +662,22 @@ class NetworkShopRepositoryTest {
 
     @Test
     fun should_update_cache_when_ws_return_empty_result() {
-        //Given
+        // Given
         val jsonGalleries = ShopGaleriesJson(emptyList())
         val galleries = HomeGalleries(promoGallery = null, homeGallery = null)
 
         given(api.shopGalleries(eq("storeId"))).willReturn(Single.just(jsonGalleries))
 
-        //When
+        // When
         val test = repository.getShopGalleries("storeId", true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == galleries
-                }
+            .assertValueAt(0) {
+                it == galleries
+            }
         verify(galleryCache, once()).drop(eq("storeIdPROMOTIONS"))
         verify(galleryCache, once()).drop(eq("storeIdHOME"))
         verify(api, once()).shopGalleries(any())
     }
-
-
 }

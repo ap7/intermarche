@@ -7,17 +7,12 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.lifecycle.Observer
-import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -36,7 +31,11 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
         private const val EXTRA_RESTRICTED_TO_CURRENT_STORE = "extra-restricted-to-current-store"
 
-        fun createIntent(source: Context, currentAddress: UserAddress?, restrictedToCurrentStore: Boolean = true): Intent {
+        fun createIntent(
+            source: Context,
+            currentAddress: UserAddress?,
+            restrictedToCurrentStore: Boolean = true
+        ): Intent {
             return source.intentFor<SelectShippingAddressActivity>().apply {
                 putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, currentAddress)
                 putExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, restrictedToCurrentStore)
@@ -44,7 +43,8 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         }
     }
 
-    @Inject lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
 
     private val viewModel by viewModels<SelectShippingAddressViewModel> { viewModelFactory }
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)
@@ -58,7 +58,8 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         if (savedInstanceState == null) {
             viewModel.selectedAddress = intent.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
         }
-        viewModel.isRestrictedToCurrentStore = intent.getBooleanExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, false)
+        viewModel.isRestrictedToCurrentStore =
+            intent.getBooleanExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, false)
 
         bindings.viewModel = viewModel
 
@@ -89,32 +90,41 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     override fun onSupportNavigateUp(): Boolean = finish().let { return true }
 
     private fun finishActivity(requestUpdate: Boolean = false) {
-        setResult(Activity.RESULT_OK, Intent().apply {
-            if (requestUpdate) {
-                putExtra(EXTRA_REQUEST_UPDATE, true)
-            } else {
-                putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, viewModel.selectedAddress)
+        setResult(
+            Activity.RESULT_OK,
+            Intent().apply {
+                if (requestUpdate) {
+                    putExtra(EXTRA_REQUEST_UPDATE, true)
+                } else {
+                    putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, viewModel.selectedAddress)
+                }
             }
-        })
+        )
         finish()
     }
 
     private fun redirect(redirection: SelectShippingAddressRedirection) {
-        when(redirection) {
+        when (redirection) {
             is SelectShippingAddressRedirection.EditAddress ->
-                goTo(AccountEditShippingAddressActivity.createIntent(
+                goTo(
+                    AccountEditShippingAddressActivity.createIntent(
                         this,
                         address = redirection.address,
                         markAsFavorite = true,
                         restrictToCurrentStore = redirection.isRestrictedToCurrentStore
-                ), REQUEST_CODE_UPDATE)
+                    ),
+                    REQUEST_CODE_UPDATE
+                )
 
             is SelectShippingAddressRedirection.CreateAddress ->
-                goTo(AccountEditShippingAddressActivity.createIntent(
+                goTo(
+                    AccountEditShippingAddressActivity.createIntent(
                         this,
                         markAsFavorite = true,
                         restrictToCurrentStore = redirection.isRestrictedToCurrentStore
-                ), REQUEST_CODE_CREATE)
+                    ),
+                    REQUEST_CODE_CREATE
+                )
 
             is SelectShippingAddressRedirection.AddressSelected -> finishActivity()
         }

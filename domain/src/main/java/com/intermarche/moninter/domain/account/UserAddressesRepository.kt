@@ -33,7 +33,6 @@ interface UserAddressesRepository {
      */
     fun isAvailableForCurrentStore(cityName: String, zipcode: String): Single<Boolean>
 
-
     /**
      * Get user addresses compatible with current store
      */

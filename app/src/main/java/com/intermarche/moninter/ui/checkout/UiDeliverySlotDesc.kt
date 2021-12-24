@@ -17,19 +17,28 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 
-class UiDeliverySlotDesc(val accessMode: AccessMode, isInSingleMode: Boolean = false,val  resources: AndroidResources, val price: Double?, private val shippingExtraCostViewModel: ShippingExtraCostViewModel?) : MixedDelegate.Item {
+class UiDeliverySlotDesc(
+    val accessMode: AccessMode,
+    isInSingleMode: Boolean = false,
+    val resources: AndroidResources,
+    val price: Double?,
+    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+) : MixedDelegate.Item {
     override val viewType: Int
         get() = R.id.type_delivery_slot_desc
 
     val title = if (!isInSingleMode) {
         resources.getString(accessMode.toSubtitle())
     } else {
-        resources.getString(R.string.delivery_fragment_full_title,
-                            accessMode.toLabel(resources),
-                            resources.getString(accessMode.toSubtitle()))
+        resources.getString(
+            R.string.delivery_fragment_full_title,
+            accessMode.toLabel(resources),
+            resources.getString(accessMode.toSubtitle())
+        )
     }
 
-    @StringRes val descRes = when (accessMode) {
+    @StringRes
+    val descRes = when (accessMode) {
         PICKUP -> R.string.delivery_pickup_fragment_desc
         DRIVE -> R.string.delivery_drive_fragment_desc
         DRIVE24 -> R.string.delivery_drive24_fragment_desc
@@ -41,12 +50,12 @@ class UiDeliverySlotDesc(val accessMode: AccessMode, isInSingleMode: Boolean = f
         else R.string.delivery_shipping_fragment_desc_legacy
     }
 
-    @DrawableRes val imgRes = accessMode.toImageRes()
+    @DrawableRes
+    val imgRes = accessMode.toImageRes()
 
-    fun getShippingExtraCostLabel(resources: Resources): String?
-            = shippingExtraCostViewModel?.getLabel(resources)
+    fun getShippingExtraCostLabel(resources: Resources): String? =
+        shippingExtraCostViewModel?.getLabel(resources)
 }
-
 
 private fun AccessMode.toSubtitle() = when (this) {
     Store.AccessMode.DRIVE -> R.string.delivery_drive_fragment_subtitle

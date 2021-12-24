@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel" />
     </data>
 
-    <Button
-        android:id="@+id/orders_list_header"
+    <Button android:id="@+id/orders_list_header"
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
@@ -17,6 +20,6 @@
         drawableEndRes="@{model.drawableRes}"
         tools:drawableRight="@drawable/ic_add"
         tools:text="Commandes en cours"
-        android:onClick="@{() -> model.onClick.invoke()}"/>
+        android:onClick="@{() -> model.onClick.invoke()}" />
 
 </layout>

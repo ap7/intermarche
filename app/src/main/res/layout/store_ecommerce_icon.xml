@@ -2,16 +2,16 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
+            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel" />
     </data>
 
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         drawableRes="@{model.accessModeDrawable}"
-        android:contentDescription="@{model.getAccessModeLabel(context)}"
-        />
+        android:contentDescription="@{model.getAccessModeLabel(context)}" />
 
 </layout>

@@ -5,16 +5,17 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-open class HomeGalleryItemViewModel(val gallery: HomeShop,
-                                    override val layout: Int,
-                                    override val variable: Int = BR.model,
-                                    val onItemClick: ((HomeShop) -> Unit)? = null) : AutobindedViewModel {
+open class HomeGalleryItemViewModel(
+    val gallery: HomeShop,
+    override val layout: Int,
+    override val variable: Int = BR.model,
+    val onItemClick: ((HomeShop) -> Unit)? = null
+) : AutobindedViewModel {
     val imageUrl: String
         get() = gallery.images.mainImageUrl.orEmpty()
 
     val text: String
         get() = gallery.title
-
 
     fun onItemClick(v: View) {
         onItemClick?.invoke(gallery)

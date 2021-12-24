@@ -2,62 +2,79 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <group android:id="@+id/env_group">
-        <item android:id="@+id/env_int"
+        <item
+            android:id="@+id/env_int"
             android:checkable="true"
             android:title="@string/env_integ" />
 
-        <item android:id="@+id/env_qa" android:checkable="true" android:title="@string/env_qa" />
+        <item
+            android:id="@+id/env_qa"
+            android:checkable="true"
+            android:title="@string/env_qa" />
 
-        <item android:id="@+id/env_preprod"
+        <item
+            android:id="@+id/env_preprod"
             android:checkable="true"
             android:title="@string/env_preprod" />
 
-        <item android:id="@+id/env_homologation"
+        <item
+            android:id="@+id/env_homologation"
             android:checkable="true"
             android:title="@string/env_homologation" />
 
-        <item android:id="@+id/env_postprod"
+        <item
+            android:id="@+id/env_postprod"
             android:checkable="true"
             android:title="@string/env_postprod" />
 
-        <item android:id="@+id/env_prod"
+        <item
+            android:id="@+id/env_prod"
             android:checkable="true"
             android:title="@string/env_prod" />
     </group>
 
     <group>
-        <item android:id="@+id/reset_all_features_button"
+        <item
+            android:id="@+id/reset_all_features_button"
             android:title="@string/drawer_reset_all_button_text" />
     </group>
     <group>
-        <item android:id="@+id/batch_debugger_button"
+        <item
+            android:id="@+id/batch_debugger_button"
             android:title="@string/drawer_batch_debugger" />
     </group>
-	<group>
-		<item android:id="@+id/reset_highlight"
-			android:title="@string/drawer_reset_highlight_button_text" />
-	</group>
-	<group>
-		<item android:id="@+id/reset_install_onboarding"
-			android:title="@string/drawer_reset_install_onboarding" />
-	</group>
     <group>
-		<item android:id="@+id/reset_update_onboarding"
-			android:title="@string/drawer_reset_update_onboarding" />
-	</group>
+        <item
+            android:id="@+id/reset_highlight"
+            android:title="@string/drawer_reset_highlight_button_text" />
+    </group>
     <group>
-        <item android:id="@+id/reset_local_user_choices"
+        <item
+            android:id="@+id/reset_install_onboarding"
+            android:title="@string/drawer_reset_install_onboarding" />
+    </group>
+    <group>
+        <item
+            android:id="@+id/reset_update_onboarding"
+            android:title="@string/drawer_reset_update_onboarding" />
+    </group>
+    <group>
+        <item
+            android:id="@+id/reset_local_user_choices"
             android:title="@string/drawer_reset_local_user_choices" />
     </group>
     <group>
-        <item android:id="@+id/analytics"
+        <item
+            android:id="@+id/analytics"
             android:title="@string/drawer_analytics_button_text" />
 
-        <item android:id="@+id/pdm_generator"
+        <item
+            android:id="@+id/pdm_generator"
             android:title="@string/drawer_generate_pdm_button_text" />
     </group>
     <group>
-        <item android:id="@+id/design_system"
+        <item
+            android:id="@+id/design_system"
             android:title="@string/drawer_design_system_button_text" />
     </group>
     <group android:id="@+id/features_flipping_group">

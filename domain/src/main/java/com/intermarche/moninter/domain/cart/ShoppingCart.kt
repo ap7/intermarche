@@ -38,7 +38,11 @@ import timber.log.Timber
  * The core class that manages a synced shopping cart (only business rules)
  */
 
-class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepository, private val syncer: ShoppingCartSyncer, private val userSession: UserSession) : Iterable<Item> {
+class ShoppingCart(
+    private val shoppingCartRepository: UserShoppingCartRepository,
+    private val syncer: ShoppingCartSyncer,
+    private val userSession: UserSession
+) : Iterable<Item> {
 
     /**
      * Compute price based on composite rules :
@@ -51,7 +55,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         Timber.e("CARt_ID $cartId")
     }
 
-
     val totalPriceItm: Double
         get() {
             if (FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -61,7 +64,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 val snapshot = shoppingCartRepository.snapshot
 
                 val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
-                if (!userSession.isSignedIn() || snapshot == null || (!allItems.isEmpty() && !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity }))) {
+                if (!userSession.isSignedIn() || snapshot == null || (
+                    !allItems.isEmpty() && !allItems.containsSnapshot(
+                            snapshotItemsPerEans!!.mapValues { it.value.quantity }
+                        )
+                    )
+                ) {
                     // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
                     return allItems.sumOf { it.price }
                 }
@@ -92,7 +100,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             val localPrice = localItem.sumOf { it.price }
 
             if (userSession.isSignedIn()) {
-                val snapshotPrice = shoppingCartRepository.snapshot?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
+                val snapshotPrice =
+                    shoppingCartRepository.snapshot?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
                 if (snapshotPrice == null) {
                     return localPrice
                 } else {
@@ -110,8 +119,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         val snapshotItem = listOfOffer.firstOrNull { item.offerId == it.offerId }
                         Timber.e("Mkp additional Price $snapshotItem")
                         when {
-                            snapshotItem == null -> (item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.amount
-                                    ?: 0.0) * item.quantityIncrementCount
+                            snapshotItem == null -> (
+                                item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.amount
+                                    ?: 0.0
+                                ) * item.quantityIncrementCount
                             snapshotItem.quantity == item.quantityIncrementCount -> 0.0
                             snapshotItem.quantity < item.quantityIncrementCount -> snapshotItem.price * (item.quantityIncrementCount - snapshotItem.quantity)
                             else -> 0.0
@@ -119,7 +130,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     }
                     Timber.e("Mkp additional Price $additionalPrice")
                     return snapshotPrice + additionalPrice
-
                 }
             }
 
@@ -133,7 +143,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun getCartPrice(sellerId: String): Double {
         val currentItems = filterItems(includeNoStock = false, cartType = ALL, sellerId = sellerId)
-        val syncedItems = shoppingCartRepository.snapshot?.syncedItems?.filter { it.sellerId == sellerId }
+        val syncedItems =
+            shoppingCartRepository.snapshot?.syncedItems?.filter { it.sellerId == sellerId }
         return computeCartPrice(currentItems, syncedItems)
     }
 
@@ -143,16 +154,25 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return computeCartPrice(currentItems, syncedItems)
     }
 
-    private fun computeCartPrice(currentItems: List<Item>, syncedItems: List<SnapshotItem>?): Double {
-        return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshotV2(syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity })) {
+    private fun computeCartPrice(
+        currentItems: List<Item>,
+        syncedItems: List<SnapshotItem>?
+    ): Double {
+        return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshotV2(
+                syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity }
+            )
+        ) {
             currentItems.sumOf { it.price }
         } else {
-            //combine server global price with individual items in basket
+            // combine server global price with individual items in basket
             verifiedPriceWithSnapshot(syncedItems, currentItems)
         }
     }
 
-    fun verifiedPriceWithSnapshot(syncedItems: List<SnapshotItem>, currentItems: List<Item>): Double {
+    fun verifiedPriceWithSnapshot(
+        syncedItems: List<SnapshotItem>,
+        currentItems: List<Item>
+    ): Double {
         val syncedPrice = syncedItems.sumOf { it.price }
         val filteredPrice = currentItems.sumOf { item: Item ->
             val syncedItem = syncedItems.firstOrNull { it.itemId == item.product.itemId }
@@ -177,10 +197,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     var lastValorisationITM: Optional<PreOrderStatus> = empty()
     var lastValorisationMKP: Optional<PreOrderStatus> = empty()
 
-
     var lastGlobalCartValorisationV2: PreOrderStatus? = null
     var lastValorisationForCartsV2 = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
-
 
     var detailsPaniers: DetailsPaniers? = null
     var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
@@ -191,24 +209,28 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         shoppingCartRepository.isPresentAlcoholProduct
     }.startWith(shoppingCartRepository.isPresentAlcoholProduct)
 
-    fun isCartSubtitutionAccepted() = if (countUniqueItm == 0) empty() else Optional(shoppingCartRepository.snapshot?.acceptSubstitution)
+    fun isCartSubtitutionAccepted() =
+        if (countUniqueItm == 0) empty() else Optional(shoppingCartRepository.snapshot?.acceptSubstitution)
 
-    fun cartAcceptsSubstitionObservable(): Observable<Optional<Boolean>> = shoppingCartRepository.changes.map {
-        isCartSubtitutionAccepted()
-    }.startWith(isCartSubtitutionAccepted())
+    fun cartAcceptsSubstitionObservable(): Observable<Optional<Boolean>> =
+        shoppingCartRepository.changes.map {
+            isCartSubtitutionAccepted()
+        }.startWith(isCartSubtitutionAccepted())
 
     fun getSellerCount(): Int {
-        return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.count()
+        return shoppingCartRepository.getAllCartItemsV2()
+            .filter { it.value.isNotEmpty() }.keys.count()
     }
 
     fun isItmSellerPresent(): Boolean {
-        return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
+        return shoppingCartRepository.getAllCartItemsV2()
+            .filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
     }
 
     fun getShoppingCartItemQuantity(productId: String, offerId: String? = null): Int? {
         return lotListProducts?.firstOrNull { productId == it.productId }?.quantity
-                ?: offerId?.let { this[productId, it]?.quantityIncrementCount }
-                ?: this[productId]?.quantityIncrementCount
+            ?: offerId?.let { this[productId, it]?.quantityIncrementCount }
+            ?: this[productId]?.quantityIncrementCount
     }
 
     fun reinitDetailsPaniers() {
@@ -227,10 +249,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         if (cartSellerId == ITM_SELLER_ID) {
             lotListProducts?.clear()
         }
-        return shoppingCartRepository.clearSellerCart(isUserConnected = userSession.isSignedIn(), sellerId = cartSellerId)
-                .andThen {
-                    syncCart()
-                }
+        return shoppingCartRepository.clearSellerCart(
+            isUserConnected = userSession.isSignedIn(),
+            sellerId = cartSellerId
+        )
+            .andThen {
+                syncCart()
+            }
     }
 
     fun updateCartSubstitution(acceptsSubstitution: Boolean, withSync: Boolean = true) {
@@ -241,36 +266,38 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
-
-    private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) = shoppingCartRepository
+    private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) =
+        shoppingCartRepository
             .getAll(cartType)
             .keepRelevant(includeNoStock, sellerId)
 
-    fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
+    fun getItems(cartType: CartType = ITM): Collection<Item> =
+        filterItems(includeNoStock = true, cartType = cartType)
 
-    fun getItems(sellerId: String): Collection<Item> = filterItems(includeNoStock = true, cartType = ALL).filter { it.seller?.id == sellerId }
+    fun getItems(sellerId: String): Collection<Item> =
+        filterItems(includeNoStock = true, cartType = ALL).filter { it.seller?.id == sellerId }
 
-    //<map<sellerId, List<Item>>
+    // <map<sellerId, List<Item>>
     fun observeItemsCarts(): Observable<MutableMap<CartSeller, List<Item>>> =
-            shoppingCartRepository.changes
-                    .map {
-                        storeLotList(it)
-                        shoppingCartRepository.getAllCartItemsV2()
-                    }
-                    .startWith(shoppingCartRepository.getAllCartItemsV2())
-                    .distinctUntilChanged()
-                    .subscribeOn(ItmSchedulers.computation())
+        shoppingCartRepository.changes
+            .map {
+                storeLotList(it)
+                shoppingCartRepository.getAllCartItemsV2()
+            }
+            .startWith(shoppingCartRepository.getAllCartItemsV2())
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.computation())
 
     fun observeItems(cartType: CartType): Observable<Collection<Item>> =
-            shoppingCartRepository
-                    .changes
-                    .map {
-                        storeLotList(it)
-                        getItems(cartType = cartType)
-                    }
-                    .startWith(getItems(cartType))
-                    .distinctUntilChanged()
-                    .subscribeOn(ItmSchedulers.io())
+        shoppingCartRepository
+            .changes
+            .map {
+                storeLotList(it)
+                getItems(cartType = cartType)
+            }
+            .startWith(getItems(cartType))
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.io())
 
     fun isStillEventsToProcess(): Single<Boolean> = shoppingCartRepository.isStillEventsToProcess()
 
@@ -300,22 +327,22 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
-            shoppingCartRepository
-                    .changes
-                    .map {
-                        storeLotList(it)
-                        getItems(cartType = cartType)
-                    }
-                    .distinctUntilChanged()
-                    .subscribeOn(ItmSchedulers.io())
-
-    fun observeToolbar(): Observable<Int> = shoppingCartRepository
+        shoppingCartRepository
             .changes
             .map {
                 storeLotList(it)
-                getTotalItemsCount()
+                getItems(cartType = cartType)
             }
-            .startWith(getTotalItemsCount())
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.io())
+
+    fun observeToolbar(): Observable<Int> = shoppingCartRepository
+        .changes
+        .map {
+            storeLotList(it)
+            getTotalItemsCount()
+        }
+        .startWith(getTotalItemsCount())
 
     fun getTotalItemsCount(): Int {
         return if (FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -323,12 +350,24 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         } else shoppingCartRepository.getTotalItems()
     }
 
-    fun addProductIntoCart(product: Product, units: Int, withSync: Boolean, action: (() -> Unit)? = null, offerId: String?) {
+    fun addProductIntoCart(
+        product: Product,
+        units: Int,
+        withSync: Boolean,
+        action: (() -> Unit)? = null,
+        offerId: String?
+    ) {
         if (withSync) {
             if (offerId == null) {
                 shoppingCartRepository.addProductToCart(product, units) { syncCart() }
             } else {
-                shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units, isUserConnected = userSession.isSignedIn(), onSuccess = { syncCart() })
+                shoppingCartRepository.addMkpProductToCart(
+                    product = product,
+                    offerId = offerId,
+                    quantityDiff = units,
+                    isUserConnected = userSession.isSignedIn(),
+                    onSuccess = { syncCart() }
+                )
             }
         } else {
             action?.let {
@@ -337,48 +376,71 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         it.invoke()
                     }
                 } else {
-                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units, isUserConnected = userSession.isSignedIn(), onSuccess = { it.invoke() })
+                    shoppingCartRepository.addMkpProductToCart(
+                        product = product,
+                        offerId = offerId,
+                        quantityDiff = units,
+                        isUserConnected = userSession.isSignedIn(),
+                        onSuccess = { it.invoke() }
+                    )
                 }
             } ?: kotlin.run {
                 if (offerId == null) {
                     shoppingCartRepository.addProductToCart(product, units)
                 } else {
-                    shoppingCartRepository.addMkpProductToCart(product = product, offerId = offerId, quantityDiff = units, onSuccess = null, isUserConnected = userSession.isSignedIn())
+                    shoppingCartRepository.addMkpProductToCart(
+                        product = product,
+                        offerId = offerId,
+                        quantityDiff = units,
+                        onSuccess = null,
+                        isUserConnected = userSession.isSignedIn()
+                    )
                 }
             }
-
         }
     }
 
-    fun addProductIntoCartBlocking(product: Product, units: Int, observer: CompletableObserver, offerId: String?) {
+    fun addProductIntoCartBlocking(
+        product: Product,
+        units: Int,
+        observer: CompletableObserver,
+        offerId: String?
+    ) {
         if (offerId != null) {
-            shoppingCartRepository.addMkpProductToCart(product, offerId, units, isUserConnected = userSession.isSignedIn(), onSuccess = {
-                syncBlocking()
+            shoppingCartRepository.addMkpProductToCart(
+                product,
+                offerId,
+                units,
+                isUserConnected = userSession.isSignedIn(),
+                onSuccess = {
+                    syncBlocking()
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe(observer)
-            })
+                }
+            )
         } else {
             shoppingCartRepository.addProductToCart(product, units) {
                 syncBlocking()
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe(observer)
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(observer)
             }
         }
-
-
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {
         shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
     }
 
-    fun delete(product: Product, withSync: Boolean = true, offerId: String?, onSuccess: (() -> Unit)? = null) {
+    fun delete(
+        product: Product,
+        withSync: Boolean = true,
+        offerId: String?,
+        onSuccess: (() -> Unit)? = null
+    ) {
         shoppingCartRepository.delete(product.getIdProduct(offerId), offerId, onSuccess)
         if (withSync)
             syncCart()
-
     }
-
 
     fun delete(items: List<Item>, observer: CompletableObserver? = null) {
         var index = items.size - 1
@@ -390,15 +452,16 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     syncCart(observer)
                     endLoop = true
                 }
-
             }
         }
-
     }
 
-    fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>, onSuccess: (() -> Unit)?) {
+    fun updateSubstitutionStatus(
+        productsIdToSubstitutionStatus: List<Pair<String, Boolean>>,
+        onSuccess: (() -> Unit)?
+    ) {
         productsIdToSubstitutionStatus.forEachIndexed { index, pair ->
-            shoppingCartRepository.get(pair.first,null)?.let { item ->
+            shoppingCartRepository.get(pair.first, null)?.let { item ->
                 shoppingCartRepository.updateSubstitution(item.product, pair.second, onSuccess = {
                     if (index == (productsIdToSubstitutionStatus.size - 1)) onSuccess?.invoke()
                 })
@@ -410,25 +473,22 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun syncCart(observer: CompletableObserver? = null) {
         if (syncer.valorizationNeeded.value || observer != null) {
             syncForCheckout().subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(observer ?: kotlin.run {
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    observer ?: kotlin.run {
                         object : CompletableObserver {
                             override fun onComplete() {
                             }
 
                             override fun onSubscribe(d: Disposable) {
-
                             }
 
                             override fun onError(e: Throwable) {
                                 Timber.e(e)
                             }
-
                         }
                     }
-                    )
-
-
+                )
         } else {
             syncer.notifyChange()
         }
@@ -440,44 +500,71 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun syncForCheckout(): Completable {
         return syncer.forceSyncNow(valorisationNeeded = true)
-                .map { syncedItems ->
-                    if (syncedItems is FilledSynchronizedItems) {
-                        detailsPaniers = syncedItems.detailPaniers
-                        syncedItems.lotProductsList?.let {
-                            lotListProducts?.clear()
-                            lotListProducts?.addAll(it)
-                        }
-                        if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                            updateValorisationValuesV2(syncedItems)
-                        } else updateValorisationValue(syncedItems)
-                    } else {
-                        throw EmptyShoppingCartException()
+            .map { syncedItems ->
+                if (syncedItems is FilledSynchronizedItems) {
+                    detailsPaniers = syncedItems.detailPaniers
+                    syncedItems.lotProductsList?.let {
+                        lotListProducts?.clear()
+                        lotListProducts?.addAll(it)
                     }
-                }.toCompletable()
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
+                        updateValorisationValuesV2(syncedItems)
+                    } else updateValorisationValue(syncedItems)
+                } else {
+                    throw EmptyShoppingCartException()
+                }
+            }.toCompletable()
     }
 
     fun updateValorisationValue(syncedItems: FilledSynchronizedItems) {
         detailsPaniers?.let {
             val valorisationItm = it.pdvCar?.valorisation
             valorisationItm?.let {
-                lastValorisationITM = some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors))
+                lastValorisationITM = some(
+                    PreOrderStatus(
+                        totalLoyaltyBenefit = it.montantTotalFID,
+                        totalDiscount = it.montantTotalBRI,
+                        animations = syncedItems.animations,
+                        collectors = syncedItems.collectors
+                    )
+                )
             } ?: kotlin.run {
-                lastValorisationITM = some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors))
+                lastValorisationITM =
+                    some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors))
             }
             val valorisationMkp = it.markertPlaceCart?.valorisation
             valorisationMkp?.let {
-                lastValorisationMKP = some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList()))
+                lastValorisationMKP = some(
+                    PreOrderStatus(
+                        totalLoyaltyBenefit = it.montantTotalFID,
+                        totalDiscount = it.montantTotalBRI,
+                        animations = null,
+                        collectors = emptyList()
+                    )
+                )
             } ?: kotlin.run {
                 lastValorisationMKP = empty()
             }
         } ?: kotlin.run {
-            lastValorisationITM = some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors))
+            lastValorisationITM = some(
+                PreOrderStatus(
+                    syncedItems.totalLoyaltyCardBenefit,
+                    syncedItems.totalDiscount,
+                    syncedItems.animations,
+                    syncedItems.collectors
+                )
+            )
             lastValorisationMKP = empty()
         }
     }
 
     private fun updateValorisationValuesV2(syncedItems: FilledSynchronizedItems) {
-        lastGlobalCartValorisationV2 = PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)
+        lastGlobalCartValorisationV2 = PreOrderStatus(
+            syncedItems.totalLoyaltyCardBenefit,
+            syncedItems.totalDiscount,
+            syncedItems.animations,
+            syncedItems.collectors
+        )
         val cartsValorizations = mutableMapOf<String, PreOrderStatus>()
         syncedItems.carts?.map { cart ->
             val valorization = cart.valorization
@@ -491,7 +578,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         valorization.totalDiscount,
                         cart.animations,
                         valorization.collectors
-                            ?: emptyList())
+                            ?: emptyList()
+                    )
                 }
             }
         }
@@ -500,70 +588,74 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun syncBlocking(): Completable {
         return syncer.forceSyncNowBlocking(true)
-                .map { syncedItems ->
-                    if (syncedItems is FilledSynchronizedItems) {
-                        detailsPaniers = syncedItems.detailPaniers
-                        syncedItems.lotProductsList?.let {
-                            lotListProducts?.clear()
-                            lotListProducts?.addAll(it)
-                        }
-                        if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                            updateValorisationValuesV2(syncedItems)
-                        } else updateValorisationValue(syncedItems)
-                    } else {
-                        throw EmptyShoppingCartException()
+            .map { syncedItems ->
+                if (syncedItems is FilledSynchronizedItems) {
+                    detailsPaniers = syncedItems.detailPaniers
+                    syncedItems.lotProductsList?.let {
+                        lotListProducts?.clear()
+                        lotListProducts?.addAll(it)
                     }
-                }.toCompletable()
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
+                        updateValorisationValuesV2(syncedItems)
+                    } else updateValorisationValue(syncedItems)
+                } else {
+                    throw EmptyShoppingCartException()
+                }
+            }.toCompletable()
     }
 
     fun retryStepOne(itemsToDelet: List<Item> = emptyList()): Observable<Deliveries> {
         val products = itemsToDelet.map { it.product }.distinctBy { it.idProduit }
         return shoppingCartRepository.deleteListOfProductsToCart(products)
-                .toSingleDefault(true)
-                .flatMapObservable {
-                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                        if (products.size == getItems(ALL).size) {
-                            Observable.error(EmptyShoppingCartException())
-                        } else {
-                            syncer.retryStepOneWithBlockingCallV2()
-                        }
+            .toSingleDefault(true)
+            .flatMapObservable {
+                if (FeatureFlippingConfig.isMkpV2Enabled()) {
+                    if (products.size == getItems(ALL).size) {
+                        Observable.error(EmptyShoppingCartException())
                     } else {
-                        if (products.size == getItems(ITM).size) {
-                            Observable.error(EmptyShoppingCartException())
-                        } else {
-                            syncer.retryStep1withBlockingCall()
-                        }
+                        syncer.retryStepOneWithBlockingCallV2()
+                    }
+                } else {
+                    if (products.size == getItems(ITM).size) {
+                        Observable.error(EmptyShoppingCartException())
+                    } else {
+                        syncer.retryStep1withBlockingCall()
                     }
                 }
+            }
     }
 
-    operator fun get(idProduct: String, offerId: String? = null): Item? = shoppingCartRepository[idProduct, offerId]
+    operator fun get(idProduct: String, offerId: String? = null): Item? =
+        shoppingCartRepository[idProduct, offerId]
 
     override fun iterator(): Iterator<Item> = getItems(ITM).iterator()
 
     @Parcelize
-    data class Item(val product: Product,
-                    val quantityIncrementCount: Int,
-                    val acceptsSubstitution: Boolean,
-                    val isSynced: Boolean,
-                    val price: Double = product.computePrice(quantityIncrementCount),
-                    val comment: String? = "",
-                    val offerId: String? = null,
-                    val seller: CartSeller? = null
+    data class Item(
+        val product: Product,
+        val quantityIncrementCount: Int,
+        val acceptsSubstitution: Boolean,
+        val isSynced: Boolean,
+        val price: Double = product.computePrice(quantityIncrementCount),
+        val comment: String? = "",
+        val offerId: String? = null,
+        val seller: CartSeller? = null
     ) : Parcelable
 
     @Parcelize
-    data class Collector(val collectorId: Int,
-                         val collectorLibelle: String,
-                         val collectorNumber: Int,
-                         val collectorPictoUrl: String?) : Parcelable
-
+    data class Collector(
+        val collectorId: Int,
+        val collectorLibelle: String,
+        val collectorNumber: Int,
+        val collectorPictoUrl: String?
+    ) : Parcelable
 }
 
-private fun Collection<Item>.keepRelevant(includeNoStock: Boolean, sellerId: String?): List<Item> = filter {
-    (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0
-            && if (sellerId != null) sellerId == it.seller?.id else true
-}
+private fun Collection<Item>.keepRelevant(includeNoStock: Boolean, sellerId: String?): List<Item> =
+    filter {
+        (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0 &&
+            if (sellerId != null) sellerId == it.seller?.id else true
+    }
 
 /**
  * Tells if the collection of items contains all items in the snapshot (provided as argument)
@@ -579,27 +671,27 @@ private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<Str
  * Tells if the collection of items contains all items in the snapshot (provided as argument)
  */
 private fun Collection<Item>.containsSnapshotV2(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
-    val itemsInBasket = this.filter { it.product.itemId != null }.associate { it.product.itemId to it.quantityIncrementCount }
+    val itemsInBasket = this.filter { it.product.itemId != null }
+        .associate { it.product.itemId to it.quantityIncrementCount }
     return snapshotQuantitiesPerEans.all { (key, value) ->
         itemsInBasket[key]?.let { it >= value } ?: false
     }
 }
 
-//FIXME
+// FIXME
 fun Item.isEqualTo(other: Item): Boolean {
     if (price != other.price || quantityIncrementCount != other.quantityIncrementCount) return false
     if (!product.isEqualTo(other.product)) return false
     return true
-
 }
 
-//FIXME
+// FIXME
 fun Product.isEqualTo(other: Product): Boolean {
     if (idProduit != other.idProduit) return false
     return true
 }
 
-//FIXME
+// FIXME
 fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     if (size != other.size) return false
     if (size == 0) return true
@@ -613,13 +705,16 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
     return isEqual
 }
 
-//FIXME
+// FIXME
 val Collection<Item>.substitutables: List<Item>
     get() = filter { it.product.isSubstitutable && it.product.isAvailable }
 
-//FIXME
+// FIXME
 val Collection<Item>.isSubstituteAll: Boolean
-    get() = substitutables.let { list -> if (list.isEmpty()) false else !list.filter { it.product.isAvailable }.any { !it.acceptsSubstitution } }
+    get() = substitutables.let { list ->
+        if (list.isEmpty()) false else !list.filter { it.product.isAvailable }
+            .any { !it.acceptsSubstitution }
+    }
 
 enum class CartType {
     MKP, ITM, ALL

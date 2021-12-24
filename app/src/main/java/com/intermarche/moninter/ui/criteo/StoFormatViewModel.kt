@@ -28,24 +28,24 @@ import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
 abstract class StoFormatViewModel(
-        private val shoppingCart: ShoppingCart,
-        private val storesManager: UserStoresManager,
-        private val productSearchRepository: ProductSearchRepository
+    private val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager,
+    private val productSearchRepository: ProductSearchRepository
 ) : LifecycleObserver, StoFormatsListener {
     val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(ON_CREATE)
     fun observeShoppingCartChange() {
         Timber.d("StoFormatViewModel init")
-        compositeDisposable.add(shoppingCart.observeChanges(ITM)
+        compositeDisposable.add(
+            shoppingCart.observeChanges(ITM)
                 .distinctUntilChanged()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({ items ->
                     onShoppingCartChanged(items)
                 }, {
-
-                }))
-
+                })
+        )
     }
 
     abstract fun onShoppingCartChanged(items: Collection<Item>)
@@ -66,37 +66,43 @@ abstract class StoFormatViewModel(
         compositeDisposable.clear()
     }
 
-
-
     fun mapProductToButton(listButtonContent: List<StoButtonContent>): Observable<StoButtonContentModel> {
         var safeStore: Store? = null
         return storesManager.getStoreOrError()
-                .flatMapObservable { store ->
-                    safeStore = store
-                    Observable.fromIterable(listButtonContent)
-                }
-                .map { stoButtonContent ->
-                    Pair<StoButtonContent, IntArray>(stoButtonContent, stoButtonContent.productIds.mapNotNull {
+            .flatMapObservable { store ->
+                safeStore = store
+                Observable.fromIterable(listButtonContent)
+            }
+            .map { stoButtonContent ->
+                Pair<StoButtonContent, IntArray>(
+                    stoButtonContent,
+                    stoButtonContent.productIds.mapNotNull {
                         it.toIntOrNull()
-                    }.toIntArray())
-                }
-                .filter {
-                    it.second.isNotEmpty()
-                }
-                .flatMapSingle { button ->
-                    return@flatMapSingle safeStore?.let { store ->
-                        productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.second)
-                                .map {
-                                    CriteoProductFetched.addList(it)
-                                    val productButton = it.firstOrNull { product -> product.isAvailable }
-                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.getIdProduct()] else null, product = productButton, stoButtonContent = button.first)
-
-                                }.subscribeOn(Schedulers.io())
-                    } ?: Single.error(Throwable("No store"))
-
-                }
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
+                    }.toIntArray()
+                )
+            }
+            .filter {
+                it.second.isNotEmpty()
+            }
+            .flatMapSingle { button ->
+                return@flatMapSingle safeStore?.let { store ->
+                    productSearchRepository.getProductsByIdsNtf(
+                        storeId = store.id,
+                        productsIds = button.second
+                    )
+                        .map {
+                            CriteoProductFetched.addList(it)
+                            val productButton = it.firstOrNull { product -> product.isAvailable }
+                            StoButtonContentModel(
+                                itemShoppingCart = if (productButton != null) shoppingCart[productButton.getIdProduct()] else null,
+                                product = productButton,
+                                stoButtonContent = button.first
+                            )
+                        }.subscribeOn(Schedulers.io())
+                } ?: Single.error(Throwable("No store"))
+            }
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
     }
 
     abstract fun handleSotFormatsReceived(formats: MutableList<StoFormat>?)
@@ -107,12 +113,9 @@ abstract class StoFormatViewModel(
         }
     }
 
-
     override fun onStoFailure(message: String?, identifier: String?) {
         Timber.e("onStoFailure $message")
     }
 
     abstract fun clearFormat()
-
 }
-

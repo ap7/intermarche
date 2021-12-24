@@ -20,7 +20,7 @@ ext.google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 ext.lucky_cart_dev_site_key = "hVLP2b2E"
 ext.lucky_cart_live_site_key = "hpiU7HUV"
 ext.didomi_api_key = "e2cf31bf-f047-457e-a30d-eb9c482e5e46"
-ext.safetynet_api_key="6LdoCiocAAAAAFepInuLDneLmZprYjvy3dz-09c0"
+ext.safetynet_api_key = "6LdoCiocAAAAAFepInuLDneLmZprYjvy3dz-09c0"
 ext.data_dome_dev_api_key = "5C5E695AF217BF61A9E2A7627D2BC3"
 ext.data_dome_prod_api_key = "0571CF21385A163DDC74F0BEFBBAA0"
 ext.usabilla_dev_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
@@ -42,7 +42,7 @@ def releaseCommits = { ->
     return result.toString().trim()
 }
 
-def customizeFlutterBuildForRCCT = {  ->
+def customizeFlutterBuildForRCCT = { ->
     exec {
         commandLine 'bash', '-c', 'cp ../flutter/custom_build.gradle ../flutter/.android/Flutter/build.gradle'
     }
@@ -359,7 +359,6 @@ dependencies {
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
 
     implementation "com.google.mlkit:text-recognition:$mlkit_version"
-
 
 
     testImplementation(project(':commons-test'))

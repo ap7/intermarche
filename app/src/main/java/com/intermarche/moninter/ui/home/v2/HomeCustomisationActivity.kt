@@ -24,38 +24,43 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
 import kotlinx.android.synthetic.main.activity_home_customisation.*
 import timber.log.Timber
-import javax.inject.Inject
 
-class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home_customisation), HomeCustomisationListener {
+class HomeCustomisationActivity :
+    BaseActivity(layoutId = R.layout.activity_home_customisation),
+    HomeCustomisationListener {
 
+    @Inject
+    lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
 
-    @Inject lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
-    @Inject lateinit var homeView: HomeViewModel
+    @Inject
+    lateinit var homeView: HomeViewModel
 
     lateinit var viewModel: HomeCustomisationViewModel
     private val disposables = CompositeDisposable()
     private val binding by bind<ActivityHomeCustomisationBinding>(R.id.root)
     private val itemTouchHelper by lazy {
         val simpleCallback = object : ItemTouchHelper.SimpleCallback(UP or DOWN, 0) {
-            override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder): Boolean {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: ViewHolder,
+                target: ViewHolder
+            ): Boolean {
                 val adapter = recyclerView.adapter as AutobindedViewModelAdapter
                 val from = viewHolder.adapterPosition
                 val to = target.adapterPosition
                 viewModel.swipeItem(from, to)
                 adapter.notifyItemMoved(from, to)
                 return true
-
             }
 
             override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
             }
-
         }
         ItemTouchHelper(simpleCallback)
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,13 +69,18 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
         binding.model = viewModel
         viewModel.setHomeCustomisationItems(this)
         itemTouchHelper.attachToRecyclerView(recyclerView)
-        recyclerView.addItemDecoration(DividerItemDecoration(activityContext, DividerItemDecoration.HORIZONTAL))
+        recyclerView.addItemDecoration(
+            DividerItemDecoration(
+                activityContext,
+                DividerItemDecoration.HORIZONTAL
+            )
+        )
         initToolbar()
         showTitle(false)
-        homeView.homeGalleries.onHomeGalleryLoaded.observe(this,{
+        homeView.homeGalleries.onHomeGalleryLoaded.observe(this, {
             viewModel.updateIsDisabledNowItem(it.homeGallery == null, GALLERIES)
         })
-        homeView.homeGalleries.onHomeGalleryFailed.observe(this,{
+        homeView.homeGalleries.onHomeGalleryFailed.observe(this, {
             viewModel.updateIsDisabledNowItem(true, GALLERIES)
         })
     }
@@ -88,7 +98,6 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
     override fun onBackPressed() {
         viewModel.onCancelClicked()
         super.onBackPressed()
-
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -102,24 +111,22 @@ class HomeCustomisationActivity : BaseActivity(layoutId = R.layout.activity_home
         return super.onOptionsItemSelected(item)
     }
 
-
     override fun onAllItemsLoaded() {
         disposables += homeView.observeHomeShopAnimations()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               viewModel.updateIsDisabledNowItem(it.isNullOrEmpty(), SHOPANIMATION)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    viewModel.updateIsDisabledNowItem(it.isNullOrEmpty(), SHOPANIMATION)
+                },
+                {
+                    viewModel.updateIsDisabledNowItem(true, SHOPANIMATION)
 
-                           },
-                           {
-                               viewModel.updateIsDisabledNowItem(true, SHOPANIMATION)
-
-                               Timber.e(it.toString())
-
-                           })
+                    Timber.e(it.toString())
+                }
+            )
 
         homeView.homeGalleries.loadGalleries(isForCheck = true, forceLoad = false)
-
     }
 
     override fun onDestroy() {

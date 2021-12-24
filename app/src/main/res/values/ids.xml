@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="toolbar" type="id"/>
-    <item name="toolbar_shopping_cart_summary" type="id"/>
-    <item name="toolbar_search" type="id"/>
+    <item name="toolbar" type="id" />
+    <item name="toolbar_shopping_cart_summary" type="id" />
+    <item name="toolbar_search" type="id" />
     <item name="toolbar_back_button" type="id" />
 
-    <item name="bottom_bar_store" type="id"/>
-    <item name="bottom_bar_shelves" type="id"/>
-    <item name="bottom_bar_favourites" type="id"/>
-    <item name="bottom_bar_loyalty" type="id"/>
-    <item name="bottom_bar_account" type="id"/>
+    <item name="bottom_bar_store" type="id" />
+    <item name="bottom_bar_shelves" type="id" />
+    <item name="bottom_bar_favourites" type="id" />
+    <item name="bottom_bar_loyalty" type="id" />
+    <item name="bottom_bar_account" type="id" />
 
-    <item name="shopping_cart_footer" type="id"/>
+    <item name="shopping_cart_footer" type="id" />
 
-    <item name="navigable_coordinator_layout" type="id"/>
-    <item name="optin_label" type="id"/>
+    <item name="navigable_coordinator_layout" type="id" />
+    <item name="optin_label" type="id" />
 
     <string name="shared_elt_zipcode" translatable="false">shared_elt_zipcode</string>
     <string name="shared_elt_city" translatable="false">shared_elt_city</string>
@@ -39,26 +39,26 @@
 
     <string name="shared_elt_benefit_code" translatable="false">shared_elt_benefit_code</string>
 
-    <item name="glide_tag" type="id"/>
+    <item name="glide_tag" type="id" />
 
-    <item name="binding_init_was_done" type="id"/>
+    <item name="binding_init_was_done" type="id" />
 
-    <item name="usabilla_frame" type="id"/>
+    <item name="usabilla_frame" type="id" />
 
-    <item name="full_form_optin_email_yes" type="id"/>
-    <item name="full_form_optin_email_no" type="id"/>
-    <item name="full_form_optin_mail_yes" type="id"/>
-    <item name="full_form_optin_mail_no" type="id"/>
-    <item name="full_form_optin_sms_yes" type="id"/>
-    <item name="full_form_optin_sms_no" type="id"/>
-    <item name="full_form_optin_email_partner_yes" type="id"/>
-    <item name="full_form_optin_email_partner_no" type="id"/>
-    <item name="full_form_optin_sms_partner_yes" type="id"/>
-    <item name="full_form_optin_sms_partner_no" type="id"/>
-    <item name="full_form_optin_groupement_yes" type="id"/>
-    <item name="full_form_optin_groupement_no" type="id"/>
-    <item name="full_form_optin_share_details_yes" type="id"/>
-    <item name="full_form_optin_share_details_no" type="id"/>
+    <item name="full_form_optin_email_yes" type="id" />
+    <item name="full_form_optin_email_no" type="id" />
+    <item name="full_form_optin_mail_yes" type="id" />
+    <item name="full_form_optin_mail_no" type="id" />
+    <item name="full_form_optin_sms_yes" type="id" />
+    <item name="full_form_optin_sms_no" type="id" />
+    <item name="full_form_optin_email_partner_yes" type="id" />
+    <item name="full_form_optin_email_partner_no" type="id" />
+    <item name="full_form_optin_sms_partner_yes" type="id" />
+    <item name="full_form_optin_sms_partner_no" type="id" />
+    <item name="full_form_optin_groupement_yes" type="id" />
+    <item name="full_form_optin_groupement_no" type="id" />
+    <item name="full_form_optin_share_details_yes" type="id" />
+    <item name="full_form_optin_share_details_no" type="id" />
 
 
 </resources>

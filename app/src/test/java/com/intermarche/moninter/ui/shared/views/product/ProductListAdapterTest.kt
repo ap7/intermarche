@@ -32,7 +32,7 @@ class ProductListAdapterTest : TestCase() {
     fun testNoLuckyCart() {
         val moduleSize = 5
         val positions = productListAdapter.getLuckyCartPositions(moduleSize, 5, 30)
-        //empty
+        // empty
         assertEquals(positions, listOf<Int>())
     }
 
@@ -42,11 +42,37 @@ class ProductListAdapterTest : TestCase() {
         val bannerStartPosition = 2
         val bannerRepeatCycle = 10
 
-        val modelList = arrayListOf("P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P")
-        val expectedListWithBanner = listOf("P", "P", "B", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "B", "P", "P", "P")
+        val modelList =
+            arrayListOf("P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P", "P")
+        val expectedListWithBanner = listOf(
+            "P",
+            "P",
+            "B",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "P",
+            "B",
+            "P",
+            "P",
+            "P"
+        )
 
-        val insertPositions = productListAdapter.getLuckyCartPositions(modelList.size, bannerStartPosition, bannerRepeatCycle)
-        assertEquals(expectedListWithBanner, productListAdapter.addBannersToModules(insertPositions, modelList) { "B" })
+        val insertPositions = productListAdapter.getLuckyCartPositions(
+            modelList.size,
+            bannerStartPosition,
+            bannerRepeatCycle
+        )
+        assertEquals(
+            expectedListWithBanner,
+            productListAdapter.addBannersToModules(insertPositions, modelList) { "B" }
+        )
     }
 
     @Test

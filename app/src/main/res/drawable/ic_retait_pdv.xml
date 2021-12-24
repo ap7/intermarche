@@ -6,15 +6,13 @@
     android:viewportHeight="17">
 
     <group
-            android:translateX="-20.000000"
-            android:translateY="-301.000000">
-        <group
-                android:translateY="244.000000">
-            <group
-                    android:translateY="39.000000">
+        android:translateX="-20.000000"
+        android:translateY="-301.000000">
+        <group android:translateY="244.000000">
+            <group android:translateY="39.000000">
                 <group
-                        android:translateX="19.000000"
-                        android:translateY="17.000000">
+                    android:translateX="19.000000"
+                    android:translateY="17.000000">
                     <path
                         android:fillColor="#000000"
                         android:strokeWidth="1"

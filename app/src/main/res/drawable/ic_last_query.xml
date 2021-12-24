@@ -1,15 +1,13 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
-        android:viewportWidth="14"
-        android:viewportHeight="14"
-        android:width="14dp"
-        android:height="14dp">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:viewportWidth="14"
+    android:viewportHeight="14"
+    android:width="14dp"
+    android:height="14dp">
     <group
         android:translateX="-20"
         android:translateY="-228">
-        <group
-            android:translateY="118">
-            <group
-                android:translateY="94">
+        <group android:translateY="118">
+            <group android:translateY="94">
                 <group
                     android:translateX="17"
                     android:translateY="13">

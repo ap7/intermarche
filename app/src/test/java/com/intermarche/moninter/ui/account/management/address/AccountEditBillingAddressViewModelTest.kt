@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel.Listener
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -13,8 +15,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.Data.onlineAccount
-import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel.Listener
 import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -38,10 +38,13 @@ class AccountEditBillingAddressViewModelTest {
 
     @Mock
     private lateinit var validator: FormValidator
+
     @Mock
     private lateinit var updateInteractor: UpdateUserBillingAddressInteractor
+
     @Mock
     private lateinit var placeSearch: PlaceSearch
+
     @Mock
     private lateinit var locationSource: LocationSource
 
@@ -57,12 +60,13 @@ class AccountEditBillingAddressViewModelTest {
 
         // When
         val viewModel = AccountEditBillingAddressViewModel(
-                countries = countries,
-                updateInteractor = updateInteractor,
-                initialAddress = initialAddress,
-                validator = validator,
-                placeSearch = placeSearch,
-                locationSource = locationSource)
+            countries = countries,
+            updateInteractor = updateInteractor,
+            initialAddress = initialAddress,
+            validator = validator,
+            placeSearch = placeSearch,
+            locationSource = locationSource
+        )
 
         // Then
         assertThat(viewModel.city.get()).isEqualTo(initialAddress.city)
@@ -78,7 +82,6 @@ class AccountEditBillingAddressViewModelTest {
         assertThat(viewModel.countryValidator).isInstanceOf(CountryField::class.java)
         assertThat(viewModel.zipCodeValidator).isInstanceOf(PostCodeField::class.java)
         assertThat(viewModel.postBoxValidator).isInstanceOf(SublocalityField::class.java)
-
     }
 
     @Test
@@ -86,16 +89,16 @@ class AccountEditBillingAddressViewModelTest {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
-                countries = countries,
-                updateInteractor = updateInteractor,
-                initialAddress = initialAddress,
-                validator = validator,
-                placeSearch = placeSearch,
-                locationSource = locationSource
+            countries = countries,
+            updateInteractor = updateInteractor,
+            initialAddress = initialAddress,
+            validator = validator,
+            placeSearch = placeSearch,
+            locationSource = locationSource
         )
         given(validator.validateForm()).willReturn(true)
         given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-                .willReturn(Completable.create { /* Do nothing */ })
+            .willReturn(Completable.create { /* Do nothing */ })
 
         // When
         viewModel.validate()
@@ -103,13 +106,13 @@ class AccountEditBillingAddressViewModelTest {
         // Then
         assertThat(viewModel.isSubmitting.get()).isTrue()
         verify(updateInteractor).forceUpdateAddress(
-                eq(initialAddress.address),
-                eq(initialAddress.building),
-                eq(initialAddress.city),
-                eq(initialAddress.country),
-                eq(initialAddress.floor),
-                eq(initialAddress.zipCode),
-                eq(initialAddress.sublocality)
+            eq(initialAddress.address),
+            eq(initialAddress.building),
+            eq(initialAddress.city),
+            eq(initialAddress.country),
+            eq(initialAddress.floor),
+            eq(initialAddress.zipCode),
+            eq(initialAddress.sublocality)
         )
     }
 
@@ -118,12 +121,12 @@ class AccountEditBillingAddressViewModelTest {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
-                countries = countries,
-                updateInteractor = updateInteractor,
-                initialAddress = initialAddress,
-                validator = validator,
-                placeSearch = placeSearch,
-                locationSource = locationSource
+            countries = countries,
+            updateInteractor = updateInteractor,
+            initialAddress = initialAddress,
+            validator = validator,
+            placeSearch = placeSearch,
+            locationSource = locationSource
         )
         given(validator.validateForm()).willReturn(false)
 
@@ -132,7 +135,15 @@ class AccountEditBillingAddressViewModelTest {
 
         // Then
         assertThat(viewModel.isSubmitting.get()).isFalse()
-        verify(updateInteractor, never()).forceUpdateAddress(any(), any(), any(), any(), any(), any(), any())
+        verify(updateInteractor, never()).forceUpdateAddress(
+            any(),
+            any(),
+            any(),
+            any(),
+            any(),
+            any(),
+            any()
+        )
     }
 
     @Test
@@ -140,19 +151,19 @@ class AccountEditBillingAddressViewModelTest {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
-                countries = countries,
-                updateInteractor = updateInteractor,
-                initialAddress = initialAddress,
-                validator = validator,
-                placeSearch = placeSearch,
-                locationSource = locationSource
+            countries = countries,
+            updateInteractor = updateInteractor,
+            initialAddress = initialAddress,
+            validator = validator,
+            placeSearch = placeSearch,
+            locationSource = locationSource
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
         given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-                .willReturn(Completable.error(RuntimeException("Test error")))
+            .willReturn(Completable.error(RuntimeException("Test error")))
 
         // When
         viewModel.validate()
@@ -168,19 +179,19 @@ class AccountEditBillingAddressViewModelTest {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
-                countries = countries,
-                updateInteractor = updateInteractor,
-                initialAddress = initialAddress,
-                validator = validator,
-                placeSearch = placeSearch,
-                locationSource = locationSource
+            countries = countries,
+            updateInteractor = updateInteractor,
+            initialAddress = initialAddress,
+            validator = validator,
+            placeSearch = placeSearch,
+            locationSource = locationSource
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
         given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-                .willReturn(Completable.complete())
+            .willReturn(Completable.complete())
 
         // When
         viewModel.validate()
@@ -190,5 +201,4 @@ class AccountEditBillingAddressViewModelTest {
         verify(listener).onAddressSaved()
         verifyNoMoreInteractions(listener)
     }
-
 }

@@ -9,9 +9,9 @@ import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class RecapDeliveryViewModel(
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase
-    ): RecapBaseViewModel(totalCommandUseCase) {
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    totalCommandUseCase: TotalCommandUseCase
+) : RecapBaseViewModel(totalCommandUseCase) {
 
     val deliveryRecap = ObservableArrayList<AutobindedViewModel>()
 
@@ -26,17 +26,26 @@ class RecapDeliveryViewModel(
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
 
         if (itmMethod != null) {
-            deliveryRecap.add(RecapDeliveryItemItm(
+            deliveryRecap.add(
+                RecapDeliveryItemItm(
                     chooseDeliveryUseCase.getSelectedSlot(),
                     itmMethod.accessMode,
                     chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    ShippingExtraCostViewModel(itmMethod)))
+                    ShippingExtraCostViewModel(itmMethod)
+                )
+            )
         }
 
         mkpPackages.forEach {
             deliveryRecap.add(SellerRecapDeliveryItemViewHolder(it.key.name ?: ""))
             it.value.forEachIndexed { index, packages ->
-                deliveryRecap.add(ShippingPackageItemViewModel(packId = index + 1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!))
+                deliveryRecap.add(
+                    ShippingPackageItemViewModel(
+                        packId = index + 1,
+                        timeToShip = packages.leadTimeToShip,
+                        shippingType = packages.pickedShippingType!!
+                    )
+                )
             }
         }
     }
@@ -45,8 +54,9 @@ class RecapDeliveryViewModel(
 }
 
 class RecapDeliveryViewModelFactory(
-        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        private val totalCommandUseCase: TotalCommandUseCase) {
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val totalCommandUseCase: TotalCommandUseCase
+) {
     fun supply(): RecapDeliveryViewModel {
         return RecapDeliveryViewModel(chooseDeliveryUseCase, totalCommandUseCase)
     }

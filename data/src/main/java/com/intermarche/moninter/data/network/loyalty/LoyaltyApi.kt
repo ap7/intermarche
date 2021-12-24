@@ -4,12 +4,11 @@ import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyReque
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ShareStickersRequestJson
 import io.reactivex.Completable
 import io.reactivex.Single
+import retrofit2.Response as HttpResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
-import retrofit2.Response as HttpResponse
-
 
 interface LoyaltyApi {
 
@@ -17,13 +16,26 @@ interface LoyaltyApi {
     fun getStickers(): Single<PromoStickersResponseJson>
 
     @POST("operations/{operationCode}/share")
-    fun shareStickers(@Path("operationCode") code: String, @Body query: ShareStickersRequestJson): Completable
+    fun shareStickers(
+        @Path("operationCode") code: String,
+        @Body query: ShareStickersRequestJson
+    ): Completable
 
     @POST("{infoEndpoint}")
-    fun getLoyaltyInfos(@Path("infoEndpoint", encoded = true) info_endpoint: String, @Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseExtendedJson>>
+    fun getLoyaltyInfos(
+        @Path("infoEndpoint", encoded = true) info_endpoint: String,
+        @Body query: LoyaltyRequestJson
+    ): Single<HttpResponse<LoyaltyResponseExtendedJson>>
+
     @POST("{infoEndpoint}")
-    fun checkCardStatus(@Path("infoEndpoint", encoded = true) info_endpoint: String, @Body query: LoyaltyRequestJson):Single<HttpResponse<LoyaltyResponseMinimumJson>>
+    fun checkCardStatus(
+        @Path("infoEndpoint", encoded = true) info_endpoint: String,
+        @Body query: LoyaltyRequestJson
+    ): Single<HttpResponse<LoyaltyResponseMinimumJson>>
 
     @POST("activate_card/account/{accountNumber}")
-    fun activateLoyaltyCard(@Path("accountNumber") accountNumber: String, @Body query: LoyaltyActivationRequest): Single<HttpResponse<LoyaltyActivationResponse>>
+    fun activateLoyaltyCard(
+        @Path("accountNumber") accountNumber: String,
+        @Body query: LoyaltyActivationRequest
+    ): Single<HttpResponse<LoyaltyActivationResponse>>
 }

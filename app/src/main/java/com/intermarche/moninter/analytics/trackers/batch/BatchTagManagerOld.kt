@@ -8,14 +8,19 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber
 
-class BatchTagManagerOld(private val sender: BatchTagSender, private val tagContext: TagContext, private val locationSource: LocationSource) {
+class BatchTagManagerOld(
+    private val sender: BatchTagSender,
+    private val tagContext: TagContext,
+    private val locationSource: LocationSource
+) {
 
     /* *********************************************
      * Common events (used on multiple tags)
      * *********************************************/
     private val accountChangedEvent = sender.logEvent(id = "saved_account_change")
 
-    private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
+    private fun otherPageView(pageName: String) =
+        sender.logEvent(id = "visited_page", tagLabel = pageName)
 
     fun appLaunch() {
         locationSource
@@ -30,60 +35,66 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     /* *********************************************
      * Shopping
      * *********************************************/
-    fun addToCartFromUniverse(universe: String, shelf: String, family: String, product: String, brand: String?) {
+    fun addToCartFromUniverse(
+        universe: String,
+        shelf: String,
+        family: String,
+        product: String,
+        brand: String?
+    ) {
         sender.logEvent(
-                id = "add_to_cart_univers",
-                tagLabel = universe
+            id = "add_to_cart_univers",
+            tagLabel = universe
         )
         sender.logEvent(
-                id = "add_to_cart_rayon",
-                tagLabel = shelf
+            id = "add_to_cart_rayon",
+            tagLabel = shelf
         )
         sender.logEvent(
-                id = "add_to_cart_family",
-                tagLabel = family
+            id = "add_to_cart_family",
+            tagLabel = family
         )
         sender.logEvent(
-                id = "add_to_cart_product",
-                tagLabel = product
+            id = "add_to_cart_product",
+            tagLabel = product
         )
         sender.logEvent(
-                id = "add_to_cart_brand",
-                tagLabel = brand
+            id = "add_to_cart_brand",
+            tagLabel = brand
         )
         sender.logEvent(
-                id = "add_to_cart_source",
-                tagLabel = "navigation"
+            id = "add_to_cart_source",
+            tagLabel = "navigation"
         )
     }
 
     fun addToCartFromSearch(product: String, brand: String?) {
         sender.logEvent(
-                id = "add_to_cart_product",
-                tagLabel = product
+            id = "add_to_cart_product",
+            tagLabel = product
         )
         sender.logEvent(
-                id = "add_to_cart_brand",
-                tagLabel = brand
+            id = "add_to_cart_brand",
+            tagLabel = brand
         )
         sender.logEvent(
-                id = "add_to_cart_source",
-                tagLabel = "recherche"
+            id = "add_to_cart_source",
+            tagLabel = "recherche"
         )
     }
 
     fun addToCartFromShop(productName: String, productBrand: String?) {
         sender.logEvent(
-                id = "add_to_cart_product",
-                tagLabel = productName
+            id = "add_to_cart_product",
+            tagLabel = productName
         )
         sender.logEvent(
-                id = "add_to_cart_brand",
-                tagLabel = productBrand
+            id = "add_to_cart_brand",
+            tagLabel = productBrand
         )
         sender.logEvent(
-                id = "add_to_cart_source",
-                tagLabel = "boutique"
+            id = "add_to_cart_source",
+            tagLabel = "boutique"
         )
     }
 
@@ -92,14 +103,17 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
      * labelParam = TagParam.SHOP_NAME
      */
     fun shopVisited(shopName: String) {
-        sender.logEvent(id = "visited_store_name",
-                        tagLabel = shopName
+        sender.logEvent(
+            id = "visited_store_name",
+            tagLabel = shopName
         )
     }
 
     fun showProspectus(prospectusName: String) {
-        sender.logEvent(id = "selected_flyer",
-                        tagLabel = prospectusName)
+        sender.logEvent(
+            id = "selected_flyer",
+            tagLabel = prospectusName
+        )
     }
 
     fun loyaltyTermsConfirmed() {
@@ -107,28 +121,35 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     }
 
     fun universeVisited(universeName: String) {
-        sender.logEvent(id = "visited_univers",
-                        tagLabel = universeName)
+        sender.logEvent(
+            id = "visited_univers",
+            tagLabel = universeName
+        )
     }
 
     fun shelfVisited(shelfName: String) {
-        sender.logEvent(id = "visited_rayon",
-                        tagLabel = shelfName)
+        sender.logEvent(
+            id = "visited_rayon",
+            tagLabel = shelfName
+        )
     }
-
 
     fun familyVisited(familyName: String) {
-        sender.logEvent(id = "visited_family",
-                        tagLabel = familyName)
+        sender.logEvent(
+            id = "visited_family",
+            tagLabel = familyName
+        )
     }
 
-
     fun quickViewVisited(productName: String, productBrand: String?) {
-        sender.logEvent(id = "visited_product",
-                        tagLabel = productName)
-        sender.logEvent(id = "visited_product_brand",
-                        tagLabel = productBrand)
-
+        sender.logEvent(
+            id = "visited_product",
+            tagLabel = productName
+        )
+        sender.logEvent(
+            id = "visited_product_brand",
+            tagLabel = productBrand
+        )
     }
 
     fun usedQuantityPicker() {
@@ -136,39 +157,47 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     }
 
     fun addToCartFromFavourites(productName: String) {
-        sender.logEvent(id = "added_favorite_product",
-                        tagLabel = productName)
+        sender.logEvent(
+            id = "added_favorite_product",
+            tagLabel = productName
+        )
     }
 
     fun filterBrand(filterBrandName: String) {
-        sender.logEvent(id = "filtered_marque",
-                        tagLabel = filterBrandName)
+        sender.logEvent(
+            id = "filtered_marque",
+            tagLabel = filterBrandName
+        )
     }
 
     fun filterCategory(filterCategoryName: String) {
-        sender.logEvent(id = "filtered_sous_famille",
-                        tagLabel = filterCategoryName)
+        sender.logEvent(
+            id = "filtered_sous_famille",
+            tagLabel = filterCategoryName
+        )
     }
 
     fun filterCriteria(filterCriteriaName: String) {
-        sender.logEvent(id = "filtered_critere",
-                        tagLabel = filterCriteriaName)
+        sender.logEvent(
+            id = "filtered_critere",
+            tagLabel = filterCriteriaName
+        )
     }
 
     fun filterPromo(filterPromoName: String) {
-        sender.logEvent(id = "filtered_promos",
-                        tagLabel = filterPromoName)
+        sender.logEvent(
+            id = "filtered_promos",
+            tagLabel = filterPromoName
+        )
     }
 
     fun searchProduct() {
         sender.logEvent(id = "searched_product")
     }
 
-
     fun filterProducts() {
         sender.logEvent(id = "filtered_products")
     }
-
 
     /* *********************************************
      * Checkout
@@ -184,13 +213,16 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
             else -> "soiree" // 20:00 -> 0:00
         }
 
-        saveAttribute(attributeId = "delivery_slot_order",
-                             value = slot)
+        saveAttribute(
+            attributeId = "delivery_slot_order",
+            value = slot
+        )
 
-        saveAttribute(attributeId = "next_delivery_date",
-                             value = nextDeliveryDate)
+        saveAttribute(
+            attributeId = "next_delivery_date",
+            value = nextDeliveryDate
+        )
         otherPageView("order_summary")
-
     }
 
     /* *********************************************
@@ -209,10 +241,11 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     fun signupSuccessFromCheckout() = otherPageView("account_confirmation")
 
     fun favouriteQuickViewVisited(productName: String) {
-        sender.logEvent(id = "visited_favorite_product",
-                        tagLabel = productName)
+        sender.logEvent(
+            id = "visited_favorite_product",
+            tagLabel = productName
+        )
     }
-
 
     /* *********************************************
      * Store
@@ -221,7 +254,7 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
 
     fun currentActiveStore() {
         val storeId = tagContext.pdvId
-                ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
+            ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
 
         saveAttribute(attributeId = "my_active_store", value = storeId)
 
@@ -231,6 +264,4 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
     fun userChoseAStore() {
         sender.logEvent(id = "store_drive_changed")
     }
-
-
 }

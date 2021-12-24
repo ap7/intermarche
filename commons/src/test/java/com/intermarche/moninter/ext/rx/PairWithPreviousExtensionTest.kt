@@ -20,83 +20,87 @@ class PairWithPreviousExtensionTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         testSubject = BehaviorSubject.create()
-        ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
+        ItmSchedulers.init(
+            Schedulers.trampoline(),
+            Schedulers.trampoline(),
+            Schedulers.trampoline(),
+            Schedulers.trampoline()
+        )
     }
 
     @Test
     fun should_observe_through_scan() {
         testSubject
-                .pairWithPrevious()
-                .test()
-                .assertNotComplete()
-                .assertNoErrors()
+            .pairWithPrevious()
+            .test()
+            .assertNotComplete()
+            .assertNoErrors()
     }
 
     @Test
     fun should_scan_return_initial_type_as_default_element() {
-        //given
+        // given
         val observer = testSubject
-                .pairWithPrevious()
-                .test()
-        //then
+            .pairWithPrevious()
+            .test()
+        // then
         observer.assertValueCount(1)
-                .assertValueAt(0) { it.isInitial }
+            .assertValueAt(0) { it.isInitial }
     }
 
     @Test
     fun should_scan_return_first_type_for_first_actual_element() {
-        //given
+        // given
         val observer = testSubject
-                .pairWithPrevious()
-                .test()
-        //when
+            .pairWithPrevious()
+            .test()
+        // when
         testSubject.onNext(first)
-        //then
+        // then
         observer.assertValueCount(2)
-                .assertValueAt(1) { it.isFirst }
+            .assertValueAt(1) { it.isFirst }
     }
 
     @Test
     fun should_scan_return_valid_for_second_actual_element() {
-        //given
+        // given
         val observer = testSubject
-                .pairWithPrevious()
-                .test()
-        //when
+            .pairWithPrevious()
+            .test()
+        // when
         testSubject.onNext(first)
         testSubject.onNext(second)
-        //then
+        // then
         observer.assertValueCount(3)
-                .assertValueAt(2) { it.isValid }
+            .assertValueAt(2) { it.isValid }
     }
 
     @Test
     fun should_scan_return_valid_for_all_elements_subsequent_to_second_element() {
-        //given
+        // given
         val observer = testSubject
-                .pairWithPrevious()
-                .test()
-        //when
+            .pairWithPrevious()
+            .test()
+        // when
         testSubject.onNext(first)
         testSubject.onNext(second)
         testSubject.onNext(third)
-        //then
+        // then
         observer.assertValueCount(4)
-                .assertValueAt(3) { it.isValid }
+            .assertValueAt(3) { it.isValid }
     }
 
     @Test
     fun should_valid_element_always_contain_two_last_elements_emitted() {
-        //given
+        // given
         val observer = testSubject
-                .pairWithPrevious()
-                .test()
-        //when
+            .pairWithPrevious()
+            .test()
+        // when
         testSubject.onNext(first)
         testSubject.onNext(second)
         testSubject.onNext(third)
-        //then
+        // then
         observer.assertValueAt(3) { it.asValid().old == second && it.asValid().new == third }
-
     }
 }

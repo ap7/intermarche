@@ -1,8 +1,11 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/apk/res-auto">
+
     <data>
-        <variable name="viewModel"
+
+        <variable
+            name="viewModel"
             type="com.intermarche.moninter.ui.checkout.recap.OderRecapBenefitsInfoViewHolder" />
     </data>
 
@@ -25,7 +28,7 @@
             android:layout_marginStart="16dp"
             android:drawablePadding="@dimen/value_16dp"
             android:drawableStart="@drawable/ic_benfits_recap"
-            android:text="@string/recap_benefits_titles"/>
+            android:text="@string/recap_benefits_titles" />
 
         <include
             android:id="@+id/benefits_list"
@@ -35,7 +38,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/benfits_header"
             app:layout_constraintEnd_toEndOf="parent"
-            bind:model="@{viewModel.getUiBenefit(context)}"/>
+            bind:model="@{viewModel.getUiBenefit(context)}" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

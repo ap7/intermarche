@@ -17,7 +17,6 @@ data class OnboardingTemplatesJson(
         )
     )
 
-
     data class OnboardingPagesJson(
         @SerializedName("pages") val templates: List<PageTemplateJson>?,
         @SerializedName("targetVersion") val targetVersion: String? = null
@@ -26,7 +25,8 @@ data class OnboardingTemplatesJson(
             templates = templates?.mapNotNull { it.toDomain() }
 
                 ?.sortedBy { it.rank } ?: emptyList(),
-            targetVersion = targetVersion)
+            targetVersion = targetVersion
+        )
     }
 
     data class PageTemplateJson(
@@ -37,18 +37,18 @@ data class OnboardingTemplatesJson(
         @SerializedName("ga_key_android") val gaScreenName: String? = null,
         @SerializedName("isDelayedDisplay") val isDelayedDisplay: Boolean?,
         @SerializedName("rank") val rank: Int?,
-        @SerializedName("storeIdCondition") val storeIdCondition:String?= null,
+        @SerializedName("storeIdCondition") val storeIdCondition: String? = null,
         @SerializedName("cta") val firstCta: PageButtonJson? = null,
         @SerializedName("second_cta") val secondCta: PageButtonJson? = null,
         @SerializedName("displayRules") val displayRules: DisplayRuleJson? = null
     ) {
         fun toDomain() = if (
-            id != null
-            && title != null
-            && image != null
-            && description != null
-            && rank != null
-            ) OnboardingTemplates.PageTemplate(
+            id != null &&
+            title != null &&
+            image != null &&
+            description != null &&
+            rank != null
+        ) OnboardingTemplates.PageTemplate(
             id = id,
             title = title,
             image = image,
@@ -69,14 +69,14 @@ data class OnboardingTemplatesJson(
     ) {
         fun toDomain() = if (label != null)
             OnboardingTemplates.PageButton(label = label, deeplink = action)
-            else null
+        else null
     }
 
     data class DisplayRuleJson(
         @SerializedName("type") val type: String?,
         @SerializedName("value") val value: String?
     ) {
-        fun toDomain() = when(type) {
+        fun toDomain() = when (type) {
             "date" -> LocalDateTime.parse(value)?.let { OnboardingTemplates.DisplayRuleDate(it) }
             "FF" -> value?.let { OnboardingTemplates.DisplayRuleFeatureFlipping(it) }
             else -> null

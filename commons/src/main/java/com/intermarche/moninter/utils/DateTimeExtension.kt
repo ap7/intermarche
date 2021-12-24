@@ -1,16 +1,24 @@
 package com.intermarche.moninter.utils
 
-import org.threeten.bp.*
-import org.threeten.bp.format.DateTimeFormatter
-import org.threeten.bp.format.TextStyle
 import java.text.DecimalFormat
 import java.text.NumberFormat
-import java.util.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZoneId
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
+import org.threeten.bp.format.TextStyle
 
 fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -27,13 +35,19 @@ val defaultZone: ZoneId
 fun now(): ZonedDateTime = ZonedDateTime.now(ZONE_ID_PARIS)
 fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()
 
-fun ZonedDateTime.format(formatter: DateTimeFormatter,
-                         zoneId: ZoneId): String = withZoneSameInstant(zoneId).format(formatter)
+fun ZonedDateTime.format(
+    formatter: DateTimeFormatter,
+    zoneId: ZoneId
+): String = withZoneSameInstant(zoneId).format(formatter)
 
-fun LocalDateTime.format(formatter: DateTimeFormatter,
-                         zoneId: ZoneId): String = atZone(zoneId).format(formatter)
+fun LocalDateTime.format(
+    formatter: DateTimeFormatter,
+    zoneId: ZoneId
+): String = atZone(zoneId).format(formatter)
 
-fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME): ZonedDateTime {
+fun String.toZonedDateTime(
+    formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+): ZonedDateTime {
     return try {
         ZonedDateTime.parse(this, formatter)
     } catch (e: Exception) {
@@ -46,23 +60,34 @@ fun Long.fromTimestampToDayMonthYear(): String {
         val f: NumberFormat = DecimalFormat("00")
         val cal = Calendar.getInstance()
         cal.timeInMillis = this * 1000
-        "${f.format(cal.get(Calendar.DAY_OF_MONTH))}/${f.format(cal.get(Calendar.MONTH) + 1)}/${cal.get(Calendar.YEAR)}"
+        "${f.format(cal.get(Calendar.DAY_OF_MONTH))}/${f.format(cal.get(Calendar.MONTH) + 1)}/${
+        cal.get(
+            Calendar.YEAR
+        )
+        }"
     } catch (exception: Exception) {
         ""
     }
 }
 
-fun Long.toZonedDateTime() = ZonedDateTime.ofInstant(Instant.ofEpochMilli(this), ZONE_ID_PARIS)
+fun Long.toZonedDateTime() = ZonedDateTime.ofInstant(
+    Instant.ofEpochMilli(this), ZONE_ID_PARIS
+)
 
-fun String.millisToZonedDateTime(): ZonedDateTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(split(".")[0].toLong()), ZONE_ID_PARIS)
-fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
+fun String.millisToZonedDateTime(): ZonedDateTime =
+    ZonedDateTime.ofInstant(Instant.ofEpochSecond(split(".")[0].toLong()), ZONE_ID_PARIS)
+
+fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate =
+    LocalDate.parse(this, formatter)
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
 fun LocalTime.uiFormat(): String = this.format(uiFormatter)
 fun ZonedDateTime.toCalendar(): Calendar {
     val calendar = Calendar.getInstance()
-    calendar.set(this.year, this.monthValue - 1, this.dayOfMonth,
-                 this.hour, this.minute, this.second)
+    calendar.set(
+        this.year, this.monthValue - 1, this.dayOfMonth,
+        this.hour, this.minute, this.second
+    )
     return calendar
 }
 
@@ -75,12 +100,18 @@ fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
     }
     val remainingHour = TimeUnit.MILLISECONDS.toHours(this) - DAYS.toHours(remainingDays)
     mutableMap[HOURS] = remainingHour
-    val remainingMinutes = TimeUnit.MILLISECONDS.toMinutes(this) - HOURS.toMinutes(remainingHour) - DAYS.toMinutes(remainingDays)
+    val remainingMinutes = TimeUnit.MILLISECONDS.toMinutes(this) - HOURS.toMinutes(
+        remainingHour
+    ) - DAYS.toMinutes(remainingDays)
     mutableMap[MINUTES] = remainingMinutes
-    val remainingSeconds = TimeUnit.MILLISECONDS.toSeconds(this) - HOURS.toSeconds(remainingHour) - MINUTES.toSeconds(remainingMinutes) - DAYS.toSeconds(remainingDays)
+    val remainingSeconds =
+        TimeUnit.MILLISECONDS.toSeconds(this) - HOURS.toSeconds(remainingHour) -
+            MINUTES.toSeconds(
+                remainingMinutes
+            ) - DAYS.toSeconds(remainingDays)
     mutableMap[SECONDS] = remainingSeconds
     return mutableMap
 }
 
-fun DayOfWeek?.getLabel() = this?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.toLowerCase() ?: ""
-
+fun DayOfWeek?.getLabel() =
+    this?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.toLowerCase() ?: ""

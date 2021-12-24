@@ -10,12 +10,12 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
 
 class AccountConnectedViewModel(
-        userProfile: UserProfile,
-        private val tagManager: TagManager
+    userProfile: UserProfile,
+    private val tagManager: TagManager
 ) : ViewModel() {
 
-    val isStickersMenuVisible: Boolean = FeatureFlippingConfig.isFullInvestiEnabled()
-            && userProfile.hasLoyaltyCard()
+    val isStickersMenuVisible: Boolean = FeatureFlippingConfig.isFullInvestiEnabled() &&
+        userProfile.hasLoyaltyCard()
 
     val nextActivity = LiveEvent<NextActivityType>()
 
@@ -24,11 +24,11 @@ class AccountConnectedViewModel(
             tagManager.tagEvent(
                 context = it,
                 appellant = it.getString(R.string.interaction_stickers_enter_rubric),
-                eventLabel = it.getString(R.string.event_label_access))
+                eventLabel = it.getString(R.string.event_label_access)
+            )
         }
         nextActivity.pushEvent(NextActivityType.STICKERS)
     }
-
 
     enum class NextActivityType {
         STICKERS;
@@ -36,8 +36,9 @@ class AccountConnectedViewModel(
 }
 
 class AccountConnectedViewModelFactory(
-        private val userProfile: UserProfile,
-        private val tagManager: TagManager
+    private val userProfile: UserProfile,
+    private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>) = AccountConnectedViewModel(userProfile, tagManager) as T
+    override fun <T : ViewModel?> create(modelClass: Class<T>) =
+        AccountConnectedViewModel(userProfile, tagManager) as T
 }

@@ -8,5 +8,3 @@ interface IncidentsRepository {
     fun setIncidentHandledByType(type: IncidentsType)
     fun clearIncidentHandledByType(type: IncidentsType)
 }
-
-

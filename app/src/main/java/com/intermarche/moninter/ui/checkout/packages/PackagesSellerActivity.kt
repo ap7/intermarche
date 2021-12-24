@@ -14,7 +14,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion
 import com.intermarche.moninter.ui.recap.RecapAddressActivity
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.goTo
@@ -23,7 +22,8 @@ import javax.inject.Inject
 
 class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) {
     companion object {
-        fun createIntent(source: Context): Intent = Intent(source, PackagesSellerActivity::class.java)
+        fun createIntent(source: Context): Intent =
+            Intent(source, PackagesSellerActivity::class.java)
     }
 
     @Inject
@@ -45,24 +45,26 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
         binding.model = mainViewModel
         binding.lifecycleOwner = this
 
-        mainViewModel.nextRedirection.observe(this, Observer {
-            when (it) {
-                is NextSellerRedirection -> {
-                    navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
-                }
-                RecapDelivery -> {
-                    val intent = if (mainViewModel.chooseDeliveryUseCase.isRecapForOneCart()){
-                        RecapAddressActivity.createIntent(this)
-                    } else {
-                        RecapDeliveryDetailsActivity.createIntent(this)
+        mainViewModel.nextRedirection.observe(
+            this,
+            Observer {
+                when (it) {
+                    is NextSellerRedirection -> {
+                        navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
                     }
-                    goTo(intent, 1)
+                    RecapDelivery -> {
+                        val intent = if (mainViewModel.chooseDeliveryUseCase.isRecapForOneCart()) {
+                            RecapAddressActivity.createIntent(this)
+                        } else {
+                            RecapDeliveryDetailsActivity.createIntent(this)
+                        }
+                        goTo(intent, 1)
+                    }
+                    RecapAddress -> goTo(RecapAddressActivity.createIntent(this), 1)
+                    Finish -> finish()
                 }
-                RecapAddress -> goTo(RecapAddressActivity.createIntent(this), 1)
-                Finish -> finish()
             }
-        })
-
+        )
     }
 
     override fun onResume() {
@@ -82,7 +84,6 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
     override fun onBackPressed() {
         super.onBackPressed()
         mainViewModel.onBack()
-
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -92,24 +93,27 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
     private fun navigateToNextSeller(cartSeller: CartSeller, isFirst: Boolean) {
         supportFragmentManager.commit {
-            if (isFirst) add(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller)) else replace(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller))
+            if (isFirst) add(
+                R.id.root_packages,
+                PackagesSellerFragment.newInstance(cartSeller = cartSeller)
+            ) else replace(
+                R.id.root_packages,
+                PackagesSellerFragment.newInstance(cartSeller = cartSeller)
+            )
             setReorderingAllowed(true)
             if (!isFirst) addToBackStack(cartSeller.id)
         }
     }
 
-
     override var id: Int? = null
 
     override var screenNamesList: List<String>? = null
-
 }
 
 sealed class NextPackagesSellerRedirection
 object RecapDelivery : NextPackagesSellerRedirection()
 object RecapAddress : NextPackagesSellerRedirection()
-data class NextSellerRedirection(val seller: CartSeller, val isFirst: Boolean) : NextPackagesSellerRedirection()
+data class NextSellerRedirection(val seller: CartSeller, val isFirst: Boolean) :
+    NextPackagesSellerRedirection()
+
 object Finish : NextPackagesSellerRedirection()
-
-
-

@@ -8,11 +8,11 @@ import io.reactivex.Single
 class UserMemoRepositoryImp(private val userMemoDao: MemoDao) : UserMemoRepository {
     override fun getAllUserMemo(accountId: String): Single<List<MemoItem>> {
         return userMemoDao.getAllUserMemo(accountId)
-                .map {
-                    it.map { memoEntity ->
-                        memoEntity.toDomaine()
-                    }
+            .map {
+                it.map { memoEntity ->
+                    memoEntity.toDomaine()
                 }
+            }
     }
 
     override fun insertUserMemo(memoItem: MemoItem): Completable {

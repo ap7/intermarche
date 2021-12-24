@@ -28,19 +28,34 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-data class EditBillingAddressViewModelAssets(val countries: List<Country>, val updateInteractor: UpdateUserBillingAddressInteractor)
+data class EditBillingAddressViewModelAssets(
+    val countries: List<Country>,
+    val updateInteractor: UpdateUserBillingAddressInteractor
+)
 
-class AccountEditBillingAddressViewModelPlacesFactory(private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets, val placeSearch: PlaceSearch, val locationSource: LocationSource) {
-    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(editBillingAddressViewModelAssets.countries, editBillingAddressViewModelAssets.updateInteractor, initialAddress, placeSearch = placeSearch, locationSource = locationSource)
-
+class AccountEditBillingAddressViewModelPlacesFactory(
+    private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets,
+    val placeSearch: PlaceSearch,
+    val locationSource: LocationSource
+) {
+    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel =
+        AccountEditBillingAddressViewModel(
+            editBillingAddressViewModelAssets.countries,
+            editBillingAddressViewModelAssets.updateInteractor,
+            initialAddress,
+            placeSearch = placeSearch,
+            locationSource = locationSource
+        )
 }
 
-class AccountEditBillingAddressViewModel(countries: List<Country>,
-                                         private val updateInteractor: UpdateUserBillingAddressInteractor,
-                                         initialAddress: BillingAddress,
-                                         @VisibleForTesting val validator: FormValidator = FormValidator(),
-                                         placeSearch: PlaceSearch,
-                                         locationSource: LocationSource) : PlacesViewModel(placeSearch, locationSource) {
+class AccountEditBillingAddressViewModel(
+    countries: List<Country>,
+    private val updateInteractor: UpdateUserBillingAddressInteractor,
+    initialAddress: BillingAddress,
+    @VisibleForTesting val validator: FormValidator = FormValidator(),
+    placeSearch: PlaceSearch,
+    locationSource: LocationSource
+) : PlacesViewModel(placeSearch, locationSource) {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -48,7 +63,6 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
         mainAddress.set(text)
         return super.newAutoCompleteQuery(text)
     }
-
 
     /* *********************************************
      * Exposed form fields
@@ -65,15 +79,15 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
 
     init {
         compositeDisposable += observePlaceSearchResult()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ optional ->
-                               optional?.get()?.let {
-                                   city.set(it.locality ?: "")
-                                   zipCode.set(it.postalCode ?: "")
-                               }
-                           }, {
-                               Timber.e(it.toString())
-                           })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ optional ->
+                optional?.get()?.let {
+                    city.set(it.locality ?: "")
+                    zipCode.set(it.postalCode ?: "")
+                }
+            }, {
+                Timber.e(it.toString())
+            })
         mainAddress.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 if (!getPlacesAutoComplete) {
@@ -87,14 +101,12 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 countryFilterCode = country.get().code
             }
-
         })
     }
 
     fun setSecondAddressText(secondeAddressText: String) {
         getPlacesAutoComplete = false
         mainAddress.set(secondeAddressText)
-
     }
 
     val isSubmitting = ObservableBoolean(false)
@@ -102,9 +114,11 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     /* *********************************************
      * Enum values for spinners
      * *********************************************/
-    fun getFloorValues(context: Context): List<Pair<Floor, String>> = Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
+    fun getFloorValues(context: Context): List<Pair<Floor, String>> =
+        Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
 
     val countries = countries.map { it to it.label }
+
     /* *********************************************
     * Validators
     * *********************************************/
@@ -123,26 +137,26 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
             isSubmitting.set(true)
 
             compositeDisposable += updateInteractor.forceUpdateAddress(
-                    mainAddress = mainAddress.get(),
-                    floor = floor.get(),
-                    country = country.get(),
-                    cityName = city.get(),
-                    postBox = postBox.get(),
-                    building = building.get(),
-                    postCode = zipCode.get()
+                mainAddress = mainAddress.get(),
+                floor = floor.get(),
+                country = country.get(),
+                cityName = city.get(),
+                postBox = postBox.get(),
+                building = building.get(),
+                postCode = zipCode.get()
             )
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(
-                            {
-                                isSubmitting.set(false)
-                                listener?.onAddressSaved()
-                            },
-                            { throwable ->
-                                isSubmitting.set(false)
-                                listener?.onSaveError(throwable)
-                            })
-
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    {
+                        isSubmitting.set(false)
+                        listener?.onAddressSaved()
+                    },
+                    { throwable ->
+                        isSubmitting.set(false)
+                        listener?.onSaveError(throwable)
+                    }
+                )
         }
     }
 

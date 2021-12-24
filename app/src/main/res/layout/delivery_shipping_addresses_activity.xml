@@ -5,21 +5,21 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/delivery_shipping_addresses"
-                                                         xmlns:android="http://schemas.android.com/apk/res/android"
-                                                         xmlns:tools="http://schemas.android.com/tools"
-                                                         android:layout_width="match_parent"
-                                                         android:layout_height="match_parent">
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <include layout="@layout/toolbar"/>
+            <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -30,16 +30,15 @@
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             tools:listitem="@layout/delivery_shipping_address_cell"
-            visible="@{viewModel.error == null}"
-            />
+            visible="@{viewModel.error == null}" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_gravity="center"
-            visible="@{viewModel.error != null}"
-            >
+            visible="@{viewModel.error != null}">
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -48,16 +47,15 @@
                 android:drawableTop="@drawable/img_warning"
                 android:gravity="center"
                 android:drawablePadding="@dimen/value_16dp"
-                textRes="@{viewModel.error}"
-                />
+                textRes="@{viewModel.error}" />
+
             <Button
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 style="@style/AppTheme.Button.Borderless"
                 android:text="@string/retry"
-                android:onClick="@{() -> viewModel.retry()}"
-                />
+                android:onClick="@{() -> viewModel.retry()}" />
         </LinearLayout>
 
         <!-- Opaque layer to prevent user interactions -->
@@ -66,14 +64,13 @@
             android:layout_height="match_parent"
             android:background="@color/transparent_white"
             android:elevation="@dimen/value_4dp"
-            visible="@{viewModel.isLoading}"/>
+            visible="@{viewModel.isLoading}" />
 
         <ProgressBar
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            visible="@{viewModel.isLoading}"
-            />
+            visible="@{viewModel.isLoading}" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

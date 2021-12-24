@@ -4,16 +4,18 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.jakewharton.disklrucache.DiskLruCache
-import timber.log.Timber
 import java.io.InputStreamReader
 import java.math.BigInteger
 import java.security.MessageDigest
+import timber.log.Timber
 
-class LRUPersistentCache<T>(private val gson: Gson,
-                            private val type: Class<T>,
-                            private val diskLruCache: DiskLruCache,
-                            override val defaultTtl: TTL,
-                            val shouldExpire: Boolean = true) : Cache<T> {
+class LRUPersistentCache<T>(
+    private val gson: Gson,
+    private val type: Class<T>,
+    private val diskLruCache: DiskLruCache,
+    override val defaultTtl: TTL,
+    val shouldExpire: Boolean = true
+) : Cache<T> {
 
     companion object {
         private const val VALUE_INDEX = 0
@@ -28,7 +30,7 @@ class LRUPersistentCache<T>(private val gson: Gson,
                 it.getString(VALUE_INDEX)?.toLongOrNull()
             }
             val timeStamp = snapshot.getString(TIME_STAMP_INDEX)?.toLong()
-                    ?: System.currentTimeMillis()
+                ?: System.currentTimeMillis()
             lastClearTimeStamp?.let {
                 if (timeStamp < it) {
                     diskLruCache.remove(lruKey)
@@ -50,14 +52,14 @@ class LRUPersistentCache<T>(private val gson: Gson,
                 }
             } catch (e: Exception) {
                 Timber.w(
-                        e,
-                        "LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted"
+                    e,
+                    "LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted"
                 )
                 diskLruCache.remove(lruKey)
                 null
             }
         }
-                ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
+            ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
     }
 
     override fun put(key: String, value: T, ttl: TTL) {
@@ -96,17 +98,17 @@ class LRUPersistentCache<T>(private val gson: Gson,
         }
     }
 
-    private fun  getClearKey ():String {
+    private fun getClearKey(): String {
         val key = "${type.simpleName.lowercase().toSlugify()}_clear"
         return if (key.length > 64) key.substring(0, 63) else key
     }
 
     override fun clear() {
         diskLruCache.edit(getClearKey())?.apply {
-            set(VALUE_INDEX,gson.toJson(System.currentTimeMillis()))
+            set(VALUE_INDEX, gson.toJson(System.currentTimeMillis()))
             set(EXPIRATION_INDEX, defaultTtl.expirationEpochMillis().toString())
-            set(TIME_STAMP_INDEX,System.currentTimeMillis().toString())
+            set(TIME_STAMP_INDEX, System.currentTimeMillis().toString())
             commit()
         }
-     }
+    }
 }

@@ -5,9 +5,9 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class AddToCartRules(
-        val addToCart: Boolean,
-        val isApplicable: Boolean,
-        val hasSamePrice: Boolean,
-        val isInStock: Boolean,
-        val isAvailableInStore: Boolean
-): Parcelable
+    val addToCart: Boolean,
+    val isApplicable: Boolean,
+    val hasSamePrice: Boolean,
+    val isInStock: Boolean,
+    val isAvailableInStore: Boolean
+) : Parcelable

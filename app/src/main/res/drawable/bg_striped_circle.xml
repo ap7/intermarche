@@ -1,63 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-	<item>
-		<shape android:shape="oval">
-			<size
-				android:width="200dp"
-				android:height="200dp" />
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:width="200dp"
+                android:height="200dp" />
 
-			<solid android:color="@android:color/white" />
-		</shape>
-	</item>
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
 
-	<item
-		android:bottom="40dp"
-		android:left="-155dp">
+    <item
+        android:bottom="40dp"
+        android:left="-155dp">
 
-		<rotate android:fromDegrees="65">
+        <rotate android:fromDegrees="65">
 
-			<shape android:shape="line">
+            <shape android:shape="line">
 
-				<stroke
-					android:width="@dimen/stripes_consomieux"
-					android:color="@color/benefit_loyalty_card" />
-			</shape>
+                <stroke
+                    android:width="@dimen/stripes_consomieux"
+                    android:color="@color/benefit_loyalty_card" />
+            </shape>
 
-		</rotate>
-	</item>
+        </rotate>
+    </item>
 
-	<item
-		android:bottom="90dp"
-		android:left="-170dp"
-		android:right="-125dp">
+    <item
+        android:bottom="90dp"
+        android:left="-170dp"
+        android:right="-125dp">
 
-		<rotate android:fromDegrees="65">
+        <rotate android:fromDegrees="65">
 
-			<shape android:shape="line">
+            <shape android:shape="line">
 
-				<size android:width="200dp" />
-				<stroke
-					android:width="@dimen/stripes_consomieux"
-					android:color="@color/benefit_loyalty_card" />
-			</shape>
-		</rotate>
-	</item>
+                <size android:width="200dp" />
+                <stroke
+                    android:width="@dimen/stripes_consomieux"
+                    android:color="@color/benefit_loyalty_card" />
+            </shape>
+        </rotate>
+    </item>
 
-	<item
-		android:left="-30dp"
-		android:right="-120dp"
-		android:top="-80dp">
+    <item
+        android:left="-30dp"
+        android:right="-120dp"
+        android:top="-80dp">
 
-		<rotate android:fromDegrees="65">
+        <rotate android:fromDegrees="65">
 
-			<shape android:shape="line">
+            <shape android:shape="line">
 
-				<stroke
-					android:width="@dimen/stripes_consomieux"
-					android:color="@color/benefit_loyalty_card" />
-			</shape>
-		</rotate>
-	</item>
+                <stroke
+                    android:width="@dimen/stripes_consomieux"
+                    android:color="@color/benefit_loyalty_card" />
+            </shape>
+        </rotate>
+    </item>
 
 </layer-list>

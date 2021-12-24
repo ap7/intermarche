@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.cart
 
 import android.content.SharedPreferences
 import android.os.Build
-import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
@@ -32,7 +31,6 @@ class LocalShoppingCartDaoTest {
 
     private val wrappedDao: ShoppingCartItemsDao = mock()
 
-
     private val dao: LocalShoppingCartDao by lazy {
         LocalShoppingCartDao(wrappedDao = wrappedDao, context = application)
     }
@@ -48,27 +46,43 @@ class LocalShoppingCartDaoTest {
 
     @Test
     fun should_replace_snapshots_and_event_and_save_cart_date_and_substitution_when_replace_snapshot() {
-        //Given
+        // Given
         val isUserConnected = true
         val validateIds = listOf(1L)
-        val newEvents = listOf(snapshotEvent("productId", "-----private--data", "-----------productJSON--------", 2, true, 12.7, 1243564L))
+        val newEvents = listOf(
+            snapshotEvent(
+                "productId",
+                "-----private--data",
+                "-----------productJSON--------",
+                2,
+                true,
+                12.7,
+                1243564L
+            )
+        )
         val substitutionStatus = false
         val lastSnapShotDate = now()
         val isPresentAlcoholProduct = true
 
-        //When
-        dao.replaceSnapshot(validatedEventIds = validateIds,
-                            newEvents = newEvents,
-                            lastSnapshotDate = lastSnapShotDate,
-                            substitutionStatus = substitutionStatus,
-                            snapshotPrice = 27.3,
-                            detailsPaniers = null,
-                            isUserConnected = isUserConnected,
-                            cartId = "CART_ID",
-                            isPresentAlcoholProduct = isPresentAlcoholProduct).test()
+        // When
+        dao.replaceSnapshot(
+            validatedEventIds = validateIds,
+            newEvents = newEvents,
+            lastSnapshotDate = lastSnapShotDate,
+            substitutionStatus = substitutionStatus,
+            snapshotPrice = 27.3,
+            detailsPaniers = null,
+            isUserConnected = isUserConnected,
+            cartId = "CART_ID",
+            isPresentAlcoholProduct = isPresentAlcoholProduct
+        ).test()
 
-        //Then
-        verify(wrappedDao, once()).replaceSnapshot(eq(validateIds), eq(newEvents), eq(isUserConnected))
+        // Then
+        verify(wrappedDao, once()).replaceSnapshot(
+            eq(validateIds),
+            eq(newEvents),
+            eq(isUserConnected)
+        )
         assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
         assertThat(dao.substitutable).isFalse()
         assertThat(dao.cartId).isEqualTo("CART_ID")
@@ -79,7 +93,8 @@ class LocalShoppingCartDaoTest {
     @Test
     fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB() {
         // Given
-        given(wrappedDao.getAllEvents()).willReturn(listOf(
+        given(wrappedDao.getAllEvents()).willReturn(
+            listOf(
                 cartEvent(5L, QUANTITY),
                 cartEvent(6L, QUANTITY),
                 cartEvent(7L, SNAPSHOT),
@@ -88,7 +103,8 @@ class LocalShoppingCartDaoTest {
                 cartEvent(10L, CLEAR),
                 cartEvent(11L, QUANTITY),
                 cartEvent(12L, QUANTITY)
-        ))
+            )
+        )
 
         // When
         val allEvents = dao.getAllEvents().test()
@@ -96,17 +112,22 @@ class LocalShoppingCartDaoTest {
         // Then
         val result = allEvents.values()[0]
         assertThat(result.map { it.id }).containsExactly(
-                7L, 8L, 9L, // SNAPSHOT
-                5L, 6L, 10L, 11L, 12L // Other events in order
+            7L, 8L, 9L, // SNAPSHOT
+            5L, 6L, 10L, 11L, 12L // Other events in order
         ).inOrder()
-
     }
 
     @Test
     fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB_when_MKP_is_ON() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(true)
-        given(wrappedDao.getAllEventsV2()).willReturn(listOf(
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getMkpV2Id()),
+                any()
+            )
+        ).willReturn(true)
+        given(wrappedDao.getAllEventsV2()).willReturn(
+            listOf(
                 cartEvent(5L, QUANTITY, "1"),
                 cartEvent(6L, QUANTITY, "1"),
                 cartEvent(7L, SNAPSHOT, "1"),
@@ -115,7 +136,8 @@ class LocalShoppingCartDaoTest {
                 cartEvent(10L, CLEAR, "1"),
                 cartEvent(11L, QUANTITY, "1"),
                 cartEvent(12L, QUANTITY, "1")
-        ))
+            )
+        )
 
         // When
         val allEvents = dao.getAllEvents().test()
@@ -123,24 +145,23 @@ class LocalShoppingCartDaoTest {
         // Then
         val result = allEvents.values()[0]
         assertThat(result.map { it.id }).containsExactly(
-                7L, 8L, 9L, // SNAPSHOT
-                5L, 6L, 10L, 11L, 12L // Other events in order
+            7L, 8L, 9L, // SNAPSHOT
+            5L, 6L, 10L, 11L, 12L // Other events in order
         ).inOrder()
-
     }
 
     private fun cartEvent(id: Long, type: DaoCartEventType, itemId: String? = null) =
-            DaoCartEvent(
-                    productId = "product$id",
-                    privateData = "privateData$id",
-                    productJson = "productJson$id",
-                    quantityDiff = 1,
-                    acceptsSubstitution = false,
-                    type = type,
-                    date = System.currentTimeMillis(),
-                    amount = null,
-                    id = id,
-                    comment = "",
-                    itemId = itemId
-            )
+        DaoCartEvent(
+            productId = "product$id",
+            privateData = "privateData$id",
+            productJson = "productJson$id",
+            quantityDiff = 1,
+            acceptsSubstitution = false,
+            type = type,
+            date = System.currentTimeMillis(),
+            amount = null,
+            id = id,
+            comment = "",
+            itemId = itemId
+        )
 }

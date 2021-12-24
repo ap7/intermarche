@@ -27,11 +27,13 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withAppearance
 import java.util.Locale
 
-class AccountStoreCouponsViewModel(private val storeCoupons: StoreCoupons,
-                                   initialStoreId: String,
-                                   private val onStoreChosen: (String) -> Unit,
-                                   override val layout: Int = R.layout.account_store_coupons_item,
-                                   override val variable: Int = BR.model) : AutobindedViewModel {
+class AccountStoreCouponsViewModel(
+    private val storeCoupons: StoreCoupons,
+    initialStoreId: String,
+    private val onStoreChosen: (String) -> Unit,
+    override val layout: Int = R.layout.account_store_coupons_item,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     var currentStoreId: String = initialStoreId
         set(value) {
@@ -42,39 +44,49 @@ class AccountStoreCouponsViewModel(private val storeCoupons: StoreCoupons,
     val expirationDate = DateFormatter.format(storeCoupons.expiration.toLocalDate())
 
     val totalAmount: CharSequence = PriceFormatter.format(
-            locale = Locale.getDefault(),
-            currency = currency,
-            price = storeCoupons.coupons.sumOf { it.amount },
-            round = true
+        locale = Locale.getDefault(),
+        currency = currency,
+        price = storeCoupons.coupons.sumOf { it.amount },
+        round = true
     )
 
     val coupons: List<CouponViewModel> = storeCoupons.coupons.map { CouponViewModel(it) }
 
     val isMyStore = ObservableBoolean(currentStoreId == storeCoupons.storeId)
 
-    fun getStoreName(context: Context): CharSequence = "${storeCoupons.storeName} ${storeCoupons.cityName}".let {
-        val firstWhiteSpace = it.indexOfFirst { it == ' ' }
-        if (firstWhiteSpace <= 0) {
-            it
-        } else {
-            it.toSpannable().apply {
-                setSpan(TextAppearanceSpan(context, R.style.AppTheme_TextAppearance_StoreVocation), 0, firstWhiteSpace, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+    fun getStoreName(context: Context): CharSequence =
+        "${storeCoupons.storeName} ${storeCoupons.cityName}".let {
+            val firstWhiteSpace = it.indexOfFirst { it == ' ' }
+            if (firstWhiteSpace <= 0) {
+                it
+            } else {
+                it.toSpannable().apply {
+                    setSpan(
+                        TextAppearanceSpan(
+                            context,
+                            R.style.AppTheme_TextAppearance_StoreVocation
+                        ),
+                        0, firstWhiteSpace, Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                    )
+                }
             }
         }
-
-    }
 
     fun onStoreChosen() = onStoreChosen(storeCoupons.storeId)
 }
 
-class CouponViewModel(private val coupon: Coupon, override val layout: Int = R.layout.account_store_coupon, override val variable: Int = BR.model) : AutobindedViewModel {
+class CouponViewModel(
+    private val coupon: Coupon,
+    override val layout: Int = R.layout.account_store_coupon,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val amount = PriceFormatter.format(Locale.getDefault(), currency, coupon.amount, true)
 
     fun getDescription(context: Context): CharSequence = SpannableStringBuilder().apply {
         val expiration = DateFormatter.format(coupon.endDate.toLocalDate())
 
-        val wording = when(coupon.type) {
+        val wording = when (coupon.type) {
             COMMERCIAL_GESTURE, DISCOVER, SPECIAL_OPERATION -> R.string.account_coupon_offered
             REFUND_PRODUCT, REFUND_FEE, ONLINE_PAYMENT_REFUND -> R.string.account_coupon_refund
             LOYALTY -> R.string.account_coupon_loyalty
@@ -82,8 +94,14 @@ class CouponViewModel(private val coupon: Coupon, override val layout: Int = R.l
             DISCOUNT_CODE -> R.string.account_coupon_reduction
             else -> R.string.account_coupon_offered
         }
-        append(context.getString(wording).withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular))
+        append(
+            context.getString(wording)
+                .withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular)
+        )
         append('\n')
-        append(context.getString(R.string.account_coupon_expiration, expiration).withAppearance(context, R.style.AppTheme_TextAppearance_Legend))
+        append(
+            context.getString(R.string.account_coupon_expiration, expiration)
+                .withAppearance(context, R.style.AppTheme_TextAppearance_Legend)
+        )
     }
 }

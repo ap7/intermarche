@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -9,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
+            type="com.intermarche.moninter.ui.store.StoreDetailViewModel" />
     </data>
 
     <LinearLayout
@@ -25,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:popupTheme="@style/AppTheme.PopupOverlay"
-            titleRes="@{model.screenTitle}"/>
+            titleRes="@{model.screenTitle}" />
 
         <ScrollView
             android:layout_width="match_parent"
@@ -40,40 +39,42 @@
 
                 <include
                     layout="@layout/store_detail_header_and_map"
-                    bind:model="@{model}"/>
+                    bind:model="@{model}" />
 
                 <include
                     layout="@layout/store_detail_type"
-                    bind:model="@{model}"/>
+                    bind:model="@{model}" />
 
                 <include
                     layout="@layout/store_detail_ecommerce"
-                    bind:model="@{model.eCommerceViewModel}"/>
+                    bind:model="@{model.eCommerceViewModel}" />
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.Title.Divider"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/off_white"
-                    android:text="@string/store_detail_practical_information"/>
+                    android:text="@string/store_detail_practical_information" />
 
                 <include
                     layout="@layout/store_detail_openings"
-                    bind:parentOpening="@{model.openingsViewModel}"/>
+                    bind:parentOpening="@{model.openingsViewModel}" />
+
                 <include
                     layout="@layout/store_detail_message"
-                    bind:model="@{model.storeMessageViewModel}"/>
+                    bind:model="@{model.storeMessageViewModel}" />
 
                 <include
                     layout="@layout/store_detail_services"
-                    bind:services="@{model.servicesViewModel}"/>
+                    bind:services="@{model.servicesViewModel}" />
+
                 <include
                     layout="@layout/store_detail_gas_station"
-                    bind:model="@{model.gasStationViewModel}"/>
+                    bind:model="@{model.gasStationViewModel}" />
 
                 <include
                     layout="@layout/store_detail_feedback"
-                    bind:feedback="@{model.feedbackViewModel}"/>
+                    bind:feedback="@{model.feedbackViewModel}" />
 
             </LinearLayout>
 

@@ -15,14 +15,14 @@ import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import java.util.Currency
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Currency
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -35,125 +35,159 @@ class UiCartV2Test {
     private val productData = Data().domain
 
     @Before
-    fun setup(){
+    fun setup() {
 
         val mockPref = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPref)
-
     }
 
     @Test
     fun should_have_substitution_header_when_accepts_substitution_and_user_signed() {
-        //given
-        val product1 = productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
-        val product2 = productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
+        // given
+        val product1 =
+            productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
+        val product2 =
+            productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 =
+            productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
-        val item1 = Item(product = product1,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = true,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item1 = Item(
+            product = product1,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = true,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
-        val item2 = Item(product = product2,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = true,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item2 = Item(
+            product = product2,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = true,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
-        val item3 = Item(product = product3,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item3 = Item(
+            product = product3,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = false,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
-        val expected = UiCartV2(ITM_SELLER_NAME, 8.34, 2.0, "3 produits", mock(), UiSubstitution.UiSubstitutionV2(userAcceptsGlobalSubstitution = true))
+        val expected = UiCartV2(
+            ITM_SELLER_NAME,
+            8.34,
+            2.0,
+            "3 produits",
+            mock(),
+            UiSubstitution.UiSubstitutionV2(userAcceptsGlobalSubstitution = true)
+        )
 
         val shoppingCart = mock<ShoppingCart>()
         given(shoppingCart.getItems()).willReturn(listOf(item1, item2, item3))
 
-        //when
-        val uiCart = shoppingCart.getItems().toUiCartV2(locale = locale,
-                                                        currency = currency,
-                                                        resources = resources,
-                                                        totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-                                                        isUserSignedIn = true,
-                                                        economies = 2.0,
-                                                        sellerName = ITM_SELLER_NAME,
-                                                        cartAcceptsSubstationOptional = Optional(true)
+        // when
+        val uiCart = shoppingCart.getItems().toUiCartV2(
+            locale = locale,
+            currency = currency,
+            resources = resources,
+            totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
+            isUserSignedIn = true,
+            economies = 2.0,
+            sellerName = ITM_SELLER_NAME,
+            cartAcceptsSubstationOptional = Optional(true)
         )
-        //then
+        // then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
     }
 
     @Test
     fun should_have_substitution_header_when_refuses_substitution_and_user_signed() {
-        //given
-        val product1 = productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
-        val product2 = productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
-        val product3 = productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
+        // given
+        val product1 =
+            productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
+        val product2 =
+            productData.product.copy(idProduit = "2", isSubstitutable = true, pricePerUnit = 3.66)
+        val product3 =
+            productData.product.copy(idProduit = "3", isSubstitutable = false, pricePerUnit = 2.48)
 
-        val item1 = Item(product = product1,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item1 = Item(
+            product = product1,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = false,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
-        val item2 = Item(product = product2,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item2 = Item(
+            product = product2,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = false,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
-        val item3 = Item(product = product3,
-                         quantityIncrementCount = 1,
-                         acceptsSubstitution = false,
-                         isSynced = true,
-                         comment = "",
-                         seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME))
+        val item3 = Item(
+            product = product3,
+            quantityIncrementCount = 1,
+            acceptsSubstitution = false,
+            isSynced = true,
+            comment = "",
+            seller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)
+        )
 
         val shoppingCart = mock<ShoppingCart>()
 
         given(shoppingCart.getItems()).willReturn(listOf(item1, item2, item3))
 
-        val expected = UiCartV2(ITM_SELLER_NAME, 8.34, 2.0, "3 produits", mock(), UiSubstitution.UiSubstitutionV2(true))
-
-        //when
-        val uiCart = shoppingCart.getItems().toUiCartV2(locale = locale,
-                                                        currency = currency,
-                                                        resources = resources,
-                                                        totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-                                                        isUserSignedIn = true,
-                                                        economies = 2.0,
-                                                        sellerName = ITM_SELLER_NAME,
-                                                        cartAcceptsSubstationOptional = Optional(true)
+        val expected = UiCartV2(
+            ITM_SELLER_NAME,
+            8.34,
+            2.0,
+            "3 produits",
+            mock(),
+            UiSubstitution.UiSubstitutionV2(true)
         )
-        //then
+
+        // when
+        val uiCart = shoppingCart.getItems().toUiCartV2(
+            locale = locale,
+            currency = currency,
+            resources = resources,
+            totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
+            isUserSignedIn = true,
+            economies = 2.0,
+            sellerName = ITM_SELLER_NAME,
+            cartAcceptsSubstationOptional = Optional(true)
+        )
+        // then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
     }
 
-
     @Test
     fun should_not_have_substitution_header_when_user_not_signed() {
-        //given
+        // given
         val shoppingCart: ShoppingCart = mock()
         given(shoppingCart.getItems()).willReturn(emptyList())
 
-        val uiCart = shoppingCart.getItems().toUiCartV2(locale = locale,
-                                                        currency = currency,
-                                                        resources = resources,
-                                                        totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-                                                        isUserSignedIn = false,
-                                                        economies = 2.0,
-                                                        sellerName = ITM_SELLER_NAME,
-                                                        cartAcceptsSubstationOptional = Optional(true))
+        val uiCart = shoppingCart.getItems().toUiCartV2(
+            locale = locale,
+            currency = currency,
+            resources = resources,
+            totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
+            isUserSignedIn = false,
+            economies = 2.0,
+            sellerName = ITM_SELLER_NAME,
+            cartAcceptsSubstationOptional = Optional(true)
+        )
 
-        //then
+        // then
         Truth.assertThat(uiCart.uiSubstitution).isNull()
     }
 }

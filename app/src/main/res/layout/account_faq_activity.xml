@@ -4,31 +4,37 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModel" />
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/faq_layout"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/faq_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <androidx.appcompat.widget.Toolbar android:id="@id/toolbar"
+            <androidx.appcompat.widget.Toolbar
+                android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout visible="@{!model.loading}"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            visible="@{!model.loading}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/white"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <View android:id="@+id/gradient_background"
+            <View
+                android:id="@+id/gradient_background"
                 android:layout_width="0dp"
                 android:layout_height="121dp"
                 android:background="@drawable/faq_background_gradient"
@@ -36,7 +42,8 @@
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <View android:id="@+id/gradient_background_bottom"
+            <View
+                android:id="@+id/gradient_background_bottom"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:background="@drawable/faq_background_rounded"
@@ -45,7 +52,8 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent" />
 
-            <TextView android:id="@+id/text_faq_title_choose"
+            <TextView
+                android:id="@+id/text_faq_title_choose"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
@@ -56,7 +64,8 @@
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler_faq"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_faq"
                 autobind="@{model.faqEntriesList}"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -67,7 +76,8 @@
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/text_faq_title_choose" />
 
-            <TextView android:id="@+id/text_welcome"
+            <TextView
+                android:id="@+id/text_welcome"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
@@ -82,7 +92,8 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
 
-            <TextView android:layout_width="0dp"
+            <TextView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/value_16dp"
                 android:fontFamily="@font/opensans_regular"
@@ -96,7 +107,8 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <ProgressBar visible="@{model.loading}"
+        <ProgressBar
+            visible="@{model.loading}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center" />

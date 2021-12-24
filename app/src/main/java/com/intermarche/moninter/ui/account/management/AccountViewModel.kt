@@ -26,18 +26,26 @@ import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-class AccountViewModel(val userSession: UserSession,
-                       private val userProfile: UserProfile,
-                       private val storesManager: UserStoresManager,
-                       private val syncAccountInteractor: SyncAccountInteractor,
-                       appAuthConfiguration: AppAuthConfiguration,
-                       private val luckyCartUseCase: LuckyCartUseCase,
-                       private val onlinePreferences: OnlinePreferences,
-                       private val accountService: AccountService,
-                       val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
-                       signOutUseCase: SignOutUseCase,
-                       tagManager: TagManager,
-                       tagContext: TagContext) : SignOutViewModel(signOutUseCase = signOutUseCase, authConfig = appAuthConfiguration, luckyCartUseCase = luckyCartUseCase,  tagManager = tagManager, tagContext = tagContext) {
+class AccountViewModel(
+    val userSession: UserSession,
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager,
+    private val syncAccountInteractor: SyncAccountInteractor,
+    appAuthConfiguration: AppAuthConfiguration,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    private val onlinePreferences: OnlinePreferences,
+    private val accountService: AccountService,
+    val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
+    signOutUseCase: SignOutUseCase,
+    tagManager: TagManager,
+    tagContext: TagContext
+) : SignOutViewModel(
+    signOutUseCase = signOutUseCase,
+    authConfig = appAuthConfiguration,
+    luckyCartUseCase = luckyCartUseCase,
+    tagManager = tagManager,
+    tagContext = tagContext
+) {
 
     companion object {
         const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
@@ -48,13 +56,11 @@ class AccountViewModel(val userSession: UserSession,
 
     fun onResume() {
         compositeDisposable += syncAccountInteractor.doSync()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({}, Timber::e)
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe({}, Timber::e)
     }
 
-
     fun observeAccount(): Observable<Optional<Account>> = userProfile.observeAccount()
-
 
     fun observeStoreStatus(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
@@ -63,16 +69,18 @@ class AccountViewModel(val userSession: UserSession,
         return if (rcId.isBlank()) {
             Single.error(Throwable())
         } else accountService.getPELWalletUrl(rcId)
-                .onErrorResumeNext { throwable ->
-                    val exception = if (throwable is BadRequestException) {
-                        Gson().fromJson(throwable.errorBody, ErrorJson::class.java)?.errors?.firstOrNull()?.code?.let {
-                            if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
-                                PaylineNotConfiguredException(null, throwable)
-                            } else throwable
-                        } ?: throwable
-                    } else throwable
-                    Single.error(exception)
-                }
+            .onErrorResumeNext { throwable ->
+                val exception = if (throwable is BadRequestException) {
+                    Gson().fromJson(
+                        throwable.errorBody,
+                        ErrorJson::class.java
+                    )?.errors?.firstOrNull()?.code?.let {
+                        if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
+                            PaylineNotConfiguredException(null, throwable)
+                        } else throwable
+                    } ?: throwable
+                } else throwable
+                Single.error(exception)
+            }
     }
-
 }

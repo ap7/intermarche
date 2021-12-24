@@ -16,11 +16,13 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-class PaymentDetailsViewModel(cartPrice: Double,
-                              val fees: List<Fee>,
-                              val cashbackValue: Double,
-                              val discountValue: Double,
-                              val couponValue: Double) : AutobindedViewModel {
+class PaymentDetailsViewModel(
+    cartPrice: Double,
+    val fees: List<Fee>,
+    val cashbackValue: Double,
+    val discountValue: Double,
+    val couponValue: Double
+) : AutobindedViewModel {
     override val layout: Int = R.layout.payment_balance_details
     override val variable: Int = BR.paymentDetails
 
@@ -31,7 +33,7 @@ class PaymentDetailsViewModel(cartPrice: Double,
     val hasLoyaltyCashback = cashbackValue > 0
     val loyaltyCashback = (-cashbackValue).toPriceLabel(trim0s = true)
 
-    //TODO: test
+    // TODO: test
     val hasDiscount = discountValue > 0
     val discount = (-discountValue).toPriceLabel(trim0s = true)
 
@@ -43,7 +45,9 @@ class PaymentDetailsViewModel(cartPrice: Double,
     val hasFees = fees.isNotEmpty()
 
     val hasPreparationFees = sortedFees[PREPARATION] != null
-    fun getPreparationTextColor(context: Context, isEnabled: Boolean) = sortedFees[PREPARATION]?.amount?.toTextColor(context, isEnabled)
+    fun getPreparationTextColor(context: Context, isEnabled: Boolean) =
+        sortedFees[PREPARATION]?.amount?.toTextColor(context, isEnabled)
+
     fun getPreparationFeeAmount(context: Context) = sortedFees[PREPARATION]?.amount?.run {
         when {
             isFree -> {
@@ -59,19 +63,23 @@ class PaymentDetailsViewModel(cartPrice: Double,
         }
     }
 
-    fun getPreparationFeeAmountForRecap(context: Context) = sortedFees[PREPARATION]?.amount?.toLabel(context)
+    fun getPreparationFeeAmountForRecap(context: Context) =
+        sortedFees[PREPARATION]?.amount?.toLabel(context)
 
     val hasDeliveryFees = sortedFees[DELIVERY] != null
     fun getDeliveryFeeAmount(context: Context) = sortedFees[DELIVERY]?.amount?.toLabel(context)
-    fun getDeliveryFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[DELIVERY]?.amount?.toTextColor(context, isEnabled)
+    fun getDeliveryFeeTextColor(context: Context, isEnabled: Boolean) =
+        sortedFees[DELIVERY]?.amount?.toTextColor(context, isEnabled)
 
     val hasLiquidFees = sortedFees[VOLUME] != null
     fun getLiquidFeeAmount(context: Context) = sortedFees[VOLUME]?.amount?.toLabel(context)
-    fun getLiquidFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[VOLUME]?.amount?.toTextColor(context, isEnabled)
+    fun getLiquidFeeTextColor(context: Context, isEnabled: Boolean) =
+        sortedFees[VOLUME]?.amount?.toTextColor(context, isEnabled)
 
     val hasFloorFees = sortedFees[LOCATION] != null
     fun getFloorFeeAmount(context: Context) = sortedFees[LOCATION]?.amount?.toLabel(context)
-    fun getFloorFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[LOCATION]?.amount?.toTextColor(context, isEnabled)
+    fun getFloorFeeTextColor(context: Context, isEnabled: Boolean) =
+        sortedFees[LOCATION]?.amount?.toTextColor(context, isEnabled)
 
     @VisibleForTesting
     val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }
@@ -103,14 +111,15 @@ class PaymentDetailsViewModel(cartPrice: Double,
     }
 }
 
-private fun Double.toPriceLabel(trim0s: Boolean = false): String = PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)
+private fun Double.toPriceLabel(trim0s: Boolean = false): String =
+    PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)
 
 private fun Amount.toLabel(context: Context): String =
-        when {
-            isFree -> context.getString(R.string.free)
-            value == 0.0 -> context.getString(R.string.free_fee)
-            else -> PriceFormatter.format(Locale.getDefault(), currency, this.value)
-        }
+    when {
+        isFree -> context.getString(R.string.free)
+        value == 0.0 -> context.getString(R.string.free_fee)
+        else -> PriceFormatter.format(Locale.getDefault(), currency, this.value)
+    }
 
 private fun Amount.toTextColor(context: Context, isEnabled: Boolean = true): Int {
     return if (isEnabled) {

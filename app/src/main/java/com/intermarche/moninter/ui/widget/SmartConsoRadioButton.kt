@@ -14,7 +14,11 @@ import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.convertDpToPixel
 
-class SmartConsoRadioButton @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : FrameLayout(context, attrs, defStyleAttr) {
+class SmartConsoRadioButton @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : FrameLayout(context, attrs, defStyleAttr) {
 
     private val background: View
     private val radioButton: RadioButton
@@ -26,10 +30,12 @@ class SmartConsoRadioButton @JvmOverloads constructor(context: Context, attrs: A
 
     private var defaultColorTint = ContextCompat.getColor(context, R.color.grey_border)
     private var defaultSelectedColorTint = ContextCompat.getColor(context, R.color.filter_group)
-    private var defaultUnselectedColorTint = ContextCompat.getColor(context, android.R.color.transparent)
+    private var defaultUnselectedColorTint =
+        ContextCompat.getColor(context, android.R.color.transparent)
 
     init {
-        LayoutInflater.from(context).inflate(R.layout.smartconso_preferences_filter_radio_button, this, true)
+        LayoutInflater.from(context)
+            .inflate(R.layout.smartconso_preferences_filter_radio_button, this, true)
 
         background = findViewById(R.id.tile_background)
         radioButton = findViewById(R.id.radio_button_questions_type_answered)
@@ -43,7 +49,8 @@ class SmartConsoRadioButton @JvmOverloads constructor(context: Context, attrs: A
             image.setImageDrawable(attributes.getDrawable(R.styleable.SmartConsoRadioButton_radioLogo))
         }
         if (attributes.hasValue(R.styleable.SmartConsoRadioButton_radioCheck)) {
-            radioButton.isChecked = attributes.getBoolean(R.styleable.SmartConsoRadioButton_radioCheck, false)
+            radioButton.isChecked =
+                attributes.getBoolean(R.styleable.SmartConsoRadioButton_radioCheck, false)
         }
         attributes.recycle()
 
@@ -66,7 +73,10 @@ class SmartConsoRadioButton @JvmOverloads constructor(context: Context, attrs: A
     }
 
     private fun setTint() {
-        val colorStateList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_enabled)), intArrayOf(defaultSelectedColorTint))
+        val colorStateList = ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_enabled)),
+            intArrayOf(defaultSelectedColorTint)
+        )
         val backgroundImage = image.background
         if (backgroundImage is GradientDrawable) {
             backgroundImage.setColor(defaultColorTint)
@@ -105,5 +115,4 @@ class SmartConsoRadioButton @JvmOverloads constructor(context: Context, attrs: A
     fun setRadioCheck(boolean: Boolean) {
         radioButton.isChecked = boolean
     }
-
 }

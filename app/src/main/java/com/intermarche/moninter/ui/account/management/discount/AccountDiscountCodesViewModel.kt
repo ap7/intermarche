@@ -19,7 +19,10 @@ import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
-class AccountDiscountCodesViewModel(private val interactor: GetUserDiscountCodesInteractor, private val userStoresManager: UserStoresManager) : BaseObservable() {
+class AccountDiscountCodesViewModel(
+    private val interactor: GetUserDiscountCodesInteractor,
+    private val userStoresManager: UserStoresManager
+) : BaseObservable() {
 
     val isLoading = ObservableBoolean(false)
 
@@ -40,7 +43,6 @@ class AccountDiscountCodesViewModel(private val interactor: GetUserDiscountCodes
 
     var onShowDetails: (BenefitCode) -> Unit = {}
 
-
     /* ****************************************
      * Core
      * ****************************************/
@@ -49,16 +51,16 @@ class AccountDiscountCodesViewModel(private val interactor: GetUserDiscountCodes
     fun loadData() {
         compositeDisposable.clear()
         compositeDisposable +=
-                userStoresManager.observeStoreStatus()
-                        .doOnNext(::updateStore)
-                        .switchMapSingle {
-                            interactor.execute()
-                                    .doOnSubscribe { isLoading.set(true) }
-                                    .doFinally { isLoading.set(false) }
-                        }
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe(::onResult, ::onError)
+            userStoresManager.observeStoreStatus()
+                .doOnNext(::updateStore)
+                .switchMapSingle {
+                    interactor.execute()
+                        .doOnSubscribe { isLoading.set(true) }
+                        .doFinally { isLoading.set(false) }
+                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(::onResult, ::onError)
     }
 
     fun tearDown() {
@@ -71,9 +73,9 @@ class AccountDiscountCodesViewModel(private val interactor: GetUserDiscountCodes
     private fun onResult(result: List<BenefitCode>) {
         emptyState = if (result.isEmpty()) {
             EmptyStateViewModel(
-                    titleRes = R.string.account_discount_codes_none,
-                    infoRes = R.string.account_discount_codes_none_details,
-                    imageRes = R.drawable.img_discount_codes_empty
+                titleRes = R.string.account_discount_codes_none,
+                infoRes = R.string.account_discount_codes_none_details,
+                imageRes = R.drawable.img_discount_codes_empty
             )
         } else {
             null
@@ -91,16 +93,14 @@ class AccountDiscountCodesViewModel(private val interactor: GetUserDiscountCodes
 
     private fun onError(throwable: Throwable) {
         emptyState = EmptyStateViewModel(
-                titleRes = throwable.toCommonErrorStringRes(false),
-                actions = listOf(
-                        ActionViewModel(
-                                actionRes = R.string.retry,
-                                isPrimary = false,
-                                onClick = ::loadData
-                        )
+            titleRes = throwable.toCommonErrorStringRes(false),
+            actions = listOf(
+                ActionViewModel(
+                    actionRes = R.string.retry,
+                    isPrimary = false,
+                    onClick = ::loadData
                 )
+            )
         )
     }
-
 }
-

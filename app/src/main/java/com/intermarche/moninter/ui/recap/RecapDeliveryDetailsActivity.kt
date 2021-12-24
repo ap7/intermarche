@@ -16,17 +16,18 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class RecapDeliveryDetailsActivity : CheckoutFlowActivity(R.layout.activity_recap_delivery_details) {
+class RecapDeliveryDetailsActivity :
+    CheckoutFlowActivity(R.layout.activity_recap_delivery_details) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
 
-    //No need for this model
+    // No need for this model
     @Inject
     override lateinit var viewModel: CheckoutViewModel
 
-    @Inject lateinit var viewModelFactory: RecapDeliveryViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: RecapDeliveryViewModelFactory
     lateinit var recapDeliveryViewModel: RecapDeliveryViewModel
 
     private val bindings by bind<ActivityRecapDeliveryDetailsBinding>(R.id.recap_delivery_details_activity)
@@ -62,13 +63,15 @@ class RecapDeliveryDetailsActivity : CheckoutFlowActivity(R.layout.activity_reca
     }
 
     private fun setupActions() {
-        recapDeliveryViewModel.actionNext.observe(this, EventObserver {
-            onNext()
-        })
+        recapDeliveryViewModel.actionNext.observe(
+            this,
+            EventObserver {
+                onNext()
+            }
+        )
     }
 
     fun onNext() {
         goTo(RecapAddressActivity.createIntent(this), 1)
     }
-
 }

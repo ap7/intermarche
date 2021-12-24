@@ -11,7 +11,7 @@ class CountryFieldTest {
     private val country1 = Country("MG", "Midgard")
     private val country2 = Country("CL", "Middle Earth")
     private val country3 = Country("ME", "Mos Espa")
-    private val allCountries =  listOf(country1, country2, country3)
+    private val allCountries = listOf(country1, country2, country3)
 
     private val field = CountryField(allCountries)
 

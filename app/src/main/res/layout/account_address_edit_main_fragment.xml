@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel" />
     </data>
 
     <LinearLayout
@@ -38,12 +38,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@{model.cityViewModel.zipCode}"
-                tools:text="02430"
-                />
+                tools:text="02430" />
 
             <androidx.legacy.widget.Space
                 android:layout_width="@dimen/value_16dp"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content" />
 
             <TextView
                 android:layout_width="0dp"
@@ -52,8 +51,7 @@
                 android:ellipsize="end"
                 android:singleLine="true"
                 android:text="@{model.cityViewModel.city}"
-                tools:text="Gauchy"
-                />
+                tools:text="Gauchy" />
 
             <ImageButton
                 style="@style/AppTheme.ImageButton.NoBg"
@@ -61,13 +59,12 @@
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/modify"
                 android:onClick="@{() -> model.onEditRestrictedPart()}"
-                android:src="@drawable/ic_modify"
-                />
+                android:src="@drawable/ic_modify" />
         </LinearLayout>
 
         <!-- Label -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-			android:id="@+id/account_address_edit_label"
+            android:id="@+id/account_address_edit_label"
             fieldValidator="@{model.labelValidator}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -84,7 +81,7 @@
                 android:inputType="textPostalAddress"
                 android:text="@={model.label}">
 
-                <requestFocus/>
+                <requestFocus />
             </com.google.android.material.textfield.TextInputEditText>
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -99,8 +96,7 @@
             android:layout_gravity="bottom"
             android:hint="@string/account_address_edit_type"
             app:isEmptyAllowed="false"
-            app:isRequired="true"
-            />
+            app:isRequired="true" />
 
 
         <LinearLayout
@@ -121,8 +117,7 @@
                 android:layout_weight="1"
                 android:hint="@string/account_address_edit_floor"
                 app:isEmptyAllowed="true"
-                app:isRequired="true"
-                />
+                app:isRequired="true" />
 
             <!-- Digicode -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextCounterLayout
@@ -143,8 +138,7 @@
                     android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 "
                     android:hint="@string/account_address_edit_digicode"
                     android:inputType="textVisiblePassword"
-                    android:text="@={model.digicode}"
-                    />
+                    android:text="@={model.digicode}" />
             </com.intermarche.moninter.ui.shared.views.form.FormTextCounterLayout>
 
         </LinearLayout>
@@ -156,8 +150,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_8dp"
             android:checked="@={model.hasElevator}"
-            android:text="@string/account_address_edit_elevator"
-            />
+            android:text="@string/account_address_edit_elevator" />
 
         <!-- Building -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -173,8 +166,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_building"
                 android:inputType="textPostalAddress"
-                android:text="@={model.building}"
-                />
+                android:text="@={model.building}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Main address -->
@@ -192,13 +184,12 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_main"
                 android:inputType="textPostalAddress"
-                android:text="@={model.mainAddress}"
-                />
+                android:text="@={model.mainAddress}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Post Box -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-			android:id="@+id/account_address_edit_address"
+            android:id="@+id/account_address_edit_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -210,8 +201,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_postbox"
                 android:inputType="textPostalAddress"
-                android:text="@={model.postBox}"
-                />
+                android:text="@={model.postBox}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Zipcode -->
@@ -230,25 +220,23 @@
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
-					android:id="@+id/account_address_edit_zipcode"
+                    android:id="@+id/account_address_edit_zipcode"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_zipcode"
                     android:inputType="number"
-                    android:text="@={model.cityViewModel.zipCode}"
-                    />
+                    android:text="@={model.cityViewModel.zipCode}" />
 
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <ProgressBar
-				android:id="@+id/account_address_edit_zipcode_progress"
+                android:id="@+id/account_address_edit_zipcode_progress"
                 visible="@{model.cityViewModel.isLoading}"
                 android:layout_width="@dimen/value_24dp"
                 android:layout_height="@dimen/value_24dp"
                 android:layout_gravity="end|center_vertical"
-                android:layout_margin="@dimen/value_8dp"
-                />
+                android:layout_margin="@dimen/value_8dp" />
         </FrameLayout>
 
         <Button
@@ -260,8 +248,7 @@
             android:minHeight="0dp"
             android:onClick="@{() -> model.cityViewModel.retry()}"
             android:padding="0dp"
-            android:text="@string/retry"
-            />
+            android:text="@string/retry" />
 
         <!-- City -->
         <com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -274,8 +261,7 @@
             android:enabled="@{!model.cityViewModel.cities.isEmpty()}"
             android:hint="@string/account_address_edit_city"
             app:isEmptyAllowed="true"
-            app:isRequired="true"
-            />
+            app:isRequired="true" />
 
         <!-- Country -->
         <com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -286,8 +272,7 @@
             android:layout_height="wrap_content"
             android:hint="@string/account_address_edit_country"
             app:isEmptyAllowed="false"
-            app:isRequired="true"
-            />
+            app:isRequired="true" />
 
         <!-- Comment -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -308,8 +293,7 @@
                 android:maxLength="@integer/delivery_address_message_max_length"
                 android:maxLines="5"
                 android:minLines="2"
-                android:text="@={model.advice}"
-                />
+                android:text="@={model.advice}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Favorite -->
@@ -318,8 +302,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@={model.isFavorite()}"
-            android:text="@string/account_address_edit_favorite"
-            />
+            android:text="@string/account_address_edit_favorite" />
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             style="@style/AppTheme.Button"
@@ -327,7 +310,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.validate()}"
-            android:text="@string/account_address_edit_save"/>
+            android:text="@string/account_address_edit_save" />
 
         <Button
             style="@style/AppTheme.Button.Borderless"
@@ -336,8 +319,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:onClick="@{() -> model.deleteAdress()}"
-            android:text="@string/delete_shipping_adress"
-            />
+            android:text="@string/delete_shipping_adress" />
 
     </LinearLayout>
 </layout>

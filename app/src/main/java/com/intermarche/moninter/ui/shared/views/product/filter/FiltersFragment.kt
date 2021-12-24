@@ -18,10 +18,13 @@ import javax.inject.Inject
 
 class FiltersFragment(
     private val viewModelFactory: FiltersViewModelFactory
-    ): DialogFragment() {
+) : DialogFragment() {
 
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var tagContext: TagContext
+    @Inject
+    lateinit var tagManager: TagManager
+
+    @Inject
+    lateinit var tagContext: TagContext
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -59,7 +62,7 @@ class FiltersFragment(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.singleEvent.observe(this) {
-            when(it) {
+            when (it) {
                 FiltersViewModel.SingleEvent.Close -> dismiss()
                 FiltersViewModel.SingleEvent.TagSendFilterButtonPressed ->
                     tagManager.sendFilterButtonPressed()

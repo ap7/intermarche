@@ -4,7 +4,8 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.recommendation.RecommendationListViewModel" />
     </data>
 
@@ -13,24 +14,27 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <include layout="@layout/view_paging_adapter_error_message"
+        <include
+            layout="@layout/view_paging_adapter_error_message"
             app:visible="@{model.errorStateViewModel!=null &amp;&amp; !model.loading}"
             app:model="@{model.errorStateViewModel}" />
 
-        <androidx.recyclerview.widget.RecyclerView android:layout_width="0dp"
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="0dp"
             android:layout_height="0dp"
             visible="@{model.errorStateViewModel==null &amp;&amp; !model.loading &amp;&amp; model.emptyStateViewModel == null}"
             whenNotVisible='@{"invisible"}'
-			layoutManager="@{model.getLayoutManager(context)}"
+            layoutManager="@{model.getLayoutManager(context)}"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-			autobind="@{model.viewModels}"
+            autobind="@{model.viewModels}"
             itemDecoration="@{model.getDecorations(context)}"
             tools:context=".ui.recommendation.RecommendationProductListFragment" />
 
-        <ProgressBar android:layout_width="wrap_content"
+        <ProgressBar
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

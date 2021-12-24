@@ -15,8 +15,12 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.use
 
 @BindingMethods(
-        BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading"),
-        BindingMethod(type = LoadingButton::class, attribute = "enabledWithStyle", method = "setEnabledWithStyle")
+    BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading"),
+    BindingMethod(
+        type = LoadingButton::class,
+        attribute = "enabledWithStyle",
+        method = "setEnabledWithStyle"
+    )
 )
 class LoadingButton : GATagButtonView {
 
@@ -24,11 +28,19 @@ class LoadingButton : GATagButtonView {
         init(context, null, 0)
     }
 
-    constructor(context: Context, attrs: AttributeSet) : super(context, attrs, R.attr.progressButtonStyle) {
+    constructor(context: Context, attrs: AttributeSet) : super(
+        context,
+        attrs,
+        R.attr.progressButtonStyle
+    ) {
         init(context, attrs, R.attr.progressButtonStyle)
     }
 
-    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(
+        context,
+        attrs,
+        defStyleAttr
+    ) {
         init(context, attrs, defStyleAttr)
     }
 
@@ -46,9 +58,14 @@ class LoadingButton : GATagButtonView {
     private fun init(context: Context, attrs: AttributeSet?, defStyleAttr: Int) {
         attrs?.let {
             context.obtainStyledAttributes(attrs, R.styleable.LoadingButton, defStyleAttr, 0).use {
-                params.spinningBarWidth = getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
-                params.spinningBarColor = getColor(R.styleable.LoadingButton_itm_spinner_color, context.getColorCompat(R.color.white))
-                params.paddingProgress = getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
+                params.spinningBarWidth =
+                    getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
+                params.spinningBarColor = getColor(
+                    R.styleable.LoadingButton_itm_spinner_color,
+                    context.getColorCompat(R.color.white)
+                )
+                params.paddingProgress =
+                    getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
             }
             context
         }
@@ -71,9 +88,11 @@ class LoadingButton : GATagButtonView {
 
     private fun drawIndeterminateProgress(canvas: Canvas) {
         if (spinnerDrawable == null || !spinnerDrawable!!.isRunning) {
-            spinnerDrawable = LoadingSpinnerDrawable(this,
-                                                     params.spinningBarWidth,
-                                                     params.spinningBarColor).apply {
+            spinnerDrawable = LoadingSpinnerDrawable(
+                this,
+                params.spinningBarWidth,
+                params.spinningBarColor
+            ).apply {
 
                 val offset = (width - height) / 2
 
@@ -106,7 +125,14 @@ class LoadingButton : GATagButtonView {
             stopAnimation()
         }
         wording = params.wording
-        params.drawables?.let { setCompoundDrawablesWithIntrinsicBounds(it[0], it[1], it[2], it[3]) }
+        params.drawables?.let {
+            setCompoundDrawablesWithIntrinsicBounds(
+                it[0],
+                it[1],
+                it[2],
+                it[3]
+            )
+        }
         isClickable = true
     }
 
@@ -126,7 +152,6 @@ class LoadingButton : GATagButtonView {
         isClickable = false
         invalidate()
     }
-
 
     fun dispose() {
         spinnerDrawable?.dispose()
@@ -155,5 +180,4 @@ class LoadingButton : GATagButtonView {
         this.alpha = if (isEnabled) 1.0F else 0.5F
         this.isEnabled = isEnabled
     }
-
 }

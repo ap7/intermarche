@@ -2,14 +2,21 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.account.ordersList.OrderPlacedCreationInProgressItemView" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.ordersList.OrderPlacedCreationInProgressItemView" />
     </data>
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:padding="@dimen/value_16dp"
         android:layout_height="wrap_content">
 
-        <TextView android:fontFamily="@font/intermarche_bold"
+        <TextView
+            android:fontFamily="@font/intermarche_bold"
             android:id="@+id/commande_id"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
@@ -17,9 +24,11 @@
             android:textSize="15sp"
             android:text="@{@string/order_recap_number(model.transactionId)}"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" tools:text="N°123456789" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="N°123456789" />
 
-        <TextView android:fontFamily="@font/opensans_bold"
+        <TextView
+            android:fontFamily="@font/opensans_bold"
             android:id="@+id/textView14"
             android:layout_height="wrap_content"
             android:layout_width="0dp"
@@ -29,9 +38,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:text="@{model.getStatusText(context)}"
             app:layout_constraintStart_toEndOf="@+id/commande_id"
-            app:layout_constraintTop_toTopOf="@+id/commande_id" tools:text="En cours de préparation" />
+            app:layout_constraintTop_toTopOf="@+id/commande_id"
+            tools:text="En cours de préparation" />
 
-        <TextView android:layout_width="0dp"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

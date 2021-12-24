@@ -33,16 +33,20 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class StickersActivity: NavigableActivity(R.layout.stickers_activity,
-                                          Type.ACCOUNT, false, false) {
+class StickersActivity : NavigableActivity(
+    R.layout.stickers_activity,
+    Type.ACCOUNT, false, false
+) {
     companion object {
-        fun createIntent(source: Activity,
-                         filterOperationCode: String? = null,
-                         navTabType: Type = Type.ACCOUNT) = source.intentFor<StickersActivity>()
-                .apply {
-                    putExtra(PARAM_FILTER_OPERATION_CODE, filterOperationCode)
-                    putExtra(PARAM_NAVTAB_TYPE, navTabType)
-                }
+        fun createIntent(
+            source: Activity,
+            filterOperationCode: String? = null,
+            navTabType: Type = Type.ACCOUNT
+        ) = source.intentFor<StickersActivity>()
+            .apply {
+                putExtra(PARAM_FILTER_OPERATION_CODE, filterOperationCode)
+                putExtra(PARAM_NAVTAB_TYPE, navTabType)
+            }
 
         private const val TAG_FRAGMENT_MANUAL = "TAG_FRAGMENT_MANUAL"
         private const val REQUEST_CODE_SHARE_STICKERS = 1000
@@ -51,22 +55,22 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         private const val PARAM_NAVTAB_TYPE = "navtab_type"
     }
 
-
     private lateinit var binding: StickersActivityBinding
-    @Inject lateinit var viewModelFactory: StickersViewModelFactoryBuilder
+
+    @Inject
+    lateinit var viewModelFactory: StickersViewModelFactoryBuilder
     private val viewModel by viewModels<StickersViewModel> {
         viewModelFactory.build(intent.getStringExtra(PARAM_FILTER_OPERATION_CODE))
     }
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
         type = intent.getSerializableExtra(PARAM_NAVTAB_TYPE) as? Type ?: type
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-
 
         binding = StickersActivityBinding.bind(findViewById(R.id.root))
         binding.lifecycleOwner = this
@@ -79,22 +83,33 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
             setNavigationOnClickListener { viewModel.onClickBack() }
         }
 
-        viewModel.toast.observe(this, EventObserver {
-            displaySnackbar(it)
-        })
+        viewModel.toast.observe(
+            this,
+            EventObserver {
+                displaySnackbar(it)
+            }
+        )
         viewModel.actionFinish.observe(this, Observer { if (it) finish() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
-        viewModel.actionGoToShop.observe(this, EventObserver {
-            goTo(ShopActivity.createIntent(this, it, contextType = type))
-        })
-        viewModel.actionGoToShare.observe(this, EventObserver {
-            goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)
-        })
+        viewModel.actionGoToShop.observe(
+            this,
+            EventObserver {
+                goTo(ShopActivity.createIntent(this, it, contextType = type))
+            }
+        )
+        viewModel.actionGoToShare.observe(
+            this,
+            EventObserver {
+                goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)
+            }
+        )
 
         if (viewModel.isShowManualOnStart) {
             showManual()
-            tagManager.tagEvent(this,
-                                getString(R.string.interaction_stickers_open_manual_at_first_launch))
+            tagManager.tagEvent(
+                this,
+                getString(R.string.interaction_stickers_open_manual_at_first_launch)
+            )
         }
 
         val adapter = AutobindedViewModelAdapter(this)
@@ -106,7 +121,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         snapHelper.attachToRecyclerView(binding.carousel)
 
         // Manage page indicator selection.
-        binding.carousel.addOnScrollListener(object: RecyclerView.OnScrollListener() {
+        binding.carousel.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 var itemPosition = layoutManager.findFirstCompletelyVisibleItemPosition()
@@ -117,21 +132,27 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
             }
         })
 
-        viewModel.stickers.observe(this, Observer {
-            setupPageIndicator(it.size)
-            adapter.replaceData(it, false)
+        viewModel.stickers.observe(
+            this,
+            Observer {
+                setupPageIndicator(it.size)
+                adapter.replaceData(it, false)
 
-            // Highlight are shown on stickers item.
-            viewModel.actionShowOnboarding.removeObservers(this)
-            if (it.firstOrNull() is StickersItemViewModel) {
-                viewModel.actionShowOnboarding.observe(this, EmptyEventObserver { showOnboarding() })
+                // Highlight are shown on stickers item.
+                viewModel.actionShowOnboarding.removeObservers(this)
+                if (it.firstOrNull() is StickersItemViewModel) {
+                    viewModel.actionShowOnboarding.observe(
+                        this,
+                        EmptyEventObserver { showOnboarding() }
+                    )
+                }
             }
-        })
+        )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        when(requestCode) {
+        when (requestCode) {
             REQUEST_CODE_SHARE_STICKERS -> {
                 data?.getStringExtra(ARG_RESULT_MESSAGE)?.let { message ->
                     when (resultCode) {
@@ -140,7 +161,8 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
                             viewModel.refreshBalances()
                             displaySnackbar(message)
                         }
-                        else -> {}
+                        else -> {
+                        }
                     }
                 }
             }
@@ -161,11 +183,13 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when(item.itemId) {
+        when (item.itemId) {
             R.id.manual -> {
-                tagManager.tagEvent(this,
-                                    getString(R.string.interaction_stickers_open_manual),
-                                    getString(R.string.event_label_access))
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_stickers_open_manual),
+                    getString(R.string.event_label_access)
+                )
                 showManual()
             }
             R.id.highlight -> showOnboarding()
@@ -173,20 +197,23 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         return true
     }
 
-
-    //================================================
+    // ================================================
     // Internal
-    //================================================
+    // ================================================
 
     private fun showManual() {
-        tagManager.tagEvent(this,
-                            getString(R.string.interaction_stickers_show_manual))
+        tagManager.tagEvent(
+            this,
+            getString(R.string.interaction_stickers_show_manual)
+        )
         StickersManualFragment().show(supportFragmentManager, TAG_FRAGMENT_MANUAL)
     }
 
     private fun showOnboarding() {
-        tagManager.tagEvent(this,
-            getString(R.string.interaction_stickers_show_onboarding))
+        tagManager.tagEvent(
+            this,
+            getString(R.string.interaction_stickers_show_onboarding)
+        )
         showOnboardingCountDown()
     }
 
@@ -196,8 +223,10 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
             builder.append("   ")
             getDrawable(drawableRes)?.let { drawable ->
                 drawable.setBounds(0, 0, convertDpToPixel(16), convertDpToPixel(16))
-                builder.setSpan(ImageSpan(drawable),
-                                startLine, startLine + 1, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                builder.setSpan(
+                    ImageSpan(drawable),
+                    startLine, startLine + 1, Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                )
             }
         }
 
@@ -213,15 +242,17 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         appendDrawable(builder, R.drawable.ic_time_remaining_error)
         builder.append(getString(R.string.stickers_highlight_countdown_red))
 
-        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.remaining_value)?.let { viewbounds ->
-            highlightUtils.showHighlightView(
+        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.remaining_value)
+            ?.let { viewbounds ->
+                highlightUtils.showHighlightView(
                     this, viewbounds,
                     getString(R.string.stickers_highlight_countdown_title),
                     builder,
                     { view: TapTargetView?, userInitiated: Boolean ->
                         showOnboardingCounter()
-                    })
-        }
+                    }
+                )
+            }
     }
 
     private fun showOnboardingCounter() {

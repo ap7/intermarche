@@ -12,25 +12,26 @@ import timber.log.Timber
 /**
  * A set of tasks that will send tags upon certain events
  */
-class TagTasks(private val storesManager: UserStoresManager, private val tagManager: TagManager) : StartAppWorker() {
-
+class TagTasks(private val storesManager: UserStoresManager, private val tagManager: TagManager) :
+    StartAppWorker() {
 
     override fun work() {
         compositeDisposable += storesManager.observeStoreStatus()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.computation())
-                .filter { it is StorePresent }
-                .distinctUntilChanged()
-                .subscribe({ tagManager.sendUserActiveStore() }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
-                })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.computation())
+            .filter { it is StorePresent }
+            .distinctUntilChanged()
+            .subscribe({ tagManager.sendUserActiveStore() }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeStoreStatus()"
+                )
+            })
     }
-
 
     override fun tearDown() {
         tagManager.sendTerminate()
         super.tearDown()
     }
-
 }

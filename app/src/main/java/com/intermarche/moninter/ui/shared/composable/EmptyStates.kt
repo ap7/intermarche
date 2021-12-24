@@ -2,7 +2,16 @@ package com.intermarche.moninter.ui.shared.composable
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.material.MaterialTheme
@@ -45,7 +54,8 @@ fun EmptyState(
     desc: Any? = null,
     imageRef: Int = R.drawable.img_no_product,
     primaryActionLabel: Any? = null,
-    primaryAction: (() -> Unit)? = null) {
+    primaryAction: (() -> Unit)? = null
+) {
 
     EmptyStateView(
         title = toAnnotatedString(label = title),
@@ -97,7 +107,8 @@ private fun EmptyStateView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(70.dp)
-                    .padding(top = 24.dp))
+                    .padding(top = 24.dp)
+            )
         }
     }
 }
@@ -139,7 +150,10 @@ fun HorizontalLoadingBar() {
 
 @Preview
 @Composable
-fun Loader(modifier: Modifier = Modifier, colorBackground: Color = colorResource(R.color.white_eighty)) {
+fun Loader(
+    modifier: Modifier = Modifier,
+    colorBackground: Color = colorResource(R.color.white_eighty)
+) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -149,7 +163,6 @@ fun Loader(modifier: Modifier = Modifier, colorBackground: Color = colorResource
         CircularProgressIndicator()
     }
 }
-
 
 data class EmptyStateModel(
     val title: Any? = null,
@@ -183,7 +196,11 @@ private fun display() {
 private fun displayError() {
     MonInterTheme {
         Column {
-            ErrorState(descRef = null, onClickPrimaryAction = {}, throwable = NetworkUnavailableException(""))
+            ErrorState(
+                descRef = null,
+                onClickPrimaryAction = {},
+                throwable = NetworkUnavailableException("")
+            )
         }
     }
 }
@@ -194,9 +211,11 @@ fun PresentEmptyStates() {
     MonInterTheme {
         Column {
             EmptyState()
-            ErrorState(descRef = null, onClickPrimaryAction = {}, throwable = NetworkUnavailableException(""))
+            ErrorState(
+                descRef = null,
+                onClickPrimaryAction = {},
+                throwable = NetworkUnavailableException("")
+            )
         }
     }
 }
-
-

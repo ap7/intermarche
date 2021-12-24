@@ -27,7 +27,8 @@ fun InfoCard(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
         color = colorResource(id = R.color.orange50_bg_warning),
-        border = BorderStroke(1.dp, colorResource(id = R.color.golden))) {
+        border = BorderStroke(1.dp, colorResource(id = R.color.golden))
+    ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier

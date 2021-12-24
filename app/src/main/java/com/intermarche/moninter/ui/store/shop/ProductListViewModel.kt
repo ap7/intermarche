@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -19,18 +18,30 @@ abstract class ProductListViewModelFactory() {
 }
 
 class ProductListViewModelShopFactory(
-        private val shopRepository: ShopRepository,
-        val shoppingCart: ShoppingCart,
-        private val locale: Locale,
-        private val resources: AndroidResources,
-        private val exceptionReporter: ExceptionReporter,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val storesManager: UserStoresManager,
-        private val luckyCartUseCase: LuckyCartUseCase,
-        val remoteParamsUseCase: RemoteParamsUseCase,
+    private val shopRepository: ShopRepository,
+    val shoppingCart: ShoppingCart,
+    private val locale: Locale,
+    private val resources: AndroidResources,
+    private val exceptionReporter: ExceptionReporter,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val storesManager: UserStoresManager,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    val remoteParamsUseCase: RemoteParamsUseCase,
 ) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList<Any?> {
-        return BaseViewModelProductList(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, luckyCartUseCase = luckyCartUseCase, modeFilter = CATEGORY, remoteParamsUseCase = remoteParamsUseCase)
+        return BaseViewModelProductList(
+            shopRepository,
+            shoppingCart,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession,
+            tagContext,
+            storesManager,
+            luckyCartUseCase = luckyCartUseCase,
+            modeFilter = CATEGORY,
+            remoteParamsUseCase = remoteParamsUseCase
+        )
     }
 }

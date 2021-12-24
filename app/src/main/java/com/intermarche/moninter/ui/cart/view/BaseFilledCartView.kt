@@ -14,10 +14,13 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.ui.cart.*
+import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.CARD_BENEFIT
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.COLLECTOR
 import com.intermarche.moninter.ui.cart.BenefitItemView.BenefitType.DISCOUNT
+import com.intermarche.moninter.ui.cart.UiCartBenefits
+import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.view.BaseFilledCartView.HeaderView.Callbacks
 import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
@@ -28,15 +31,17 @@ import com.intermarche.moninter.ui.widget.GATagTextView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
-abstract class BaseFilledCartView(private val view: RecyclerView,
-                                  private val modifyItemQuantity: (ShoppingCart.Item) -> Unit,
-                                  private val deleteItem: (ShoppingCart.Item) -> Unit,
-                                  private val showProductCategory: (ProductCategory) -> Unit,
-                                  private val replaceItem: (ShoppingCart.Item) -> Unit,
-                                  private val onSubstitutionClicked: () -> Unit,
-                                  private val addCommentClicked: (ShoppingCart.Item) -> Unit,
-                                  private val deleteUnavailableItems: () -> Unit,
-                                  private val onProductClicked: (Product) -> Unit) {
+abstract class BaseFilledCartView(
+    private val view: RecyclerView,
+    private val modifyItemQuantity: (ShoppingCart.Item) -> Unit,
+    private val deleteItem: (ShoppingCart.Item) -> Unit,
+    private val showProductCategory: (ProductCategory) -> Unit,
+    private val replaceItem: (ShoppingCart.Item) -> Unit,
+    private val onSubstitutionClicked: () -> Unit,
+    private val addCommentClicked: (ShoppingCart.Item) -> Unit,
+    private val deleteUnavailableItems: () -> Unit,
+    private val onProductClicked: (Product) -> Unit
+) {
 
     companion object {
         const val HEADER_UNAVAILABLE_ID = "x-unavailable_products"
@@ -50,14 +55,16 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
         view.apply {
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-            ItemTouchHelper(SwipeDismissCallbacks(
+            ItemTouchHelper(
+                SwipeDismissCallbacks(
                     context = context,
                     isDismissable = { position -> getCartItem(position) is UiCartItem },
                     deleteItem = { position ->
                         deleteItem((getCartItem(position) as UiCartItem).cartItem)
                         removeCartItem(position)
                     }
-            )).attachToRecyclerView(this)
+                )
+            ).attachToRecyclerView(this)
         }
     }
 
@@ -78,11 +85,11 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
             scrollToProduct(ean13)
             deferredScrollTo = null
         }
-
     }
 
     internal fun scrollToProduct(ean13: String) {
-        val indexOfProduct = getCartItems().indexOfFirst { it is UiCartItem && it.cartItem.product.idProduit == ean13 }
+        val indexOfProduct =
+            getCartItems().indexOfFirst { it is UiCartItem && it.cartItem.product.idProduit == ean13 }
         if (indexOfProduct > -1) {
             deferredScrollTo = null
             view.smoothScrollToPosition(indexOfProduct)
@@ -110,12 +117,13 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
             override fun onShowProductCategory(productCategory: ProductCategory) {
                 showProductCategory(productCategory)
             }
-
         }
     }
 
-    class DiffUtilCallback(private val oldItems: List<Item>,
-                           private val newItems: List<Item>) : DiffUtil.Callback() {
+    class DiffUtilCallback(
+        private val oldItems: List<Item>,
+        private val newItems: List<Item>
+    ) : DiffUtil.Callback() {
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
             val oldItem = oldItems[oldItemPosition]
@@ -132,7 +140,8 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
             }
         }
 
-        override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) = oldItems[oldItemPosition] == newItems[newItemPosition]
+        override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) =
+            oldItems[oldItemPosition] == newItems[newItemPosition]
 
         // Fake value to force redraw instead of rebind (including view recycling)
         override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = Any()
@@ -142,21 +151,23 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
         override fun getNewListSize() = newItems.size
     }
 
-
 /* ***************** */
 /*       Header      */
 /* ***************** */
 
-    data class Header(val id: String,
-                      val productCategory: ProductCategory?,
-                      val text: CharSequence,
-                      val isAvailable: Boolean,
-                      val actionLabel: String?,
-                      var eventLabel: String? = null) : Item {
+    data class Header(
+        val id: String,
+        val productCategory: ProductCategory?,
+        val text: CharSequence,
+        val isAvailable: Boolean,
+        val actionLabel: String?,
+        var eventLabel: String? = null
+    ) : Item {
         override val viewType = R.id.type_shopping_cart_header
     }
 
-    class HeaderView(override val view: View, val callbacks: Callbacks?) : ViewHolderDelegate<Header> {
+    class HeaderView(override val view: View, val callbacks: Callbacks?) :
+        ViewHolderDelegate<Header> {
         private val labelHeader = view.findViewById<TextView>(R.id.label_header)
         private val action = view.findViewById<GATagTextView>(R.id.action_header)
         override fun bindItem(item: Header) {
@@ -164,7 +175,8 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
             action.wording = item.actionLabel
             action.eventLabel = item.eventLabel
             if (!item.isAvailable) {
-                action.eventName = action?.context?.getString(R.string.interaction_cart_delete_all_unavailable_products)
+                action.eventName =
+                    action?.context?.getString(R.string.interaction_cart_delete_all_unavailable_products)
                 action.setOnClickListener {
                     callbacks?.deleteAllUnavailableItems()
                 }
@@ -175,8 +187,6 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
                     }
                 } ?: action.go()
             }
-
-
         }
 
         interface Callbacks {
@@ -186,26 +196,46 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
     }
 }
 
+fun Context.computeAvailableHeaderLabel(universe: String, count: Int) =
+    getString(R.string.shopping_cart_list_header_available, universe, count)
 
-fun Context.computeAvailableHeaderLabel(universe: String, count: Int) = getString(R.string.shopping_cart_list_header_available, universe, count)
+fun Context.computeUnavailableHeaderLabel(count: Int) =
+    getString(R.string.shopping_cart_list_header_unavailable, count)
 
-fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopping_cart_list_header_unavailable, count)
-
-fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context, onlyWallet: Boolean = false): List<BenefitItemView> {
+fun generateGlobalBenefitsList(
+    uiCartBenefits: UiCartBenefits,
+    context: Context,
+    onlyWallet: Boolean = false
+): List<BenefitItemView> {
     val benefitsList: MutableList<BenefitItemView> = mutableListOf()
 
     if (!onlyWallet && uiCartBenefits.totalLoyaltyCardBenefit != null) {
-        benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
+        benefitsList.add(
+            BenefitItemView(
+                CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
                 context.getString(string.shopping_cart_benefit_loyalty_text),
                 drawable.ic_cart_loyalty,
                 isCardEnabled = uiCartBenefits.userHasLoyaltyCard,
-                isInfoAvailable = !uiCartBenefits.userHasLoyaltyCard))
+                isInfoAvailable = !uiCartBenefits.userHasLoyaltyCard
+            )
+        )
     }
-    benefitsList.add(BenefitItemView(DISCOUNT, uiCartBenefits.totalDiscount,
+    benefitsList.add(
+        BenefitItemView(
+            DISCOUNT, uiCartBenefits.totalDiscount,
             context.getString(string.shopping_cart_benefit_discount_text),
-            drawable.ic_cart_wallet))
+            drawable.ic_cart_wallet
+        )
+    )
     uiCartBenefits.collectors.map {
-        benefitsList.add(BenefitItemView(COLLECTOR, it.collectorNumber.toString(), it.collectorLibelle, collectorPictoUrl = it.collectorPictoUrl))
+        benefitsList.add(
+            BenefitItemView(
+                COLLECTOR,
+                it.collectorNumber.toString(),
+                it.collectorLibelle,
+                collectorPictoUrl = it.collectorPictoUrl
+            )
+        )
     }
     return benefitsList
 }

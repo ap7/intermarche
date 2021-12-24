@@ -33,15 +33,29 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
     var listId: Int = 0
 
     companion object {
-        fun newInstance(fragmentManager: FragmentManager, popupContext: PopupContext, product: Product? = null, listId: Int = 0) = ShoppingListEditTextDialogFragment().apply {
+        fun newInstance(
+            fragmentManager: FragmentManager,
+            popupContext: PopupContext,
+            product: Product? = null,
+            listId: Int = 0
+        ) = ShoppingListEditTextDialogFragment().apply {
             this.popupContext = popupContext
             this.product = product
             this.listId = listId
         }.show(fragmentManager, this::class.java.simpleName)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.general_layout_dialog_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.general_layout_dialog_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
 
@@ -91,7 +105,10 @@ class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreatio
     override fun launchChooseBetweenShoppingListsDialog() {
         product?.let { prod ->
             if (isAdded) {
-                ChooseBetweenShoppingListsDialogFragment.newInstance(product = prod, fragmentManager = parentFragmentManager)
+                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                    product = prod,
+                    fragmentManager = parentFragmentManager
+                )
             }
         } ?: listener?.onSuccessfulListOperation(popupContext)
     }

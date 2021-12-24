@@ -3,7 +3,9 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
     </data>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -17,7 +19,8 @@
         android:clipToPadding="false"
         android:orientation="vertical">
 
-        <androidx.cardview.widget.CardView visible="@{!model.banner.empty}"
+        <androidx.cardview.widget.CardView
+            visible="@{!model.banner.empty}"
             android:layout_width="match_parent"
             android:layout_height="@dimen/height_criteo_butterfly"
             android:layout_marginStart="@dimen/value_4dp"
@@ -27,7 +30,8 @@
             app:cardPreventCornerOverlap="false"
             app:cardUseCompatPadding="true">
 
-            <ImageView imageUrl="@{model.banner}"
+            <ImageView
+                imageUrl="@{model.banner}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:adjustViewBounds="true"
@@ -37,7 +41,8 @@
         </androidx.cardview.widget.CardView>
 
 
-        <androidx.recyclerview.widget.RecyclerView flagShipAutoBind="@{model.productsViewModelList}"
+        <androidx.recyclerview.widget.RecyclerView
+            flagShipAutoBind="@{model.productsViewModelList}"
             itemDecoration="@{model.getItemDecoration(context)}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

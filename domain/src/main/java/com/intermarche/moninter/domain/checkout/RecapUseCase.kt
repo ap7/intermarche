@@ -1,10 +1,11 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 
-class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
-                   private val userProfile: UserProfile) {
+class RecapUseCase(
+    private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val userProfile: UserProfile
+) {
 
     var deliveryInstructions: String?
         get() = checkoutInfosRepository.checkoutData.deliveryInstructions
@@ -27,7 +28,8 @@ class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
     var phoneNumber: String?
         get() {
             if (checkoutInfosRepository.checkoutData.phoneNumber == null) {
-                checkoutInfosRepository.checkoutData.phoneNumber = userProfile.getAccount()?.cellPhone
+                checkoutInfosRepository.checkoutData.phoneNumber =
+                    userProfile.getAccount()?.cellPhone
             }
             return checkoutInfosRepository.checkoutData.phoneNumber
         }

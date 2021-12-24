@@ -16,12 +16,12 @@ import kotlin.properties.Delegates
 
 class SmartConsoOnBoardingFragment : BaseFragment() {
 
-    companion object{
+    companion object {
         const val LAYOUT_KEY_EXTRA = "LAYOUT_KEY_EXTRA"
-        fun newInstance(@LayoutRes layout: Int):SmartConsoOnBoardingFragment{
-           return SmartConsoOnBoardingFragment().apply {
-                arguments=Bundle().apply {
-                    putInt(LAYOUT_KEY_EXTRA,layout)
+        fun newInstance(@LayoutRes layout: Int): SmartConsoOnBoardingFragment {
+            return SmartConsoOnBoardingFragment().apply {
+                arguments = Bundle().apply {
+                    putInt(LAYOUT_KEY_EXTRA, layout)
                 }
             }
         }
@@ -34,19 +34,21 @@ class SmartConsoOnBoardingFragment : BaseFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-         layout = arguments?.getInt(LAYOUT_KEY_EXTRA)?:-1
+        layout = arguments?.getInt(LAYOUT_KEY_EXTRA) ?: -1
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val binding = DataBindingUtil.inflate<ViewDataBinding>(inflater, layout, container, false)
         val viewModel by activityViewModels<SmartConsoOnBoardingViewModel> { factory }
 
         binding.setVariable(BR.model, viewModel)
         return binding.root
-
     }
 
     override fun sendScreenTag() {
-
     }
 }

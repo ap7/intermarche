@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.NextActivityType
-import com.intermarche.moninter.ui.checkout.shipping.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import org.junit.Assert.assertEquals
@@ -21,9 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
-import org.mockito.BDDMockito
 import org.mockito.BDDMockito.given
-import org.mockito.BDDMockito.mock
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.Mockito.verify
@@ -40,9 +37,14 @@ class AccountConnectedViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var tagManager: TagManager
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var tagManager: TagManager
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     private lateinit var viewModel: AccountConnectedViewModel
 
@@ -59,7 +61,12 @@ class AccountConnectedViewModelTest {
         // Given
         given(userProfile.hasLoyaltyCard()).willReturn(true)
 
-        given(sharedPreferences.getBoolean(ArgumentMatchers.eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                ArgumentMatchers.eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
 
         // When
         viewModel = AccountConnectedViewModel(userProfile, tagManager)
@@ -93,7 +100,6 @@ class AccountConnectedViewModelTest {
         assertEquals(NextActivityType.STICKERS, viewModel.nextActivity.getEventValue())
     }
 
-
     @Test
     fun should_send_tag_when_stickers_clicked() {
         // Given
@@ -104,6 +110,11 @@ class AccountConnectedViewModelTest {
         viewModel.onClickStickers(view)
 
         // Then
-        verify(tagManager).tagEvent(eq(RuntimeEnvironment.application), eq("interaction_stickers_enter_rubric"), eq("acceder"), any())
+        verify(tagManager).tagEvent(
+            eq(RuntimeEnvironment.application),
+            eq("interaction_stickers_enter_rubric"),
+            eq("acceder"),
+            any()
+        )
     }
 }

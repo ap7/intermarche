@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.product.universes.view.UniverseItemViewHolder" />
@@ -26,7 +27,7 @@
             placeholderRes="@{model.imageGridPlaceHolder}"
             android:contentDescription="@null"
             android:scaleType="fitEnd"
-            android:background="@drawable/rectangle_with_light_grey_radius"/>
+            android:background="@drawable/rectangle_with_light_grey_radius" />
 
         <!-- Text -->
         <TextView
@@ -44,7 +45,7 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:ellipsize="end"
             android:maxLines="4"
-            tools:text="whatever"/>
+            tools:text="whatever" />
 
     </RelativeLayout>
 </layout>

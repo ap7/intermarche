@@ -2,11 +2,11 @@ package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
-import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -16,7 +16,7 @@ import io.reactivex.subjects.BehaviorSubject
 class ProspectusProductsUseCase(
     private val userLocalStoreRepository: UserLocalStoreRepository,
     private val prospectusRepository: ProspectusRepository
-): FiltrableProductListUseCase {
+) : FiltrableProductListUseCase {
 
     override var currentSort: Sort = Sort.DEFAULT
 
@@ -33,7 +33,7 @@ class ProspectusProductsUseCase(
     }
 
     override val filtersState: Observable<RequestState<ProductsFilters>> = stateSubject.map {
-        when(it) {
+        when (it) {
             is RequestState.Success -> RequestState.Success(
                 ProductsFilters(
                     filters = it.data.filters,
@@ -55,27 +55,31 @@ class ProspectusProductsUseCase(
         }
 
         return prospectusRepository.getProspectus(prospectusId, false, storeId)
-            .zipWith(prospectusRepository.getProspectusProductsAndFilters(
-                prospectusId = prospectusId,
-                storeId = storeId,
-                universes = emptyList(),
-                brands = emptyList(),
-                forceLoad = false).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) }, { prospectus, products ->
-                prospectus.prospectusProducts = products
-                prospectus.hasFilter = products.filters.isNotEmpty()
-                filters = products.filters
-                stateSubject.onNext(RequestState.Success(products))
-                prospectus
-            }).doOnError {
-                    stateSubject.onNext(RequestState.Error(it))
-                 }
+            .zipWith(
+                prospectusRepository.getProspectusProductsAndFilters(
+                    prospectusId = prospectusId,
+                    storeId = storeId,
+                    universes = emptyList(),
+                    brands = emptyList(),
+                    forceLoad = false
+                ).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) },
+                { prospectus, products ->
+                    prospectus.prospectusProducts = products
+                    prospectus.hasFilter = products.filters.isNotEmpty()
+                    filters = products.filters
+                    stateSubject.onNext(RequestState.Success(products))
+                    prospectus
+                }
+            ).doOnError {
+                stateSubject.onNext(RequestState.Error(it))
+            }
     }
 
     override fun updateFilters(): Completable {
         val storeId = userLocalStoreRepository.getLocalStore()?.id ?: run {
             stateSubject.onNext(RequestState.Error(StoreNotSelectedException()))
             return Completable.complete()
-            }
+        }
 
         val brands = getSelectedFilters()
             .filter { it.type == Query.Filter.Type.BRAND }
@@ -90,17 +94,18 @@ class ProspectusProductsUseCase(
             storeId = storeId,
             universes = universes,
             brands = brands,
-            forceLoad = true)
+            forceLoad = true
+        )
             .map { products ->
                 filters = updateFiltersWithResponse(products.filters)
                 products.copy(filters = filters)
             }
             .subscribeOn(ItmSchedulers.io())
             .doOnSubscribe { stateSubject.onNext(RequestState.Loading()) }
-            .doOnSuccess { stateSubject.onNext(RequestState.Success(it))
+            .doOnSuccess {
+                stateSubject.onNext(RequestState.Success(it))
             }
             .doOnError { stateSubject.onNext(RequestState.Error(it)) }
             .toCompletable()
     }
-
 }

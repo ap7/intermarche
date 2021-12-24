@@ -28,10 +28,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.DayOfWeek.TUESDAY
-import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
-import java.time.temporal.TemporalAmount
-
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -68,7 +65,6 @@ class StoreExtensionsTest {
         // Then
         Truth.assertThat(postCodeCity).isEqualTo("Paris")
     }
-
 
     @Test
     fun should_format_post_code_city() {
@@ -132,7 +128,8 @@ class StoreExtensionsTest {
         // When
         val fullAddress = store.fullAddress
         // Then
-        Truth.assertThat(fullAddress).isEqualTo("$addressString $additionalAddressString, $postCode $townLabel")
+        Truth.assertThat(fullAddress)
+            .isEqualTo("$addressString $additionalAddressString, $postCode $townLabel")
     }
 
     @Test
@@ -167,23 +164,23 @@ class StoreExtensionsTest {
 
     @Test
     fun should_format_time_slots_slash_separated() {
-        //given
+        // given
         val expectedFormat = "08:00 - 12:45 / 14:00 - 19:45"
         val timeSlots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
-        //when
+        // when
         val timeSlotsFormatted = getTimeSlotsMsg(timeSlots)
-        //then
+        // then
         Truth.assertThat(timeSlotsFormatted).isEqualTo(expectedFormat)
     }
 
     @Test
     fun should_format_single_time_slot() {
-        //given
+        // given
         val expectedFormat = "08:00 - 12:45"
         val timeSlots = mutableListOf(TimeSlot(_8_00, _12_45))
-        //when
+        // when
         val timeSlotFormatted = getTimeSlotsMsg(timeSlots)
-        //then
+        // then
         Truth.assertThat(timeSlotFormatted).isEqualTo(expectedFormat)
     }
 
@@ -204,7 +201,8 @@ class StoreExtensionsTest {
 
     @Test
     fun should_map_shipping_delivery_mode_label() {
-        Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource)).isEqualTo("Livraison à domicile")
+        Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource))
+            .isEqualTo("Livraison à domicile")
     }
 
     @Test
@@ -229,53 +227,100 @@ class StoreExtensionsTest {
 
     @Test
     fun should_apply_bold_to_model_in_store_name() {
-        //given
+        // given
         val store = data.domain.store
         val modelLastCharIndex = store.tradeNameLabel.length
-        //when
+        // when
         val decorateName = store.decorateStoreNameWithBold
-        //then
+        // then
         val styleSpan = decorateName.getSpans(0, modelLastCharIndex, StyleSpan::class.java)
         Truth.assertThat(styleSpan[0].style).isEqualTo(Typeface.BOLD)
     }
 
     @Test
     fun should_not_apply_bold_to_store_name_after_model() {
-        //given
+        // given
         val store = data.domain.store
         val modelLastCharIndex = store.tradeNameLabel.length
-        //when
+        // when
         val decorateName = store.decorateStoreNameWithBold
-        //then
-        val styleSpan = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, StyleSpan::class.java)
+        // then
+        val styleSpan = decorateName.getSpans(
+            modelLastCharIndex + 1,
+            decorateName.length,
+            StyleSpan::class.java
+        )
         Truth.assertThat(styleSpan.size).isEqualTo(0)
     }
 
     @Test
     fun should_formatted_exceptional_dates() {
-        val exceptionalDate20days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(20).plusHours(-1).toLocalDate(), to = now().plusDays(20).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
-        val exceptionalDate10days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(10).plusHours(-1).toLocalDate(), to = now().plusDays(10).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
-        val exceptionalDate1days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(1).plusHours(-1).toLocalDate(), to = now().plusDays(1).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
-        val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDate10days, exceptionalDate20days, exceptionalDate1days))
+        val exceptionalDate20days = ExceptionalDate(
+            EXCEPTIONAL_OPENING,
+            date = DateSlot(
+                from = now().plusDays(20).plusHours(-1).toLocalDate(),
+                to = now().plusDays(20).plusHours(1).toLocalDate()
+            ),
+            isRecurring = false,
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+        )
+        val exceptionalDate10days = ExceptionalDate(
+            EXCEPTIONAL_OPENING,
+            date = DateSlot(
+                from = now().plusDays(10).plusHours(-1).toLocalDate(),
+                to = now().plusDays(10).plusHours(1).toLocalDate()
+            ),
+            isRecurring = false,
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+        )
+        val exceptionalDate1days = ExceptionalDate(
+            EXCEPTIONAL_OPENING,
+            date = DateSlot(
+                from = now().plusDays(1).plusHours(-1).toLocalDate(),
+                to = now().plusDays(1).plusHours(1).toLocalDate()
+            ),
+            isRecurring = false,
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+        )
+        val store = data.domain.store.copy(
+            exceptionalDates = listOf(
+                exceptionalDate10days,
+                exceptionalDate20days,
+                exceptionalDate1days
+            )
+        )
         Truth.assertThat(store.getNextExceptionalDate()).isEqualTo(exceptionalDate1days)
-
     }
 
     @Test
     fun should_drop_past_exceptional_dates() {
-        val exceptionalDatePastDay = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(-1).plusHours(-1).toLocalDate(), to = now().plusDays(-1).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val exceptionalDatePastDay = ExceptionalDate(
+            EXCEPTIONAL_OPENING,
+            date = DateSlot(
+                from = now().plusDays(-1).plusHours(-1).toLocalDate(),
+                to = now().plusDays(-1).plusHours(1).toLocalDate()
+            ),
+            isRecurring = false,
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+        )
         val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDatePastDay))
 
         Truth.assertThat(store.getNextExceptionalDate()).isNull()
-
     }
 
     @Test
     fun should_drop_exceptional_dates_after() {
-        val exceptionalDate120days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(120).plusHours(-1).toLocalDate(), to = now().plusDays(120).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val exceptionalDate120days = ExceptionalDate(
+            EXCEPTIONAL_OPENING,
+            date = DateSlot(
+                from = now().plusDays(120).plusHours(-1).toLocalDate(),
+                to = now().plusDays(120).plusHours(1).toLocalDate()
+            ),
+            isRecurring = false,
+            slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
+        )
         val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDate120days))
         Truth.assertThat(store.getNextExceptionalDate()).isNull()
-
     }
 
     @Test
@@ -283,24 +328,35 @@ class StoreExtensionsTest {
         FeatureFlippingLocal.init(mockPreferences)
 
         val store = data.domain.store.copy(
-                openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))
+            openingDays = listOf(
+                OpeningDay(
+                    TUESDAY,
+                    listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))
+                )
+            )
         )
 
-        //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
+        // Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580169600000))
-                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
+            .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
-        //Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
+        // Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580191200000))
-                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
+            .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
-        //Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
+        // Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580212800000))
-                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00), ""))
+            .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00), ""))
 
-        //Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
+        // Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580241600000))
-                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(_8_00, _12_45), "mardi"))
+            .isEqualTo(
+                Triple(
+                    StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
+                    TimeSlot(_8_00, _12_45),
+                    "mardi"
+                )
+            )
     }
 
     private val _9_00 = LocalTime.of(9, 0)
@@ -309,5 +365,4 @@ class StoreExtensionsTest {
     private val _14_00 = LocalTime.of(14, 0)
     private val _19_45 = LocalTime.of(19, 45)
     private val _20_00 = LocalTime.of(20, 0)
-
 }

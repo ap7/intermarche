@@ -16,17 +16,15 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CANCELED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.home.HomeItemViewModel
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import org.threeten.bp.LocalDate
 
-
-class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layout, override val variable: Int = BR.model, override val keyCustomisation: KeyHomeItems = LOYALTY) : HomeItemViewModel {
+class LoyaltyHomeViewModel(
+    override val layout: Int = R.layout.home_loyalty_layout,
+    override val variable: Int = BR.model,
+    override val keyCustomisation: KeyHomeItems = LOYALTY
+) : HomeItemViewModel {
     val hasLoyalty: ObservableBoolean = ObservableBoolean(false)
     val hideLoyalty: ObservableBoolean = ObservableBoolean(true)
-
 
     val remainingVisitsCount: ObservableField<Int?> = ObservableField()
     val loyaltyStatusLegacy: ObservableField<String> = ObservableField()
@@ -44,7 +42,6 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
         _onLoyaltyClicked.value = Unit
     }
 
-
     private fun getLoyaltyMessageByVisitRemainingOptimFid(remainingVisit: Int): String {
         return when (remainingVisit) {
             0 -> {
@@ -54,12 +51,13 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
                 getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid)
             }
             else -> {
-                getStringI18N(R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid, remainingVisit.toString())
+                getStringI18N(
+                    R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid,
+                    remainingVisit.toString()
+                )
             }
         }
-
     }
-
 
     var numberVisitToBonus = DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS
 
@@ -79,8 +77,17 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
                     loyaltyState.infos?.visitsInProgress?.let {
                         hasLoyalty.set(true)
                         hideLoyalty.set(false)
-                        loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title_optim_fid, getCurrentMonthLabel().lowercase()))
-                        loyaltyDescription.set(getLoyaltyMessageByVisitRemainingOptimFid(remainingVisits(it)))
+                        loyaltyTitle.set(
+                            getStringI18N(
+                                R.string.home_loyltiy_title_optim_fid,
+                                getCurrentMonthLabel().lowercase()
+                            )
+                        )
+                        loyaltyDescription.set(
+                            getLoyaltyMessageByVisitRemainingOptimFid(
+                                remainingVisits(it)
+                            )
+                        )
                     } ?: kotlin.run {
                         hideLoyalty.set(true)
                     }
@@ -92,13 +99,15 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
                 else -> {
                     hideLoyalty.set(true)
                 }
-
             }
-
         }
     }
 
-    fun handleLoyaltyStateLegacy(loyaltyState: LoyaltyState?, firstName: String?, shouldShowName: Boolean) {
+    fun handleLoyaltyStateLegacy(
+        loyaltyState: LoyaltyState?,
+        firstName: String?,
+        shouldShowName: Boolean
+    ) {
         if (loyaltyState == null) {
             hasLoyalty.set(false)
             hideLoyalty.set(true)
@@ -114,36 +123,82 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
                         when (visitsInProgress) {
                             0, 1, 2 -> {
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title))
-                                loyaltyDescription.set(getQuantityStringI18N(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress)))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 5))
+                                loyaltyDescription.set(
+                                    getQuantityStringI18N(
+                                        R.plurals.home_loyalty_desc_remaining_visits,
+                                        remainingVisits(visitsInProgress),
+                                        remainingVisits(visitsInProgress)
+                                    )
+                                )
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        5
+                                    )
+                                )
                             }
                             3 -> {
                                 loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_remaining_one_visit))
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyltiy_title))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 10))
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        10
+                                    )
+                                )
                             }
                             else -> {
-                                loyaltyTitle.set(getStringI18N(R.string.home_loyalty_title_completed_with_name, firstName))
+                                loyaltyTitle.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_title_completed_with_name,
+                                        firstName
+                                    )
+                                )
                                 loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_completed))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 10))
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        10
+                                    )
+                                )
                             }
                         }
                     } else {
                         when (visitsInProgress) {
                             0, 1, 2 -> {
-                                loyaltyTitle.set(getStringI18N(R.string.home_loyalty_title, remainingVisits(visitsInProgress)))
+                                loyaltyTitle.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_title,
+                                        remainingVisits(visitsInProgress)
+                                    )
+                                )
                                 loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 5))
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        5
+                                    )
+                                )
                             }
                             3 -> {
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyalty_title_bravo))
                                 loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_remaining_one_visit))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 10))
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        10
+                                    )
+                                )
                             }
                             else -> {
                                 loyaltyTitle.set(getStringI18N(R.string.home_loyalty_title_bravo))
                                 loyaltyDescription.set(getStringI18N(R.string.home_loyalty_desc_completed))
-                                loyaltyStatusLegacy.set(getStringI18N(R.string.home_loyalty_percentage_format, 10))
+                                loyaltyStatusLegacy.set(
+                                    getStringI18N(
+                                        R.string.home_loyalty_percentage_format,
+                                        10
+                                    )
+                                )
                             }
                         }
                     }
@@ -159,7 +214,3 @@ class LoyaltyHomeViewModel(override val layout: Int = R.layout.home_loyalty_layo
         }
     }
 }
-
-
-
-

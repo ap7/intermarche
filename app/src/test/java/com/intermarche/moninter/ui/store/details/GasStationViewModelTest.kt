@@ -6,17 +6,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
-import com.intermarche.moninter.ui.stickers.StickersViewModel
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -32,15 +28,18 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.Calendar
-import java.util.Date
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P], qualifiers = "fr-rFR")
 class GasStationViewModelTest {
-    @Mock private lateinit var gasStationUseCase: GasStationUseCase
-    @Mock private lateinit var store: Store
-    @Mock private lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    private lateinit var gasStationUseCase: GasStationUseCase
+
+    @Mock
+    private lateinit var store: Store
+
+    @Mock
+    private lateinit var sharedPreferences: SharedPreferences
 
     lateinit var viewModel: GasStationViewModel
 
@@ -50,7 +49,12 @@ class GasStationViewModelTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
 
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFicheCarburantId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                any()
+            )
+        ).willReturn(true)
     }
 
     @Test
@@ -58,7 +62,6 @@ class GasStationViewModelTest {
         // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getPrices(any())).willReturn(Single.just(emptyList()))
-
 
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase)
@@ -78,7 +81,6 @@ class GasStationViewModelTest {
         // Then
         assertFalse(viewModel.isShown.get())
     }
-
 
     @Test
     fun should_show_247_when_required() {
@@ -101,14 +103,12 @@ class GasStationViewModelTest {
         given(gasStationUseCase.getHours(any())).willReturn(false)
         given(gasStationUseCase.getPrices(any())).willReturn(Single.just(emptyList()))
 
-
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase)
 
         // Then
         assertFalse(viewModel.isOpen247.get())
     }
-
 
     @Test
     fun should_display_gas_prices() {
@@ -125,14 +125,14 @@ class GasStationViewModelTest {
         assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
     }
 
-
     @Test
     fun should_display_placeholder_on_errors() {
         // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)
         given(gasStationUseCase.getPrices(any())).willReturn(
-                Single.error<List<GasPrice>>(NoDataAvailableException()))
+            Single.error<List<GasPrice>>(NoDataAvailableException())
+        )
 
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase)

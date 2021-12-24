@@ -20,19 +20,22 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class ShareStickersActivity: BaseActivity(R.layout.stickers_share_activity) {
+class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
 
     companion object {
         const val ARG_RESULT_MESSAGE = "result_message"
         private const val REQUEST_CODE_SCAN = 1001
         private const val ARG_OPERATION = "x-operation"
-        fun createIntent(source: Activity, operation: StickersOperation) = source.intentFor<ShareStickersActivity>().apply {
-            putExtra(ARG_OPERATION, operation)
-        }
+        fun createIntent(source: Activity, operation: StickersOperation) =
+            source.intentFor<ShareStickersActivity>().apply {
+                putExtra(ARG_OPERATION, operation)
+            }
     }
 
     private lateinit var binding: StickersShareActivityBinding
-    @Inject lateinit var viewModelFactory: ShareStickersViewModelFactoryBuilder
+
+    @Inject
+    lateinit var viewModelFactory: ShareStickersViewModelFactoryBuilder
     private val viewModel: ShareStickersViewModel by viewModels {
         viewModelFactory.build(intent.getParcelableExtra(ARG_OPERATION))
     }
@@ -52,41 +55,55 @@ class ShareStickersActivity: BaseActivity(R.layout.stickers_share_activity) {
             setOnTouchListener(getDrawableRightOnTouchListener(::startBarcodeScanner))
         }
 
-        viewModel.actionFinishSuccess.observe(this, EventObserver { (stringRes, arg) ->
-            tagManager.tagEvent(this,
-                                getString(R.string.interaction_stickers_share_done),
-                                getString(R.string.event_label_succes))
-            val intent = Intent()
-            intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes, arg))
-            setResult(RESULT_OK, intent)
-            finish()
-        })
-
-        viewModel.actionFinishError.observe(this, EventObserver { stringRes ->
-            val intent = Intent()
-            intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes))
-            setResult(RESULT_CANCELED, intent)
-            finish()
-        })
-
-        viewModel.error.observe(this, EventObserver { (stringRes, arg) ->
-            if (stringRes == R.string.stickers_share_error_quantity_exceeded) {
-                tagManager.tagEvent(this,
-                                    getString(R.string.interaction_stickers_share_done),
-                                    getString(R.string.event_label_fail))
+        viewModel.actionFinishSuccess.observe(
+            this,
+            EventObserver { (stringRes, arg) ->
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_stickers_share_done),
+                    getString(R.string.event_label_succes)
+                )
+                val intent = Intent()
+                intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes, arg))
+                setResult(RESULT_OK, intent)
+                finish()
             }
-            displaySnackbar(getString(stringRes, arg))
-        })
+        )
+
+        viewModel.actionFinishError.observe(
+            this,
+            EventObserver { stringRes ->
+                val intent = Intent()
+                intent.putExtra(ARG_RESULT_MESSAGE, getString(stringRes))
+                setResult(RESULT_CANCELED, intent)
+                finish()
+            }
+        )
+
+        viewModel.error.observe(
+            this,
+            EventObserver { (stringRes, arg) ->
+                if (stringRes == R.string.stickers_share_error_quantity_exceeded) {
+                    tagManager.tagEvent(
+                        this,
+                        getString(R.string.interaction_stickers_share_done),
+                        getString(R.string.event_label_fail)
+                    )
+                }
+                displaySnackbar(getString(stringRes, arg))
+            }
+        )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        when(requestCode) {
+        when (requestCode) {
             REQUEST_CODE_SCAN ->
-                if (resultCode == RESULT_OK
-                        && data?.hasExtra(BaseBarCodeScannerActivity.EXTRA_BARCODE) == true) {
+                if (resultCode == RESULT_OK &&
+                    data?.hasExtra(BaseBarCodeScannerActivity.EXTRA_BARCODE) == true
+                ) {
                     viewModel.recipientCardNumber.value =
-                            data.getStringExtra(BaseBarCodeScannerActivity.EXTRA_BARCODE)
+                        data.getStringExtra(BaseBarCodeScannerActivity.EXTRA_BARCODE)
                 }
         }
     }
@@ -103,8 +120,12 @@ class ShareStickersActivity: BaseActivity(R.layout.stickers_share_activity) {
     }
 
     private fun startBarcodeScanner() {
-        goTo(SimpleBarCodeScannerActivity.createIntent(this,
-                                                       getString(R.string.stickers_share_scan_recipient_card)),
-             REQUEST_CODE_SCAN)
+        goTo(
+            SimpleBarCodeScannerActivity.createIntent(
+                this,
+                getString(R.string.stickers_share_scan_recipient_card)
+            ),
+            REQUEST_CODE_SCAN
+        )
     }
 }

@@ -27,7 +27,8 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartAnimationViewModelTest {
 
-    @Mock  var mockPreferences: SharedPreferences = mock()
+    @Mock
+    var mockPreferences: SharedPreferences = mock()
 
     @Test
     fun should_have_shop_cta_when_animation_has_an_action_with_type_SHOP() {
@@ -35,19 +36,24 @@ class ShoppingCartAnimationViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
-        val animation = ShopAnimation(title = "Title",
-                                      text = "text",
-                                      footerText = "???",
-                                      order = 0,
-                                      actions = listOf(ShopAnimationAction(
-                                              text = "Do something",
-                                              value = "shopId",
-                                              type = SHOP
-                                      )),
-                                      images = listOf(
-                                              ShopAnimationImage("linkToBackgroundImage", BACKGROUND),
-                                              ShopAnimationImage("linkToForegroundImage", FOREGROUND)
-                                      ), id = 1)
+        val animation = ShopAnimation(
+            title = "Title",
+            text = "text",
+            footerText = "???",
+            order = 0,
+            actions = listOf(
+                ShopAnimationAction(
+                    text = "Do something",
+                    value = "shopId",
+                    type = SHOP
+                )
+            ),
+            images = listOf(
+                ShopAnimationImage("linkToBackgroundImage", BACKGROUND),
+                ShopAnimationImage("linkToForegroundImage", FOREGROUND)
+            ),
+            id = 1
+        )
 
         // When
         val viewModel = ShoppingCartAnimationViewModel(animation = animation, listener = listener)
@@ -70,17 +76,20 @@ class ShoppingCartAnimationViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
-        val animation = ShopAnimation(title = "Title",
-                                      text = "text",
-                                      footerText = "???",
-                                      order = 1,
-                                      actions = listOf(ShopAnimationAction(
-                                              text = "Do something",
-                                              value = "http://my.itm.url",
-                                              type = URL
-                                      )),
-                                      images = emptyList()
-                                      , id = 2)
+        val animation = ShopAnimation(
+            title = "Title",
+            text = "text",
+            footerText = "???",
+            order = 1,
+            actions = listOf(
+                ShopAnimationAction(
+                    text = "Do something",
+                    value = "http://my.itm.url",
+                    type = URL
+                )
+            ),
+            images = emptyList(), id = 2
+        )
 
         // When
         val viewModel = ShoppingCartAnimationViewModel(animation = animation, listener = listener)

@@ -8,30 +8,39 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
 
-class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val onlinePreferences: OnlinePreferences, private val userStoresManager: UserStoresManager) : DataLayerRepository {
+class ImpDataLayerRepository(
+    private val dataLayerApi: DataLayerApi,
+    private val onlinePreferences: OnlinePreferences,
+    private val userStoresManager: UserStoresManager
+) : DataLayerRepository {
 
     override fun getDataLayer(): Single<DataLayer> {
         return userStoresManager.getStoreOrError()
-                .flatMap { store ->
-                    dataLayerApi.getDataLayerUser(pdvId = store.id, userId = onlinePreferences.getAuthProfile()?.accountId)
-                            .map {
-                                it.toDomain(store, onlinePreferences.getAccount())
-                            }
-                            .onErrorReturn {
-                                return@onErrorReturn DataLayer(
-                                        storeName = store.fullStoreName,
-                                        storeIdITM = store.id,
-                                        storeItmRegion = store.geoIdentity?.region,
-                                        storePostalcode = store.address.postCode,
-                                        storeVocation = store.modelLabel,
-                                        storeOrderServices = store.eCommerceServices.map { it.accessMode.value }.joinToString("::"),
-                                        storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
-                                        storeCity = store.address.townLabel,
-                                        userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",
-                                        userId = onlinePreferences.getAuthProfile()?.accountId,
-                                        userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0,
-                                        userEmail = onlinePreferences.getAccount()?.email)
-                            }
-                }
+            .flatMap { store ->
+                dataLayerApi.getDataLayerUser(
+                    pdvId = store.id,
+                    userId = onlinePreferences.getAuthProfile()?.accountId
+                )
+                    .map {
+                        it.toDomain(store, onlinePreferences.getAccount())
+                    }
+                    .onErrorReturn {
+                        return@onErrorReturn DataLayer(
+                            storeName = store.fullStoreName,
+                            storeIdITM = store.id,
+                            storeItmRegion = store.geoIdentity?.region,
+                            storePostalcode = store.address.postCode,
+                            storeVocation = store.modelLabel,
+                            storeOrderServices = store.eCommerceServices.map { it.accessMode.value }
+                                .joinToString("::"),
+                            storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
+                            storeCity = store.address.townLabel,
+                            userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",
+                            userId = onlinePreferences.getAuthProfile()?.accountId,
+                            userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0,
+                            userEmail = onlinePreferences.getAccount()?.email
+                        )
+                    }
+            }
     }
 }

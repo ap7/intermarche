@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
     </data>
 
     <LinearLayout
@@ -21,13 +21,13 @@
             navigationListener="@{() -> model.onUpPressed()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="@string/search_filter_title"/>
+            app:title="@string/search_filter_title" />
 
         <FrameLayout
             android:id="@+id/filters_placeholder"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"/>
+            android:layout_weight="1" />
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             style="@style/AppTheme.Button.Flattened"
@@ -35,7 +35,6 @@
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.onApplyFilters()}"
             android:text="@string/search_filter_apply"
-            loading="@{model.productsViewModel.isLoading}"
-            />
+            loading="@{model.productsViewModel.isLoading}" />
     </LinearLayout>
 </layout>

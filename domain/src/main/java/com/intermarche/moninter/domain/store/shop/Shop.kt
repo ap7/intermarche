@@ -11,32 +11,41 @@ data class HomeShops(private val shops: List<HomeShop>, var failedToRefresh: Boo
     }
 }
 
-data class HomeShop(val shopId: String,
-                    val title: String,
-                    val description: String?,
-                    val images: ShopImages) {
+data class HomeShop(
+    val shopId: String,
+    val title: String,
+    val description: String?,
+    val images: ShopImages
+) {
 
-    data class ShopImages(val mainImageUrl: String?,
-                          val headerImageUrl: String?)
+    data class ShopImages(
+        val mainImageUrl: String?,
+        val headerImageUrl: String?
+    )
 }
 
-
 @Parcelize
-data class Shop(val shopId: String,
-                val title: String,
-                val imageUrl: String?,
-                val categories: List<Category>,
-                val defaultCategoryProducts: List<Product>,
-                val images : ShopImg) : Parcelable {
+data class Shop(
+    val shopId: String,
+    val title: String,
+    val imageUrl: String?,
+    val categories: List<Category>,
+    val defaultCategoryProducts: List<Product>,
+    val images: ShopImg
+) : Parcelable {
 
     @Parcelize
-    data class ShopImg(val mainImageUrl: String?,
-                          val headerImageUrl: String?) : Parcelable
+    data class ShopImg(
+        val mainImageUrl: String?,
+        val headerImageUrl: String?
+    ) : Parcelable
 
     @Parcelize
-    data class Category(val id: String,
-                        val title: String,
-                        val productsCount: Int) : Parcelable
+    data class Category(
+        val id: String,
+        val title: String,
+        val productsCount: Int
+    ) : Parcelable
 }
 
 const val PROMOTION_SHOP_ID = "PROMOTIONS"

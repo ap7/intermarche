@@ -26,7 +26,7 @@ class ProductRulesTest {
         val product = mock<Product>()
         given(product.isAvailableInStore).willAnswer { true }
         given(product.stock).willAnswer { 0 }
-         // When
+        // When
         val isAvailable = product.isAvailable
         // Then
         Truth.assertThat(isAvailable).isFalse()
@@ -47,16 +47,22 @@ class ProductRulesTest {
     @Test
     fun should_be_available_when_stock_is_positive_and_managed() {
         // Given
-        val product = data.puProduct.copy(stock = 2,isAvailableInStore = true)
+        val product = data.puProduct.copy(stock = 2, isAvailableInStore = true)
         // When
         val isAvailable = product.isAvailable
         // Then
         Truth.assertThat(isAvailable).isTrue()
     }
+
     @Test
-    fun should_not_be_available_when_product_have_not_price(){
+    fun should_not_be_available_when_product_have_not_price() {
         // Given
-        val product = data.puProduct.copy(stock = 2,isAvailableInStore = true,initialPrice = 0.0,benefits = emptyList())
+        val product = data.puProduct.copy(
+            stock = 2,
+            isAvailableInStore = true,
+            initialPrice = 0.0,
+            benefits = emptyList()
+        )
         // When
         val isAvailable = product.isAvailable
         // Then
@@ -78,7 +84,8 @@ class ProductRulesTest {
     fun should_compute_discount_equal_compute_discount_from_discount() {
         // Given
         val expected = 18.0
-        val product = data.puProduct.copy(benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
+        val product =
+            data.puProduct.copy(benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
         // When
         val discount = product.computeDiscount(3)
         // Then
@@ -89,8 +96,10 @@ class ProductRulesTest {
     fun should_compute_price_with_discount() {
         // Given
         val expected = 42.0
-        val product = data.puProduct.copy(initialPrice = 20.0,
-                                          benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
+        val product = data.puProduct.copy(
+            initialPrice = 20.0,
+            benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0))
+        )
         // When
         val price = product.computePrice(3)
         // Then
@@ -101,44 +110,48 @@ class ProductRulesTest {
     fun should_compute_correct_price_when_product_has_percentage_advantage() {
         // Given
         val product = Product(
-                idProduit = "3220035220007",
-                type = PUP,
-                privateData = "{\"nfProductId\":28703}",
-                firstQuantityIncrement = 1,
-                imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg",
-                label = "Cassonade",
-                brand = "Saint Louis",
-                collector = Collector("NoëXXL", "https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png", 1),
-                conditioning = "la brique de 750 g",
-                familyId = 4682,
-                isAvailableInStore = true,
-                isCumbersome = false,
-                isSubstitutable = false,
-                pictograms = emptyList(),
-                maxQuantityIncrementCount = 99,
-                priceUnitLabel = "€/kg",
-                quantityIncrement = 1,
-                universeId = 2874,
-                shelveId = 4677,
-                stock = 99999,
-                volume = 750,
-                initialPrice = 1.5400,
-                pricePerUnit = 1.0300,
-                benefits = listOf(
-                        ImmediateReduction(
-                                type = PERCENTAGE,
-                                value = 50.0,
-                                amount = 0.7700,
-                                expirationDate = ZonedDateTime.now().plusDays(1),
-                                maxAllowedCount = 99
-                        ),
-                        CurrentlyBenefit(
-                                maxAllowedCount = null,
-                                expirationDate = ZonedDateTime.now().plusDays(1)
-                        )
+            idProduit = "3220035220007",
+            type = PUP,
+            privateData = "{\"nfProductId\":28703}",
+            firstQuantityIncrement = 1,
+            imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg",
+            label = "Cassonade",
+            brand = "Saint Louis",
+            collector = Collector(
+                "NoëXXL",
+                "https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png",
+                1
+            ),
+            conditioning = "la brique de 750 g",
+            familyId = 4682,
+            isAvailableInStore = true,
+            isCumbersome = false,
+            isSubstitutable = false,
+            pictograms = emptyList(),
+            maxQuantityIncrementCount = 99,
+            priceUnitLabel = "€/kg",
+            quantityIncrement = 1,
+            universeId = 2874,
+            shelveId = 4677,
+            stock = 99999,
+            volume = 750,
+            initialPrice = 1.5400,
+            pricePerUnit = 1.0300,
+            benefits = listOf(
+                ImmediateReduction(
+                    type = PERCENTAGE,
+                    value = 50.0,
+                    amount = 0.7700,
+                    expirationDate = ZonedDateTime.now().plusDays(1),
+                    maxAllowedCount = 99
                 ),
-                imageUrls = emptyList()
-        ,idProduitNtf = "")
+                CurrentlyBenefit(
+                    maxAllowedCount = null,
+                    expirationDate = ZonedDateTime.now().plusDays(1)
+                )
+            ),
+            imageUrls = emptyList(), idProduitNtf = ""
+        )
 
         // When
         val price = product.price
@@ -147,6 +160,5 @@ class ProductRulesTest {
         // Then
         assertThat(price).isEqualTo(0.77)
         assertThat(initialPrice).isEqualTo(1.54)
-
     }
 }

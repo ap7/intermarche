@@ -19,7 +19,6 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
-import com.github.mikephil.charting.utils.Utils
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
@@ -42,21 +41,25 @@ import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.getTopCoordinateOfChild
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import timber.log.Timber
 
 open class ProductDetailsFragment : BaseFragment() {
     companion object {
         private const val DELAY_TIME_SCROLL: Long = 300
-
     }
 
     open val viewModel: ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
 
     private var isScrollToNutritionTableEnabled = false
 
-    //Used while showing highlights to block the tabbar display
+    // Used while showing highlights to block the tabbar display
     private var blockTabBarDisplay = false
     private var lastTabList: List<NavigationTabs> = emptyList()
 
@@ -78,7 +81,6 @@ open class ProductDetailsFragment : BaseFragment() {
         override fun onTabReselected(tab: Tab?) {
             scrollToTab(tab)
         }
-
     }
 
     private fun scrollToTab(unsafeTab: Tab?) {
@@ -92,15 +94,20 @@ open class ProductDetailsFragment : BaseFragment() {
 
     fun scrollToTopOfView(view: View?) {
         if (view == null) return
-        val offset = if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(48)
+        val offset =
+            if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(
+                48
+            )
                 ?: 0
-        binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset)
+        binding.scrollView.smoothScrollBy(
+            0,
+            binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset
+        )
     }
 
     private fun updateScrollTabValue(scrollY: Int) {
         if (scrollY > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
             binding.navBarSectionsProduct.show(true)
-
         } else {
             binding.navBarSectionsProduct.go(true)
         }
@@ -119,7 +126,6 @@ open class ProductDetailsFragment : BaseFragment() {
         }
     }
 
-
     private fun scrollToView(view: View?, smoothScroll: Boolean) {
         activity?.let {
             view?.post {
@@ -129,45 +135,74 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
             }
         }
-
     }
 
     lateinit var binding: ProductDetailsFragmentBinding
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(inflater, R.layout.product_details_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(
+            inflater,
+            R.layout.product_details_fragment,
+            container,
+            false
+        )
         binding.model = viewModel
         if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
         }
-        viewModel.onSimilarOfferUpdated.observe(viewLifecycleOwner, Observer {
-            binding.scrollView.smoothScrollTo(0, 0)
-            activity?.let { context ->
-                it?.let {
-                    tagManager.tagEvent(context = context, appellant = getString(R.string.interaction_seller_other_offre_product), eventLabel = it)
+        viewModel.onSimilarOfferUpdated.observe(
+            viewLifecycleOwner,
+            Observer {
+                binding.scrollView.smoothScrollTo(0, 0)
+                activity?.let { context ->
+                    it?.let {
+                        tagManager.tagEvent(
+                            context = context,
+                            appellant = getString(R.string.interaction_seller_other_offre_product),
+                            eventLabel = it
+                        )
+                    }
                 }
             }
-        })
-        viewModel.onLabelClicked.observe(viewLifecycleOwner, Observer {
-            onLabelClicked(it.first, it.second)
-        })
-        viewModel.innitTopClickedObservable.observe(viewLifecycleOwner, Observer {
-            scrollToTopOfView(binding.root.findViewById(R.id.score_container))
-        })
-        viewModel.ecoScoreTopClickedObservable.observe(viewLifecycleOwner, Observer {
-            scrollToTopOfView(binding.root.findViewById(R.id.container_ecoscore))
-        })
-        viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer { expanded ->
-            if (expanded) {
-                Handler(Looper.getMainLooper()).postDelayed({
-                                          scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
-                                      }, DELAY_TIME_SCROLL)
+        )
+        viewModel.onLabelClicked.observe(
+            viewLifecycleOwner,
+            Observer {
+                onLabelClicked(it.first, it.second)
             }
-        })
+        )
+        viewModel.innitTopClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                scrollToTopOfView(binding.root.findViewById(R.id.score_container))
+            }
+        )
+        viewModel.ecoScoreTopClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                scrollToTopOfView(binding.root.findViewById(R.id.container_ecoscore))
+            }
+        )
+        viewModel.onExpendLabels.observe(
+            viewLifecycleOwner,
+            Observer { expanded ->
+                if (expanded) {
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        scrollToView(
+                            binding.root.findViewById(R.id.product_qualification_details),
+                            false
+                        )
+                    }, DELAY_TIME_SCROLL)
+                }
+            }
+        )
 
         binding.nutritionTabs.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(p0: Tab?) {
-
             }
 
             override fun onTabUnselected(p0: Tab?) {
@@ -180,185 +215,297 @@ open class ProductDetailsFragment : BaseFragment() {
 
                 if (isScrollToNutritionTableEnabled) {
                     Handler(Looper.getMainLooper()).postDelayed({
-                                              activity?.let {
-                                                  if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
-                                              }
-
-
-                                          }, DELAY_TIME_SCROLL)
-
+                        activity?.let {
+                            if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
+                        }
+                    }, DELAY_TIME_SCROLL)
                 } else {
                     isScrollToNutritionTableEnabled = true
                 }
-
-
             }
-
         })
-        viewModel.scrollToAlternativesObservable.observe(viewLifecycleOwner, Observer {
-            Handler(Looper.getMainLooper()).postDelayed({
-                                      scrollToView(binding.productAlternativesContainer, true)
-
-                                  }, DELAY_TIME_SCROLL)
-        })
+        viewModel.scrollToAlternativesObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                Handler(Looper.getMainLooper()).postDelayed({
+                    scrollToView(binding.productAlternativesContainer, true)
+                }, DELAY_TIME_SCROLL)
+            }
+        )
         binding.nutritionTabs.getTabAt(1)?.apply {
             this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, container, false)
             this.select()
         }
         binding.root.findViewById<ViewPager>(R.id.product_image_pager)?.let {
-            it.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, childFragmentManager, gray = if (FeatureFlippingConfig.isScanExtendedEnabled()) viewModel.productInfoUnavailableType != null else false)
-            binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator).setViewPager(it)
+            it.adapter = ProductDetailsFragmentPagerAdapter(
+                viewModel.imageUrls,
+                childFragmentManager,
+                gray = if (FeatureFlippingConfig.isScanExtendedEnabled()) viewModel.productInfoUnavailableType != null else false
+            )
+            binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator)
+                .setViewPager(it)
         }
 
-        viewModel.liveDataNavigationTabs.observe(viewLifecycleOwner, Observer {
-            createTabsFromSections(it)
-        })
-        viewModel.goToPreferencesNutritionInnitListingObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let {
-                goTo(Intent(it, PreferencesNutritionInnitListingActivity::class.java))
+        viewModel.liveDataNavigationTabs.observe(
+            viewLifecycleOwner,
+            Observer {
+                createTabsFromSections(it)
             }
-        })
-
-        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
-            addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
-                viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
-                tagManager.sendProductAddBasketCriteo(product = addToCartParams.product, stoFormat = viewModel.stoFormat, quantity = quantity)
-            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
-            tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
-        })
-        viewModel.onSearchProduct.observe(viewLifecycleOwner, Observer {
-            activity?.let {
-                goTo(ShoppingCartActivity.createIntent(it))
-            }
-        })
-        viewModel.onGotoShoppingCart.observe(viewLifecycleOwner, Observer {
-            activity?.let {
-                goTo(ShoppingCartActivity.createIntent(it))
-            }
-        })
-        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer { quantityUpdateParams ->
-            activity?.let { context ->
-                quantityUpdateParams?.let { paramas ->
-                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = viewModel.stoFormat)
+        )
+        viewModel.goToPreferencesNutritionInnitListingObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let {
+                    goTo(Intent(it, PreferencesNutritionInnitListingActivity::class.java))
                 }
             }
-        })
+        )
 
-        viewModel.onDetailSellerClick.observe(viewLifecycleOwner, Observer { url ->
-            activity?.let {
-                try {
-                    if (url != null) {
-                        it.openCustomTab(url)
+        viewModel.onAddToCart.observe(
+            viewLifecycleOwner,
+            Observer { addToCartParams ->
+                addToShoppingCart(
+                    addToCartParams.product,
+                    tagManager = tagManager,
+                    isInDetails = true,
+                    productNutrition = addToCartParams.productNutrition,
+                    action = { quantity ->
+                        viewModel.updateItemQuantity(
+                            addToCartParams.product,
+                            quantity,
+                            offerId = addToCartParams.offerId
+                        )
+                        tagManager.sendProductAddBasketCriteo(
+                            product = addToCartParams.product,
+                            stoFormat = viewModel.stoFormat,
+                            quantity = quantity
+                        )
+                    },
+                    isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                        listOf(addToCartParams.product)
+                    )
+                )
+                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
+            }
+        )
+        viewModel.onSearchProduct.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let {
+                    goTo(ShoppingCartActivity.createIntent(it))
+                }
+            }
+        )
+        viewModel.onGotoShoppingCart.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let {
+                    goTo(ShoppingCartActivity.createIntent(it))
+                }
+            }
+        )
+        viewModel.onOpenQuantityPicker.observe(
+            viewLifecycleOwner,
+            Observer { quantityUpdateParams ->
+                activity?.let { context ->
+                    quantityUpdateParams?.let { paramas ->
+                        QuantityPickerDialog.show(
+                            context,
+                            paramas.product,
+                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
+                                ?: paramas.quantityIncrementCount,
+                            offerId = paramas.offerId,
+                            stoFormat = viewModel.stoFormat
+                        )
                     }
-                } catch (e: Exception) {
-                    Timber.e(e.toString())
-                    CrashlyticsExceptionReporter.reportNotFatalException(e, "ProductDetailsActivity onDetailSellerClick")
                 }
             }
-        })
+        )
 
-        viewModel.onEcoTaxClick.observe(viewLifecycleOwner, Observer {
-            activity?.let {
-                it.showAlertDialog {
-                    setTitle(it.resources.getString(R.string.product_details_eco_participaiton_title))
-                    setMessage(it.resources.getString(R.string.product_details_eco_participaiton_message))
-                    setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+        viewModel.onDetailSellerClick.observe(
+            viewLifecycleOwner,
+            Observer { url ->
+                activity?.let {
+                    try {
+                        if (url != null) {
+                            it.openCustomTab(url)
+                        }
+                    } catch (e: Exception) {
+                        Timber.e(e.toString())
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            e,
+                            "ProductDetailsActivity onDetailSellerClick"
+                        )
+                    }
                 }
             }
-        })
+        )
 
-        viewModel.onShowStatePopup.observe(viewLifecycleOwner, Observer {
-            activity?.let {
-                val alertDialogBuilder = AlertDialog.Builder(it)
-                val dialogView = this.layoutInflater.inflate(R.layout.state_marketplace_dialog, null, false)
-                alertDialogBuilder.setView(dialogView)
-                alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
-                    dialog.dismiss()
+        viewModel.onEcoTaxClick.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let {
+                    it.showAlertDialog {
+                        setTitle(it.resources.getString(R.string.product_details_eco_participaiton_title))
+                        setMessage(it.resources.getString(R.string.product_details_eco_participaiton_message))
+                        setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+                    }
                 }
-                alertDialogBuilder.setCancelable(true)
-                alertDialogBuilder.show()
             }
+        )
 
-        })
+        viewModel.onShowStatePopup.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let {
+                    val alertDialogBuilder = AlertDialog.Builder(it)
+                    val dialogView =
+                        this.layoutInflater.inflate(R.layout.state_marketplace_dialog, null, false)
+                    alertDialogBuilder.setView(dialogView)
+                    alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
+                        dialog.dismiss()
+                    }
+                    alertDialogBuilder.setCancelable(true)
+                    alertDialogBuilder.show()
+                }
+            }
+        )
 
-        viewModel.onLotProductCompositionClick.observe(viewLifecycleOwner, Observer { productLocal ->
-            activity?.let { context ->
-                productLocal?.let {
-                    goTo(ProductDetailsActivity.createIntent(context, product = productLocal, from = null))
+        viewModel.onLotProductCompositionClick.observe(
+            viewLifecycleOwner,
+            Observer { productLocal ->
+                activity?.let { context ->
+                    productLocal?.let {
+                        goTo(
+                            ProductDetailsActivity.createIntent(
+                                context,
+                                product = productLocal,
+                                from = null
+                            )
+                        )
+                    }
                 }
             }
-        })
+        )
 
-        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer { params ->
-            activity?.let { context ->
-                params?.let {
-                    tagManager.sendAddToCartECom(it.product, context, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = it.productNutrition)
-                    tagManager.sendAddToSHoppingListInteractionEvent(context, it.product.idProduit)
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(product = it.product, fragmentManager = context.supportFragmentManager)
+        viewModel.onAddToShoppingListClick.observe(
+            viewLifecycleOwner,
+            Observer { params ->
+                activity?.let { context ->
+                    params?.let {
+                        tagManager.sendAddToCartECom(
+                            it.product,
+                            context,
+                            1,
+                            0,
+                            form = SHOPPING_LIST,
+                            isInDetails = true,
+                            productNutrition = it.productNutrition
+                        )
+                        tagManager.sendAddToSHoppingListInteractionEvent(
+                            context,
+                            it.product.idProduit
+                        )
+                        ChooseBetweenShoppingListsDialogFragment.newInstance(
+                            product = it.product,
+                            fragmentManager = context.supportFragmentManager
+                        )
+                    }
                 }
             }
-        })
-        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
-            activity?.let { context ->
-                productLocal?.let {
-                    goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+        )
+        viewModel.onShowDetails.observe(
+            viewLifecycleOwner,
+            Observer { productLocal ->
+                activity?.let { context ->
+                    productLocal?.let {
+                        goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+                    }
                 }
             }
-        })
+        )
 
-        viewModel.scoreInnitExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let { context ->
-                tagManager.tagEvent(context, appellant = getString(R.string.interaction_affichage_popin), eventLabel = getString(R.string.event_label_innit))
-                ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
-                    this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
+        viewModel.scoreInnitExplanationClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let { context ->
+                    tagManager.tagEvent(
+                        context,
+                        appellant = getString(R.string.interaction_affichage_popin),
+                        eventLabel = getString(R.string.event_label_innit)
+                    )
+                    ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
+                        this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
+                    }
                 }
             }
-        })
-        viewModel.ecoScoreExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let { context ->
-                EcoscoreExplanationDialogFragment.newInstance().apply {
-                    this.show(context.supportFragmentManager, "EcoExplanationDialogFragment")
+        )
+        viewModel.ecoScoreExplanationClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let { context ->
+                    EcoscoreExplanationDialogFragment.newInstance().apply {
+                        this.show(context.supportFragmentManager, "EcoExplanationDialogFragment")
+                    }
                 }
             }
-        })
-        viewModel.goMobileLandingInnit.observe(viewLifecycleOwner, Observer { eventLabel ->
-            (activity as? BaseActivity)?.let {
-                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
+        )
+        viewModel.goMobileLandingInnit.observe(
+            viewLifecycleOwner,
+            Observer { eventLabel ->
+                (activity as? BaseActivity)?.let {
+                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
+                }
             }
-        })
-        viewModel.goToSmartConsoPreferencesObservable.observe(viewLifecycleOwner, Observer { eventLabel ->
-            (activity as? BaseActivity)?.let {
-                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}${SMART_CONSO_RECAP_PATH}"))
+        )
+        viewModel.goToSmartConsoPreferencesObservable.observe(
+            viewLifecycleOwner,
+            Observer { eventLabel ->
+                (activity as? BaseActivity)?.let {
+                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH"))
+                }
             }
-        })
+        )
 
-        viewModel.goToAdditivesExplanationObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let { context ->
-                goTo(ProductAdditivesExplanationActivity.createIntent(context, it))
-
-            }
-        })
-        viewModel.scoreInnitNutritionExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let { context ->
-                ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {
-                    this.show(context.supportFragmentManager, "InnitNutritionExplanationDialogFragment")
+        viewModel.goToAdditivesExplanationObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let { context ->
+                    goTo(ProductAdditivesExplanationActivity.createIntent(context, it))
                 }
             }
-
-        })
-        viewModel.additiveClickedObservable.observe(viewLifecycleOwner, Observer {
-            (binding.root as? ViewGroup)?.let {
-                TransitionManager.beginDelayedTransition(it)
-            }
-        })
-        viewModel.detailsLoadedObservable.observe(viewLifecycleOwner, Observer {
-            if (viewModel.productUnavailable) {
-                (activity as? BaseActivity)?.apply {
-                    screenshotUsabilla = getScreenshotBitmapFromView(view)
+        )
+        viewModel.scoreInnitNutritionExplanationClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                activity?.let { context ->
+                    ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {
+                        this.show(
+                            context.supportFragmentManager,
+                            "InnitNutritionExplanationDialogFragment"
+                        )
+                    }
                 }
             }
-        })
+        )
+        viewModel.additiveClickedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                (binding.root as? ViewGroup)?.let {
+                    TransitionManager.beginDelayedTransition(it)
+                }
+            }
+        )
+        viewModel.detailsLoadedObservable.observe(
+            viewLifecycleOwner,
+            Observer {
+                if (viewModel.productUnavailable) {
+                    (activity as? BaseActivity)?.apply {
+                        screenshotUsabilla = getScreenshotBitmapFromView(view)
+                    }
+                }
+            }
+        )
         return binding.root
     }
 
@@ -387,7 +534,6 @@ open class ProductDetailsFragment : BaseFragment() {
                 lastTabList = list
             }
         }
-
     }
 
     private fun onLabelClicked(position: Int, oldPosition: Int) {
@@ -403,12 +549,10 @@ open class ProductDetailsFragment : BaseFragment() {
                 it.startSmoothScroll(smoothScroller)
             }
             Handler(Looper.getMainLooper()).postDelayed({
-                                      scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
-                                  }, DELAY_TIME_SCROLL)
+                scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
+            }, DELAY_TIME_SCROLL)
         }
-
     }
-
 
     fun dispose() {
         lastTabList.forEach {

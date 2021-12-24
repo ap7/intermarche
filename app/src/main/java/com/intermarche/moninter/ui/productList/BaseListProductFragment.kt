@@ -19,7 +19,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.*
+import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -33,12 +35,18 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutRes val layoutId: Int, val isReplace: Boolean = false) : BaseFragment(), ProductListViewManager.Callbacks {
+abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
+    @LayoutRes val layoutId: Int,
+    val isReplace: Boolean = false
+) : BaseFragment(), ProductListViewManager.Callbacks {
 
     abstract var viewModelFactory: T
     val viewModel by lazy {
@@ -73,8 +81,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     abstract fun getIdLuckyCart(): String
 
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(layoutId, container, false)
     }
 
@@ -87,8 +98,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
             fabFilter.setContent {
                 FABFiltersComponent(state = viewModel.filtersFabState) {
                     FiltersFragment.show(
-                            viewModel.getFiltersViewModelFactory(),
-                            parentFragmentManager
+                        viewModel.getFiltersViewModelFactory(),
+                        parentFragmentManager
                     )
                 }
             }
@@ -100,23 +111,24 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
             }
         })
 
-
-        productListViewManager = ProductListViewManager(recyclerView,
-                view.findViewById(R.id.product_list_emptyview),
-                headerView,
-                view.findViewById(R.id.product_list_progressbar),
-                this,
-                filterEnabled = true,
-                headerEnabled = true,
-                tagContext = tagContext,
-                tagManager = tagManager,
-                isProductReplace = isReplace,
-                isUserConnected = viewModel.userSession.isSignedIn(),
-                object :ProductListAdapter.LuckyCartClickListener{
-                    override fun onAdClicked(luckyCartAd: LuckyCartAd) {
-                        activity?.handleLuckyCartClick(luckyCartAd)
-                    }
-                })
+        productListViewManager = ProductListViewManager(
+            recyclerView,
+            view.findViewById(R.id.product_list_emptyview),
+            headerView,
+            view.findViewById(R.id.product_list_progressbar),
+            this,
+            filterEnabled = true,
+            headerEnabled = true,
+            tagContext = tagContext,
+            tagManager = tagManager,
+            isProductReplace = isReplace,
+            isUserConnected = viewModel.userSession.isSignedIn(),
+            object : ProductListAdapter.LuckyCartClickListener {
+                override fun onAdClicked(luckyCartAd: LuckyCartAd) {
+                    activity?.handleLuckyCartClick(luckyCartAd)
+                }
+            }
+        )
         viewModel.alertUserToConnect.observe(viewLifecycleOwner, {
             if (it == true) {
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
@@ -126,13 +138,17 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     private fun setupBanner() {
         disposables += viewModel.loadLuckyCartBanner(getIdLuckyCart())
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ banner ->
-                               productListViewManager.setLuckyCartBanner(banner, luckyCartPosition, luckyCartRepeatAfter)
-                           }, {
-                               Timber.i(it)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ banner ->
+                productListViewManager.setLuckyCartBanner(
+                    banner,
+                    luckyCartPosition,
+                    luckyCartRepeatAfter
+                )
+            }, {
+                Timber.i(it)
+            })
     }
 
     abstract fun shouldAddLuckyCart(): Boolean
@@ -141,19 +157,22 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     override fun onResume() {
         super.onResume()
         disposables += viewModel.productList
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ state ->
-                               when {
-                                   state.loading -> onLoading()
-                                   state.success -> {
-                                       onSuccess(state.asSuccess().data)
-                                   }
-                                   state.error -> onError(state.asError().throwable)
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.productList()")
-                           })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ state ->
+                when {
+                    state.loading -> onLoading()
+                    state.success -> {
+                        onSuccess(state.asSuccess().data)
+                    }
+                    state.error -> onError(state.asError().throwable)
+                }
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.productList()"
+                )
+            })
 
         setCategory()
         if (shouldAddLuckyCart()) setupBanner()
@@ -166,7 +185,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         super.onPause()
     }
 
-
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
@@ -174,18 +192,17 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
     private fun onSuccess(productListResult: ProductListResult) {
         val selectedFilters = viewModel.getSelectedFilters()
         tagManager.sendFilterTypesUsage(selectedFilters.toSet())
-        productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
-                                       selectedFilters = selectedFilters,
-                                       items = productListResult.products,
-                                       containsAlcoholBanner = productListResult.containsAlcohol
+        productListViewManager.setData(
+            totalItemCount = productListResult.totalProductCount,
+            selectedFilters = selectedFilters,
+            items = productListResult.products,
+            containsAlcoholBanner = productListResult.containsAlcohol
         )
         manageButterFly(selectedFilters)
     }
 
-    open fun manageButterFly(selectedFilters:List<Query.Filter>){
-
+    open fun manageButterFly(selectedFilters: List<Query.Filter>) {
     }
-
 
     private fun onLoading() {
         productListViewManager.onLoading()
@@ -197,9 +214,18 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     abstract fun sendAddToCart(product: Product)
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-        dialog = activity?.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
-            viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
+        dialog = activity?.addToShoppingCart(
+            model.product,
+            tagManager = tagManager,
+            action = { quantity ->
+                viewModel.updateItemQuantity(
+                    model.product,
+                    quantity,
+                    offerId = model.product.marketPlace?.offerId
+                )
+            },
+            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product))
+        )
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         sendAddToCart(model.product)
     }
@@ -208,25 +234,25 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         delegate?.showQuantityPicker(model.product, model.offerId, stoFormat)
         tagManager.sendUsedQuantityPicker()
         sendAddToCart(model.product)
-
     }
 
     override fun onQuickViewOpened(product: Product) {
-
     }
 
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+    override fun openRedirectCriteoButterfly(
+        stoFormatOptionValue: String,
+        stoFormatOptionType: StoFormatOptionType
+    ) {
         activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onRecommendationClick(product: Product) {
         activity?.let {
             goTo(RecommendationActivity.createIntent(it, product))
-
         }
     }
 
@@ -234,8 +260,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         requireActivity().let {
             tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
         }
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = childFragmentManager)
-
+        ChooseBetweenShoppingListsDialogFragment.newInstance(
+            product = product,
+            fragmentManager = childFragmentManager
+        )
     }
 
     override fun onNextPageRequested() {
@@ -250,7 +278,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        productCellLayout: ViewGroup,
+        stoFormat: StoFormat?
+    ) {
         delegate?.onShowDetails(productItemViewModel, productCellLayout, stoFormat)
     }
 
@@ -260,6 +292,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     interface Delegate {
         fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?)
-        fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?)
+        fun onShowDetails(
+            productItemViewModel: ProductItemViewModel,
+            view: ViewGroup,
+            stoFormat: StoFormat?
+        )
     }
 }

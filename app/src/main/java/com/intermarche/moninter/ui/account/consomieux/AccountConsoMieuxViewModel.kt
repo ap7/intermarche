@@ -44,7 +44,6 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
     fun preferencesClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.PREFERENCES
     }
-
 }
 
 enum class ConsoMieuxRedirection {

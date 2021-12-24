@@ -6,7 +6,13 @@ import io.reactivex.Single
 
 interface RetailMediaRepository {
     fun fetchAds(request: RetailMediaRequest): Single<RetailMediaAd>
-    fun sendOrderTag(isDebug: Boolean, orderId: String, orderAmount: Double, items: List<ShoppingCart.Item>, userAdId: String):Completable
-    fun sendUrlTag(url:String,userAdId: String): Completable
-}
+    fun sendOrderTag(
+        isDebug: Boolean,
+        orderId: String,
+        orderAmount: Double,
+        items: List<ShoppingCart.Item>,
+        userAdId: String
+    ): Completable
 
+    fun sendUrlTag(url: String, userAdId: String): Completable
+}

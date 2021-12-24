@@ -18,10 +18,10 @@ import com.intermarche.moninter.utils.injector
 import java.io.File
 import javax.inject.Inject
 
-
 class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layout) {
 
-    @Inject lateinit var pdmGeneratorViewModelFactory: PDMGeneratorViewModelFactory
+    @Inject
+    lateinit var pdmGeneratorViewModelFactory: PDMGeneratorViewModelFactory
 
     private val viewModel by viewModels<PDMGeneratorViewModel> { pdmGeneratorViewModelFactory }
 
@@ -33,12 +33,18 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setSupportActionBar(toolbar)
         bindings.model = viewModel
-        viewModel.successFileCreation.observe(this, Observer {
-            shareFile(file = it)
-        })
-        viewModel.failedFileCreation.observe(this, Observer {
-            displaySnackbar(it.toCommonErrorString(resources = resources), Snackbar.LENGTH_LONG)
-        })
+        viewModel.successFileCreation.observe(
+            this,
+            Observer {
+                shareFile(file = it)
+            }
+        )
+        viewModel.failedFileCreation.observe(
+            this,
+            Observer {
+                displaySnackbar(it.toCommonErrorString(resources = resources), Snackbar.LENGTH_LONG)
+            }
+        )
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -51,7 +57,8 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
         if (file.exists()) {
             intentShareFile.type = "text/*"
             intentShareFile.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val fileURI: Uri = FileProvider.getUriForFile(this, "${BuildConfig.APPLICATION_ID}.provider", file)
+            val fileURI: Uri =
+                FileProvider.getUriForFile(this, "${BuildConfig.APPLICATION_ID}.provider", file)
             intentShareFile.putExtra(Intent.EXTRA_STREAM, fileURI)
             intentShareFile.putExtra(Intent.EXTRA_SUBJECT, "PDM")
             startActivity(Intent.createChooser(intentShareFile, "partage de fichier"))

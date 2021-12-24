@@ -29,43 +29,70 @@ open class BusinessException : NetworkBaseException {
     constructor() : super()
 }
 
-abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
+abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") :
+    NetworkBaseException(message, throwable)
 
-class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") :
+    ApiException(errorBody, throwable, message)
 
 class ServiceUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
     constructor() : super()
 }
 
-class UnavailableServiceException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class UnavailableServiceException(errorBody: String?, throwable: Throwable, message: String = "") :
+    ApiException(errorBody, throwable, message)
 
-class BadRequestException(errorBody: String?, throwable: Throwable, message: String = "", val code: String? = "") : ApiException(errorBody, throwable, message)
+class BadRequestException(
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = "",
+    val code: String? = ""
+) : ApiException(errorBody, throwable, message)
 
-class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") :
+    ApiException(errorBody, throwable, message)
 
-class ShoppingCartConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
+class ShoppingCartConflictFoundException(
+    val synchronizedItems: FilledSynchronizedItems,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) : CommonConflictFoundException(errorBody, throwable, message)
 
-class ValidationShoppingCartConflictFoundException(val deliveryMethods: DeliveryMethods?, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
+class ValidationShoppingCartConflictFoundException(
+    val deliveryMethods: DeliveryMethods?,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) : CommonConflictFoundException(errorBody, throwable, message)
 
-open class CommonConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+open class CommonConflictFoundException(
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) : ApiException(errorBody, throwable, message)
 
 class ConflictNameSoppingListException(val name: String?) : Exception() {
     companion object {
         const val CODE = "CONFLICT_SHOPPING_LIST_NAME"
         const val NAME_SHOPPING_LIST_KEY = "name"
     }
-
 }
 
 class NotModifiedException : Exception()
 
-class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
+class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") :
+    NetworkBaseException(message, throwable)
 
 class ShoppingCartNotSynced : BusinessException("Shopping cart never synced")
 
-class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class PaylineNotConfiguredException(
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) : ApiException(errorBody, throwable, message)
 
 class NoDataAvailableException() : Exception()
 
-class ConsentDeniedException(): Exception()
+class ConsentDeniedException() : Exception()

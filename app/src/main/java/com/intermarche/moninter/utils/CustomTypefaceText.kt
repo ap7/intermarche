@@ -3,8 +3,17 @@ package com.intermarche.moninter.utils
 import android.text.Spannable
 import android.text.SpannableString
 
-class CustomTypefaceText(customTypefaceSpan: CustomTypefaceSpan, text: CharSequence) : CharSequence, Spannable {
-    private val mText: SpannableString = SpannableString(text).apply { setSpan(customTypefaceSpan, 0, text.length, Spannable.SPAN_INCLUSIVE_INCLUSIVE) }
+class CustomTypefaceText(customTypefaceSpan: CustomTypefaceSpan, text: CharSequence) :
+    CharSequence,
+    Spannable {
+    private val mText: SpannableString = SpannableString(text).apply {
+        setSpan(
+            customTypefaceSpan,
+            0,
+            text.length,
+            Spannable.SPAN_INCLUSIVE_INCLUSIVE
+        )
+    }
 
     override val length: Int
         get() = mText.length

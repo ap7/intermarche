@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel" />
 
     </data>
 
@@ -25,14 +24,14 @@
             android:drawableTop="@drawable/img_warning_no_adresse"
             android:text="@string/account_empty_address_title"
             android:textAlignment="textStart"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
             android:text="@string/account_no_address_msg"
-            android:textAlignment="textStart"/>
+            android:textAlignment="textStart" />
 
 
         <Button
@@ -41,8 +40,7 @@
             android:layout_height="@dimen/value_48dp"
             android:layout_marginTop="@dimen/value_56dp"
             android:text="@string/account_empty_address_button"
-            android:onClick="@{()->model.onCompleateProfil()}"
-            />
+            android:onClick="@{()->model.onCompleateProfil()}" />
 
 
     </LinearLayout>

@@ -6,7 +6,9 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel"/>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -23,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:transitionName="@string/shared_elt_toolbar"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -57,15 +59,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         bind:isVisible="@{model.isEmptyCarts}"
-                        bind:model="@{model.emptyStateCartViewModel}"
-                        />
+                        bind:model="@{model.emptyStateCartViewModel}" />
 
                     <!-- NO E-COMMERCE VIEW -->
-                    <include layout="@layout/binded_shopping_cart_no_ecommerce"
+                    <include
+                        layout="@layout/binded_shopping_cart_no_ecommerce"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         bind:isVisible="@{model.isNotECommerce}"
-                        bind:model="@{model.notECommerceViewModel}"/>
+                        bind:model="@{model.notECommerceViewModel}" />
 
 
                     <TextView
@@ -76,7 +78,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_24dp"
-                        android:text="@string/label_choose_shooping_cart"/>
+                        android:text="@string/label_choose_shooping_cart" />
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/intermarcheCard"
@@ -103,7 +105,7 @@
                                 style="@style/labelTypePanier"
                                 android:text="@string/shopping_cart_intermarche_title"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"/>
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <ImageView
                                 android:id="@+id/iconNumbersProductItm"
@@ -114,7 +116,7 @@
                                 android:contentDescription="@string/shopping_cart_number_product"
                                 app:layout_constraintStart_toStartOf="@+id/txt_type_panier"
                                 app:layout_constraintTop_toBottomOf="@+id/txt_type_panier"
-                                app:srcCompat="@drawable/ic_wallet"/>
+                                app:srcCompat="@drawable/ic_wallet" />
 
                             <TextView
                                 android:id="@+id/valorization_itm"
@@ -123,7 +125,7 @@
                                 android:text="@{model.discountInterMarche}"
                                 app:layout_constraintBottom_toBottomOf="@+id/iconNumbersProductItm"
                                 app:layout_constraintStart_toEndOf="@+id/iconNumbersProductItm"
-                                app:layout_constraintTop_toTopOf="@+id/iconNumbersProductItm"/>
+                                app:layout_constraintTop_toTopOf="@+id/iconNumbersProductItm" />
 
                             <ImageView
                                 android:id="@+id/iconAccessMode"
@@ -134,7 +136,7 @@
                                 android:layout_marginTop="@dimen/value_12dp"
                                 android:contentDescription="@string/store_detail_access_mode_title"
                                 app:layout_constraintStart_toStartOf="@+id/txt_type_panier"
-                                app:layout_constraintTop_toBottomOf="@+id/iconNumbersProductItm"/>
+                                app:layout_constraintTop_toBottomOf="@+id/iconNumbersProductItm" />
 
                             <TextView
                                 android:id="@+id/txt_access_mode"
@@ -143,7 +145,7 @@
                                 android:text="@{model.ECommerceServiceLabel}"
                                 app:layout_constraintStart_toEndOf="@+id/iconAccessMode"
                                 app:layout_constraintTop_toTopOf="@+id/iconAccessMode"
-                                tools:text="retrait en magasin ou en ligne"/>
+                                tools:text="retrait en magasin ou en ligne" />
 
 
                             <RelativeLayout
@@ -162,14 +164,14 @@
                                     android:id="@+id/txt_valorisation_value"
                                     style="@style/labelShoppingCartNumberProduct"
                                     android:text="@{model.numberProductIntermarche}"
-                                    tools:text="280,99€ d’économies"/>
+                                    tools:text="280,99€ d’économies" />
 
 
                                 <TextView
                                     android:id="@+id/txt_price_Itm"
                                     style="@style/labelShoppingCartPrice"
                                     android:text="@{model.priceCartInterMarche}"
-                                    tools:text="280,99€"/>
+                                    tools:text="280,99€" />
 
                             </RelativeLayout>
 
@@ -202,7 +204,7 @@
                                 style="@style/labelTypePanier"
                                 android:text="@string/shopping_cart_partenair_title"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"/>
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <ImageView
                                 android:id="@+id/iconDiscount_Mkp"
@@ -213,7 +215,7 @@
                                 visible="@{model.discountMkp!=null}"
                                 app:layout_constraintStart_toStartOf="@id/title_market_place"
                                 app:layout_constraintTop_toBottomOf="@id/title_market_place"
-                                app:srcCompat="@drawable/ic_wallet"/>
+                                app:srcCompat="@drawable/ic_wallet" />
 
                             <TextView
                                 android:id="@+id/valorization_mkp"
@@ -222,7 +224,7 @@
                                 android:text="@{model.discountMkp}"
                                 app:layout_constraintBottom_toBottomOf="@id/iconDiscount_Mkp"
                                 app:layout_constraintStart_toEndOf="@id/iconDiscount_Mkp"
-                                app:layout_constraintTop_toTopOf="@id/iconDiscount_Mkp"/>
+                                app:layout_constraintTop_toTopOf="@id/iconDiscount_Mkp" />
 
                             <ImageView
                                 android:id="@+id/iconAccessMode_mkp"
@@ -232,7 +234,7 @@
                                 android:contentDescription="@string/store_detail_access_mode_title"
                                 android:visibility="gone"
                                 app:layout_constraintStart_toStartOf="@+id/title_market_place"
-                                app:layout_constraintTop_toBottomOf="@+id/valorization_mkp"/>
+                                app:layout_constraintTop_toBottomOf="@+id/valorization_mkp" />
 
                             <TextView
                                 android:id="@+id/txt_access_mode_mkp"
@@ -242,7 +244,7 @@
                                 android:visibility="gone"
                                 app:layout_constraintStart_toEndOf="@+id/iconAccessMode_mkp"
                                 app:layout_constraintTop_toTopOf="@+id/iconAccessMode_mkp"
-                                tools:text="retrait en magasin ou en ligne"/>
+                                tools:text="retrait en magasin ou en ligne" />
 
 
                             <RelativeLayout
@@ -260,14 +262,14 @@
                                 <TextView
                                     style="@style/labelShoppingCartNumberProduct"
                                     android:text="@{model.numberProductMarketPlace}"
-                                    tools:text="280,99€ d’économies"/>
+                                    tools:text="280,99€ d’économies" />
 
 
                                 <TextView
                                     android:id="@+id/txt_price_mkp"
                                     style="@style/labelShoppingCartPrice"
                                     android:text="@{model.priceCartMarketPlace}"
-                                    tools:text="280,99€"/>
+                                    tools:text="280,99€" />
 
                             </RelativeLayout>
 
@@ -282,7 +284,8 @@
 
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-        <FrameLayout visible="@{model.firstStart}"
+        <FrameLayout
+            visible="@{model.firstStart}"
             whenNotVisible='@{"gone"}'
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -304,7 +307,7 @@
                 app:layout_constraintVertical_bias="0.35"
                 app:lottie_autoPlay="true"
                 app:lottie_loop="true"
-                app:lottie_rawRes="@raw/animated_splash"/>
+                app:lottie_rawRes="@raw/animated_splash" />
         </FrameLayout>
         <!-- EMPTY VIEW -->
 

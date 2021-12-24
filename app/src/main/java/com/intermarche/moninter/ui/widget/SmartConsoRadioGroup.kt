@@ -2,20 +2,18 @@ package com.intermarche.moninter.ui.widget
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.databinding.BindingAdapter
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.utils.children
 
-class SmartConsoRadioGroup @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : LinearLayout(context, attrs, defStyleAttr), OnSmartConsoRadioButtonChecked {
+class SmartConsoRadioGroup @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : LinearLayout(context, attrs, defStyleAttr), OnSmartConsoRadioButtonChecked {
 
     var listener: OnSmartConsoRadioButtonChecked? = null
 
@@ -46,7 +44,11 @@ interface OnSmartConsoRadioButtonChecked {
 }
 
 @BindingAdapter("resolveThemesRadioButtons", "themesSelected", requireAll = false)
-fun resolveThemesRadioButtons(view: SmartConsoRadioGroup, smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?, themesSelected: ArrayList<Int>?) {
+fun resolveThemesRadioButtons(
+    view: SmartConsoRadioGroup,
+    smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire?,
+    themesSelected: ArrayList<Int>?
+) {
     smartConsoPreferencesQuestionnaire?.themes?.forEach {
         val button = SmartConsoRadioButton(view.context)
         button.setRadioLabel(it.name)

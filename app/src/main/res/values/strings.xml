@@ -25,7 +25,7 @@
     <string name="save">Enregistrer</string>
     <string name="search">Rechercher</string>
     <string name="validate">Valider</string>
-	<string name="yes">Oui</string>
+    <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
     <string name="app_version_debug">%s_Version %s</string>
     <string name="percent">%s%%</string>
@@ -416,18 +416,18 @@
     <string name="home_loyalty_desc_bravo_optim_fid"><![CDATA[
       Bravo ! <font color="#1f9849"><b>Vous bénéficiez jusqu\'à la fin du mois de 10 &#37;</font></b> sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
-	<string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
+    <string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
       Bravo ! Vous bénéficiez jusqu\'à la fin du mois de 10% sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
     <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
     <string name="home_loyalty_desc_remaining_one_visit_optim_fid"><![CDATA[
     Bénéficiez de <font color="#1f9849"><b>10 &#37; sur les fruits et légumes dès la prochaine commande en ligne</font></b> ou après 1 visite en magasin]]></string>
-	<string name="home_loyalty_desc_remaining_one_visit_optim_fid_compose">Bénéficiez de 10% sur les fruits et légumes dès la prochaine commande en ligne ou après 1 visite en magasin</string>
+    <string name="home_loyalty_desc_remaining_one_visit_optim_fid_compose">Bénéficiez de 10% sur les fruits et légumes dès la prochaine commande en ligne ou après 1 visite en magasin</string>
 
     <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid"><![CDATA[
     <font color="#1f9849"><b>Encore %s visites en magasin</b></font> pour bénéficier de 10 &#37; sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.
     ]]></string>
-	<string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Encore %s visites en magasin pour bénéficier de 10%% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
+    <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Encore %s visites en magasin pour bénéficier de 10%% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
     <string name="home_loyalty_title_bravo">Bravo !</string>
     <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
     <string name="home_loyalty_desc_completed"><![CDATA[<font color="#1f9849"><b>Vous bénéficiez des 10\% jusqu\'à la fin du mois</b></font>]]></string>
@@ -455,9 +455,9 @@
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
     <!-- Loyalty -->
-	<string name="loylty_low_budget_title_optim_fid">L’avantage petits budgets</string>
-	<string name="loyalty_low_budget_url">https://www.les-communautes-actives.intermarche.com</string>
-	<string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
+    <string name="loylty_low_budget_title_optim_fid">L’avantage petits budgets</string>
+    <string name="loyalty_low_budget_url">https://www.les-communautes-actives.intermarche.com</string>
+    <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
     <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
@@ -563,8 +563,8 @@
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
 
     <!-- Orders history -->
-	<string name="order_details_activity_title">Commande du %s</string>
-	<string name="mk_order_details_activity_title">Commande Nº%s</string>
+    <string name="order_details_activity_title">Commande du %s</string>
+    <string name="mk_order_details_activity_title">Commande Nº%s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
     <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
     <string name="order_mkp_details_cancellation_dialog_title">Annuler ma commande</string>
@@ -1157,8 +1157,8 @@
     <string name="substitution_tutorial_message">Nous vous proposons de remplacer les produits qui pourraient être indisponibles lors de la préparation de votre commande par des produits de qualité et de valeurs équivalentes ou supérieures.</string>
     <string name="substitution_tutorial_title">Liste des produits à remplacer</string>
     <string name="substitution_product_to_replace_title">Autoriser le remplacement de produits.</string>
-	<string name="substitution_product_number_title">(%d produits sélectionnés)</string>
-	<string name="substitution_product_number_title_singular">(%d produit sélectionné)</string>
+    <string name="substitution_product_number_title">(%d produits sélectionnés)</string>
+    <string name="substitution_product_number_title_singular">(%d produit sélectionné)</string>
     <string name="closed_rayon_popup_message_one_product"><![CDATA[
  Un produit du rayon <b>%1s</b> ne pourra pas être livré le <b>%2s</b>.
 <br /><br />Vous pouvez choisir un autre créneau ou supprimer ce produit et conserver le même créneau.
@@ -1768,8 +1768,8 @@
     <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
-	<string name="market_place_delivery">Livraison à partir %s</string>
-	<string name="market_place_delivery_projection">Livraison à partir du %s</string>
+    <string name="market_place_delivery">Livraison à partir %s</string>
+    <string name="market_place_delivery_projection">Livraison à partir du %s</string>
     <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_new_title">NEUF</string>
     <string name="marketplace_state_new_description">Désigne les produits sortie d\’usine.</string>
@@ -2010,18 +2010,18 @@
     <string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
     <string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
 
-	<string name="score_innit_eco_score_explanation">L\'Eco-Score indique l\'impact environnemental du produit, de sa production au recyclage de l\'emballage. Les produits sont classés de A (impact le - élevé), à E (impact le + élevé).\nCe score est affiché à titre expérimental.</string>
-	<string name="eco_score_dialog_title">QU’EST-CE QUE L’ECO-SCORE ?</string>
-	<string name="eco_score_dialog_text_1">L’Eco-Score indique l’impact environnemental des produits alimentaires sur la biosphère et sur la pollution de l’air, des sols, des eaux, …</string>
-	<string name="eco_score_dialog_text_2">L’Eco-Score se calcule en 2 étapes :</string>
-	<string name="eco_score_dialog_text_2_red">2 étapes</string>
-	<string name="eco_score_dialog_text_3">1. Le calcul de l’impact environnemental de chaque étape de la vie d’un produit :</string>
-	<string name="eco_score_dialog_text_3_red">1.</string>
-	<string name="eco_score_dialog_text_4">2. L’attribution de bonus / malus sur base de critères complémentaires :</string>
-	<string name="eco_score_dialog_text_4_red">2.</string>
-	<string name="eco_score_dialog_text_5">En expérimentant l’affichage de l’Eco-Score (mis au point par un collectif d’acteurs indépendants), Intermarché vous guide toujours plus dans le choix de vos produits.</string>
-	<string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string>
-	<string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
+    <string name="score_innit_eco_score_explanation">L\'Eco-Score indique l\'impact environnemental du produit, de sa production au recyclage de l\'emballage. Les produits sont classés de A (impact le - élevé), à E (impact le + élevé).\nCe score est affiché à titre expérimental.</string>
+    <string name="eco_score_dialog_title">QU’EST-CE QUE L’ECO-SCORE ?</string>
+    <string name="eco_score_dialog_text_1">L’Eco-Score indique l’impact environnemental des produits alimentaires sur la biosphère et sur la pollution de l’air, des sols, des eaux, …</string>
+    <string name="eco_score_dialog_text_2">L’Eco-Score se calcule en 2 étapes :</string>
+    <string name="eco_score_dialog_text_2_red">2 étapes</string>
+    <string name="eco_score_dialog_text_3">1. Le calcul de l’impact environnemental de chaque étape de la vie d’un produit :</string>
+    <string name="eco_score_dialog_text_3_red">1.</string>
+    <string name="eco_score_dialog_text_4">2. L’attribution de bonus / malus sur base de critères complémentaires :</string>
+    <string name="eco_score_dialog_text_4_red">2.</string>
+    <string name="eco_score_dialog_text_5">En expérimentant l’affichage de l’Eco-Score (mis au point par un collectif d’acteurs indépendants), Intermarché vous guide toujours plus dans le choix de vos produits.</string>
+    <string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string>
+    <string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
 
     <string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
     <string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
@@ -2077,7 +2077,7 @@
     <string name="milestone_finished_title">Bravo !</string>
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>
 
-	<string name="unavailable_similar_product_list_empty">Aucun produit similaire n’est disponible pour ce produit</string>
+    <string name="unavailable_similar_product_list_empty">Aucun produit similaire n’est disponible pour ce produit</string>
 
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
@@ -2098,12 +2098,12 @@
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history">Historique</string>
-	<string name="scan_history_delete">Supprimer de mon historique</string>
-	<string name="scan_history_delete_confirm">Voulez-vous vraiment supprimer l\'historique ?</string>
-	<string name="scan_history_empty">Supprimer l\'historique</string>
-	<string name="scan_history_nb_products">%1$s produits</string>
-	<string name="scan_history_no_products">Aucun produit disponible</string>
-	<string name="scan_history_add_list">Ajouter à une liste de courses</string>
+    <string name="scan_history_delete">Supprimer de mon historique</string>
+    <string name="scan_history_delete_confirm">Voulez-vous vraiment supprimer l\'historique ?</string>
+    <string name="scan_history_empty">Supprimer l\'historique</string>
+    <string name="scan_history_nb_products">%1$s produits</string>
+    <string name="scan_history_no_products">Aucun produit disponible</string>
+    <string name="scan_history_add_list">Ajouter à une liste de courses</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
@@ -2145,10 +2145,10 @@
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
     <string name="usabilla_button_title">Votre avis ?</string>
     <string name="usabilla_button_consomieux_title">Qu\'en pensez-vous ?</string>
-	<string name="usabilla_scan_innit_title">Votre avis sur ConsoMieux</string>
-	<string name="usabilla_scan_innit_message">Prenez quelques secondes pour partager votre avis sur ConsoMieux, le service qui vous aide à mieux choisir vos produits.</string>
-	<string name="usabilla_scan_innit_later">Plus tard</string>
-	<string name="usabilla_scan_innit_okay">Donner mon avis</string>
+    <string name="usabilla_scan_innit_title">Votre avis sur ConsoMieux</string>
+    <string name="usabilla_scan_innit_message">Prenez quelques secondes pour partager votre avis sur ConsoMieux, le service qui vous aide à mieux choisir vos produits.</string>
+    <string name="usabilla_scan_innit_later">Plus tard</string>
+    <string name="usabilla_scan_innit_okay">Donner mon avis</string>
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
     <string name="product_qualification_details_header">Labels et mentions</string>
@@ -2322,7 +2322,7 @@
     <string name="conso_mieux_reports_date_explanation">* Vos données sont actualisées le lendemain de toutes modifications de vos préférences.</string>
     <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
-	<string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
+    <string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
     <string name="conso_mieux_saved">Mes € économisés</string>
     <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
     <string name="conso_mieux_savings_part_ri">Remises immédiates</string>
@@ -2403,15 +2403,15 @@
     <string name="conso_mieux_date_since">Depuis le %1$s</string>
     <string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 
-	<!-- Reports Products By Score-->
-	<string name="products_by_score_header_explanation">Découvrez nos recommandations de produits mieux notés (dont 1 moins cher) !\nPour cela, cliquez sur le bouton rouge à double flèche.\n</string>
-	<string name="products_by_score_explanation_validate">J\'ai compris</string>
+    <!-- Reports Products By Score-->
+    <string name="products_by_score_header_explanation">Découvrez nos recommandations de produits mieux notés (dont 1 moins cher) !\nPour cela, cliquez sur le bouton rouge à double flèche.\n</string>
+    <string name="products_by_score_explanation_validate">J\'ai compris</string>
 
-	<!-- Product Alternatives -->
-	<string name="alternatives_product_title">Produits de remplacement</string>
-	<string name="alternatives_product_subtitle">Produits alternatifs</string>
+    <!-- Product Alternatives -->
+    <string name="alternatives_product_title">Produits de remplacement</string>
+    <string name="alternatives_product_subtitle">Produits alternatifs</string>
 
-	<!--memo-->
+    <!--memo-->
     <string name="favourite_activity_memo_title">Mes memos de courses</string>
     <string name="memo_label_activity">Mes mémos</string>
     <string name="favourite_activity_memo_count">Mes Mémos (%s)</string>
@@ -2457,7 +2457,7 @@
     <string name="repair_index_title">L’indice de réparabilité</string>
     <string name="repair_index_description">Il permet de savoir si un produit peut facilement être réparé ou non. L’indice de réparabilité prend la forme d’un barème qui va de 1 à 10. Plus la note du produit est élevée et plus il est facile de le réparer. À l’inverse, plus la note du produit est basse et plus il est difficile de le réparer.</string>
     <string name="local_producer_title">Producteurs d\'Ici</string>
-    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br/><br/> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string>
+    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br /><br /> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string>
     <string name="no_alimentary_section_title">Mieux choisir</string>
 
     <!--reset password-->
@@ -2470,54 +2470,54 @@
     <string name="email_not_activited_error_message">Votre compte n’a pas encore été activé. Cliquez ici pour bénéficier de tous les avantages de votre compte.</string>
     <string name="email_not_activited_error_action">Activer</string>
 
-	<!--MKP details page-->
-	<string name="mkp_detail_title_one_section">Mode de livraison</string>
-	<string name="mkp_detail_title_two_section">Adresse de livraison</string>
-	<string name="mkp_detail_title_three_section">Paiement en ligne</string>
-	<string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
-	<string name="mkp_detail_follow_parcel">Suivre ce colis</string>
-	<string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
-	<string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
-	<string name="mkp_detail_status_item">État :</string>
-	<string name="mkp_detail_delivery_time">Livraison à partir du %s</string>
-	<string name="mkp_detail_delivery_info">Aucune info concernant la livraison</string>
-	<string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
-	<string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
-	<string name="mkp_detail_where_delivery_pdv_intermarche">Chez Intermarché</string>
+    <!--MKP details page-->
+    <string name="mkp_detail_title_one_section">Mode de livraison</string>
+    <string name="mkp_detail_title_two_section">Adresse de livraison</string>
+    <string name="mkp_detail_title_three_section">Paiement en ligne</string>
+    <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
+    <string name="mkp_detail_follow_parcel">Suivre ce colis</string>
+    <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
+    <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
+    <string name="mkp_detail_status_item">État :</string>
+    <string name="mkp_detail_delivery_time">Livraison à partir du %s</string>
+    <string name="mkp_detail_delivery_info">Aucune info concernant la livraison</string>
+    <string name="mkp_detail_where_delivery_pdv">Retrait en magasin</string>
+    <string name="mkp_detail_where_delivery_customer">Adresse de livraison</string>
+    <string name="mkp_detail_where_delivery_pdv_intermarche">Chez Intermarché</string>
 
-	<string name="mkp_detail_name">%s %s</string>
-	<string name="mkp_detail_productnb_price">%s - %s</string>
-	<string name="status_command_pending">Enregistrée</string>
-	<string name="status_command_validated">Confirmée</string>
-	<string name="status_command_preparation_in_progress">En préparation</string>
-	<string name="status_command_prepared">En préparation</string>
-	<string name="status_command_delivery_in_progess">En chemin</string>
-	<string name="status_command_delivered">Livrée</string>
-	<string name="status_command_canceled">Annulée</string>
-	<string name="status_command_close">Terminée</string>
-	<string name="status_command_refunded">Remboursée</string>
-	<string name="new_password_screen_title">Nouveau mot de passe</string>
-	<string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
-	<string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
-	<string name="new_password_token_invalid_title">Oups !</string>
-	<string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
-	<string name="request_new_token_pwd">Envoyer le lien</string>
-	<string name="memo_text">Item memo</string>
-	<!-- OCR -->
-	<string name="ocr_bar_title">Scannez votre liste de courses</string>
-	<string name="ocr_permission_required">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
-	<string name="ocr_permission_refused">L\'accès à la caméra est refusé.</string>
-	<string name="ocr_permission_granted">L\'application peux accéder à la caméra de votre téléphone.</string>
- 	<string name="hello_blank_fragment">Hello blank fragment</string>
-	<string name="no_text_found">Aucun texte trouvé</string>
-	<string name="retake_picture">Reprendre</string>
-	<string name="use_picture">Utiliser</string>
-	<string name="capture_image">Prendre une photos</string>
-	<string name="ocr_text">Ocr Text</string>
-	<string name="add_to_memo">Ajouter à votre liste de course</string>
-	<string name="ocr_permission_granted_text">Permission accordée</string>
-	<string name="ocr_permission_granted_requested_text">Permission Demandée</string>
-	<string name="ocr_permission_granted_refused_text">Permission refusée</string>
+    <string name="mkp_detail_name">%s %s</string>
+    <string name="mkp_detail_productnb_price">%s - %s</string>
+    <string name="status_command_pending">Enregistrée</string>
+    <string name="status_command_validated">Confirmée</string>
+    <string name="status_command_preparation_in_progress">En préparation</string>
+    <string name="status_command_prepared">En préparation</string>
+    <string name="status_command_delivery_in_progess">En chemin</string>
+    <string name="status_command_delivered">Livrée</string>
+    <string name="status_command_canceled">Annulée</string>
+    <string name="status_command_close">Terminée</string>
+    <string name="status_command_refunded">Remboursée</string>
+    <string name="new_password_screen_title">Nouveau mot de passe</string>
+    <string name="new_password_msg"><b>Choisissez votre nouveau mot de passe : </b></string>
+    <string name="new_password_succes"><b>C’est tout bon!</b>\n\nVotre mot de passe est modifié. Connectez-vous vite afin de profiter de nos bonnes affaires.</string>
+    <string name="new_password_token_invalid_title">Oups !</string>
+    <string name="new_password_token_invalid_msg">Le délai pour réinitialiser le mot de passe est dépassé; cliquez ci-dessous pour recevoir un nouveau lien</string>
+    <string name="request_new_token_pwd">Envoyer le lien</string>
+    <string name="memo_text">Item memo</string>
+    <!-- OCR -->
+    <string name="ocr_bar_title">Scannez votre liste de courses</string>
+    <string name="ocr_permission_required">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
+    <string name="ocr_permission_refused">L\'accès à la caméra est refusé.</string>
+    <string name="ocr_permission_granted">L\'application peux accéder à la caméra de votre téléphone.</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="no_text_found">Aucun texte trouvé</string>
+    <string name="retake_picture">Reprendre</string>
+    <string name="use_picture">Utiliser</string>
+    <string name="capture_image">Prendre une photos</string>
+    <string name="ocr_text">Ocr Text</string>
+    <string name="add_to_memo">Ajouter à votre liste de course</string>
+    <string name="ocr_permission_granted_text">Permission accordée</string>
+    <string name="ocr_permission_granted_requested_text">Permission Demandée</string>
+    <string name="ocr_permission_granted_refused_text">Permission refusée</string>
 
     <!--  Prospectus (sent to Flutter module)  -->
     <string name="prospectus_product">produit</string>

@@ -11,12 +11,23 @@ import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, val isEnabled: Boolean = true, override val layout: Int = R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate: Boolean = true, val isOrderRecapView: Boolean = false) : AutobindedViewModel {
+open class ShippingPackageItemViewModel(
+    val packId: Int,
+    val timeToShip: Int?,
+    val shippingType: ShippingType,
+    val isEnabled: Boolean = true,
+    override val layout: Int = R.layout.seller_picked_deliviery_item,
+    override val variable: Int = BR.model,
+    val fullDate: Boolean = true,
+    val isOrderRecapView: Boolean = false
+) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
     val priceFormatted = PriceFormatter.format(price = shippingType.price ?: 0.0)
     val name: String? = shippingType.name
-    val minDateDelivery: String? = formatDeliveryDatePackages(shippingType.totalDeliveryTime ?: timeToShip, fullDate)
-    val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(shippingType.totalDeliveryTime != null || timeToShip != null)
+    val minDateDelivery: String? =
+        formatDeliveryDatePackages(shippingType.totalDeliveryTime ?: timeToShip, fullDate)
+    val minDateDeliveryVisibility: ObservableBoolean =
+        ObservableBoolean(shippingType.totalDeliveryTime != null || timeToShip != null)
 
     val iconResource: Int = shippingType.type?.toImageResource() ?: -1
 
@@ -33,7 +44,20 @@ open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, v
     }
 }
 
-class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate: Boolean = false) : ShippingPackageItemViewModel(packId = packId, shippingType = shippingType, timeToShip = timeToShip, layout = R.layout.seller_package_delivery_item, fullDate = fullDate) {
+class ShippingPackageChoosePackageItemViewModel(
+    packId: Int,
+    timeToShip: Int?,
+    shippingType: ShippingType,
+    override val layout: Int = R.layout.seller_package_delivery_item,
+    private val onPackageChosen: ((Int, ShippingType) -> Unit)?,
+    fullDate: Boolean = false
+) : ShippingPackageItemViewModel(
+    packId = packId,
+    shippingType = shippingType,
+    timeToShip = timeToShip,
+    layout = R.layout.seller_package_delivery_item,
+    fullDate = fullDate
+) {
     val checked: ObservableBoolean = ObservableBoolean(false)
     fun onClick() {
         if (!checked.get()) {
@@ -41,8 +65,4 @@ class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, s
         }
         onPackageChosen?.invoke(packId, shippingType)
     }
-
 }
-
-
-

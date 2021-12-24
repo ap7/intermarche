@@ -5,13 +5,12 @@ import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import io.reactivex.Single
 
-
 private const val CACHE_KEY_PREFIX = "GAS_PRICES_"
 
 class GasStationRepositoryImp(
-        private val gasStationApi: GasStationApi,
-        private val cache: Cache<List<GasPrice>>
-): GasStationRepository {
+    private val gasStationApi: GasStationApi,
+    private val cache: Cache<List<GasPrice>>
+) : GasStationRepository {
     override fun getPrices(storeId: String): Single<List<GasPrice>> {
         val cacheKey = "$CACHE_KEY_PREFIX$storeId"
 

@@ -6,14 +6,14 @@
     android:viewportHeight="54">
 
     <group
-            android:translateX="-252.000000"
-            android:translateY="-240.000000">
+        android:translateX="-252.000000"
+        android:translateY="-240.000000">
         <group
-                android:translateX="50.000000"
-                android:translateY="115.000000">
+            android:translateX="50.000000"
+            android:translateY="115.000000">
             <group
-                    android:translateX="203.000000"
-                    android:translateY="126.000000">
+                android:translateX="203.000000"
+                android:translateY="126.000000">
                 <path
                     android:fillColor="#000000"
                     android:fillType="evenOdd"
@@ -32,8 +32,8 @@
                     android:strokeWidth="2"
                     android:pathData="M29.4023063,26.7951557 L17.4099096,42.6105555 C17.1948657,42.9177611 16.8182544,43.0770529 16.4427809,43.0770529 C16.0786853,43.0770529 15.7032118,42.9177611 15.4870301,42.6105555 L3.49463343,26.7382658 C1.03698857,23.5410519 -0.191833859,19.5928909 0.0243478642,15.599218 C0.616003107,6.82679127 7.86377984,0 16.4996708,0 C25.1355617,0 32.3833385,6.82679127 32.9761315,15.599218 C33.1911754,19.5928909 31.962353,23.5410519 29.4023063,26.7951557" />
                 <group
-                        android:translateX="7.000000"
-                        android:translateY="5.000000">
+                    android:translateX="7.000000"
+                    android:translateY="5.000000">
                     <path
                         android:fillColor="#FFFFFF"
                         android:fillType="evenOdd"

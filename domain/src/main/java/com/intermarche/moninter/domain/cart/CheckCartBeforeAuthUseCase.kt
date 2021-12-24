@@ -9,7 +9,7 @@ class CheckCartBeforeAuthUseCase(private val shoppingCartRepository: ShoppingCar
 
     fun deleteLocalCartAndEvents(): Completable {
         return shoppingCartRepository.drop()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 }

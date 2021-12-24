@@ -2,9 +2,9 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.details.FlashSale
+import kotlin.math.min
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
-import kotlin.math.min
 
 interface Benefit : Parcelable {
 
@@ -32,25 +32,28 @@ interface Discount : Benefit {
 
 // Avantage Carte
 @Parcelize
-data class LoyaltyCardBenefit(val type: BenefitType,
-                              val value: Double?,
-                              val amount: Double,
-                              private val maxAllowedCount: Int?,
-                              override val expirationDate: ZonedDateTime?,
-                              override val flashSale: FlashSale? = null,
-                              override val startDate: ZonedDateTime? = null,
-                              override val notOutOfDate: Boolean? = null) : Benefit {
+data class LoyaltyCardBenefit(
+    val type: BenefitType,
+    val value: Double?,
+    val amount: Double,
+    private val maxAllowedCount: Int?,
+    override val expirationDate: ZonedDateTime?,
+    override val flashSale: FlashSale? = null,
+    override val startDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null
+) : Benefit {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 }
 
 // EN CE MOMENT
 @Parcelize
-data class CurrentlyBenefit(private val maxAllowedCount: Int?,
-                            override val expirationDate: ZonedDateTime?,
-                            override val flashSale: FlashSale? = null,
-                            override val startDate: ZonedDateTime? = null,
-                            override val notOutOfDate: Boolean? = null
+data class CurrentlyBenefit(
+    private val maxAllowedCount: Int?,
+    override val expirationDate: ZonedDateTime?,
+    override val flashSale: FlashSale? = null,
+    override val startDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null
 ) : Benefit {
 
     override val maxAllowedProductCount: Int?
@@ -58,11 +61,13 @@ data class CurrentlyBenefit(private val maxAllowedCount: Int?,
 }
 
 @Parcelize
-data class GoodDealBenefit(private val maxAllowedCount: Int?,
-                           override val expirationDate: ZonedDateTime?,
-                           override val flashSale: FlashSale? = null,
-                           override val startDate: ZonedDateTime? = null,
-                           override val notOutOfDate: Boolean? = null) : Benefit {
+data class GoodDealBenefit(
+    private val maxAllowedCount: Int?,
+    override val expirationDate: ZonedDateTime?,
+    override val flashSale: FlashSale? = null,
+    override val startDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null
+) : Benefit {
 
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
@@ -70,14 +75,16 @@ data class GoodDealBenefit(private val maxAllowedCount: Int?,
 
 // Réduction Immédiate
 @Parcelize
-data class ImmediateReduction(val type: BenefitType,
-                              val value: Double?,
-                              val amount: Double,
-                              private val maxAllowedCount: Int?,
-                              override val expirationDate: ZonedDateTime?,
-                              override val flashSale: FlashSale? = null,
-                              override val startDate: ZonedDateTime? = null,
-                              override val notOutOfDate: Boolean? = null) : Discount {
+data class ImmediateReduction(
+    val type: BenefitType,
+    val value: Double?,
+    val amount: Double,
+    private val maxAllowedCount: Int?,
+    override val expirationDate: ZonedDateTime?,
+    override val flashSale: FlashSale? = null,
+    override val startDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null
+) : Discount {
     override val maxAllowedProductCount: Int?
         get() = maxAllowedCount
 
@@ -89,22 +96,27 @@ data class ImmediateReduction(val type: BenefitType,
 
 // Lot Virtuel Homogène
 @Parcelize
-data class BundleDiscount(val type: Type,
-                          val value: Double?,
-                          val amount: Double,
-                          val bundleSize: Int,
-                          val maxAllowedCount: Int?,
-                          override val expirationDate: ZonedDateTime?,
-                          override val flashSale: FlashSale? = null,
-                          override val startDate: ZonedDateTime? = null,
-                          override val notOutOfDate: Boolean? = null) : Discount {
+data class BundleDiscount(
+    val type: Type,
+    val value: Double?,
+    val amount: Double,
+    val bundleSize: Int,
+    val maxAllowedCount: Int?,
+    override val expirationDate: ZonedDateTime?,
+    override val flashSale: FlashSale? = null,
+    override val startDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null
+) : Discount {
 
     override val maxAllowedProductCount: Int?
         get() = if (maxAllowedCount == null) null else maxAllowedCount * bundleSize
 
     override fun computeDiscount(productCount: Int): Double {
         val bundleCount = (productCount / bundleSize).toInt()
-        return amount * if (maxAllowedCount == null) bundleCount else min(bundleCount, maxAllowedCount)
+        return amount * if (maxAllowedCount == null) bundleCount else min(
+            bundleCount,
+            maxAllowedCount
+        )
     }
 
     enum class Type { AMOUNT, PERCENTAGE, UNIT }

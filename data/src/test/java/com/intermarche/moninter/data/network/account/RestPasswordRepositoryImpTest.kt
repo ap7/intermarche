@@ -17,7 +17,8 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class RestPasswordRepositoryImpTest {
-    @Mock lateinit var api: AccountApi
+    @Mock
+    lateinit var api: AccountApi
     lateinit var restPasswordRepositoryImp: ResetPasswordRepositoryImp
 
     @Before
@@ -27,42 +28,69 @@ class RestPasswordRepositoryImpTest {
 
     @Test
     fun should_skip_error_mail_not_found() {
-        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
-                "\t\"errors\": [{\n" +
-                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
-                "\t\t\"code\": \"EMAIL_NOT_FOUND\"\n" +
-                "\t}]\n" +
-                "}", throwable = Throwable())))
+        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(
+            Completable.error(
+                BadRequestException(
+                    errorBody = "{\n" +
+                        "\t\"errors\": [{\n" +
+                        "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                        "\t\t\"code\": \"EMAIL_NOT_FOUND\"\n" +
+                        "\t}]\n" +
+                        "}",
+                    throwable = Throwable()
+                )
+            )
+        )
         restPasswordRepositoryImp.resetPasswordRequest("email").test()
-                .assertNoErrors()
+            .assertNoErrors()
     }
-
 
     @Test
     fun should_have_an_error_when_user_not_activited() {
-        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
-                "\t\"errors\": [{\n" +
-                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
-                "\t\t\"code\": \"USER_NOT_ACTIVATED\"\n" +
-                "\t}]\n" +
-                "}", throwable = Throwable())))
+        given(api.requestRestPassword(EmailRequestJson(email = "email"))).willReturn(
+            Completable.error(
+                BadRequestException(
+                    errorBody = "{\n" +
+                        "\t\"errors\": [{\n" +
+                        "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                        "\t\t\"code\": \"USER_NOT_ACTIVATED\"\n" +
+                        "\t}]\n" +
+                        "}",
+                    throwable = Throwable()
+                )
+            )
+        )
         restPasswordRepositoryImp.resetPasswordRequest("email").test()
-                .assertError {
-                    it is ResetPasswordActivationError && it.email == "email"
-                }
+            .assertError {
+                it is ResetPasswordActivationError && it.email == "email"
+            }
     }
 
     @Test
     fun should_have_an_error_when_token_not_valid() {
-        given(api.requestNewPassword(NewPasswordRequestJson(password = "password", token = "token"))).willReturn(Completable.error(BadRequestException(errorBody = "{\n" +
-                "\t\"errors\": [{\n" +
-                "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
-                "\t\t\"code\": \"TOKEN_NOT_VALID\"\n" +
-                "\t}]\n" +
-                "}", throwable = Throwable())))
+        given(
+            api.requestNewPassword(
+                NewPasswordRequestJson(
+                    password = "password",
+                    token = "token"
+                )
+            )
+        ).willReturn(
+            Completable.error(
+                BadRequestException(
+                    errorBody = "{\n" +
+                        "\t\"errors\": [{\n" +
+                        "\t\t\"message\": \"The email yhwhhjjk@yopmail.com does not belong to any account\",\n" +
+                        "\t\t\"code\": \"TOKEN_NOT_VALID\"\n" +
+                        "\t}]\n" +
+                        "}",
+                    throwable = Throwable()
+                )
+            )
+        )
         restPasswordRepositoryImp.setNewPassword("token", password = "password").test()
-                .assertError {
-                    it is TokenNewPasswordNotValidError
-                }
+            .assertError {
+                it is TokenNewPasswordNotValidError
+            }
     }
 }

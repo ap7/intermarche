@@ -43,33 +43,66 @@ class FilledCartViewTest {
         val item6 = createUiItem("6", 102, true)
         val item7 = createUiItem("7", 100, true)
         val item8 = createUiItem("8", 101, true)
-        val cartItems = listOf(item1,
-                               item2,
-                               item3,
-                               item4,
-                               item5,
-                               item6,
-                               item7,
-                               item8)
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = cartItems,
-                          uiSubstitution = null)
-        val universes = listOf(ProductCategory(100, "nom1", "", 1, false),
-                               ProductCategory(101, "nom2", "", 1, false),
-                               ProductCategory(102, "nom3", "", 1, false))
-        val expectedItems = listOf(Header(id = "nom1", text = "nom1 (2)", productCategory = universes[0], isAvailable = true, actionLabel = "Voir le rayon"),
-                                   item3,
-                                   item7,
-                                   Header(id = "nom2", text = "nom2 (1)", productCategory = universes[1], isAvailable = true, actionLabel = "Voir le rayon"),
-                                   item8,
-                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[2], isAvailable = true, actionLabel = "Voir le rayon"),
-                                   item1,
-                                   item4,
-                                   item6,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer",eventLabel = "2::5"),
-                                   item2,
-                                   item5)
+        val cartItems = listOf(
+            item1,
+            item2,
+            item3,
+            item4,
+            item5,
+            item6,
+            item7,
+            item8
+        )
+        val cart = UiCart(
+            price = "1.0",
+            itemCount = "12",
+            items = cartItems,
+            uiSubstitution = null
+        )
+        val universes = listOf(
+            ProductCategory(100, "nom1", "", 1, false),
+            ProductCategory(101, "nom2", "", 1, false),
+            ProductCategory(102, "nom3", "", 1, false)
+        )
+        val expectedItems = listOf(
+            Header(
+                id = "nom1",
+                text = "nom1 (2)",
+                productCategory = universes[0],
+                isAvailable = true,
+                actionLabel = "Voir le rayon"
+            ),
+            item3,
+            item7,
+            Header(
+                id = "nom2",
+                text = "nom2 (1)",
+                productCategory = universes[1],
+                isAvailable = true,
+                actionLabel = "Voir le rayon"
+            ),
+            item8,
+            Header(
+                id = "nom3",
+                text = "nom3 (3)",
+                productCategory = universes[2],
+                isAvailable = true,
+                actionLabel = "Voir le rayon"
+            ),
+            item1,
+            item4,
+            item6,
+            Header(
+                id = "x-unavailable_products",
+                text = "Produits indisponibles (2)",
+                productCategory = null,
+                isAvailable = false,
+                actionLabel = "Tout supprimer",
+                eventLabel = "2::5"
+            ),
+            item2,
+            item5
+        )
         // When
         val processedItems = processList(cart, universes, context, null, null, ITM)
         // Then
@@ -87,38 +120,71 @@ class FilledCartViewTest {
         val item6 = createUiItem("6", 102, true)
         val item7 = createUiItem("7", 100, true)
         val item8 = createUiItem("8", 101, true)
-        val cartItems = listOf(item1,
-                               item2,
-                               item3,
-                               item4,
-                               item5,
-                               item6,
-                               item7,
-                               item8)
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = cartItems,
-                          uiSubstitution = null)
+        val cartItems = listOf(
+            item1,
+            item2,
+            item3,
+            item4,
+            item5,
+            item6,
+            item7,
+            item8
+        )
+        val cart = UiCart(
+            price = "1.0",
+            itemCount = "12",
+            items = cartItems,
+            uiSubstitution = null
+        )
         val universes = listOf(
-                // =========!!! Universe 100 is missing !!! ==========
-                ProductCategory(101, "nom2", "", 12, false),
-                ProductCategory(102, "nom3", "", 1, false))
-        val expectedItems = listOf(Header(id = "nom2", text = "nom2 (1)", productCategory = universes[0], isAvailable = true, actionLabel = "Voir le rayon"),
-                                   item8,
-                                   Header(id = "nom3", text = "nom3 (3)", productCategory = universes[1], isAvailable = true, actionLabel = "Voir le rayon"),
-                                   item1,
-                                   item4,
-                                   item6,
-                                   Header(id = "Autres", text = "Autres (2)", productCategory = null, isAvailable = true, actionLabel = ""),
-                                   item3,
-                                   item7,
-                                   Header(id = "x-unavailable_products", text = "Produits indisponibles (2)", productCategory = null, isAvailable = false, actionLabel = "Tout supprimer",eventLabel = "2::5"),
-                                   item2,
-                                   item5)
+            // =========!!! Universe 100 is missing !!! ==========
+            ProductCategory(101, "nom2", "", 12, false),
+            ProductCategory(102, "nom3", "", 1, false)
+        )
+        val expectedItems = listOf(
+            Header(
+                id = "nom2",
+                text = "nom2 (1)",
+                productCategory = universes[0],
+                isAvailable = true,
+                actionLabel = "Voir le rayon"
+            ),
+            item8,
+            Header(
+                id = "nom3",
+                text = "nom3 (3)",
+                productCategory = universes[1],
+                isAvailable = true,
+                actionLabel = "Voir le rayon"
+            ),
+            item1,
+            item4,
+            item6,
+            Header(
+                id = "Autres",
+                text = "Autres (2)",
+                productCategory = null,
+                isAvailable = true,
+                actionLabel = ""
+            ),
+            item3,
+            item7,
+            Header(
+                id = "x-unavailable_products",
+                text = "Produits indisponibles (2)",
+                productCategory = null,
+                isAvailable = false,
+                actionLabel = "Tout supprimer",
+                eventLabel = "2::5"
+            ),
+            item2,
+            item5
+        )
         // When
         val processedItems = processList(cart, universes, context, null, null, ITM)
         // Then
-        Truth.assertThat(processedItems.toTypedArray() contentEquals expectedItems.toTypedArray()).isEqualTo(true)
+        Truth.assertThat(processedItems.toTypedArray() contentEquals expectedItems.toTypedArray())
+            .isEqualTo(true)
     }
 
     @Test
@@ -126,10 +192,12 @@ class FilledCartViewTest {
         // Given
         val substitution = UiSubstitution.UiSubstitutionLegacy(true, 2, true)
         val expectedItems = listOf(substitution)
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = emptyList(),
-                          uiSubstitution =UiSubstitution.UiSubstitutionLegacy(true, 2, true))
+        val cart = UiCart(
+            price = "1.0",
+            itemCount = "12",
+            items = emptyList(),
+            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(true, 2, true)
+        )
         // When
         val processedItems = processList(cart, emptyList(), context, null, null, ITM)
         // Then
@@ -140,38 +208,43 @@ class FilledCartViewTest {
     fun should_not_process_substitution() {
         // Given
         val expectedItems = emptyList<MixedDelegate.Item>()
-        val cart = UiCart(price = "1.0",
-                          itemCount = "12",
-                          items = emptyList(),
-                          uiSubstitution = null)
+        val cart = UiCart(
+            price = "1.0",
+            itemCount = "12",
+            items = emptyList(),
+            uiSubstitution = null
+        )
         // When
         val processedItems = processList(cart, emptyList(), context, null, null, ITM)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }
 
-    private fun createUiItem(id: String,
-                             universeId: Int,
-                             isAvailable: Boolean) = UiCartItem(Item(data.domain.product.copy(universeId = universeId),
-                                                                     2,
-                                                                     true,
-                                                                     true),
-                                                                id = id,
-                                                                description = "",
-                                                                conditioning = "",
-                                                                imageUrl = null,
-                                                                quantity = "",
-                                                                productPrice = "",
-                                                                totalPrice = mock(),
-                                                                totalInitialPrice = null,
-                                                                volume = null,
-                                                                benefit = null,
-                                                                isAvailable = isAvailable,
-                                                                importantPicto = null,
-                                                                productOrigin = null,
-                                                                marketPlaceDelivery = null,
-                                                                marketPlaceSeller = null
+    private fun createUiItem(
+        id: String,
+        universeId: Int,
+        isAvailable: Boolean
+    ) = UiCartItem(
+        Item(
+            data.domain.product.copy(universeId = universeId),
+            2,
+            true,
+            true
+        ),
+        id = id,
+        description = "",
+        conditioning = "",
+        imageUrl = null,
+        quantity = "",
+        productPrice = "",
+        totalPrice = mock(),
+        totalInitialPrice = null,
+        volume = null,
+        benefit = null,
+        isAvailable = isAvailable,
+        importantPicto = null,
+        productOrigin = null,
+        marketPlaceDelivery = null,
+        marketPlaceSeller = null
     )
-
-
 }

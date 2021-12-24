@@ -39,12 +39,10 @@ class ItmConnectViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-
     private lateinit var manageAuthUseCase: ManageAuthUseCase
     private lateinit var authStateManager: AuthStateManager
     private lateinit var authorizationService: AuthorizationService
     private lateinit var exceptionReporter: ExceptionReporter
-
 
     private lateinit var viewModel: ItmConnectViewModel
 
@@ -54,7 +52,10 @@ class ItmConnectViewModelTest {
         try {
             mock<AuthorizationService>()
         } catch (e: Exception) {
-            Assume.assumeNoException("AuthorizationService is not mockable with this JDK version", e)
+            Assume.assumeNoException(
+                "AuthorizationService is not mockable with this JDK version",
+                e
+            )
         }
 
         manageAuthUseCase = mock()
@@ -62,10 +63,12 @@ class ItmConnectViewModelTest {
         authorizationService = mock()
         exceptionReporter = mock()
 
-        viewModel = ItmConnectViewModel(manageAuthUseCase,
-                                        authStateManager,
-                                        authorizationService,
-                                        exceptionReporter)
+        viewModel = ItmConnectViewModel(
+            manageAuthUseCase,
+            authStateManager,
+            authorizationService,
+            exceptionReporter
+        )
     }
 
     @Test
@@ -87,13 +90,13 @@ class ItmConnectViewModelTest {
         assertEquals(intent, (viewModel.redirectionAction.getEventValue() as RequestCode).intent)
     }
 
-
     @Test
     fun should_update_token_on_response() {
         // Given
         val intent = Intent().also {
-            it.putExtra(EXTRA_RESPONSE,
-        """{
+            it.putExtra(
+                EXTRA_RESPONSE,
+                """{
                     "request": {
                         "configuration": {
                             "authorizationEndpoint": "test",
@@ -105,12 +108,16 @@ class ItmConnectViewModelTest {
                     },
                     "code": "test",
                     "scope": "test"
-                }""")
+                }"""
+            )
         }
 
-
-        given(authorizationService.performTokenRequest(any(), any())).willAnswer { invocation ->  invocation.callRealMethod() }
-
+        given(
+            authorizationService.performTokenRequest(
+                any(),
+                any()
+            )
+        ).willAnswer { invocation -> invocation.callRealMethod() }
 
         // When
         viewModel.handleItmConnectResponse(intent)
@@ -123,8 +130,9 @@ class ItmConnectViewModelTest {
     fun should_load_user_data_connect_success() {
         // Given
         val intent = Intent().also {
-            it.putExtra(EXTRA_RESPONSE,
-                        """{
+            it.putExtra(
+                EXTRA_RESPONSE,
+                """{
                     "request": {
                         "configuration": {
                             "authorizationEndpoint": "test",
@@ -136,16 +144,15 @@ class ItmConnectViewModelTest {
                     },
                     "code": "test",
                     "scope": "test"
-                }""")
+                }"""
+            )
         }
 
         val tokenResponse: TokenResponse = mock()
 
-        given(authorizationService.performTokenRequest(any(), any())).willAnswer {
-            invocation ->
+        given(authorizationService.performTokenRequest(any(), any())).willAnswer { invocation ->
             (invocation.getArgument(1) as TokenResponseCallback)
-                    .onTokenRequestCompleted(tokenResponse, null)
-
+                .onTokenRequestCompleted(tokenResponse, null)
         }
 
         given(manageAuthUseCase.loadDataOnConnect()).willReturn(Completable.complete())
@@ -156,29 +163,29 @@ class ItmConnectViewModelTest {
         // Then
     }
 
-/*
+    /*
 
-    @Test
-    fun should_load_user_info_trigger_a_sign_in_event() {
-        //given
-        given(syncAccountService.syncUserInfo()).willAnswer { Completable.complete() }
-        //when
-        itmConnectProvider.loadUserInfo().test()
-        //then
-        verify(cartSyncer, once()).notifyChange()
-    }
+        @Test
+        fun should_load_user_info_trigger_a_sign_in_event() {
+            //given
+            given(syncAccountService.syncUserInfo()).willAnswer { Completable.complete() }
+            //when
+            itmConnectProvider.loadUserInfo().test()
+            //then
+            verify(cartSyncer, once()).notifyChange()
+        }
 
-    @Test
-    fun should_a_failed_load_user_info_not_trigger_a_sign_in_event() {
-        //given
-        given(syncAccountService.syncUserInfo()).willAnswer { Completable.error(Throwable()) }
-        //when
-        itmConnectProvider.loadUserInfo().test()
-        //then
-        verify(cartSyncer, never()).notifyChange()
-    }
+        @Test
+        fun should_a_failed_load_user_info_not_trigger_a_sign_in_event() {
+            //given
+            given(syncAccountService.syncUserInfo()).willAnswer { Completable.error(Throwable()) }
+            //when
+            itmConnectProvider.loadUserInfo().test()
+            //then
+            verify(cartSyncer, never()).notifyChange()
+        }
 
- */
+     */
     private val authServiceConfigJSONString = """{
     "authorizationEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/auth",
     "discoveryDoc": {

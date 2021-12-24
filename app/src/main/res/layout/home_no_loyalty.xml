@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/home_pending_order"
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/home_pending_order"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -21,24 +20,24 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/img_kiwi_home"/>
+        app:srcCompat="@drawable/img_kiwi_home" />
 
 
     <!-- Desc text -->
-    <TextView android:id="@+id/home_no_loyalty_desc"
-              style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-              android:layout_width="0dp"
-              android:layout_height="wrap_content"
-              android:layout_marginBottom="@dimen/value_8dp"
-              android:layout_marginEnd="@dimen/value_16dp"
-              android:layout_marginStart="@dimen/value_16dp"
-              android:text="@string/home_no_loyalty_desc"
-              android:textColor="@color/white"
-              app:layout_constraintBottom_toBottomOf="parent"
-              app:layout_constraintEnd_toEndOf="parent"
-              app:layout_constraintStart_toEndOf="@id/home_no_loyalty_image"
-              app:layout_constraintTop_toTopOf="parent"
-        />
+    <TextView
+        android:id="@+id/home_no_loyalty_desc"
+        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_8dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:text="@string/home_no_loyalty_desc"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/home_no_loyalty_image"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

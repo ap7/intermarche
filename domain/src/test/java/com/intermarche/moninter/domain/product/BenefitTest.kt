@@ -80,8 +80,10 @@ class BenefitTest {
     @Test
     fun should_product_with_benefit_have_a_price_equal_to_initial_price() {
         // Given
-        val product = data.puProduct.copy(initialPrice = 10.0,
-                                          benefits = listOf(data.amountLoyaltyCardBenefit))
+        val product = data.puProduct.copy(
+            initialPrice = 10.0,
+            benefits = listOf(data.amountLoyaltyCardBenefit)
+        )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -89,8 +91,10 @@ class BenefitTest {
     @Test
     fun should_product_with_no_benefit_have_a_price_equal_to_initial_price() {
         // Given
-        val product = data.puProduct.copy(initialPrice = 10.0,
-                                          benefits = listOf())
+        val product = data.puProduct.copy(
+            initialPrice = 10.0,
+            benefits = listOf()
+        )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -99,8 +103,10 @@ class BenefitTest {
     fun should_product_with_reduction_have_a_price_equal_to_initial_price_minus_discount() {
         // Given
         val discount = 2.0
-        val product = data.puProduct.copy(initialPrice = 10.0,
-                                          benefits = listOf(data.amountImmediateReduction.copy(amount = discount)))
+        val product = data.puProduct.copy(
+            initialPrice = 10.0,
+            benefits = listOf(data.amountImmediateReduction.copy(amount = discount))
+        )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice - discount)
     }
@@ -117,8 +123,10 @@ class BenefitTest {
     fun should_product_with_bundle_discount_have_a_price_equal_to_initial_price() {
         // Given
         val discount = 2.0
-        val product = data.puProduct.copy(initialPrice = 10.0,
-                                          benefits = listOf(data.amountBundleDiscount.copy(amount = discount)))
+        val product = data.puProduct.copy(
+            initialPrice = 10.0,
+            benefits = listOf(data.amountBundleDiscount.copy(amount = discount))
+        )
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -142,11 +150,13 @@ class BenefitTest {
     @Test
     fun should_be_discount() {
         // Given
-        val benefits = listOf(data.amountImmediateReduction,
-                              data.percentageImmediateReduction,
-                              data.amountBundleDiscount,
-                              data.percentageBundleDiscount,
-                              data.unitBundleDiscount)
+        val benefits = listOf(
+            data.amountImmediateReduction,
+            data.percentageImmediateReduction,
+            data.amountBundleDiscount,
+            data.percentageBundleDiscount,
+            data.unitBundleDiscount
+        )
         // Then
         benefits.forEach { Truth.assertThat(it.isDiscount).isTrue() }
     }
@@ -154,9 +164,11 @@ class BenefitTest {
     @Test
     fun should_not_be_discount() {
         // Given
-        val benefits = listOf(data.amountLoyaltyCardBenefit,
-                              data.amountLoyaltyCardBenefit,
-                              data.prospectusBenefit)
+        val benefits = listOf(
+            data.amountLoyaltyCardBenefit,
+            data.amountLoyaltyCardBenefit,
+            data.prospectusBenefit
+        )
         // Then
         benefits.forEach { Truth.assertThat(it.isDiscount).isFalse() }
     }
@@ -164,8 +176,10 @@ class BenefitTest {
     @Test
     fun should_discount_have_unit_discount() {
         // Given
-        val discounts = listOf(data.amountImmediateReduction,
-                               data.percentageImmediateReduction)
+        val discounts = listOf(
+            data.amountImmediateReduction,
+            data.percentageImmediateReduction
+        )
         // Then
         discounts.forEach { Truth.assertThat(it.unitAmount).isNotNull() }
     }
@@ -173,9 +187,11 @@ class BenefitTest {
     @Test
     fun should_discount_not_have_unit_discount() {
         // Given
-        val discounts = listOf(data.amountBundleDiscount,
-                               data.percentageBundleDiscount,
-                               data.unitBundleDiscount)
+        val discounts = listOf(
+            data.amountBundleDiscount,
+            data.percentageBundleDiscount,
+            data.unitBundleDiscount
+        )
         // Then
         discounts.forEach { Truth.assertThat(it.unitAmount).isNull() }
     }
@@ -196,8 +212,10 @@ class BenefitTest {
     fun should_bundle_discount_compute_discount_for_exactly_one_bundle() {
         // Given
         val expected = 12.0
-        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
-                                                          bundleSize = 3)
+        val discount = data.percentageBundleDiscount.copy(
+            amount = 12.0,
+            bundleSize = 3
+        )
         val productCount = 3
         // When
         val discountAmount = discount.computeDiscount(productCount)
@@ -209,8 +227,10 @@ class BenefitTest {
     fun should_bundle_discount_compute_discount_for_more_than_allowed() {
         // Given
         val expected = 36.0
-        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
-                                                          bundleSize = 3)
+        val discount = data.percentageBundleDiscount.copy(
+            amount = 12.0,
+            bundleSize = 3
+        )
         val productCount = 24
         // When
         val discountAmount = discount.computeDiscount(productCount)
@@ -222,8 +242,10 @@ class BenefitTest {
     fun should_bundle_discount_compute_discount_for_a_factor_of_bundle() {
         // Given
         val expected = 12.0
-        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
-                                                          bundleSize = 3)
+        val discount = data.percentageBundleDiscount.copy(
+            amount = 12.0,
+            bundleSize = 3
+        )
         val productCount = 4
         // When
         val discountAmount = discount.computeDiscount(productCount)
@@ -257,8 +279,10 @@ class BenefitTest {
     fun should_bundle_discount_have_max_allowed_product_count_equal_to_max_allowed_count_times_bundle_size() {
         // Given
         val expected = 48
-        val benefit = data.amountBundleDiscount.copy(maxAllowedCount = 12,
-                                                     bundleSize = 4)
+        val benefit = data.amountBundleDiscount.copy(
+            maxAllowedCount = 12,
+            bundleSize = 4
+        )
         // When
         val maxAllowedProductCount = benefit.maxAllowedProductCount
         // Then
@@ -267,4 +291,9 @@ class BenefitTest {
 }
 
 @Parcelize
-class TestBenefit(override val flashSale: FlashSale? = null, override val expirationDate: ZonedDateTime? = null, override val notOutOfDate: Boolean? = null, override val startDate: ZonedDateTime? = null) : Benefit
+class TestBenefit(
+    override val flashSale: FlashSale? = null,
+    override val expirationDate: ZonedDateTime? = null,
+    override val notOutOfDate: Boolean? = null,
+    override val startDate: ZonedDateTime? = null
+) : Benefit

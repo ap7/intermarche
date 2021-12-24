@@ -29,22 +29,32 @@ import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
-class StoreLocatorViewModel(locationSource: LocationSource,
-                            private val placeSearch: PlaceSearch,
-                            private val storeRepository: StoreRepository,
-                            private val locale: Locale,
-                            private val userProfile: UserProfile,
-                            private val storesManager: UserStoresManager,
-                            private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor,
-                            private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
-                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
-                            private val syncAccountInteractor: SyncAccountInteractor,
-                            private val usualProductsRepository: ProductSearchRepository,
-                            private val userStoreType: StoreType,
-                            private val shoppingCart: ShoppingCart) : PlacesViewModel(placeSearch, locationSource), ChangeStoreManager by ChangeStoreManagerImp(userProfile, storesManager, shoppingCart, saveUserLoyaltyStoreInteractor, saveUserDriveStoreInteractor, usualProductsRepository) {
+class StoreLocatorViewModel(
+    locationSource: LocationSource,
+    private val placeSearch: PlaceSearch,
+    private val storeRepository: StoreRepository,
+    private val locale: Locale,
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager,
+    private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor,
+    private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
+    private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+    private val syncAccountInteractor: SyncAccountInteractor,
+    private val usualProductsRepository: ProductSearchRepository,
+    private val userStoreType: StoreType,
+    private val shoppingCart: ShoppingCart
+) : PlacesViewModel(placeSearch, locationSource),
+    ChangeStoreManager by ChangeStoreManagerImp(
+        userProfile,
+        storesManager,
+        shoppingCart,
+        saveUserLoyaltyStoreInteractor,
+        saveUserDriveStoreInteractor,
+        usualProductsRepository
+    ) {
 
-
-    private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
+    private val storeServiceFilterRelay =
+        BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
     val errorsRelay = BehaviorRelay.create<Throwable>()
 
     enum class StoreType(val value: Int) {
@@ -57,53 +67,63 @@ class StoreLocatorViewModel(locationSource: LocationSource,
         }
     }
 
-
     fun filterStores(storeServices: List<StoreService>) {
         storeServiceFilterRelay.accept(storeServices)
     }
 
-    fun requestStoresNearby(isStoreSearch: Boolean, latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<Pair<StoreServiceFilter.Result, Boolean>> {
+    fun requestStoresNearby(
+        isStoreSearch: Boolean,
+        latLon: LatLon,
+        latLonBounds: LatLonBounds,
+        minResults: Int
+    ): Observable<Pair<StoreServiceFilter.Result, Boolean>> {
         val optionalStore: Observable<Optional<Store>> = when (userStoreType) {
             DRIVE -> storesManager.observeStoreStatus()
-                    .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
+                .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
             LOYALTY -> Observable.just(Optional(userProfile.getLoyaltyStore()))
         }
 
-        val getDeliverableStoreFromPosition: Observable<List<String>> = placeSearch.getZipCodeAndCityFromLatlon(latLon)
+        val getDeliverableStoreFromPosition: Observable<List<String>> =
+            placeSearch.getZipCodeAndCityFromLatlon(latLon)
                 .flatMap { (city, zipCode) ->
                     storeRepository.getStoresIdDelivered(city, zipCode)
                 }.toObservable()
 
+        val storesNearBy = Observables.combineLatest(
+            optionalStore, getDeliverableStoreFromPosition,
+            storesFromOrFavoriteInteractor.execute(
+                isStoreSearch,
+                Query(latLon, minResults, latLonBounds)
+            ).toObservable()
+        )
+            .map { (userStore, deliverableStores, storeList) ->
+                storeList.map {
+                    val distance = it.address.latLon.distance(latLon)
+                    val isDeliverable = deliverableStores.contains(it.id)
+                    StoreCellLayout.Model(
+                        storeDetail = DistanceFormatter.formatDistance(locale, distance),
+                        storeLabel = it.decorateStoreNameWithBold,
+                        distance = distance,
+                        store = it,
+                        isUserStore = userStore.value?.id == it.id,
+                        canBeDelivered = isDeliverable
 
-        val storesNearBy = Observables.combineLatest(optionalStore, getDeliverableStoreFromPosition,
-                                                     storesFromOrFavoriteInteractor.execute(isStoreSearch, Query(latLon, minResults, latLonBounds)).toObservable())
-                .map { (userStore, deliverableStores, storeList) ->
-                    storeList.map {
-                        val distance = it.address.latLon.distance(latLon)
-                        val isDeliverable = deliverableStores.contains(it.id)
-                        StoreCellLayout.Model(
-                                storeDetail = DistanceFormatter.formatDistance(locale, distance),
-                                storeLabel = it.decorateStoreNameWithBold,
-                                distance = distance,
-                                store = it,
-                                isUserStore = userStore.value?.id == it.id,
-                                canBeDelivered = isDeliverable
+                    )
+                }.sortedBy { it.distance }
+                    .fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
+            }
 
-                        )
-                    }.sortedBy { it.distance }
-                            .fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
-                }
-
-        return Observable.combineLatest(storesNearBy,
-                                        storeServiceFilterRelay,
-                                        BiFunction<StoreServiceFilter, List<StoreService>, Pair<StoreServiceFilter.Result, Boolean>>
-                                        { filter, storeServices ->
-                                            if (storeServices.isEmpty()) storeServices.toMutableList().apply { add(StoreService.NONE) }
-                                            filter.find(storeServices) to isStoreSearch
-
-
-                                        })
-                .doOnError { errorsRelay.accept(it) }
+        return Observable.combineLatest(
+            storesNearBy,
+            storeServiceFilterRelay,
+            BiFunction<StoreServiceFilter, List<StoreService>, Pair<StoreServiceFilter.Result, Boolean>>
+            { filter, storeServices ->
+                if (storeServices.isEmpty()) storeServices.toMutableList()
+                    .apply { add(StoreService.NONE) }
+                filter.find(storeServices) to isStoreSearch
+            }
+        )
+            .doOnError { errorsRelay.accept(it) }
     }
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
@@ -113,5 +133,3 @@ class StoreLocatorViewModel(locationSource: LocationSource,
 }
 
 class SaveStoreITMCartNotEmptyException : Throwable()
-
-

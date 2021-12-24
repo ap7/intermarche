@@ -13,14 +13,33 @@ data class UiFee(val label: String, val value: String, val legend: String? = nul
 
 fun UiFee.hasLegend() = legend != null
 
-fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): UiFee = when (type) {
-    Fee.Type.PREPARATION -> UiFee(androidResources.getString(R.string.delivery_methods_fee_preparation_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale))
-    Fee.Type.DELIVERY -> UiFee(androidResources.getString(if (FeatureFlippingConfig.isLadEnabled()) R.string.delivery_methods_fee_delivery_label else R.string.delivery_methods_fee_delivery_label_legacy), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale))
-    Fee.Type.VOLUME -> UiFee(androidResources.getString(R.string.delivery_methods_fee_volume_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale), androidResources.getString(R.string.delivery_methods_fee_volume_legend))
-    Fee.Type.LOCATION -> UiFee(androidResources.getString(R.string.delivery_methods_fee_location_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale), androidResources.getString(R.string.delivery_methods_fee_location_legend))
-}
+fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): UiFee =
+    when (type) {
+        Fee.Type.PREPARATION -> UiFee(
+            androidResources.getString(R.string.delivery_methods_fee_preparation_label),
+            amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale)
+        )
+        Fee.Type.DELIVERY -> UiFee(
+            androidResources.getString(if (FeatureFlippingConfig.isLadEnabled()) R.string.delivery_methods_fee_delivery_label else R.string.delivery_methods_fee_delivery_label_legacy),
+            amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale)
+        )
+        Fee.Type.VOLUME -> UiFee(
+            androidResources.getString(R.string.delivery_methods_fee_volume_label),
+            amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale),
+            androidResources.getString(R.string.delivery_methods_fee_volume_legend)
+        )
+        Fee.Type.LOCATION -> UiFee(
+            androidResources.getString(R.string.delivery_methods_fee_location_label),
+            amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale),
+            androidResources.getString(R.string.delivery_methods_fee_location_legend)
+        )
+    }
 
-fun Amount.toLabel(androidResources: AndroidResources, hasPlusPrefix: Boolean = true, locale: Locale = Locale.getDefault()): String {
+fun Amount.toLabel(
+    androidResources: AndroidResources,
+    hasPlusPrefix: Boolean = true,
+    locale: Locale = Locale.getDefault()
+): String {
     return if (isFree) {
         androidResources.getString(R.string.free)
     } else {
@@ -31,9 +50,24 @@ fun Amount.toLabel(androidResources: AndroidResources, hasPlusPrefix: Boolean = 
 
 data class UiPaymentFee(val type: Fee.Type, val value: String)
 
-fun Fee.toUiPaymentFee(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): UiPaymentFee = when (type) {
-    Fee.Type.PREPARATION -> UiPaymentFee(type, amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale))
-    Fee.Type.DELIVERY -> UiPaymentFee(type, amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale))
-    Fee.Type.VOLUME -> UiPaymentFee(type, amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale))
-    Fee.Type.LOCATION -> UiPaymentFee(type, amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale))
+fun Fee.toUiPaymentFee(
+    androidResources: AndroidResources,
+    locale: Locale = Locale.getDefault()
+): UiPaymentFee = when (type) {
+    Fee.Type.PREPARATION -> UiPaymentFee(
+        type,
+        amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale)
+    )
+    Fee.Type.DELIVERY -> UiPaymentFee(
+        type,
+        amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale)
+    )
+    Fee.Type.VOLUME -> UiPaymentFee(
+        type,
+        amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale)
+    )
+    Fee.Type.LOCATION -> UiPaymentFee(
+        type,
+        amount.toLabel(androidResources, hasPlusPrefix = false, locale = locale)
+    )
 }

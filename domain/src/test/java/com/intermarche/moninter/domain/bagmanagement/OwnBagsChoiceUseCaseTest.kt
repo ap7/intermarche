@@ -1,23 +1,30 @@
 package com.intermarche.moninter.domain.bagmanagement
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.checkout.CheckoutData
+import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
+import com.intermarche.moninter.domain.checkout.Data
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class OwnBagsChoiceUseCaseTest {
-    @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
-    @Mock lateinit var localPreferences: LocalPreferences
+    @Mock
+    lateinit var checkoutInfosRepository: CheckoutInfosRepository
+
+    @Mock
+    lateinit var localPreferences: LocalPreferences
 
     lateinit var useCase: OwnBagsChoiceUseCase
 
@@ -174,16 +181,21 @@ class OwnBagsChoiceUseCaseTest {
         given(localPreferences.isUseOwnBagsChoiceSaved()).willReturn(true)
         // When // Then
         assertTrue(useCase.userCanChangeChoice(Store.AccessMode.DRIVE))
-
     }
 
     private fun getCheckoutDataWithBagManagement(): CheckoutData {
         val checkoutData = Data.checkoutData.copy(
             deliveries = GetDeliveriesUseCase.Deliveries(
                 itmDeliveryMethods = DeliveryMethods(
-                    deliveryMethods = mapOf(Store.AccessMode.DRIVE to Data.deliveryMethod.copy(
-                        accessMode = Store.AccessMode.DRIVE,
-                        isMovingForThePlanet = true)))))
+                    deliveryMethods = mapOf(
+                        Store.AccessMode.DRIVE to Data.deliveryMethod.copy(
+                            accessMode = Store.AccessMode.DRIVE,
+                            isMovingForThePlanet = true
+                        )
+                    )
+                )
+            )
+        )
         checkoutData.chosenAccessMode = Store.AccessMode.DRIVE
         return checkoutData
     }

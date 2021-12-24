@@ -2,8 +2,11 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model"
+
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.recap.SellerOrderRecapViewHolder" />
     </data>
 
@@ -15,7 +18,8 @@
         android:paddingEnd="@dimen/value_12dp"
         android:paddingStart="@dimen/zero">
 
-        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+        <Button
+            style="@style/AppTheme.Button.Borderless.Toggler"
             toggleView="@{sellerOrderRecapContainer}"
             android:paddingStart="@dimen/zero"
             android:paddingEnd="@dimen/zero"
@@ -29,7 +33,7 @@
             android:textStyle="bold"
             tools:drawableStart="@drawable/semi_circle_red"
             tools:text="Ma livraison Intermarché"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/seller_order_recap_container"
@@ -48,7 +52,7 @@
                 android:src="@drawable/ic_content_facture"
                 android:layout_marginTop="@dimen/value_16dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/order_number"
@@ -60,7 +64,7 @@
                 app:layout_constraintTop_toTopOf="@+id/ic_order_number"
                 app:layout_constraintBottom_toBottomOf="@+id/ic_order_number"
                 android:text="@{@string/order_recap_number(model.transactionId)}"
-                tools:text="N°12348374"/>
+                tools:text="N°12348374" />
 
 
             <TextView
@@ -73,7 +77,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/order_number"
                 textRes="@{model.orderStatusTextRes}"
                 tools:text="validée"
-                tools:textColor="@color/green_preorder"/>
+                tools:textColor="@color/green_preorder" />
 
             <ImageView
                 android:id="@+id/ic_products_count"
@@ -83,7 +87,7 @@
                 android:layout_marginTop="@dimen/value_8dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ic_order_number"
-                tools:src="@drawable/ic_content_panier"/>
+                tools:src="@drawable/ic_content_panier" />
 
             <TextView
                 android:id="@+id/products_count"
@@ -98,7 +102,7 @@
                 isPlural="@{true}"
                 textArgs="@{model.productCountArgs}"
                 textRes="@{model.productCountTextRes}"
-                tools:text="8 produits"/>
+                tools:text="8 produits" />
 
             <TextView
                 android:id="@+id/total_price"
@@ -131,30 +135,32 @@
                     visible="@{model.paymentDetailsViewModel.hasDiscount}"
                     android:layout_marginBottom="@dimen/value_4dp">
 
-                    <TextView android:text="@string/payment_reduction_discount_code"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+                    <TextView
+                        android:text="@string/payment_reduction_discount_code"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
                         android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
                         android:text="@{model.paymentDetailsViewModel.discount}"
-                        tools:text="-5 €"/>
+                        tools:text="-5 €" />
                 </TableRow>
 
                 <TableRow
                     visible="@{model.paymentDetailsViewModel.hasCoupon}"
                     android:layout_marginBottom="@dimen/value_4dp">
 
-                    <TextView android:text="@string/payment_reduction_coupon"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+                    <TextView
+                        android:text="@string/payment_reduction_coupon"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
                         android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
                         android:text="@{model.paymentDetailsViewModel.couponDiscount}"
-                        tools:text="-7 €"/>
+                        tools:text="-7 €" />
                 </TableRow>
 
 
@@ -162,15 +168,16 @@
                     visible="@{model.paymentDetailsViewModel.hasLoyaltyCashback}"
                     android:layout_marginBottom="@dimen/value_4dp">
 
-                    <TextView android:text="@string/payment_fidelity_cashback"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+                    <TextView
+                        android:text="@string/payment_fidelity_cashback"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
                         android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
                         android:text="@{model.paymentDetailsViewModel.loyaltyCashback}"
-                        tools:text="-8 €"/>
+                        tools:text="-8 €" />
                 </TableRow>
             </TableLayout>
 
@@ -183,9 +190,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/reductions"
                 app:layout_constraintStart_toStartOf="@+id/ic_order_number"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:orientation="vertical"/>
-
-
+                android:orientation="vertical" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

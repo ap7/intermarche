@@ -7,7 +7,8 @@ import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 
-class SuggestionsConfigRepositoryImpl(private val remoteConfigContract: RemoteConfigContract) : SuggestionsConfigRepository {
+class SuggestionsConfigRepositoryImpl(private val remoteConfigContract: RemoteConfigContract) :
+    SuggestionsConfigRepository {
 
     companion object {
         const val REMOTE_SEARCH_SUGGESTIONS_KEY = "searchCompletion"
@@ -15,10 +16,11 @@ class SuggestionsConfigRepositoryImpl(private val remoteConfigContract: RemoteCo
 
     override fun getSuggestionConfig(): Observable<List<SuggestionConfig>> {
         return remoteConfigContract.getRemoteConfigString(REMOTE_SEARCH_SUGGESTIONS_KEY)
-                .subscribeOn(ItmSchedulers.io())
-                .map {
-                    val suggestionRemoteConfig = Gson().fromJson(it, SuggestionsRemoteConfig::class.java)
-                    suggestionRemoteConfig.toSuggestionConfig()
-                }
+            .subscribeOn(ItmSchedulers.io())
+            .map {
+                val suggestionRemoteConfig =
+                    Gson().fromJson(it, SuggestionsRemoteConfig::class.java)
+                suggestionRemoteConfig.toSuggestionConfig()
+            }
     }
 }

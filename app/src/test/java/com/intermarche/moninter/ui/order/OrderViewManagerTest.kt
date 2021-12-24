@@ -8,13 +8,13 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.mock
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -33,23 +33,25 @@ class OrderViewManagerTest {
     @Test
     fun should_map_order_details_recap() {
         val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
-        val expected = UiOrderDetailsRecap(data.domain.orders[0],
-                                           orderNumber = "orderNumber",
-                                           statusLabel = "Confirmée",
-                                           statusColorRes = resources.getColor(R.color.order_status_pending),
-                                           pickUpDateTime = "Lundi 06/03 à 10:00",
-                                           accessModeLabel = "Drive",
-                                           accessModeImageRes = R.drawable.ic_drive,
-                                           storeLabel = "Express Bastille",
-                                           storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
-                                           paymentLabel = "Paiement à la borne",
-                                           cartDetails = "10 produits - 35,95 €",
-                                           shouldShowCancellationStatus = true,
-                                           isCancelable = false,
-                                           canHaveEventReminder = true,
-                                           canDisplayInvoice = false,
-                                           canDisplayBarcode = false,
-                                           invoiceUrl = null)
+        val expected = UiOrderDetailsRecap(
+            data.domain.orders[0],
+            orderNumber = "orderNumber",
+            statusLabel = "Confirmée",
+            statusColorRes = resources.getColor(R.color.order_status_pending),
+            pickUpDateTime = "Lundi 06/03 à 10:00",
+            accessModeLabel = "Drive",
+            accessModeImageRes = R.drawable.ic_drive,
+            storeLabel = "Express Bastille",
+            storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
+            paymentLabel = "Paiement à la borne",
+            cartDetails = "10 produits - 35,95 €",
+            shouldShowCancellationStatus = true,
+            isCancelable = false,
+            canHaveEventReminder = true,
+            canDisplayInvoice = false,
+            canDisplayBarcode = false,
+            invoiceUrl = null
+        )
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)
     }

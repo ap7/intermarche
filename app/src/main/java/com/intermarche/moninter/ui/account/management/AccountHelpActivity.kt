@@ -7,25 +7,26 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.system.createDialerIntent
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.account_help_activity.*
 import javax.inject.Inject
-
+import kotlinx.android.synthetic.main.account_help_activity.*
 
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
     companion object {
         const val NOT_LOGON_USER_UI = "not_logon_user_ui"
         const val SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP = "SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP"
-        fun createIntent(source: Context, notLogOnUserUi: Boolean? = null, showSuccessPopup: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
+        fun createIntent(
+            source: Context,
+            notLogOnUserUi: Boolean? = null,
+            showSuccessPopup: Boolean = false
+        ) = source.intentFor<AccountHelpActivity>().apply {
             if (notLogOnUserUi != null) {
                 putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
             }
@@ -34,21 +35,25 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
     }
 
     var alertDialog: androidx.appcompat.app.AlertDialog? = null
-    @Inject lateinit var userSession: UserSession
 
-    //================================================
+    @Inject
+    lateinit var userSession: UserSession
+
+    // ================================================
     // Field
-    //================================================
+    // ================================================
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val notLogOnUserUi = intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?:userSession.isSignedIn()
-        val showSuccessPopup = intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
+        val notLogOnUserUi =
+            intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: userSession.isSignedIn()
+        val showSuccessPopup =
+            intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
                 ?: false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         account_help_call_img.setOnClickListener { makeCall() }
@@ -58,7 +63,11 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         }
         form.setOnClickListener {
             onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
-                tagManager.tagEvent(this, getString(R.string.interaction_open_help_contact), eventLabel = rcId)
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_open_help_contact),
+                    eventLabel = rcId
+                )
             }
             goTo(AccountContactFormThemesActivity.createIntent(this))
         }
@@ -86,9 +95,9 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         tagManager.sendAccountHelpAndContactViewTag()
     }
 
-    //================================================
+    // ================================================
     // Private method
-    //================================================
+    // ================================================
 
     private fun makeCall() {
         startActivity(createDialerIntent(getString(R.string.account_help_call_phone_number)))
@@ -102,6 +111,4 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
             }
         }
     }
-
-
 }

@@ -18,9 +18,9 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
 
 class RecapAddressViewModel(
-        totalCommandUseCase: TotalCommandUseCase,
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        private val recapUseCase: RecapUseCase
+    totalCommandUseCase: TotalCommandUseCase,
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val recapUseCase: RecapUseCase
 ) : RecapBaseViewModel(totalCommandUseCase) {
     val actionRedirection = LiveEvent<RecapAddressRedirections>()
 
@@ -32,19 +32,17 @@ class RecapAddressViewModel(
     val addressError = ObservableBoolean(false)
     val addressEmpty = ObservableBoolean(false)
 
-
-    //Billing address data
+    // Billing address data
     val billingAddressLabel = ObservableString("")
 
-    //store address data
+    // store address data
     val storeAddressLabel = ObservableString("")
 
-
-    //Shipping address data
+    // Shipping address data
     val shippingAddressLabel = ObservableString("")
     val isAddressLoading = ObservableBoolean(false)
 
-    //Tracking delivery data
+    // Tracking delivery data
     val deliveryInstructions = ObservableString(recapUseCase.deliveryInstructions ?: "")
     val isDeliveryInstructionsOn = ObservableBoolean(recapUseCase.isDeliveryInstructionsOn)
     val isPrepareConfirmationOn = ObservableBoolean(getDefaultPrepareOptinValue())
@@ -66,13 +64,11 @@ class RecapAddressViewModel(
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 checkPhoneField()
             }
-
         })
         phoneNumber.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 checkPhoneField()
             }
-
         })
         initAddresses()
     }
@@ -87,7 +83,6 @@ class RecapAddressViewModel(
             phoneNumberError.set(0)
         }
         updateNextValidation()
-
     }
 
     fun updateNextValidation() {
@@ -114,25 +109,24 @@ class RecapAddressViewModel(
 
     private fun initShippingData() {
         disposable += checkoutAddressesUseCase.loadShippingAddress()
-                .doOnSubscribe {
-                    flagsAddressLoading()
+            .doOnSubscribe {
+                flagsAddressLoading()
+            }
+            .subscribe({
+                manageDeliveryInstructions(it)
+                setupShippingAddress(it)
+                shippingAddressValid = true
+                flagsAddressValid()
+                updateNextValidation()
+            }, {
+                shippingAddressValid = false
+                if (it is CheckoutAddressesUseCase.EmptyAddressesException) {
+                    flagsAddressEmpty()
+                } else {
+                    flagsAddressError()
                 }
-                .subscribe({
-                               manageDeliveryInstructions(it)
-                               setupShippingAddress(it)
-                               shippingAddressValid = true
-                               flagsAddressValid()
-                               updateNextValidation()
-
-                           }, {
-                               shippingAddressValid = false
-                               if (it is CheckoutAddressesUseCase.EmptyAddressesException) {
-                                   flagsAddressEmpty()
-                               } else {
-                                   flagsAddressError()
-                               }
-                               updateNextValidation()
-                           })
+                updateNextValidation()
+            })
     }
 
     fun manageDeliveryInstructions(userAddress: UserAddress) {
@@ -188,7 +182,12 @@ class RecapAddressViewModel(
 
     fun updateBillingData() {
         checkoutAddressesUseCase.getBillingAddress()?.let { billingAddress ->
-            billingAddressLabel.set(billingAddress.toFormattedAddress(recapUseCase.account?.firstName, recapUseCase.account?.lastName))
+            billingAddressLabel.set(
+                billingAddress.toFormattedAddress(
+                    recapUseCase.account?.firstName,
+                    recapUseCase.account?.lastName
+                )
+            )
         }
     }
 
@@ -210,7 +209,6 @@ class RecapAddressViewModel(
         return checkoutAddressesUseCase.isEditAddressRestrictedToStore()
     }
 
-
     override fun saveRecap() {
         recapUseCase.deliveryInstructions = deliveryInstructions.get()
         recapUseCase.isDeliveryInstructionsOn = isDeliveryInstructionsOn.get()
@@ -230,20 +228,21 @@ class RecapAddressViewModel(
             }
         }
     }
-
 }
 
 sealed class RecapAddressRedirections {
-    object FinishLaunchStepOne: RecapAddressRedirections()
+    object FinishLaunchStepOne : RecapAddressRedirections()
 }
 
 class RecapAddressViewModelFactory(
-        private val totalCommandUseCase: TotalCommandUseCase,
-        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        private val recapUseCase: RecapUseCase
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val recapUseCase: RecapUseCase
 ) {
     fun supply(): RecapAddressViewModel {
-        return RecapAddressViewModel(totalCommandUseCase,
-                                     checkoutAddressesUseCase, recapUseCase)
+        return RecapAddressViewModel(
+            totalCommandUseCase,
+            checkoutAddressesUseCase, recapUseCase
+        )
     }
 }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel"/>
+            type="com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel" />
     </data>
 
     <Button
@@ -17,6 +17,5 @@
         android:layout_height="wrap_content"
         android:onClick="@{() -> model.onClick.invoke()}"
         tools:text="Action primaire"
-        android:layout_marginTop="@dimen/value_24dp"
-        />
+        android:layout_marginTop="@dimen/value_24dp" />
 </layout>

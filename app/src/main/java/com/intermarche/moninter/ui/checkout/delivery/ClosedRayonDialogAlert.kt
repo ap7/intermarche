@@ -16,7 +16,6 @@ import com.intermarche.moninter.databinding.DeliveryBenefitWarningDialogBinding
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 
 class ClosedRayonDialogAlert : DialogFragment() {
     companion object {
@@ -31,29 +30,35 @@ class ClosedRayonDialogAlert : DialogFragment() {
         DeliveryAlertDialogViewModelFactory(mainViewModel)
     }
 
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         val activity = requireActivity()
         try {
             activity.injector.checkoutComponent().inject(this)
         } catch (e: UninitializedPropertyAccessException) {
-            Log.e(ClosedRayonDialogAlert::class.java.canonicalName, "CheckoutComponent should be initialized before accession")
+            Log.e(
+                ClosedRayonDialogAlert::class.java.canonicalName,
+                "CheckoutComponent should be initialized before accession"
+            )
             activity.goTo(ShoppingCartActivity.createIntent(activity))
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         binding = DataBindingUtil.inflate<DeliveryBenefitWarningDialogBinding>(
-                inflater,
-                R.layout.delivery_benefit_warning_dialog,
-                container,
-                false)
+            inflater,
+            R.layout.delivery_benefit_warning_dialog,
+            container,
+            false
+        )
         isCancelable = false
         binding.viewModel = viewModel
         return binding.root
     }
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

@@ -15,7 +15,14 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Single
 
-class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager, val cache: Cache<Array<ShoppingListItem>>, val gson: Gson, val scoreLevelsRepository: ScoreLevelsRepository) : FavouriteListsRepository {
+class NetworkFavouriteListsRepository(
+    private val favouriteListsApi: FavouriteListsApi,
+    val onlinePreferences: OnlinePreferences,
+    private val storesManager: UserStoresManager,
+    val cache: Cache<Array<ShoppingListItem>>,
+    val gson: Gson,
+    val scoreLevelsRepository: ScoreLevelsRepository
+) : FavouriteListsRepository {
 
     companion object {
         const val FAVOURITE_SHOPPING_LISTS_CACHE_KEY = "FAVOURITE_SHOPPING_LISTS_CACHE_KEY"
@@ -27,39 +34,60 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         return if (favouriteLists != null && !force) {
             Single.just(favouriteLists.toList())
         } else favouriteListsApi.getShoppingList(rcId)
-                .map { it.toDomain().shoppingList }
-                .doOnSubscribe {
-                    dropFavouriteShoppingListsCache()
-                }
-                .doOnSuccess {
-                    cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
-                }
+            .map { it.toDomain().shoppingList }
+            .doOnSubscribe {
+                dropFavouriteShoppingListsCache()
+            }
+            .doOnSuccess {
+                cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
+            }
     }
 
-    override fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>> {
+    override fun getFavouriteShoppingListDetails(
+        listId: String,
+        query: Query
+    ): Single<List<Product>> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return scoreLevelsRepository.getScoreLevels()
-                .flatMap { scoreLevels ->
-                    storesManager.getStoreOrError()
-                            .flatMap {
-                                favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
-                            }.map { category ->
-                                category.toProductList(withFilter = false, scoreLevels = scoreLevels).products
-                            }
-                }
-
+            .flatMap { scoreLevels ->
+                storesManager.getStoreOrError()
+                    .flatMap {
+                        favouriteListsApi.getShoppingListDetails(
+                            rcId = rcId,
+                            listId = listId,
+                            pdvId = it.id,
+                            body = query.toJson(true)
+                        )
+                    }.map { category ->
+                        category.toProductList(
+                            withFilter = false,
+                            scoreLevels = scoreLevels
+                        ).products
+                    }
+            }
     }
 
-    override fun updateProductsInList(listId: String, productList: List<Product>, isAddCall: Boolean): Completable {
+    override fun updateProductsInList(
+        listId: String,
+        productList: List<Product>,
+        isAddCall: Boolean
+    ): Completable {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return storesManager.getStoreOrError()
-                .flatMapCompletable {
-                    favouriteListsApi.updateShoppingListProducts(rcId = rcId, listId = listId, pdvId = it.id, request = ProductListRequestJson(products = productList.map { currentProduct ->
-                        currentProduct.toProductItemJson(quantity = if (isAddCall) 1 else 0)
-                    }.toList()))
-                }.doOnComplete {
-                    dropFavouriteShoppingListsCache()
-                }
+            .flatMapCompletable {
+                favouriteListsApi.updateShoppingListProducts(
+                    rcId = rcId,
+                    listId = listId,
+                    pdvId = it.id,
+                    request = ProductListRequestJson(
+                        products = productList.map { currentProduct ->
+                            currentProduct.toProductItemJson(quantity = if (isAddCall) 1 else 0)
+                        }.toList()
+                    )
+                )
+            }.doOnComplete {
+                dropFavouriteShoppingListsCache()
+            }
     }
 
     override fun dropFavouriteShoppingListsCache() {
@@ -68,59 +96,65 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
 
     override fun createNewFavouriteShoppingList(name: String): Completable {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return favouriteListsApi.createNewShoppingList(rcId,
-                                                       NameShoppingListRequest(name).toJson())
-                .flatMapCompletable { itemJson ->
-                    val newListElement = itemJson.toDomain()
-                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
-                    favouriteLists?.let {
-                        it.add(0, newListElement)
-                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
-                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
-                    }
-                    return@flatMapCompletable Completable.complete()
+        return favouriteListsApi.createNewShoppingList(
+            rcId,
+            NameShoppingListRequest(name).toJson()
+        )
+            .flatMapCompletable { itemJson ->
+                val newListElement = itemJson.toDomain()
+                val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                favouriteLists?.let {
+                    it.add(0, newListElement)
+                    cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                    cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
                 }
+                return@flatMapCompletable Completable.complete()
+            }
     }
 
     override fun updateNameFavouriteShoppingList(name: String, listId: Int): Completable {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
 
-        return favouriteListsApi.updateShoppingListName(rcId = rcId,
-                                                        listId = listId.toString(),
-                                                        request = NameShoppingListRequest(name).toJson())
-                .doOnComplete {
-                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
-                    favouriteLists?.let { cacheList ->
-                        val indexedValue = cacheList.indexOfFirst {
-                            it.listId == listId
-                        }
-                        if (indexedValue != -1) {
-                            val oldItem = cacheList[indexedValue]
-                            cacheList[indexedValue] = oldItem.copy(libelle = name)
-                        }
-                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
-                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
+        return favouriteListsApi.updateShoppingListName(
+            rcId = rcId,
+            listId = listId.toString(),
+            request = NameShoppingListRequest(name).toJson()
+        )
+            .doOnComplete {
+                val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                favouriteLists?.let { cacheList ->
+                    val indexedValue = cacheList.indexOfFirst {
+                        it.listId == listId
                     }
+                    if (indexedValue != -1) {
+                        val oldItem = cacheList[indexedValue]
+                        cacheList[indexedValue] = oldItem.copy(libelle = name)
+                    }
+                    cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                    cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
                 }
+            }
     }
 
     override fun deleteFavouriteShoppingList(listId: Int): Completable {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
 
-        return favouriteListsApi.deleteShoppingList(rcId = rcId,
-                                                    listId = listId.toString())
-                .doOnComplete {
-                    val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
-                    favouriteLists?.let { cacheList ->
-                        val indexedValue = cacheList.indexOfFirst {
-                            it.listId == listId
-                        }
-                        if (indexedValue != -1) {
-                            cacheList.removeAt(indexedValue)
-                        }
-                        cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
-                        cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
+        return favouriteListsApi.deleteShoppingList(
+            rcId = rcId,
+            listId = listId.toString()
+        )
+            .doOnComplete {
+                val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
+                favouriteLists?.let { cacheList ->
+                    val indexedValue = cacheList.indexOfFirst {
+                        it.listId == listId
                     }
+                    if (indexedValue != -1) {
+                        cacheList.removeAt(indexedValue)
+                    }
+                    cache.drop(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
+                    cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, cacheList.toTypedArray())
                 }
+            }
     }
 }

@@ -6,8 +6,8 @@ import android.view.MotionEvent
 import android.view.ViewConfiguration
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
-
-class CustomSwipeToRefresh(context: Context, attrs: AttributeSet) : SwipeRefreshLayout(context, attrs) {
+class CustomSwipeToRefresh(context: Context, attrs: AttributeSet) :
+    SwipeRefreshLayout(context, attrs) {
 
     private val mTouchSlop: Int = ViewConfiguration.get(context).scaledTouchSlop
     private var mPrevX: Float = 0.toFloat()
@@ -15,7 +15,7 @@ class CustomSwipeToRefresh(context: Context, attrs: AttributeSet) : SwipeRefresh
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
 
         when (event.action) {
-            MotionEvent.ACTION_DOWN ->{
+            MotionEvent.ACTION_DOWN -> {
                 val motionEvent = MotionEvent.obtain(event)
                 mPrevX = motionEvent.x
                 motionEvent.recycle()

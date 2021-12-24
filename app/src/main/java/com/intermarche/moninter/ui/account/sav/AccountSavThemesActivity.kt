@@ -21,12 +21,14 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         const val REQUEST_SHOW_SAV = 1220
         private const val OPEN_APP_SAV_EXTRA = "open_app_sav"
 
-        fun createIntent(source: Context, openAppSav: Boolean = false) = source.intentFor<AccountSavThemesActivity>().apply {
-            putExtra(OPEN_APP_SAV_EXTRA, openAppSav)
-        }
+        fun createIntent(source: Context, openAppSav: Boolean = false) =
+            source.intentFor<AccountSavThemesActivity>().apply {
+                putExtra(OPEN_APP_SAV_EXTRA, openAppSav)
+            }
     }
 
-    @Inject lateinit var factory: AccountSavThemesViewModelFactory
+    @Inject
+    lateinit var factory: AccountSavThemesViewModelFactory
 
     lateinit var viewModel: AccountSavThemesViewModel
     private val binding by bind<AccountSavThemesActivityBinding>(R.id.account_sav_layout)
@@ -39,9 +41,15 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         viewModel = getViewModel {
             factory.supply(openAppSavTheme = openAppSav ?: false, onSavThemeClick = { savTheme ->
                 if (savTheme.commande) {
-                    goTo(OrdersListSavActivity.createIntent(this, savTheme), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
+                    goTo(
+                        OrdersListSavActivity.createIntent(this, savTheme),
+                        OrdersListSavActivity.REQUEST_SEND_SAV_ORDER
+                    )
                 } else {
-                    goTo(SendMessageSavActivity.createIntent(this, savTheme = savTheme), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER)
+                    goTo(
+                        SendMessageSavActivity.createIntent(this, savTheme = savTheme),
+                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER
+                    )
                 }
             })
         }
@@ -51,8 +59,9 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if (requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER
-            || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_ORDER) {
+        if (requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER ||
+            requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_ORDER
+        ) {
             if (resultCode == Activity.RESULT_OK) {
                 setResult(Activity.RESULT_OK)
             }

@@ -29,8 +29,12 @@ class `03_StoreLocator` : BaseTest() {
         onView(withContentDescription("Magasin")).perform(click())
         waitUntilActivityVisible<HomeActivity>()
         onView(withId(R.id.home_store_more)).perform(click())
-        onView(allOf(withId(R.id.title), ViewMatchers.withText("Changer de magasin"))).perform(click())
+        onView(
+            allOf(
+                withId(R.id.title),
+                ViewMatchers.withText("Changer de magasin")
+            )
+        ).perform(click())
         choosePdv(pdvName)
     }
-
 }

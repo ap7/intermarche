@@ -5,12 +5,6 @@ import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import android.view.KeyEvent
-import android.view.View
-import android.view.inputmethod.EditorInfo
-import android.widget.CompoundButton
-import android.widget.TextView
-import androidx.databinding.Observable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
 import androidx.databinding.ObservableField
@@ -20,47 +14,48 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.setSpan
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
-import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase): AutobindedViewModel {
+class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) :
+    AutobindedViewModel {
 
     companion object {
         @JvmStatic
-        fun getSwitchMessage(context: Context, maxCashbackAmount: Double): CharSequence = SpannableStringBuilder(context.getString(R.string.cashback_activate))
+        fun getSwitchMessage(context: Context, maxCashbackAmount: Double): CharSequence =
+            SpannableStringBuilder(context.getString(R.string.cashback_activate))
                 .append('\n')
-                .append(when {
-                            maxCashbackAmount == .0 -> context.getString(R.string.cashback_no_balance)
-                            maxCashbackAmount > .0 -> {
-                                val strRes = if (maxCashbackAmount >= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2
-                                val balanceStr = context.getString(strRes,
-                                                                   PriceFormatter.format(
-                                                                           price = maxCashbackAmount,
-                                                                           round = true
-                                                                   ))
-                                SpannableString(balanceStr).apply {
-                                    setSpan(StyleSpan(Typeface.BOLD))
-                                }
+                .append(
+                    when {
+                        maxCashbackAmount == .0 -> context.getString(R.string.cashback_no_balance)
+                        maxCashbackAmount > .0 -> {
+                            val strRes =
+                                if (maxCashbackAmount >= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2
+                            val balanceStr = context.getString(
+                                strRes,
+                                PriceFormatter.format(
+                                    price = maxCashbackAmount,
+                                    round = true
+                                )
+                            )
+                            SpannableString(balanceStr).apply {
+                                setSpan(StyleSpan(Typeface.BOLD))
                             }
-                            else -> context.getString(R.string.cashback_activate)
-                        })
-
+                        }
+                        else -> context.getString(R.string.cashback_activate)
+                    }
+                )
     }
 
     override val layout: Int = R.layout.payment_cashback_view
     override val variable: Int = BR.model
-
 
     val isShown = reductionsUseCase.hasLoyaltyCard()
 
@@ -146,14 +141,17 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
     }
 
     private fun validateAmount(amountStr: String?, isActive: Boolean): Either<Double?, Int> =
-            amountStr?.toDoubleOrNull().let {
-                when {
-                    !isActive -> Either(0.0, 0)
-                    it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
-                    it > maxCashbackAmount.get() -> Either(null, R.string.cashback_error_not_enough_balance)
-                    else -> Either(it, 0)
-                }
+        amountStr?.toDoubleOrNull().let {
+            when {
+                !isActive -> Either(0.0, 0)
+                it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
+                it > maxCashbackAmount.get() -> Either(
+                    null,
+                    R.string.cashback_error_not_enough_balance
+                )
+                else -> Either(it, 0)
             }
+        }
 
     private fun updateAmount(amount: String?) {
         val (value, errMessage) = validateAmount(amount, true)
@@ -183,27 +181,27 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
         if (isShown) {
             isLoading.set(true)
             compositeDisposable += reductionsUseCase.getAvailableBalance()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ balance ->
-                        isLoading.set(false)
-                        error.set(0)
-                        isCashbackPossible.set(reductionsUseCase.isLoyaltyUsableOnCurrentStore() && balance > .0)
-                        maxCashbackAmount.set(balance)
-                        onActiveChanged(isCashbackActive.get())
-                    }, ::onError)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ balance ->
+                    isLoading.set(false)
+                    error.set(0)
+                    isCashbackPossible.set(reductionsUseCase.isLoyaltyUsableOnCurrentStore() && balance > .0)
+                    maxCashbackAmount.set(balance)
+                    onActiveChanged(isCashbackActive.get())
+                }, ::onError)
         }
     }
 
     private fun initHintObserver() {
         updateHintDisposable = reductionsUseCase.usableReductionAmount
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    if (usedAmount.get() == "" ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
-                        usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
-                    }
-                }, { Timber.e(it) })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                if (usedAmount.get() == "" || (usedAmount.get()?.toDouble() ?: 0.0) > it) {
+                    usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
+                }
+            }, { Timber.e(it) })
 
         compositeDisposable += updateHintDisposable!!
     }

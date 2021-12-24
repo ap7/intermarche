@@ -12,14 +12,16 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
  * @param infoRes an optional information text that explains why the state is empty
  * @param actions an optional list of actions to be suggested at the bottom of the state (as buttons)
  */
-class EmptyStateViewModel(val titleRes: Int,
-                          val imageRes: Int? = drawable.img_warning_connect,
-                          val infoRes: Int? = null,
-                          val actions: List<ActionViewModel> = emptyList(),
-                          val isScrollable : Boolean = false,
-                          override val layout: Int = R.layout.commons_empty_state,
-                          override val variable: Int = BR.model,
-                          val infoArgs: Array<Any?>? = null) : AutobindedViewModel
+class EmptyStateViewModel(
+    val titleRes: Int,
+    val imageRes: Int? = drawable.img_warning_connect,
+    val infoRes: Int? = null,
+    val actions: List<ActionViewModel> = emptyList(),
+    val isScrollable: Boolean = false,
+    override val layout: Int = R.layout.commons_empty_state,
+    override val variable: Int = BR.model,
+    val infoArgs: Array<Any?>? = null
+) : AutobindedViewModel
 
 /**
  * An action to be added to the errorState view
@@ -28,8 +30,15 @@ class EmptyStateViewModel(val titleRes: Int,
  * @param onClick the action to be done when the button is clicked
  * @param isPrimary set to `true` if the button is a primary button, `false` if it is a secondary button.
  */
-class ActionViewModel(val actionRes: Int? = null, val onClick: () -> Unit, isPrimary: Boolean = true, val actionDescriptionRes: Int? = null, val overrideLayout: Int? = null) : AutobindedViewModel {
+class ActionViewModel(
+    val actionRes: Int? = null,
+    val onClick: () -> Unit,
+    isPrimary: Boolean = true,
+    val actionDescriptionRes: Int? = null,
+    val overrideLayout: Int? = null
+) : AutobindedViewModel {
 
-    override val layout: Int = overrideLayout ?: if (isPrimary) R.layout.commons_empty_state_primary_action else R.layout.commons_empty_state_secondary_action
+    override val layout: Int = overrideLayout
+        ?: if (isPrimary) R.layout.commons_empty_state_primary_action else R.layout.commons_empty_state_secondary_action
     override val variable: Int = BR.model
 }

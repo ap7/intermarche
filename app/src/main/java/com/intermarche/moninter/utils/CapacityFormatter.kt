@@ -16,8 +16,13 @@ object CapacityFormatter {
         }
     }
 
-    fun formatCapacity(locale: Locale, quantity: Int,
-                       ratio: Int, baseUnit: String, unit: String): String {
+    fun formatCapacity(
+        locale: Locale,
+        quantity: Int,
+        ratio: Int,
+        baseUnit: String,
+        unit: String
+    ): String {
 
         return synchronized(this) {
             if (quantity >= ratio)
@@ -25,6 +30,5 @@ object CapacityFormatter {
             else
                 "${CapacityFormatter.format(locale, quantity.toDouble())}$baseUnit"
         }
-
     }
 }

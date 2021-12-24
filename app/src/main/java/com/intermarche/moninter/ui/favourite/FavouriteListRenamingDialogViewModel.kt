@@ -4,18 +4,24 @@ import android.content.Context
 import android.text.Editable
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 
-class FavouriteListRenamingDialogViewModelFactory(val favouriteListsRepository: FavouriteListsRepository) {
-    fun supply(listId: Int) = FavouriteListRenamingDialogViewModel(favouriteListsRepository = favouriteListsRepository, listId = listId)
+class FavouriteListRenamingDialogViewModelFactory(
+    val favouriteListsRepository: FavouriteListsRepository
+) {
+    fun supply(listId: Int) = FavouriteListRenamingDialogViewModel(
+        favouriteListsRepository = favouriteListsRepository,
+        listId = listId
+    )
 }
 
-class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: FavouriteListsRepository, val listId: Int) : ShoppingListEditTextDialogViewModel() {
+class FavouriteListRenamingDialogViewModel(
+    val favouriteListsRepository: FavouriteListsRepository,
+    val listId: Int
+) : ShoppingListEditTextDialogViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -49,23 +55,26 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
     }
 
     override fun onSubmitButtonClick() {
-        compositeDisposable += favouriteListsRepository.updateNameFavouriteShoppingList(name = newListName, listId = listId)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    isButtonLoading.set(true)
-                }
-                .doFinally {
-                    isButtonLoading.set(false)
-                }
-                .subscribe({
-                               showError.set(false)
-                               callback?.closePopup()
-                               callback?.showSuccessfulRenamingSnackbar()
-                           }, { throwable ->
-                               showError.set(true)
-                               handelError(throwable, newListName)
-                           })
+        compositeDisposable += favouriteListsRepository.updateNameFavouriteShoppingList(
+            name = newListName,
+            listId = listId
+        )
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                isButtonLoading.set(true)
+            }
+            .doFinally {
+                isButtonLoading.set(false)
+            }
+            .subscribe({
+                showError.set(false)
+                callback?.closePopup()
+                callback?.showSuccessfulRenamingSnackbar()
+            }, { throwable ->
+                showError.set(true)
+                handelError(throwable, newListName)
+            })
     }
 
     override fun onCleared() {
@@ -77,4 +86,3 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
         callback?.closePopup()
     }
 }
-

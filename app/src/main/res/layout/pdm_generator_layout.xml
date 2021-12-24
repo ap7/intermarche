@@ -3,9 +3,15 @@
 <layout xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel" />
-        <variable name="type"
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel" />
+
+        <variable
+            name="type"
             type="com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate" />
     </data>
 
@@ -19,7 +25,7 @@
             layout="@layout/toolbar"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <LinearLayout
             android:layout_height="wrap_content"
@@ -36,19 +42,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/generate_screen_pdm"
-                android:onClick="@{() -> model.generatePdm(context, type.SCREEN)}"/>
+                android:onClick="@{() -> model.generatePdm(context, type.SCREEN)}" />
 
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/generate_interaction_pdm"
-                android:onClick="@{() -> model.generatePdm(context, type.INTERACTION)}"/>
+                android:onClick="@{() -> model.generatePdm(context, type.INTERACTION)}" />
 
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/generate_ecom_pdm"
-                android:onClick="@{() -> model.generatePdm(context, type.ECOM)}"/>
+                android:onClick="@{() -> model.generatePdm(context, type.ECOM)}" />
 
         </LinearLayout>
 

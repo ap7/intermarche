@@ -14,28 +14,39 @@ import retrofit2.http.Query
 interface OrdersPlacedApi {
 
     @GET("/commandes/v2/consommateurs/{idConsommateur}/commandes")
-    fun ordersPlaced(@Path("idConsommateur") accountId: String,
-                     @Query("enCours") withOnGoing: Boolean,
-                     @Query("historique") withFulfilled: Boolean,
-                     @Query("articles") withProductDetails: Boolean,
-                     @Query("withPdv") withStoreDetails: Boolean,
-                     @Query("adresses") withBillingAddress: Boolean,
-                     @Query("nombre") resultsNumber: Int,
-                     @Query("numeroPDV") pdvId: String): Single<OrdersPlacedResponse>
+    fun ordersPlaced(
+        @Path("idConsommateur") accountId: String,
+        @Query("enCours") withOnGoing: Boolean,
+        @Query("historique") withFulfilled: Boolean,
+        @Query("articles") withProductDetails: Boolean,
+        @Query("withPdv") withStoreDetails: Boolean,
+        @Query("adresses") withBillingAddress: Boolean,
+        @Query("nombre") resultsNumber: Int,
+        @Query("numeroPDV") pdvId: String
+    ): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")
-    fun cancelOrder(@Path("idConsommateur") accountId: String,
-                    @Path("numeroCommande") orderNumber: String): Completable
-
+    fun cancelOrder(
+        @Path("idConsommateur") accountId: String,
+        @Path("numeroCommande") orderNumber: String
+    ): Completable
 
     @POST("commandes/v1/customers/{customerId}/orders/fetch")
-    fun fetchPlacedOrderPage(@Path("customerId") accountId: String,
-                             @Body request: OrderPlacedPageRequest): Single<OrderPlacedPageResponseJson>
+    fun fetchPlacedOrderPage(
+        @Path("customerId") accountId: String,
+        @Body request: OrderPlacedPageRequest
+    ): Single<OrderPlacedPageResponseJson>
 
     @GET("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}")
-    fun fetchMkpOrderDetailsOrderPage(@Path("customerId") accountId: String, @Path("subOrderId") subOrderId: String): Single<OrderPlacedV2Json>
+    fun fetchMkpOrderDetailsOrderPage(
+        @Path("customerId") accountId: String,
+        @Path("subOrderId") subOrderId: String
+    ): Single<OrderPlacedV2Json>
 
     @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/cancel")
-    fun cancelMkpOrder(@Path("customerId") accountId: String, @Path("subOrderId") subOrderId: String, @Body request: CancelMkpOrderRequest): Completable
-
+    fun cancelMkpOrder(
+        @Path("customerId") accountId: String,
+        @Path("subOrderId") subOrderId: String,
+        @Body request: CancelMkpOrderRequest
+    ): Completable
 }

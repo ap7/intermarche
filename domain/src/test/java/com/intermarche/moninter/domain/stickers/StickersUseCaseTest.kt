@@ -37,14 +37,29 @@ import org.threeten.bp.LocalDate
 @RunWith(MockitoJUnitRunner::class)
 class StickersUseCaseTest {
 
-    @Mock lateinit var pdvPilotRepo: RemotePilotPdvRepo
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var mobileLandingRepository: MobileLandingRepository
-    @Mock lateinit var stickersOperationsRepository: StickersOperationsRepository
-    @Mock lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock lateinit var remoteBannersRepository: RemoteBannersRepository
-    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var pdvPilotRepo: RemotePilotPdvRepo
+
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Mock
+    lateinit var mobileLandingRepository: MobileLandingRepository
+
+    @Mock
+    lateinit var stickersOperationsRepository: StickersOperationsRepository
+
+    @Mock
+    lateinit var loyaltyRepository: LoyaltyRepository
+
+    @Mock
+    lateinit var remoteBannersRepository: RemoteBannersRepository
+
+    @Mock
+    lateinit var userLocalStoreRepository: UserLocalStoreRepository
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: StickersUseCase
 
@@ -53,8 +68,21 @@ class StickersUseCaseTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
 
-        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository, userLocalStoreRepository)
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        useCase = StickersUseCase(
+            pdvPilotRepo,
+            onlinePreferences,
+            mobileLandingRepository,
+            stickersOperationsRepository,
+            loyaltyRepository,
+            remoteBannersRepository,
+            userLocalStoreRepository
+        )
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
     }
 
     @Test
@@ -63,7 +91,9 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("012345", "112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
+            Single.just(pilotList)
+        )
         val store: Store = mock()
         given(store.id).willReturn(storeId)
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
@@ -81,7 +111,9 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = emptyList<String>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
+            Single.just(pilotList)
+        )
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -96,7 +128,9 @@ class StickersUseCaseTest {
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
+            Single.just(pilotList)
+        )
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
@@ -118,16 +152,22 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
+            Single.just(pilotList)
+        )
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
-        given(mobileLandingRepository.getMobileLanding()).willReturn(Single.just(mapOf(
-                "fullinvesti_instructions_pilote" to piloteManualContent,
-                "fullinvesti_instructions_nopilote" to noPiloteManualContent
-        )))
+        given(mobileLandingRepository.getMobileLanding()).willReturn(
+            Single.just(
+                mapOf(
+                    "fullinvesti_instructions_pilote" to piloteManualContent,
+                    "fullinvesti_instructions_nopilote" to noPiloteManualContent
+                )
+            )
+        )
 
         // When
         val res = useCase.getManualContent().test()
@@ -145,23 +185,28 @@ class StickersUseCaseTest {
         val piloteManualContent = emptyList<MobileLandingItem>()
         val noPiloteManualContent = emptyList<MobileLandingItem>()
 
-        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(Single.just(pilotList))
+        given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key)).willReturn(
+            Single.just(pilotList)
+        )
 
         val store: Store = mock()
         given(store.id).willReturn(storeId)
         given(userLocalStoreRepository.getLocalStore()).willReturn(store)
 
-        given(mobileLandingRepository.getMobileLanding()).willReturn(Single.just(mapOf(
-                "fullinvesti_instructions_pilote" to piloteManualContent,
-                "fullinvesti_instructions_nopilote" to noPiloteManualContent
-        )))
+        given(mobileLandingRepository.getMobileLanding()).willReturn(
+            Single.just(
+                mapOf(
+                    "fullinvesti_instructions_pilote" to piloteManualContent,
+                    "fullinvesti_instructions_nopilote" to noPiloteManualContent
+                )
+            )
+        )
 
         // When
         val res = useCase.getManualContent().test()
 
         // Then
         res.assertValue(noPiloteManualContent)
-
     }
 
     @Test
@@ -170,21 +215,31 @@ class StickersUseCaseTest {
         val operations = listOf(Data.stickersOperation.copy(code = "OP1"))
         given(stickersOperationsRepository.getOperations()).willReturn(Single.just(operations))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(false), any(), any()))
-                .willReturn(Single.just(Data.loyaltyState.copy(infos = Data.loyaltyInfos.copy(stickersBalances = listOf(
-                        Data.stickersBalance.copy(code = "OP1", balance = 12)
-                )))))
+            .willReturn(
+                Single.just(
+                    Data.loyaltyState.copy(
+                        infos = Data.loyaltyInfos.copy(
+                            stickersBalances = listOf(
+                                Data.stickersBalance.copy(code = "OP1", balance = 12)
+                            )
+                        )
+                    )
+                )
+            )
 
         given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(
-                        loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard))
+            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
+            )
+        )
 
         // When
         val res = useCase.getOperations().test()
 
         // Then
         res.assertValue {
-            it.size == 1
-                    && it[0].balance == 12
+            it.size == 1 &&
+                it[0].balance == 12
         }
     }
 
@@ -194,21 +249,31 @@ class StickersUseCaseTest {
         val operations = listOf(Data.stickersOperation.copy(code = "OP1"))
         given(stickersOperationsRepository.getOperations()).willReturn(Single.just(operations))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), any(), any()))
-                .willReturn(Single.just(Data.loyaltyState.copy(infos = Data.loyaltyInfos.copy(stickersBalances = listOf(
-                        Data.stickersBalance.copy(code = "OP1", balance = 12)
-                )))))
+            .willReturn(
+                Single.just(
+                    Data.loyaltyState.copy(
+                        infos = Data.loyaltyInfos.copy(
+                            stickersBalances = listOf(
+                                Data.stickersBalance.copy(code = "OP1", balance = 12)
+                            )
+                        )
+                    )
+                )
+            )
 
         given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(
-                        loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard))
+            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
+            )
+        )
 
         // When
         val res = useCase.refreshBalances().test()
 
         // Then
         res.assertValue {
-            it.size == 1
-                    && it[0].balance == 12
+            it.size == 1 &&
+                it[0].balance == 12
         }
     }
 
@@ -220,21 +285,28 @@ class StickersUseCaseTest {
         val recipientCardNumber = "9876543210987654321"
         val stickersQty = 2
         val recipientOptIn = true
-        given(stickersOperationsRepository.shareStickers(
+        given(
+            stickersOperationsRepository.shareStickers(
                 eq("OP1"),
                 eq(senderCardNumber),
                 eq(recipientCardNumber),
                 eq(stickersQty),
-                eq(recipientOptIn)))
-                .willReturn(Completable.complete())
+                eq(recipientOptIn)
+            )
+        )
+            .willReturn(Completable.complete())
 
         given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(
-                        loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(
-                                cardNumber = senderCardNumber)))
+            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(
+                    cardNumber = senderCardNumber
+                )
+            )
+        )
 
         // When
-        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+            .test()
 
         // Then
         res.assertComplete()
@@ -250,15 +322,27 @@ class StickersUseCaseTest {
         val recipientOptIn = true
 
         given(onlinePreferences.getAccount()).willReturn(
-                com.intermarche.moninter.domain.account.Data.partAccount.copy(
-                        loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard))
+            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
+            )
+        )
 
         // Given
         given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
-                .willReturn(Completable.error(BadRequestException(null, Throwable(), "", "RECIPIENT_CARD_UNKNOWN")))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_UNKNOWN"
+                    )
+                )
+            )
 
         // When
-        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+            .test()
 
         // Then
         res.assertError(RecipientCardUnknownException::class.java)
@@ -266,10 +350,21 @@ class StickersUseCaseTest {
 
         // Given
         given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
-                .willReturn(Completable.error(BadRequestException(null, Throwable(), "", "RECIPIENT_CARD_INVALID")))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_INVALID"
+                    )
+                )
+            )
 
         // When
-        val res2 = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+        val res2 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
 
         // Then
         res2.assertError(RecipientCardInvalidException::class.java)
@@ -277,20 +372,42 @@ class StickersUseCaseTest {
 
         // Given
         given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
-                .willReturn(Completable.error(BadRequestException(null, Throwable(), "", "STICKER_QTY_EXCEEDED")))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "STICKER_QTY_EXCEEDED"
+                    )
+                )
+            )
 
         // When
-        val res3 = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+        val res3 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
 
         // Then
         res3.assertError(StickerQuantityExceededException::class.java)
 
         // Given
         given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
-                .willReturn(Completable.error(BadRequestException(null, Throwable(), "", "RECIPIENT_CARD_SENDER")))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_SENDER"
+                    )
+                )
+            )
 
         // When
-        val res4 = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+        val res4 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
 
         // Then
         res4.assertError(RecipientCardIsSenderException::class.java)
@@ -299,23 +416,32 @@ class StickersUseCaseTest {
     @Test
     fun should_get_banner_when_available() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
 
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-                Single.just(Banner(
-                        id = FID_STICKERS,
-                        screen = "fid",
-                        url = "banner.jpg",
-                        target = "PYR",
-                        startDate = null,
-                        endDate = null
-                )))
+            Single.just(
+                Banner(
+                    id = FID_STICKERS,
+                    screen = "fid",
+                    url = "banner.jpg",
+                    target = "PYR",
+                    startDate = null,
+                    endDate = null
+                )
+            )
+        )
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
-            .willReturn(Single.just(
-            emptyList()))
-
-
+            .willReturn(
+                Single.just(
+                    emptyList()
+                )
+            )
 
         // When
         val res = useCase.getOperationBanner().test()
@@ -329,7 +455,12 @@ class StickersUseCaseTest {
     @Test
     fun should_not_get_banner_when_ff_off() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(false)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(false)
 
         // When
         val res = useCase.getOperationBanner().test()
@@ -341,7 +472,12 @@ class StickersUseCaseTest {
     @Test
     fun should_not_get_banner_when_no_pilot_pdv() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
 
         val storeId = "012345"
         val pilotList = listOf("112345", "212345")
@@ -364,15 +500,22 @@ class StickersUseCaseTest {
     fun should_not_get_banner_when_not_available() {
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-                Single.error(NoDataAvailableException()))
+            Single.error(NoDataAvailableException())
+        )
 
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
-            .willReturn(Single.just(
-            emptyList()))
-
-
+            .willReturn(
+                Single.just(
+                    emptyList()
+                )
+            )
 
         // When
         val res = useCase.getOperationBanner().test()
@@ -393,35 +536,46 @@ class StickersUseCaseTest {
                 url = "banner.jpg",
                 target = "PYR",
                 startDate = startDate,
-                endDate = endDate)
+                endDate = endDate
+            )
         }
 
         val bannerOutDated = bannerBuilder(
             LocalDate.ofYearDay(today.year - 2, today.dayOfYear),
-            LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+        )
         val bannerOutDated2 = bannerBuilder(
             null,
-            LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+        )
         val bannerNotReady = bannerBuilder(
             LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-            LocalDate.ofYearDay(today.year + 2, today.dayOfYear))
+            LocalDate.ofYearDay(today.year + 2, today.dayOfYear)
+        )
         val bannerNotReady2 = bannerBuilder(
             LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-            null)
+            null
+        )
 
         val bannerMisformated = bannerBuilder(
-        LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
-        LocalDate.ofYearDay(today.year - 1, today.dayOfYear))
+            LocalDate.ofYearDay(today.year + 1, today.dayOfYear),
+            LocalDate.ofYearDay(today.year - 1, today.dayOfYear)
+        )
 
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getFullInvestiId()),
+                any()
+            )
+        ).willReturn(true)
 
         given(pdvPilotRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key))
             .willReturn(Single.just(emptyList()))
 
-
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerOutDated))
+            Single.just(bannerOutDated)
+        )
 
         // When -> Then
         useCase.getOperationBanner().test()
@@ -429,28 +583,32 @@ class StickersUseCaseTest {
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerOutDated2))
+            Single.just(bannerOutDated2)
+        )
         // When -> Then
         useCase.getOperationBanner().test()
             .assertError(NoDataAvailableException::class.java)
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerNotReady))
+            Single.just(bannerNotReady)
+        )
         // When -> Then
         useCase.getOperationBanner().test()
             .assertError(NoDataAvailableException::class.java)
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerNotReady2))
+            Single.just(bannerNotReady2)
+        )
         // When -> Then
         useCase.getOperationBanner().test()
             .assertError(NoDataAvailableException::class.java)
 
         // Given
         given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
-            Single.just(bannerMisformated))
+            Single.just(bannerMisformated)
+        )
         // When -> Then
         useCase.getOperationBanner().test()
             .assertError(NoDataAvailableException::class.java)

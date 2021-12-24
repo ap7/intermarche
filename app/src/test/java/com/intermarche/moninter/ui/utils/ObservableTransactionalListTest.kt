@@ -15,7 +15,8 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ObservableTransactionalListTest {
 
-    @Mock private lateinit var callback: OnListChangedCallback<ObservableTransactionalList<Int>>
+    @Mock
+    private lateinit var callback: OnListChangedCallback<ObservableTransactionalList<Int>>
 
     private val list by lazy {
         ObservableTransactionalList<Int>()
@@ -69,7 +70,6 @@ class ObservableTransactionalListTest {
             verifyNoMoreInteractions()
         }
     }
-
 
     @Test
     fun should_notify_only_once_when_operations_done_in_transaction() {

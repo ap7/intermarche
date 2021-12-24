@@ -16,7 +16,6 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class ItmInterceptorTest {
 
@@ -26,21 +25,22 @@ class ItmInterceptorTest {
     private lateinit var platformId: String
 
     private lateinit var itmInterceptor: ItmInterceptor
+
     @Mock
     private lateinit var tokenProvider: ItmInterceptor.TokenProvider
-
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         appVersion = "v1"
         platformId = "platformId"
-        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion),mock(),mock(), mock())
+        itmInterceptor =
+            ItmInterceptor(tokenProvider, Config(platformId, appVersion), mock(), mock(), mock())
         given(tokenProvider.isUserConnected()).willAnswer { true }
         okHttpClient = OkHttpClient()
-                .newBuilder()
-                .addInterceptor(itmInterceptor)
-                .build()
+            .newBuilder()
+            .addInterceptor(itmInterceptor)
+            .build()
     }
 
     @After
@@ -73,7 +73,7 @@ class ItmInterceptorTest {
         given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
         val baseRequest = Request.Builder().url("${mockServer.baseUrl}/bonachat").build()
-         okHttpClient.newCall(baseRequest).execute()
+        okHttpClient.newCall(baseRequest).execute()
 
         val request = mockServer.takeRequest()
 
@@ -89,8 +89,4 @@ class ItmInterceptorTest {
         val request = mockServer.takeRequest()
         assertNull(request.getHeader("Authorization"))
     }
-
-
-
 }
-

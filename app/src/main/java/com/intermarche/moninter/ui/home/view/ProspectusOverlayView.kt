@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.home.view
 
-
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
@@ -12,16 +11,18 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
 
-
 interface OnClickListener {
     fun onClose()
     fun onGridChoosen()
 }
 
-class ProspectusOverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : RelativeLayout(context, attrs) {
+class ProspectusOverlayView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : RelativeLayout(context, attrs) {
 
     var onClickListener: com.intermarche.moninter.ui.home.view.OnClickListener? = null
-
 
     init {
         View.inflate(context, R.layout.prospectus_overlay, this)

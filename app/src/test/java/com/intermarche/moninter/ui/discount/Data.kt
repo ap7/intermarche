@@ -7,24 +7,26 @@ import com.intermarche.moninter.utils.now
 
 class Data {
 
-    val discountBenefit = BenefitCode.DiscountBenefit(code = "benefit1",
-                                                      startDate = now(),
-                                                      endDate = now(),
-                                                      label = "A discount code",
-                                                      minCartAmount = 10.0,
-                                                      termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
-                                                      isImmediate = true,
-                                                      deferredDiscountEndDate = null,
-                                                      discountAmount = 5.0,
-                                                      type = Type.AMOUNT)
+    val discountBenefit = BenefitCode.DiscountBenefit(
+        code = "benefit1",
+        startDate = now(),
+        endDate = now(),
+        label = "A discount code",
+        minCartAmount = 10.0,
+        termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+        isImmediate = true,
+        deferredDiscountEndDate = null,
+        discountAmount = 5.0,
+        type = Type.AMOUNT
+    )
 
-    val giftBenefit = BenefitCode.GiftBenefit(code = "benefit2",
-                                              startDate = now(),
-                                              endDate = now(),
-                                              label = "A discount code",
-                                              minCartAmount = 10.0,
-                                              termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
-                                              description = "A teddy bear")
+    val giftBenefit = BenefitCode.GiftBenefit(
+        code = "benefit2",
+        startDate = now(),
+        endDate = now(),
+        label = "A discount code",
+        minCartAmount = 10.0,
+        termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+        description = "A teddy bear"
+    )
 }
-
-

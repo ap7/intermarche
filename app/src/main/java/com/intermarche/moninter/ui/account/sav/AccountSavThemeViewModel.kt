@@ -14,10 +14,12 @@ import com.intermarche.moninter.ui.account.sav.SavThemeType.SERVICE
 import com.intermarche.moninter.ui.account.sav.SavThemeType.SUIVI_COMMANDE
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class AccountSavThemeViewModel(val savTheme: SavTheme,
-                               private val onItemClick: ((SavTheme) -> Unit)? = null,
-                               override val layout: Int = R.layout.account_sav_theme_item_layout,
-                               override val variable: Int = BR.model) : AutobindedViewModel {
+class AccountSavThemeViewModel(
+    val savTheme: SavTheme,
+    private val onItemClick: ((SavTheme) -> Unit)? = null,
+    override val layout: Int = R.layout.account_sav_theme_item_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val label = savTheme.label
     var picto = savTheme.pictoRes()
@@ -26,7 +28,6 @@ class AccountSavThemeViewModel(val savTheme: SavTheme,
         onItemClick?.invoke(savTheme)
     }
 }
-
 
 fun SavTheme.pictoRes(): Int = when (this.type) {
     SUIVI_COMMANDE.toString() -> R.drawable.ic_sav_suivie_commande

@@ -7,20 +7,23 @@ import java.util.Locale
 
 object DistanceFormatter {
     private var currentLocale: Locale = Locale.getDefault()
-    private var numberFormat: NumberFormat = DecimalFormat.getInstance(DistanceFormatter.currentLocale)
+    private var numberFormat: NumberFormat =
+        DecimalFormat.getInstance(DistanceFormatter.currentLocale)
 
     fun formatDistance(locale: Locale, distance: Int): String {
         return synchronized(this) {
-            if (locale != DistanceFormatter.currentLocale) DistanceFormatter.numberFormat = DecimalFormat.getInstance(locale)
+            if (locale != DistanceFormatter.currentLocale) DistanceFormatter.numberFormat =
+                DecimalFormat.getInstance(locale)
             if (distance > 1000)
-                "${numberFormat.apply {
+                "${
+                numberFormat.apply {
                     maximumFractionDigits = 1
                     roundingMode = HALF_UP
                 }
-                        .format(distance.toDouble() / 1000)} km"
+                    .format(distance.toDouble() / 1000)
+                } km"
             else
                 "$distance m"
         }
-
     }
 }

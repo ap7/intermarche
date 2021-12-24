@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store.details
 
 import android.view.View
 
-
 /**
  * View Model describing a store service
  */

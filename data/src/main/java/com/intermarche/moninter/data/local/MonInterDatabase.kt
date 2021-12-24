@@ -17,15 +17,20 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-
-@TypeConverters(Converters::class, DaoCartEventTypeConverters::class, DaoCatalogTypeConverters::class)
-@Database(entities = [
-    ProductCategoryEntity::class,
-    ConfigEntity::class,
-    UserQuery::class,
-    DaoCartEvent::class
-],
-          version = MonInterDatabase.VERSION)
+@TypeConverters(
+    Converters::class,
+    DaoCartEventTypeConverters::class,
+    DaoCatalogTypeConverters::class
+)
+@Database(
+    entities = [
+        ProductCategoryEntity::class,
+        ConfigEntity::class,
+        UserQuery::class,
+        DaoCartEvent::class
+    ],
+    version = MonInterDatabase.VERSION
+)
 
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
@@ -51,7 +56,6 @@ class Converters {
     fun stringToLocaleDate(dateTime: String): LocalDateTime {
         return LocalDateTime.parse(dateTime, DateTimeFormatter.ISO_LOCAL_DATE_TIME)
     }
-
 }
 
 class DaoCatalogTypeConverters {

@@ -7,36 +7,38 @@ import org.threeten.bp.ZonedDateTime
 
 interface LoyaltyRepository {
     fun getLoyaltyInfos(
-            loyaltyIdentifiers: LoyaltyIdentifiers,
-            dateTime: ZonedDateTime = ZonedDateTime.now(),
-            forceLoad: Boolean = false,
-            verifyCardStatus: Boolean = false,
-            withCacheFallBack: Boolean = true): Single<LoyaltyState>
+        loyaltyIdentifiers: LoyaltyIdentifiers,
+        dateTime: ZonedDateTime = ZonedDateTime.now(),
+        forceLoad: Boolean = false,
+        verifyCardStatus: Boolean = false,
+        withCacheFallBack: Boolean = true
+    ): Single<LoyaltyState>
 
     fun deleteLoyaltyCard(
-            accountId: String,
-            firstName: String?,
-            lastName: String?,
-            oldCartNumber: String?): Completable
+        accountId: String,
+        firstName: String?,
+        lastName: String?,
+        oldCartNumber: String?
+    ): Completable
 
     fun activateLoyaltyCard(
-            accountNumber: String,
-            attachCard: Boolean,
-            activeCard: Boolean,
-            optins: LoyaltyActivationOptin?,
-            birthDate: LocalDate?,
-            firstName: String?,
-            lastName: String?,
-            pdvId: String?,
-            fidNumber: String?,
-            email: String?,
-            gender: Int?,
-            address1: String?,
-            address2: String?,
-            address3: String?,
-            address4: String?,
-            tel: String?,
-            mob: String?,
-            tosData: List<LoyaltyTosData>?): Completable
+        accountNumber: String,
+        attachCard: Boolean,
+        activeCard: Boolean,
+        optins: LoyaltyActivationOptin?,
+        birthDate: LocalDate?,
+        firstName: String?,
+        lastName: String?,
+        pdvId: String?,
+        fidNumber: String?,
+        email: String?,
+        gender: Int?,
+        address1: String?,
+        address2: String?,
+        address3: String?,
+        address4: String?,
+        tel: String?,
+        mob: String?,
+        tosData: List<LoyaltyTosData>?
+    ): Completable
 }
-

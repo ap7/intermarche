@@ -3,7 +3,11 @@ package com.intermarche.moninter.ui.quickShopping
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -21,30 +25,38 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.*
+import java.util.Locale
 import timber.log.Timber
 
 class QuickShoppingViewModelFactory(
-        private val quickShoppingUseCase: QuickShoppingUseCase,
-        private val shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val remoteParamsUseCase: RemoteParamsUseCase
+    private val quickShoppingUseCase: QuickShoppingUseCase,
+    private val shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return QuickShoppingViewModel(quickShoppingUseCase, shoppingCart, resources, userSession, tagContext, remoteParamsUseCase) as T
+        return QuickShoppingViewModel(
+            quickShoppingUseCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        ) as T
     }
 }
 
 class QuickShoppingViewModel(
-        private val quickShoppingUseCase: QuickShoppingUseCase,
-        shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        userSession: UserSession,
-        tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
+    private val quickShoppingUseCase: QuickShoppingUseCase,
+    shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    userSession: UserSession,
+    tagContext: TagContext,
+    remoteParamsUseCase: RemoteParamsUseCase
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -65,81 +77,89 @@ class QuickShoppingViewModel(
 
     fun getLastOrderProducts() {
         compositeDisposable += quickShoppingUseCase.getProductsFromLastOrder()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    lastOrderProducts.clear()
-                    lastOrderAvailableProducts.clear()
-                    lastOrderDataHolder = lastOrderDataHolder.copy(loading = true)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                lastOrderProducts.clear()
+                lastOrderAvailableProducts.clear()
+                lastOrderDataHolder = lastOrderDataHolder.copy(loading = true)
+            }
+            .doFinally {
+                lastOrderDataHolder = lastOrderDataHolder.copy(loading = false)
+                getFavoriteProducts()
+                getShoppingLists()
+                updateCellList()
+            }
+            .subscribe(
+                {
+                    lastOrderProducts.addAll(it)
+                    prepareAvailableProducts()
+                },
+                {
+                    Timber.d("Error while fetching last order products")
+                    lastOrderDataHolder = lastOrderDataHolder.copy(listCellProducts = null)
                 }
-                .doFinally {
-                    lastOrderDataHolder = lastOrderDataHolder.copy(loading = false)
-                    getFavoriteProducts()
-                    getShoppingLists()
-                    updateCellList()
-                }
-                .subscribe(
-                        {
-                            lastOrderProducts.addAll(it)
-                            prepareAvailableProducts()
-                        },
-                        {
-                            Timber.d("Error while fetching last order products")
-                            lastOrderDataHolder = lastOrderDataHolder.copy(listCellProducts = null)
-                        })
+            )
     }
 
     private fun getFavoriteProducts() {
         compositeDisposable += quickShoppingUseCase.getFavoriteProducts()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    favoriteProducts.clear()
-                    favoritesDataHolder = favoritesDataHolder.copy(loading = true)
-                }
-                .doFinally {
-                    favoritesDataHolder = favoritesDataHolder.copy(loading = false)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                favoriteProducts.clear()
+                favoritesDataHolder = favoritesDataHolder.copy(loading = true)
+            }
+            .doFinally {
+                favoritesDataHolder = favoritesDataHolder.copy(loading = false)
+                updateCellList()
+            }
+            .subscribe(
+                {
+                    favoriteProducts.addAll(it)
                     updateCellList()
+                },
+                {
+                    Timber.d("Error while fetching last order products")
+                    favoritesDataHolder = favoritesDataHolder.copy(listCellProducts = null)
                 }
-                .subscribe(
-                        {
-                            favoriteProducts.addAll(it)
-                            updateCellList()
-                        },
-                        {
-                            Timber.d("Error while fetching last order products")
-                            favoritesDataHolder = favoritesDataHolder.copy(listCellProducts = null)
-                        })
+            )
     }
 
     fun getShoppingLists() {
         compositeDisposable += quickShoppingUseCase.getShoppingLists()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        {
-                            shoppingListDataHolder = shoppingListDataHolder.copy(listItem =  it)
-                        },
-                        {
-                            Timber.d("Error while fetching shopping lists")
-                            shoppingListDataHolder = shoppingListDataHolder.copy(listItem = null)
-                        })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    shoppingListDataHolder = shoppingListDataHolder.copy(listItem = it)
+                },
+                {
+                    Timber.d("Error while fetching shopping lists")
+                    shoppingListDataHolder = shoppingListDataHolder.copy(listItem = null)
+                }
+            )
     }
 
     private fun prepareAvailableProducts() {
-        compositeDisposable += quickShoppingUseCase.getAvailableProductsFromList(lastOrderProducts, shoppingCart)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread()).subscribe(
-                        { filteredList ->
-                            lastOrderAvailableProducts.addAll(filteredList)
-                            lastOrderDataHolder = lastOrderDataHolder.copy(
-                                    filteredAvailableProductsPrice = filteredList.map { it.price }.sum(),
-                                    filteredAvailableProductsQuantity = filteredList.size)
-                            computeAddAllCases(filteredList, lastOrderProducts.size == filteredList.size)
-                        },
-                        {
-                            Timber.d("Error while filtering available products")
-                        })
+        compositeDisposable += quickShoppingUseCase.getAvailableProductsFromList(
+            lastOrderProducts,
+            shoppingCart
+        )
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribe(
+                { filteredList ->
+                    lastOrderAvailableProducts.addAll(filteredList)
+                    lastOrderDataHolder = lastOrderDataHolder.copy(
+                        filteredAvailableProductsPrice = filteredList.map { it.price }.sum(),
+                        filteredAvailableProductsQuantity = filteredList.size
+                    )
+                    computeAddAllCases(filteredList, lastOrderProducts.size == filteredList.size)
+                },
+                {
+                    Timber.d("Error while filtering available products")
+                }
+            )
     }
 
     private fun computeAddAllCases(list: List<Product>, noneRemoved: Boolean) {
@@ -156,22 +176,24 @@ class QuickShoppingViewModel(
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun updateCellList() {
         lastOrderDataHolder = lastOrderDataHolder.copy(
-                listCellProducts = lastOrderProducts.map { product ->
-                    product.toCellModel(
-                            shoppingCart[product.getIdProduct()],
-                            Locale.getDefault(),
-                            resources
-                    )
-                })
+            listCellProducts = lastOrderProducts.map { product ->
+                product.toCellModel(
+                    shoppingCart[product.getIdProduct()],
+                    Locale.getDefault(),
+                    resources
+                )
+            }
+        )
 
         favoritesDataHolder = favoritesDataHolder.copy(
-                listCellProducts = favoriteProducts.map { product ->
-                    product.toCellModel(
-                            shoppingCart[product.getIdProduct()],
-                            Locale.getDefault(),
-                            resources
-                    )
-                })
+            listCellProducts = favoriteProducts.map { product ->
+                product.toCellModel(
+                    shoppingCart[product.getIdProduct()],
+                    Locale.getDefault(),
+                    resources
+                )
+            }
+        )
     }
 
     fun isUserSignedIn() = userSession.isSignedIn()
@@ -183,10 +205,10 @@ class QuickShoppingViewModel(
 }
 
 sealed class QuickShoppingActions {
-    object AddAllProducts: QuickShoppingActions()
-    object GoShopping: QuickShoppingActions()
-    object CreateShoppingList: QuickShoppingActions()
-    class SeeShoppingListDetail(val item: ShoppingListItem): QuickShoppingActions()
+    object AddAllProducts : QuickShoppingActions()
+    object GoShopping : QuickShoppingActions()
+    object CreateShoppingList : QuickShoppingActions()
+    class SeeShoppingListDetail(val item: ShoppingListItem) : QuickShoppingActions()
 }
 
 sealed class QuickShoppingAddAllCases(var productsRemoved: Boolean = false) {
@@ -197,19 +219,18 @@ sealed class QuickShoppingAddAllCases(var productsRemoved: Boolean = false) {
 }
 
 data class QuickShoppingLastOrderUiState(
-        val loading: Boolean = true,
-        val listCellProducts: List<CellProductModel>? = null,
-        val filteredAvailableProductsQuantity: Int = 0,
-        val filteredAvailableProductsPrice: Double = 0.0
+    val loading: Boolean = true,
+    val listCellProducts: List<CellProductModel>? = null,
+    val filteredAvailableProductsQuantity: Int = 0,
+    val filteredAvailableProductsPrice: Double = 0.0
 )
 
 data class QuickShoppingFavoritesUiState(
-        val loading: Boolean = true,
-        val listCellProducts: List<CellProductModel>? = null
+    val loading: Boolean = true,
+    val listCellProducts: List<CellProductModel>? = null
 )
 
 data class QuickShoppingListsUiState(
-        val loading: Boolean = true,
-        val listItem: List<ShoppingListItem>? = null
+    val loading: Boolean = true,
+    val listItem: List<ShoppingListItem>? = null
 )
-

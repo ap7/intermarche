@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -25,37 +24,42 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, needReWording = false) {
+class PELWebViewActivity :
+    CheckoutFlowActivity(R.layout.pel_webview_activity, needReWording = false) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback : Boolean = false) = source.intentFor<PELWebViewActivity>().apply {
-            putExtra(URL_PARAM, url)
-            putExtra(USE_CASHBACK_PARAM, useCashback)
-        }
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) =
+            source.intentFor<PELWebViewActivity>().apply {
+                putExtra(URL_PARAM, url)
+                putExtra(USE_CASHBACK_PARAM, useCashback)
+            }
 
         const val RESULT_ERROR = RESULT_FIRST_USER
         const val KEY_ERROR = "error"
     }
 
     private val bindings by bind<PelWebviewActivityBinding>(R.id.pel_webview_activity)
-    @Inject lateinit var paymentValidationViewModelFactory: PaymentValidationViewModelFactory
+
+    @Inject
+    lateinit var paymentValidationViewModelFactory: PaymentValidationViewModelFactory
     val paymentValidationViewModel: PaymentValidationViewModel by viewModels { paymentValidationViewModelFactory }
 
-    @Inject override lateinit var viewModel: CheckoutViewModel
-    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
 
+    @Inject
+    lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 
-        val url = intent.getStringExtra(URL_PARAM)?: return finish()
+        val url = intent.getStringExtra(URL_PARAM) ?: return finish()
 
         paymentValidationViewModel.singleEvent.observe(this) {
-            when(it) {
+            when (it) {
                 is SingleEvent.FinishSuccess -> {
                     setResult(RESULT_OK)
                     finish()
@@ -67,16 +71,26 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
                     finish()
                 }
                 is SingleEvent.BackToCart -> {
-                    goTo(ShoppingCartActivity.createIntent(this,
-                            R.string.payment_validation_error_drop))
+                    goTo(
+                        ShoppingCartActivity.createIntent(
+                            this,
+                            R.string.payment_validation_error_drop
+                        )
+                    )
                     finish()
                 }
                 is SingleEvent.BackToHomeTagTimeout -> {
-                    tagManager.tagEvent(this, getString(R.string.interaction_mkp_payment_state), getString(
-                        R.string.interaction_timeout))
-                    goTo(HomeActivity.createIntent(this).apply {
-                        action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
-                    })
+                    tagManager.tagEvent(
+                        this, getString(R.string.interaction_mkp_payment_state),
+                        getString(
+                            R.string.interaction_timeout
+                        )
+                    )
+                    goTo(
+                        HomeActivity.createIntent(this).apply {
+                            action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
+                        }
+                    )
                 }
             }
         }
@@ -94,14 +108,17 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
                 return url?.let { shouldOverrideUrl(Uri.parse(url)) } ?: false
             }
 
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                request: WebResourceRequest
+            ): Boolean {
                 return shouldOverrideUrl(request.url)
             }
 
-
             private fun shouldOverrideUrl(url: Uri): Boolean {
-                if (url.scheme == BuildConfig.APP_SCHEME
-                    && url.host == BuildConfig.APP_HOST) {
+                if (url.scheme == BuildConfig.APP_SCHEME &&
+                    url.host == BuildConfig.APP_HOST
+                ) {
                     paymentValidationViewModel.handleRedirectUrl(url)
                     return true
                 } else {
@@ -119,7 +136,6 @@ class PELWebViewActivity : CheckoutFlowActivity(R.layout.pel_webview_activity, n
             return true
         }
         return super.onOptionsItemSelected(item)
-
     }
 }
 

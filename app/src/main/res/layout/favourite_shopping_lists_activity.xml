@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/tools">
 
     <data>
 
-        <import type="android.view.View"/>
+        <import type="android.view.View" />
 
-        <variable name="model" type="com.intermarche.moninter.ui.favourite.FavouriteListsViewModel"/>
-        <variable name="shoppingCartToolbarViewModel"
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.FavouriteListsViewModel" />
+
+        <variable
+            name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/shopping_list_layout"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/shopping_list_layout"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -47,8 +49,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         bind:model="@{shoppingCartToolbarViewModel}"
                         app:layout_constraintEnd_toStartOf="@+id/toolbar_shopping_cart_summary"
-                        app:layout_constraintTop_toTopOf="parent"
-                        />
+                        app:layout_constraintTop_toTopOf="parent" />
                     <!-- Shopping Cart -->
                     <include
                         layout="@layout/toolbar_shopping_cart_summary"
@@ -57,7 +58,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
-                        app:layout_constraintTop_toTopOf="parent"/>
+                        app:layout_constraintTop_toTopOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.appcompat.widget.Toolbar>
@@ -74,7 +75,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/toolbar"
                 bind:model="@{model.emptyState}"
-                tools:visibility="gone"/>
+                tools:visibility="gone" />
 
             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:id="@+id/swipe"
@@ -106,10 +107,9 @@
                             android:layout_marginEnd="@dimen/value_16dp"
                             android:layout_marginStart="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_24dp"
-                            android:text="@string/favourite_shopping_lists_description"
-                            />
+                            android:text="@string/favourite_shopping_lists_description" />
 
-                        <View style="@style/separatorHorizontal"/>
+                        <View style="@style/separatorHorizontal" />
 
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/shopping_list_recycler"
@@ -118,8 +118,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:clipChildren="false"
-                            tools:listitem="@layout/favourite_lists_item_layout"
-                            />
+                            tools:listitem="@layout/favourite_lists_item_layout" />
 
 
                     </LinearLayout>
@@ -138,7 +137,6 @@
             app:layout_anchorGravity="bottom|right|end"
             app:layout_behavior="com.intermarche.moninter.ui.favourite.ScrollAwareFABBehavior"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            />
+            app:layout_constraintEnd_toEndOf="parent" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

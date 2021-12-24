@@ -23,17 +23,21 @@ class StoreRulesTest {
     }
 }
 
-private val store = Store(id = "storeId",
-                          tradeNameLabel = "tradeNameLabel",
-                          modelLabel = "modelLabel",
-                          contact = Store.Contact("tel", "mail", "fax", "mobile"),
-                          address = Store.Address("address", null,
-                                                  LatLon(0.0, 0.0),
-                                                  "postCode",
-                                                  "townLabel",
-                                                  "region"),
-                          services = listOf(Store.Service("serviceCode", "serviceName")),
-                          eCommerceServices = emptyList(),
-                          openingDays = emptyList(),
-                          distance = 1,
-                          exceptionalDates = emptyList())
+private val store = Store(
+    id = "storeId",
+    tradeNameLabel = "tradeNameLabel",
+    modelLabel = "modelLabel",
+    contact = Store.Contact("tel", "mail", "fax", "mobile"),
+    address = Store.Address(
+        "address", null,
+        LatLon(0.0, 0.0),
+        "postCode",
+        "townLabel",
+        "region"
+    ),
+    services = listOf(Store.Service("serviceCode", "serviceName")),
+    eCommerceServices = emptyList(),
+    openingDays = emptyList(),
+    distance = 1,
+    exceptionalDates = emptyList()
+)

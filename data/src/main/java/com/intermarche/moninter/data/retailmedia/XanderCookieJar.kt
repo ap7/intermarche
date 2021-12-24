@@ -39,7 +39,5 @@ class XanderCookieJar : CookieJar {
             Timber.e("unable to load cookie $e")
             listOf<Cookie>()
         }
-
     }
-
 }

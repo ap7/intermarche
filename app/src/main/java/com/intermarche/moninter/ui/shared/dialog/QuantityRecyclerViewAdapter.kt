@@ -19,8 +19,10 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.show
 
-class QuantityRecyclerViewAdapter(private val context: Context,
-                                  private val selectedQuantityIncrementCount: Int) : RecyclerView.Adapter<ViewHolder>() {
+class QuantityRecyclerViewAdapter(
+    private val context: Context,
+    private val selectedQuantityIncrementCount: Int
+) : RecyclerView.Adapter<ViewHolder>() {
 
     interface OnQuantityPickerListener {
         fun onQuantityItemPicked(item: Item)
@@ -49,12 +51,12 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                         itemView.isSelected = false
                         setTextColor(context.getColorCompat(R.color.text_normal))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
-                                ?: typeface
+                            ?: typeface
                     } else {
                         itemView.isSelected = true
                         setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
-                                ?: typeface
+                            ?: typeface
                     }
                 }
                 discountView.apply {
@@ -73,7 +75,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                 unitView.apply {
                     wording = items[position].label
                     typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
-                            ?: typeface
+                        ?: typeface
                 }
                 discountView.hide()
                 view.setOnClickListener(null)

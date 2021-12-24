@@ -7,4 +7,9 @@ interface PaymentRepository {
     fun getCommandValidation(token: String): Single<OrderValidationResponse>
 }
 
-data class OrderValidationResponse(@SerializedName("numeroCommande", alternate = ["id"]) val commandId: String)
+data class OrderValidationResponse(
+    @SerializedName(
+        "numeroCommande",
+        alternate = ["id"]
+    ) val commandId: String
+)

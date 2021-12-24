@@ -18,8 +18,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusProductsUseCaseTest {
 
-    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
-    @Mock lateinit var prospectusRepository: ProspectusRepository
+    @Mock
+    lateinit var userLocalStoreRepository: UserLocalStoreRepository
+
+    @Mock
+    lateinit var prospectusRepository: ProspectusRepository
 
     lateinit var useCase: ProspectusProductsUseCase
 
@@ -34,37 +37,48 @@ class ProspectusProductsUseCaseTest {
 
         useCase = ProspectusProductsUseCase(
             userLocalStoreRepository,
-            prospectusRepository)
+            prospectusRepository
+        )
     }
 
     @Test
     fun should_fetchProspectus_and_init_filters() {
         // Given
         given(prospectusRepository.getProspectus(prospectusId, false, storeId)).willReturn(
-            Single.just(Data.prospectus))
+            Single.just(Data.prospectus)
+        )
 
-        given(prospectusRepository.getProspectusProductsAndFilters(
-            prospectusId = prospectusId,
-            storeId = storeId,
-            universes = emptyList(),
-            brands = emptyList(),
-            forceLoad = false))
+        given(
+            prospectusRepository.getProspectusProductsAndFilters(
+                prospectusId = prospectusId,
+                storeId = storeId,
+                universes = emptyList(),
+                brands = emptyList(),
+                forceLoad = false
+            )
+        )
             .willReturn(Single.just(Data.prospectusProducts))
 
         // When
         val res = useCase.getProspectusAndInitFilters(prospectusId).test()
 
         // Then
-        res.assertValue(Data.prospectus.copy(
-            hasFilter = true,
-            prospectusProducts = Data.prospectusProducts
-        ))
+        res.assertValue(
+            Data.prospectus.copy(
+                hasFilter = true,
+                prospectusProducts = Data.prospectusProducts
+            )
+        )
         assertEquals(Data.prospectusProducts.filters, useCase.filters)
         useCase.state.test().assertValue(RequestState.Success(Data.prospectusProducts))
-        useCase.filtersState.test().assertValue(RequestState.Success(
-            ProductsFilters(
-                filters = Data.prospectusProducts.filters,
-                totalProductCount = 2)))
+        useCase.filtersState.test().assertValue(
+            RequestState.Success(
+                ProductsFilters(
+                    filters = Data.prospectusProducts.filters,
+                    totalProductCount = 2
+                )
+            )
+        )
     }
 
     @Test
@@ -75,22 +89,31 @@ class ProspectusProductsUseCaseTest {
         val filter1 = searchData.filter11.copy(
             name = "Monique Ranou",
             type = Query.Filter.Type.BRAND,
-            state = Query.FilterState.SELECTED)
+            state = Query.FilterState.SELECTED
+        )
         val filter2 = searchData.filter11.copy(
             id = "1",
             type = Query.Filter.Type.UNIVERSE,
-            state = Query.FilterState.SELECTED)
+            state = Query.FilterState.SELECTED
+        )
         useCase.filters = listOf(filter1, filter2)
 
-        given(prospectusRepository.getProspectusProductsAndFilters(
-            prospectusId = prospectusId,
-            storeId = storeId,
-            universes = listOf(1),
-            brands = listOf("Monique Ranou"),
-            forceLoad = true)).willReturn(Single.just(
-            ProspectusProducts(
-                products = Data.prospectusProducts.products,
-                filters = listOf(filter1, filter2))))
+        given(
+            prospectusRepository.getProspectusProductsAndFilters(
+                prospectusId = prospectusId,
+                storeId = storeId,
+                universes = listOf(1),
+                brands = listOf("Monique Ranou"),
+                forceLoad = true
+            )
+        ).willReturn(
+            Single.just(
+                ProspectusProducts(
+                    products = Data.prospectusProducts.products,
+                    filters = listOf(filter1, filter2)
+                )
+            )
+        )
 
         // When
         val res = useCase.updateFilters().test()
@@ -98,16 +121,23 @@ class ProspectusProductsUseCaseTest {
         // Then
         res.assertComplete()
         assertEquals(listOf(filter1, filter2), useCase.filters)
-        useCase.filtersState.test().assertValue(RequestState.Success(
-            ProductsFilters(
-                filters = listOf(filter1, filter2),
-                totalProductCount = 2)))
+        useCase.filtersState.test().assertValue(
+            RequestState.Success(
+                ProductsFilters(
+                    filters = listOf(filter1, filter2),
+                    totalProductCount = 2
+                )
+            )
+        )
         assertEquals(listOf(filter1, filter2), useCase.filters)
 
-        useCase.state.test().assertValue(RequestState.Success(
-            ProspectusProducts(
-                products = Data.prospectusProducts.products,
-                filters = listOf(filter1, filter2))))
-
+        useCase.state.test().assertValue(
+            RequestState.Success(
+                ProspectusProducts(
+                    products = Data.prospectusProducts.products,
+                    filters = listOf(filter1, filter2)
+                )
+            )
+        )
     }
 }

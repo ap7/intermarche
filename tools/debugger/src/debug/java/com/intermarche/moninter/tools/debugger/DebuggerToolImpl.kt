@@ -1,4 +1,4 @@
-package  com.intermarche.moninter.tools.debugger
+package com.intermarche.moninter.tools.debugger
 
 import android.app.Application
 import android.os.StrictMode
@@ -16,7 +16,6 @@ import com.facebook.flipper.plugins.network.NetworkFlipperPlugin
 import com.facebook.flipper.plugins.sharedpreferences.SharedPreferencesFlipperPlugin
 import com.facebook.soloader.SoLoader
 import leakcanary.LeakCanary
-
 
 internal class DebuggerToolImpl(private val application: Application) : DebuggerTool {
 
@@ -45,7 +44,6 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
         configureLeakCanary()
         configureFlipper()
         configureStrictMode()
-
     }
 
     private fun configureFlipper() {
@@ -57,7 +55,8 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
             client.addPlugin(NetworkFlipperPlugin())
             client.addPlugin(SharedPreferencesFlipperPlugin(application))
             if (isLeakCanaryEnabled) {
-                LeakCanary.config = LeakCanary.config.copy(onHeapAnalyzedListener = FlipperLeakListener())
+                LeakCanary.config =
+                    LeakCanary.config.copy(onHeapAnalyzedListener = FlipperLeakListener())
                 client.addPlugin(LeakCanary2FlipperPlugin())
             }
             client.start()
@@ -71,16 +70,20 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
 
     private fun configureStrictMode() {
         if (isStrictModeEnabled) {
-            StrictMode.setThreadPolicy(ThreadPolicy.Builder()
-                                               .detectAll()
-                                               .penaltyLog()
-                                               .build())
-            StrictMode.setVmPolicy(VmPolicy.Builder()
-                                           .detectLeakedSqlLiteObjects()
-                                           .detectLeakedClosableObjects()
-                                           .penaltyLog()
-                                           //.penaltyDeath()
-                                           .build())
+            StrictMode.setThreadPolicy(
+                ThreadPolicy.Builder()
+                    .detectAll()
+                    .penaltyLog()
+                    .build()
+            )
+            StrictMode.setVmPolicy(
+                VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    // .penaltyDeath()
+                    .build()
+            )
         }
     }
 }

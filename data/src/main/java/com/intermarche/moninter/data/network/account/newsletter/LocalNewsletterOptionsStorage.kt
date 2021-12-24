@@ -23,10 +23,10 @@ class LocalNewsletterOptionsStorage(context: Context) {
             if (!prefs.getBoolean(HAS_DATA, false)) return null
 
             return NewsletterOptions(
-                    driveInfo = opt(DRIVE_INFO),
-                    promo = opt(PROMO_INFO),
-                    fid = opt(FID_INFO),
-                    storeNews = opt(STORE_NEWS)
+                driveInfo = opt(DRIVE_INFO),
+                promo = opt(PROMO_INFO),
+                fid = opt(FID_INFO),
+                storeNews = opt(STORE_NEWS)
             )
         }
         set(value) {
@@ -58,5 +58,4 @@ class LocalNewsletterOptionsStorage(context: Context) {
     fun clear() {
         prefs.edit().clear().apply()
     }
-
 }

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.criteo
 
-
 import androidx.lifecycle.MutableLiveData
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -15,13 +14,13 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
-
-class ButterflyViewModel(shoppingCart: ShoppingCart,
-                         storesManager: UserStoresManager,
-                         productSearchRepository: ProductSearchRepository,
-                         val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
+class ButterflyViewModel(
+    shoppingCart: ShoppingCart,
+    storesManager: UserStoresManager,
+    productSearchRepository: ProductSearchRepository,
+    val tagManager: TagManager
+) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
     val stoFormat = MutableLiveData<ButterFlyModel?>()
-
 
     override fun handleSotFormatsReceived(formats: MutableList<StoFormat>?) {
         formats?.filterIsInstance<StoButterfly>()?.firstOrNull()?.let {
@@ -38,7 +37,8 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
             if (it.isNotEmpty()) {
                 val buttons = mutableListOf<StoButtonContentModel>()
                 it.forEach { oldStoButton: StoButtonContentModel ->
-                    val button = oldStoButton.copy(itemShoppingCart = items.firstOrNull { item -> item.product.idProduit == oldStoButton.product?.idProduit })
+                    val button =
+                        oldStoButton.copy(itemShoppingCart = items.firstOrNull { item -> item.product.idProduit == oldStoButton.product?.idProduit })
                     buttons.add(button)
                 }
                 stoFormat.value = currentButterfly.copy(buttonsButterfly = buttons)
@@ -48,52 +48,54 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
 
     private fun setButterflyButtons(butterflyFormat: StoButterfly) {
         val oldButterflyFormat = stoFormat.value
-        val needUpdate = if (oldButterflyFormat == null) true else oldButterflyFormat.stoButterfly.uniqueID != butterflyFormat.uniqueID
+        val needUpdate =
+            if (oldButterflyFormat == null) true else oldButterflyFormat.stoButterfly.uniqueID != butterflyFormat.uniqueID
 
         if (needUpdate) {
             val newButtons = mutableListOf<StoButtonContentModel>()
             compositeDisposable.add(
-                    mapProductToButton(butterflyFormat.buttonContentList)
-                            .subscribeOn(Schedulers.io())
-                            .toSortedList { button1, button2 ->
-                                button1.stoButtonContent.position.compareTo(button2.stoButtonContent.position)
+                mapProductToButton(butterflyFormat.buttonContentList)
+                    .subscribeOn(Schedulers.io())
+                    .toSortedList { button1, button2 ->
+                        button1.stoButtonContent.position.compareTo(button2.stoButtonContent.position)
+                    }
+                    .map { list ->
+                        if (list.any { it.stoButtonContent.isMandatory && it.product == null }) {
+                            throw NoMandatoryProductAvailable(list.mapNotNull { it.product }.size)
+                        } else list
+                    }
+                    .flatMapObservable { list ->
+                        Observable.fromIterable(list.filter { it.product != null })
+                    }
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(
+                        {
+                            newButtons.add(it)
+                        },
+                        {
+                            Timber.e(it.toString())
+                            if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(
+                                butterflyFormat,
+                                availability = it.productAvailablesCount,
+                                nodisplay = true
+                            )
+                            stoFormat.value = null
+                        },
+                        {
+                            if (newButtons.isNotEmpty()) {
+                                newButtons.sortBy { it.stoButtonContent.position }
+                                stoFormat.value = ButterFlyModel(butterflyFormat, newButtons)
+                            } else {
+                                stoFormat.value = null
                             }
-                            .map { list ->
-                                if (list.any { it.stoButtonContent.isMandatory && it.product == null }) {
-                                    throw NoMandatoryProductAvailable(list.mapNotNull { it.product }.size)
-                                } else list
-                            }
-                            .flatMapObservable { list ->
-                                Observable.fromIterable(list.filter { it.product != null })
-                            }
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe(
-                                    {
-                                        newButtons.add(it)
-                                    },
-                                    {
-                                        Timber.e(it.toString())
-                                        if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(butterflyFormat, availability = it.productAvailablesCount, nodisplay = true)
-                                        stoFormat.value = null
-                                    },
-                                    {
-                                        if (newButtons.isNotEmpty()) {
-                                            newButtons.sortBy { it.stoButtonContent.position }
-                                            stoFormat.value = ButterFlyModel(butterflyFormat, newButtons)
-                                        } else {
-                                            stoFormat.value = null
-
-                                        }
-                                        tagManager.sendStoFormatBind(butterflyFormat, newButtons.size)
-
-                                    }))
-
+                            tagManager.sendStoFormatBind(butterflyFormat, newButtons.size)
+                        }
+                    )
+            )
         }
     }
 
     override fun clearFormat() {
         stoFormat.value = null
     }
-
 }
-

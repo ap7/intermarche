@@ -6,7 +6,8 @@ import com.facebook.flipper.plugins.network.NetworkFlipperPlugin
 import okhttp3.Interceptor
 
 internal class DebugNetworkProviderImpl : DebugNetworkProvider {
-    override fun getDebugInterceptorOrNull(): Interceptor? = AndroidFlipperClient.getInstanceIfInitialized()?.let { flipperClient ->
-        FlipperOkhttpInterceptor(flipperClient.getPlugin(NetworkFlipperPlugin.ID))
-    }
+    override fun getDebugInterceptorOrNull(): Interceptor? =
+        AndroidFlipperClient.getInstanceIfInitialized()?.let { flipperClient ->
+            FlipperOkhttpInterceptor(flipperClient.getPlugin(NetworkFlipperPlugin.ID))
+        }
 }

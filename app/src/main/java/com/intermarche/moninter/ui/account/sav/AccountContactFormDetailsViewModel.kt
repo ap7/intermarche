@@ -25,31 +25,44 @@ import com.intermarche.moninter.ui.PlacesViewModel
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.DateFormatter
-import io.reactivex.Completable
-import org.threeten.bp.LocalDate
-import java.io.InputStream
 import com.intermarche.moninter.utils.capitalize
 import com.jakewharton.rxrelay2.PublishRelay
+import io.reactivex.Completable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import java.io.InputStream
 import java.util.concurrent.TimeUnit
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 
-class AccountContactFormDetailsViewModelFactory(private val savRepository: SavRepository,
-                                                private val localStoreRepository: UserLocalStoreRepository,
-                                                private val userProfile: UserProfile,
-                                                private val googlePlaceSearch: GooglePlaceSearch,
-                                                private val locationSource: LocationSource) {
-    fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) = AccountContactFormDetailsViewModel(savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource, contactFormTypesList, theme)
+class AccountContactFormDetailsViewModelFactory(
+    private val savRepository: SavRepository,
+    private val localStoreRepository: UserLocalStoreRepository,
+    private val userProfile: UserProfile,
+    private val googlePlaceSearch: GooglePlaceSearch,
+    private val locationSource: LocationSource
+) {
+    fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) =
+        AccountContactFormDetailsViewModel(
+            savRepository,
+            localStoreRepository,
+            userProfile,
+            googlePlaceSearch,
+            locationSource,
+            contactFormTypesList,
+            theme
+        )
 }
 
-class AccountContactFormDetailsViewModel(private val savRepository: SavRepository,
-                                         localStoreRepository: UserLocalStoreRepository,
-                                         private val userProfile: UserProfile,
-                                         placeSearch: PlaceSearch,
-                                         locationSource: LocationSource,
-                                         private val contactFormTypesList: List<ContactFormType>,
-                                         private val theme: SavContactFormThemeType) : PlacesViewModel(placeSearch, locationSource), LifecycleObserver {
+class AccountContactFormDetailsViewModel(
+    private val savRepository: SavRepository,
+    localStoreRepository: UserLocalStoreRepository,
+    private val userProfile: UserProfile,
+    placeSearch: PlaceSearch,
+    locationSource: LocationSource,
+    private val contactFormTypesList: List<ContactFormType>,
+    private val theme: SavContactFormThemeType
+) : PlacesViewModel(placeSearch, locationSource), LifecycleObserver {
 
     companion object {
         private const val CAPTCHA = "captchaResponse"
@@ -61,7 +74,9 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
     var firstname = ObservableString(userProfile.getAccount()?.firstName ?: "")
     var lastname = ObservableString(userProfile.getAccount()?.lastName ?: "")
     var email = ObservableString(userProfile.getAccount()?.email ?: "")
-    var phone = ObservableString(userProfile.getAccount()?.cellPhone ?: userProfile.getAccount()?.phone ?: "")
+    var phone = ObservableString(
+        userProfile.getAccount()?.cellPhone ?: userProfile.getAccount()?.phone ?: ""
+    )
     var cityStore = ObservableString(getStoreInformation(localStoreRepository.getLocalStore()))
     var orderNumber = ObservableString("")
     var fidNumber = ObservableString(userProfile.getAccount()?.loyaltyCard?.cardNumber ?: "")
@@ -80,10 +95,12 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
 
     var uploadFileSectionViewModel = ObservableField<UploadFileSectionViewModel>()
 
-    val isThemeTypeOrderNumber = theme == SavContactFormThemeType.BasktClick || theme == SavContactFormThemeType.Gift
+    val isThemeTypeOrderNumber =
+        theme == SavContactFormThemeType.BasktClick || theme == SavContactFormThemeType.Gift
     val isThemeTypeFID = theme == SavContactFormThemeType.Loyalty
     val isThemeTypeOperation = theme == SavContactFormThemeType.Promo
-    val isThemeTypeProduct = theme == SavContactFormThemeType.Store || theme == SavContactFormThemeType.Conso
+    val isThemeTypeProduct =
+        theme == SavContactFormThemeType.Store || theme == SavContactFormThemeType.Conso
 
     var getPlacesAutoComplete = true
     private val autoCompletePublishSubject = PublishRelay.create<String>()
@@ -131,32 +148,33 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
 
     fun sendSavForm(themeName: String?): Completable {
         return savRepository.uploadContactForm(
-                SavContactFormRequest(
-                        CAPTCHA,
-                        themeName,
-                        formType.get()?.name,
-                        demandType.get()?.name,
-                        reason.get(),
-                        SavContactFormClient(
-                                lastname.get(),
-                                firstname.get(),
-                                email.get(),
-                                phone.get().checkNotEmpty()
-                        ),
-                        SavContactFormInformations(
-                                currentCitySelected,
-                                operationName.get().checkNotEmpty(),
-                                orderNumber.get().checkNotEmpty(),
-                                fidNumber.get().checkNotEmpty(),
-                                productName.get().checkNotEmpty(),
-                                productBarcode.get().checkNotEmpty(),
-                                productBatchNumber.get().checkNotEmpty(),
-                                currentStoreIdSelected,
-                                productExpirationDate.get()?.let { DateFormatter.format(it) }.checkNotEmpty()
-                        )
+            SavContactFormRequest(
+                CAPTCHA,
+                themeName,
+                formType.get()?.name,
+                demandType.get()?.name,
+                reason.get(),
+                SavContactFormClient(
+                    lastname.get(),
+                    firstname.get(),
+                    email.get(),
+                    phone.get().checkNotEmpty()
                 ),
-                fileInputStream.get(),
-                filename.get())
+                SavContactFormInformations(
+                    currentCitySelected,
+                    operationName.get().checkNotEmpty(),
+                    orderNumber.get().checkNotEmpty(),
+                    fidNumber.get().checkNotEmpty(),
+                    productName.get().checkNotEmpty(),
+                    productBarcode.get().checkNotEmpty(),
+                    productBatchNumber.get().checkNotEmpty(),
+                    currentStoreIdSelected,
+                    productExpirationDate.get()?.let { DateFormatter.format(it) }.checkNotEmpty()
+                )
+            ),
+            fileInputStream.get(),
+            filename.get()
+        )
     }
 
     override fun newAutoCompleteQuery(text: String): Boolean {
@@ -191,7 +209,8 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
                 if (t is UnexpectedException) {
                     configureAutoComplete()
                 }
-                Timber.w(t, "Failed to get search results") })
+                Timber.w(t, "Failed to get search results")
+            })
     }
 
     fun onCityStoreStateChanged(query: String) {
@@ -207,6 +226,5 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
             return it.modelLabel + " " + it.address.townLabel + " " + it.address.postCode + " - " + it.address.address
         }
         return ""
-
     }
 }

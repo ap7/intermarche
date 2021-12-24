@@ -17,34 +17,39 @@ import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
 
 class GetDeliveriesUseCase(
-        private val deliveryMethodsRepository: DeliveryMethodsRepository,
-        private val deliveriesRepository: DeliveriesRepository,
-        private val shoppingCart: ShoppingCart
+    private val deliveryMethodsRepository: DeliveryMethodsRepository,
+    private val deliveriesRepository: DeliveriesRepository,
+    private val shoppingCart: ShoppingCart
 ) {
     fun getDeliveries(storeId: String): Single<Deliveries> {
         val observable = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
-                Deliveries(itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
-                           mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
-                           defaultPaymentTypes = filledSynchronizedItems.defaultPayments)
+                Deliveries(
+                    itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
+                    mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
+                    defaultPaymentTypes = filledSynchronizedItems.defaultPayments
+                )
             }
         } else {
             deliveryMethodsRepository.getDeliveryMethods(storeId)
-                    .map { itmDeliveryMethods -> Deliveries(itmDeliveryMethods = itmDeliveryMethods) }
+                .map { itmDeliveryMethods -> Deliveries(itmDeliveryMethods = itmDeliveryMethods) }
         }
         return observable.map { validateCart(it, null) }
     }
 
     fun retryStepOne(
-            itemsToDelete: List<ShoppingCart.Item> = emptyList(),
-            accessMode: Store.AccessMode? = null): Single<Deliveries> {
-        return shoppingCart.retryStepOne(itemsToDelete).firstOrError().map { validateCart(it, accessMode) }
+        itemsToDelete: List<ShoppingCart.Item> = emptyList(),
+        accessMode: Store.AccessMode? = null
+    ): Single<Deliveries> {
+        return shoppingCart.retryStepOne(itemsToDelete).firstOrError()
+            .map { validateCart(it, accessMode) }
     }
 
     private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries {
         val deliveryMethods = deliveries.itmDeliveryMethods
         deliveryMethods?.let { itmDeliveryMethods ->
-            val minAmount = itmDeliveryMethods.deliveryMethods.values.minByOrNull { it.minAmount }?.minAmount
+            val minAmount =
+                itmDeliveryMethods.deliveryMethods.values.minByOrNull { it.minAmount }?.minAmount
                     ?: throw NoDeliveryOptionsException()
             if (minAmount > shoppingCart.totalPriceItm) {
                 throw MinimumOrderAmountNotReachedException(minAmount)
@@ -64,9 +69,11 @@ class GetDeliveriesUseCase(
     }
 
     @Parcelize
-    data class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
-                          val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
-                          val defaultPaymentTypes: List<Type>? = null) : Parcelable
+    data class Deliveries(
+        val itmDeliveryMethods: DeliveryMethods? = null,
+        val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
+        val defaultPaymentTypes: List<Type>? = null
+    ) : Parcelable
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
     class NoDeliveryOptionsException : BusinessException()

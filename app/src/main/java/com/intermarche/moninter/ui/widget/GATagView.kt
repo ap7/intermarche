@@ -10,7 +10,6 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
-import androidx.appcompat.widget.SwitchCompat
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
@@ -18,8 +17,11 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-
-open class GATagButtonView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : AppCompatButton(context, attributeSet, defStyleAttr) {
+open class GATagButtonView @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : AppCompatButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -36,8 +38,11 @@ open class GATagButtonView @JvmOverloads constructor(context: Context, attribute
     }
 }
 
-
-open class GATagImageButtonView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : ImageButton(context, attributeSet, defStyleAttr) {
+open class GATagImageButtonView @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : ImageButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -54,25 +59,11 @@ open class GATagImageButtonView @JvmOverloads constructor(context: Context, attr
     }
 }
 
-open class GATagCardView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : CardView(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
-        }
-    }
-}
-
-open class GATagConstraintLayout @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : ConstraintLayout(context, attributeSet, defStyleAttr) {
+open class GATagCardView @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : CardView(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -89,7 +80,11 @@ open class GATagConstraintLayout @JvmOverloads constructor(context: Context, att
     }
 }
 
-open class GATagTextView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : TextView(context, attributeSet, defStyleAttr) {
+open class GATagConstraintLayout @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : ConstraintLayout(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -106,8 +101,32 @@ open class GATagTextView @JvmOverloads constructor(context: Context, attributeSe
     }
 }
 
+open class GATagTextView @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : TextView(context, attributeSet, defStyleAttr) {
+    var eventLabel: String? = null
+    var eventName: String? = null
 
-open class GATagLinearLayout @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : LinearLayout(context, attributeSet, defStyleAttr) {
+    init {
+        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
+        eventLabel = eventParams.first
+        eventName = eventParams.second
+    }
+
+    override fun setOnClickListener(l: OnClickListener?) {
+        if (l !is GaClickListener) {
+            super.setOnClickListener(GATAGUtils.warpClickListener(l))
+        }
+    }
+}
+
+open class GATagLinearLayout @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : LinearLayout(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -126,7 +145,11 @@ open class GATagLinearLayout @JvmOverloads constructor(context: Context, attribu
 
 class GATAGUtils {
     companion object {
-        fun getEventParams(context: Context, defStyleAttr: Int, attributeSet: AttributeSet?): Pair<String?, String?> {
+        fun getEventParams(
+            context: Context,
+            defStyleAttr: Int,
+            attributeSet: AttributeSet?
+        ): Pair<String?, String?> {
             val attrs = attributeSet?.let {
                 context.theme.obtainStyledAttributes(it, R.styleable.GaEvent, defStyleAttr, 0)
             }
@@ -139,7 +162,6 @@ class GATAGUtils {
                     super.onClick(v)
                     l?.onClick(v)
                 }
-
             }
         }
     }
@@ -168,17 +190,24 @@ open class GaClickListener() : View.OnClickListener {
                     // Instead, the android framework will "wrap" the activity's context in a ContextThemeWrapper in order to modify the view's theme.
                     // To access the activity from this wrapper, you'll have to "unwrap" it using baseContext
 
-                    val context = if (v.context !is Activity && v.context is ContextThemeWrapper) (v.context as ContextThemeWrapper).baseContext else v.context
+                    val context =
+                        if (v.context !is Activity && v.context is ContextThemeWrapper) (v.context as ContextThemeWrapper).baseContext else v.context
                     if (context is Activity) {
                         context.injector.appComponent().inject(this)
                     }
-                    tagManager.tagEvent(context = v.context, appellant = eventName, eventLabel = eventLabel)
+                    tagManager.tagEvent(
+                        context = v.context,
+                        appellant = eventName,
+                        eventLabel = eventLabel
+                    )
                 } else {
-                    tagManager.tagEvent(context = v.context, appellant = eventName, eventLabel = eventLabel)
-
+                    tagManager.tagEvent(
+                        context = v.context,
+                        appellant = eventName,
+                        eventLabel = eventLabel
+                    )
                 }
             }
         }
     }
-
 }

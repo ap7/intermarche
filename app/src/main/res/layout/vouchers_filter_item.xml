@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFilterItemViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFilterItemViewModel" />
     </data>
 
     <LinearLayout
@@ -26,7 +26,7 @@
             android:checked="@{model.isSelected}"
             android:clickable="false"
             android:contentDescription="@{model.filterName +' '+ model.itemCount}"
-            android:focusable="false"/>
+            android:focusable="false" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -35,7 +35,7 @@
             android:singleLine="true"
             android:text="@{model.filterName}"
             android:textColor="@color/text_strong"
-            tools:text="Sélection des mousquetaires"/>
+            tools:text="Sélection des mousquetaires" />
 
         <TextView
             style="@style/AppTheme.TextAppearance.Legend"
@@ -45,7 +45,7 @@
             android:paddingLeft="@dimen/value_4dp"
             android:singleLine="true"
             android:text="@{model.itemCount}"
-            tools:text="(5)"/>
+            tools:text="(5)" />
 
     </LinearLayout>
 </layout>

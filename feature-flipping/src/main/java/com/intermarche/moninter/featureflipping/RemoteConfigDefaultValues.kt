@@ -1,6 +1,5 @@
 package com.intermarche.moninter.featureflipping
 
-
 const val FEATURE_FLIPPING_REMOTE_KEY = "FeatureFlipping"
 const val INNIT_SCORE_LEVELS_REMOTE_KEY = "scoreInnitLevels"
 const val INNIT_LABELS_REMOTE_KEY = "InnitLabels"

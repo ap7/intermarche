@@ -31,43 +31,60 @@ class MappingTest {
         val shopResponse = data.json.shopResponse
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop
-        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
+        Truth.assertThat(shopResponse.toShop(shopImageUrl, scoreLevels = emptyList<ScoreLevel>()))
+            .isEqualTo(expected)
     }
 
     @Test
     fun should_filter_out_unavailable_products_from_shop_if_they_have_promo() {
-        //given
+        // given
         val mockPreferences = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPreferences)
         val product = data.json.product
         val unavailableProductWithPromo = data.json.product.copy(stock = 0)
         val expectedProducts = listOf(data.domain.product)
 
-        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(product, unavailableProductWithPromo))
+        val shopResponse = data.json.shopResponse.copy(
+            defaultCategoryProducts = listOf(
+                product,
+                unavailableProductWithPromo
+            )
+        )
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
-        //then
-        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
+        // then
+        Truth.assertThat(shopResponse.toShop(shopImageUrl, scoreLevels = emptyList<ScoreLevel>()))
+            .isEqualTo(expected)
     }
 
     @Test
     fun should_not_filter_out_unavailable_products_from_shop_if_they_dont_have_promo() {
-        //given
+        // given
         val mockPreferences = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPreferences)
         val productResponse = data.json.product
-        val unavailableProductWithoutPromoResponse = data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
+        val unavailableProductWithoutPromoResponse =
+            data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
 
         val expectedProduct = data.domain.product
-        val expectedUnavailableProductWithoutPromo = expectedProduct.copy(stock = 0, benefits = emptyList(), benefitsJson = "{\"avantages\":[]}")
+        val expectedUnavailableProductWithoutPromo = expectedProduct.copy(
+            stock = 0,
+            benefits = emptyList(),
+            benefitsJson = "{\"avantages\":[]}"
+        )
         val expectedProducts = listOf(expectedProduct, expectedUnavailableProductWithoutPromo)
 
-        val shopResponse = data.json.shopResponse.copy(defaultCategoryProducts = listOf(productResponse,
-                                                                                        unavailableProductWithoutPromoResponse))
+        val shopResponse = data.json.shopResponse.copy(
+            defaultCategoryProducts = listOf(
+                productResponse,
+                unavailableProductWithoutPromoResponse
+            )
+        )
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
-        //then
-        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
+        // then
+        Truth.assertThat(shopResponse.toShop(shopImageUrl, scoreLevels = emptyList<ScoreLevel>()))
+            .isEqualTo(expected)
     }
 
     @Test
@@ -79,23 +96,34 @@ class MappingTest {
 
     @Test
     fun should_map_shop_products_by_category_and_return_metaData_when_metaData_exist() {
-        val shopProductsByCategoryResponse = data.json.shopProductsByCategory.copy(metadata = ProductsSearchResponseJson.MetadataJson(totalProductCount = 21, resultsPerPage = 20, currentPage = 2, totalPages = 2))
-        val expected = data.domain.productList.copy(totalCount = 21, lastPageIndex = 2, totalPageCount = 2)
+        val shopProductsByCategoryResponse = data.json.shopProductsByCategory.copy(
+            metadata = ProductsSearchResponseJson.MetadataJson(
+                totalProductCount = 21,
+                resultsPerPage = 20,
+                currentPage = 2,
+                totalPages = 2
+            )
+        )
+        val expected =
+            data.domain.productList.copy(totalCount = 21, lastPageIndex = 2, totalPageCount = 2)
         Truth.assertThat(shopProductsByCategoryResponse.toProductList(1, 1)).isEqualTo(expected)
     }
 
-
     @Test
     fun should_return_newTotalProductCount_and_currentPage_when_meta_data_not_exist() {
-        //Given
+        // Given
         val shopProductsByCategoryResponse = data.json.shopProductsByCategory
         val newTotalCountPage = 2
         val currentPage = 2
-        val expected = data.domain.productList.copy(totalCount = newTotalCountPage, lastPageIndex = currentPage, totalPageCount = 1)
-        //When
+        val expected = data.domain.productList.copy(
+            totalCount = newTotalCountPage,
+            lastPageIndex = currentPage,
+            totalPageCount = 1
+        )
+        // When
         val test = shopProductsByCategoryResponse.toProductList(newTotalCountPage, currentPage)
 
-        //Then
+        // Then
         Truth.assertThat(test).isEqualTo(expected)
     }
 }

@@ -10,9 +10,13 @@ import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.res.ResourcesCompat
 import com.intermarche.moninter.R
 import java.text.DecimalFormatSymbols
-import java.util.*
+import java.util.Locale
 
-class PriceOutlineTextView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : AppCompatTextView(context, attrs, defStyleAttr) {
+class PriceOutlineTextView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : AppCompatTextView(context, attrs, defStyleAttr) {
 
     var intPartPaint = Paint()
     var decimalPartPaint = Paint()
@@ -37,7 +41,8 @@ class PriceOutlineTextView @JvmOverloads constructor(context: Context, attrs: At
         decimalPartPaint.set(paint)
 
         // int part: stroke
-        intPartPaint.textSize = this.textSize * ResourcesCompat.getFloat(context.resources, R.dimen.price_proportion)
+        intPartPaint.textSize =
+            this.textSize * ResourcesCompat.getFloat(context.resources, R.dimen.price_proportion)
         intPartPaint.style = Paint.Style.STROKE
         intPartPaint.strokeJoin = Paint.Join.ROUND
         intPartPaint.strokeWidth = strokeWidth
@@ -55,7 +60,12 @@ class PriceOutlineTextView @JvmOverloads constructor(context: Context, attrs: At
         // decimal part: fill only
         decimalPartPaint.style = Paint.Style.FILL
         decimalPartPaint.color = this.currentTextColor
-        canvas?.drawText(decimalPrice, bounds.width().toFloat() + strokeWidth, realLineHeight, decimalPartPaint)
+        canvas?.drawText(
+            decimalPrice,
+            bounds.width().toFloat() + strokeWidth,
+            realLineHeight,
+            decimalPartPaint
+        )
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

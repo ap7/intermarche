@@ -18,7 +18,6 @@ fun Activity.handleLuckyCartClick(luckyCartAd: LuckyCartAd) {
                 else -> {
                 }
             }
-
         }
     }
 }

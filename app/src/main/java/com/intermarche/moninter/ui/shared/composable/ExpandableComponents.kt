@@ -3,7 +3,11 @@ package com.intermarche.moninter.ui.shared.composable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +26,8 @@ fun ToggleSection(
     expanded: Boolean,
     onExpand: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable (Boolean) -> Unit) {
+    content: @Composable (Boolean) -> Unit
+) {
     Column(
         modifier = modifier
             .padding(bottom = DP_8)
@@ -30,15 +35,17 @@ fun ToggleSection(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
+            modifier = Modifier
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
                 .clickable(
                     enabled = true,
                     onClickLabel = null,
                     onClick = { onExpand.invoke(!expanded) },
                     role = null,
-                    indication = null, //rememberRipple(bounded = false),
+                    indication = null, // rememberRipple(bounded = false),
                     interactionSource = remember { MutableInteractionSource() }
-                )) {
+                )
+        ) {
             Text(
                 label,
                 fontFamily = boldOpen,

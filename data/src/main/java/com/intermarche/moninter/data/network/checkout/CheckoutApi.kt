@@ -12,7 +12,10 @@ import retrofit2.http.Query
 interface CheckoutApi {
 
     @POST("tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux")
-    fun getDeliveryMethods(@Body request: CheckoutRequestJson, @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null): Single<StoreDeliveryJson>
+    fun getDeliveryMethods(
+        @Body request: CheckoutRequestJson,
+        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null
+    ): Single<StoreDeliveryJson>
 
     @PUT("tunnelachat/v1/tunnelAchat/etape2TransformationPanierCommande")
     fun placeOrder(@Body request: OrderRequestJson): Single<OrderResponseJson>

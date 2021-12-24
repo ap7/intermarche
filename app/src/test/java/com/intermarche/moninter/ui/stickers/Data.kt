@@ -8,18 +8,19 @@ import com.intermarche.moninter.domain.stickers.StickersOperation.Status
 object Data {
 
     val mobileLandingItem = MobileLandingItem(
-            type = PARAGRAPH,
-            value = "Toto",
-            media = null,
-            color = null,
-            colorText = null,
-            actionType = null,
-            actionValue = null,
-            isSticky = null,
-            rank = null,
-            prefix = null,
-            height = null,
-            width = null)
+        type = PARAGRAPH,
+        value = "Toto",
+        media = null,
+        color = null,
+        colorText = null,
+        actionType = null,
+        actionValue = null,
+        isSticky = null,
+        rank = null,
+        prefix = null,
+        height = null,
+        width = null
+    )
 
     val stickersOperation = StickersOperation(
         code = "PYR",
@@ -38,5 +39,6 @@ object Data {
         modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
         landingUrl = "https://pyrex.intermarche.com",
         bookingUrl = null,
-        balance = 5)
+        balance = 5
+    )
 }

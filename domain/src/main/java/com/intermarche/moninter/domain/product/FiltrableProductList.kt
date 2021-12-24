@@ -10,7 +10,8 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class ProductsFilters(
     val filters: List<Query.Filter>,
-    val totalProductCount: Int): Parcelable
+    val totalProductCount: Int
+) : Parcelable
 
 enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {
     DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.DESCENDING),
@@ -19,7 +20,6 @@ enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Que
     PRICE_PER_KILO_ASCENDING(3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.ASCENDING),
     PRICE_PER_KILO_DESCENDING(4, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING)
 }
-
 
 interface FiltrableProductListUseCase {
     val filtersState: Observable<RequestState<ProductsFilters>>
@@ -69,5 +69,4 @@ interface FiltrableProductListUseCase {
         currentSort = Sort.DEFAULT
         return clearFilterAndSort()
     }
-
 }

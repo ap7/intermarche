@@ -5,10 +5,10 @@ import com.batch.android.Batch
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.utils.toDate
+import java.util.Date
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.Date
 
 class BatchTagSender(val isNotificationEnabled: Boolean) {
     companion object {
@@ -16,8 +16,10 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
         const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
         const val BATCH_RC_ID = "rc_id"
-        fun saveAttribute(attributeId: String,
-                          value: Any) {
+        fun saveAttribute(
+            attributeId: String,
+            value: Any
+        ) {
 
             if (BuildConfig.DEBUG) {
                 Timber.d("Saving Batch attribute [$attributeId]=[$value]")
@@ -38,15 +40,12 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             } catch (e: Exception) {
                 Timber.e(e, "Error while parsing tagParam value for Batch")
             }
-
         }
 
         fun removeAttribute(attributeId: String) {
             Batch.User.editor().removeAttribute(attributeId).save()
         }
     }
-
-
 
     fun resetAppData() {
         Batch.User.editor().clearAttributes()
@@ -60,7 +59,6 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         isOptin?.let {
             saveAttribute(BATCH_SMART_CONSO_IN, isOptin)
         } ?: Batch.User.editor().removeAttribute(BATCH_SMART_CONSO_IN).save()
-
     }
 
     fun sendRcId(rcId: String) {
@@ -76,7 +74,6 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         Batch.User.editor().setIdentifier(null).save()
     }
 
-
     /**
      * Save a tag (a string attribute to be saved into a collection)
      */
@@ -86,10 +83,9 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         }
 
         Batch.User.editor()
-                .addTag(attributeId, value)
-                .save()
+            .addTag(attributeId, value)
+            .save()
     }
-
 
     /**
      * Log an event

@@ -65,18 +65,20 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import dagger.Module
 import dagger.Provides
+import java.io.File
+import java.util.concurrent.TimeUnit.SECONDS
+import javax.inject.Singleton
 import net.openid.appauth.AuthorizationService
-import okhttp3.*
+import okhttp3.Cache
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
+import okhttp3.Response
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.io.File
-import java.util.concurrent.TimeUnit.SECONDS
-import javax.inject.Singleton
-
 
 @Module
 class NetworkModule {
@@ -99,19 +101,38 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService, exceptionReporter: ExceptionReporter): TokenProvider {
+    fun provideTokenProvider(
+        authStateManager: AuthStateManager,
+        authorizationService: AuthorizationService,
+        exceptionReporter: ExceptionReporter
+    ): TokenProvider {
         return ItmConnectTokenProvider(authStateManager, authorizationService, exceptionReporter)
     }
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider, reporter: ExceptionReporter, onlinePreferences: OnlinePreferences, uniqueIdGenerator: UniqueIdGenerator) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION), reporter, onlinePreferences, uniqueIdGenerator)
+    fun provideItmInterceptor(
+        tokenProvider: TokenProvider,
+        reporter: ExceptionReporter,
+        onlinePreferences: OnlinePreferences,
+        uniqueIdGenerator: UniqueIdGenerator
+    ) =
+        ItmInterceptor(
+            tokenProvider,
+            ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),
+            reporter,
+            onlinePreferences,
+            uniqueIdGenerator
+        )
 
     @Provides
     @Singleton
     fun provideDataDomeSdkInstance(application: Application): DataDomeSDK.Builder {
-        return DataDomeSDK.with(application, BuildConfig.DATA_DOME_API_KEY, BuildConfig.VERSION_NAME).apply {
+        return DataDomeSDK.with(
+            application,
+            BuildConfig.DATA_DOME_API_KEY,
+            BuildConfig.VERSION_NAME
+        ).apply {
             if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
                 agent(DATADOME_USER_AGENT)
             }
@@ -120,31 +141,44 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideDataDomeInterceptor(application: Application, dataDomeSdk: DataDomeSDK.Builder) = DataDomeInterceptor(application, dataDomeSdk)
+    fun provideDataDomeInterceptor(application: Application, dataDomeSdk: DataDomeSDK.Builder) =
+        DataDomeInterceptor(application, dataDomeSdk)
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor, dataDomeInterceptor: DataDomeInterceptor): OkHttpClient {
+    fun provideOkHttpClient(
+        cache: Cache,
+        itmInterceptor: ItmInterceptor,
+        dataDomeInterceptor: DataDomeInterceptor
+    ): OkHttpClient {
         val builder = Builder()
-                .connectTimeout(
-                    if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
-                        DEBUG_LONG_CONNECTION_TIMEOUT
-                    else CONNECTION_TIMEOUT,
-                    SECONDS)
-                .readTimeout(
-                    if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
-                        DEBUG_LONG_READ_TIMEOUT
-                    else READ_TIMEOUT,
-                    SECONDS)
-                .addInterceptor(HttpLoggingInterceptor().apply {
+            .connectTimeout(
+                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                    DEBUG_LONG_CONNECTION_TIMEOUT
+                else CONNECTION_TIMEOUT,
+                SECONDS
+            )
+            .readTimeout(
+                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                    DEBUG_LONG_READ_TIMEOUT
+                else READ_TIMEOUT,
+                SECONDS
+            )
+            .addInterceptor(
+                HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                })
-                .addInterceptor(itmInterceptor)
-                .addNetworkInterceptor { chain ->
-                    val request = chain.request()
-                    chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}").build())
                 }
-                .cache(cache)
+            )
+            .addInterceptor(itmInterceptor)
+            .addNetworkInterceptor { chain ->
+                val request = chain.request()
+                chain.proceed(
+                    request.newBuilder()
+                        .header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}")
+                        .build()
+                )
+            }
+            .cache(cache)
         if (FeatureFlippingConfig.isDatadomeEnabled()) {
             builder.addInterceptor(dataDomeInterceptor)
             if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
@@ -162,10 +196,10 @@ class NetworkModule {
 
     private fun addDatadomeHeader(chain: Interceptor.Chain): Response {
         return chain.proceed(
-                chain.request()
-                        .newBuilder()
-                        .header("User-Agent", DATADOME_USER_AGENT)
-                        .build()
+            chain.request()
+                .newBuilder()
+                .header("User-Agent", DATADOME_USER_AGENT)
+                .build()
         )
     }
 
@@ -175,13 +209,17 @@ class NetworkModule {
         return GsonConverterFactory.create(gson)
     }
 
-    private fun buildRetrofit(okHttpClient: OkHttpClient, baseUrl: String, gsonConverterFactory: GsonConverterFactory): Retrofit {
+    private fun buildRetrofit(
+        okHttpClient: OkHttpClient,
+        baseUrl: String,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
         return Retrofit.Builder()
-                .addConverterFactory(gsonConverterFactory)
-                .baseUrl(baseUrl)
-                .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
-                .client(okHttpClient)
-                .build()
+            .addConverterFactory(gsonConverterFactory)
+            .baseUrl(baseUrl)
+            .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
+            .client(okHttpClient)
+            .build()
     }
 
     @Provides
@@ -196,264 +234,434 @@ class NetworkModule {
         return LocalEnvironmentSwitch.selectedEnvironment().dynatraceEnvConfig
     }
 
-
     @Provides
     @Singleton
-    fun provideSignInApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): SignInApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.signInApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(SignInApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideAccountApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): AccountApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.accountApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(AccountApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideGeolocationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): GeolocationApi {
+    fun provideSignInApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): SignInApi {
         return buildRetrofit(
-                okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.geolocationApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.signInApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(SignInApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): AccountApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(AccountApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGeolocationApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): GeolocationApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.geolocationApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
         ).create(GeolocationApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideProductApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProductSearchApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.productApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(ProductSearchApi::class.java)
+    fun provideProductApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ProductSearchApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.productApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(ProductSearchApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideStoreApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): StoreApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.storeApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(StoreApi::class.java)
+    fun provideStoreApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): StoreApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.storeApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(StoreApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideShoppingCartApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ShoppingCartApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.shoppingCartApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
+    fun provideShoppingCartApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ShoppingCartApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.shoppingCartApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(ShoppingCartApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideCartApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CartApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.cartApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(CartApi::class.java)
+    fun provideCartApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CartApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.cartApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CartApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideCheckoutApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CheckoutApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.checkoutApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(CheckoutApi::class.java)
+    fun provideCheckoutApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CheckoutApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.checkoutApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CheckoutApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideCheckoutTunnelApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CheckoutTunnelApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.checkoutTunnelApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(CheckoutTunnelApi::class.java)
+    fun provideCheckoutTunnelApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CheckoutTunnelApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.checkoutTunnelApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CheckoutTunnelApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideProductCategoryApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProductCategoryApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.productCategoryApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(ProductCategoryApi::class.java)
+    fun provideProductCategoryApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ProductCategoryApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.productCategoryApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(ProductCategoryApi::class.java)
     }
 
     @Provides
-    fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): LoyaltyApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideAppVersioningApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): AppVersioningApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.appVersionApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(AppVersioningApi::class.java)
-
-    }
-
-    @Provides
-    @Singleton
-    fun provideProspectusApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.appProspectusApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(ProspectusApi::class.java)
-
+    fun provideLoyaltyApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): LoyaltyApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(LoyaltyApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideProspectusWsApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusITMApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.prospectusWsApi,
-                gsonConverterFactory = gsonConverterFactory).create(ProspectusITMApi::class.java)
-
+    fun provideAppVersioningApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): AppVersioningApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.appVersionApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(AppVersioningApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideOrdersPlacedApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): OrdersPlacedApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(OrdersPlacedApi::class.java)
-
+    fun provideProspectusApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ProspectusApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.appProspectusApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(ProspectusApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideDicountCodeApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): DiscountCodeApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(DiscountCodeApi::class.java)
-
+    fun provideProspectusWsApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ProspectusITMApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.prospectusWsApi,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(ProspectusITMApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideCouponApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CouponApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.couponApiBaseUrl,
-                gsonConverterFactory = gsonConverterFactory).create(CouponApi::class.java)
+    fun provideOrdersPlacedApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): OrdersPlacedApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(OrdersPlacedApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideTermsOfServiceApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): TermsOfServiceApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                baseUrl = urlEnvConfig.termsOfServiceUrl,
-                gsonConverterFactory = gsonConverterFactory).create(TermsOfServiceApi::class.java)
+    fun provideDicountCodeApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): DiscountCodeApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(DiscountCodeApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideVoucherApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): VoucherApi {
+    fun provideCouponApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CouponApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.couponApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CouponApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTermsOfServiceApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): TermsOfServiceApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.termsOfServiceUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(TermsOfServiceApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideVoucherApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): VoucherApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.catalinaBaseUrl, gsonConverterFactory)
-                .create(VoucherApi::class.java)
+            .create(VoucherApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideFavouriteListsApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): FavouriteListsApi {
+    fun provideFavouriteListsApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): FavouriteListsApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.favouriteListsUrl, gsonConverterFactory)
-                .create(FavouriteListsApi::class.java)
+            .create(FavouriteListsApi::class.java)
     }
-
 
     @Provides
     @Singleton
-    fun provideShopAnimationsApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ShopAnimationsApi {
+    fun provideShopAnimationsApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): ShopAnimationsApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.animationsApiBaseUrl, gsonConverterFactory)
-                .create(ShopAnimationsApi::class.java)
-
+            .create(ShopAnimationsApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideSavApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SavApi {
+    fun provideSavApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): SavApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
-                .create(SavApi::class.java)
+            .create(SavApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideDataLayerApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): DataLayerApi {
+    fun provideDataLayerApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): DataLayerApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.dataLayerUrl, gsonConverterFactory)
-                .create(DataLayerApi::class.java)
+            .create(DataLayerApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideLuckyCartApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartApi {
+    fun provideLuckyCartApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): LuckyCartApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
-                .create(LuckyCartApi::class.java)
+            .create(LuckyCartApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideLuckyCartGameApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartGameApi {
+    fun provideLuckyCartGameApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): LuckyCartGameApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
-                .create(LuckyCartGameApi::class.java)
+            .create(LuckyCartGameApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideRemoteConfigContract(): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
-        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), R.xml.remote_config_defaults) // 1 minute for debug and for users the refresh will be every 15 minutes.
+        return RemoteConfigApi(
+            if (isDebugMode) 60 else (60 * 15).toLong(),
+            R.xml.remote_config_defaults
+        ) // 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 
     @Provides
     @Singleton
-    fun provideSmartConsoPreferencesApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SmartConsoPreferencesApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.smartConsoPrefrencesUrl, gsonConverterFactory).create(SmartConsoPreferencesApi::class.java)
+    fun provideSmartConsoPreferencesApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): SmartConsoPreferencesApi {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.smartConsoPrefrencesUrl,
+            gsonConverterFactory
+        ).create(SmartConsoPreferencesApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideBilanConsoApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): BilanConsoApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.bilanConsoBaseUrl, gsonConverterFactory).create(BilanConsoApi::class.java)
+    fun provideBilanConsoApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): BilanConsoApi {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.bilanConsoBaseUrl,
+            gsonConverterFactory
+        ).create(BilanConsoApi::class.java)
     }
 
     @Provides
-    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter, userCacheService: UserCacheService): SmartConsoPreferencesRepository {
-        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter, userCacheService)
-
+    fun provideSmartConsoPreferncesRepository(
+        smartConsoPrefrencesApi: SmartConsoPreferencesApi,
+        questionnaireDao: SmartConsoPreferencesQuestionnaireDao,
+        exceptionReporter: ExceptionReporter,
+        userCacheService: UserCacheService
+    ): SmartConsoPreferencesRepository {
+        return SmartConsoPresencesRepositoryImp(
+            smartConsoPrefrencesApi,
+            questionnaireDao,
+            exceptionReporter,
+            userCacheService
+        )
     }
 
     @Provides
     @Singleton
-    fun provideQuestionnairePreferencesRepository(remoteConfigContract: RemoteConfigContract): SmartConsoPreferencesQuestionnaireRepository = SmartConsoPreferencesQuestionnaireRepositoryImp(remoteConfigContract)
+    fun provideQuestionnairePreferencesRepository(remoteConfigContract: RemoteConfigContract): SmartConsoPreferencesQuestionnaireRepository =
+        SmartConsoPreferencesQuestionnaireRepositoryImp(remoteConfigContract)
 
     @Provides
     @Singleton
-    fun providePaymentApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): PaymentApi {
+    fun providePaymentApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): PaymentApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.paymentBaseUrl, gsonConverterFactory)
-                .create(PaymentApi::class.java)
-
+            .create(PaymentApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideAppVersionStatusApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): VersionStatusApi {
+    fun provideAppVersionStatusApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): VersionStatusApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.appVersionBaseUrl, gsonConverterFactory)
-                .create(VersionStatusApi::class.java)
+            .create(VersionStatusApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideGasStationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): GasStationApi {
+    fun provideGasStationApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): GasStationApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.gasStationBaseUrl, gsonConverterFactory)
-                .create(GasStationApi::class.java)
+            .create(GasStationApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideDmpApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory, okHttpClient: OkHttpClient): DmpApi {
+    fun provideDmpApi(
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory,
+        okHttpClient: OkHttpClient
+    ): DmpApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.dmpBaseUrl, gsonConverterFactory)
-                .create(DmpApi::class.java)
+            .create(DmpApi::class.java)
     }
 
     @Provides
@@ -466,22 +674,28 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideXanderApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory, xanderCookiesManager: XanderCookieJar): XanderApi {
+    fun provideXanderApi(
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory,
+        xanderCookiesManager: XanderCookieJar
+    ): XanderApi {
         val okHttpClient = OkHttpClient.Builder()
-                .connectTimeout(
-                        CONNECTION_TIMEOUT,
-                        SECONDS
-                )
-                .readTimeout(
-                        READ_TIMEOUT,
-                        SECONDS
-                )
-                .addInterceptor(HttpLoggingInterceptor().apply {
+            .connectTimeout(
+                CONNECTION_TIMEOUT,
+                SECONDS
+            )
+            .readTimeout(
+                READ_TIMEOUT,
+                SECONDS
+            )
+            .addInterceptor(
+                HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
-                })
-                .cookieJar(xanderCookiesManager)
-                .build()
+                }
+            )
+            .cookieJar(xanderCookiesManager)
+            .build()
         return buildRetrofit(okHttpClient, urlEnvConfig.xanderApiBaseUrl, gsonConverterFactory)
-                .create(XanderApi::class.java)
+            .create(XanderApi::class.java)
     }
 }

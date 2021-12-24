@@ -6,47 +6,57 @@
 
     <data>
 
-        <variable name="shoppingCartToolbarViewModel"
+        <variable
+            name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel" />
     </data>
 
-    <LinearLayout android:id="@+id/recommendation_root"
+    <LinearLayout
+        android:id="@+id/recommendation_root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         tools:context=".ui.recommendation.RecommendationActivity">
 
-        <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout"
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             android:layout_height="wrap_content">
 
             <!-- Toolbar -->
-            <androidx.appcompat.widget.Toolbar android:id="@id/toolbar"
+            <androidx.appcompat.widget.Toolbar
+                android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
                 android:elevation="0dp"
                 android:transitionName="@string/shared_elt_toolbar">
 
-                <LinearLayout android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_vertical|end"
                     android:orientation="horizontal">
 
-                    <include layout="@layout/toolbar_shopping_cart_summary"
+                    <include
+                        layout="@layout/toolbar_shopping_cart_summary"
                         bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
                 </LinearLayout>
 
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
 
-        <include layout="@layout/product_list_item" model="@{model.toReplaceItemViewModel}" />
+        <include
+            layout="@layout/product_list_item"
+            model="@{model.toReplaceItemViewModel}" />
         <!-- TODO style -->
-        <TextView style="@style/AppTheme.TextAppearance.Title.Divider"
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.Divider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/off_white"
@@ -56,7 +66,8 @@
             android:id="@+id/separator_recommendation"
             android:textSize="@dimen/value_16sp" />
 
-        <FrameLayout android:layout_width="match_parent"
+        <FrameLayout
+            android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:id="@+id/list_recommendation_fragment" />

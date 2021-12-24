@@ -4,18 +4,18 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.threeten.bp.ZonedDateTime
 
 data class Coupon(
-        val id: Int,
-        val orderId: Int?,
-        val amount: Double,
-        val internalComment: String,
-        val creationDate: ZonedDateTime,
-        val endDate: ZonedDateTime,
-        val usageDate: ZonedDateTime?,
-        val emitter: String,
-        val motive: String?,
-        val status: CouponStatus,
-        val type: CouponType,
-        val deliveryModes: List<AccessMode>
+    val id: Int,
+    val orderId: Int?,
+    val amount: Double,
+    val internalComment: String,
+    val creationDate: ZonedDateTime,
+    val endDate: ZonedDateTime,
+    val usageDate: ZonedDateTime?,
+    val emitter: String,
+    val motive: String?,
+    val status: CouponStatus,
+    val type: CouponType,
+    val deliveryModes: List<AccessMode>
 )
 
 enum class CouponStatus {

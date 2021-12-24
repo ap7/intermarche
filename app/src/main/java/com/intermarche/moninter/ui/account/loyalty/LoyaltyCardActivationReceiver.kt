@@ -9,7 +9,12 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import timber.log.Timber
 
-class LoyaltyCardActivationReceiver(val localPreferences: LocalPreferences, val accountService: AccountService, val userProfile: UserProfile, val activationAction: () -> Unit) : BroadcastReceiver() {
+class LoyaltyCardActivationReceiver(
+    val localPreferences: LocalPreferences,
+    val accountService: AccountService,
+    val userProfile: UserProfile,
+    val activationAction: () -> Unit
+) : BroadcastReceiver() {
 
     companion object {
         const val ACTION_ACTIVATION_COLLAPSED = "com.intermarche.action.ACTIVATION_TIME_COLLAPSED"
@@ -21,19 +26,18 @@ class LoyaltyCardActivationReceiver(val localPreferences: LocalPreferences, val 
         }
     }
 
-
     private fun requestAccountUpdate() {
         userProfile.getAuthProfile()?.let {
             accountService.fetchAccount(it.accountId)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                        localPreferences.removeLsUpdateRequest()
-                        activationAction()
-                    }, {
-                        Timber.e(it)
-                        localPreferences.removeLsUpdateRequest()
-                    })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    localPreferences.removeLsUpdateRequest()
+                    activationAction()
+                }, {
+                    Timber.e(it)
+                    localPreferences.removeLsUpdateRequest()
+                })
         }
     }
 }

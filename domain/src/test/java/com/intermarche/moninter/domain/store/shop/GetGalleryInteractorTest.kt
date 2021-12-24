@@ -25,60 +25,87 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetGalleryInteractorTest {
 
-    @Mock lateinit var shopRepository: ShopRepository
-    @Mock lateinit var storesManager: UserStoresManager
+    @Mock
+    lateinit var shopRepository: ShopRepository
+
+    @Mock
+    lateinit var storesManager: UserStoresManager
 
     private val useCase by lazy {
-        GetGalleryInteractor(shopRepository = shopRepository,
-                             storesManager = storesManager)
+        GetGalleryInteractor(
+            shopRepository = shopRepository,
+            storesManager = storesManager
+        )
     }
 
     @Test
     fun should_return_galleries_when_store_is_present() {
-        //Given
+        // Given
 
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
-        given(shopRepository.getShopGallery(eq("storeId"), any(), any())).willReturn(Single.just(gallery))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
+        given(shopRepository.getShopGallery(eq("storeId"), any(), any())).willReturn(
+            Single.just(
+                gallery
+            )
+        )
 
-        //When
+        // When
         val test = useCase.execute(PROMOTIONS, true).test()
 
-        //Then
+        // Then
         test.assertNoErrors()
-                .assertValueAt(0) {
-                    it == gallery
-                }
+            .assertValueAt(0) {
+                it == gallery
+            }
     }
 
     @Test
     fun should_return_error_for_empty_state_when_store_is_not_present() {
-        //Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(Throwable())))
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StoreStatusUnknown(
+                    Throwable()
+                )
+            )
+        )
 
-        //When
+        // When
         val test = useCase.execute(PROMOTIONS, true).test()
 
-        //Then
+        // Then
         test.assertError {
             true
         }
     }
 
-    val gallery = Gallery(id = "1234", title = "title", text = "text", imageUrl = "imageURL",
-                          shops = emptyList())
+    val gallery = Gallery(
+        id = "1234", title = "title", text = "text", imageUrl = "imageURL",
+        shops = emptyList()
+    )
 
-    private val eCommerceStore = Store(id = "storeId",
-                                       tradeNameLabel = "tradeNameLabel",
-                                       modelLabel = "modelLabel",
-                                       contact = Contact("tel", "mail", "fax", "mobile"),
-                                       address = Address("address", null,
-                                                         LatLon(0.0, 0.0),
-                                                         "postCode",
-                                                         "townLabel",
-                                                         "region"),
-                                       services = listOf(Service("serviceCode", "serviceName")),
-                                       eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
-                                       openingDays = emptyList(),
-                                       distance = 1,
-                                       exceptionalDates = emptyList())
+    private val eCommerceStore = Store(
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = Contact("tel", "mail", "fax", "mobile"),
+        address = Address(
+            "address", null,
+            LatLon(0.0, 0.0),
+            "postCode",
+            "townLabel",
+            "region"
+        ),
+        services = listOf(Service("serviceCode", "serviceName")),
+        eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
+        openingDays = emptyList(),
+        distance = 1,
+        exceptionalDates = emptyList()
+    )
 }

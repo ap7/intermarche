@@ -6,7 +6,8 @@ import org.hamcrest.Description
 import org.hamcrest.Matcher
 import org.hamcrest.TypeSafeMatcher
 
-class MatcherWithIndex(private val matcher: Matcher<View>, private val index: Int): TypeSafeMatcher<View>() {
+class MatcherWithIndex(private val matcher: Matcher<View>, private val index: Int) :
+    TypeSafeMatcher<View>() {
     private var currentIndex = -1
     private val isDisplayedMatcher = isDisplayed()
 

@@ -14,7 +14,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Listener
-import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.FilterKind.BRANDS
@@ -22,38 +21,36 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment.
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.prospectus_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.prospectus_activity.*
 
 class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener {
 
-
-    //================================================
+    // ================================================
     // Fields
-    //================================================
-    @Inject lateinit var viewModelFactory: ProspectusViewModelFactory
+    // ================================================
+    @Inject
+    lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
     private val bindings by bind<ProspectusActivityBinding>(R.id.prospectus_activity)
     private lateinit var homeProspectus: HomeProspectus
     private var prospectusId: Int = -1
     private lateinit var prospectusName: String
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
-        prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA)?: return finish()
-        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA)?: return finish()
+        prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: return finish()
+        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA) ?: return finish()
         tagContext.updatePageProspectusName(homeProspectus.name)
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)
             title = prospectusName
-
         }
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
 
@@ -63,7 +60,6 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             onSinglePageChosen()
             inflateFiltersFragment()
         }
-
     }
 
     override fun onResume() {
@@ -81,28 +77,31 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
      * *********************************************/
     private fun inflateFiltersFragment() {
         supportFragmentManager.beginTransaction()
-                .replace(R.id.filters_placeholder,
-                    ProspectusFiltersFragment.newInstance(prospectusName, prospectusId),
-                    TAG_PROSPECTUS_FILTERS)
-                .commit()
+            .replace(
+                R.id.filters_placeholder,
+                ProspectusFiltersFragment.newInstance(prospectusName, prospectusId),
+                TAG_PROSPECTUS_FILTERS
+            )
+            .commit()
     }
 
-    //================================================
+    // ================================================
     // Listener
-    //================================================
+    // ================================================
 
     override fun onSinglePageChosen() {
         supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES)
             ?: ProspectusPagesFragment.newInstance(prospectusName, prospectusId)
 
-
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_PAGES) == null) {
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder,
-                        ProspectusPagesFragment.newInstance(prospectusName, prospectusId),
-                        TAG_PROSPECTUS_PAGES)
-                    .commit()
+                .replace(
+                    R.id.fragment_placeholder,
+                    ProspectusPagesFragment.newInstance(prospectusName, prospectusId),
+                    TAG_PROSPECTUS_PAGES
+                )
+                .commit()
         }
     }
 
@@ -111,10 +110,12 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder,
-                        ProspectusGridFragment.newInstance(prospectusName, prospectusId),
-                        TAG_PROSPECTUS_GRID)
-                    .commit()
+                .replace(
+                    R.id.fragment_placeholder,
+                    ProspectusGridFragment.newInstance(prospectusName, prospectusId),
+                    TAG_PROSPECTUS_GRID
+                )
+                .commit()
         }
     }
 
@@ -123,10 +124,12 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder,
-                        ProspectusSortedListFragment.newInstance(prospectusName, prospectusId),
-                        TAG_PROSPECTUS_LIST)
-                    .commit()
+                .replace(
+                    R.id.fragment_placeholder,
+                    ProspectusSortedListFragment.newInstance(prospectusName, prospectusId),
+                    TAG_PROSPECTUS_LIST
+                )
+                .commit()
         }
     }
 
@@ -140,10 +143,18 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     private fun onShowSubFilters(filterKind: FilterKind) {
         supportFragmentManager.beginTransaction()
-                .setCustomAnimations(anim.slide_in_left, anim.slide_out_left, anim.slide_in_right, anim.slide_out_right)
-                .replace(id.filters_placeholder, ProspectusSubFiltersFragment.newInstance(prospectusName, prospectusId, filterKind))
-                .addToBackStack(null)
-                .commit()
+            .setCustomAnimations(
+                anim.slide_in_left,
+                anim.slide_out_left,
+                anim.slide_in_right,
+                anim.slide_out_right
+            )
+            .replace(
+                id.filters_placeholder,
+                ProspectusSubFiltersFragment.newInstance(prospectusName, prospectusId, filterKind)
+            )
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onFiltersBack(): Boolean {
@@ -169,13 +180,18 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
         super.onBackPressed()
     }
 
-    //================================================
+    // ================================================
     // Companion Object
-    //================================================
+    // ================================================
 
     companion object {
 
-        fun createIntent(source: Activity, title: String, id: Int, homeProspectus: HomeProspectus): Intent {
+        fun createIntent(
+            source: Activity,
+            title: String,
+            id: Int,
+            homeProspectus: HomeProspectus
+        ): Intent {
             return source.intentFor<ProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
                 putExtra(PROSPECTUS_ID_EXTRA, id)

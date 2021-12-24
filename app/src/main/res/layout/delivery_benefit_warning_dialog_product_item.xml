@@ -2,11 +2,13 @@
 <layout>
 
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogItemViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogItemViewModel" />
     </data>
 
-    <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -22,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@{model.productTitle}"
-            tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
+            tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
         <TextView
             android:id="@+id/dialog_product_conditioning"
@@ -30,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@{model.conditioning}"
-            tools:text="La barquette de 100g"/>
+            tools:text="La barquette de 100g" />
 
     </LinearLayout>
 </layout>

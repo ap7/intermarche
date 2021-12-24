@@ -27,17 +27,19 @@ class ScanProductDetailsFragment : ProductDetailsFragment() {
 
     override lateinit var viewModel: ProductDetailsViewModel
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_EXTRA)?.let {
             viewModel = getViewModel {
-                productDetailsViewModelFactory.supply(productDetails = it, tagManager = tagManager, tagContext = tagContext, product = it.product, stoFormat = null)
+                productDetailsViewModelFactory.supply(
+                    productDetails = it,
+                    tagManager = tagManager,
+                    tagContext = tagContext,
+                    product = it.product,
+                    stoFormat = null
+                )
             }
         }
-
     }
-
-
 }

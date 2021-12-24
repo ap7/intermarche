@@ -24,8 +24,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class TagTasksTest {
 
-    @Mock private lateinit var userStoresManager: UserStoresManager
-    @Mock private lateinit var tagManager: TagManager
+    @Mock
+    private lateinit var userStoresManager: UserStoresManager
+
+    @Mock
+    private lateinit var tagManager: TagManager
     lateinit var tagTasks: TagTasks
 
     @Before
@@ -80,5 +83,4 @@ class TagTasksTest {
         // Then
         verify(tagManager, twice()).sendUserActiveStore()
     }
-
 }

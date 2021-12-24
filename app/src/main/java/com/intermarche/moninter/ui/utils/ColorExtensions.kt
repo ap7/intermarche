@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.utils
 
 import android.content.res.ColorStateList
-import java.lang.Exception
 
 typealias Color = Int
 
@@ -14,6 +13,5 @@ fun String?.toColor(defaultColor: Int = -1): Int {
         } ?: defaultColor
     } catch (e: Exception) {
         defaultColor
-
     }
 }

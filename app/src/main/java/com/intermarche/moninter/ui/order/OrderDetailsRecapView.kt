@@ -16,27 +16,35 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.tint
 
-class OrderDetailsRecapView(override val view: View,
-                            private val isEcommerceAvailable: Boolean,
-                            private val onCancelOrderClicked: (orderNumber: String) -> Unit,
-                            private val onAddReminderClicked: (order: OrderPlaced) -> Unit,
-                            private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit,
-                            private val onRelaunchButtonClicked: () -> Unit) : ViewHolderDelegate<UiOrderDetailsRecap> {
+class OrderDetailsRecapView(
+    override val view: View,
+    private val isEcommerceAvailable: Boolean,
+    private val onCancelOrderClicked: (orderNumber: String) -> Unit,
+    private val onAddReminderClicked: (order: OrderPlaced) -> Unit,
+    private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit,
+    private val onRelaunchButtonClicked: () -> Unit
+) : ViewHolderDelegate<UiOrderDetailsRecap> {
 
     private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
     private val pickupDateTimeView = view.findViewById<TextView>(R.id.order_detail_slot)
-    private val accessModeImageView = view.findViewById<ImageView>(R.id.order_detail_access_mode_img)
-    private val accessModeLabelView = view.findViewById<TextView>(R.id.order_detail_access_mode_label)
-    private val cancelButtonView = view.findViewById<LoadingButton>(R.id.order_details_cancel_button)
+    private val accessModeImageView =
+        view.findViewById<ImageView>(R.id.order_detail_access_mode_img)
+    private val accessModeLabelView =
+        view.findViewById<TextView>(R.id.order_detail_access_mode_label)
+    private val cancelButtonView =
+        view.findViewById<LoadingButton>(R.id.order_details_cancel_button)
 
     private val storeLabelView = view.findViewById<TextView>(R.id.order_detail_store_label)
     private val storeAddressView = view.findViewById<TextView>(R.id.order_detail_store_address)
 
     private val paymentLabelView = view.findViewById<TextView>(R.id.order_detail_cart_payment)
     private val cartRecapView = view.findViewById<TextView>(R.id.order_detail_cart_recap)
-    private val nonCancellableMsg = view.findViewById<Group>(R.id.order_details_non_cancellable_group)
-    private val addReminderButton = view.findViewById<Button>(R.id.order_details_add_reminder_button)
-    private val downloadInvoiceButton = view.findViewById<Button>(R.id.order_details_display_invoice)
+    private val nonCancellableMsg =
+        view.findViewById<Group>(R.id.order_details_non_cancellable_group)
+    private val addReminderButton =
+        view.findViewById<Button>(R.id.order_details_add_reminder_button)
+    private val downloadInvoiceButton =
+        view.findViewById<Button>(R.id.order_details_display_invoice)
     private val barcodeGroup = view.findViewById<Group>(R.id.order_detail_barcode_group)
     private val barcodeView = view.findViewById<BarcodeView>(R.id.order_detail_barcode)
     private val codeView = view.findViewById<TextView>(R.id.order_detail_code)
@@ -77,7 +85,6 @@ class OrderDetailsRecapView(override val view: View,
             } else {
                 cancelButtonView.go()
                 nonCancellableMsg.show()
-
             }
         } else {
             cancelButtonView.go()
@@ -99,7 +106,7 @@ class OrderDetailsRecapView(override val view: View,
 //            } else {
 //                go()
 //            }
-            //Hide the invoice button momentarily till we reactivate the feature.
+            // Hide the invoice button momentarily till we reactivate the feature.
             go()
         }
 

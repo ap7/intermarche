@@ -8,11 +8,13 @@ import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import timber.log.Timber
 
-class ItmUserSession(private val onlinePreferences: OnlinePreferences,
-                     private val authStateManager: AuthStateRepository,
-                     private val newsletterOptionsStorage: LocalNewsletterOptionsStorage,
-                     private val shoppingCartSyncer: ShoppingCartSyncer,
-                     private val userCacheService: UserCacheService) : UserSession {
+class ItmUserSession(
+    private val onlinePreferences: OnlinePreferences,
+    private val authStateManager: AuthStateRepository,
+    private val newsletterOptionsStorage: LocalNewsletterOptionsStorage,
+    private val shoppingCartSyncer: ShoppingCartSyncer,
+    private val userCacheService: UserCacheService
+) : UserSession {
 
     override fun isSignedIn(): Boolean {
         return onlinePreferences.containsAccount()

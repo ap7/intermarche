@@ -13,8 +13,12 @@ import com.intermarche.moninter.R
 import kotlin.math.max
 import kotlin.math.min
 
-
-class CircularProgressBar @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0, defStyleRes: Int = 0) : View(context, attributeSet, defStyleAttr) {
+class CircularProgressBar @JvmOverloads constructor(
+    context: Context,
+    attributeSet: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+    defStyleRes: Int = 0
+) : View(context, attributeSet, defStyleAttr) {
 
     /* *********************************************
      * Exposed
@@ -32,7 +36,6 @@ class CircularProgressBar @JvmOverloads constructor(context: Context, attributeS
             invalidate()
         }
 
-
     /* *********************************************
      * Init
      * *********************************************/
@@ -44,12 +47,18 @@ class CircularProgressBar @JvmOverloads constructor(context: Context, attributeS
 
     init {
         val attrs = attributeSet?.let {
-            context.theme.obtainStyledAttributes(it, R.styleable.CircularProgressBar, defStyleAttr, defStyleRes)
+            context.theme.obtainStyledAttributes(
+                it,
+                R.styleable.CircularProgressBar,
+                defStyleAttr,
+                defStyleRes
+            )
         }
 
         bgColor = attrs.getColor(R.styleable.CircularProgressBar_bgColor, Color.LTGRAY)
         progressColor = attrs.getColor(R.styleable.CircularProgressBar_progressColor, Color.BLACK)
-        progressBgColor = attrs.getColor(R.styleable.CircularProgressBar_progressBgColor, Color.GRAY)
+        progressBgColor =
+            attrs.getColor(R.styleable.CircularProgressBar_progressBgColor, Color.GRAY)
 
         bgLineWidth = attrs.getDimen(R.styleable.CircularProgressBar_bgLineWidth, 1f)
         lineWidth = attrs.getDimen(R.styleable.CircularProgressBar_lineWidth, 1f)
@@ -61,7 +70,6 @@ class CircularProgressBar @JvmOverloads constructor(context: Context, attributeS
             max = 100
         }
     }
-
 
     /* *********************************************
      * Internal
@@ -101,9 +109,13 @@ class CircularProgressBar @JvmOverloads constructor(context: Context, attributeS
         val min = min(width, height)
         setMeasuredDimension(min, min)
         val highStroke = max(lineWidth, bgLineWidth)
-        rectF.set(0 + highStroke / 2, 0 + highStroke / 2, min - highStroke / 2, min - highStroke / 2)
+        rectF.set(
+            0 + highStroke / 2,
+            0 + highStroke / 2,
+            min - highStroke / 2,
+            min - highStroke / 2
+        )
     }
-
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -117,7 +129,7 @@ class CircularProgressBar @JvmOverloads constructor(context: Context, attributeS
 }
 
 private fun TypedArray?.getColor(styleRes: Int, defaultColor: Int): Int =
-        this?.getColor(styleRes, defaultColor) ?: defaultColor
+    this?.getColor(styleRes, defaultColor) ?: defaultColor
 
 private fun TypedArray?.getDimen(styleRes: Int, defaultSize: Float): Float =
-        this?.getDimension(styleRes, defaultSize) ?: defaultSize
+    this?.getDimension(styleRes, defaultSize) ?: defaultSize

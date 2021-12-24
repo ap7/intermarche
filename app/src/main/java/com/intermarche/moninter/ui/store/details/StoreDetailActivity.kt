@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -39,12 +38,15 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
+import timber.log.Timber
 
-
-class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), PrivateStorePasswordDialogFragment.Callbacks, Listener {
+class StoreDetailActivity :
+    BaseActivity(R.layout.store_detail_activity),
+    PrivateStorePasswordDialogFragment.Callbacks,
+    Listener {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
@@ -65,7 +67,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     private lateinit var storeType: StoreType
     private val compositeDisposable = CompositeDisposable()
 
-    @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
+    @Inject
+    lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
     private lateinit var storeDetailViewModel: StoreDetailViewModel
 
     private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
@@ -84,7 +87,12 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         injector.appComponent().inject(this)
 
         store = intent.getParcelableExtra(EXTRA_STORE) ?: return finish()
-        storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
+        storeType = StoreType.fromInt(
+            intent.getIntExtra(
+                StoreLocatorActivity.EXTRA_STORE_TYPE,
+                StoreType.DRIVE.value
+            )
+        )!!
 
         storeDetailViewModel = getViewModel {
             storeDetailViewModelFactory.supply(store, storeType)
@@ -98,20 +106,25 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendStoreDetailViewTag(id = store.id,
-                                          name = store.fullStoreName,
-                                          zipCode = store.address.postCode,
-                                          pickupModes = store.eCommerceServices.map { it.accessMode }.distinct())
+        tagManager.sendStoreDetailViewTag(
+            id = store.id,
+            name = store.fullStoreName,
+            zipCode = store.address.postCode,
+            pickupModes = store.eCommerceServices.map { it.accessMode }.distinct()
+        )
         compositeDisposable += storeMapManager.map.toMaybe()
-                .subscribe({
-                               store.let { store ->
-                                   storeMapManager.showMap(store.address.latLon)
-                                   storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.storeMapManager.map()")
-                           })
+            .subscribe({
+                store.let { store ->
+                    storeMapManager.showMap(store.address.latLon)
+                    storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
+                }
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.storeMapManager.map()"
+                )
+            })
     }
 
     override fun onPause() {
@@ -137,11 +150,20 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         tagManager.sendItineraryToStore(store.id)
 
         val uri = if (lastKnownLocation != null) {
-            String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
-                          lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
+            String.format(
+                Locale.ENGLISH,
+                "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
+                lastKnownLocation.latitude,
+                lastKnownLocation.longitude,
+                address.latLon.latitude,
+                address.latLon.longitude,
+                address.address
+            )
         } else {
-            String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
-                          address.latLon.latitude, address.latLon.longitude, address.address)
+            String.format(
+                Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
+                address.latLon.latitude, address.latLon.longitude, address.address
+            )
         }
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
     }
@@ -161,23 +183,27 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
                     setNegativeButton(getString(string.change_store_dialog_stay)) { _, i ->
                     }
                     setPositiveButton(getString(string.change_store_dialog_change)) { _, _ ->
-                        compositeDisposable += storeDetailViewModel.saveStore(store, storeType, true)
-                                .subscribeOn(ItmSchedulers.io())
-                                .observeOn(ItmSchedulers.mainThread())
-                                .doOnSubscribe { storeDetailViewModel.setLoading(true) }
-                                .doFinally { storeDetailViewModel.setLoading(false) }
-                                .subscribe({
-                                               onStoreChosen(store)
-                                           }, {
-                                               onSaveUserStoreError(error)
-                                           })
+                        compositeDisposable += storeDetailViewModel.saveStore(
+                            store,
+                            storeType,
+                            true
+                        )
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .doOnSubscribe { storeDetailViewModel.setLoading(true) }
+                            .doFinally { storeDetailViewModel.setLoading(false) }
+                            .subscribe({
+                                onStoreChosen(store)
+                            }, {
+                                onSaveUserStoreError(error)
+                            })
                     }
                 }
             }
-            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_PRIVATE_STORE")
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
+                .show(supportFragmentManager, "TAG_PRIVATE_STORE")
             else -> displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
         }
-
     }
 
     override fun onTimeSlotsRequested(storeId: String, accessMode: Store.AccessMode) {
@@ -188,7 +214,12 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
 
     override fun onFeedbackClick() {
         val critizrSDK = CritizrSDK.getInstance(BuildConfig.CRITIZR_KEY)
-        critizrSDK.openFeedbackActivity(this, null, storeDetailViewModel.critizrPdvId, storeDetailViewModel.critizrJsonParams)
+        critizrSDK.openFeedbackActivity(
+            this,
+            null,
+            storeDetailViewModel.critizrPdvId,
+            storeDetailViewModel.critizrJsonParams
+        )
     }
 
     /* *********************************************
@@ -196,7 +227,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
      * *********************************************/
 
     private fun manageMap() {
-        val mapFragment = supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
+        val mapFragment =
+            supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
         storeMapManager = StoreMapManager(mapFragment).apply {
             onMapReady = { map ->
                 map.apply {
@@ -209,6 +241,4 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
             }
         }
     }
-
-
 }

@@ -38,8 +38,10 @@ class NewPasswordActivity : BaseActivity(R.layout.activity_new_password) {
     @Inject
     lateinit var passwordRestRequestViewModelFactoryBuilder: PasswordResetRequestViewModelFactoryBuilder
     val viewModel by viewModels<NewPasswordViewModel> {
-        passwordRestRequestViewModelFactoryBuilder.buildNewPasswordView(intent.getStringExtra(TOKEN_EXTRA_KEY)
-                                                                                ?: "")
+        passwordRestRequestViewModelFactoryBuilder.buildNewPasswordView(
+            intent.getStringExtra(TOKEN_EXTRA_KEY)
+                ?: ""
+        )
     }
     val binding by bind<ActivityNewPasswordBinding>(R.id.new_password)
 
@@ -65,7 +67,6 @@ class NewPasswordActivity : BaseActivity(R.layout.activity_new_password) {
                             viewModel.requestNewToken(email)
                         }
                         setNegativeButton(string.cancel) { _, _ ->
-
                         }
                     }
                 }
@@ -83,6 +84,5 @@ class NewPasswordActivity : BaseActivity(R.layout.activity_new_password) {
                 }
             }
         })
-
     }
 }

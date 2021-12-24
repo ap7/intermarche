@@ -30,53 +30,79 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideSignUpViewModel(accountService: AccountService,
-                               storesManager: UserStoresManager,
-                               countries: List<Country>,
-                               genders: List<Gender>): SignUpViewModel {
+    fun provideSignUpViewModel(
+        accountService: AccountService,
+        storesManager: UserStoresManager,
+        countries: List<Country>,
+        genders: List<Gender>
+    ): SignUpViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
         return SignUpViewModel(accountService, storesManager, form, true)
     }
 
     @SignUpScope
     @Provides
-    fun provideLoyaltyViewModel(accountService: AccountService,
-                                verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
-                                userProfile: UserProfile,
-                                termsOfServiceApi: TermsOfServiceApi,
-                                urlEnvConfig: UrlEnvConfig,
-                                countries: List<Country>,
-                                storesManager: UserStoresManager,
-                                genders: List<Gender>,
-                                tagManager: TagManager,
-                                loyaltyRepository: LoyaltyRepository,
-                                localPreferences: LocalPreferences): LoyaltyFlowViewModel {
+    fun provideLoyaltyViewModel(
+        accountService: AccountService,
+        verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
+        userProfile: UserProfile,
+        termsOfServiceApi: TermsOfServiceApi,
+        urlEnvConfig: UrlEnvConfig,
+        countries: List<Country>,
+        storesManager: UserStoresManager,
+        genders: List<Gender>,
+        tagManager: TagManager,
+        loyaltyRepository: LoyaltyRepository,
+        localPreferences: LocalPreferences
+    ): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, storesManager, true, loyaltyRepository, localPreferences)
+        return LoyaltyFlowViewModel(
+            accountService,
+            verifyLoyaltyCardUseCase,
+            userProfile,
+            termsOfServiceApi,
+            urlEnvConfig,
+            form,
+            storesManager,
+            true,
+            loyaltyRepository,
+            localPreferences
+        )
     }
 
+    @SignUpScope
+    @Provides
+    fun provideAccountProfileViewModelFactory(
+        updateProfileInteractor: UpdateProfileInteractor,
+        userProfile: UserProfile,
+        genders: List<Gender>
+    ): AccountProfileViewModelFactory =
+        AccountProfileViewModelFactory(updateProfileInteractor, userProfile, genders)
 
     @SignUpScope
     @Provides
-    fun provideAccountProfileViewModelFactory(updateProfileInteractor: UpdateProfileInteractor,
-                                              userProfile: UserProfile,
-                                              genders: List<Gender>): AccountProfileViewModelFactory = AccountProfileViewModelFactory(updateProfileInteractor, userProfile, genders)
+    fun provideAccountAddressesViewModelFactory(
+        addressesRepository: UserAddressesRepository,
+        onlinePreferences: OnlinePreferences
+    ): AccountAddressesViewModelFactory =
+        AccountAddressesViewModelFactory(addressesRepository, onlinePreferences)
 
     @SignUpScope
     @Provides
-    fun provideAccountAddressesViewModelFactory(addressesRepository: UserAddressesRepository, onlinePreferences: OnlinePreferences): AccountAddressesViewModelFactory = AccountAddressesViewModelFactory(addressesRepository, onlinePreferences)
+    fun provideAccountCredentialsViewModelFactory(
+        accountService: AccountService,
+        userProfile: UserProfile
+    ): AccountCredentialsViewModelFactory =
+        AccountCredentialsViewModelFactory(accountService, userProfile)
 
     @SignUpScope
     @Provides
-    fun provideAccountCredentialsViewModelFactory(accountService: AccountService,
-                                                  userProfile: UserProfile): AccountCredentialsViewModelFactory = AccountCredentialsViewModelFactory(accountService, userProfile)
-
-    @SignUpScope
-    @Provides
-    fun provideAccountCompleteFormViewModel(accountService: AccountService,
-                                            userProfile: UserProfile,
-                                            countries: List<Country>,
-                                            genders: List<Gender>): AccountCompletionViewModel {
+    fun provideAccountCompleteFormViewModel(
+        accountService: AccountService,
+        userProfile: UserProfile,
+        countries: List<Country>,
+        genders: List<Gender>
+    ): AccountCompletionViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
         return AccountCompletionViewModel(accountService, userProfile, form)
     }

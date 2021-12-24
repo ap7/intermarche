@@ -45,12 +45,12 @@ class TTL private constructor(val expiration: () -> Instant) {
          */
         fun expiringTomorrow(): TTL = TTL {
             ZonedDateTime.now(ZONE_ID_PARIS)
-                    .plusDays(1)
-                    .withHour(0)
-                    .withMinute(0)
-                    .withSecond(0)
-                    .withNano(0)
-                    .toInstant()
+                .plusDays(1)
+                .withHour(0)
+                .withMinute(0)
+                .withSecond(0)
+                .withNano(0)
+                .toInstant()
         }
 
         /**
@@ -68,11 +68,11 @@ class TTL private constructor(val expiration: () -> Instant) {
          */
         fun expiringOnNextHour(): TTL = TTL {
             ZonedDateTime.now(ZONE_ID_PARIS)
-                    .plusHours(1)
-                    .withMinute(0)
-                    .withSecond(0)
-                    .withNano(0)
-                    .toInstant()
+                .plusHours(1)
+                .withMinute(0)
+                .withSecond(0)
+                .withNano(0)
+                .toInstant()
         }
     }
 }

@@ -12,7 +12,7 @@ import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertD
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
 import org.junit.Test
 
-class `13_MyAccount`: BaseTest() {
+class `13_MyAccount` : BaseTest() {
     init {
         startConnected = true
     }

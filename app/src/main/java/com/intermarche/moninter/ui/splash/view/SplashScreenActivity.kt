@@ -11,8 +11,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 
-class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
-
+class SplashScreenActivity :
+    SplashFidHelperActivity(R.layout.splash_screen_layout),
+    MandatoryUpdateDialog.Delegate {
 
     override val onFidClosed: () -> Unit
         get() = {
@@ -20,7 +21,6 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
                 onAppVersionChecked()
             }
         }
-
 
     private val disposables = CompositeDisposable()
 
@@ -42,7 +42,11 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         super.onCreate(savedInstanceState)
 
         splash_app_version_text.wording = if (BuildConfig.DEBUG) {
-            resources.getString(R.string.app_version_debug, BuildConfig.BUILD_TYPE, BuildConfig.HEADER_VERSION)
+            resources.getString(
+                R.string.app_version_debug,
+                BuildConfig.BUILD_TYPE,
+                BuildConfig.HEADER_VERSION
+            )
         } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
@@ -53,11 +57,11 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         super.onDestroy()
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
-        OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
-        else -> super.onActivityResult(requestCode, resultCode, data)
-    }
-
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) =
+        when (requestCode) {
+            OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
+            else -> super.onActivityResult(requestCode, resultCode, data)
+        }
 
     /* *************************** */
     /*  Mandatory Update Delegate  */
@@ -70,6 +74,4 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     override fun onCancel() {
         finish()
     }
-
-
 }

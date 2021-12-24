@@ -51,7 +51,6 @@ fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     }
 }
 
-
 fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
     return if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
         this.shippingDetails?.totalDeliveryTime != 0
@@ -62,81 +61,102 @@ fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
     }
 }
 
-fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> = items.map { it.toProduct() }
+fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> =
+    items.map { it.toProduct() }
 
 fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
     return ProductDisplayForRecyclerViewMkp(
-            description = decorateLabel,
-            imageUrl = picture,
-            quantityLabel = getQuantityLabel(),
-            currency = currency,
-            quantityIncrementCount = quantity,
-            status = status,
-            product = null,
-            totalInitialPriceLabel = this.price,
-            totalPriceLabel = this.price)
+        description = decorateLabel,
+        imageUrl = picture,
+        quantityLabel = getQuantityLabel(),
+        currency = currency,
+        quantityIncrementCount = quantity,
+        status = status,
+        product = null,
+        totalInitialPriceLabel = this.price,
+        totalPriceLabel = this.price
+    )
 }
 
 fun OrderPlacedV2Created.shouldShowCustomerName(): Boolean {
     return this.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
 }
 
-fun OrderPlacedV2Created.Item.toCartProduct(seller:Vendeur): Product {
+fun OrderPlacedV2Created.Item.toCartProduct(seller: Vendeur): Product {
     return Product(
-            imageUrl = picture,
-            idProduit = this.id,
-            itemId = this.id,
-            quantityIncrement = this.quantity,
-            itemParentId = this.itemParentId,
-            isMarketPlace = true,
-            brand = "",
-            label = "",
-            idProduitNtf = "",
-            conditioning = "",
-            volume = 0,
-            initialPrice = initialPrice,
-            pricePerUnit = 0.0,
-            firstQuantityIncrement = 1,
-            maxQuantityIncrementCount = 100,
-            stock = 0,
-            isSubstitutable = false,
-            type = null,
-            priceUnitLabel = "",
-            imageUrls = null,
-            benefits = listOf(),
-            benefitsJson = null,
-            productOrigin = null,
-            privateData = null,
-            universeId = null,
-            shelveId = null,
-            familyId = null,
-            isCumbersome = false,
-            pictograms = listOf(),
-            isAvailableInStore = null,
-            collector = null,
-            offers = null,
-            marketPlace = ProductMarketPlace(offerId = this.id, seller = seller, state = null, benefits = null, delivery = null, offers = listOf(SimilarOffer(true, itemId = this.id, itemParentId = this.itemParentId, offerId = this.id, seller = seller, delivery = null, benefits = emptyList(), state = null, amount = null, price = price))),
-            typeLot = null,
-            lotItemQuantity = null,
-            lotId = null,
-            productsLotList = null,
-            standardProductScoreInnit = null,
-            customProductScoreInnit = null,
-            weightUnit = null,
-            libelleGrammage = null,
-            isRecommended = false,
-            provider = null,
-            strikethroughPrice = null,
-            category = null)
-
+        imageUrl = picture,
+        idProduit = this.id,
+        itemId = this.id,
+        quantityIncrement = this.quantity,
+        itemParentId = this.itemParentId,
+        isMarketPlace = true,
+        brand = "",
+        label = "",
+        idProduitNtf = "",
+        conditioning = "",
+        volume = 0,
+        initialPrice = initialPrice,
+        pricePerUnit = 0.0,
+        firstQuantityIncrement = 1,
+        maxQuantityIncrementCount = 100,
+        stock = 0,
+        isSubstitutable = false,
+        type = null,
+        priceUnitLabel = "",
+        imageUrls = null,
+        benefits = listOf(),
+        benefitsJson = null,
+        productOrigin = null,
+        privateData = null,
+        universeId = null,
+        shelveId = null,
+        familyId = null,
+        isCumbersome = false,
+        pictograms = listOf(),
+        isAvailableInStore = null,
+        collector = null,
+        offers = null,
+        marketPlace = ProductMarketPlace(
+            offerId = this.id,
+            seller = seller,
+            state = null,
+            benefits = null,
+            delivery = null,
+            offers = listOf(
+                SimilarOffer(
+                    true,
+                    itemId = this.id,
+                    itemParentId = this.itemParentId,
+                    offerId = this.id,
+                    seller = seller,
+                    delivery = null,
+                    benefits = emptyList(),
+                    state = null,
+                    amount = null,
+                    price = price
+                )
+            )
+        ),
+        typeLot = null,
+        lotItemQuantity = null,
+        lotId = null,
+        productsLotList = null,
+        standardProductScoreInnit = null,
+        customProductScoreInnit = null,
+        weightUnit = null,
+        libelleGrammage = null,
+        isRecommended = false,
+        provider = null,
+        strikethroughPrice = null,
+        category = null
+    )
 }
 
 fun OrderPlacedV2Created.Item.getQuantityLabel(): String {
     return quantity.toString()
 }
 
-val OrderPlacedV2Created.Item.decorateLabel
-        : CharSequence
+val OrderPlacedV2Created.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brandName)
 
 fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {

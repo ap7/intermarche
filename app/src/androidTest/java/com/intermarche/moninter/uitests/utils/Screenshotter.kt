@@ -5,7 +5,7 @@ import androidx.test.runner.screenshot.Screenshot
 
 class Screenshotter(private val testName: TestFullName, context: Context) {
     private var index = 1
-    private val screenCaptureProcessor =  NoPermissionsScreenCaptureProcessor(context)
+    private val screenCaptureProcessor = NoPermissionsScreenCaptureProcessor(context)
 
     fun capture(tag: String) {
         val screencapture = Screenshot.capture()

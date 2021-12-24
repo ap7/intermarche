@@ -13,15 +13,18 @@ import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.CART_PATH
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.*
+import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.BackToCart
+import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.BackToHomeTagTimeout
+import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.FinishError
+import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.FinishSuccess
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
-class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
+class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) :
+    ViewModel() {
 
     companion object {
         private const val PAYMENT_VALIDATION = "/paiement/validation"
-
     }
 
     val disposable = CompositeDisposable()
@@ -30,7 +33,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
         object FinishSuccess : SingleEvent()
         data class FinishError(val throwable: Throwable) : SingleEvent()
         data class BackToCart(@StringRes val reason: Int) : SingleEvent()
-        object BackToHomeTagTimeout: SingleEvent()
+        object BackToHomeTagTimeout : SingleEvent()
     }
 
     val singleEvent = LiveEvent<SingleEvent>()
@@ -41,8 +44,8 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
 
     fun handleRedirectUrl(url: Uri) {
         when {
-            url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true
-            && url.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null ->
+            url.encodedPath?.matches(PAYMENT_VALIDATION.toRegex()) == true &&
+                url.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null ->
                 url.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME)?.let {
                     validatePayment(it)
                 }
@@ -57,22 +60,22 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
     private fun validatePayment(token: String) {
         isLoading.set(true)
         disposable += getOrderValidationUseCase.validateOrder(token)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    singleEvent.pushEvent(FinishSuccess)
-                    isLoading.set(false)
-                }, {
-                    when(it) {
-                        is UnavailableServiceException ->
-                            singleEvent.pushEvent(BackToHomeTagTimeout)
-                        is PaylineTransactionRefusedException ->
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                singleEvent.pushEvent(FinishSuccess)
+                isLoading.set(false)
+            }, {
+                when (it) {
+                    is UnavailableServiceException ->
+                        singleEvent.pushEvent(BackToHomeTagTimeout)
+                    is PaylineTransactionRefusedException ->
                         singleEvent.pushEvent(BackToCart(R.string.error_validation_payment_refused))
 
-                        else -> singleEvent.pushEvent(FinishError(it))
-                    }
-                    isLoading.set(false)
-                })
+                    else -> singleEvent.pushEvent(FinishError(it))
+                }
+                isLoading.set(false)
+            })
     }
 
     override fun onCleared() {
@@ -81,9 +84,11 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
     }
 }
 
-class MissingTokenException(): Exception()
+class MissingTokenException() : Exception()
 
-class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase) : Factory {
+class PaymentValidationViewModelFactory(
+    private val getOrderValidationUseCase: GetOrderValidationUseCase
+) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return PaymentValidationViewModel(getOrderValidationUseCase) as T
     }

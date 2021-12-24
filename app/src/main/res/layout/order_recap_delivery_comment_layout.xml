@@ -4,7 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.OrderRecapDeliveryCommentViewHolder" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.OrderRecapDeliveryCommentViewHolder" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -21,10 +24,10 @@
             android:text="@string/order_recap_delivery_comment"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            />
+            app:layout_constraintEnd_toEndOf="parent" />
 
-        <TextView android:layout_width="match_parent"
+        <TextView
+            android:layout_width="match_parent"
             style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_height="wrap_content"
             android:text="@{model.message}"

@@ -22,7 +22,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
@@ -30,16 +29,26 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class PrivateStorePasswordViewModelTest {
 
-    @Mock private lateinit var storeRepository: StoreRepository
-    @Mock private lateinit var localPreferences: LocalPreferences
-    @Mock private lateinit var saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor
+    @Mock
+    private lateinit var storeRepository: StoreRepository
+
+    @Mock
+    private lateinit var localPreferences: LocalPreferences
+
+    @Mock
+    private lateinit var saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor
     private lateinit var viewModel: PrivateStorePasswordViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
 
-        viewModel = PrivateStorePasswordViewModel(saveUserDriveStoreInteractor, localPreferences, storeRepository, store)
+        viewModel = PrivateStorePasswordViewModel(
+            saveUserDriveStoreInteractor,
+            localPreferences,
+            storeRepository,
+            store
+        )
     }
 
     @Test
@@ -48,8 +57,17 @@ class PrivateStorePasswordViewModelTest {
         val listener = mock<Listener>()
         viewModel.password.set("passw0rd")
         viewModel.listener = listener
-        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.just(true))
-        given(saveUserDriveStoreInteractor.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
+        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
+            Single.just(
+                true
+            )
+        )
+        given(
+            saveUserDriveStoreInteractor.execute(
+                any<Store>(),
+                ArgumentMatchers.isNull()
+            )
+        ).willReturn(Completable.complete())
 
         // When
         viewModel.onContinue()
@@ -63,7 +81,6 @@ class PrivateStorePasswordViewModelTest {
             assertThat(viewModel.isLoading.get()).isFalse()
         }
     }
-
 
     @Test
     fun should_invoke_listener_cancel_when_cancel() {
@@ -84,7 +101,11 @@ class PrivateStorePasswordViewModelTest {
         val listener = mock<Listener>()
         viewModel.password.set("passw0rd")
         viewModel.listener = listener
-        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.just(false))
+        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
+            Single.just(
+                false
+            )
+        )
 
         // When
         viewModel.onContinue()
@@ -104,7 +125,11 @@ class PrivateStorePasswordViewModelTest {
         val listener = mock<Listener>()
         viewModel.password.set("passw0rd")
         viewModel.listener = listener
-        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.error(RuntimeException("Test error")))
+        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(
+            Single.error(
+                RuntimeException("Test error")
+            )
+        )
 
         // When
         viewModel.onContinue()
@@ -117,5 +142,4 @@ class PrivateStorePasswordViewModelTest {
         assertThat(viewModel.isLoading.get()).isFalse()
         assertThat(viewModel.continueButtonWording.get()).isEqualTo(R.string.retry)
     }
-
 }

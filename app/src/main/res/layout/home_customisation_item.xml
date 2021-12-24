@@ -3,7 +3,8 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.home.v2.HomeCustomisationItemViewModel" />
     </data>
 
@@ -12,12 +13,14 @@
         android:layout_height="@dimen/value_72dp"
         android:orientation="vertical">
 
-        <RelativeLayout android:layout_width="match_parent"
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center_vertical">
 
 
-            <androidx.appcompat.widget.SwitchCompat android:id="@+id/checkItem"
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/checkItem"
                 android:theme="@style/ColorSwitchStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -28,7 +31,8 @@
                 android:visibility="gone" />
 
 
-            <ImageView android:id="@+id/btn_move"
+            <ImageView
+                android:id="@+id/btn_move"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
@@ -36,7 +40,8 @@
                 android:layout_marginEnd="@dimen/value_8dp"
                 android:src="@drawable/ic_drag_item_home" />
 
-            <TextView android:id="@+id/nameSection"
+            <TextView
+                android:id="@+id/nameSection"
                 style="@style/AppTheme.TextAppearance.Title.H4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -49,7 +54,8 @@
                 android:textSize="14sp"
                 tools:text="Nos Rayon" />
 
-            <TextView visible="@{model.isDisabledNow}"
+            <TextView
+                visible="@{model.isDisabledNow}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -58,7 +64,8 @@
                 android:layout_alignStart="@+id/nameSection"
                 android:text="@string/home_customisation_section_disabled" />
 
-            <View android:layout_width="match_parent"
+            <View
+                android:layout_width="match_parent"
                 android:layout_height="@dimen/value_1dp"
                 android:layout_alignParentBottom="true"
                 android:background="@color/grey_separator"></View>

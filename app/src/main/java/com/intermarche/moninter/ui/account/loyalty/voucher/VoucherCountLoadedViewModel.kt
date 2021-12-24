@@ -10,7 +10,10 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
 
-class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_count_loaded, override val variable: Int = BR.model) : BaseObservable(), AutobindedViewModel {
+class VoucherCountLoadedViewModel(
+    override val layout: Int = R.layout.voucher_count_loaded,
+    override val variable: Int = BR.model
+) : BaseObservable(), AutobindedViewModel {
 
     companion object {
         private val MONTH_FORMAT = DateTimeFormatter.ofPattern("MMMM")
@@ -24,7 +27,6 @@ class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_co
             field = value
             notifyChange()
         }
-
 
     private var preLoaded = mutableSetOf<DownloadableVoucher>()
 
@@ -98,7 +100,6 @@ class VoucherCountLoadedViewModel(override val layout: Int = R.layout.voucher_co
     val full: Boolean
         @Bindable
         get() = loaded.size >= maxLoadedVouchers
-
 
     /**
      * Remaining offers

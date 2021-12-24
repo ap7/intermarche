@@ -21,15 +21,19 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
 
-class FullFormModel(defaultCountry: Country?,
-                    countries: List<Country>,
-                    genders: List<Gender>,
-                    val validator: FormValidator = FormValidator()) : BaseObservable() {
+class FullFormModel(
+    defaultCountry: Country?,
+    countries: List<Country>,
+    genders: List<Gender>,
+    val validator: FormValidator = FormValidator()
+) : BaseObservable() {
 
     val selectableGenders = genders.map { it to it.label }
     val selectableCountries = countries.map { it to it.label }
     val maxBirthDate = legalSubscriptionBirthDate
-    @Bindable var isPro: Boolean = false
+
+    @Bindable
+    var isPro: Boolean = false
         set(value) {
             field = value
             notifyPropertyChanged(BR.isPro)
@@ -75,7 +79,7 @@ class FullFormModel(defaultCountry: Country?,
     var password: String? by bindable(null, BR.password)
 
     @get:Bindable
-    var address: String?by bindable(null, BR.address)
+    var address: String? by bindable(null, BR.address)
 
     val addressValidator = AddressField
 
@@ -96,6 +100,7 @@ class FullFormModel(defaultCountry: Country?,
     val cityValidator = CityField
 
     var onCountryChanged: ((Country?) -> Unit)? = null
+
     @get:Bindable
     var country: Account.Country? by bindable(defaultCountry, BR.country) {
         onCountryChanged?.invoke(it)

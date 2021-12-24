@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountLoadedViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountLoadedViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -24,8 +24,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:text="@{@plurals/voucher_loaded_count(model.loadedCount, model.loadedCount)}"
             style="@style/AppTheme.TextAppearance.VoucherBenefit"
-            tools:text="0 offres"
-            />
+            tools:text="0 offres" />
 
         <TextView
             android:id="@+id/preloaded_offers_count"
@@ -38,8 +37,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/loaded_offers_count"
             app:layout_constraintTop_toTopOf="parent"
             visible="@{model.preLoadedCount > 0}"
-            android:text="@{@string/voucher_preloaded_count(model.preLoadedCount)}"
-            />
+            android:text="@{@string/voucher_preloaded_count(model.preLoadedCount)}" />
 
         <TextView
             android:id="@+id/loaded_offers_max"
@@ -50,8 +48,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="30"
             android:text="@{model.displayedMax}"
-            style="@style/AppTheme.TextAppearance.VoucherBenefit.Inactive"
-            />
+            style="@style/AppTheme.TextAppearance.VoucherBenefit.Inactive" />
 
         <ProgressBar
             android:id="@+id/voucher_progress"
@@ -63,8 +60,7 @@
             style="@style/AppTheme.Progress.Horizontal.Voucher"
             fixMax="@{model.max}"
             fixProgress="@{model.loadedCount}"
-            fixSecondaryProgress="@{model.ongoingLoadedCount}"
-            />
+            fixSecondaryProgress="@{model.ongoingLoadedCount}" />
 
         <TextView
             android:layout_width="match_parent"
@@ -75,7 +71,7 @@
             tools:text="Vous pouvez encore ajouter 20 avantages d'ici la fin du mois de juin"
             textRes="@{model.remainingTextRes}"
             textArgs="@{model.remainingTextArgs}"
-            android:layout_marginTop="@dimen/value_4dp"/>
+            android:layout_marginTop="@dimen/value_4dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

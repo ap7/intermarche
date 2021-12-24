@@ -1,6 +1,11 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.ui.account.loyalty.*
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosFragment
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
@@ -37,7 +42,6 @@ interface SignUpComponent {
     fun inject(fragment: AccountCompletionFragment)
 
     fun inject(activity: CheckoutSignUpTypeActivity)
-
 
     @Subcomponent.Builder
     interface Builder {

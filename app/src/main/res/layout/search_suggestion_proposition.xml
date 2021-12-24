@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.search.SearchSuggestionPropositionsViewHolder"/>
+            type="com.intermarche.moninter.ui.search.SearchSuggestionPropositionsViewHolder" />
     </data>
 
     <TextView
@@ -20,6 +20,5 @@
         tools:text="Poisson cru"
         android:onClick="@{() -> model.onSuggestionSelected()}"
         android:background="@color/white"
-        android:foreground="?selectableItemBackground"
-        />
+        android:foreground="?selectableItemBackground" />
 </layout>

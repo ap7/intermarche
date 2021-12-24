@@ -18,19 +18,19 @@ class CollectionsExtensionTest {
 
     @Test
     fun should_be_null_or_empty_when_null() {
-        val nullList : List<Int>? = null
+        val nullList: List<Int>? = null
         Truth.assertThat(nullList.isNullOrEmpty()).isTrue()
     }
 
     @Test
     fun should_be_null_or_empty_when_empty() {
-        val nullList : List<Int>? = emptyList()
+        val nullList: List<Int>? = emptyList()
         Truth.assertThat(nullList.isNullOrEmpty()).isTrue()
     }
 
     @Test
     fun should_not_be_null_or_empty_when_1_elt() {
-        val nullList : List<Int>? = listOf(1)
+        val nullList: List<Int>? = listOf(1)
         Truth.assertThat(nullList.isNullOrEmpty()).isFalse()
     }
 }

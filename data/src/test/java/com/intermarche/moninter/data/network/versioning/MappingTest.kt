@@ -15,17 +15,20 @@ class MappingTest {
 
     @Test
     fun should_map_up_to_date() {
-        Truth.assertThat(data.json.updateToDate.toVersionInfos()).isEqualTo(data.domain.updateToDate)
+        Truth.assertThat(data.json.updateToDate.toVersionInfos())
+            .isEqualTo(data.domain.updateToDate)
     }
 
     @Test
     fun should_map_optional_update() {
-        Truth.assertThat(data.json.optionalUpdate.toVersionInfos()).isEqualTo(data.domain.optionalUpdate)
+        Truth.assertThat(data.json.optionalUpdate.toVersionInfos())
+            .isEqualTo(data.domain.optionalUpdate)
     }
 
     @Test
     fun should_map_mandatory_update() {
-        Truth.assertThat(data.json.mandatoryUpdate.toVersionInfos()).isEqualTo(data.domain.mandatoryUpdate)
+        Truth.assertThat(data.json.mandatoryUpdate.toVersionInfos())
+            .isEqualTo(data.domain.mandatoryUpdate)
     }
 
     @Test

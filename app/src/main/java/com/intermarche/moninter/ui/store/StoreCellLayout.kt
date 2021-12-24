@@ -30,7 +30,8 @@ import com.intermarche.moninter.utils.show
 import java.lang.System.currentTimeMillis
 import java.util.LinkedList
 
-class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCardView(context, attrs) {
+class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
+    GATagCardView(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
     private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
@@ -42,19 +43,23 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
     var onStoreClickListener: OnStoreClickListener? = null
 
     fun bind(model: Model, position: Int?) {
-        eventLabel = "${position?.plus(1)?:0}"
+        eventLabel = "${position?.plus(1) ?: 0}"
         eventName = context.getString(R.string.interaction_store_locator_list_choose)
-        accessModeViews = LinkedList(mutableListOf(findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
-                                                   findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
-                                                   findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }))
+        accessModeViews = LinkedList(
+            mutableListOf(
+                findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
+                findViewById<TextView>(R.id.store_locator_store_cell_mode2).apply { hide() },
+                findViewById<TextView>(R.id.store_locator_store_cell_mode3).apply { hide() }
+            )
+        )
 
         online_course.visibility = View.GONE
 
         model.storeLabel.let {
-            val storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
+            val storeName = it.toString()
+                .replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
             storeNameTextView.wording = storeName
         }
-
 
         storeDetail.wording = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
             if (it == null) {
@@ -63,7 +68,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
                 context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
             }
         }
-        val pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " + model.store.address.townLabel
+        val pdvAdress =
+            model.store.address.address + " " + model.store.address.postCode + " " + model.store.address.townLabel
         storeAdress.wording = pdvAdress
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
@@ -83,7 +89,10 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
             storeLocatorStoreCellServices.go()
         } else {
             storeLocatorStoreCellServices.show()
-            model.store.eCommerceServices.displayAccessModeViews(accessModeViews, model.canBeDelivered)
+            model.store.eCommerceServices.displayAccessModeViews(
+                accessModeViews,
+                model.canBeDelivered
+            )
         }
 
         if (model.store.isEcommerceOnly) {
@@ -91,12 +100,11 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
             online_course.setDrawableLeftRes(R.drawable.ic_course_enligne)
             online_course.show()
         } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
-            online_course.wording = resources.getString(R.string.store_locator_ecommerce_not_available)
+            online_course.wording =
+                resources.getString(R.string.store_locator_ecommerce_not_available)
             online_course.setDrawableLeftRes(R.drawable.ic_course_magasin)
             online_course.show()
         }
-
-
     }
 
     private fun storeSelected() {
@@ -107,12 +115,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
         storeChoose.setOnClickListener(null)
     }
 
-    data class Model(val store: Store,
-                     val storeLabel: CharSequence,
-                     val storeDetail: CharSequence,
-                     val distance: Int,
-                     val isUserStore: Boolean,
-                     val canBeDelivered: Boolean = true) {
+    data class Model(
+        val store: Store,
+        val storeLabel: CharSequence,
+        val storeDetail: CharSequence,
+        val distance: Int,
+        val isUserStore: Boolean,
+        val canBeDelivered: Boolean = true
+    ) {
 
         val storeId = store.id
         val position = store.address.latLon
@@ -142,16 +152,21 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
     }
 }
 
-
-internal fun TextView.formatStoreAccessModeIcon(accessMode: Store.AccessMode, storeCanBeDelivered: Boolean = true) {
+internal fun TextView.formatStoreAccessModeIcon(
+    accessMode: Store.AccessMode,
+    storeCanBeDelivered: Boolean = true
+) {
     show()
     wording = accessMode.toLabel(AndroidResources(context))
     setDrawableTop(accessMode.toImageRes())
     if (accessMode == SHIPPING && !storeCanBeDelivered) setDrawableTopAlpha(70)
 }
 
-
-internal fun List<Store.ECommerceService>.displayAccessModeViews(accessModeViews: LinkedList<TextView>, storeCanBeDelivered: Boolean = true) {
-    forEach { accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered) }
+internal fun List<Store.ECommerceService>.displayAccessModeViews(
+    accessModeViews: LinkedList<TextView>,
+    storeCanBeDelivered: Boolean = true
+) {
+    forEach {
+        accessModeViews.poll()?.formatStoreAccessModeIcon(it.accessMode, storeCanBeDelivered)
+    }
 }
-

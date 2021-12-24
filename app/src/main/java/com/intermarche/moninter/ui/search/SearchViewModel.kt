@@ -1,21 +1,15 @@
 package com.intermarche.moninter.ui.search
 
-import android.content.Context
-import android.view.ViewGroup
-import android.webkit.WebView
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -35,69 +29,79 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
-import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.empty
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
-import java.lang.Exception
-import java.util.*
+import java.util.Locale
 import kotlin.math.max
 import kotlin.properties.Delegates
+import timber.log.Timber
 
-
-class SearchViewModelFactory(private val networkInfoStream: NetworkInfoStream,
-                             private val productSearchRepository: ProductSearchRepository,
-                             private val shoppingCart: ShoppingCart,
-                             private val storesManager: UserStoresManager,
-                             private val locale: Locale,
-                             private val resources: AndroidResources,
-                             private val exceptionReporter: ExceptionReporter,
-                             private val userSession: UserSession,
-                             private val tagContext: TagContext,
-                             private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                             private val remoteParamsUseCase: RemoteParamsUseCase,
-                             private val luckyCartUseCase: LuckyCartUseCase,
-                             private val retailMediaUseCase: RetailMediaUseCase) {
+class SearchViewModelFactory(
+    private val networkInfoStream: NetworkInfoStream,
+    private val productSearchRepository: ProductSearchRepository,
+    private val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager,
+    private val locale: Locale,
+    private val resources: AndroidResources,
+    private val exceptionReporter: ExceptionReporter,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+    private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    private val retailMediaUseCase: RetailMediaUseCase
+) {
     fun supply(): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession, tagContext, getHomeGalleriesInteractor, modeFilter = SEARCH, remoteParamsUseCase = remoteParamsUseCase, luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
+        return SearchViewModel(
+            networkInfoStream,
+            productSearchRepository,
+            shoppingCart,
+            storesManager,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession,
+            tagContext,
+            getHomeGalleriesInteractor,
+            modeFilter = SEARCH,
+            remoteParamsUseCase = remoteParamsUseCase,
+            luckyCartUseCase = luckyCartUseCase,
+            retailMediaUseCase = retailMediaUseCase
+        )
     }
 }
 
-class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
-                      private val productSearchRepository: ProductSearchRepository,
-                      override val shoppingCart: ShoppingCart,
-                      private val storesManager: UserStoresManager,
-                      locale: Locale,
-                      val resources: AndroidResources,
-                      private val exceptionReporter: ExceptionReporter,
-                      userSession: UserSession,
-                      tagContext: TagContext,
-                      private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                      override val remoteParamsUseCase: RemoteParamsUseCase,
-                      modeFilter: Mode,
-                      luckyCartUseCase: LuckyCartUseCase,
-                      private val retailMediaUseCase: RetailMediaUseCase) : BaseViewModelProductList<Any?>(productListRepository = productSearchRepository,
-        shoppingCart = shoppingCart,
-        storesManager = storesManager,
-        userSession = userSession,
-        tagContext = tagContext,
-        resources = resources,
-        luckyCartUseCase = luckyCartUseCase,
-        exceptionReporter = exceptionReporter,
-        locale = locale,
-        modeFilter = modeFilter,
-        remoteParamsUseCase = remoteParamsUseCase) {
+class SearchViewModel(
+    private val networkInfoStream: NetworkInfoStream,
+    private val productSearchRepository: ProductSearchRepository,
+    override val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager,
+    locale: Locale,
+    val resources: AndroidResources,
+    private val exceptionReporter: ExceptionReporter,
+    userSession: UserSession,
+    tagContext: TagContext,
+    private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+    override val remoteParamsUseCase: RemoteParamsUseCase,
+    modeFilter: Mode,
+    luckyCartUseCase: LuckyCartUseCase,
+    private val retailMediaUseCase: RetailMediaUseCase
+) : BaseViewModelProductList<Any?>(
+    productListRepository = productSearchRepository,
+    shoppingCart = shoppingCart,
+    storesManager = storesManager,
+    userSession = userSession,
+    tagContext = tagContext,
+    resources = resources,
+    luckyCartUseCase = luckyCartUseCase,
+    exceptionReporter = exceptionReporter,
+    locale = locale,
+    modeFilter = modeFilter,
+    remoteParamsUseCase = remoteParamsUseCase
+) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
     private val _luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
@@ -108,15 +112,14 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
             if (newValue.isNotBlank()) {
                 luckyCartDisposable.clear()
                 luckyCartDisposable += loadLuckyCartBanner(newValue)
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe({
-                            _luckyCartAd.value = it
-                        }, {
-                            Timber.e(it)
-                            _luckyCartAd.value = null
-                        })
-
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                        _luckyCartAd.value = it
+                    }, {
+                        Timber.e(it)
+                        _luckyCartAd.value = null
+                    })
             }
         }
     }
@@ -130,7 +133,6 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         } else {
             ProductList.EMPTY_PRODUCT_LIST
         }
-
     }
 
     var currentSearchKeyWord = ""
@@ -149,19 +151,25 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         onShelvesClick.value = Unit
     }
 
-    fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
+    fun observeNetworkInfo(): Single<NetworkInfo> =
+        networkInfoStream.observeNetworkInfo().firstOrError()
 
-    fun setSearchQuery(query: String,
-                       filters: List<Query.Filter>) {
-        queryParams.accept(QueryParamsSearch(page = 1,
+    fun setSearchQuery(
+        query: String,
+        filters: List<Query.Filter>
+    ) {
+        queryParams.accept(
+            QueryParamsSearch(
+                page = 1,
                 searchText = query,
                 filters = filters,
-                totalPages = max(lastProductList.totalPageCount, 1)))
+                totalPages = max(lastProductList.totalPageCount, 1)
+            )
+        )
         currentSearchKeyWord = query
     }
 
-
-    fun fetchDyptique(selectedFilters: List<Query.Filter>,userAgent:String?): Single<Dyptique> {
+    fun fetchDyptique(selectedFilters: List<Query.Filter>, userAgent: String?): Single<Dyptique> {
         val shouldCheckForUpdate = if (lastDyptiqueSearchKeyWordSent.isEmpty()) {
             true
         } else {
@@ -170,27 +178,32 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         lastDyptiqueSearchKeyWordSent = currentSearchKeyWord
         lastFilterDyptiqueSent = selectedFilters.firstOrNull()?.id
 
-        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(RetailMediaRequest(searchKeyword = lastDyptiqueSearchKeyWordSent, filterId = lastFilterDyptiqueSent, userAgent = userAgent))
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread()) else Single.error(DyptiqueNoNeedForUpdate())
-
+        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(
+            RetailMediaRequest(
+                searchKeyword = lastDyptiqueSearchKeyWordSent,
+                filterId = lastFilterDyptiqueSent,
+                userAgent = userAgent
+            )
+        )
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()) else Single.error(DyptiqueNoNeedForUpdate())
     }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {
 
         return storesManager.getStoreOrError()
-                .flatMap {
-                    productSearchRepository.getProductByQuery(it.id, Query(query))
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .map { it.filters.filter { filter -> filters.contains(filter.id.toIntOrNull()) } }
+            .flatMap {
+                productSearchRepository.getProductByQuery(it.id, Query(query))
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .map { it.filters.filter { filter -> filters.contains(filter.id.toIntOrNull()) } }
     }
 
-
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-    fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? = shoppingCart[idPdrouct, offerId]
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
+    fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? =
+        shoppingCart[idPdrouct, offerId]
 
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)
     override fun onCleared() {
@@ -200,6 +213,3 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 }
 
 class DyptiqueNoNeedForUpdate : Throwable("No need for update in Dyptique")
-
-
-

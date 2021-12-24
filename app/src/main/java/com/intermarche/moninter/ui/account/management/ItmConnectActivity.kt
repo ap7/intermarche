@@ -13,12 +13,11 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
 class ItmConnectActivity : BaseActivity() {
 
-    //===============================================
+    // ===============================================
     // Companion object
-    //===============================================
+    // ===============================================
 
     companion object {
         const val FAIL_RESULT_CODE = 4
@@ -27,16 +26,17 @@ class ItmConnectActivity : BaseActivity() {
         fun createIntent(source: Activity) = source.intentFor<ItmConnectActivity>()
     }
 
-    //===============================================
+    // ===============================================
     // Fields
-    //===============================================
+    // ===============================================
 
-    @Inject lateinit var factory: ItmConnectViewModelFactory
+    @Inject
+    lateinit var factory: ItmConnectViewModelFactory
     private val viewModel by viewModels<ItmConnectViewModel> { factory }
 
-    //===============================================
+    // ===============================================
     // Lifecycle
-    //===============================================
+    // ===============================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,7 +58,7 @@ class ItmConnectActivity : BaseActivity() {
         super.onActivityResult(requestCode, resultCode, data)
     }
 
-    //on case of error when loading user info
+    // on case of error when loading user info
     override fun onSignOut() {
         finishWithResult(FAIL_RESULT_CODE)
     }
@@ -67,9 +67,9 @@ class ItmConnectActivity : BaseActivity() {
         return false
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun onRedirection(redirection: ItmConnectRedirections) {
         when (redirection) {
@@ -84,4 +84,3 @@ class ItmConnectActivity : BaseActivity() {
         finish()
     }
 }
-

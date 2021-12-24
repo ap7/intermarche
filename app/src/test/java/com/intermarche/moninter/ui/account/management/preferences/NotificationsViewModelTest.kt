@@ -26,7 +26,6 @@ import org.junit.Before
 import org.junit.Test
 import org.mockito.Mockito.verify
 
-
 class NotificationsViewModelTest {
 
     private val updateUseCase: UpdateOptInsUseCase = mock()
@@ -44,7 +43,6 @@ class NotificationsViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
     }
 
-
     @Test
     fun should_be_loading_with_local_prefs_when_refresh_was_called() {
         // Given
@@ -52,12 +50,27 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
-        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = false, sms = false, mail = true, groupement = true, emailItm = true, emailPartner = false, smsItm = true, smsPartner = false, shareDetails = true),
-                newsletterOptions = options,
-                accountOptOuts = OptOuts()
-        )))
+        val options =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
+                OptinStatus(
+                    accountOptins = Optins(
+                        email = false,
+                        sms = false,
+                        mail = true,
+                        groupement = true,
+                        emailItm = true,
+                        emailPartner = false,
+                        smsItm = true,
+                        smsPartner = false,
+                        shareDetails = true
+                    ),
+                    newsletterOptions = options,
+                    accountOptOuts = OptOuts()
+                )
+            )
+        )
 
         // When
         viewModel.initialize()
@@ -82,12 +95,27 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
-        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
-                newsletterOptions = options,
-                accountOptOuts = OptOuts()
-        )))
+        val options =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
+                OptinStatus(
+                    accountOptins = Optins(
+                        email = true,
+                        sms = true,
+                        mail = true,
+                        groupement = true,
+                        emailItm = false,
+                        emailPartner = false,
+                        smsItm = false,
+                        smsPartner = false,
+                        shareDetails = true
+                    ),
+                    newsletterOptions = options,
+                    accountOptOuts = OptOuts()
+                )
+            )
+        )
         given(updateUseCase.set(any())).willReturn(Completable.complete())
 
         // When
@@ -106,12 +134,27 @@ class NotificationsViewModelTest {
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
-        val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher,  storeNews = null)
-        given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
-                newsletterOptions = options,
-                accountOptOuts = OptOuts()
-        )))
+        val options =
+            NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
+                OptinStatus(
+                    accountOptins = Optins(
+                        email = true,
+                        sms = true,
+                        mail = true,
+                        groupement = true,
+                        emailItm = false,
+                        emailPartner = false,
+                        smsItm = false,
+                        smsPartner = false,
+                        shareDetails = true
+                    ),
+                    newsletterOptions = options,
+                    accountOptOuts = OptOuts()
+                )
+            )
+        )
         given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
 
         // When
@@ -128,13 +171,25 @@ class NotificationsViewModelTest {
         // Given
         val listener = mock<Listener>()
         viewModel.listener = listener
-        given(getUseCase.get(any())).willReturn(Single.just(
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
-                        accountOptOuts = OptOuts()
+                    accountOptins = Optins(
+                        email = false,
+                        sms = false,
+                        mail = true,
+                        shareDetails = true,
+                        groupement = true,
+                        emailItm = false,
+                        emailPartner = false,
+                        smsItm = false,
+                        smsPartner = false
+                    ),
+                    newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
+                    accountOptOuts = OptOuts()
                 )
-        ))
+            )
+        )
         given(updateUseCase.set(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
 
         // When
@@ -150,13 +205,25 @@ class NotificationsViewModelTest {
     @Test
     fun `should_disable_mobile_notifs_when_system_notifs_are_disabled`() {
         // Given
-        given(getUseCase.get(any())).willReturn(Single.just(
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
-                        accountOptOuts = OptOuts()
+                    accountOptins = Optins(
+                        email = false,
+                        sms = false,
+                        mail = true,
+                        shareDetails = true,
+                        groupement = true,
+                        emailItm = false,
+                        emailPartner = false,
+                        smsItm = false,
+                        smsPartner = false
+                    ),
+                    newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
+                    accountOptOuts = OptOuts()
                 )
-        ))
+            )
+        )
         given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
 
         // When
@@ -164,19 +231,30 @@ class NotificationsViewModelTest {
 
         // Then
         assertThat(viewModel.form.mobileNotifications).isFalse()
-
     }
 
     @Test
     fun `should_enable_mobile_notifs_when_system_notifs_are_enabled`() {
         // Given
-        given(getUseCase.get(any())).willReturn(Single.just(
+        given(getUseCase.get(any())).willReturn(
+            Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null,  storeNews = null),
-                        accountOptOuts = OptOuts()
+                    accountOptins = Optins(
+                        email = false,
+                        sms = false,
+                        mail = true,
+                        shareDetails = true,
+                        groupement = true,
+                        emailItm = false,
+                        emailPartner = false,
+                        smsItm = false,
+                        smsPartner = false
+                    ),
+                    newsletterOptions = NewsletterOptions(null, null, null, storeNews = null),
+                    accountOptOuts = OptOuts()
                 )
-        ))
+            )
+        )
         given(notificationManager.isSystemNotificationEnabled()).willReturn(true)
 
         // When
@@ -184,6 +262,5 @@ class NotificationsViewModelTest {
 
         // Then
         assertThat(viewModel.form.mobileNotifications).isTrue()
-
     }
 }

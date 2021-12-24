@@ -9,7 +9,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.ui.utils.databinding.setGray
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -19,20 +18,23 @@ import kotlinx.android.synthetic.main.product_details_header_images.view.*
 class ProductDetailsImageFragment : BaseFragment() {
 
     companion object {
-        fun newInstance(viewModel: ProductDetailsImageFragmentViewModel) = ProductDetailsImageFragment().apply { arguments = Bundle().apply { putParcelable(VIEW_MODEL, viewModel) } }
+        fun newInstance(viewModel: ProductDetailsImageFragmentViewModel) =
+            ProductDetailsImageFragment().apply {
+                arguments = Bundle().apply { putParcelable(VIEW_MODEL, viewModel) }
+            }
 
         private const val VIEW_MODEL = "view model"
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     var viewModel: ProductDetailsImageFragmentViewModel? = null
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -42,23 +44,41 @@ class ProductDetailsImageFragment : BaseFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.product_details_header_images, container, false)
         viewModel?.let { viewModel ->
-            view.product_details_image.loadUrl(viewModel.imageUrls[viewModel.position], ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
+            view.product_details_image.loadUrl(
+                viewModel.imageUrls[viewModel.position],
+                ImageOption.placeholder(R.drawable.bg_product_placeholder),
+                ImageOption.error(R.drawable.ic_product_error)
+            )
             if (viewModel.isClickable) {
                 view.setOnClickListener {
-                    this.activity?.let { it1 -> ProductImageZoomActivity.createIntent(it1, viewModel.imageUrls.toTypedArray(), viewModel.position) }?.let { it2 -> goTo(it2) }
+                    this.activity?.let { it1 ->
+                        ProductImageZoomActivity.createIntent(
+                            it1,
+                            viewModel.imageUrls.toTypedArray(),
+                            viewModel.position
+                        )
+                    }?.let { it2 -> goTo(it2) }
                 }
             }
             view.product_details_image.alpha = if (viewModel.gray) 0.5F else 1.0F
-         }
+        }
 
         return view
     }
 }
 
 @Parcelize
-class ProductDetailsImageFragmentViewModel(val imageUrls: List<String>, val position: Int, val isClickable: Boolean,val gray:Boolean) : Parcelable
+class ProductDetailsImageFragmentViewModel(
+    val imageUrls: List<String>,
+    val position: Int,
+    val isClickable: Boolean,
+    val gray: Boolean
+) : Parcelable

@@ -14,11 +14,14 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-
 /**
  * Shows a certain amount of cadis icons in line, to represent a number of visits.
  */
-class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : View(context, attrs, defStyleAttr) {
+class OngoingVisitsView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
 
     private val visitedColor = ContextCompat.getColor(context, R.color.benefit_loyalty_card)
     private val notVisitedColor = ContextCompat.getColor(context, R.color.grey_shade)
@@ -42,8 +45,10 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
      * then tint each drawable properly.
      * *********************************************/
     private val cadisDrawable = ContextCompat.getDrawable(context, R.drawable.ic_cadis)
-    private val cadisDrawableVisited = ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(visitedColor)
-    private val cadisDrawableUnvisited = ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(notVisitedColor)
+    private val cadisDrawableVisited =
+        ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(visitedColor)
+    private val cadisDrawableUnvisited =
+        ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(notVisitedColor)
 
     private val distanceBetweenCadis: Int
     private val drawableSpacing: Int
@@ -76,7 +81,11 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
         }
 
     private fun updateContentDesc() {
-        contentDescription = resources.getString(R.string.loyalty_ongoing_visits_content_desc, currentCadisCount, maxCadisCount)
+        contentDescription = resources.getString(
+            R.string.loyalty_ongoing_visits_content_desc,
+            currentCadisCount,
+            maxCadisCount
+        )
     }
 
     /* *********************************************
@@ -84,9 +93,16 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
      * *********************************************/
     init {
         val styleAttrs = context.obtainStyledAttributes(attrs, R.styleable.OngoingVisitsView)
-        distanceBetweenCadis = styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_spacing, resources.getDimensionPixelSize(R.dimen.value_8dp))
-        drawableSpacing = styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_drawableSpacing, 0)
-        fontSize = styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_fontSize, resources.getDimensionPixelSize(R.dimen.value_16dp))
+        distanceBetweenCadis = styleAttrs.getDimensionPixelSize(
+            R.styleable.OngoingVisitsView_spacing,
+            resources.getDimensionPixelSize(R.dimen.value_8dp)
+        )
+        drawableSpacing =
+            styleAttrs.getDimensionPixelSize(R.styleable.OngoingVisitsView_drawableSpacing, 0)
+        fontSize = styleAttrs.getDimensionPixelSize(
+            R.styleable.OngoingVisitsView_fontSize,
+            resources.getDimensionPixelSize(R.dimen.value_16dp)
+        )
         visitedPaint.textSize = fontSize.toFloat()
         notVisitedPaint.textSize = fontSize.toFloat()
         columns = styleAttrs.getInt(R.styleable.OngoingVisitsView_cadisColumns, 2)
@@ -101,27 +117,37 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
         styleAttrs.recycle()
     }
 
-
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = when (widthMeasureSpec) {
-            MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(suggestedMinimumWidth, widthMeasureSpec)
+            MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(
+                suggestedMinimumWidth,
+                widthMeasureSpec
+            )
             else -> computeWidth()
         }
         val height = when (heightMeasureSpec) {
-            MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(suggestedMinimumHeight, heightMeasureSpec)
+            MeasureSpec.EXACTLY, MeasureSpec.AT_MOST -> getDefaultSize(
+                suggestedMinimumHeight,
+                heightMeasureSpec
+            )
             else -> computeHeight()
         }
         setMeasuredDimension(width, height)
     }
 
     private fun computeWidth(): Int {
-        return cadisDrawable?.let { paddingLeft + paddingRight + it.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(nbHorizontalCadis - 1, 0) } ?: 0
+        return cadisDrawable?.let {
+            paddingLeft + paddingRight + it.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(
+                nbHorizontalCadis - 1,
+                0
+            )
+        } ?: 0
     }
 
     private fun computeHeight(): Int {
-        return cadisDrawable?.let { paddingTop + (drawableSpacing * 2 + it.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom } ?: 0
+        return cadisDrawable?.let { paddingTop + (drawableSpacing * 2 + it.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom }
+            ?: 0
     }
-
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -149,11 +175,15 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
             canvas.drawText(text, currentX + xOffset, startTextY, paint)
 
             // Cadis
-            val currentDrawable = if (currentCadis > currentCadisCount) cadisDrawableUnvisited else cadisDrawableVisited
-            currentDrawable?.setBounds(currentX, startCadisY, currentX + cadisWidth, startCadisY + cadisHeight)
+            val currentDrawable =
+                if (currentCadis > currentCadisCount) cadisDrawableUnvisited else cadisDrawableVisited
+            currentDrawable?.setBounds(
+                currentX,
+                startCadisY,
+                currentX + cadisWidth,
+                startCadisY + cadisHeight
+            )
             currentDrawable?.draw(canvas)
-
         }
     }
-
 }

@@ -2,10 +2,22 @@ package com.intermarche.moninter.ui.shared.composable
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.*
 import androidx.compose.material.Button
+import androidx.compose.material.Icon
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Surface
+import androidx.compose.material.Text
+import androidx.compose.material.TextButton
+import androidx.compose.material.TopAppBar
+import androidx.compose.material.Typography
+import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -28,7 +40,7 @@ fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colors = lightColors(
             primary = colorResource(R.color.intermarche_red)
-            ),
+        ),
         typography = Typography(
             body1 = TextStyle(
                 fontFamily = RegularOpen,
@@ -59,7 +71,8 @@ fun MonInterTheme(content: @Composable () -> Unit) {
                 fontSize = 13.sp
             )
         ),
-        content = content)
+        content = content
+    )
 }
 
 @Composable
@@ -68,12 +81,12 @@ fun BodyText(
     textAlign: TextAlign? = null,
     modifier: Modifier = Modifier
 ) {
-   Text(
-       toAnnotatedString(label),
-       style = MaterialTheme.typography.body1,
-       textAlign = textAlign,
-       modifier = modifier
-   )
+    Text(
+        toAnnotatedString(label),
+        style = MaterialTheme.typography.body1,
+        textAlign = textAlign,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -81,13 +94,13 @@ fun Legend(
     label: Any,
     modifier: Modifier = Modifier
 ) {
-   Text(
-       toAnnotatedString(label),
-       style = MaterialTheme.typography.body1,
-       fontSize = 11.sp,
-       color = colorResource(id = R.color.text_light),
-       modifier = modifier
-   )
+    Text(
+        toAnnotatedString(label),
+        style = MaterialTheme.typography.body1,
+        fontSize = 11.sp,
+        color = colorResource(id = R.color.text_light),
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -103,7 +116,6 @@ fun H4(
         modifier = modifier
     )
 }
-
 
 @Composable
 fun H5(
@@ -124,61 +136,76 @@ fun PrimaryButton(
     label: Any,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    enabled:Boolean = true,
-    contentDesc : String = toContentDescription(label = label)) {
+    enabled: Boolean = true,
+    contentDesc: String = toContentDescription(label = label)
+) {
     Button(
-        onClick = onClick?: {},
+        onClick = onClick ?: {},
         modifier = modifier,
         enabled = enabled,
-        elevation = null) {
+        elevation = null
+    ) {
         Text(
             toAnnotatedString(label),
-             modifier = Modifier.semantics { contentDescription = contentDesc })
+            modifier = Modifier.semantics { contentDescription = contentDesc }
+        )
     }
 }
-
 
 @Composable
 fun SecondaryButton(
     label: Any,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled:Boolean = true,
-    contentDesc : String = toContentDescription(label = label)) {
+    enabled: Boolean = true,
+    contentDesc: String = toContentDescription(label = label)
+) {
     TextButton(
         modifier = modifier.alpha(if (enabled) 1F else 0.5F),
         onClick = onClick,
-        enabled = enabled) {
-        Text(toAnnotatedString(label = label),
-            modifier = Modifier.semantics { contentDescription = contentDesc })
+        enabled = enabled
+    ) {
+        Text(
+            toAnnotatedString(label = label),
+            modifier = Modifier.semantics { contentDescription = contentDesc }
+        )
     }
 }
 
 @Composable
 fun TopAppBarBack(
     onBack: () -> Unit,
-    title: String) {
+    title: String
+) {
     TopAppBar(
         title = { Text(title) },
-        navigationIcon = { Icon(
-            painterResource(R.drawable.ic_arrow_back), null,
-            modifier = Modifier
-                .clickable(onClick = onBack)
-                .padding(16.dp)
-        )},
-        backgroundColor = Color.White)
+        navigationIcon = {
+            Icon(
+                painterResource(R.drawable.ic_arrow_back), null,
+                modifier = Modifier
+                    .clickable(onClick = onBack)
+                    .padding(16.dp)
+            )
+        },
+        backgroundColor = Color.White
+    )
 }
 
-
-
 @Composable
-fun Chips(label: String, contentDesc: String = label, onClick: (Boolean) -> Unit, state: Query.FilterState) {
-    val color = colorResource(id =
-    when(state) {
-        Query.FilterState.SELECTED -> R.color.red_itm
-        Query.FilterState.ENABLED -> R.color.black
-        Query.FilterState.DISABLED -> R.color.light_border
-    })
+fun Chips(
+    label: String,
+    contentDesc: String = label,
+    onClick: (Boolean) -> Unit,
+    state: Query.FilterState
+) {
+    val color = colorResource(
+        id =
+        when (state) {
+            Query.FilterState.SELECTED -> R.color.red_itm
+            Query.FilterState.ENABLED -> R.color.black
+            Query.FilterState.DISABLED -> R.color.light_border
+        }
+    )
 
     Surface(
         shape = RoundedCornerShape(8.dp),
@@ -204,15 +231,12 @@ fun Chips(label: String, contentDesc: String = label, onClick: (Boolean) -> Unit
     }
 }
 
-
-
 @Preview
 @Composable
 fun DesignSystem() {
     MonInterTheme {
         Column(
             modifier = Modifier
-
                 .padding(16.dp)
         ) {
             Text("Couleurs", style = MaterialTheme.typography.h2)
@@ -234,7 +258,7 @@ fun DesignSystem() {
             Spacer(Modifier.height(16.dp))
             SecondaryButton(onClick = {}, label = "Secondary disabled", enabled = false)
             Spacer(Modifier.height(16.dp))
-            SecondaryButton(onClick = {}, label = "Secondary",enabled = true)
+            SecondaryButton(onClick = {}, label = "Secondary", enabled = true)
             Spacer(Modifier.height(16.dp))
 
             Spacer(Modifier.height(16.dp))

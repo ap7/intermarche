@@ -8,24 +8,31 @@ import androidx.room.Query
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Single
-import retrofit2.http.DELETE
 
 @Dao
 interface SmartConsoPreferencesQuestionnaireDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAnswers(vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?): Completable
+    fun insertAnswers(
+        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?
+    ): Completable
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAnswer(questionnaireAnsweredEvent: SmartConsoPreferencesQuestionnaireAnsweredEvent): Completable
 
     @Query("select * from QUESTION_ANSWERS_EVENT where questionId= :questionId AND accountId=:accountId LIMIT 1")
-    fun getAnswerByQuestionId(questionId: Int, accountId: String): Flowable<SmartConsoPreferencesQuestionnaireAnsweredEvent>
+    fun getAnswerByQuestionId(
+        questionId: Int,
+        accountId: String
+    ): Flowable<SmartConsoPreferencesQuestionnaireAnsweredEvent>
 
     @Query("select * from QUESTION_ANSWERS_EVENT where accountId=:accountId")
     fun getAllAnswers(accountId: String): Single<List<SmartConsoPreferencesQuestionnaireAnsweredEvent>>
 
     @Query("select * from QUESTION_ANSWERS_EVENT where accountId=:accountId AND synced=:synced")
-    fun getAllAnswers(accountId: String, synced: Boolean): Single<List<SmartConsoPreferencesQuestionnaireAnsweredEvent>>
+    fun getAllAnswers(
+        accountId: String,
+        synced: Boolean
+    ): Single<List<SmartConsoPreferencesQuestionnaireAnsweredEvent>>
 
     @Query("delete from QUESTION_ANSWERS_EVENT where accountId=:accountId")
     fun deleteAllAnswers(accountId: String): Int
@@ -34,7 +41,7 @@ interface SmartConsoPreferencesQuestionnaireDao {
     fun deleteAllSyncedAnswers(accountId: String, synced: Boolean): Int
 
     @Delete
-    fun deleteAnswers (vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?):Single<Int>
-
-
+    fun deleteAnswers(
+        vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?
+    ): Single<Int>
 }

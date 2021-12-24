@@ -9,7 +9,7 @@ import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.databinding.DeliveryOwnBagsDialogBinding
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 
-class OwnBagsDialogFragment: DialogFragment() {
+class OwnBagsDialogFragment : DialogFragment() {
     companion object {
         fun newInstance() = OwnBagsDialogFragment()
     }

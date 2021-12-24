@@ -26,7 +26,10 @@ import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
-internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: List<Account.Country>): Account {
+internal fun AccountJson.toAccount(
+    genders: List<Account.Gender>,
+    countries: List<Account.Country>
+): Account {
     val corporationLocal = corporation?.let {
         if (it.companyName != null && it.siren != null)
             Account.Corporation(companyName = it.companyName, siren = it.siren) else null
@@ -34,82 +37,102 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
     val birthDate = birthDate?.let { DateFormatter.parse(it) }
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
-    val address = if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
-        BillingAddress(address, postCode, city, countries.find { it.code == country }!!, building, sublocality, floor?.toFloor()) else null
+    val address =
+        if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
+            BillingAddress(
+                address,
+                postCode,
+                city,
+                countries.find { it.code == country }!!,
+                building,
+                sublocality,
+                floor?.toFloor()
+            ) else null
 
     return Account(
-            storeId = storeId,
-            cellPhone = cellPhone,
-            phone = phone,
-            lastName = lastName,
-            firstName = firstName,
-            birthDate = birthDate,
-            email = email,
-            password = password,
-            address = address,
-            optins = optins?.toOptIns(),
-            optOuts = optOuts?.toOptouts(),
-            corporation = corporationLocal,
-            isPro = corporationLocal != null,
-            gender = genders.find { it.value == gender },
-            isLoyaltyPending = isLoyaltyPending,
-            loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId),
-            storeLoyaltyStatus = this.pdvFidOK?.toBoolean(),
-            loyaltyStatus = this.fidOK?.toBoolean())
-}
-
-internal fun AccountRequest.toJson() = AccountJson(
         storeId = storeId,
         cellPhone = cellPhone,
         phone = phone,
-        gender = gender?.value,
         lastName = lastName,
         firstName = firstName,
         birthDate = birthDate,
         email = email,
         password = password,
-        oldPassword = oldPassword,
         address = address,
-        building = building,
-        sublocality = sublocality,
-        floor = floor?.serverValue,
-        postCode = postCode,
-        city = city,
-        country = country?.code,
-        addressValidationDate = DateFormatter.format(LocalDate.now()),
-        emailValidationDate = DateFormatter.format(LocalDate.now()),
-        addressValidationStatus = 4,
-        loyaltyCardNumber = loyaltyCardNumber,
-        loyaltyStoreId = loyaltyStoreId,
-        isCreatingLoyaltyCard = isCreatingLoyaltyCard,
-        loyaltyCardStatus = loyaltyCardStatus,
-        optins = optins?.run {
-            listOfNotNull(email?.let { AccountJson.OptinJson(OPTIN_EMAIL, it) },
-                          sms?.let { AccountJson.OptinJson(OPTIN_SMS, it) },
-                          mail?.let { AccountJson.OptinJson(OPTIN_MAIL, it) },
-                          shareDetails?.let { AccountJson.OptinJson(OPTIN_SHARE, it) },
-                          groupement?.let { AccountJson.OptinJson(OPTIN_GROUPEMENT, it) },
-                          phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) },
-                          emailItm?.let { AccountJson.OptinJson(OPTIN_EMAIL_ITM, it) },
-                          smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
-                          emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
-                          smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) },
-                          smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) }
-            )
-        },
-        optOuts = optouts?.run {
-            listOfNotNull(communications?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
-                          navigation?.let { AccountJson.OptoutJson(OPTOUT_NAVIGATION, it) },
-                          cibling?.let { AccountJson.OptoutJson(OPTOUT_CIBLING, it) }
-            )
-        },
-        corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) },
-        fidOK = null,
-        pdvFidOK = null,
-        attachCard = attachLSCard,
-        activateCard = activeCard,
-        cgus = listOfTos?.map { it.toJson() } ?: emptyList())
+        optins = optins?.toOptIns(),
+        optOuts = optOuts?.toOptouts(),
+        corporation = corporationLocal,
+        isPro = corporationLocal != null,
+        gender = genders.find { it.value == gender },
+        isLoyaltyPending = isLoyaltyPending,
+        loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(
+            cardNumber = loyaltyCardNumber,
+            storeId = loyaltyStoreId
+        ),
+        storeLoyaltyStatus = this.pdvFidOK?.toBoolean(),
+        loyaltyStatus = this.fidOK?.toBoolean()
+    )
+}
 
+internal fun AccountRequest.toJson() = AccountJson(
+    storeId = storeId,
+    cellPhone = cellPhone,
+    phone = phone,
+    gender = gender?.value,
+    lastName = lastName,
+    firstName = firstName,
+    birthDate = birthDate,
+    email = email,
+    password = password,
+    oldPassword = oldPassword,
+    address = address,
+    building = building,
+    sublocality = sublocality,
+    floor = floor?.serverValue,
+    postCode = postCode,
+    city = city,
+    country = country?.code,
+    addressValidationDate = DateFormatter.format(LocalDate.now()),
+    emailValidationDate = DateFormatter.format(LocalDate.now()),
+    addressValidationStatus = 4,
+    loyaltyCardNumber = loyaltyCardNumber,
+    loyaltyStoreId = loyaltyStoreId,
+    isCreatingLoyaltyCard = isCreatingLoyaltyCard,
+    loyaltyCardStatus = loyaltyCardStatus,
+    optins = optins?.run {
+        listOfNotNull(
+            email?.let { AccountJson.OptinJson(OPTIN_EMAIL, it) },
+            sms?.let { AccountJson.OptinJson(OPTIN_SMS, it) },
+            mail?.let { AccountJson.OptinJson(OPTIN_MAIL, it) },
+            shareDetails?.let { AccountJson.OptinJson(OPTIN_SHARE, it) },
+            groupement?.let { AccountJson.OptinJson(OPTIN_GROUPEMENT, it) },
+            phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) },
+            emailItm?.let { AccountJson.OptinJson(OPTIN_EMAIL_ITM, it) },
+            smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
+            emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
+            smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) },
+            smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) }
+        )
+    },
+    optOuts = optouts?.run {
+        listOfNotNull(
+            communications?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
+            navigation?.let { AccountJson.OptoutJson(OPTOUT_NAVIGATION, it) },
+            cibling?.let { AccountJson.OptoutJson(OPTOUT_CIBLING, it) }
+        )
+    },
+    corporation = corporation?.let {
+        AccountJson.CorporationJson(
+            companyName = it.companyName,
+            siren = it.siren
+        )
+    },
+    fidOK = null,
+    pdvFidOK = null,
+    attachCard = attachLSCard,
+    activateCard = activeCard,
+    cgus = listOfTos?.map { it.toJson() } ?: emptyList()
+)
 
 private val Floor.serverValue: String?
     get() = when (this) {
@@ -148,82 +171,88 @@ private fun TosData.toJson(): TosDataJson {
 internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
     val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
     return UserAddresses(
-            billingAddresses = billingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) },
-            shippingAddresses = shippingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) }
+        billingAddresses = billingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) },
+        shippingAddresses = shippingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) }
     )
 }
 
-internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress = UserAddress(
-        id = id?:0,
-        isMainAddress = isMainAddress?:false,
-        label = label?:"",
+internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress =
+    UserAddress(
+        id = id ?: 0,
+        isMainAddress = isMainAddress ?: false,
+        label = label ?: "",
         addressInfo = UserAddressInfo(
-                floor = address1?.toFloor(),
-                building = address2,
-                mainAddress = address3,
-                postBox = address4,
-                cityName = cityName,
-                zipCode = zipCode,
-                country = countryCode.toCountry(countries),
-                isGroundFloor = isGroundFloor
-                        ?: false,
-                isFlat = isFlat ?: false,
-                hasElevator = hasElevator ?: false,
-                digiCode = digiCode,
-                adviceForDeliveryMan = adviceForDeliveryMan
+            floor = address1?.toFloor(),
+            building = address2,
+            mainAddress = address3,
+            postBox = address4,
+            cityName = cityName,
+            zipCode = zipCode,
+            country = countryCode.toCountry(countries),
+            isGroundFloor = isGroundFloor
+                ?: false,
+            isFlat = isFlat ?: false,
+            hasElevator = hasElevator ?: false,
+            digiCode = digiCode,
+            adviceForDeliveryMan = adviceForDeliveryMan
         ),
-        userInfo = UserInfo(firstName?:"", lastName?:"", mobilePhoneNumber, homePhoneNumber)
-)
+        userInfo = UserInfo(firstName ?: "", lastName ?: "", mobilePhoneNumber, homePhoneNumber)
+    )
 
-internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(address = address3 ?: "",
-                                                                                                zipCode = zipCode,
-                                                                                                city = cityName,
-                                                                                                country = countryCode.toCountry(countries),
-                                                                                                building = address2,
-                                                                                                sublocality = address4,
-                                                                                                floor = address1?.toFloor())
+internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(
+    address = address3 ?: "",
+    zipCode = zipCode,
+    city = cityName,
+    country = countryCode.toCountry(countries),
+    building = address2,
+    sublocality = address4,
+    floor = address1?.toFloor()
+)
 
 internal fun UserAddress.toJson() = UserAddressJson(
-        id = id,
-        address1 = addressInfo.floor?.serverValue,
-        address2 = addressInfo.building,
-        address3 = addressInfo.mainAddress,
-        address4 = addressInfo.postBox,
-        isGroundFloor = addressInfo.isGroundFloor,
-        isFlat = addressInfo.isFlat,
-        adviceForDeliveryMan = addressInfo.adviceForDeliveryMan,
-        cityName = addressInfo.cityName,
-        countryCode = addressInfo.country.code,
-        hasElevator = addressInfo.hasElevator,
-        isMainAddress = isMainAddress,
-        digiCode = addressInfo.digiCode,
-        label = label,
-        zipCode = addressInfo.zipCode,
-        firstName = userInfo.firstName,
-        lastName = userInfo.lastName,
-        mobilePhoneNumber = userInfo.mobilePhoneNumber,
-        homePhoneNumber = userInfo.homePhoneNumber
+    id = id,
+    address1 = addressInfo.floor?.serverValue,
+    address2 = addressInfo.building,
+    address3 = addressInfo.mainAddress,
+    address4 = addressInfo.postBox,
+    isGroundFloor = addressInfo.isGroundFloor,
+    isFlat = addressInfo.isFlat,
+    adviceForDeliveryMan = addressInfo.adviceForDeliveryMan,
+    cityName = addressInfo.cityName,
+    countryCode = addressInfo.country.code,
+    hasElevator = addressInfo.hasElevator,
+    isMainAddress = isMainAddress,
+    digiCode = addressInfo.digiCode,
+    label = label,
+    zipCode = addressInfo.zipCode,
+    firstName = userInfo.firstName,
+    lastName = userInfo.lastName,
+    mobilePhoneNumber = userInfo.mobilePhoneNumber,
+    homePhoneNumber = userInfo.homePhoneNumber
 )
 
-
 private fun String.toCountry(countries: Map<String, Country>): Country =
-        countries[this]
-                ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
+    countries[this]
+        ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
 
-internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = find { it.name == OPTIN_EMAIL }?.value,
-                                                                     sms = find { it.name == OPTIN_SMS }?.value,
-                                                                     mail = find { it.name == OPTIN_MAIL }?.value,
-                                                                     shareDetails = find { it.name == OPTIN_SHARE }?.value,
-                                                                     groupement = find { it.name == OPTIN_GROUPEMENT }?.value,
-                                                                     emailItm = find { it.name == OPTIN_EMAIL_ITM }?.value,
-                                                                     smsItm = find { it.name == OPTIN_SMS_ITM }?.value,
-                                                                     emailPartner = find { it.name == OPTIN_EMAIL_PARTNER }?.value,
-                                                                     smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value,
-                                                                     smartConso = find { it.name == OPTIN_SMART_CONSO }?.value)
+internal fun List<AccountJson.OptinJson>.toOptIns() =
+    Account.Optins(
+        email = find { it.name == OPTIN_EMAIL }?.value,
+        sms = find { it.name == OPTIN_SMS }?.value,
+        mail = find { it.name == OPTIN_MAIL }?.value,
+        shareDetails = find { it.name == OPTIN_SHARE }?.value,
+        groupement = find { it.name == OPTIN_GROUPEMENT }?.value,
+        emailItm = find { it.name == OPTIN_EMAIL_ITM }?.value,
+        smsItm = find { it.name == OPTIN_SMS_ITM }?.value,
+        emailPartner = find { it.name == OPTIN_EMAIL_PARTNER }?.value,
+        smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value,
+        smartConso = find { it.name == OPTIN_SMART_CONSO }?.value
+    )
 
-internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
-                                                                        navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
-                                                                        cibling = find { it.name == OPTOUT_CIBLING }?.value
+internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(
+    communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
+    navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
+    cibling = find { it.name == OPTOUT_CIBLING }?.value
 )
 
 private const val STATUS_CARD_ON_GOING = 1
@@ -247,4 +276,3 @@ const val OPTIN_SMS_PARTNER = "smsGrptPrn"
 const val OPTOUT_COMMUNICATIONS = "solCom"
 const val OPTOUT_NAVIGATION = "navWeb"
 const val OPTOUT_CIBLING = "crmDig"
-

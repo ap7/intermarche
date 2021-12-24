@@ -17,7 +17,9 @@ import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
 
-class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+class LinkDispatcherActivity :
+    SplashFidHelperActivity(R.layout.splash_screen_layout),
+    MandatoryUpdateDialog.Delegate {
 
     private var finishRequest: Boolean = false
 
@@ -34,14 +36,14 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         super.onCreate(savedInstanceState)
 
         try {
-            //Started from a deep link
+            // Started from a deep link
             intent.data?.let { uri ->
-                //Only in case of feedback form openings
+                // Only in case of feedback form openings
                 if ((uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
-                        (application as MonInterApplication).isAppRunning(this)
+                    (application as MonInterApplication).isAppRunning(this)
                 ) {
                     // If here, we shouldn't display Splashscreen but a simple loading view
-                        // while redirecting to the proper deeplink screen
+                    // while redirecting to the proper deeplink screen
                     findViewById<ComposeView>(R.id.compose_view).apply {
                         show()
                         setContent {
@@ -66,7 +68,11 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         viewModel.deepLink = intent.data
         viewModel.shortcut = intent?.action?.let { if (it.contains("shortcut")) it else null }
         splash_app_version_text.wording = if (BuildConfig.DEBUG) {
-            resources.getString(R.string.app_version_debug, BuildConfig.BUILD_TYPE, BuildConfig.HEADER_VERSION)
+            resources.getString(
+                R.string.app_version_debug,
+                BuildConfig.BUILD_TYPE,
+                BuildConfig.HEADER_VERSION
+            )
         } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
     }

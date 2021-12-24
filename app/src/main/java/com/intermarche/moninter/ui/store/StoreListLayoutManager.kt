@@ -20,13 +20,15 @@ import com.intermarche.moninter.utils.show
 
 class StoreListLayoutManager(private val rootView: View) {
 
-    private val storesRecyclerView = rootView.findById<RecyclerView>(R.id.store_locator_recyclerview)
+    private val storesRecyclerView =
+        rootView.findById<RecyclerView>(R.id.store_locator_recyclerview)
     private val bottomSheetBehavior = BottomSheetBehavior.from(storesRecyclerView)
-    val storeHeaderBottom = rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
+    val storeHeaderBottom =
+        rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
     val storeHeaderTop = rootView.findById<StoreListHeaderLayout>(R.id.store_locator_header_top)
-    private val storeCell = rootView.findById<StoreCellLayout>(R.id.store_locator_selected_store_cell)
+    private val storeCell =
+        rootView.findById<StoreCellLayout>(R.id.store_locator_selected_store_cell)
     val storeAdapter = StoreListAdapter(rootView.context)
-
 
     var isStoreSelected = false
 
@@ -44,7 +46,6 @@ class StoreListLayoutManager(private val rootView: View) {
             storeHeaderTop.onFavoriteClickListener = value
             storeAdapter.onFavoriteClickListener = value
         }
-
 
     var favoritesAreDisplayed: Boolean
         get() = storeHeaderTop.favoritesAreDisplayed
@@ -110,7 +111,8 @@ class StoreListLayoutManager(private val rootView: View) {
                             if (isStoreSelected)
                                 return
                             when {
-                                slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
+                                slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility =
+                                    View.VISIBLE
                                 slideOffset <= -1f -> storeHeaderBottom.show(200)
                                 else -> {
                                     storeHeaderBottom.hide(50)
@@ -124,12 +126,14 @@ class StoreListLayoutManager(private val rootView: View) {
         })
 
         storesRecyclerView.apply {
-            layoutManager = LinearLayoutManager(rootView.context, LinearLayoutManager.VERTICAL, false)
+            layoutManager =
+                LinearLayoutManager(rootView.context, LinearLayoutManager.VERTICAL, false)
             adapter = storeAdapter
         }
 
         storeHeaderBottom.setOnClickListener {
-            if (!storeHeaderBottom.isLoading) bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+            if (!storeHeaderBottom.isLoading) bottomSheetBehavior.state =
+                BottomSheetBehavior.STATE_EXPANDED
         }
 
         storeHeaderTop.setOnClickListener {
@@ -151,7 +155,7 @@ class StoreListLayoutManager(private val rootView: View) {
         storeHeaderBottom.hide(50)
 
         storeCell.apply {
-            bind(store,null)
+            bind(store, null)
             if (visibility != View.VISIBLE)
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
             show()
@@ -172,5 +176,4 @@ class StoreListLayoutManager(private val rootView: View) {
     private fun resetScroll() {
         storesRecyclerView.scrollToPosition(0)
     }
-
 }

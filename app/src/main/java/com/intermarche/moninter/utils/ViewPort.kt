@@ -18,17 +18,21 @@ class ViewPort : FrameLayout {
     constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0) {
         setup(context, attrs)
     }
-    constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(context, attrs, defStyle) {
+
+    constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(
+        context,
+        attrs,
+        defStyle
+    ) {
         setup(context, attrs)
     }
 
-    private lateinit var portContainer : FrameLayout
-    private lateinit var portRect : RectF
-    private lateinit var eraserPaint : Paint
+    private lateinit var portContainer: FrameLayout
+    private lateinit var portRect: RectF
+    private lateinit var eraserPaint: Paint
     private var isMeasured = false
 
-
-    fun setup(context: Context, attrs: AttributeSet?){
+    fun setup(context: Context, attrs: AttributeSet?) {
         val typedArray = context.obtainStyledAttributes(attrs, styleable.ViewPort)
         val portMargins = typedArray.getDimensionPixelSize(R.styleable.ViewPort_port_margins, 0)
         val portHeight = typedArray.getDimensionPixelSize(R.styleable.ViewPort_port_height, 0)
@@ -50,8 +54,13 @@ class ViewPort : FrameLayout {
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
-        if (!isMeasured){
-            portRect = RectF(portContainer.left.toFloat(), portContainer.top.toFloat(), portContainer.right.toFloat(), portContainer.bottom.toFloat())
+        if (!isMeasured) {
+            portRect = RectF(
+                portContainer.left.toFloat(),
+                portContainer.top.toFloat(),
+                portContainer.right.toFloat(),
+                portContainer.bottom.toFloat()
+            )
             isMeasured = true
         }
     }
@@ -71,6 +80,5 @@ class ViewPort : FrameLayout {
     override fun onDraw(canvas: Canvas?) {
         super.onDraw(canvas)
         canvas?.drawRect(portRect, eraserPaint)
-
     }
 }

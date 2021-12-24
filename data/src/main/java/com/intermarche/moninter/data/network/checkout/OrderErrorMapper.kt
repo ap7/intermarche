@@ -54,7 +54,10 @@ class OrderErrorMapper : ErrorMapper {
             }
 
             is BadRequestException -> {
-                val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
+                val errorObject = Gson().fromJson(
+                    throwable.errorBody,
+                    ErrorJson::class.java
+                ).errors?.firstOrNull()
 
                 return getBadRequestException(errorObject?.code, errorObject?.message, throwable)
             }
@@ -69,7 +72,11 @@ class OrderErrorMapper : ErrorMapper {
         }
     }
 
-    fun getBadRequestException(errorCode: String?, errorMessage: String?, throwable: Throwable): Throwable {
+    fun getBadRequestException(
+        errorCode: String?,
+        errorMessage: String?,
+        throwable: Throwable
+    ): Throwable {
         return when (errorCode) {
             "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> {
                 UnavailableTimeSlotException(errorCode, throwable)
@@ -133,5 +140,4 @@ class OrderErrorMapper : ErrorMapper {
             emptyMap()
         }
     }
-
 }

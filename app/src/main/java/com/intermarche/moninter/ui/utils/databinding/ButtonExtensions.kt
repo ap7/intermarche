@@ -29,8 +29,22 @@ interface OnToggleChangeListener {
  * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
  * completion.
  */
-@BindingAdapter("toggleView", "drawableLeft", "drawableLeftRes", "buttonToggleDrawableLeftUrl", "onToggle", requireAll = false)
-fun addToggleFeature(button: Button, targetView: View, drawableLeft : Drawable?, drawableLeftRes: Int?, leftDrawableUrl: String?, toggleListener: OnToggleChangeListener?) {
+@BindingAdapter(
+    "toggleView",
+    "drawableLeft",
+    "drawableLeftRes",
+    "buttonToggleDrawableLeftUrl",
+    "onToggle",
+    requireAll = false
+)
+fun addToggleFeature(
+    button: Button,
+    targetView: View,
+    drawableLeft: Drawable?,
+    drawableLeftRes: Int?,
+    leftDrawableUrl: String?,
+    toggleListener: OnToggleChangeListener?
+) {
     button.apply {
         setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)
         setDrawableLeftRes(drawableLeftRes)
@@ -91,7 +105,6 @@ fun addToggleFeature(button: ImageButton, targetView: View) {
             }
         }
     }
-
 }
 
 @BindingAdapter("disableButton")
@@ -106,8 +119,8 @@ fun disableButton(button: Button, disableButton: Boolean) {
 
 fun loadLeftDrawable(button: Button, url: String) {
     Glide.with(button.context)
-            .load(url)
-            .into(LeftDrawableTarget(button))
+        .load(url)
+        .into(LeftDrawableTarget(button))
 }
 
 private class LeftDrawableTarget(private val button: Button) : SimpleTarget<Drawable>() {

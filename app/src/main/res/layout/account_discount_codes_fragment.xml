@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesViewModel" />
     </data>
 
     <FrameLayout
@@ -29,18 +29,17 @@
                 android:drawablePadding="@dimen/value_16dp"
                 tools:text="Express Intermarché Paris"
                 android:text="@{model.currentStore}"
-                visible="@{model.currentStore != null &amp;&amp; model.emptyState == null }"
-                />
+                visible="@{model.currentStore != null &amp;&amp; model.emptyState == null }" />
 
             <androidx.recyclerview.widget.RecyclerView
                 autobind="@{model.items}"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent" />
         </LinearLayout>
 
         <include
             layout="@layout/commons_empty_state"
-            bind:model="@{model.emptyState}"/>
+            bind:model="@{model.emptyState}" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -52,7 +51,7 @@
             <ProgressBar
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"/>
+                android:layout_gravity="center" />
         </FrameLayout>
 
     </FrameLayout>

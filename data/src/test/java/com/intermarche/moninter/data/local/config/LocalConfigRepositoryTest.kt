@@ -18,7 +18,6 @@ class LocalConfigRepositoryTest {
     private lateinit var db: MonInterDatabase
     private lateinit var repository: LocalConfigRepository
 
-
     @Before
     fun before() {
         db = createDatabase()

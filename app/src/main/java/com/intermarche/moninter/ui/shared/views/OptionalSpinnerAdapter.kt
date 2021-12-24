@@ -10,7 +10,12 @@ import android.widget.TextView
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.ui.utils.databinding.wording
 
-class OptionalSpinnerAdapter(context: Context, val possibleValues: List<Pair<Any, String>>, var isEmptyAllowed: Boolean, var hint: String) : BaseAdapter() {
+class OptionalSpinnerAdapter(
+    context: Context,
+    val possibleValues: List<Pair<Any, String>>,
+    var isEmptyAllowed: Boolean,
+    var hint: String
+) : BaseAdapter() {
 
     private val inflater = LayoutInflater.from(context)
     private val offset = if (isEmptyAllowed) 1 else 0
@@ -36,15 +41,17 @@ class OptionalSpinnerAdapter(context: Context, val possibleValues: List<Pair<Any
     }
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view: TextView = (convertView ?: inflater.inflate(layout.simple_spinner_item, parent, false)) as TextView
+        val view: TextView =
+            (convertView ?: inflater.inflate(layout.simple_spinner_item, parent, false)) as TextView
         bind(view, position)
         return view
     }
 
-
     override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view: TextView = (convertView
-                ?: inflater.inflate(layout.simple_spinner_dropdown_item, parent, false)) as TextView
+        val view: TextView = (
+            convertView
+                ?: inflater.inflate(layout.simple_spinner_dropdown_item, parent, false)
+            ) as TextView
         bind(view, position)
         return view
     }

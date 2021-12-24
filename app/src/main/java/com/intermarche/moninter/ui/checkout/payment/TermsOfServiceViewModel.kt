@@ -13,11 +13,12 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.showMoreMenu
 
 class TermsOfServiceViewModel(
-        private val parentViewModel: PaymentViewModel,
-        private val userProfile: UserProfile,
-        val hasItmCart: Boolean,
-        val hasMkpCart: Boolean,
-        private val urlOpener: (url: String) -> Unit) {
+    private val parentViewModel: PaymentViewModel,
+    private val userProfile: UserProfile,
+    val hasItmCart: Boolean,
+    val hasMkpCart: Boolean,
+    private val urlOpener: (url: String) -> Unit
+) {
     val hasTosError = ObservableBoolean(false)
     val isTosChecked = MutableLiveData(false)
 
@@ -30,7 +31,7 @@ class TermsOfServiceViewModel(
         if (isMultipleCartsPresent()) {
             return
         }
-        //TODO à modifier quand on pourra enregistrer dans le storeId en prod
+        // TODO à modifier quand on pourra enregistrer dans le storeId en prod
         if (hasItmCart) {
             openItmCgv()
         } else {
@@ -43,7 +44,6 @@ class TermsOfServiceViewModel(
         if (validateTos()) {
             parentViewModel.scrollToPaymentMethod()
         }
-
     }
 
     fun isMultipleCartsPresent() = hasItmCart && hasMkpCart

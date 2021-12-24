@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.management.smartconso.recap
 
-
 import android.animation.Animator
 import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
@@ -17,8 +16,8 @@ import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.NoAccountFound
-import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -26,7 +25,6 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseSmartConsoOptinViewModel
@@ -38,28 +36,48 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.android.schedulers.AndroidSchedulers
-import retrofit2.HttpException
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import kotlin.math.roundToInt
 import kotlin.properties.Delegates
+import retrofit2.HttpException
+import timber.log.Timber
 
-class SmartConsoOptinViewModelFactory(private val accountService: AccountService,
-                                      val userProfile: UserProfile,
-                                      val onlinePreferences: OnlinePreferences,
-                                      private val smartConsoPreferncesRepository: SmartConsoPreferencesRepository,
-                                      private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                                      val androidResources: AndroidResources, private val syncAccountInteractor: SyncAccountInteractor) {
-    fun supplyRecapView() = SmartConsoRecapViewModel(accountService, userProfile, onlinePreferences, smartConsoPreferncesRepository, questionnairePreferencesRepository, androidResources, syncAccountInteractor)
+class SmartConsoOptinViewModelFactory(
+    private val accountService: AccountService,
+    val userProfile: UserProfile,
+    val onlinePreferences: OnlinePreferences,
+    private val smartConsoPreferncesRepository: SmartConsoPreferencesRepository,
+    private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+    val androidResources: AndroidResources,
+    private val syncAccountInteractor: SyncAccountInteractor
+) {
+    fun supplyRecapView() = SmartConsoRecapViewModel(
+        accountService,
+        userProfile,
+        onlinePreferences,
+        smartConsoPreferncesRepository,
+        questionnairePreferencesRepository,
+        androidResources,
+        syncAccountInteractor
+    )
+
     fun supplyOptinView() = SmartConsoOptinViewModel(accountService, userProfile, onlinePreferences)
-
 }
 
-class SmartConsoRecapViewModel(accountService: AccountService,
-                               userProfile: UserProfile,
-                               onlinePreferences: OnlinePreferences,
-                               private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-                               private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                               val androidResources: AndroidResources, private val syncAccountInteractor: SyncAccountInteractor) : BaseSmartConsoOptinViewModel(accountService, userProfile, onlinePreferences = onlinePreferences), LifecycleObserver {
+class SmartConsoRecapViewModel(
+    accountService: AccountService,
+    userProfile: UserProfile,
+    onlinePreferences: OnlinePreferences,
+    private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+    private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+    val androidResources: AndroidResources,
+    private val syncAccountInteractor: SyncAccountInteractor
+) : BaseSmartConsoOptinViewModel(
+    accountService,
+    userProfile,
+    onlinePreferences = onlinePreferences
+),
+    LifecycleObserver {
 
     private var questionnaireId = 0
     val thumbAnimation: MutableLiveData<Float> = MutableLiveData()
@@ -73,20 +91,26 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     val questionnaireState = ObservableField<QUESTIONNAIRE_STATE>()
     val titleScreen: ObservableInt = ObservableInt(R.string.smart_conso_start_questionnaire)
 
-
     init {
-        questionnaireState.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                questionnaireState.get()?.let {
-                    titleScreen.set(it.titleScreenId)
-                    visibilityProgressBar.set(it.showProgressBar)
+        questionnaireState.addOnPropertyChangedCallback(object :
+                Observable.OnPropertyChangedCallback() {
+                override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                    questionnaireState.get()?.let {
+                        titleScreen.set(it.titleScreenId)
+                        visibilityProgressBar.set(it.showProgressBar)
+                    }
                 }
-            }
-        })
+            })
     }
 
     private var answeredQuestion by Delegates.observable<Int>(0) { _, _, newValue ->
-        progressionText.set(androidResources.getString(R.string.smart_progession_text, newValue.toString(), max.get().toString()))
+        progressionText.set(
+            androidResources.getString(
+                R.string.smart_progession_text,
+                newValue.toString(),
+                max.get().toString()
+            )
+        )
         val progressionFloat = newValue.toFloat()
         val maxFloat = max.get().toFloat()
         val ratio = progressionFloat / maxFloat
@@ -98,7 +122,6 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                 }
                 addListener(object : AnimatorListener {
                     override fun onAnimationRepeat(animation: Animator?) {
-
                     }
 
                     override fun onAnimationEnd(animation: Animator?) {
@@ -110,14 +133,12 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
                     override fun onAnimationStart(animation: Animator?) {
                     }
-
                 })
             }
             this.duration = 400
             this.interpolator = AccelerateDecelerateInterpolator()
             start()
         }
-
     }
 
     val max = ObservableInt(1)
@@ -140,11 +161,9 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                 }
             }
             start()
-
         }
         startAnimationEnd = true
         getRemoteData()
-
     }
 
     private var numberOfMandatoryQuestion: Int = 0
@@ -155,15 +174,20 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                 loadingAnswers.set(true)
                 firstReload = false
             }
-            compositeDisposable.add(questionnairePreferencesRepository.getQuestionnaire()
+            compositeDisposable.add(
+                questionnairePreferencesRepository.getQuestionnaire()
                     .map { smartConsoPreferencesQuestionnaire ->
                         questionnaireId = smartConsoPreferencesQuestionnaire.questionnaireId
                         max.set(smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.size)
-                        numberOfMandatoryQuestion = smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.filter { it.mandatory }.count()
+                        numberOfMandatoryQuestion =
+                            smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.filter { it.mandatory }
+                                .count()
                     }
                     .flatMap {
-                        smartConsoPreferencesRepository.getSmartConsoPreferencesResponse(accountId = accountId, questionnaireId = questionnaireId)
-
+                        smartConsoPreferencesRepository.getSmartConsoPreferencesResponse(
+                            accountId = accountId,
+                            questionnaireId = questionnaireId
+                        )
                     }
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -190,15 +214,14 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                     }, {
                         loadingAnswers.set(false)
                         Timber.e(it.toString())
-                    }))
+                    })
+            )
         }
     }
-
 
     fun onUpdatePreferencesClicked() {
         redirectionLiveData.value = getRedirection()
     }
-
 
     fun deleteSmartConsoPreferences(updateOptin: Boolean = true) {
         loading.set(true)
@@ -206,21 +229,24 @@ class SmartConsoRecapViewModel(accountService: AccountService,
             if (updateOptin) updateOptinSmartConso(false)
         } else {
             val accountId = userProfile.getAuthProfile()?.accountId
-            compositeDisposable.add(if (accountId == null) {
-                Completable.error(NoAccountFound())
-            } else {
-                smartConsoPreferencesRepository.deletePreferences(accountId, questionnaireId)
-            }.subscribeOn(ItmSchedulers.io())
+            compositeDisposable.add(
+                if (accountId == null) {
+                    Completable.error(NoAccountFound())
+                } else {
+                    smartConsoPreferencesRepository.deletePreferences(accountId, questionnaireId)
+                }.subscribeOn(ItmSchedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe({
-                       removeOptin(updateOptin)
+                        removeOptin(updateOptin)
                     }, {
                         (it.cause as? HttpException)?.apply {
                             if (code() == 404) {
                                 // For this very specific case, a 404 returned by the endpoint is not a technical error
                                 // but a specific case where the HTTP DELETE encounters 0 data matching
                                 // In this case we have to delete all the local synced answers (server data is fresher than our data) and remove the optin
-                                smartConsoPreferencesRepository.deleteSyncedPreferences(accountId ?: "")
+                                smartConsoPreferencesRepository.deleteSyncedPreferences(
+                                    accountId ?: ""
+                                )
                                 removeOptin(updateOptin)
                             }
                         }
@@ -228,7 +254,8 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         if (it !is ServiceNotFoundException) {
                             preferencesDeletedFailed.postValue(Pair(it, updateOptin))
                         }
-                    }))
+                    })
+            )
         }
     }
 
@@ -251,10 +278,10 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
     private fun getOptinData() {
         compositeDisposable += syncAccountInteractor.doSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnTerminate { updateOptin() }
-                .subscribe({ }, Timber::e)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnTerminate { updateOptin() }
+            .subscribe({ }, Timber::e)
     }
 
     private fun updateOptin() {
@@ -266,7 +293,6 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     fun onFaqClicked() {
         redirectionLiveData.value = SmartConsoRedirection.FAQ
     }
-
 
     private fun getRedirection(): SmartConsoRedirection {
         return if (!getOptin()) {
@@ -283,12 +309,39 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     fun hasPreferences(): Boolean = answeredQuestion > 0
 }
 
-
-
-
-enum class QUESTIONNAIRE_STATE(val screenName: String, val eventLabel: String, val ctaStringId: Int, val titleScreenId: Int, val showProgressBar: Boolean) {
-    START_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_start_questionnaire, titleScreenId = R.string.questionnaire_start_title, showProgressBar = false),
-    MANDATORY_STILL_UNANSWERED(TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_continu_questionnaire, R.string.questionnaire_continue_before_mandatory_title, false),
-    CONTINUE_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_continu_questionnaire, R.string.questionnaire_continue_after_mandatory_title, true),
-    END_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_modify_questionnaire, R.string.questionnaire_completed_title, false)
+enum class QUESTIONNAIRE_STATE(
+    val screenName: String,
+    val eventLabel: String,
+    val ctaStringId: Int,
+    val titleScreenId: Int,
+    val showProgressBar: Boolean
+) {
+    START_QUESTIONNAIRE(
+        TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE,
+        TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL,
+        R.string.smart_conso_start_questionnaire,
+        titleScreenId = R.string.questionnaire_start_title,
+        showProgressBar = false
+    ),
+    MANDATORY_STILL_UNANSWERED(
+        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
+        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
+        R.string.smart_conso_continu_questionnaire,
+        R.string.questionnaire_continue_before_mandatory_title,
+        false
+    ),
+    CONTINUE_QUESTIONNAIRE(
+        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
+        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
+        R.string.smart_conso_continu_questionnaire,
+        R.string.questionnaire_continue_after_mandatory_title,
+        true
+    ),
+    END_QUESTIONNAIRE(
+        TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE,
+        TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL,
+        R.string.smart_conso_modify_questionnaire,
+        R.string.questionnaire_completed_title,
+        false
+    )
 }

@@ -4,17 +4,16 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.search.SuggestionConfig
 import com.intermarche.moninter.domain.search.SuggestionType
 
-
 data class SuggestionsRemoteConfig(
-        @SerializedName("groups")
-        val groups: List<Group>?
+    @SerializedName("groups")
+    val groups: List<Group>?
 )
 
 data class Group(
-        @SerializedName("limit")
-        val limit: Int?,
-        @SerializedName("type")
-        val type: SuggestionType
+    @SerializedName("limit")
+    val limit: Int?,
+    @SerializedName("type")
+    val type: SuggestionType
 )
 
 fun SuggestionsRemoteConfig.toSuggestionConfig(): List<SuggestionConfig> {

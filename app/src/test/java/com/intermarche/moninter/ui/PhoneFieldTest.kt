@@ -5,9 +5,9 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.HOME
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
@@ -29,19 +29,22 @@ class PhoneFieldTest {
     @Test
     fun should_be_valid_with_spaces_when_starting_with_01_and_HOME() {
         val phoneField = PhoneField(HOME, { Country("FRA", "") })
-        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true)).isEqualTo(Either(true, 0))
+        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
+            .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_be_valid_with_spaces_when_starting_with_01_and_ANY() {
         val phoneField = PhoneField(ANY, { Country("FRA", "") })
-        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true)).isEqualTo(Either(true, 0))
+        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
+            .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_be_valid_with_spaces() {
         val phoneField = PhoneField(ANY, { Country("FRA", "") })
-        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true)).isEqualTo(Either(true, 0))
+        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true))
+            .isEqualTo(Either(true, 0))
     }
 
     @Test
@@ -54,20 +57,23 @@ class PhoneFieldTest {
     fun should_be_valid_only_if_mobile() {
         val phoneField = PhoneField(MOBILE, { Country("FRA", "") })
         expect.withFailureMessage("'0612345789' is valid")
-                .that(phoneField.validate("0612345789", true)).isEqualTo(Either(true, 0))
+            .that(phoneField.validate("0612345789", true)).isEqualTo(Either(true, 0))
         expect.withFailureMessage("'0712345689' is valid")
-                .that(phoneField.validate("0712345689", true)).isEqualTo(Either(true, 0))
+            .that(phoneField.validate("0712345689", true)).isEqualTo(Either(true, 0))
         expect.withFailureMessage("'0112345789' is not mobile")
-                .that(phoneField.validate("0112345789", true)).isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
+            .that(phoneField.validate("0112345789", true))
+            .isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
     }
 
     @Test
     fun should_not_start_with_08_or_00() {
         val phoneField = PhoneField(ANY, { Country("FRA", "") })
         expect.withFailureMessage("Phone number should not start with 08")
-                .that(phoneField.validate("0823456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_france))
+            .that(phoneField.validate("0823456789", true))
+            .isEqualTo(Either(false, string.signup_error_invalid_phone_france))
         expect.withFailureMessage("Phone number should not start with 00")
-                .that(phoneField.validate("0023456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_france))
+            .that(phoneField.validate("0023456789", true))
+            .isEqualTo(Either(false, string.signup_error_invalid_phone_france))
     }
 
     @Test
@@ -80,7 +86,7 @@ class PhoneFieldTest {
     fun should_be_too_long_even_for_foreign() {
         val phoneField = PhoneField(ANY, { Country("USA", "") })
         expect.withFailureMessage("Phone number should not contain more than 15 numbers")
-                .that(phoneField.validate("00234567891919911818", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_international))
+            .that(phoneField.validate("00234567891919911818", true))
+            .isEqualTo(Either(false, string.signup_error_invalid_phone_international))
     }
-
 }

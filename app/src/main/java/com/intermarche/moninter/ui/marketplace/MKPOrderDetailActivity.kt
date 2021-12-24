@@ -28,7 +28,6 @@ import io.reactivex.CompletableObserver
 import io.reactivex.disposables.Disposable
 import javax.inject.Inject
 
-
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
     companion object {
         const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
@@ -79,7 +78,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         }
     }
 
-
     private fun openWebViewForParcel(url: String) {
         openCustomTab(url)
     }
@@ -125,7 +123,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     withSync = false,
                     observer = object : CompletableObserver {
                         override fun onSubscribe(d: Disposable) {
-
                         }
 
                         override fun onComplete() {
@@ -147,27 +144,26 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                         }
 
                         override fun onError(e: Throwable) {
-
                         }
-
-                    })
+                    }
+                )
             }
-
         }
-
-
     }
 
     private fun addResultAndFinish(bundle: Bundle) {
-        setResult(Activity.RESULT_OK, Intent().apply {
-            putExtras(bundle)
-        })
+        setResult(
+            Activity.RESULT_OK,
+            Intent().apply {
+                putExtras(bundle)
+            }
+        )
         finish()
     }
 
-    //================================================
+    // ================================================
     // BaseActivity
-    //================================================
+    // ================================================
 
     override fun shouldLockOrientation(): Boolean {
         return true

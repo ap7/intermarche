@@ -20,21 +20,42 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class SignOutUseCaseTest {
-    @Mock lateinit var authStateManager: AuthStateRepository
-    @Mock lateinit var syncAccountService: SyncAccountService
-    @Mock lateinit var cartSyncer: ShoppingCartSyncer
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var localPreferences: LocalPreferences
-    @Mock lateinit var userSession: UserSession
-    @Mock lateinit var syncAccountInteractor: SyncAccountInteractor
-    @Mock lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock
+    lateinit var authStateManager: AuthStateRepository
 
+    @Mock
+    lateinit var syncAccountService: SyncAccountService
+
+    @Mock
+    lateinit var cartSyncer: ShoppingCartSyncer
+
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Mock
+    lateinit var localPreferences: LocalPreferences
+
+    @Mock
+    lateinit var userSession: UserSession
+
+    @Mock
+    lateinit var syncAccountInteractor: SyncAccountInteractor
+
+    @Mock
+    lateinit var loyaltyRepository: LoyaltyRepository
 
     lateinit var useCase: SignOutUseCase
 
     @Before
     fun setup() {
-        useCase = SignOutUseCase(authStateManager, onlinePreferences, localPreferences, userSession, syncAccountInteractor, loyaltyRepository)
+        useCase = SignOutUseCase(
+            authStateManager,
+            onlinePreferences,
+            localPreferences,
+            userSession,
+            syncAccountInteractor,
+            loyaltyRepository
+        )
     }
 
     @Test
@@ -78,7 +99,6 @@ class SignOutUseCaseTest {
 
         // Then
         res.assertValueCount(0)
-
 
         // When
         isAuthorizedObservable.onNext(false)

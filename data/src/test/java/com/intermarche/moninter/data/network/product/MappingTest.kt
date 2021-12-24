@@ -29,20 +29,28 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_is_available_store_false_when_is_null_from_json(){
-        Truth.assertThat(data.json.product.copy(isAvailableInStore = null).toProduct().isAvailableInStore).isNull()
-        Truth.assertThat(data.json.product.copy(isAvailableInStore = null,stock = null).toProduct().stock).isEqualTo(0)
+    fun should_map_is_available_store_false_when_is_null_from_json() {
+        Truth.assertThat(
+            data.json.product.copy(isAvailableInStore = null).toProduct().isAvailableInStore
+        ).isNull()
+        Truth.assertThat(
+            data.json.product.copy(isAvailableInStore = null, stock = null).toProduct().stock
+        ).isEqualTo(0)
     }
 
     @Test
     fun should_map_productjson_with_0_min_amount_to_product_with_min_quantity_equal_to_pviincrement() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
-                                          minWeight = 0,
-                                          pviIncrement = 6)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
-                                                  firstQuantityIncrement = 6,
-                                                  quantityIncrement = 6)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PVI", ""),
+            minWeight = 0,
+            pviIncrement = 6
+        )
+        val expected = data.domain.puProduct.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 6,
+            quantityIncrement = 6
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -52,20 +60,27 @@ class MappingTest {
     @Test
     fun should_mapping_not_affect_pvi_products_pviincrement() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""), pviIncrement = 200)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI, quantityIncrement = 200)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PVI", ""),
+            pviIncrement = 200
+        )
+        val expected =
+            data.domain.puProduct.copy(type = Product.ProductType.PVI, quantityIncrement = 200)
         // When
         val product = json.toProduct()
         // Then
         Truth.assertThat(product).isEqualTo(expected)
     }
 
-
     @Test
     fun should_map_pup_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PUP", ""), pviIncrement = 200)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PUP, quantityIncrement = 1)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PUP", ""),
+            pviIncrement = 200
+        )
+        val expected =
+            data.domain.puProduct.copy(type = Product.ProductType.PUP, quantityIncrement = 1)
         // When
         val product = json.toProduct()
         // Then
@@ -75,8 +90,12 @@ class MappingTest {
     @Test
     fun should_map_ppv_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PPV", ""), pviIncrement = 200)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PPV, quantityIncrement = 1)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PPV", ""),
+            pviIncrement = 200
+        )
+        val expected =
+            data.domain.puProduct.copy(type = Product.ProductType.PPV, quantityIncrement = 1)
         // When
         val product = json.toProduct()
         // Then
@@ -86,8 +105,12 @@ class MappingTest {
     @Test
     fun should_map_puv_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PUV", ""), pviIncrement = 200)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PUV, quantityIncrement = 1)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PUV", ""),
+            pviIncrement = 200
+        )
+        val expected =
+            data.domain.puProduct.copy(type = Product.ProductType.PUV, quantityIncrement = 1)
         // When
         val product = json.toProduct()
         // Then
@@ -97,12 +120,16 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_null_min_amount_to_product_with_min_quantity_equal_to_pviincrement() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
-                                          minWeight = null,
-                                          pviIncrement = 6)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
-                                                  firstQuantityIncrement = 6,
-                                                  quantityIncrement = 6)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PVI", ""),
+            minWeight = null,
+            pviIncrement = 6
+        )
+        val expected = data.domain.puProduct.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 6,
+            quantityIncrement = 6
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -112,11 +139,15 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_known_discount_to_product_with_known_discount() {
         // Given
-        val json = data.json.product.copy(price = 10.0,
-                                          strikethroughPrice = 20.0,
-                                          benefits = listOf(data.json.amountImmediateReduction))
-        val expected = data.domain.puProduct.copy(initialPrice = 20.0,
-                                                  benefits = listOf(data.domain.amountImmediateReduction))
+        val json = data.json.product.copy(
+            price = 10.0,
+            strikethroughPrice = 20.0,
+            benefits = listOf(data.json.amountImmediateReduction)
+        )
+        val expected = data.domain.puProduct.copy(
+            initialPrice = 20.0,
+            benefits = listOf(data.domain.amountImmediateReduction)
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -126,12 +157,16 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_unknown_discount_to_product_with_no_discount() {
         // Given
-        val json = data.json.product.copy(price = 10.0,
-                                          strikethroughPrice = 20.0,
-                                          benefits = listOf(data.json.unkownTypeBenefit))
-        val expected = data.domain.puProduct.copy(initialPrice = 20.0,
-                                                  benefits = emptyList(),
-                                                  benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\",\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}")
+        val json = data.json.product.copy(
+            price = 10.0,
+            strikethroughPrice = 20.0,
+            benefits = listOf(data.json.unkownTypeBenefit)
+        )
+        val expected = data.domain.puProduct.copy(
+            initialPrice = 20.0,
+            benefits = emptyList(),
+            benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\",\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}"
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -141,12 +176,16 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_no_discount_to_product_with_no_discount() {
         // Given
-        val json = data.json.product.copy(price = 10.0,
-                                          strikethroughPrice = 0.0,
-                                          benefits = emptyList())
-        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
-                                                  benefits = emptyList(),
-                                                  benefitsJson = "{\"avantages\":[]}")
+        val json = data.json.product.copy(
+            price = 10.0,
+            strikethroughPrice = 0.0,
+            benefits = emptyList()
+        )
+        val expected = data.domain.puProduct.copy(
+            initialPrice = 10.0,
+            benefits = emptyList(),
+            benefitsJson = "{\"avantages\":[]}"
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -156,12 +195,16 @@ class MappingTest {
     @Test
     fun should_map_min_weight_for_pvi_product() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
-                                          minWeight = 150,
-                                          pviIncrement = 50)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
-                                                  firstQuantityIncrement = 150,
-                                                  quantityIncrement = 50)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PVI", ""),
+            minWeight = 150,
+            pviIncrement = 50
+        )
+        val expected = data.domain.puProduct.copy(
+            type = Product.ProductType.PVI,
+            firstQuantityIncrement = 150,
+            quantityIncrement = 50
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -171,12 +214,16 @@ class MappingTest {
     @Test
     fun should_map_min_weight_for_not_pvi_product() {
         // Given
-        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PU", ""),
-                                          minWeight = 150,
-                                          pviIncrement = 1)
-        val expected = data.domain.puProduct.copy(type = Product.ProductType.PU,
-                                                  firstQuantityIncrement = 1,
-                                                  quantityIncrement = 1)
+        val json = data.json.product.copy(
+            type = ProductJson.ProductTypeJson("PU", ""),
+            minWeight = 150,
+            pviIncrement = 1
+        )
+        val expected = data.domain.puProduct.copy(
+            type = Product.ProductType.PU,
+            firstQuantityIncrement = 1,
+            quantityIncrement = 1
+        )
         // When
         val product = json.toProduct()
         // Then
@@ -211,90 +258,110 @@ class MappingTest {
 
     @Test
     fun should_not_crash_when_no_pictograms() {
-        //Given
+        // Given
         val json = data.json.product.copy(pictograms = emptyList())
 
-        //When
+        // When
         val product = json.toProduct()
 
-        //Then
-        //First of all, do not crash ! Then...
+        // Then
+        // First of all, do not crash ! Then...
         Truth.assertThat(product.pictograms).isEmpty()
     }
 
     @Test
     fun should_have_a_pictogram() {
-        //Given
+        // Given
         val json = data.json.product
         val expected = data.domain.puProduct.pictograms
-        //When
+        // When
         val product = json.toProduct()
-        //Then
+        // Then
         Truth.assertThat(product.pictograms).isEqualTo(expected)
     }
 
     @Test
     fun should_have_a_collector_when_collectorPartners_is_true_and_collectorLabel_collectorIcon_exist() {
-        //Given
+        // Given
         val collectorLabel = "Craker"
         val collectorPoint = 10
-        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
-        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+        val collectorIcon =
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(
+            isCollectorPartners = true,
+            collectorLabel = collectorLabel,
+            collectorPoint = collectorPoint,
+            collectorIcon = collectorIcon
+        )
         val expected = Collector(collectorLabel, collectorIcon, collectorPoint)
 
-        //When
+        // When
         val product = json.toProduct()
 
-        //Then
+        // Then
         Truth.assertThat(product.collector).isEqualTo(expected)
-
     }
 
     @Test
     fun should_have_null_collector_when_collectorPartner_is_false() {
-        //Given
+        // Given
         val collectorLabel = "Craker"
         val collectorPoint = 10
-        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
-        val json = data.json.product.copy(isCollectorPartners = false, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+        val collectorIcon =
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(
+            isCollectorPartners = false,
+            collectorLabel = collectorLabel,
+            collectorPoint = collectorPoint,
+            collectorIcon = collectorIcon
+        )
 
-        //When
+        // When
         val product = json.toProduct()
 
-        //Then
+        // Then
         Truth.assertThat(product.collector).isEqualTo(null)
     }
 
     @Test
     fun should_have_null_collector_when_collectorPartner_is_true_and_collectorLabel_null() {
-        //Given
+        // Given
         val collectorLabel = null
         val collectorPoint = 10
-        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
-        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+        val collectorIcon =
+            "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(
+            isCollectorPartners = true,
+            collectorLabel = collectorLabel,
+            collectorPoint = collectorPoint,
+            collectorIcon = collectorIcon
+        )
 
-        //When
+        // When
         val product = json.toProduct()
 
-        //Then
+        // Then
         Truth.assertThat(product.collector).isEqualTo(null)
-
     }
 
     @Test
     fun should_have_null_collector_when_collectorPartner_is_true_and_collectorIcon_null() {
-        //Given
+        // Given
         val collectorLabel = "Craker"
         val collectorPoint = 10
         val collectorIcon = null
-        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+        val json = data.json.product.copy(
+            isCollectorPartners = true,
+            collectorLabel = collectorLabel,
+            collectorPoint = collectorPoint,
+            collectorIcon = collectorIcon
+        )
 
-        //When
+        // When
         val product = json.toProduct()
 
-        //Then
+        // Then
         Truth.assertThat(product.collector).isEqualTo(null)
-
     }
 
     /**
@@ -306,61 +373,61 @@ class MappingTest {
         val mockPreferences = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPreferences)
         val json = "{\n" +
-                "      \"idProduit\": \"3220035220007\",\n" +
-                "      \"produitEan13\": \"3220035220007\",\n" +
-                "      \"typeProduit\": {\n" +
-                "        \"code\": \"PUP\",\n" +
-                "        \"value\": \"Pièce avec poids\"\n" +
-                "      },\n" +
-                "      \"unitePrixVente\": {\n" +
-                "        \"value\": \"€/Kg\"\n" +
-                "      },\n" +
-                "      \"pviIncrement\": 1,\n" +
-                "      \"capacite\": 750,\n" +
-                "      \"qteMaxPanier\": 99,\n" +
-                "      \"marque\": \"Saint Louis\",\n" +
-                "      \"libelle\": \"Cassonade\",\n" +
-                "      \"conditionnement\": \"la brique de 750 g\",\n" +
-                "      \"prix\": 0.7700,\n" +
-                "      \"images\": [\n" +
-                "        \"https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n" +
-                "      ],\n" +
-                "      \"privateData\": \"{\\\"nfProductId\\\":28703}\",\n" +
-                "      \"prixBarre\": 1.5400,\n" +
-                "      \"prixKg\": 1.0300,\n" +
-                "      \"stock\": 999999,\n" +
-                "      \"favori\": false,\n" +
-                "      \"precommande\": false,\n" +
-                "      \"collectorPartenaire\": true,\n" +
-                "      \"libelleVignette\": \"NoëXXL\",\n" +
-                "      \"vignetteCollector\": 1,\n" +
-                "      \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png\",\n" +
-                "      \"pictogrammes\": [],\n" +
-                "      \"avantages\": [\n" +
-                "        {\n" +
-                "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
-                "          \"remise\": 0.7700,\n" +
-                "          \"maxDeclenchement\": 99,\n" +
-                "          \"dateDebut\": \"2018-11-20T00:00:00+01:00\",\n" +
-                "          \"categorie\": \"RI\",\n" +
-                "          \"type\": \"PCT\",\n" +
-                "          \"valeur\": 50\n" +
-                "        },\n" +
-                "        {\n" +
-                "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
-                "          \"categorie\": \"PROSPECTUS\"\n" +
-                "        }\n" +
-                "      ],\n" +
-                "      \"poidsMinimum\": 750,\n" +
-                "      \"idUnivers\": 2874,\n" +
-                "      \"idRayon\": 4677,\n" +
-                "      \"idFamille\": 4682,\n" +
-                "      \"idSousFamille\": 0,\n" +
-                "      \"compatibleConsigne\": true,\n" +
-                "      \"substituable\": false,\n" +
-                "      \"dispoCataloguePdv\": true,\n" +
-                "      \"produitsLot\": []\n" +
-                "    }"
+            "      \"idProduit\": \"3220035220007\",\n" +
+            "      \"produitEan13\": \"3220035220007\",\n" +
+            "      \"typeProduit\": {\n" +
+            "        \"code\": \"PUP\",\n" +
+            "        \"value\": \"Pièce avec poids\"\n" +
+            "      },\n" +
+            "      \"unitePrixVente\": {\n" +
+            "        \"value\": \"€/Kg\"\n" +
+            "      },\n" +
+            "      \"pviIncrement\": 1,\n" +
+            "      \"capacite\": 750,\n" +
+            "      \"qteMaxPanier\": 99,\n" +
+            "      \"marque\": \"Saint Louis\",\n" +
+            "      \"libelle\": \"Cassonade\",\n" +
+            "      \"conditionnement\": \"la brique de 750 g\",\n" +
+            "      \"prix\": 0.7700,\n" +
+            "      \"images\": [\n" +
+            "        \"https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n" +
+            "      ],\n" +
+            "      \"privateData\": \"{\\\"nfProductId\\\":28703}\",\n" +
+            "      \"prixBarre\": 1.5400,\n" +
+            "      \"prixKg\": 1.0300,\n" +
+            "      \"stock\": 999999,\n" +
+            "      \"favori\": false,\n" +
+            "      \"precommande\": false,\n" +
+            "      \"collectorPartenaire\": true,\n" +
+            "      \"libelleVignette\": \"NoëXXL\",\n" +
+            "      \"vignetteCollector\": 1,\n" +
+            "      \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png\",\n" +
+            "      \"pictogrammes\": [],\n" +
+            "      \"avantages\": [\n" +
+            "        {\n" +
+            "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
+            "          \"remise\": 0.7700,\n" +
+            "          \"maxDeclenchement\": 99,\n" +
+            "          \"dateDebut\": \"2018-11-20T00:00:00+01:00\",\n" +
+            "          \"categorie\": \"RI\",\n" +
+            "          \"type\": \"PCT\",\n" +
+            "          \"valeur\": 50\n" +
+            "        },\n" +
+            "        {\n" +
+            "          \"dateFin\": \"2018-12-02T23:59:59.999999999+01:00\",\n" +
+            "          \"categorie\": \"PROSPECTUS\"\n" +
+            "        }\n" +
+            "      ],\n" +
+            "      \"poidsMinimum\": 750,\n" +
+            "      \"idUnivers\": 2874,\n" +
+            "      \"idRayon\": 4677,\n" +
+            "      \"idFamille\": 4682,\n" +
+            "      \"idSousFamille\": 0,\n" +
+            "      \"compatibleConsigne\": true,\n" +
+            "      \"substituable\": false,\n" +
+            "      \"dispoCataloguePdv\": true,\n" +
+            "      \"produitsLot\": []\n" +
+            "    }"
         val productJson = buildGson().fromJson(json, ProductJson::class.java)
 
         // When
@@ -375,13 +442,13 @@ class MappingTest {
         assertThat(discount.unitAmount).isEqualTo(0.77)
     }
 
-
     @Test
     fun shoul_parse_tracking_struct_present() {
         // Given
         val productJson = data.json.product.copy(
             trackingCode = "code_old",
-            tracking = TrackingJson(code = "code_new", type = "NEW_TYPE"))
+            tracking = TrackingJson(code = "code_new", type = "NEW_TYPE")
+        )
 
         // When
         val product = productJson.toProduct()
@@ -396,7 +463,8 @@ class MappingTest {
         // Given
         val productJson = data.json.product.copy(
             trackingCode = "code_old",
-            tracking = null)
+            tracking = null
+        )
 
         // When
         val product = productJson.toProduct()

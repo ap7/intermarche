@@ -21,51 +21,65 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.details.AddToCartParams
 import com.intermarche.moninter.ui.product.details.AddToShoppingList
 import com.intermarche.moninter.ui.product.details.QuantityUpdateParams
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import timber.log.Timber
-import java.util.*
-
 
 class ProductQuickViewViewModelFactory(
-        private val storesManager: UserStoresManager,
-        private val shoppingCart: ShoppingCart,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val resources: AndroidResources,
-        private val quickViewUseCase: QuickViewUseCase) {
+    private val storesManager: UserStoresManager,
+    private val shoppingCart: ShoppingCart,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val resources: AndroidResources,
+    private val quickViewUseCase: QuickViewUseCase
+) {
     fun supply(productDetails: ProductDetails): ProductQuickViewViewModel {
-        return ProductQuickViewViewModel(storesManager, shoppingCart, userSession, tagContext, resources, productDetails, quickViewUseCase)
+        return ProductQuickViewViewModel(
+            storesManager,
+            shoppingCart,
+            userSession,
+            tagContext,
+            resources,
+            productDetails,
+            quickViewUseCase
+        )
     }
 }
 
-abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
-                                               userSession: UserSession,
-                                               tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), ProductRegularListener {
+abstract class BaseProductInteractionViewModel(
+    shoppingCart: ShoppingCart,
+    userSession: UserSession,
+    tagContext: TagContext
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), ProductRegularListener {
 
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
-    val onRecommendationClicked : MutableLiveData<Product> = MutableLiveData()
+    val onRecommendationClicked: MutableLiveData<Product> = MutableLiveData()
 
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        onOpenQuantityPicker.value = QuantityUpdateParams(model.product, shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
-                ?: 0, null)
+        onOpenQuantityPicker.value = QuantityUpdateParams(
+            model.product,
+            shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
+                ?: 0,
+            null
+        )
     }
 
     override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
@@ -76,70 +90,81 @@ abstract class BaseProductInteractionViewModel(shoppingCart: ShoppingCart,
         onRecommendationClicked.value = product
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        productCellLayout: ViewGroup,
+        stoFormat: StoFormat?
+    ) {
         onShowDetails.value = productItemViewModel.cellModel.product
     }
-
 }
 
 open class ProductQuickViewViewModel(
-        storesManager: UserStoresManager,
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
-        tagContext: TagContext,
-        private val resources: AndroidResources,
-        val productDetails: ProductDetails,
-        private val quickViewUseCase: QuickViewUseCase) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
-    val priceVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
+    storesManager: UserStoresManager,
+    shoppingCart: ShoppingCart,
+    userSession: UserSession,
+    tagContext: TagContext,
+    private val resources: AndroidResources,
+    val productDetails: ProductDetails,
+    private val quickViewUseCase: QuickViewUseCase
+) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+    val priceVisibility: ObservableBoolean =
+        ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
 
     private val compositeSubscription = CompositeDisposable()
 
     val brand = productDetails.product.brand
     var ecommerce = false
     val alphaProductDetails: ObservableFloat = ObservableFloat(0F)
-    private val mentionProspectusVisibility = (productDetails.product.addToCartRules?.addToCart == false)
-    private val addToCartVisibility: ObservableBoolean = ObservableBoolean(if (productDetails.product.idProduit.isBlank()) {
-        false
-    } else {
-        productDetails.product.addToCartRules?.addToCart ?: true
-    })
+    private val mentionProspectusVisibility =
+        (productDetails.product.addToCartRules?.addToCart == false)
+    private val addToCartVisibility: ObservableBoolean = ObservableBoolean(
+        if (productDetails.product.idProduit.isBlank()) {
+            false
+        } else {
+            productDetails.product.addToCartRules?.addToCart ?: true
+        }
+    )
 
     val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
     val shouldAskFeedbackLiveData = MutableLiveData(false)
 
     init {
         compositeSubscription += shoppingCart.observeItems(ALL)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                               productDetails.product.let {
-                                   val viewHolder = ProductItemViewModel(
-                                           it.toCellModel(shoppingCart[it.getIdProduct()], Locale.getDefault(), resources),
-                                           resources = resources,
-                                           listener = this,
-                                           isUserConnected = userSession.isSignedIn(),
-                                           mentionProspectusVisibility = mentionProspectusVisibility,
-                                           addToCartVisibility = addToCartVisibility,
-                                           priceVisibility = priceVisibility)
-                                   viewHolder.updateShoppingListAvailability(ecommerce)
-                                   productQuickView.set(viewHolder)
-                                   onTrackingProductReady.value = when (viewHolder.productInfoUnavailableType) {
-                                       ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV -> SCREEN_SCAN_RESULT_UNAVAILABLE
-                                       ProductInfoUnavailableType.PRODUCT_STOCK_ZERO -> SCREEN_SCAN_RESULT_SOON
-                                       null -> SCREEN_SCAN_RESULT_AVAILABLE
-                                   }
-                               }
-                           }, {
-
-                           })
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({
+                productDetails.product.let {
+                    val viewHolder = ProductItemViewModel(
+                        it.toCellModel(
+                            shoppingCart[it.getIdProduct()],
+                            Locale.getDefault(),
+                            resources
+                        ),
+                        resources = resources,
+                        listener = this,
+                        isUserConnected = userSession.isSignedIn(),
+                        mentionProspectusVisibility = mentionProspectusVisibility,
+                        addToCartVisibility = addToCartVisibility,
+                        priceVisibility = priceVisibility
+                    )
+                    viewHolder.updateShoppingListAvailability(ecommerce)
+                    productQuickView.set(viewHolder)
+                    onTrackingProductReady.value = when (viewHolder.productInfoUnavailableType) {
+                        ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV -> SCREEN_SCAN_RESULT_UNAVAILABLE
+                        ProductInfoUnavailableType.PRODUCT_STOCK_ZERO -> SCREEN_SCAN_RESULT_SOON
+                        null -> SCREEN_SCAN_RESULT_AVAILABLE
+                    }
+                }
+            }, {
+            })
 
         compositeSubscription += observeEcommerceAvailable(storesManager).subscribe({ isEcommerce ->
-                                                                                        ecommerce = isEcommerce
-                                                                                        productQuickView.get()?.updateShoppingListAvailability(ecommerce)
-                                                                                    }, {
-                                                                                        Timber.e(it)
-                                                                                    })
+            ecommerce = isEcommerce
+            productQuickView.get()?.updateShoppingListAvailability(ecommerce)
+        }, {
+            Timber.e(it)
+        })
     }
-
 
     override fun onCleared() {
         compositeSubscription.clear()
@@ -151,7 +176,4 @@ open class ProductQuickViewViewModel(
             shouldAskFeedbackLiveData.value = true
         }
     }
-
-
 }
-

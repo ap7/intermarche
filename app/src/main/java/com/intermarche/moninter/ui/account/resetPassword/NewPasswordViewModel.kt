@@ -17,8 +17,10 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
-
-class NewPasswordViewModel(private val token: String, private val restPasswordUseCase: ResetPasswordUseCase) : ViewModel() {
+class NewPasswordViewModel(
+    private val token: String,
+    private val restPasswordUseCase: ResetPasswordUseCase
+) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
     val passwordField: ObservableString = ObservableString("")
@@ -29,42 +31,44 @@ class NewPasswordViewModel(private val token: String, private val restPasswordUs
     val onEvent: LiveData<TypeEventNewPassword> = _onEvent
     fun requestNewPassword() {
         compositeDisposable += restPasswordUseCase.setNewPassword(token, passwordField.get())
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe {
-                    isLoading.set(true)
-                    _onEvent.value = HideKeyBord
-                }
-                .subscribe({
-                               isLoading.set(false)
-                               _onEvent.value = TypeEventNewPassword.Success
-                           }, {
-                               isLoading.set(false)
-                               _onEvent.value = if (it is TokenNewPasswordNotValidError) RequestNewToken else ErrorMessageEvent(messageRes = it.toCommonErrorStringRes(true))
-
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                isLoading.set(true)
+                _onEvent.value = HideKeyBord
+            }
+            .subscribe({
+                isLoading.set(false)
+                _onEvent.value = TypeEventNewPassword.Success
+            }, {
+                isLoading.set(false)
+                _onEvent.value =
+                    if (it is TokenNewPasswordNotValidError) RequestNewToken else ErrorMessageEvent(
+                        messageRes = it.toCommonErrorStringRes(true)
+                    )
+            })
     }
 
     fun requestNewToken(email: String?) {
         if (email != null) {
             compositeDisposable += restPasswordUseCase.requestResetPassword(email)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        isLoading.set(true)
-                    }.subscribe({
-                                    isLoading.set(false)
-                                    _onEvent.value = TypeEventNewPassword.RequestResetPasswordSuccess(email)
-                                }, {
-                                    isLoading.set(false)
-                                    _onEvent.value = TypeEventNewPassword.ErrorMessageEvent(messageRes = it.toCommonErrorStringRes(true))
-
-                                })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    isLoading.set(true)
+                }.subscribe({
+                    isLoading.set(false)
+                    _onEvent.value = TypeEventNewPassword.RequestResetPasswordSuccess(email)
+                }, {
+                    isLoading.set(false)
+                    _onEvent.value = TypeEventNewPassword.ErrorMessageEvent(
+                        messageRes = it.toCommonErrorStringRes(true)
+                    )
+                })
         } else {
             _onEvent.value = GoToStepOne
         }
     }
-
 
     override fun onCleared() {
         super.onCleared()
@@ -83,7 +87,4 @@ sealed class TypeEventNewPassword {
     object GoToStepOne : TypeEventNewPassword()
     class RequestResetPasswordSuccess(val email: String) : TypeEventNewPassword()
     object HideKeyBord : TypeEventNewPassword()
-
 }
-
-

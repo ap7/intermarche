@@ -18,7 +18,10 @@ class TimeSlotsFragment : BaseFragment() {
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
         private const val IS_IN_SINGLE_MODE_ARG = "IS_IN_SINGLE_MODE_ARG"
-        fun newInstance(deliveryMethod: DeliveryMethod?, isInSingleMode: Boolean): TimeSlotsFragment {
+        fun newInstance(
+            deliveryMethod: DeliveryMethod?,
+            isInSingleMode: Boolean
+        ): TimeSlotsFragment {
             val bundle = Bundle()
             bundle.putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
             bundle.putBoolean(IS_IN_SINGLE_MODE_ARG, isInSingleMode)
@@ -36,7 +39,11 @@ class TimeSlotsFragment : BaseFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.time_slots_fragment, container, false)
     }
 
@@ -46,7 +53,8 @@ class TimeSlotsFragment : BaseFragment() {
         val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)!!
         val isInSingleMode = arguments.getBoolean(IS_IN_SINGLE_MODE_ARG)
 
-        TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+        TimeSlotsView(
+            view = view.findViewById(R.id.time_slot_picker_list),
             accessMode = deliveryMethod.accessMode,
             isInSingleMode = isInSingleMode,
             days = deliveryMethod.daysList,

@@ -17,8 +17,20 @@ class TouchableMapFragment : SupportMapFragment() {
     var isMapPressed: Boolean = false
         private set
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        touchableView = TouchableWrapper(requireContext()).apply { addView(super.onCreateView(inflater, container, savedInstanceState)) }
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        touchableView = TouchableWrapper(requireContext()).apply {
+            addView(
+                super.onCreateView(
+                    inflater,
+                    container,
+                    savedInstanceState
+                )
+            )
+        }
         return touchableView
     }
 
@@ -35,7 +47,6 @@ class TouchableMapFragment : SupportMapFragment() {
             when (ev.action) {
                 MotionEvent.ACTION_DOWN -> {
                     isMapPressed = true
-
                 }
                 MotionEvent.ACTION_UP -> {
                     isMapPressed = false

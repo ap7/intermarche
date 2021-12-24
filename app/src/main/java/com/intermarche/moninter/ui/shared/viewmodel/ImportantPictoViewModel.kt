@@ -20,13 +20,13 @@ class FiftyYearsViewModel(fiftyYears: Pictogram) : ImportantPictoViewModel {
     override val points: String? = null
     override val background: Int? = null
     override val contentDescription: String = fiftyYears.labelCategory
-
 }
 
-
-class CollectorViewModel(val collector: Collector,
-                         override val layout: Int = R.layout.product_important_picto_view,
-                         override val variable: Int = BR.model) : ImportantPictoViewModel, AutobindedViewModel {
+class CollectorViewModel(
+    val collector: Collector,
+    override val layout: Int = R.layout.product_important_picto_view,
+    override val variable: Int = BR.model
+) : ImportantPictoViewModel, AutobindedViewModel {
     override val label = collector.collectorLabel
     override val imageUrl = collector.collectorIcon
     override val points = "+${collector.collectorPoint}"

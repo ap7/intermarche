@@ -28,27 +28,30 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import timber.log.Timber
 
 fun StoreCouponsJson.toModel(): StoreCoupons =
-        StoreCoupons(storeId = store.id,
-                     storeName = store.name,
-                     cityName = store.cityName,
-                     vocation = store.vocation,
-                     coupons = coupons.map { it.toCouponModel() },
-                     expiration = expirationDate)
-
+    StoreCoupons(
+        storeId = store.id,
+        storeName = store.name,
+        cityName = store.cityName,
+        vocation = store.vocation,
+        coupons = coupons.map { it.toCouponModel() },
+        expiration = expirationDate
+    )
 
 private fun CouponJson.toCouponModel(): Coupon =
-        Coupon(id = id,
-               type = this.type.toTypeModel(),
-               status = status.toStatusModel(),
-               amount = amount,
-               creationDate = creationDate,
-               deliveryModes = deliveryMode.toDeliveryMethods(),
-               emitter = emitter,
-               endDate = endDate,
-               internalComment = internalComment,
-               motive = motive,
-               orderId = orderId,
-               usageDate = usageDate)
+    Coupon(
+        id = id,
+        type = this.type.toTypeModel(),
+        status = status.toStatusModel(),
+        amount = amount,
+        creationDate = creationDate,
+        deliveryModes = deliveryMode.toDeliveryMethods(),
+        emitter = emitter,
+        endDate = endDate,
+        internalComment = internalComment,
+        motive = motive,
+        orderId = orderId,
+        usageDate = usageDate
+    )
 
 private fun String?.toDeliveryMethods(): List<AccessMode> = when (this) {
     null, "TOUS" -> AccessMode.values().toList() // I've heard that all coupons have this value...

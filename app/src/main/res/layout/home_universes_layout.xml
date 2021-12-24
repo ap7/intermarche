@@ -3,7 +3,8 @@
 
     <data>
 
-        <variable name="productUniversesViewModel"
+        <variable
+            name="productUniversesViewModel"
             type="com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel" />
     </data>
 
@@ -19,7 +20,8 @@
         tools:visibility="visible"
         tools:showIn="@layout/home_activity">
 
-        <TextView style="@style/AppTheme.TextAppearance.Title.H3"
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
@@ -27,7 +29,8 @@
             android:gravity="start"
             android:text="@string/home_univers_title" />
 
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_univers"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list_univers"
             autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
             layoutManager="@{productUniversesViewModel.getLayoutManager(context)}"
             onItemClick="@{productUniversesViewModel::onItemClick}"

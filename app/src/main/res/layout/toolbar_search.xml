@@ -3,8 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="model"
-        type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
     <ImageButton
@@ -19,5 +21,5 @@
         android:padding="8dp"
         android:layout_marginEnd="@dimen/value_16dp"
         tools:src="@drawable/ic_search"
-        drawableRes="@{model.searchType.iconToolBar}"/>
+        drawableRes="@{model.searchType.iconToolBar}" />
 </layout>

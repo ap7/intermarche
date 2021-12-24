@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -9,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
     </data>
 
     <FrameLayout
@@ -24,12 +23,12 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layoutManager="@{model.getLayoutManager(context)}"
-            tools:listitem="@layout/prospectus_thumbnail_item"/>
+            tools:listitem="@layout/prospectus_thumbnail_item" />
 
         <include
             layout="@layout/commons_empty_state"
             bind:model="@{model.emptyState}"
-            tools:visibility="gone"/>
+            tools:visibility="gone" />
     </FrameLayout>
 
 </layout>

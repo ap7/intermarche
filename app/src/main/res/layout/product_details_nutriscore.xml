@@ -4,21 +4,25 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.product.details.ProductNutriscoreViewModel" />
     </data>
 
-    <LinearLayout visible="@{model.hasNutriscore}"
+    <LinearLayout
+        visible="@{model.hasNutriscore}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <include layout="@layout/product_details_nutriscore_image_section"
+        <include
+            layout="@layout/product_details_nutriscore_image_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             bind:model="@{model}" />
 
-        <include layout="@layout/product_details_nutriscore_tab"
+        <include
+            layout="@layout/product_details_nutriscore_tab"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_16dp"

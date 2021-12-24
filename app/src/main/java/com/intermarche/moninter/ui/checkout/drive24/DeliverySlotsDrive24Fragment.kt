@@ -21,9 +21,11 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
     companion object {
         private const val CUMBERSOME_LIST_ARG = "CUMBERSOME_LIST_ARG"
 
-        fun newInstance(deliveryMethod: DeliveryMethod,
-                        isInSingleMode: Boolean,
-                        cumbersome: List<ShoppingCart.Item>): DeliverySlotsDrive24Fragment {
+        fun newInstance(
+            deliveryMethod: DeliveryMethod,
+            isInSingleMode: Boolean,
+            cumbersome: List<ShoppingCart.Item>
+        ): DeliverySlotsDrive24Fragment {
             val bundle = createBundle(deliveryMethod, isInSingleMode).apply {
                 putParcelableArray(CUMBERSOME_LIST_ARG, cumbersome.toTypedArray())
             }
@@ -35,19 +37,32 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
         super.onViewCreated(view, savedInstanceState)
 
         requiredArguments {
-            val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
+            val cumbersome: List<ShoppingCart.Item> =
+                getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
 
-            if (!isInEmptyState) initCumbersomeView(cumbersome, activityViewModel?.getProductCount()
-                    ?: 0, view)
+            if (!isInEmptyState) initCumbersomeView(
+                cumbersome,
+                activityViewModel?.getProductCount()
+                    ?: 0,
+                view
+            )
         }
     }
 
-    private fun initCumbersomeView(cumbersomeProducts: List<ShoppingCart.Item>, totalProductCount: Int, view: View) {
+    private fun initCumbersomeView(
+        cumbersomeProducts: List<ShoppingCart.Item>,
+        totalProductCount: Int,
+        view: View
+    ) {
         if (cumbersomeProducts.isNotEmpty()) {
             view.findViewById<ComposeView>(R.id.delivery_empty_view).apply {
                 setContent {
                     MonInterTheme {
-                        CumbersomeView(cumbersomeProducts, totalProductCount, ::showCumbersomeDeletionDialog)
+                        CumbersomeView(
+                            cumbersomeProducts,
+                            totalProductCount,
+                            ::showCumbersomeDeletionDialog
+                        )
                     }
                 }
             }

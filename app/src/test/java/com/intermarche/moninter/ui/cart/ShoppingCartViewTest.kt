@@ -15,14 +15,20 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class ShoppingCartViewTest {
 
-    @Mock private lateinit var filledView: FilledCartView
-    @Mock private lateinit var emptyView: EmptyCartView
-    @Mock private lateinit var noEcommerceView: NoEcommerceCartView
-    @Mock private lateinit var footerView: FooterCartView
+    @Mock
+    private lateinit var filledView: FilledCartView
+
+    @Mock
+    private lateinit var emptyView: EmptyCartView
+
+    @Mock
+    private lateinit var noEcommerceView: NoEcommerceCartView
+
+    @Mock
+    private lateinit var footerView: FooterCartView
 
     private lateinit var cartView: ShoppingCartView
 
@@ -34,15 +40,19 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_empty_view() {
         // When
-        cartView.setData(UiCart("0 €",
-                                "0",
-                                listOf(),
-                                UiSubstitution.UiSubstitutionLegacy(true, 2)),
-                         emptyList(),
-                         true,
-                         null,
-                         null,
-                         "0")
+        cartView.setData(
+            UiCart(
+                "0 €",
+                "0",
+                listOf(),
+                UiSubstitution.UiSubstitutionLegacy(true, 2)
+            ),
+            emptyList(),
+            true,
+            null,
+            null,
+            "0"
+        )
 
         // Then
         then(emptyView).should(once()).show()
@@ -59,15 +69,19 @@ class ShoppingCartViewTest {
     fun should_display_no_ecommerce_view() {
         // When
 
-        cartView.setData(UiCart("0 €",
-                                "0",
-                                emptyList(),
-                                UiSubstitution.UiSubstitutionLegacy(true, 2)),
-                         emptyList(),
-                         false,
-                         null,
-                         null,
-                         "0")
+        cartView.setData(
+            UiCart(
+                "0 €",
+                "0",
+                emptyList(),
+                UiSubstitution.UiSubstitutionLegacy(true, 2)
+            ),
+            emptyList(),
+            false,
+            null,
+            null,
+            "0"
+        )
 
         // Then
         then(noEcommerceView).should(never()).hide()
@@ -83,15 +97,19 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData(UiCart("3,14 €",
-                                "1 produit",
-                                listOf(mock()),
-                                UiSubstitution.UiSubstitutionLegacy(true, 2)),
-                         emptyList(),
-                         true,
-                         null,
-                         null,
-                         "3.14")
+        cartView.setData(
+            UiCart(
+                "3,14 €",
+                "1 produit",
+                listOf(mock()),
+                UiSubstitution.UiSubstitutionLegacy(true, 2)
+            ),
+            emptyList(),
+            true,
+            null,
+            null,
+            "3.14"
+        )
 
         // Then
         then(filledView).should(once()).show()

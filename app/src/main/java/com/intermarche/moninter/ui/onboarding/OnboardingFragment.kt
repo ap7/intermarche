@@ -11,24 +11,25 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 
-
 class OnboardingFragment : BaseFragment() {
 
     companion object {
-        fun newInstance(viewModel: OnBoardingFragmentViewHolder) = OnboardingFragment().apply { arguments = Bundle().apply { putParcelable(VIEW_MODEL, viewModel) } }
+        fun newInstance(viewModel: OnBoardingFragmentViewHolder) = OnboardingFragment().apply {
+            arguments = Bundle().apply { putParcelable(VIEW_MODEL, viewModel) }
+        }
 
         private const val VIEW_MODEL = "view model"
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
     lateinit var bindings: OnboardingStepBinding
     var viewModel: OnBoardingFragmentViewHolder? = null
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -38,11 +39,13 @@ class OnboardingFragment : BaseFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         bindings = DataBindingUtil.inflate(inflater, R.layout.onboarding_step, container, false)
         bindings.model = viewModel
         return bindings.root
     }
-
-
 }

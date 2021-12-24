@@ -16,15 +16,19 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.functions.BiFunction
-import timber.log.Timber
 import java.util.Locale
 import kotlin.properties.Delegates
+import timber.log.Timber
 
-open class PlacesViewModel(private val placeSearch: PlaceSearch, private val locationSource: LocationSource) : ViewModel() {
+open class PlacesViewModel(
+    private val placeSearch: PlaceSearch,
+    private val locationSource: LocationSource
+) : ViewModel() {
 
-
-    val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
-                                          southWest = LatLon(43.322318, -1.588831))
+    val DEFAULT_BOUNDARIES = LatLonBounds(
+        northEast = LatLon(49.668785, 5.217207),
+        southWest = LatLon(43.322318, -1.588831)
+    )
 
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
@@ -32,11 +36,11 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
 
     var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
         Locale.getISOCountries()
-                .map {
-                    return@map Locale("", it)
-                }.filter {
-                    it.isO3Country.equals(newValue, ignoreCase = true)
-                }
+            .map {
+                return@map Locale("", it)
+            }.filter {
+                it.isO3Country.equals(newValue, ignoreCase = true)
+            }
     }
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
@@ -45,46 +49,60 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
 
     fun observeAutoCompletePlaceResult(filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
-                .filter {
-                    it.isNotBlank() && it.length >= 2
-                }
-                .withLatestFrom(observeLastKnownLocation()
-                                        .map { LatLonBounds.create(it, radiusInMeter = 100) }
-                                        .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                                        .toObservable(),
-                                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, filter) }
+            .filter {
+                it.isNotBlank() && it.length >= 2
+            }
+            .withLatestFrom(
+                observeLastKnownLocation()
+                    .map { LatLonBounds.create(it, radiusInMeter = 100) }
+                    .defaultIfEmpty(DEFAULT_BOUNDARIES)
+                    .toObservable(),
+                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds }
+            )
+            .switchMap { (text, bounds) ->
+                placeSearch.autocompleteSingle(
+                    text,
+                    bounds,
+                    countryAutoCompleteFilter,
+                    filter
+                )
+            }
     }
 
     fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
-                .filter {
-                    it.isNotEmpty()
-                }
-                .switchMap {
-                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter, filter = ADDRESS)
-                }
+            .filter {
+                it.isNotEmpty()
+            }
+            .switchMap {
+                placeSearch.autocompleteSingle(
+                    it,
+                    latLonBounds,
+                    countryAutoCompleteFilter,
+                    filter = ADDRESS
+                )
+            }
     }
 
     fun observePlaceQuerysResutlDistinct(filter: TypeFilter?): Observable<PlaceQuery> {
         return observeAutoCompletePlaceResult(filter)
-                .flatMap {
-                    Observable.fromIterable(it)
-                }
-                .map {
-                    PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
-                }
-                .distinct()
+            .flatMap {
+                Observable.fromIterable(it)
+            }
+            .map {
+                PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
+            }
+            .distinct()
     }
 
     fun observePlaceQuerysResult(filter: TypeFilter?): Observable<PlaceQuery> {
         return observeAutoCompletePlaceResult(filter)
-                .flatMap {
-                    Observable.fromIterable(it)
-                }
-                .map {
-                    PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
-                }
+            .flatMap {
+                Observable.fromIterable(it)
+            }
+            .map {
+                PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
+            }
     }
 
     open fun newAutoCompleteQuery(text: String): Boolean {
@@ -99,13 +117,12 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
 
     fun observePlaceSearchResult(): Observable<Optional<Address>> {
         return geocodeQueryRelay
-                .flatMap { (_, text) ->
-                    placeSearch.getPlaceByTextSingle(text).map { Optional(it) }.toObservable()
-                            .onErrorReturn {
-                                Timber.e(it.toString())
-                                empty<Address>()
-                            }
-                }
+            .flatMap { (_, text) ->
+                placeSearch.getPlaceByTextSingle(text).map { Optional(it) }.toObservable()
+                    .onErrorReturn {
+                        Timber.e(it.toString())
+                        empty<Address>()
+                    }
+            }
     }
-
 }

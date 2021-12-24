@@ -24,5 +24,7 @@ fun <T> Single<T>.safeSubscribe(onSuccess: (T) -> Unit): Disposable = subscribe(
  * false otherwise.
  */
 fun <T> Observable<T>.replayWhen(replayEvent: Observable<Unit>): Observable<Pair<T, Boolean>> {
-    return this.switchMap { latestResult -> Observable.just(latestResult to false).concatWith(replayEvent.map { latestResult to true }) }
+    return this.switchMap { latestResult ->
+        Observable.just(latestResult to false).concatWith(replayEvent.map { latestResult to true })
+    }
 }

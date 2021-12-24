@@ -19,7 +19,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.webkit.WebSettings
-import android.webkit.WebView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -49,7 +48,6 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
@@ -142,7 +140,6 @@ fun Activity.setLocalBrightness(value: Float) {
         screenBrightness = value
     }
 }
-
 
 fun Context.convertDpToPixel(dp: Int): Int {
     val metrics = this.resources.displayMetrics
@@ -287,7 +284,6 @@ fun AppCompatActivity.launchSignInFragment() {
 val AppCompatActivity.retrieveSignInFragment: SignInDialog?
     get() = (supportFragmentManager.findFragmentByTag("SignInDialog") as? SignInDialog).let { it }
 
-
 fun Fragment.launchSignInActivity(authRequestCode: Int) {
     goTo(requireContext().intentFor<ItmConnectActivity>(), authRequestCode)
 }
@@ -308,7 +304,6 @@ fun Context.shareText(text: String, shareTitle: String) {
     }.run {
         startActivity(Intent.createChooser(this, shareTitle))
     }
-
 }
 
 fun Context.openPdvFile(uri: Uri) {
@@ -320,7 +315,6 @@ fun Context.openPdvFile(uri: Uri) {
     } catch (e: ActivityNotFoundException) {
         CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdv file")
     }
-
 }
 
 fun FragmentActivity.openRedirectCriteo(
@@ -329,7 +323,6 @@ fun FragmentActivity.openRedirectCriteo(
 ) {
     when (stoFormatOptionType) {
         NONE -> {
-
         }
         REDIRECTION -> {
             val uri = Uri.parse(stoFormatOptionValue)
@@ -344,15 +337,12 @@ fun FragmentActivity.openRedirectCriteo(
         VIDEO, LEGAL -> {
             val uri = Uri.parse(stoFormatOptionValue)
             openCustomTab(uri)
-
         }
         PDF -> {
             val uri = Uri.parse(stoFormatOptionValue)
             this.openPdvFile(uri)
         }
-
     }
-
 }
 
 fun Context.getStringResourceId(c: CharSequence?, id: Int): String {
@@ -373,7 +363,6 @@ fun Context.getResourceIdName(id: Int): String {
 
 fun Context.dpToPx(dp: Float): Float {
     return dp * (this.resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
-
 }
 
 fun Context.spToPx(sp: Float): Float {
@@ -383,12 +372,11 @@ fun Context.spToPx(sp: Float): Float {
 fun isAppOnForeground() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(RESUMED)
 fun isAppOnBackground() = !isAppOnForeground()
 
-fun Context.getXanderUserAgent():String?{
+fun Context.getXanderUserAgent(): String? {
     return try {
         WebSettings.getDefaultUserAgent(this)
-    }catch (e: java.lang.Exception){
+    } catch (e: java.lang.Exception) {
         Timber.e("Unable to find a userAgent - Exception: " + e.message)
         null
     }
-
 }

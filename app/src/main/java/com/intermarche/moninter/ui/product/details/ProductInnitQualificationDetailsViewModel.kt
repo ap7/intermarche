@@ -88,7 +88,6 @@ abstract class ProductQualificationDetailsViewModel(
                 descriptionLabel.set(description)
             }
         }
-
     }
 
     fun bindData() {
@@ -100,16 +99,15 @@ abstract class ProductQualificationDetailsViewModel(
                     isSelectedByDefault = indexSelected == null,
                     onSelected = { key ->
                         indexSelected = index
-                    })
+                    }
+                )
             )
             if (indexSelected == null) {
                 indexSelected = index
             }
-
         }
         visibile.set(qualityLabelViewModels.isNotEmpty())
     }
-
 
     fun onToggleClicked() {
         isExpended.set(!isExpended.get())
@@ -189,13 +187,12 @@ class ProductInnitQualificationDetailsViewModel(
                 }
             }
             .subscribe({
-                           bindData()
-                       }, {
-                           visibile.set(false)
-                       })
+                bindData()
+            }, {
+                visibile.set(false)
+            })
     }
 }
-
 
 class QualityLabelViewModel(
     val key: Int,
@@ -214,4 +211,3 @@ class QualityLabelViewModel(
         }
     }
 }
-

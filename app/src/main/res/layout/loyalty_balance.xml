@@ -5,17 +5,20 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         visible="@{model.loyaltyBalanceSectionVisibility}"
         android:layout_height="wrap_content"
         android:background="@color/benefit_loyalty_card"
         android:padding="@dimen/value_16dp">
 
-        <TextView android:id="@+id/loyalty_balance_title"
+        <TextView
+            android:id="@+id/loyalty_balance_title"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -28,7 +31,8 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-        <TextView android:id="@+id/loyalty_balance_timestamp"
+        <TextView
+            android:id="@+id/loyalty_balance_timestamp"
             style="@style/AppTheme.TextAppearance.Legend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -40,7 +44,8 @@
             app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_title"
             tools:text="Au 7 janvier 2019 à 17:00" />
 
-        <TextView android:id="@+id/loyalty_balance_value"
+        <TextView
+            android:id="@+id/loyalty_balance_value"
             style="@style/AppTheme.TextAppearance.LoyaltyBalance"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/value_56dp"

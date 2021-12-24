@@ -4,5 +4,5 @@ import io.reactivex.Single
 
 interface VersionStatusRepo {
     fun getVersionStatus(): Single<VersionStatusModel>
-    fun getAppStatusConfig() : Single<AppVersionStatusConfig>
+    fun getAppStatusConfig(): Single<AppVersionStatusConfig>
 }

@@ -9,7 +9,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -17,9 +16,13 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class EditCityViewModel(private val userAddressesRepository: UserAddressesRepository, restrictToStore: Boolean) : ViewModel() {
+class EditCityViewModel(
+    private val userAddressesRepository: UserAddressesRepository,
+    restrictToStore: Boolean
+) : ViewModel() {
     /* *********************************************
      * Listener
      * *********************************************/
@@ -54,73 +57,82 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
         zipCode.get()?.let {
             compositeDiposable += safelyGetCityNamesForZipcode(it).subscribe({}, {
                 Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.get()")
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.zipCode.get()"
+                )
             })
         }
     }
 
     private fun safelyGetCityNamesForZipcode(zipcode: String) = userAddressesRepository
-            .getCityNamesForZipcode(zipcode)
-            .subscribeOn(ItmSchedulers.io())
-            .toMaybe()
-            .doOnSubscribe {
-                isLoading.set(true)
-            }
-            .doOnError { throwable ->
-                Timber.e(throwable)
-                error.set(throwable.toAddressErrorMessage())
-                isLoading.set(false)
-            }
-            .doAfterSuccess { citiesFromServer ->
-                error.set(0)
-                isLoading.set(false)
-                cities.clear()
-                cities.addAll(citiesFromServer.map { it to it })
-                citiesFromServer.singleOrNull()?.let { city.set(it) }
-                        ?: lastValidCity?.let { if (citiesFromServer.contains(it)) city.set(it) }
-            }
-            .onErrorComplete()
+        .getCityNamesForZipcode(zipcode)
+        .subscribeOn(ItmSchedulers.io())
+        .toMaybe()
+        .doOnSubscribe {
+            isLoading.set(true)
+        }
+        .doOnError { throwable ->
+            Timber.e(throwable)
+            error.set(throwable.toAddressErrorMessage())
+            isLoading.set(false)
+        }
+        .doAfterSuccess { citiesFromServer ->
+            error.set(0)
+            isLoading.set(false)
+            cities.clear()
+            cities.addAll(citiesFromServer.map { it to it })
+            citiesFromServer.singleOrNull()?.let { city.set(it) }
+                ?: lastValidCity?.let { if (citiesFromServer.contains(it)) city.set(it) }
+        }
+        .onErrorComplete()
 
     private var lastValidCity: String? = null
 
     init {
         compositeDiposable += zipCode.observe()
-                .doOnEach { _ ->
-                    city.get()?.let { lastValidCity = it }
-                    city.set(null)
-                    cityError.set(0)
-                    error.set(0)
-                    cities.clear()
-                }
-                .filter { it.isValidFrenchZipcode() }
-                .flatMapMaybe(::safelyGetCityNamesForZipcode)
-                .subscribe({}, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.zipCode.observe()")
-                })
+            .doOnEach { _ ->
+                city.get()?.let { lastValidCity = it }
+                city.set(null)
+                cityError.set(0)
+                error.set(0)
+                cities.clear()
+            }
+            .filter { it.isValidFrenchZipcode() }
+            .flatMapMaybe(::safelyGetCityNamesForZipcode)
+            .subscribe({}, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.zipCode.observe()"
+                )
+            })
 
         if (restrictToStore) {
             compositeDiposable += city.observe()
-                    .observeOn(ItmSchedulers.mainThread())
-                    .filter { it.isNotBlank() }
-                    .doOnEach {
-                        cityError.set(0)
-                        isLoading.set(true)
-                    }
-                    .flatMapSingle {
-                        userAddressesRepository.isAvailableForCurrentStore(it, zipCode.get()!!)
-                                .subscribeOn(ItmSchedulers.io())
-                                .doOnError { cityError.set(it.toCommonErrorStringRes()) }
-                                .doOnSuccess { valid -> if (!valid) cityError.set(R.string.delivery_shipping_address_zipcode_not_served) }
-                                .onErrorResumeNext { Single.just(false) }
-                    }
-                    .subscribe({ success ->
-                                   isLoading.set(false)
-                                   if (success) listener?.onAddressValidated()
-                               }, {
-                                   Timber.e(it)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.city.observe()")
-                               })
+                .observeOn(ItmSchedulers.mainThread())
+                .filter { it.isNotBlank() }
+                .doOnEach {
+                    cityError.set(0)
+                    isLoading.set(true)
+                }
+                .flatMapSingle {
+                    userAddressesRepository.isAvailableForCurrentStore(it, zipCode.get()!!)
+                        .subscribeOn(ItmSchedulers.io())
+                        .doOnError { cityError.set(it.toCommonErrorStringRes()) }
+                        .doOnSuccess { valid -> if (!valid) cityError.set(R.string.delivery_shipping_address_zipcode_not_served) }
+                        .onErrorResumeNext { Single.just(false) }
+                }
+                .subscribe({ success ->
+                    isLoading.set(false)
+                    if (success) listener?.onAddressValidated()
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.city.observe()"
+                    )
+                })
         }
     }
 
@@ -133,8 +145,6 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
         is ServiceNotFoundException -> R.string.account_address_zipcode_not_found
         else -> this.toCommonErrorStringRes()
     }
-
 }
-
 
 private fun String.isValidFrenchZipcode(): Boolean = this.length == 5 && this.all { it.isDigit() }

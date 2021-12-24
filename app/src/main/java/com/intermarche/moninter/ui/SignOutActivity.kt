@@ -1,12 +1,8 @@
 package com.intermarche.moninter.ui
 
-
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.Observer
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -14,8 +10,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
-
 
 class SignOutActivity : BaseActivity() {
     companion object {
@@ -26,7 +20,6 @@ class SignOutActivity : BaseActivity() {
             }
         }
     }
-
 
     val disposable = CompositeDisposable()
     var isResetData: Boolean = false
@@ -49,7 +42,6 @@ class SignOutActivity : BaseActivity() {
             goTo(HomeActivity.createIntent(this, true))
             finish()
         }
-
     }
 
     override fun onDestroy() {

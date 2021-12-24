@@ -5,14 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.util.DisplayMetrics
-import android.view.Menu
 import android.view.MenuItem
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.tools.databinding.bind
@@ -20,27 +18,26 @@ import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoA
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
-import com.intermarche.moninter.ui.account.management.smartconso.questions.QuestionnaireEndCardButtonAction
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
 import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListener
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 
-class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layout.smartconso_preferences_questionnaire_activity) {
+class SmartConsoPreferencesQuestionnaireActivity :
+    BaseSmartConsoActivity(R.layout.smartconso_preferences_questionnaire_activity) {
 
     companion object {
         const val SMART_CONSO_PREFERENCES_KEY = "smart_conso_preferences_key"
         const val SMART_CONSO_MILESTONE_REQUEST_CODE = 145
-        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) = source.intentFor<SmartConsoPreferencesQuestionnaireActivity>().apply {
-            putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
-        }
+        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) =
+            source.intentFor<SmartConsoPreferencesQuestionnaireActivity>().apply {
+                putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+            }
     }
 
     @Inject
@@ -61,7 +58,10 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         windowManager.defaultDisplay.getMetrics(displayMetrics)
 
         viewModel = getViewModel {
-            factoryViewModel.supply(displayMetrics, (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences))
+            factoryViewModel.supply(
+                displayMetrics,
+                (intent.getParcelableExtra(SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences)
+            )
         }
 
         bindings.model = viewModel
@@ -70,13 +70,16 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
         viewModel.getQuestionnaireData()
 
-        recyclerViewQuestions.attachSnapHelperWithListener(PagerSnapHelper(), SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE, object : OnSnapPositionChangeListener {
-            override fun onSnapPositionChange(position: Int) {
-                viewModel.onNewQuestionDisplayed(position)
+        recyclerViewQuestions.attachSnapHelperWithListener(
+            PagerSnapHelper(),
+            SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE,
+            object : OnSnapPositionChangeListener {
+                override fun onSnapPositionChange(position: Int) {
+                    viewModel.onNewQuestionDisplayed(position)
+                }
             }
-        })
+        )
     }
-
 
     override fun onBackPressed() {
         if (viewModel.shouldDisplayAlertExit()) {
@@ -109,90 +112,115 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
     }
 
     private fun observeViewModels() {
-        viewModel.scrollToPositionAfterUserAction.observe(this, Observer { pairPositionDelay ->
-            val position = pairPositionDelay.first
-            val delay = pairPositionDelay.second
-            Handler(mainLooper).postDelayed({
-                recyclerViewQuestions.smoothScrollToPosition(position)
-            }, delay.toLong())
-        })
-        viewModel.refreshFilters.observe(this, Observer {
-            viewModel.switchScrollMode()
-            refreshAfterFiltersChange()
-        })
-        viewModel.forceRefreshPosition.observe(this, Observer {
-            recyclerViewQuestions.adapter?.notifyItemChanged(it)
-        })
-        viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
+        viewModel.scrollToPositionAfterUserAction.observe(
+            this,
+            Observer { pairPositionDelay ->
+                val position = pairPositionDelay.first
+                val delay = pairPositionDelay.second
+                Handler(mainLooper).postDelayed({
+                    recyclerViewQuestions.smoothScrollToPosition(position)
+                }, delay.toLong())
+                }
+            )
+            viewModel.refreshFilters.observe(
+                this,
+                Observer {
+                    viewModel.switchScrollMode()
+                    refreshAfterFiltersChange()
+                }
+            )
+            viewModel.forceRefreshPosition.observe(
+                this,
+                Observer {
+                    recyclerViewQuestions.adapter?.notifyItemChanged(it)
+                }
+            )
+            viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
 
-        /**
-         * Milestones
-         */
-        viewModel.milestoneLiveData.observe(this, Observer {
-            it?.let { pair ->
-                if (pair.second != null) {
-                    val intent = SmartConsoMilestoneActivity.createIntent(this, pair.first, pair.second)
-                    startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
+            /**
+             * Milestones
+             */
+            viewModel.milestoneLiveData.observe(
+                this,
+                Observer {
+                    it?.let { pair ->
+                        if (pair.second != null) {
+                            val intent =
+                                SmartConsoMilestoneActivity.createIntent(this, pair.first, pair.second)
+                            startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
+                        }
+                    }
+                }
+            )
+            viewModel.finishedAllQuestionsLiveData.observe(
+                this,
+                Observer {
+                    tagManager.sendQuestionnaireFinished()
+                    viewModel.sendAnswers()
+                    viewModel.openFinishedDialog()
+                }
+            )
+        }
+
+        override fun onOptionsItemSelected(item: MenuItem): Boolean {
+            return when (item.itemId) {
+                R.id.filter -> {
+                    startActivityForResult(
+                        SmartConsoQuestionsFilterActivity.createIntent(
+                            this,
+                            viewModel.refreshFilters.value,
+                            viewModel.smartConsoPreferencesQuestionnaire
+                        ),
+                        FILTERS_ACTIVITY_RESULT_KEY
+                    )
+                    true
+                }
+                android.R.id.home -> {
+                    onBackPressed()
+                    true
+                }
+                else -> super.onOptionsItemSelected(item)
+            }
+        }
+
+        override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+            super.onActivityResult(requestCode, resultCode, data)
+
+            when (resultCode) {
+                FILTERS_ACTIVITY_RESULT_KEY -> {
+                    if (data != null && data.hasExtra(FILTERS_KEY)) {
+                        overridePendingTransition(0, R.anim.bottom_down)
+                        viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
+                    }
+                }
+                SMART_CONSO_MILESTONE_REQUEST_CODE -> {
+                    goBackToRecap()
                 }
             }
-        })
-        viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
-            tagManager.sendQuestionnaireFinished()
-            viewModel.sendAnswers()
-            viewModel.openFinishedDialog()
-        })
+        }
 
-    }
+        override fun onStop() {
+            tagContext.onQuestionnaireSESUpdated(!viewModel.shouldDisplayAlertExit())
+            super.onStop()
+        }
 
+        private fun refreshAfterFiltersChange() {
+            recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
+            recyclerViewQuestions.adapter?.notifyDataSetChanged()
+            recyclerViewQuestions.recycledViewPool.clear()
+        }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.filter -> {
-                startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
-                true
-            }
-            android.R.id.home -> {
-                onBackPressed()
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
+        private fun goBackToRecap() {
+            finish()
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        when (resultCode) {
-            FILTERS_ACTIVITY_RESULT_KEY -> {
-                if (data != null && data.hasExtra(FILTERS_KEY)) {
-                    overridePendingTransition(0, R.anim.bottom_down)
-                    viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
-                }
-            }
-            SMART_CONSO_MILESTONE_REQUEST_CODE -> {
-                goBackToRecap()
-            }
-        }
+    enum class SmartConsoQuestionnaireMilestone(
+        val textTitle: Int,
+        val textMessage: Int,
+        var seen: Boolean = false
+    ) {
+        FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
+        FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),
     }
-
-    override fun onStop() {
-        tagContext.onQuestionnaireSESUpdated(!viewModel.shouldDisplayAlertExit())
-        super.onStop()
-    }
-
-    private fun refreshAfterFiltersChange() {
-        recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
-        recyclerViewQuestions.adapter?.notifyDataSetChanged()
-        recyclerViewQuestions.recycledViewPool.clear()
-    }
-
-    private fun goBackToRecap() {
-        finish()
-    }
-}
-
-enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, var seen: Boolean = false) {
-    FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
-    FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),
-}
-
+    

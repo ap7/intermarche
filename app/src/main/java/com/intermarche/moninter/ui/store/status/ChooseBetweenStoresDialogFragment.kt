@@ -26,14 +26,14 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         private const val ARG_STORES = "ARG_STORES"
         private const val SHOW_LOYALTY_CANNCELED = "show_loyalty_cannceled"
 
-        fun newInstance(stores: List<Store>, shouldShowLoyaltyCanceled: Boolean = false) = ChooseBetweenStoresDialogFragment().apply {
-            arguments = Bundle().apply {
-                putParcelableArray(ARG_STORES, stores.toTypedArray())
-                putBoolean(SHOW_LOYALTY_CANNCELED, shouldShowLoyaltyCanceled)
-
+        fun newInstance(stores: List<Store>, shouldShowLoyaltyCanceled: Boolean = false) =
+            ChooseBetweenStoresDialogFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelableArray(ARG_STORES, stores.toTypedArray())
+                    putBoolean(SHOW_LOYALTY_CANNCELED, shouldShowLoyaltyCanceled)
+                }
+                isCancelable = false
             }
-            isCancelable = false
-        }
     }
 
     @Inject
@@ -46,9 +46,18 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
      * Lifecycle
      * ****************************************/
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
-        binding = DataBindingUtil.inflate(themedInflater, R.layout.store_status_choose_between, container, false)
+        binding = DataBindingUtil.inflate(
+            themedInflater,
+            R.layout.store_status_choose_between,
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -62,7 +71,6 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
             viewModel = getViewModel { factory.supply(stores) }
             shouldShowLoyaltyCanceled = getBoolean(SHOW_LOYALTY_CANNCELED, false)
         }
-
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -80,7 +88,6 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         viewModel.listener = null
     }
 
-
     /* ****************************************
          * Handling viewModel callbacks
          * ****************************************/
@@ -88,7 +95,11 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         val baseActivity = activity
         if (baseActivity is BaseActivity) {
             remoteStore?.let {
-                Toast.makeText(activity, resources.getString(R.string.selected_store_information, it.fullStoreName), Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    activity,
+                    resources.getString(R.string.selected_store_information, it.fullStoreName),
+                    Toast.LENGTH_LONG
+                ).show()
             }
             baseActivity.reloadDataLayer()
             if (shouldShowLoyaltyCanceled) {
@@ -97,6 +108,4 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         }
         dismiss()
     }
-
 }
-

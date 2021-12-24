@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.TestResourceMockResponseParse
 import com.intermarche.moninter.data.network.TestResourceMockResponseParse.createDefaultMockResponse
 import com.intermarche.moninter.data.utils.MockServer
 import io.reactivex.observers.TestObserver
@@ -13,7 +12,9 @@ import retrofit2.Response
 
 class ProspectusApiTest {
 
-    @Rule @JvmField val mockServer = MockServer()
+    @Rule
+    @JvmField
+    val mockServer = MockServer()
     private lateinit var data: Data
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var api: ProspectusApi

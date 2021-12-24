@@ -4,11 +4,13 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.search.SearchSuggestionCategoriesViewHolder" />
     </data>
 
-    <FrameLayout android:layout_width="match_parent"
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         android:foreground="?selectableItemBackground"
@@ -16,7 +18,8 @@
         android:orientation="horizontal"
         android:padding="@dimen/value_16dp">
 
-        <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@color/white"

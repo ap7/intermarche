@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
-        <import type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel"/>
+        <import type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel" />
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel" />
     </data>
 
     <LinearLayout
@@ -28,15 +29,13 @@
             android:enabled="@{model.isCashbackPossible}"
             android:text="@{CashbackViewModel.getSwitchMessage(context, model.maxCashbackAmount)}"
             android:onCheckedChanged="@{(view, isChecked) -> model.onActiveChanged(isChecked)}"
-            tools:text="Utiliser mon solde fidélité\n17,00€ disponibles"
-            />
+            tools:text="Utiliser mon solde fidélité\n17,00€ disponibles" />
 
         <ProgressBar
             android:layout_width="@dimen/value_24dp"
             android:layout_height="@dimen/value_24dp"
             android:layout_gravity="center"
-            visible="@{model.isLoading}"
-            />
+            visible="@{model.isLoading}" />
 
         <TextView
             android:layout_width="match_parent"
@@ -44,8 +43,7 @@
             visible="@{model.error != 0}"
             textRes="@{model.error}"
             style="@style/AppTheme.TextAppearance.Warning"
-            tools:text="Une erreur est survenue"
-            />
+            tools:text="Une erreur est survenue" />
 
         <TextView
             visible="@{model.isDifferentStoreWarning}"
@@ -53,8 +51,7 @@
             android:layout_height="wrap_content"
             android:text="@{@string/cashback_not_my_fid_store(model.fidStoreName)}"
             tools:text="@string/cashback_not_my_fid_store"
-            style="@style/AppTheme.TextAppearance.Legend"
-            />
+            style="@style/AppTheme.TextAppearance.Legend" />
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             visible="@{model.isCashbackActive}"
@@ -63,8 +60,8 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:paddingStart="@dimen/value_32dp"
             errorRes="@{model.amountError}"
-            app:isRequired="false"
-            >
+            app:isRequired="false">
+
             <EditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -74,8 +71,7 @@
                 android:text="@={model.usedAmount}"
                 tools:text="3,14 €"
                 android:imeOptions="actionDone"
-                android:onTextChanged="@{(text, start, before, count) -> model.onUsedAmountChanged(text)}"
-            />
+                android:onTextChanged="@{(text, start, before, count) -> model.onUsedAmountChanged(text)}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
     </LinearLayout>

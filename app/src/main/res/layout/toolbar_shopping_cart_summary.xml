@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model"/>
+            type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model" />
 
     </data>
 
@@ -35,14 +34,14 @@
             android:textStyle="bold"
             android:visibility="invisible"
             tools:text="167,99 €"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
         <View
             android:id="@+id/cart_summary_circular_effect_layer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/shopping_cart_reveal_effect"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
         <TextSwitcher
             android:id="@+id/cart_summary_item_count"
@@ -53,7 +52,7 @@
             android:layout_marginTop="4dp"
             android:background="@drawable/bg_cart_item_count"
             android:visibility="invisible"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
     </com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary>
 </layout>

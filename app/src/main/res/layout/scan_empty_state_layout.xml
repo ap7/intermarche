@@ -2,19 +2,32 @@
 <layout xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable name="barCode" type="String" />
-        <variable name="barCodeFormated" type="String" />
-        <variable name="shoppingCartSummery" type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model" />
+
+        <variable
+            name="barCode"
+            type="String" />
+
+        <variable
+            name="barCodeFormated"
+            type="String" />
+
+        <variable
+            name="shoppingCartSummery"
+            type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model" />
+
         <variable
             name="onCartClick"
-            type="android.view.View.OnClickListener"/>
+            type="android.view.View.OnClickListener" />
 
     </data>
+
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:id="@+id/root_empty_scan"
-        android:layout_height="match_parent" xmlns:tools="http://schemas.android.com/tools"
+        android:layout_height="match_parent"
+        xmlns:tools="http://schemas.android.com/tools"
         android:orientation="vertical">
+
         <androidx.appcompat.widget.Toolbar
             android:id="@id/toolbar"
             android:layout_width="match_parent"
@@ -37,9 +50,10 @@
                     android:gravity="start|center_vertical"
                     android:singleLine="true"
                     android:text="@{barCodeFormated}"
-                    tools:text='"Choucroute"'/>
+                    tools:text='"Choucroute"' />
 
-                <include layout="@layout/toolbar_shopping_cart_summary"
+                <include
+                    layout="@layout/toolbar_shopping_cart_summary"
                     bind:model="@{shoppingCartSummery}" />
 
             </LinearLayout>
@@ -66,7 +80,7 @@
                 android:gravity="center"
                 textHtml="@{@string/search_zero_results(barCode)}"
                 android:layout_marginTop="@dimen/value_16dp"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
 
         </LinearLayout>
 

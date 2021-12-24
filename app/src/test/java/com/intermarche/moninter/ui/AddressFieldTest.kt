@@ -18,19 +18,19 @@ class AddressFieldTest {
     @Test
     fun should_address_be_valid() {
         Truth.assertThat(AddressField.validate("àdRe33e", true))
-                .isEqualTo(Either(true, 0))
+            .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_long_address_be_invalid() {
         Truth.assertThat(AddressField.validate("1".repeat(39), true))
-                .isEqualTo(Either(false, R.string.signup_error_address))
+            .isEqualTo(Either(false, R.string.signup_error_address))
     }
 
     @Test
     fun should_exotic_address_be_invalid() {
         Truth.assertThat(AddressField.validate("#", true))
-                .isEqualTo(Either(false, R.string.signup_error_address))
+            .isEqualTo(Either(false, R.string.signup_error_address))
     }
 
     @Test
@@ -43,6 +43,5 @@ class AddressFieldTest {
 
         // Then
         Truth.assertThat(validated.value).isTrue()
-
     }
 }

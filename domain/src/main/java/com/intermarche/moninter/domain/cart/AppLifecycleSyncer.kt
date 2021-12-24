@@ -33,5 +33,4 @@ interface AppLifecycleSyncer {
         class OrderPlaced : Event()
         object IdleEvent : Event()
     }
-
 }

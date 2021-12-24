@@ -4,7 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
-import com.intermarche.moninter.domain.store.NotECommerceStoreException
+import com.intermarche.moninter.domain.store.Data as StoreData
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -21,11 +21,9 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
-import com.intermarche.moninter.domain.store.Data as StoreData
 
 class GetUniversesUseCaseTest {
 
@@ -50,13 +48,19 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf(category))
         // Then
         observer.assertNoErrors()
-                .assertValueCount(1)
+            .assertValueCount(1)
         then(categoryRepository).should(never()).refresh(any(), any())
     }
 
@@ -65,7 +69,11 @@ class GetUniversesUseCaseTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
-        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(
+            Single.error(
+                StoreStatusException(UserShouldChoose)
+            )
+        )
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         val observer = useCase.execute().test()
         // When
@@ -82,15 +90,21 @@ class GetUniversesUseCaseTest {
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.complete())
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf())
         observable.onNext(listOf(category))
         // Then
         observer.assertNoErrors()
-                .assertValueCount(1)
-                .assertValue { (it as SuccessResult).productCategories.size == 1 }
+            .assertValueCount(1)
+            .assertValue { (it as SuccessResult).productCategories.size == 1 }
         then(categoryRepository).should(once()).refresh(any(), any())
     }
 
@@ -101,78 +115,99 @@ class GetUniversesUseCaseTest {
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.error(Exception()))
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf())
         // Then
         observer.assertNoErrors()
-                .assertValueCount(1)
-                .assertValue { (it as SuccessResult).productCategories == emptyList<ProductCategory>() }
+            .assertValueCount(1)
+            .assertValue { (it as SuccessResult).productCategories == emptyList<ProductCategory>() }
         then(categoryRepository).should(once()).refresh(any(), any())
     }
 
     @Test
     fun should_refresh_categories_send_refresh_not_failed_and_homeshop_when_force_load() {
-        //Given
+        // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.complete())
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
 
-
-        //When
+        // When
         val observer = useCase.execute(true).test()
         observable.onNext(listOf(category))
-        //Then
+        // Then
         observer.assertNoErrors()
-                .assertValueCount(1)
-                .check(0) {
-                    assertThat(it is SuccessResult)
-                    assertThat((it as SuccessResult).failedToLoad).isFalse()
-                }
+            .assertValueCount(1)
+            .check(0) {
+                assertThat(it is SuccessResult)
+                assertThat((it as SuccessResult).failedToLoad).isFalse()
+            }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
         then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
     }
 
     @Test
     fun should_refresh_categories_send_refresh_failed_and_homeshop_when_force_load() {
-        //Given
+        // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any(), any())).willReturn(Completable.error(Exception()))
         given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
 
-
-        //When
+        // When
         val observer = useCase.execute(true).test()
         observable.onNext(listOf(category))
 
-        //Then
+        // Then
         observer.assertNoErrors()
-                .assertValueCount(1)
-                .check(0) {
-                    assert(it is SuccessResult && it.failedToLoad)
-                }
+            .assertValueCount(1)
+            .check(0) {
+                assert(it is SuccessResult && it.failedToLoad)
+            }
         then(categoryRepository).should(once()).refresh(any(), eq(true))
         then(shopRepository).should(once()).getShopGalleries(any(), eq(true))
     }
-
 
     @Test
     fun should_observe_categories_throw_error_when_store_is_not_ecommerce() {
         // Given
         val observableUniverses = Single.just(listOf(category)).toObservable()
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(notECommerceStore)))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    notECommerceStore
+                )
+            )
+        )
         given(categoryRepository.observeUniverses()).willReturn(observableUniverses)
         given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         // When
         val observer = useCase.execute().test()
         // Then
         observer.assertValueCount(1)
-                .assertValue { it is NoEcommerceStoreResult }
+            .assertValue { it is NoEcommerceStoreResult }
     }
 }
 

@@ -13,13 +13,21 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
-import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.*
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.BANNER
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER_TITLE
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.IMAGE
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.MORE_MENU
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.PARAGRAPH
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.PRIMARY_ACTION
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.SECONDARY_ACTION
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.TITLE
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
-import java.util.Locale
 
-class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLandingUseCase) : ViewModelProvider.Factory {
+class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLandingUseCase) :
+    ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return MobileLandingViewModel(mobileLandingUseCase) as T
     }
@@ -61,8 +69,10 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
             landingFullyLoaded.value = false
         } else {
             // We extract the child Title to display it
-            title.set(listMobileItems.firstOrNull { it.type == TITLE }?.value
-                    ?: "")
+            title.set(
+                listMobileItems.firstOrNull { it.type == TITLE }?.value
+                    ?: ""
+            )
 
             getStickyAction(PRIMARY_ACTION)?.let {
                 primaryActionText.set(it.value)
@@ -80,7 +90,8 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
 
     private fun prepareListContent() {
         val listItems = arrayListOf<AutobindedViewModel>()
-        listItems.addAll(listMobileItems
+        listItems.addAll(
+            listMobileItems
                 .filter {
                     // We filter out those elements as they are not part of the display (title used for toolbar, moremenu used by overflow and sticky displayed outside of the recyclerview
                     it.type != TITLE && it.type != MORE_MENU && it.isSticky != true
@@ -89,15 +100,20 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
                     if (it.type == BANNER) {
                         MobileLandingBannerViewHolder(it, layout = getLayoutId(it.type))
                     } else {
-                        MobileLandingItemViewHolder(it, ::onTileClicked, layout = getLayoutId(it.type))
+                        MobileLandingItemViewHolder(
+                            it,
+                            ::onTileClicked,
+                            layout = getLayoutId(it.type)
+                        )
                     }
-                })
+                }
+        )
         mobileLandingContent.addAll(listItems)
         landingFullyLoaded.value = true
     }
 
     private fun getLayoutId(type: MobileLandingItem.Type): Int {
-        return when(type) {
+        return when (type) {
             BANNER -> R.layout.mobile_landing_banner_tile
             HEADER_TITLE -> R.layout.mobile_landing_header_title_tile
             HEADER -> R.layout.mobile_landing_header_tile
@@ -115,7 +131,8 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
         redirectLivedata.value = entry.actionValue
     }
 
-    fun getLayoutManager(context: Context) = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
+    fun getLayoutManager(context: Context) =
+        LinearLayoutManager(context, RecyclerView.VERTICAL, false)
     //endregion
 
     //region Menu and Overflow

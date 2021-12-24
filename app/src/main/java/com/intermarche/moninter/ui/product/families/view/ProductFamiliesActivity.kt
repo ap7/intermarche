@@ -27,9 +27,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import javax.inject.Inject
-
+import timber.log.Timber
 
 class ProductFamiliesActivity :
     BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES) {
@@ -50,7 +49,6 @@ class ProductFamiliesActivity :
             familyId?.let {
                 putExtra(ARG_FAMILY_ID, familyId)
             }
-
         }
     }
 
@@ -112,22 +110,24 @@ class ProductFamiliesActivity :
         disposables += viewModel.observeFamilies(shelf)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ categories ->
-                           if (categories.isNotEmpty()) {
-                               viewManager.setFamilies(categories, familyId)
-                               if (familyId != null) {
-                                   intent.removeExtra(ARG_FAMILY_ID)
-                                   familyId = null
-                               }
-                               tagManager.sendFinishDisplayProductsByCategory()
-                           } else {
-                               tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
-                           }
-                       },
-                       { t ->
-                           tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
-                           Timber.e(t)
-                       })
+            .subscribe(
+                { categories ->
+                    if (categories.isNotEmpty()) {
+                        viewManager.setFamilies(categories, familyId)
+                        if (familyId != null) {
+                            intent.removeExtra(ARG_FAMILY_ID)
+                            familyId = null
+                        }
+                        tagManager.sendFinishDisplayProductsByCategory()
+                    } else {
+                        tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
+                    }
+                },
+                { t ->
+                    tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
+                    Timber.e(t)
+                }
+            )
 
         viewManager.getCurrentFamily()?.let {
             tagManager.trackScreenCriteo(
@@ -137,9 +137,7 @@ class ProductFamiliesActivity :
                 shelf = shelf.name,
                 family = it.name
             )
-
         }
-
     }
 
     override fun onPause() {
@@ -155,7 +153,6 @@ class ProductFamiliesActivity :
             super.onBackPressed()
         }
     }
-
 
     override fun onDestroy() {
         tagContext.updatePageSubSubCategory("")
@@ -196,10 +193,8 @@ class ProductFamiliesActivity :
                 familyName = viewManager.getCurrentFamilyName(),
                 quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
                 stoFormat = stoFormat
-            ), activityOptions.toBundle()
+            ),
+            activityOptions.toBundle()
         )
     }
-
-
 }
-

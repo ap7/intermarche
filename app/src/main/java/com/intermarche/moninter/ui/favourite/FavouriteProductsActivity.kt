@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
@@ -18,11 +17,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -30,6 +24,11 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -46,27 +45,29 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
-class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_products_activity, Type.FAVOURITES),
-        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
+class FavouriteProductsActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_products_activity, Type.FAVOURITES),
+    QuantityPickerDialog.OnDialogInteractionListener,
+    SignInDialog.Callbacks,
+    ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
 
         fun createIntent(source: Context) = source.intentFor<FavouriteProductsActivity>()
-                .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
+            .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
     }
 
     @Inject
     lateinit var vmFactory: FavouriteProductsViewModelFactory
-
 
     lateinit var viewModel: FavouriteProductsViewModel
     override val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
 
     private val coordinator by bindView<CoordinatorLayout>(R.id.usual_products)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -103,18 +104,29 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
     }
 
     private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null, stoFormat = stoFormat)
+        QuantityPickerDialog.show(
+            this,
+            product,
+            viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()),
+            offerId = null,
+            stoFormat = stoFormat
+        )
     }
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()
@@ -133,9 +145,15 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
      * *********************************************/
     val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
 
-        override fun onAddToFavouriteListClick(product: Product,stoFormat: StoFormat?) {
-            tagManager.sendAddToSHoppingListInteractionEvent(this@FavouriteProductsActivity, product.idProduit)
-            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+        override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+            tagManager.sendAddToSHoppingListInteractionEvent(
+                this@FavouriteProductsActivity,
+                product.idProduit
+            )
+            ChooseBetweenShoppingListsDialogFragment.newInstance(
+                product = product,
+                fragmentManager = supportFragmentManager
+            )
         }
 
         override fun onRecommendationClick(product: Product) {
@@ -143,8 +161,10 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         }
 
         override fun onDeleteProductsError() {
-            displaySnackbar(R.string.ws_error_delete_usual_product,
-                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
+            displaySnackbar(
+                R.string.ws_error_delete_usual_product,
+                R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR
+            ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {
@@ -184,11 +204,21 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         }
 
         override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-            dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
-                viewModel.updateItemQuantity(model.product, quantity)
-                tagManager.sendProductAddBasketCriteo(model.product, stoFormat = null, quantity = quantity)
-
-            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
+            dialog = addToShoppingCart(
+                model.product,
+                tagManager = tagManager,
+                action = { quantity ->
+                    viewModel.updateItemQuantity(model.product, quantity)
+                    tagManager.sendProductAddBasketCriteo(
+                        model.product,
+                        stoFormat = null,
+                        quantity = quantity
+                    )
+                },
+                isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                    listOf(model.product)
+                )
+            )
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         }
@@ -202,13 +232,28 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
             goTo(StoreLocatorActivity.createIntent(this@FavouriteProductsActivity))
         }
 
-        override fun onShowDetails(productItemViewModel: ProductItemViewModel, productCellLayout: ViewGroup, stoFormat: StoFormat?) {
-            tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat = null)
-            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout)
+        override fun onShowDetails(
+            productItemViewModel: ProductItemViewModel,
+            productCellLayout: ViewGroup,
+            stoFormat: StoFormat?
+        ) {
+            tagManager.sendOpenProductCriteo(
+                productItemViewModel.cellModel.product,
+                stoFormat = null
+            )
+            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(
+                this@FavouriteProductsActivity,
+                productCellLayout
+            )
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
-            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity,
+            startActivity(
+                ProductDetailsActivity.createIntent(
+                    this@FavouriteProductsActivity,
                     productItemViewModel.cellModel.product, FROM_FAVOURITE,
-                    quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""), activityOptions.toBundle())
+                    quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""
+                ),
+                activityOptions.toBundle()
+            )
         }
 
         override fun onStoreStatus(storeStatus: StoreStatus) {

@@ -17,12 +17,13 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
 
-class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
-        RequestCellPhoneDialogFragment.Callbacks, Listener {
-
+class NotificationsActivity :
+    NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
+    RequestCellPhoneDialogFragment.Callbacks,
+    Listener {
 
     @Inject
     lateinit var viewModelFactory: NotificationsViewModelFactory
@@ -45,37 +46,45 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         intent?.extras?.let {
             // set delay to show to the user the optin change
             Handler(mainLooper).postDelayed({
-                                      if (!isFinishing) {
-                                          if (it.getBoolean(EXTRA_FORCE_OPTIN, false)) {
-                                              viewModel.form.mobileNotifications = true
-                                          }
-                                          if (it.getBoolean(EXTRA_SHOW_APP_SETTING, false)) {
-                                              onGotoSystemPreferences()
-                                          }
-                                      }
-                                  }, 300)
-
+                if (!isFinishing) {
+                    if (it.getBoolean(EXTRA_FORCE_OPTIN, false)) {
+                        viewModel.form.mobileNotifications = true
+                    }
+                    if (it.getBoolean(EXTRA_SHOW_APP_SETTING, false)) {
+                        onGotoSystemPreferences()
+                    }
+                }
+            }, 300)
         }
 
-        viewModel.showCustomTabObserver.observe(this, Observer {
-            openCustomTab(getString(R.string.full_form_partenaire_section_link))
-        })
+        viewModel.showCustomTabObserver.observe(
+            this,
+            Observer {
+                openCustomTab(getString(R.string.full_form_partenaire_section_link))
+            }
+        )
 
-        viewModel.onNotificationPrefsChanged.observe(this, Observer { isChecked ->
-            val wording = if (isChecked) getString(R.string.account_notification_dialog_enable) else getString(R.string.account_notification_dialog_disable)
-            showAlertDialog {
-                setTitle(R.string.notification_center)
-                setMessage(getString(R.string.account_notification_dialog, wording))
-                setPositiveButton(R.string.ok) { dialog, _ ->
-                    goToAppSettings()
-                    dialog.dismiss()
-                }
-                setNegativeButton(R.string.cancel) { dialog, _ ->
-                    dialog.dismiss()
-                    notifications_switch.isChecked = !isChecked
+        viewModel.onNotificationPrefsChanged.observe(
+            this,
+            Observer { isChecked ->
+                val wording =
+                    if (isChecked) getString(R.string.account_notification_dialog_enable) else getString(
+                        R.string.account_notification_dialog_disable
+                    )
+                showAlertDialog {
+                    setTitle(R.string.notification_center)
+                    setMessage(getString(R.string.account_notification_dialog, wording))
+                    setPositiveButton(R.string.ok) { dialog, _ ->
+                        goToAppSettings()
+                        dialog.dismiss()
+                    }
+                    setNegativeButton(R.string.cancel) { dialog, _ ->
+                        dialog.dismiss()
+                        notifications_switch.isChecked = !isChecked
+                    }
                 }
             }
-        })
+        )
     }
 
     override fun onStart() {
@@ -88,9 +97,11 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     /* ***************** */
 
     override fun onUpdateSuccess() {
-        displaySnackbar(messageResId = R.string.preferences_notifications_saved,
-                        duration = Snackbar.LENGTH_SHORT,
-                        view = notifications)
+        displaySnackbar(
+            messageResId = R.string.preferences_notifications_saved,
+            duration = Snackbar.LENGTH_SHORT,
+            view = notifications
+        )
     }
 
     override fun onMobilePhoneNumberRequested() {
@@ -101,7 +112,6 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         buildAppSettingsNotification()
     }
 
-
     /* ****************************************
      * Fragment callbacks
      * ****************************************/
@@ -111,9 +121,9 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
 
     override fun onSmsOptinValidated() {
         displaySnackbar(
-                messageResId = R.string.preferences_notifications_saved,
-                duration = Snackbar.LENGTH_SHORT,
-                view = notifications
+            messageResId = R.string.preferences_notifications_saved,
+            duration = Snackbar.LENGTH_SHORT,
+            view = notifications
         )
         viewModel.refresh(true)
     }
@@ -123,18 +133,21 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     /* ***************** */
 
     companion object {
-        fun createIntent(source: Activity, forceOptin: Boolean = false, showAppSettings: Boolean = false) = source.intentFor<NotificationsActivity>()
-                .apply {
-                    if (forceOptin) {
-                        putExtra(EXTRA_FORCE_OPTIN, true)
-                    }
-                    if (showAppSettings) {
-                        putExtra(EXTRA_SHOW_APP_SETTING, true)
-                    }
+        fun createIntent(
+            source: Activity,
+            forceOptin: Boolean = false,
+            showAppSettings: Boolean = false
+        ) = source.intentFor<NotificationsActivity>()
+            .apply {
+                if (forceOptin) {
+                    putExtra(EXTRA_FORCE_OPTIN, true)
                 }
+                if (showAppSettings) {
+                    putExtra(EXTRA_SHOW_APP_SETTING, true)
+                }
+            }
 
         const val EXTRA_FORCE_OPTIN = "extra_force_optin"
         const val EXTRA_SHOW_APP_SETTING = "extra_show_app_setting"
     }
 }
-

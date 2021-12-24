@@ -1,6 +1,11 @@
 package com.intermarche.moninter.domain.incidents
 
-data class Incident(val frequency: IncidentsFrequency, val incidentsType: IncidentsType, val statusIncidents: StatusIncidents)
+data class Incident(
+    val frequency: IncidentsFrequency,
+    val incidentsType: IncidentsType,
+    val statusIncidents: StatusIncidents
+)
+
 enum class IncidentsFrequency(val key: String) {
     ALWAYS(key = "always"), ONCE("once")
 }

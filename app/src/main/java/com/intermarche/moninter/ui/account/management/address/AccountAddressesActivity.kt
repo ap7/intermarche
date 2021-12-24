@@ -20,24 +20,26 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_activity, Type.ACCOUNT) {
+class AccountAddressesActivity :
+    NavigableActivity(R.layout.account_addresses_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountAddressesActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
-    @Inject lateinit var vmFactory: AccountAddressesViewModelFactory
+    @Inject
+    lateinit var vmFactory: AccountAddressesViewModelFactory
 
     private lateinit var viewModel: AccountAddressesViewModel
     private val bindings by bind<AccountAddressesActivityBinding>(R.id.account_addresses)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +50,6 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
         bindings.model = viewModel
         bindings.decorations = listOf(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
-
     }
 
     override fun onResume() {
@@ -74,25 +75,42 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
         }
     }
 
-
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
     val listener = object : Listener {
         override fun oncompleteProfile() {
-            goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
+            goTo(
+                AccountCompletionActivity.createIntent(this@AccountAddressesActivity),
+                COMPLETE_FORM_REQUEST_CODE
+            )
         }
 
         override fun onEditBillingAddress(billingAddress: BillingAddress) {
-            goTo(AccountEditBillingAddressActivity.createIntent(this@AccountAddressesActivity, billingAddress), EDIT_ADDRESS_REQUEST_CODE)
+            goTo(
+                AccountEditBillingAddressActivity.createIntent(
+                    this@AccountAddressesActivity,
+                    billingAddress
+                ),
+                EDIT_ADDRESS_REQUEST_CODE
+            )
         }
 
         override fun onEditShippingAddress(userAddress: UserAddress) {
-            goTo(AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
+            goTo(
+                AccountEditShippingAddressActivity.createIntent(
+                    this@AccountAddressesActivity,
+                    userAddress
+                ),
+                EDIT_ADDRESS_REQUEST_CODE
+            )
         }
 
         override fun onNewShippingAddress() {
-            goTo(AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity), EDIT_ADDRESS_REQUEST_CODE)
+            goTo(
+                AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity),
+                EDIT_ADDRESS_REQUEST_CODE
+            )
         }
     }
 }

@@ -1,12 +1,12 @@
 package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.BAG_MANAGEMENT_TEMPLATE_ID
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.STICKERS_TEMPLATE_ID
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.PageTemplate
-import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -18,24 +18,27 @@ class GetRemoteOnboardingTemplatesUseCase(
     private val userProfile: UserProfile,
     private val remotePilotPdvRepo: RemotePilotPdvRepo,
     private val userLocalStoreRepository: UserLocalStoreRepository
-    ) {
-    private fun fetchOnboardingTemplates() = remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()
+) {
+    private fun fetchOnboardingTemplates() =
+        remoteOnboardingTemplatesRepo.fetchRemoteOnboardingTemplates()
 
-    fun getAppOnboarding(currentAppCodeVersion: String, currentAppVersion : String) : Single<OnBoardingResultType> {
+    fun getAppOnboarding(
+        currentAppCodeVersion: String,
+        currentAppVersion: String
+    ): Single<OnBoardingResultType> {
         return fetchOnboardingTemplates()
             .flatMap { onBoardingTemplates ->
                 if (shouldShowInstallOnboarding()) {
-                    val installPages = onBoardingTemplates.installTemplates.templates.filter { !it.isDelayedDisplay }
+                    val installPages =
+                        onBoardingTemplates.installTemplates.templates.filter { !it.isDelayedDisplay }
                     if (installPages.isNullOrEmpty()) {
                         Single.just(NoOnBoardingToShow)
                     } else {
                         setLastVersionCode(currentAppCodeVersion)
                         Single.just(OnBoardingResultType.ShowInstallOnBoarding(installPages))
                     }
-
                 } else if (currentAppVersion != onBoardingTemplates.updateTemplates.targetVersion) {
                     Single.just(NoOnBoardingToShow)
-
                 } else { // Check for onboarding updates
                     filterOnboardingTemplatesToShow(
                         onBoardingTemplates.updateTemplates.templates,
@@ -57,27 +60,31 @@ class GetRemoteOnboardingTemplatesUseCase(
 
     private fun filterOnboardingTemplatesToShow(
         updateTemplates: List<PageTemplate>,
-        currentAppVersionCode: String): Single<List<PageTemplate>> {
+        currentAppVersionCode: String
+    ): Single<List<PageTemplate>> {
         val lastVersionCode = userProfile.getLastVersionCode()
         val seenOnboardings: Set<String> = userProfile.getShownOnboardings()
 
         val updatePages: List<PageTemplate> = if (currentAppVersionCode != lastVersionCode) {
             setLastVersionCode(currentAppVersionCode)
             updateTemplates.filter { !it.isDelayedDisplay }
-
-        } else { emptyList() }
+        } else {
+            emptyList()
+        }
         return Single.just(updatePages)
             .flatMap(::filterOnboardingUpdateCustomConditions)
             .flatMap { pages ->
-                    // If there is standard onboardingUpdate page, display them.
+                // If there is standard onboardingUpdate page, display them.
                 if (pages.isNotEmpty()) {
                     Single.just(pages)
                 } else {
-                    filterOnboardingUpdateCustomConditions(updateTemplates.filter {
-                        it.isDelayedDisplay
-                        && it.id !in seenOnboardings
-                        && it.displayRules?.isFullFiled() == true
-                        })
+                    filterOnboardingUpdateCustomConditions(
+                        updateTemplates.filter {
+                            it.isDelayedDisplay &&
+                                it.id !in seenOnboardings &&
+                                it.displayRules?.isFullFiled() == true
+                        }
+                    )
                         .map {
                             if (it.isNotEmpty()) {
                                 val pageToShow = it.first()
@@ -116,33 +123,40 @@ class GetRemoteOnboardingTemplatesUseCase(
         }
     }
 
-    fun checkStoreCondition(storeIdCondition:String?):Single<Boolean>{
-        return if (storeIdCondition==null){
+    fun checkStoreCondition(storeIdCondition: String?): Single<Boolean> {
+        return if (storeIdCondition == null) {
             Single.just(true)
-        }else{
-            GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
-                                                storeIdCondition,
-                                                true,
-                                                pilotEnabledFF = true)
+        } else {
+            GetRemotePilotPdvUseCase.isPilotPdv(
+                remotePilotPdvRepo, userLocalStoreRepository,
+                storeIdCondition,
+                true,
+                pilotEnabledFF = true
+            )
         }
     }
+
     private fun checkBagManagementConditions(): Single<Boolean> {
-        return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
+        return GetRemotePilotPdvUseCase.isPilotPdv(
+            remotePilotPdvRepo, userLocalStoreRepository,
             RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key,
             FeatureFlippingConfig.isBagManagementEnabled(),
-            FeatureFlippingConfig.isBagManagementPilotEnabled())
+            FeatureFlippingConfig.isBagManagementPilotEnabled()
+        )
     }
 
     private fun checkStickersConditions(): Single<Boolean> {
-        return GetRemotePilotPdvUseCase.isPilotPdv(remotePilotPdvRepo, userLocalStoreRepository,
+        return GetRemotePilotPdvUseCase.isPilotPdv(
+            remotePilotPdvRepo, userLocalStoreRepository,
             RemotePilotPdvRepo.PilotPdvListType.PILOT_STICKERS.key,
             FeatureFlippingConfig.isFullInvestiEnabled(),
-            true)
+            true
+        )
     }
 
     sealed class OnBoardingResultType {
         object NoOnBoardingToShow : OnBoardingResultType()
-        class ShowInstallOnBoarding(val templatesList : List<PageTemplate>) : OnBoardingResultType()
-        class ShowUpdateOnBoarding(val templatesList : List<PageTemplate>) : OnBoardingResultType()
+        class ShowInstallOnBoarding(val templatesList: List<PageTemplate>) : OnBoardingResultType()
+        class ShowUpdateOnBoarding(val templatesList: List<PageTemplate>) : OnBoardingResultType()
     }
 }

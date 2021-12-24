@@ -19,13 +19,23 @@ class AvailableVouchersFragment : BaseFragment() {
         fun newInstance(): AvailableVouchersFragment = AvailableVouchersFragment()
     }
 
-    @Inject lateinit var viewModelFactory: UserVouchersViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: UserVouchersViewModelFactory
 
     private lateinit var bindings: VouchersAvailableFragmentBinding
     private lateinit var viewModel: UserVouchersViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.vouchers_available_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings = DataBindingUtil.inflate(
+            inflater,
+            R.layout.vouchers_available_fragment,
+            container,
+            false
+        )
         return bindings.root
     }
 

@@ -19,12 +19,11 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
 import javax.inject.Inject
 
-
 class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
 
-    //================================================
+    // ================================================
     // Companion object
-    //================================================
+    // ================================================
 
     companion object {
         fun newInstance() = AccountNotConnectedFragment()
@@ -39,21 +38,26 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
 
     var callbacks: Callbacks? = null
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
-    @Inject lateinit var viewModel: AccountViewModel
+    @Inject
+    lateinit var viewModel: AccountViewModel
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.account_not_connected_fragment, container, false)
     }
 
@@ -79,22 +83,39 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
         tagManager.sendAccountAuthenticationViewTag()
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun initViews() {
         signInButton.setOnClickListener {
             tagManager.sendAccountAuthenticationTouchTag()
             (activity as? BaseActivity)?.checkLocalCartAndSignIn() ?: launchSignInFragment()
         }
-        signUpButton.setOnClickListener { context?.run { goTo(SignUpCredentialsActivity.createIntent(this)) } }
-        goToHelpButton.setOnClickListener { context?.run { goTo(AccountHelpActivity.createIntent(this, true)) } }
+        signUpButton.setOnClickListener {
+            context?.run {
+                goTo(
+                    SignUpCredentialsActivity.createIntent(
+                        this
+                    )
+                )
+            }
+        }
+        goToHelpButton.setOnClickListener {
+            context?.run {
+                goTo(
+                    AccountHelpActivity.createIntent(
+                        this,
+                        true
+                    )
+                )
+            }
+        }
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         callbacks?.onSigninSuccess()
@@ -103,6 +124,9 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     }
 
     override fun onSignInFailure() {
-        activity?.displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        activity?.displaySnackbar(
+            R.string.signin_email_error_dialog_unknown_msg,
+            Snackbar.LENGTH_LONG
+        )
     }
 }

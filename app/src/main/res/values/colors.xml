@@ -21,7 +21,7 @@
 
     <color name="black_shade">#1A171B</color>
     <color name="intermarche_grey">#4B4B46</color>
-    
+
     <color name="bluegrey">#F0F2F6</color>
 
     <color name="universes_item_bg">@color/grey_border</color>
@@ -109,7 +109,6 @@
     <color name="grey_init_background">#e4e4e4</color>
 
 
-
     <color name="red_itm">#E2001A</color>
 
     <color name="score_max_text">#7c7c7c</color>
@@ -121,9 +120,9 @@
     <color name="additive_level_name_text_color">#4B4B4B</color>
     <color name="none_additives_text_color">#4b4b4b</color>
     <!--scan-->
-	<color name="scan_green">#7EAC29</color>
-	<color name="scan_red">#EF1033</color>
-	<color name="scan_orange">#E68F18</color>
+    <color name="scan_green">#7EAC29</color>
+    <color name="scan_red">#EF1033</color>
+    <color name="scan_orange">#E68F18</color>
 
     <!--smart_conso-->
 
@@ -131,7 +130,7 @@
     <color name="smart_conso_progression_start_color">#ffd000</color>
     <color name="smart_conso_progression_end_color">#ffb400</color>
     <color name="smart_conso_accent_color">#16641D</color>
-	<color name="text_smart_conso_title">#343434</color>
+    <color name="text_smart_conso_title">#343434</color>
     <color name="end_color_smart_conso">#16641d</color>
     <color name="start_color_smart_conso">#549539</color>
     <color name="text_color_title_score">#1d1d1d</color>
@@ -139,9 +138,9 @@
 
     <color name="suggestions_divider">#d8d8d8</color>
 
-	<color name="green_valid">#0F8840</color>
-	<color name="red_error">#C12727</color>
-	<color name="gray_default">#7C7C7C</color>
+    <color name="green_valid">#0F8840</color>
+    <color name="red_error">#C12727</color>
+    <color name="gray_default">#7C7C7C</color>
 
     <color name="cart_footer_enabled">#FFFFFF</color>
     <color name="cart_footer_disabled">#66FFFFFF</color>
@@ -164,8 +163,8 @@
 
     <!--recommendation-->
     <color name="recommendation_cart_help">#F5F5F5</color>
-	<!--loyalty_optim-->
-	<color name="loyalty_divider">#ececec</color>
+    <!--loyalty_optim-->
+    <color name="loyalty_divider">#ececec</color>
 
     <color name="black_eighty">#cc000000</color>
 </resources>

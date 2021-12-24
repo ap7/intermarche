@@ -2,7 +2,6 @@ package com.intermarche.moninter.system.event
 
 import java.util.concurrent.atomic.AtomicBoolean
 
-
 /**
  * An Event that doesn't have any data
  * it only checks if the event has been
@@ -14,5 +13,4 @@ class EmptyEvent {
         get() {
             return _isEventConsumed.getAndSet(true)
         }
-
 }

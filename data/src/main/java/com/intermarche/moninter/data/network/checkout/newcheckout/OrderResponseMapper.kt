@@ -34,54 +34,66 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderS
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
-
 fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
-    return OrderResponse(amount,
-                         billingAddress?.toBillingAddress(countries.associateBy { it.code }),
-                         id,
-                         orders?.map { it.toOrder() },
-                         shippingAddress?.asUserAddress(countries.associateBy { it.code }),
-                         smsInfos?.toSmsInfo(),
-                         valuations?.toDomain(),
-                         url,
-                         paymentType)
+    return OrderResponse(
+        amount,
+        billingAddress?.toBillingAddress(countries.associateBy { it.code }),
+        id,
+        orders?.map { it.toOrder() },
+        shippingAddress?.asUserAddress(countries.associateBy { it.code }),
+        smsInfos?.toSmsInfo(),
+        valuations?.toDomain(),
+        url,
+        paymentType
+    )
 }
 
 fun OrderValidationJson.toOrderRecap(countries: List<Country>): OrderData {
-    return OrderData(amount,
-                     billingAddress?.toBillingAddress(countries.associateBy { it.code }),
-                     id,
-                     orders?.map { it.toOrder() },
-                     shippingAddress?.asUserAddress(countries.associateBy { it.code }),
-                     smsInfos?.toSmsInfo(),
-                     valuations?.toDomain(),
-                     OrderPlaced.PaymentOption.Type.ONLINE.name)
+    return OrderData(
+        amount,
+        billingAddress?.toBillingAddress(countries.associateBy { it.code }),
+        id,
+        orders?.map { it.toOrder() },
+        shippingAddress?.asUserAddress(countries.associateBy { it.code }),
+        smsInfos?.toSmsInfo(),
+        valuations?.toDomain(),
+        OrderPlaced.PaymentOption.Type.ONLINE.name
+    )
 }
 
 private fun SmsInfosJson.toSmsInfo(): SmsInfos {
     return SmsInfos(optin, phoneNumber)
 }
 
-
 fun OrderJson.toOrder(): Order {
-    return Order(amount,
-                 backOfficeOrderId,
-                 catalog,
-                 deliveryType?.let {
-                     it.toAccessMode()
-                 },
-                 discountCodeAmount,
-                 id,
-                 itemsNumber,
-                 Package(leadTimeToShip = leadTimeToShip,
-                         totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null,
-                         allowedShippingTypes = emptyList(), items = emptyList(), pickedShippingType = ShippingType(shippingTypeToEnum(selectedShippingType ?: ""), selectedShippingName, selectedShippingPrice)),
-                 seller.toSeller(),
-                 shippingPrice,
-                 status?.toOrderStatus(),
-                 usedLoyaltyAmount,
-                 valuations?.toDomain(),
-                 voucherAmount)
+    return Order(
+        amount,
+        backOfficeOrderId,
+        catalog,
+        deliveryType?.let {
+            it.toAccessMode()
+        },
+        discountCodeAmount,
+        id,
+        itemsNumber,
+        Package(
+            leadTimeToShip = leadTimeToShip,
+            totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null,
+            allowedShippingTypes = emptyList(),
+            items = emptyList(),
+            pickedShippingType = ShippingType(
+                shippingTypeToEnum(selectedShippingType ?: ""),
+                selectedShippingName,
+                selectedShippingPrice
+            )
+        ),
+        seller.toSeller(),
+        shippingPrice,
+        status?.toOrderStatus(),
+        usedLoyaltyAmount,
+        valuations?.toDomain(),
+        voucherAmount
+    )
 }
 
 private fun OrderStatusJson.toOrderStatus(): OrderResponse.OrderStatus? {
@@ -89,7 +101,7 @@ private fun OrderStatusJson.toOrderStatus(): OrderResponse.OrderStatus? {
         INITIALIZED -> OrderStatus.INITIALIZED
         SENT_BO -> OrderStatus.SENT_BO
         SENT_BO_FAILED -> OrderStatus.SENT_BO_FAILED
-        SENT_BO_TIMEOUT ->OrderStatus.SENT_BO_TIMEOUT
+        SENT_BO_TIMEOUT -> OrderStatus.SENT_BO_TIMEOUT
         PENDING -> OrderStatus.PENDING
         VALIDATED -> OrderStatus.VALIDATED
         PREPARATION_IN_PROGRESS -> OrderStatus.PREPARATION_IN_PROGRESS

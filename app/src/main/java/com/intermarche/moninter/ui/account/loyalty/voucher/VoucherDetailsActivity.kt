@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty.voucher
 
-
 import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
@@ -18,11 +17,12 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import kotlinx.android.synthetic.main.voucher_available_item.view.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.voucher_available_item.view.*
 
 class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
-    @Inject lateinit var voucherDetailsViewModelFactory: VoucherDetailsViewModelFactory
+    @Inject
+    lateinit var voucherDetailsViewModelFactory: VoucherDetailsViewModelFactory
 
     private lateinit var voucherViewModel: VoucherDetailsViewModel
 
@@ -33,21 +33,24 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
         private const val EXTRA_VOUCHER = "EXTRA_VOUCHER"
 
         fun createIntent(context: Context, voucher: DownloadableVoucher): Intent =
-                context.intentFor<VoucherDetailsActivity>()
-                        .putExtra(EXTRA_VOUCHER, voucher)
+            context.intentFor<VoucherDetailsActivity>()
+                .putExtra(EXTRA_VOUCHER, voucher)
 
-        fun makeTransitionAnimations(activity: Activity, view: View, toolbar: Toolbar): ActivityOptions {
+        fun makeTransitionAnimations(
+            activity: Activity,
+            view: View,
+            toolbar: Toolbar
+        ): ActivityOptions {
             return activity.run {
                 val transitions = listOf(
-                        view.voucher_item_image into getString(R.string.shared_elt_loyalty_voucher_img),
-                        view.voucher_item_label into getString(R.string.shared_elt_loyalty_voucher_label),
-                        view.voucher_price into getString(R.string.shared_elt_loyalty_voucher_price),
-                        toolbar into getString(R.string.shared_elt_toolbar)
+                    view.voucher_item_image into getString(R.string.shared_elt_loyalty_voucher_img),
+                    view.voucher_item_label into getString(R.string.shared_elt_loyalty_voucher_label),
+                    view.voucher_price into getString(R.string.shared_elt_loyalty_voucher_price),
+                    toolbar into getString(R.string.shared_elt_toolbar)
                 ).toTypedArray()
                 ActivityOptions.makeSceneTransitionAnimation(this, *transitions)
             }
         }
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,7 +64,7 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
                 getViewModel { voucherDetailsViewModelFactory.supply(voucher = voucher) }
 
             binding.model = voucherViewModel
-        }?: run { finish() }
+        } ?: run { finish() }
     }
 
     override fun onResume() {
@@ -73,5 +76,4 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
         finishAfterTransition()
         return true
     }
-
 }

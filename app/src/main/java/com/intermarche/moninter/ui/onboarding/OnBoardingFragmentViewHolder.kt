@@ -5,4 +5,11 @@ import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.Onboardi
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-class OnBoardingFragmentViewHolder(val imageUrl: String, val title: String, val description: String, val firstCta: OnboardingTemplates.PageButton?, val secondCta: OnboardingTemplates.PageButton?, val isNewFeatureBannerVisible : Boolean = false) : Parcelable
+class OnBoardingFragmentViewHolder(
+    val imageUrl: String,
+    val title: String,
+    val description: String,
+    val firstCta: OnboardingTemplates.PageButton?,
+    val secondCta: OnboardingTemplates.PageButton?,
+    val isNewFeatureBannerVisible: Boolean = false
+) : Parcelable

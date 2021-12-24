@@ -38,9 +38,8 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_ACTION_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_CATEGORY_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
-import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -52,6 +51,7 @@ import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -72,47 +72,47 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import org.threeten.bp.format.DateTimeFormatter
-import timber.log.Timber
 import java.security.MessageDigest
 import java.util.Locale
 import kotlin.math.roundToInt
+import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
 
-class TagContext(private val productCategoryRepository: ProductCategoryRepository,
-                 private val shoppingCartRepository: ShoppingCartRepository,
-                 private val dataLayerRepository: DataLayerRepository,
-                 private val onlinePreferences: OnlinePreferences,
-                 private val batchTagSender: BatchTagSender) {
-
+class TagContext(
+    private val productCategoryRepository: ProductCategoryRepository,
+    private val shoppingCartRepository: ShoppingCartRepository,
+    private val dataLayerRepository: DataLayerRepository,
+    private val onlinePreferences: OnlinePreferences,
+    private val batchTagSender: BatchTagSender
+) {
 
     init {
         observeCategories()
         observeLoyaltyStore()
     }
 
-
     @SuppressLint("CheckResult")
     fun observeLoyaltyStore() {
         onlinePreferences.observeLoyaltyStore().subscribe({
-                                                              if (it is StorePresent) {
-                                                                  onLoyaltyStoreSaved(it.store)
-                                                              } else {
-                                                                  onLoyaltyStoreRemoved()
-                                                              }
-                                                          }, {
-                                                              Timber.e(it.toString())
-                                                          })
+            if (it is StorePresent) {
+                onLoyaltyStoreSaved(it.store)
+            } else {
+                onLoyaltyStoreRemoved()
+            }
+        }, {
+            Timber.e(it.toString())
+        })
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
 
-    //================================================
+    // ================================================
     // Exposed data
-    //================================================
+    // ================================================
     val screensVariables: MutableMap<String, Any?> = mutableMapOf()
     val userProperties: MutableMap<String, Any?> = mutableMapOf()
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
-    var dataLayer : DataLayer? = null
+    var dataLayer: DataLayer? = null
 
     var pdvId: String? = null
         private set
@@ -129,18 +129,17 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
 
     fun getDataLayer() {
         dataLayerRepository.getDataLayer()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               dataLayer = it
-                               updateProperties(it)
-                               it.rucId?.let { rcuId ->
-                                   batchTagSender.sendRcuId(rcuId)
-                               }
-
-                           }, {
-                               Timber.e("getDataLayer $it")
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                dataLayer = it
+                updateProperties(it)
+                it.rucId?.let { rcuId ->
+                    batchTagSender.sendRcuId(rcuId)
+                }
+            }, {
+                Timber.e("getDataLayer $it")
+            })
     }
 
     fun updateFaqEntry(faqTitle: String) {
@@ -161,7 +160,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[PRODUCT_ID_KEY] = product.idProduit
         screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
         screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
-        screensVariables[PRODUCT_TYPE_KEY] = if (product.marketPlace != null) MARKETPLACE else CLASSIC
+        screensVariables[PRODUCT_TYPE_KEY] =
+            if (product.marketPlace != null) MARKETPLACE else CLASSIC
         screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
         screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
         screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
@@ -191,7 +191,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
     fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {
-        screensVariables[STORE_NEXT_SLOTS_KEY] = nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" }
+        screensVariables[STORE_NEXT_SLOTS_KEY] =
+            nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" }
                 ?: ""
     }
 
@@ -225,10 +226,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 screensVariables[PAGE_NAME_KEY] = stringBuilder.toString()
             } else {
                 screensVariables[PAGE_NAME_KEY] = pageName
-
             }
-
-
         } else {
             screensVariables[PAGE_NAME_KEY] = pageName
         }
@@ -250,7 +248,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     fun updatePageShopName(shopName: String?) {
         screensVariables[PAGE_SHOP_NAME_KEY] = shopName?.toSlugify() ?: ""
     }
-
 
     fun updateSearchResult(totalPageNumber: Int?, totalResult: Int?) {
         screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
@@ -274,10 +271,14 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
     fun updateStoreDeliveryPartners(deliveryPartners: List<ServiceProviderMetaData>? = null) {
-        screensVariables[STORE_DELIVERY_PARTNER_KEY] = deliveryPartners?.map { it.label }?.joinToString(separator = "::")
+        screensVariables[STORE_DELIVERY_PARTNER_KEY] =
+            deliveryPartners?.map { it.label }?.joinToString(separator = "::")
     }
 
-    fun updateStoreSelectedSlotDeliveryPartners(deliveryPartners: List<ServiceProviderMetaData>? = null, deliveryPartnersInTimeslot: List<ServiceProvider>? = null) {
+    fun updateStoreSelectedSlotDeliveryPartners(
+        deliveryPartners: List<ServiceProviderMetaData>? = null,
+        deliveryPartnersInTimeslot: List<ServiceProvider>? = null
+    ) {
         val partnersInSlot = deliveryPartnersInTimeslot?.map { it.id }
         screensVariables[STORE_TIMESLOT_DELIVERY_PARTNER_KEY] = deliveryPartners?.filter {
             partnersInSlot?.contains(it.idServiceProvider) ?: false
@@ -292,11 +293,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         return screensVariables[SEARCH_KEYWORDS_KEY] as? String
     }
 
-
     fun updatePageFilter(selectedFilters: List<Query.Filter>?) {
-        val filtersVar = selectedFilters?.groupBy { it.type }?.entries?.map { (filterType, filters) ->
-            "${filterType.tagName}::${filters.joinToString("::") { it.name.toSlugify() }}"
-        }
+        val filtersVar =
+            selectedFilters?.groupBy { it.type }?.entries?.map { (filterType, filters) ->
+                "${filterType.tagName}::${filters.joinToString("::") { it.name.toSlugify() }}"
+            }
 
         if (filtersVar.isNullOrEmpty()) {
             screensVariables.remove(PAGE_FILTER_KEY)
@@ -329,7 +330,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         }
     }
 
-
     fun updateBoutiquePageName(pageName: String) {
         screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
     }
@@ -338,9 +338,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     fun getShelfName() = screensVariables[PAGE_SUB_CATEGORY_KEY]
     fun getFamilyName() = screensVariables[PAGE_SUB_SUB_CATEGORY_KEY]
 
-    //================================================
+    // ================================================
     // Private method
-    //================================================
+    // ================================================
 
     private fun updateProperties(dataLayer: DataLayer) {
         pdvId = dataLayer.storeIdITM
@@ -369,15 +369,14 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         userProperties[USER_EMAIL_KEY] = dataLayer.userEmail?.toMD5()
         userProperties[USER_STORE_ID_ITM_KEY] = pdvId
         userProperties[USER_STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
-        userProperties[USER_ID_SHA256_KEY]=dataLayer.userIdSha256
-        userProperties[USER_ID_RCU_SHA256]=dataLayer.userIdRcuSha256
+        userProperties[USER_ID_SHA256_KEY] = dataLayer.userIdSha256
+        userProperties[USER_ID_RCU_SHA256] = dataLayer.userIdRcuSha256
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
-    fun updateScreenVariables(key:String,value:Any?) {
+    fun updateScreenVariables(key: String, value: Any?) {
         screensVariables[key] = value
     }
-
 
     fun onLoyaltyStoreSaved(store: Store) {
         userProperties[USER_FID_STORE_ID_ITM_KEY] = store.id
@@ -403,19 +402,19 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         return joinToString("") { "%02x".format(it) }
     }
 
+    private fun TimeSlot.formatSlotDateTAG() =
+        start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
 
-    private fun TimeSlot.formatSlotDateTAG() = start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
     private fun observeCategories() {
         productCategoryRepository.observeCategories()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.io())
-                .subscribe({ categories ->
-                               categoriesById = categories.associateBy { it.id }
-                           }, {
-                               Timber.e(it)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.io())
+            .subscribe({ categories ->
+                categoriesById = categories.associateBy { it.id }
+            }, {
+                Timber.e(it)
+            })
     }
-
 
     companion object {
         private const val HASH_ALGORITHM = "MD5"
@@ -537,7 +536,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val MOBILE_LANDING_KEY = "mobile_landing_key"
         const val CONSUMPTION_TYPE_KEY = "consumption_type"
 
-        //Dimension Variables
+        // Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"
         const val PRODUCT_DIMENSION_58 = "dimension58"
         const val PRODUCT_DIMENSION_104 = "dimension104"
@@ -557,23 +556,28 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
         const val PRODUCT_SEARCH_KEYWORD = "dimension122"
         const val PRODUCT_SEARCH_POSITION = "dimension123"
-
-
     }
-
 }
 
 interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null, productNutrition: ProductNutrition?, isInDetails: Boolean, keyword: String? = null): Bundle {
+fun Product.toBundle(
+    quantity: Int,
+    index: Int? = null,
+    context: Context? = null,
+    acceptSubstitution: Boolean? = null,
+    productNutrition: ProductNutrition?,
+    isInDetails: Boolean,
+    keyword: String? = null
+): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
-    //bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
-    //bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
-    //bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
-    //bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
+    // bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
+    // bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
+    // bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
+    // bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price.round())
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
@@ -585,31 +589,41 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
                 bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
             }
         } else {
-            val qualificationsCount = (scoreInnit.productInnitQualifications
-                    ?: emptyList()).distinct().map { it.key }.count()
+            val qualificationsCount = (
+                scoreInnit.productInnitQualifications
+                    ?: emptyList()
+                ).distinct().map { it.key }.count()
             val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
             if (qualificationsCount > 0) {
-                bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}")
+                bundle.putString(
+                    PRODUCT_QUALIFICATION_INNIT,
+                    "$qualificationsCount::$avoidablesCount"
+                )
             }
-
         }
         val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
-        val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
-            productNutritionSection.groups?.map { it } ?: emptyList()
-        }?.flatten()?.filter { it.InnitRating == BAD }?.count()
+        val badLevelNutritionSectionCount =
+            productNutrition?.sections?.flatMap { productNutritionSection ->
+                productNutritionSection.groups?.map { it } ?: emptyList()
+            }?.flatten()?.filter { it.InnitRating == BAD }?.count()
         if (isInDetails) {
-            bundle.putString(PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION, "${scoreInnit.additives.size}::$countAvoidAdditives")
+            bundle.putString(
+                PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION,
+                "${scoreInnit.additives.size}::$countAvoidAdditives"
+            )
             if (badLevelNutritionSectionCount != null) {
-                bundle.putString(PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION, "mauvais=${badLevelNutritionSectionCount}")
+                bundle.putString(
+                    PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION,
+                    "mauvais=$badLevelNutritionSectionCount"
+                )
             }
-
         }
     }
 
-        bundle.putInt(PRODUCT_IS_RECOMMENDED, if (this.isRecommended) 1 else 0)
-        this.provider?.let {
-            bundle.putString(PRODUCT_RECOMMENDATION_PROVIDER, it.toSlugify())
-        }
+    bundle.putInt(PRODUCT_IS_RECOMMENDED, if (this.isRecommended) 1 else 0)
+    this.provider?.let {
+        bundle.putString(PRODUCT_RECOMMENDATION_PROVIDER, it.toSlugify())
+    }
 
     if (keyword != null) {
         bundle.putString(PRODUCT_SEARCH_KEYWORD, keyword)
@@ -617,7 +631,6 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
             bundle.putInt(PRODUCT_SEARCH_POSITION, index)
         }
     }
-
 
 //    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
 //    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
@@ -656,18 +669,31 @@ fun OrderTag.toBundle(pageName: String): Bundle {
     bundle.putString(EVENT_ACTION_KEY, "purchase")
     bundle.putString(EVENT_CATEGORY_KEY, "ecommerce")
     bundle.putString(PAGE_NAME_KEY, pageName)
-    bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId
-            ?: TagManager.UNDEFINED)
+    bundle.putString(
+        FirebaseAnalytics.Param.TRANSACTION_ID,
+        orderId
+            ?: TagManager.UNDEFINED
+    )
     bundle.putString(FirebaseAnalytics.Param.CURRENCY, "EUR")
-    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal?.round()
-            ?: 0.0)
+    bundle.putDouble(
+        FirebaseAnalytics.Param.VALUE,
+        orderTotal?.round()
+            ?: 0.0
+    )
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping.round())
     if (orderCoupon != null) {
         bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
     }
     val productsBundle = java.util.ArrayList<Bundle>()
     shoppingCartItems.forEach {
-        productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution, isInDetails = false, productNutrition = null))
+        productsBundle.add(
+            it.product.toBundle(
+                it.quantityIncrementCount,
+                acceptSubstitution = it.acceptsSubstitution,
+                isInDetails = false,
+                productNutrition = null
+            )
+        )
     }
     bundle.putParcelableArrayList("items", productsBundle)
     return bundle
@@ -693,18 +719,43 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
     }
 }
 
+data class OrderTag(
+    var orderId: String? = null,
+    val orderTotal: Double?,
+    val orderShipping: Double = 0.0,
+    val orderCoupon: String?,
+    val shoppingCartItems: List<ShoppingCart.Item> = emptyList()
+)
 
-data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
-
-data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null, val shoppingCartItems: List<ShoppingCart.Item> = emptyList(), val hasEarnedStickers: Boolean = false)
+data class OrderPurchaseTag(
+    var orderId: String? = null,
+    val orderTotalValue: Double?,
+    val orderPreparationFee: Double?,
+    val orderDeliveryValue: Double?,
+    val orderDeliveryExtraCost: Double,
+    val orderDiscountCodeValue: Double,
+    val orderCouponValue: Double?,
+    val orderRefundValue: Double?,
+    val orderPaymentOption: String,
+    val orderSlotTime: String?,
+    val orderServiceType: String?,
+    val orderProductQuantity: Int,
+    val orderItemQuantity: Int,
+    val pickedDeliveryPartner: String? = null,
+    val shoppingCartItems: List<ShoppingCart.Item> = emptyList(),
+    val hasEarnedStickers: Boolean = false
+)
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, this.title.toSlugify())
-    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, when (from) {
-        HOME -> GALLERY_FROM_HOME
-        RAYON -> GALLERY_FROM_RAYON
-    })
+    bundle.putString(
+        FirebaseAnalytics.Param.ITEM_NAME,
+        when (from) {
+            HOME -> GALLERY_FROM_HOME
+            RAYON -> GALLERY_FROM_RAYON
+        }
+    )
     bundle.putString(FirebaseAnalytics.Param.CREATIVE_NAME, this.description?.toSlugify())
     return bundle
 }

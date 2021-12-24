@@ -19,27 +19,62 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.ZonedDateTime
 
-fun storeCoupons(currentStore: Store = Data.store, coupons: List<Coupon>): StoreCoupons = StoreCoupons(currentStore.id, currentStore.fullStoreName, currentStore.address.townLabel.orEmpty(), currentStore.tradeNameLabel, coupons = coupons, expiration = coupons.minByOrNull { it.endDate }?.endDate
-        ?: ZonedDateTime.now())
+fun storeCoupons(currentStore: Store = Data.store, coupons: List<Coupon>): StoreCoupons =
+    StoreCoupons(
+        currentStore.id,
+        currentStore.fullStoreName,
+        currentStore.address.townLabel.orEmpty(),
+        currentStore.tradeNameLabel,
+        coupons = coupons,
+        expiration = coupons.minByOrNull { it.endDate }?.endDate
+            ?: ZonedDateTime.now()
+    )
 
-fun coupon(id: Int = 0,
-           orderId: Int = 0,
-           amount: Double = 1.0,
-           creationDate: ZonedDateTime = now().minusHours(1),
-           endDate: ZonedDateTime = now().plusDays(1),
-           usageDate: ZonedDateTime = now().plusHours(5),
-           status: CouponStatus = ACTIVE,
-           type: CouponType = COMMERCIAL_GESTURE,
-           deliveryModes: List<Store.AccessMode> = listOf(DRIVE, DRIVE24, PICKUP)): Coupon =
-        Coupon(id, orderId, amount, "internalComment", creationDate, endDate, usageDate, "emitter", "motive", status, type, deliveryModes)
+fun coupon(
+    id: Int = 0,
+    orderId: Int = 0,
+    amount: Double = 1.0,
+    creationDate: ZonedDateTime = now().minusHours(1),
+    endDate: ZonedDateTime = now().plusDays(1),
+    usageDate: ZonedDateTime = now().plusHours(5),
+    status: CouponStatus = ACTIVE,
+    type: CouponType = COMMERCIAL_GESTURE,
+    deliveryModes: List<Store.AccessMode> = listOf(DRIVE, DRIVE24, PICKUP)
+): Coupon =
+    Coupon(
+        id,
+        orderId,
+        amount,
+        "internalComment",
+        creationDate,
+        endDate,
+        usageDate,
+        "emitter",
+        "motive",
+        status,
+        type,
+        deliveryModes
+    )
 
-
-fun discount(code: String,
-             startDate: ZonedDateTime? = null,
-             endDate: ZonedDateTime? = null,
-             label: String = "It's a good friend !",
-             type: Type = Type.AMOUNT,
-             deferredDiscountEndDate: ZonedDateTime? = null,
-             amount: Double = 1.0,
-             isImmediate: Boolean = true,
-             minCartAmount: Double = 0.0): DiscountBenefit = DiscountBenefit(code = code, startDate = startDate, endDate = endDate, label = label, type = type, deferredDiscountEndDate = deferredDiscountEndDate, discountAmount = amount, isImmediate = isImmediate, minCartAmount = minCartAmount, termsOfUse = TermsOfUse(minCartAmount, null, ALL))
+fun discount(
+    code: String,
+    startDate: ZonedDateTime? = null,
+    endDate: ZonedDateTime? = null,
+    label: String = "It's a good friend !",
+    type: Type = Type.AMOUNT,
+    deferredDiscountEndDate: ZonedDateTime? = null,
+    amount: Double = 1.0,
+    isImmediate: Boolean = true,
+    minCartAmount: Double = 0.0
+): DiscountBenefit = DiscountBenefit(
+    code = code,
+    startDate = startDate,
+    endDate = endDate,
+    label = label,
+    type = type,
+    deferredDiscountEndDate = deferredDiscountEndDate,
+    discountAmount = amount,
+    isImmediate = isImmediate,
+    minCartAmount = minCartAmount,
+    termsOfUse = TermsOfUse(minCartAmount, null, ALL)
+)

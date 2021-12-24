@@ -11,36 +11,35 @@ class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsReposi
         const val CART_SUBSTITUTION_COUNT_KEY = "cart_substitution_count"
     }
 
-
     fun getRemoteAddToCartCountToAlert(): Single<Int> {
         return remoteParamsRepository.getRemoteParams()
-                .map {
-                    it.getInt(ADD_TO_CART_COUNT_KEY)
-                }
+            .map {
+                it.getInt(ADD_TO_CART_COUNT_KEY)
+            }
     }
 
     fun getRemoteRedoOrderDaysNumber(): Single<Long> {
         return remoteParamsRepository.getRemoteParams()
-                .map {
-                    it.getLong(REDO_ORDER_DAYS_NUMBER)
-                }
+            .map {
+                it.getLong(REDO_ORDER_DAYS_NUMBER)
+            }
     }
 
     fun getRemoteNumberVisitToBonus(): Single<Int> {
         return if (FeatureFlippingConfig.isOptimFidEnabled()) remoteParamsRepository.getRemoteParams()
-                .map {
-                    it.getInt(VISIT_COUNT_BEFORE_BONUS_KEY)
-                }.onErrorReturn {
-                    3
-                } else Single.just(3)
+            .map {
+                it.getInt(VISIT_COUNT_BEFORE_BONUS_KEY)
+            }.onErrorReturn {
+                3
+            } else Single.just(3)
     }
 
     fun getRemoteCartSubstitutionCount(): Single<Int> {
         return remoteParamsRepository.getRemoteParams()
-                .map {
-                    it.getInt(CART_SUBSTITUTION_COUNT_KEY)
-                }.onErrorReturn {
-                    3
-                }
+            .map {
+                it.getInt(CART_SUBSTITUTION_COUNT_KEY)
+            }.onErrorReturn {
+                3
+            }
     }
 }

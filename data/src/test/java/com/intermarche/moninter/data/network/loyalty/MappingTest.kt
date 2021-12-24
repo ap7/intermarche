@@ -18,7 +18,8 @@ class MappingTest {
 
     @Test
     fun should_balance_reset_be_null_when_reset_balance_measured_date_is_null_() {
-        Truth.assertThat(loyaltyResponse.copy(resetBalanceMeasuredDate = null).getBalanceReset()).isNull()
+        Truth.assertThat(loyaltyResponse.copy(resetBalanceMeasuredDate = null).getBalanceReset())
+            .isNull()
     }
 
     @Test
@@ -32,18 +33,20 @@ class MappingTest {
     }
 }
 
-private val loyaltyResponse = LoyaltyResponseExtendedJson(loyaltyNumber = "number",
-                                                          visitsInProgress = 1,
-                                                          minVisitsForBonus = 2,
-                                                          currentBonusRate = 3,
-                                                          currentBonus = 4,
-                                                          balance = 5,
-                                                          storeId = "store id",
-                                                          dateTime = "",
-                                                          isResetPeriod = true,
-                                                          resetBalance = 6,
-                                                          resetBalanceMeasuredDate = "",
-                                                          resetEndDate = "",
-                                                          bonusSentence = null,
-                                                          cardStatus = null,
-                                                          operationsBalances = null)
+private val loyaltyResponse = LoyaltyResponseExtendedJson(
+    loyaltyNumber = "number",
+    visitsInProgress = 1,
+    minVisitsForBonus = 2,
+    currentBonusRate = 3,
+    currentBonus = 4,
+    balance = 5,
+    storeId = "store id",
+    dateTime = "",
+    isResetPeriod = true,
+    resetBalance = 6,
+    resetBalanceMeasuredDate = "",
+    resetEndDate = "",
+    bonusSentence = null,
+    cardStatus = null,
+    operationsBalances = null
+)

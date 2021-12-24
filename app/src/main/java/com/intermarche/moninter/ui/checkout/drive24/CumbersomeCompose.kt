@@ -2,29 +2,34 @@ package com.intermarche.moninter.ui.checkout.drive24.cumbersome
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.Divider
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.compose.CellProductReadOnly
-import com.intermarche.moninter.ui.shared.composable.*
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.ui.text.style.TextAlign
 import com.intermarche.moninter.ui.compose.previewProduct1
 import com.intermarche.moninter.ui.compose.previewProduct2
 import com.intermarche.moninter.ui.compose.previewProduct3
-
+import com.intermarche.moninter.ui.shared.composable.H5
+import com.intermarche.moninter.ui.shared.composable.Legend
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 
 @Composable
 fun CumbersomeView(
@@ -35,10 +40,11 @@ fun CumbersomeView(
     // Use a column instead of a LazyColumn to have appbar_scrolling_view_behavior
     // and we don't expect a lot of product here.
     Column {
-            CumbersomeHeader(
+        CumbersomeHeader(
             cumbersomeProductsCount = cumbersomeProducts.size,
             totalProductCount = totalProductCount,
-            onClickDeleteAll = onClickDeleteAll)
+            onClickDeleteAll = onClickDeleteAll
+        )
 
         cumbersomeProducts.forEach { cartItem ->
             CellProductReadOnly(item = cartItem)
@@ -58,7 +64,8 @@ private fun CumbersomeHeader(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .padding(horizontal = 24.dp)
-                .padding(top = 24.dp, bottom = 8.dp)) {
+                .padding(top = 24.dp, bottom = 8.dp)
+        ) {
             Image(painter = painterResource(R.drawable.img_cumbersome), null)
             Spacer(Modifier.height(16.dp))
             Text(
@@ -94,7 +101,6 @@ private fun CumbersomeHeader(
     }
 }
 
-
 @Preview
 @Composable
 private fun CumbersomePreview() {
@@ -115,9 +121,12 @@ private val cartItems = listOf(
         product = previewProduct2,
         quantityIncrementCount = 2,
         acceptsSubstitution = false,
-        isSynced = true),
+        isSynced = true
+    ),
     ShoppingCart.Item(
         product = previewProduct3,
         quantityIncrementCount = 1,
         acceptsSubstitution = false,
-        isSynced = true))
+        isSynced = true
+    )
+)

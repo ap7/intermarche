@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Color
 import android.view.MotionEvent
 import android.view.View
-import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
@@ -13,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
-import androidx.recyclerview.widget.RecyclerView.LayoutParams
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.SnapHelper
 import com.intermarche.moninter.BR
@@ -38,11 +36,11 @@ import io.reactivex.rxkotlin.plusAssign
 import java.text.SimpleDateFormat
 
 class HomeGasPricesViewModel(
-        private val gasStationUseCase: GasStationUseCase,
-        getDynamicUiUseCase: GetDynamicUiUseCase,
-        override val layout: Int = R.layout.home_gas_prices,
-        override val variable: Int = BR.model,
-        override val keyCustomisation: KeyHomeItems = GAS_PRICES
+    private val gasStationUseCase: GasStationUseCase,
+    getDynamicUiUseCase: GetDynamicUiUseCase,
+    override val layout: Int = R.layout.home_gas_prices,
+    override val variable: Int = BR.model,
+    override val keyCustomisation: KeyHomeItems = GAS_PRICES
 ) : HomeItemViewModel {
     val isShown = ObservableBoolean(false)
     val gasPrices = ObservableArrayList<AutobindedViewModel>()
@@ -76,14 +74,19 @@ class HomeGasPricesViewModel(
     }
 
     val dragNDropHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
-            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0) {
-        override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder): Boolean {
-            onSwipeItem(viewHolder.adapterPosition, target.adapterPosition)
-            return true
-        }
+        ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0
+    ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: ViewHolder,
+                target: ViewHolder
+            ): Boolean {
+                onSwipeItem(viewHolder.adapterPosition, target.adapterPosition)
+                return true
+            }
 
-        override fun onSwiped(viewHolder: ViewHolder, direction: Int) {}
-    })
+            override fun onSwiped(viewHolder: ViewHolder, direction: Int) {}
+        })
 
     fun onClickEditOrder(view: View) {
         val context = view.context
@@ -93,10 +96,11 @@ class HomeGasPricesViewModel(
             val currentGasPrices = gasPrices.toList()
             gasPrices.clear()
             gasPrices.addAll(
-                    gasStationUseCase.getPersonalizedOrder().map { type ->
-                        currentGasPrices.find { (it as? GasPriceViewModel)?.type == type }
-                                ?: GasTypeViewModel(type, context)
-                    })
+                gasStationUseCase.getPersonalizedOrder().map { type ->
+                    currentGasPrices.find { (it as? GasPriceViewModel)?.type == type }
+                        ?: GasTypeViewModel(type, context)
+                }
+            )
             isDragNDropActive.set(true)
             editOrderRes.set(R.drawable.ic_check_checked)
             itemsAnimation.set(R.anim.wobble)
@@ -125,21 +129,28 @@ class HomeGasPricesViewModel(
         gasPrices.clear()
         gasPrices.add(LoaderAutobindedViewModel(backgroundRes = R.color.transparent))
         compositeDisposable += gasStationUseCase.getSortedPrices()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ prices ->
-                               gasPrices.clear()
-                               // All items have the same updateDate, so just take the first.
-                               prices.firstOrNull()?.updateDate?.let {
-                                   val formatter = SimpleDateFormat("d MMMM yyyy")
-                                   updateDate.set(formatter.format(it))
-                               }
-                               gasPrices.addAll(prices.map { GasPriceViewModel(it, R.layout.home_gas_prices_item) })
-                               isShown.set(prices.isNotEmpty())
-                           }, {
-                               gasPrices.clear()
-                               isShown.set(false)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ prices ->
+                gasPrices.clear()
+                // All items have the same updateDate, so just take the first.
+                prices.firstOrNull()?.updateDate?.let {
+                    val formatter = SimpleDateFormat("d MMMM yyyy")
+                    updateDate.set(formatter.format(it))
+                }
+                gasPrices.addAll(
+                    prices.map {
+                        GasPriceViewModel(
+                            it,
+                            R.layout.home_gas_prices_item
+                        )
+                    }
+                )
+                isShown.set(prices.isNotEmpty())
+            }, {
+                gasPrices.clear()
+                isShown.set(false)
+            })
     }
 
     private fun onSwipeItem(from: Int, to: Int) {
@@ -157,24 +168,25 @@ class HomeGasPricesViewModel(
     // Lifecycle
 
     init {
-        compositeDisposable += getDynamicUiUseCase.getCategoryDynamicUi(DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)
-                .subscribe({
-                               it.value?.let { dynamicUiItem ->
-                                   isBold.set(dynamicUiItem.isBold)
-                                   textAlignment.set(dynamicUiItem.textAlignment)
-                                   textSize.set(dynamicUiItem.fontSize)
-                                   textColor.set(dynamicUiItem.textColor)
+        compositeDisposable += getDynamicUiUseCase.getCategoryDynamicUi(
+            DYNAMIC_UI_GAS_PRICES_ID,
+            DYNAMIC_UI_TYPE.HOME
+        )
+            .subscribe({
+                it.value?.let { dynamicUiItem ->
+                    isBold.set(dynamicUiItem.isBold)
+                    textAlignment.set(dynamicUiItem.textAlignment)
+                    textSize.set(dynamicUiItem.fontSize)
+                    textColor.set(dynamicUiItem.textColor)
 
-                                   if (dynamicUiItem.backgroundImage?.isNotBlank() == true) {
-                                       imageUrl.set("${BuildConfig.CDN_URL}${dynamicUiItem.backgroundImage}")
-                                   }
-                               }
-                           }, {})
+                    if (dynamicUiItem.backgroundImage?.isNotBlank() == true) {
+                        imageUrl.set("${BuildConfig.CDN_URL}${dynamicUiItem.backgroundImage}")
+                    }
+                }
+            }, {})
     }
 
     fun onResume() {
         refreshGasPrices()
     }
-
 }
-

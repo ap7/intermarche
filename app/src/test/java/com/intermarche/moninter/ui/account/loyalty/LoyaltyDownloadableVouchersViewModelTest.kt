@@ -17,7 +17,8 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class LoyaltyDownloadableVouchersViewModelTest {
 
-    @Mock private lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
+    @Mock
+    private lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
     private lateinit var viewModel: LoyaltyDownloadableVouchersViewModel
 
     @Before
@@ -29,7 +30,11 @@ class LoyaltyDownloadableVouchersViewModelTest {
     @Test
     fun should_show_an_error_when_load_failed() {
         // Given
-        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(
+            Single.error(
+                RuntimeException("Test error")
+            )
+        )
 
         // When
         viewModel.load(true)
@@ -43,7 +48,11 @@ class LoyaltyDownloadableVouchersViewModelTest {
     @Test
     fun should_show_empty_data_when_load_succeeded_with_empty_contents() {
         // Given
-        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
+        given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(
+            Single.just(
+                DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
+            )
+        )
 
         // When
         viewModel.load(true)
@@ -54,5 +63,4 @@ class LoyaltyDownloadableVouchersViewModelTest {
         assertThat(viewModel.isLoading.get()).isFalse()
         assertThat(viewModel.isFirstUseMode.get()).isTrue()
     }
-
 }

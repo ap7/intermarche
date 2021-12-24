@@ -19,9 +19,9 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
+import timber.log.Timber
 
 class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
 
@@ -49,8 +49,8 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
         checkCameraPermission()
 
         supportFragmentManager.beginTransaction()
-                .replace(R.id.root_fragments, OcrImageFragment.newInstance())
-                .commit()
+            .replace(R.id.root_fragments, OcrImageFragment.newInstance())
+            .commit()
 
         viewModel.onImageCapturedClicked.observe(this, {
             takePicture()
@@ -66,9 +66,9 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
                     displaySnackbar(R.string.no_text_found)
                 } else {
                     supportFragmentManager.beginTransaction()
-                            .replace(R.id.root_fragments, OcrResultListFragment())
-                            .addToBackStack(null)
-                            .commit()
+                        .replace(R.id.root_fragments, OcrResultListFragment())
+                        .addToBackStack(null)
+                        .commit()
                 }
             }
         })
@@ -78,7 +78,6 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
             setResult(RESULT_OK)
             finish()
         })
-
     }
 
     private fun takePicture() {
@@ -99,9 +98,9 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
 
     private fun checkCameraPermission() {
         if (checkSelfPermission(
-                        this@OCRActivity,
-                        Manifest.permission.CAMERA
-                ) != PackageManager.PERMISSION_GRANTED
+                this@OCRActivity,
+                Manifest.permission.CAMERA
+            ) != PackageManager.PERMISSION_GRANTED
         ) {
             requestCameraPermission()
             return
@@ -111,15 +110,15 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
     private fun requestCameraPermission() {
         when {
             ContextCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.CAMERA
+                this,
+                Manifest.permission.CAMERA
             ) == PackageManager.PERMISSION_GRANTED -> {
 
                 displaySnackbar(R.string.ocr_permission_granted_text)
             }
             ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.CAMERA
+                this,
+                Manifest.permission.CAMERA
             ) -> {
                 displaySnackbar(R.string.ocr_permission_granted_requested_text)
                 requestPermissionLauncher.launch(Manifest.permission.CAMERA)
@@ -131,18 +130,18 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
     }
 
     private val requestPermissionLauncher =
-            registerForActivityResult(RequestPermission()) { isGranted: Boolean ->
-                if (isGranted) {
-                    Timber.i("Permission: ", "Granted")
-                    finish()
-                    startActivity(intent)
-                    overridePendingTransition(0, 0)
-                } else {
-                    Timber.i("Permission: ", "Denied")
-                    displaySnackbar(R.string.ocr_permission_granted_refused_text)
-                    finish()
-                }
+        registerForActivityResult(RequestPermission()) { isGranted: Boolean ->
+            if (isGranted) {
+                Timber.i("Permission: ", "Granted")
+                finish()
+                startActivity(intent)
+                overridePendingTransition(0, 0)
+            } else {
+                Timber.i("Permission: ", "Denied")
+                displaySnackbar(R.string.ocr_permission_granted_refused_text)
+                finish()
             }
+        }
 }
 
 fun Text.recognitionProcess() = textBlocks.map { it.text.uppercase(Locale.getDefault()) }

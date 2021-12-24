@@ -24,21 +24,24 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
     val lines: List<AutobindedViewModel>
 
     constructor(pkgs: List<SynchronizedItems.Delivery.Package>) {
-        lines = listOf(PaymentDeliveryFeesLineViewModel(
+        lines = listOf(
+            PaymentDeliveryFeesLineViewModel(
                 null,
-            pkgs.sumOf { it.pickedShippingType?.price ?: 0.0 }
-        ))
+                pkgs.sumOf { it.pickedShippingType?.price ?: 0.0 }
+            )
+        )
     }
 
-    constructor(pickedPartner: ServiceProviderMetaData?,
-                shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-                fees: List<Fee>) {
+    constructor(
+        pickedPartner: ServiceProviderMetaData?,
+        shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+        fees: List<Fee>
+    ) {
         val models = ArrayList<AutobindedViewModel>()
 
         pickedPartner?.let {
             models.add(PaymentDeliveryPartnerDetailModel(pickedPartner, shippingExtraCostViewModel))
         }
-
 
         listOf(PREPARATION, DELIVERY, VOLUME, LOCATION).forEach { type ->
             val fee = fees.find { it.type == type }
@@ -57,8 +60,10 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
     }
 }
 
-class PaymentDeliveryPartnerDetailModel(private val pickedPartner: ServiceProviderMetaData,
-                                        private val shippingExtraCostViewModel: ShippingExtraCostViewModel?) : AutobindedViewModel {
+class PaymentDeliveryPartnerDetailModel(
+    private val pickedPartner: ServiceProviderMetaData,
+    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+) : AutobindedViewModel {
 
     override val layout: Int = R.layout.delivery_partner_details
     override val variable: Int = BR.model
@@ -77,8 +82,14 @@ class PaymentDeliveryPartnerDetailModel(private val pickedPartner: ServiceProvid
         if (context is AppCompatActivity) {
             shippingExtraCostViewModel?.let {
                 context.supportFragmentManager.let { manager ->
-                    DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = pickedPartner, deliveryRule = shippingExtraCostViewModel.getLabel(context.resources))
-                            .show(manager, DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG)
+                    DeliveryPartnerDescriptionDialogFragment.newInstance(
+                        pickedPartner = pickedPartner,
+                        deliveryRule = shippingExtraCostViewModel.getLabel(context.resources)
+                    )
+                        .show(
+                            manager,
+                            DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG
+                        )
                 }
             }
         }

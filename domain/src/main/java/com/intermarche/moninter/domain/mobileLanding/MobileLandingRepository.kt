@@ -4,4 +4,4 @@ import io.reactivex.Single
 
 interface MobileLandingRepository {
     fun getMobileLanding(): Single<Map<String, List<MobileLandingItem>>>
- }
+}

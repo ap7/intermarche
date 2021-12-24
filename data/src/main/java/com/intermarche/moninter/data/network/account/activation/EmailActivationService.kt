@@ -6,13 +6,16 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
 import io.reactivex.Completable
 
-class NetworkEmailActivationService(private val emailActivationRepository: EmailActivationRepository) : EmailActivationService {
+class NetworkEmailActivationService(
+    private val emailActivationRepository: EmailActivationRepository
+) :
+    EmailActivationService {
     companion object {
         const val ERROR_CODE_ALREADY_ACTIVATED = "erreur.compte.deja.active"
     }
 
-
-    override fun activateEmail(token: String): Completable = emailActivationRepository.emailActivation(token)
+    override fun activateEmail(token: String): Completable =
+        emailActivationRepository.emailActivation(token)
             .onErrorResumeNext {
                 if (it.checkIfMailIsAlreadyActivated()) {
                     Completable.error(EmailAlreadyActivatedException())
@@ -24,8 +27,6 @@ class NetworkEmailActivationService(private val emailActivationRepository: Email
     override fun requestNewActivationToken(email: String): Completable {
         return emailActivationRepository.requestNewActivationToken(email)
     }
-
-
 }
 
 private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean {
@@ -40,8 +41,6 @@ private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean {
     }
 }
 
-
 class EmailAlreadyActivatedException : Throwable()
 
 data class ErrorBody(val code: String?, val message: String?)
-

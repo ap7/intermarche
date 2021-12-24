@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.favourite.FavouriteListItemViewModel"/>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.FavouriteListItemViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -27,12 +30,12 @@
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_16dp"
             android:fontFamily="@font/opensans"
-			android:textStyle="bold"
+            android:textStyle="bold"
             android:text="@{model.listTitle}"
             app:layout_constraintEnd_toStartOf="@+id/favourite_list_item_more_menu"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Courses de la semaine"/>
+            tools:text="Courses de la semaine" />
 
         <ImageView
             android:id="@+id/favourite_list_item_more_menu"
@@ -45,7 +48,7 @@
             android:padding="@dimen/value_8dp"
             android:src="@drawable/ic_more"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:layout_width="0dp"
@@ -54,7 +57,7 @@
             app:layout_constraintEnd_toEndOf="@+id/favourite_list_item_name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/favourite_list_item_name"
-            tools:text="30 produits"/>
+            tools:text="30 produits" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

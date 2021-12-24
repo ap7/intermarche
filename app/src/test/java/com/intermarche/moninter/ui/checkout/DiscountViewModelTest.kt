@@ -5,26 +5,19 @@ import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.discount.BenefitCode
-import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
-import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type.PERCENTAGE
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.payment.DiscountViewModel
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.ui.discount.Data as benefitData
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.some
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
+import java.util.Locale
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -36,15 +29,16 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
-import com.intermarche.moninter.ui.discount.Data as benefitData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class DiscountViewModelTest {
 
-    @Mock lateinit var reductionsUseCase: UseItmReductionsUseCase
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var reductionsUseCase: UseItmReductionsUseCase
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
     private val resources = AndroidResources(RuntimeEnvironment.application)
 
     private val benefits = benefitData()
@@ -58,7 +52,8 @@ class DiscountViewModelTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
 
-        viewModel = DiscountViewModel(reductionsUseCase, AndroidResources(RuntimeEnvironment.application))
+        viewModel =
+            DiscountViewModel(reductionsUseCase, AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test
@@ -143,8 +138,13 @@ class DiscountViewModelTest {
     fun should_format_valid_immediate_discount_benefit_description() {
         // Given
         val code = "benefitCode"
-        val validImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = true)
-        given(reductionsUseCase.validateDiscount(code)).willReturn(Single.just(validImmediateDiscount))
+        val validImmediateDiscount =
+            benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = true)
+        given(reductionsUseCase.validateDiscount(code)).willReturn(
+            Single.just(
+                validImmediateDiscount
+            )
+        )
 
         // When
         viewModel.benefitCodeValue.set(code)
@@ -159,8 +159,16 @@ class DiscountViewModelTest {
     fun should_format_valid_immediate_percent_discount_benefit_description() {
         // Given
         val code = "benefitCode"
-        val validImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 10.0, isImmediate = true, type = PERCENTAGE)
-        given(reductionsUseCase.validateDiscount(code)).willReturn(Single.just(validImmediateDiscount))
+        val validImmediateDiscount = benefits.discountBenefit.copy(
+            discountAmount = 10.0,
+            isImmediate = true,
+            type = PERCENTAGE
+        )
+        given(reductionsUseCase.validateDiscount(code)).willReturn(
+            Single.just(
+                validImmediateDiscount
+            )
+        )
 
         // When
         viewModel.benefitCodeValue.set(code)
@@ -175,15 +183,21 @@ class DiscountViewModelTest {
     fun should_format_valid_non_immediate_discount_benefit_description() {
         // Given
         val code = "benefitCode"
-        val validNotImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = false)
-        given(reductionsUseCase.validateDiscount(code)).willReturn(Single.just(validNotImmediateDiscount))
+        val validNotImmediateDiscount =
+            benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = false)
+        given(reductionsUseCase.validateDiscount(code)).willReturn(
+            Single.just(
+                validNotImmediateDiscount
+            )
+        )
 
         // When
         viewModel.benefitCodeValue.set(code)
         viewModel.onClickValidateDiscountCode(null)
 
         // Then
-        val expected = "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
+        val expected =
+            "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
         assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
     }
 
@@ -191,7 +205,11 @@ class DiscountViewModelTest {
     fun should_format_invalid_benefit_description() {
         // Given
         val code = "benefitCode"
-        given(reductionsUseCase.validateDiscount(code)).willReturn(Single.error(InvalidBenefitCodeException("expiré", "code expiré")))
+        given(reductionsUseCase.validateDiscount(code)).willReturn(
+            Single.error(
+                InvalidBenefitCodeException("expiré", "code expiré")
+            )
+        )
 
         // When
         viewModel.benefitCodeValue.set(code)
@@ -219,7 +237,6 @@ class DiscountViewModelTest {
         assertThat(viewModel.error.get()).isEqualTo(R.string.error_unexpected)
     }
 
-
     @Test
     fun should_a_successful_discount_code_validation_clear_errors() {
         // Given
@@ -235,12 +252,10 @@ class DiscountViewModelTest {
         viewModel.benefitCodeValue.set(codeValid)
         viewModel.onClickValidateDiscountCode(null)
 
-
         // Then
         assertThat(viewModel.benefitCodeError.get()).isNull()
         assertThat(viewModel.error.get()).isEqualTo(0)
     }
-
 
     @Test
     fun should_delete_benefit_empty_valid_message() {

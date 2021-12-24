@@ -23,20 +23,27 @@ import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
 import com.intermarche.moninter.ui.widget.UntilLastItemDividerItemDecoration
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 
-class ProductListViewManager(private val recyclerView: RecyclerView,
-                             private val emptyView: View,
-                             headerView: View?,
-                             private val progressBar: ProgressBar,
-                             private val callbacks: Callbacks?,
-                             filterEnabled: Boolean = true,
-                             private val headerEnabled: Boolean = true,
-                             private val tagContext: TagContext,
-                             private val tagManager: TagManager,
-                             private val isProductReplace: Boolean = false,
-                             private val isUserConnected: Boolean,
-                             private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
+class ProductListViewManager(
+    private val recyclerView: RecyclerView,
+    private val emptyView: View,
+    headerView: View?,
+    private val progressBar: ProgressBar,
+    private val callbacks: Callbacks?,
+    filterEnabled: Boolean = true,
+    private val headerEnabled: Boolean = true,
+    private val tagContext: TagContext,
+    private val tagManager: TagManager,
+    private val isProductReplace: Boolean = false,
+    private val isUserConnected: Boolean,
+    private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?
+) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -46,33 +53,51 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     private val headerViewManager by unsafeLazy {
         if (headerView == null) null else {
-            val onFilterDelete: ((filter: Query.Filter) -> Unit)? = if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
+            val onFilterDelete: ((filter: Query.Filter) -> Unit)? =
+                if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
             HeaderViewManager(headerView, onFilterDelete)
         }
     }
 
     private val pagingAdapter by unsafeLazy {
-        PagingRecyclerAdapter(adapter = productsAdapter, refreshCallbacks = this).apply { recyclerView.adapter = this }
+        PagingRecyclerAdapter(
+            adapter = productsAdapter,
+            refreshCallbacks = this
+        ).apply { recyclerView.adapter = this }
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, tagManager = tagManager, object : ProductListAdapter.LuckyCartClickListener {
-            override fun onAdClicked(luckyCartAd: LuckyCartAd) {
-                luckyCartClickListener?.onAdClicked(luckyCartAd)
+        ProductListAdapter(
+            recyclerView.context,
+            this,
+            isProductReplace,
+            isUserConnected,
+            tagManager = tagManager,
+            object : ProductListAdapter.LuckyCartClickListener {
+                override fun onAdClicked(luckyCartAd: LuckyCartAd) {
+                    luckyCartClickListener?.onAdClicked(luckyCartAd)
+                }
             }
-        })
+        )
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
         productsAdapter.setButterFly(butterFlyModel)
     }
-    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?){
+
+    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
         productsAdapter.setDyptique(dyptiqueViewModel = dyptiqueViewModel)
     }
+
     init {
         recyclerView.apply {
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
-            addItemDecoration(UntilLastItemDividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            addItemDecoration(
+                UntilLastItemDividerItemDecoration(
+                    context,
+                    DividerItemDecoration.VERTICAL
+                )
+            )
         }
     }
 
@@ -82,21 +107,22 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         pagingAdapter.maxItems = 0
     }
 
-
-    fun setData(totalItemCount: Int,
-                selectedFilters: List<Query.Filter>,
-                items: List<CellProductModel>,
-                recalculatedTotalItemCount: Int = totalItemCount,
-                containsAlcoholBanner: Boolean) {
+    fun setData(
+        totalItemCount: Int,
+        selectedFilters: List<Query.Filter>,
+        items: List<CellProductModel>,
+        recalculatedTotalItemCount: Int = totalItemCount,
+        containsAlcoholBanner: Boolean
+    ) {
         progressBar.hide()
         val filteredItems = items.toMutableList()
-                .filterNot {
-                    it.product.benefits.firstOrNull()?.let { benefit ->
-                        benefit.flashSale?.let { flashSale ->
-                            !flashSale.isValid(benefit.expirationDate)
-                        } ?: false
+            .filterNot {
+                it.product.benefits.firstOrNull()?.let { benefit ->
+                    benefit.flashSale?.let { flashSale ->
+                        !flashSale.isValid(benefit.expirationDate)
                     } ?: false
-                }
+                } ?: false
+            }
         val attachCriteo = selectedFilters.isEmpty()
         productsAdapter.updateData(filteredItems, attachCriteo, containsAlcoholBanner)
         if (shouldResetRecyclerPosition.get()) {
@@ -130,11 +156,20 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     fun onSaveInstanceState(outState: Bundle) {
-        recyclerView.layoutManager?.let { outState.putParcelable(STATE_RECYCLER_VIEW, it.onSaveInstanceState()) }
+        recyclerView.layoutManager?.let {
+            outState.putParcelable(
+                STATE_RECYCLER_VIEW,
+                it.onSaveInstanceState()
+            )
+        }
     }
 
     fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        recyclerView.layoutManager?.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLER_VIEW))
+        recyclerView.layoutManager?.onRestoreInstanceState(
+            savedInstanceState.getParcelable(
+                STATE_RECYCLER_VIEW
+            )
+        )
     }
 
     fun clearTimersFlashSale() {
@@ -170,7 +205,12 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onRetryRequested()
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, position: Int, stoFormat: StoFormat?) {
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        view: ViewGroup,
+        position: Int,
+        stoFormat: StoFormat?
+    ) {
         tagContext.updateProductProperties(productItemViewModel.cellModel.product, position)
         callbacks?.onShowDetails(productItemViewModel, view, stoFormat)
     }
@@ -183,7 +223,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onFlashSaleFinished(productId)
     }
 
-    override fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+    override fun openRedirectButterFly(
+        stoFormatOptionValue: String,
+        stoFormatOptionType: StoFormatOptionType
+    ) {
         callbacks?.openRedirectCriteoButterfly(stoFormatOptionValue, stoFormatOptionType)
     }
 
@@ -201,16 +244,20 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onRetryRequested()
         fun onQuickViewOpened(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
+        fun openRedirectCriteoButterfly(
+            stoFormatOptionValue: String,
+            stoFormatOptionType: StoFormatOptionType
+        )
     }
-
 
     /* ***************** */
     /*       Header      */
     /* ***************** */
 
-    class HeaderViewManager(private val view: View,
-                            private val onFilterDelete: ((filter: Query.Filter) -> Unit)?) {
+    class HeaderViewManager(
+        private val view: View,
+        private val onFilterDelete: ((filter: Query.Filter) -> Unit)?
+    ) {
         private val filterChipsListView by view.bindView<LinearLayout>(R.id.product_list_header_filter_chips_list)
 
         fun bind(selectedFilters: List<Query.Filter>) {
@@ -240,13 +287,14 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     }
                 }
             }
-
         }
-
     }
 }
 
-fun Query.Filter.toChipView(view: View, onFilterDelete: ((filter: Query.Filter) -> Unit)?): FilterChip {
+fun Query.Filter.toChipView(
+    view: View,
+    onFilterDelete: ((filter: Query.Filter) -> Unit)?
+): FilterChip {
     return FilterChip(view.context).apply {
         setText(name)
         setOnDeleteClicked { onFilterDelete?.invoke(this@toChipView) }

@@ -27,9 +27,10 @@ import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
-class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.STORE),
-        QuantityPickerDialog.OnDialogInteractionListener,
-        ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener{
+class QuickShoppingActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.STORE),
+    QuantityPickerDialog.OnDialogInteractionListener,
+    ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<QuickShoppingActivity>()
@@ -57,10 +58,10 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
     }
 
     override fun onQuantityItemPicked(
-            product: Product,
-            newQuantity: Int,
-            oldQuantity: Int,
-            offerId: String?
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         viewModel.updateCellList()
@@ -72,11 +73,21 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
                 computeDialogWordings()
             }
             QuickShoppingActions.CreateShoppingList -> {
-                ShoppingListEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST)
+                ShoppingListEditTextDialogFragment.newInstance(
+                    fragmentManager = supportFragmentManager,
+                    popupContext = ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST
+                )
             }
             is QuickShoppingActions.SeeShoppingListDetail -> {
                 action.item.let { shoppingListItem ->
-                    goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct))
+                    goTo(
+                        FavouriteShoppingListDetailsActivity.createIntent(
+                            this,
+                            shoppingListItem.listId,
+                            shoppingListItem.libelle,
+                            shoppingListItem.nbProduct
+                        )
+                    )
                 }
             }
             QuickShoppingActions.GoShopping -> {
@@ -85,52 +96,63 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
         }
     }
 
-    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
-        when (action) {
-            CellProductActions.PRODUCT -> {
-                startActivity(
+    private val listenerCellActions: (
+        actions: CellProductActions,
+        cellProductModel: CellProductModel
+    ) -> Unit =
+        { action, cellProductModel ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    startActivity(
                         ProductDetailsActivity.createIntent(
-                                this,
-                                cellProductModel.product,
-                                null, null,
-                                null, null,
-                                "", null
+                            this,
+                            cellProductModel.product,
+                            null, null,
+                            null, null,
+                            "", null
                         )
-                )
-            }
-            CellProductActions.SHOPPING_LIST -> {
-                tagManager.sendAddToSHoppingListInteractionEvent(
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    tagManager.sendAddToSHoppingListInteractionEvent(
                         this@QuickShoppingActivity,
                         cellProductModel.product.idProduit
-                )
-                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                    )
+                    ChooseBetweenShoppingListsDialogFragment.newInstance(
                         product = cellProductModel.product,
                         fragmentManager = supportFragmentManager
-                )
-            }
-            CellProductActions.ADD_CART -> {
-                addToShoppingCart(
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    addToShoppingCart(
                         cellProductModel.product,
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
                             viewModel.updateCellList()
-                        })
-            }
-            CellProductActions.ADD_CART_QUANTITY -> {
-                QuantityPickerDialog.show(
+                        }
+                    )
+                }
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    QuantityPickerDialog.show(
                         activity = this@QuickShoppingActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
                         offerId = null, stoFormat = null
-                )
-            }
-            else -> {
+                    )
+                }
+                else -> {
+                }
             }
         }
-    }
 
-    private fun showAddDialog(title: Int, message: String, positiveText: Int, negativeAction: Boolean = true, positiveAction: () -> Unit = { addAllProductsToCart() }) {
+    private fun showAddDialog(
+        title: Int,
+        message: String,
+        positiveText: Int,
+        negativeAction: Boolean = true,
+        positiveAction: () -> Unit = { addAllProductsToCart() }
+    ) {
         dialog = showAlertDialog {
             setTitle(title)
             setMessage(message)
@@ -153,13 +175,23 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
 
     private fun computeDialogWordings() {
         val case = viewModel.addAllCases ?: QuickShoppingAddAllCases.Empty()
-        val positiveWording = if (case.productsRemoved) R.string.ok else R.string.add_all_items_popup_button_add
+        val positiveWording =
+            if (case.productsRemoved) R.string.ok else R.string.add_all_items_popup_button_add
         when (case) {
             is QuickShoppingAddAllCases.Empty -> {
-                showAddDialog(R.string.information, getString(R.string.add_all_items_popup_no_products), R.string.ok, false) { }
+                showAddDialog(
+                    R.string.information,
+                    getString(R.string.add_all_items_popup_no_products),
+                    R.string.ok,
+                    false
+                ) { }
             }
             is QuickShoppingAddAllCases.NoneAvailable -> {
-                showAddDialog(R.string.add_all_items_popup_title, getString(R.string.add_all_items_popup_value_only_unavailable_products), positiveWording)
+                showAddDialog(
+                    R.string.add_all_items_popup_title,
+                    getString(R.string.add_all_items_popup_value_only_unavailable_products),
+                    positiveWording
+                )
             }
             is QuickShoppingAddAllCases.SomeAvailable, is QuickShoppingAddAllCases.AllAvailable -> {
                 val wordingID = when {
@@ -167,7 +199,14 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
                     case.productsRemoved -> R.string.add_all_items_popup_value_only_available_products_clean
                     else -> R.string.add_all_items_popup_value_only_available_products
                 }
-                val wording = getString(wordingID, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice))
+                val wording = getString(
+                    wordingID,
+                    PriceFormatter.format(
+                        locale = Locale.getDefault(),
+                        currency = Currency.getInstance("EUR"),
+                        price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice
+                    )
+                )
                 showAddDialog(R.string.add_all_items_popup_title, wording, positiveWording)
             }
         }
@@ -178,7 +217,9 @@ class QuickShoppingActivity : NavigableShoppingCartToolbarActivity(R.layout.quic
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onSuccessfulListOperation(popupContext: ShoppingListEditTextDialogFragment.PopupContext) {
+    override fun onSuccessfulListOperation(
+        popupContext: ShoppingListEditTextDialogFragment.PopupContext
+    ) {
         viewModel.getShoppingLists()
     }
 

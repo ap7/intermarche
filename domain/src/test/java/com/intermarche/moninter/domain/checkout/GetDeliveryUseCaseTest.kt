@@ -27,115 +27,142 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class GetDeliveryUseCaseTest {
 
-    @Mock lateinit var shoppingCart: ShoppingCart
-    @Mock lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
-    @Mock lateinit var deliveriesRepository: DeliveriesRepository
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
+
+    @Mock
+    lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
+
+    @Mock
+    lateinit var deliveriesRepository: DeliveriesRepository
+
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GetDeliveriesUseCase
 
     private fun buildDeliveriesResponse(
-            itmMinDeliveryAmount: Double = 0.0,
-            maxOrderAmount: Double? = null,
-            deliveryMethods: List<DeliveryMethod>? = null
+        itmMinDeliveryAmount: Double = 0.0,
+        maxOrderAmount: Double? = null,
+        deliveryMethods: List<DeliveryMethod>? = null
     ): SynchronizedItems.FilledSynchronizedItems {
         val carts = ArrayList<SynchronizedItems.Cart>()
-            val itmCart = SynchronizedItems.Cart(
-                    cartId = null,
-                    animations = null,
-                    valorization = null,
-                    items = emptyList(),
-                    acceptsSubstitution = false,
-                    cartType = SynchronizedItems.CartType.PDV,
-                    amount = 0.0,
-                    numberItems = 0,
-                    seller = null,
-                    conflict = null,
-                    delivery = SynchronizedItems.Delivery(
-                            catalog = SynchronizedItems.CartType.PDV,
-                            timeSlots = buildDeliveryMethodsResponse(
-                                    minDeliveryAmount = itmMinDeliveryAmount,
-                                    maxOrderAmount = maxOrderAmount,
-                                    deliveryMethods = deliveryMethods
-            ),
-                            packages = null))
-            carts.add(itmCart)
+        val itmCart = SynchronizedItems.Cart(
+            cartId = null,
+            animations = null,
+            valorization = null,
+            items = emptyList(),
+            acceptsSubstitution = false,
+            cartType = SynchronizedItems.CartType.PDV,
+            amount = 0.0,
+            numberItems = 0,
+            seller = null,
+            conflict = null,
+            delivery = SynchronizedItems.Delivery(
+                catalog = SynchronizedItems.CartType.PDV,
+                timeSlots = buildDeliveryMethodsResponse(
+                    minDeliveryAmount = itmMinDeliveryAmount,
+                    maxOrderAmount = maxOrderAmount,
+                    deliveryMethods = deliveryMethods
+                ),
+                packages = null
+            )
+        )
+        carts.add(itmCart)
 
         return SynchronizedItems.FilledSynchronizedItems(
-                lastSynchronizedDateTime = ZonedDateTime.now(),
-                items = emptyList(),
-                totalLoyaltyCardBenefit = 0.0,
-                totalDiscount = 0.0,
-                acceptsSubstitution = false,
-                amount = 0.0,
-                animations = emptyList(),
-                carts = carts)
+            lastSynchronizedDateTime = ZonedDateTime.now(),
+            items = emptyList(),
+            totalLoyaltyCardBenefit = 0.0,
+            totalDiscount = 0.0,
+            acceptsSubstitution = false,
+            amount = 0.0,
+            animations = emptyList(),
+            carts = carts
+        )
     }
 
     private fun buildDeliveryMethodsResponse(
-         minDeliveryAmount: Double = 0.0,
-         maxOrderAmount: Double? = null,
-         deliveryMethods: List<DeliveryMethod>? = null
+        minDeliveryAmount: Double = 0.0,
+        maxOrderAmount: Double? = null,
+        deliveryMethods: List<DeliveryMethod>? = null
     ): DeliveryMethods {
-        return DeliveryMethods(deliveryMethods = if (deliveryMethods != null) {
-            deliveryMethods.map { it.accessMode to it }.toMap() } else {
-                mapOf(Store.AccessMode.SHIPPING to deliveryMethod(minAmount = minDeliveryAmount, maxOrderAmount = maxOrderAmount))
-        })
+        return DeliveryMethods(
+            deliveryMethods = if (deliveryMethods != null) {
+                deliveryMethods.map { it.accessMode to it }.toMap()
+            } else {
+                mapOf(
+                    Store.AccessMode.SHIPPING to deliveryMethod(
+                        minAmount = minDeliveryAmount,
+                        maxOrderAmount = maxOrderAmount
+                    )
+                )
+            }
+        )
     }
 
-
-
     private fun deliveryMethod(
-            minAmount: Double = 0.0,
-            accessMode: Store.AccessMode = Store.AccessMode.SHIPPING,
-            maxOrderAmount: Double? = null) = DeliveryMethod(
-            accessMode = accessMode,
-            deliveryType = accessMode.value,
-            serviceStatus = null,
-            volumeFees = 0.0,
-            locationFees = 0.0,
-            minAmount = minAmount,
-            firstDeliveryMsg = null,
-            smallCartThreshold = 0,
-            bigCartThreshold = 0,
-            smallCartNormalPricing = 0.0,
-            normalCartNormalPricing = 0.0,
-            bigCartNormalPricing = 0.0,
-            smallCartIncreasedPricing = 0.0,
-            normalCartIncreasedPricing = 0.0,
-            bigCartIncreasedPricing = 0.0,
-            smallCartPromoPricing = 0.0,
-            normalCartPromoPricing = 0.0,
-            bigCartPromoPricing = 0.0,
-            hasLocationExtraCost = false,
-            locationExtraCostAmount = 0.0,
-            floorType = 0,
-            hasVolumeExtraCost = false,
-            volumeExtraCostAmount = 0.0,
-            volumeExtraCost = 0,
-            daysList = listOf(),
-            paymentsList = if (maxOrderAmount == null) emptyList() else listOf(DeliveryMethod.PaymentOption(
-                    method = DeliveryMethod.PaymentOption.Method.CARD,
-                    type = DeliveryMethod.PaymentOption.Type.ONLINE,
-                    isBlockingOrderAmount = true,
-                    maxOrderAmount = maxOrderAmount,
-                    isBlockingFirstOrderAmount = false,
-                    maxFirstOrderAmount = 0.0,
-                    isBlockingAlcoholOrderAmount = false,
-                    maxAlcoholOrderAmount = 0.0,
-                    paymentCardsList = emptyList())),
-            hasMobileParking = false,
-            isMovingForThePlanet = false)
+        minAmount: Double = 0.0,
+        accessMode: Store.AccessMode = Store.AccessMode.SHIPPING,
+        maxOrderAmount: Double? = null
+    ) = DeliveryMethod(
+        accessMode = accessMode,
+        deliveryType = accessMode.value,
+        serviceStatus = null,
+        volumeFees = 0.0,
+        locationFees = 0.0,
+        minAmount = minAmount,
+        firstDeliveryMsg = null,
+        smallCartThreshold = 0,
+        bigCartThreshold = 0,
+        smallCartNormalPricing = 0.0,
+        normalCartNormalPricing = 0.0,
+        bigCartNormalPricing = 0.0,
+        smallCartIncreasedPricing = 0.0,
+        normalCartIncreasedPricing = 0.0,
+        bigCartIncreasedPricing = 0.0,
+        smallCartPromoPricing = 0.0,
+        normalCartPromoPricing = 0.0,
+        bigCartPromoPricing = 0.0,
+        hasLocationExtraCost = false,
+        locationExtraCostAmount = 0.0,
+        floorType = 0,
+        hasVolumeExtraCost = false,
+        volumeExtraCostAmount = 0.0,
+        volumeExtraCost = 0,
+        daysList = listOf(),
+        paymentsList = if (maxOrderAmount == null) emptyList() else listOf(
+            DeliveryMethod.PaymentOption(
+                method = DeliveryMethod.PaymentOption.Method.CARD,
+                type = DeliveryMethod.PaymentOption.Type.ONLINE,
+                isBlockingOrderAmount = true,
+                maxOrderAmount = maxOrderAmount,
+                isBlockingFirstOrderAmount = false,
+                maxFirstOrderAmount = 0.0,
+                isBlockingAlcoholOrderAmount = false,
+                maxAlcoholOrderAmount = 0.0,
+                paymentCardsList = emptyList()
+            )
+        ),
+        hasMobileParking = false,
+        isMovingForThePlanet = false
+    )
 
     private fun givenFFMarketplacev2(enabled: Boolean) {
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(enabled)
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getMkpV2Id()),
+                any()
+            )
+        ).willReturn(enabled)
     }
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        useCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
+        useCase =
+            GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
     }
 
     @Test
@@ -143,9 +170,12 @@ class GetDeliveryUseCaseTest {
         // Given
         givenFFMarketplacev2(false)
 
-
         val storeId = "a"
-        given(deliveryMethodsRepository.getDeliveryMethods(storeId)).willReturn(Single.just(buildDeliveryMethodsResponse()))
+        given(deliveryMethodsRepository.getDeliveryMethods(storeId)).willReturn(
+            Single.just(
+                buildDeliveryMethodsResponse()
+            )
+        )
 
         // When
         val res = useCase.getDeliveries(storeId).test()
@@ -160,7 +190,11 @@ class GetDeliveryUseCaseTest {
         givenFFMarketplacev2(true)
 
         val storeId = "a"
-        given(deliveriesRepository.getDeliveries(storeId)).willReturn(Single.just(buildDeliveriesResponse()))
+        given(deliveriesRepository.getDeliveries(storeId)).willReturn(
+            Single.just(
+                buildDeliveriesResponse()
+            )
+        )
 
         // When
         val res = useCase.getDeliveries(storeId).test()
@@ -169,21 +203,28 @@ class GetDeliveryUseCaseTest {
         res.assertComplete()
     }
 
-
-    private fun testMinDeliveryValidation(ffMkpv2Enabled: Boolean, minDeliveryAmount: Double, productPrice: Double): TestObserver<GetDeliveriesUseCase.Deliveries> {
+    private fun testMinDeliveryValidation(
+        ffMkpv2Enabled: Boolean,
+        minDeliveryAmount: Double,
+        productPrice: Double
+    ): TestObserver<GetDeliveriesUseCase.Deliveries> {
         givenFFMarketplacev2(ffMkpv2Enabled)
 
         val storeId = "a"
         if (ffMkpv2Enabled) {
             given(deliveriesRepository.getDeliveries(storeId))
-                    .willReturn(Single.just(buildDeliveriesResponse(minDeliveryAmount)))
+                .willReturn(Single.just(buildDeliveriesResponse(minDeliveryAmount)))
         } else {
-            given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(Single.just(buildDeliveryMethodsResponse(minDeliveryAmount)))
+            given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(
+                Single.just(
+                    buildDeliveryMethodsResponse(minDeliveryAmount)
+                )
+            )
         }
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
-        //when
-        return useCase.getDeliveries(storeId).test() //sub
+        // when
+        return useCase.getDeliveries(storeId).test() // sub
     }
 
     @Test
@@ -193,14 +234,15 @@ class GetDeliveryUseCaseTest {
         val productPrice = 41.0
         val ffMkpv2Enabled = true
 
-        //when
+        // when
         val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
 
-        //then
+        // then
         observer.assertValue {
             // Check we get the expected object.
             it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                    ?.minAmount == minDeliveryAmount }
+                ?.minAmount == minDeliveryAmount
+        }
         observer.assertNoErrors()
         observer.assertComplete()
     }
@@ -212,21 +254,22 @@ class GetDeliveryUseCaseTest {
         val productPrice = 41.0
         val ffMkpv2Enabled = false
 
-        //when
+        // when
         val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
 
-        //then
+        // then
         observer.assertValue {
             // Check we get the expected object.
             it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                    ?.minAmount == minDeliveryAmount }
+                ?.minAmount == minDeliveryAmount
+        }
         observer.assertNoErrors()
         observer.assertComplete()
     }
 
     @Test
     fun should_succeed_in_cart_validation_when_min_delivery_is_0_mkpv2on() {
-        //given
+        // given
         val minDeliveryAmount = 0.0
         val productPrice = 25.0
         val ffMkpv2Enabled = true
@@ -238,14 +281,15 @@ class GetDeliveryUseCaseTest {
         observer.assertValue {
             // Check we get the expected object.
             it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                    ?.minAmount == minDeliveryAmount }
+                ?.minAmount == minDeliveryAmount
+        }
         observer.assertNoErrors()
         observer.assertComplete()
     }
 
     @Test
     fun should_succeed_in_cart_validation_when_min_delivery_is_0_mkpv2off() {
-        //given
+        // given
         val minDeliveryAmount = 0.0
         val productPrice = 25.0
         val ffMkpv2Enabled = false
@@ -257,12 +301,13 @@ class GetDeliveryUseCaseTest {
         observer.assertValue {
             // Check we get the expected object.
             it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                    ?.minAmount == minDeliveryAmount }
+                ?.minAmount == minDeliveryAmount
+        }
         observer.assertNoErrors()
         observer.assertComplete()
     }
 
-        @Test
+    @Test
     fun should_throw_minimum_order_amount_not_reached_mkpv2on() {
         // Given
         val minDeliveryAmount = 40.0
@@ -272,11 +317,11 @@ class GetDeliveryUseCaseTest {
         // When
         val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
 
-        //then
+        // then
         observer.assertError(GetDeliveriesUseCase.MinimumOrderAmountNotReachedException::class.java)
         observer.assertError {
-            it is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
-            && it.minDeliveryAmount == minDeliveryAmount
+            it is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException &&
+                it.minDeliveryAmount == minDeliveryAmount
         }
     }
 
@@ -290,11 +335,11 @@ class GetDeliveryUseCaseTest {
         // When
         val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
 
-        //then
+        // then
         observer.assertError(GetDeliveriesUseCase.MinimumOrderAmountNotReachedException::class.java)
         observer.assertError {
-            it is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
-                    && it.minDeliveryAmount == minDeliveryAmount
+            it is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException &&
+                it.minDeliveryAmount == minDeliveryAmount
         }
     }
 
@@ -302,7 +347,11 @@ class GetDeliveryUseCaseTest {
     fun should_throw_no_delivery_options_mkpv2on() {
         // Given
         givenFFMarketplacev2(true)
-        given(deliveriesRepository.getDeliveries(any())).willReturn(Single.just(buildDeliveriesResponse(deliveryMethods = emptyList())))
+        given(deliveriesRepository.getDeliveries(any())).willReturn(
+            Single.just(
+                buildDeliveriesResponse(deliveryMethods = emptyList())
+            )
+        )
 
         // When
         val observer = useCase.getDeliveries("a").test()
@@ -315,7 +364,11 @@ class GetDeliveryUseCaseTest {
     fun should_throw_no_delivery_options_mkpv2off() {
         // Given
         givenFFMarketplacev2(false)
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(Single.just(buildDeliveryMethodsResponse(deliveryMethods = emptyList())))
+        given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(
+            Single.just(
+                buildDeliveryMethodsResponse(deliveryMethods = emptyList())
+            )
+        )
 
         // When
         val observer = useCase.getDeliveries("a").test()
@@ -332,14 +385,19 @@ class GetDeliveryUseCaseTest {
         val productPrice = 29.0
 
         val deliveryMethods = listOf(
-                deliveryMethod(minAmount = itmAccessModeMinAmount, accessMode = itmAccessMode),
-                deliveryMethod(accessMode = Store.AccessMode.DRIVE)
+            deliveryMethod(minAmount = itmAccessModeMinAmount, accessMode = itmAccessMode),
+            deliveryMethod(accessMode = Store.AccessMode.DRIVE)
         )
 
-        given(shoppingCart.retryStepOne()).willReturn(Observable.just(
-                GetDeliveriesUseCase.Deliveries(itmDeliveryMethods = buildDeliveryMethodsResponse(
-                deliveryMethods = deliveryMethods
-        ))))
+        given(shoppingCart.retryStepOne()).willReturn(
+            Observable.just(
+                GetDeliveriesUseCase.Deliveries(
+                    itmDeliveryMethods = buildDeliveryMethodsResponse(
+                        deliveryMethods = deliveryMethods
+                    )
+                )
+            )
+        )
 
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 

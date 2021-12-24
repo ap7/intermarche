@@ -35,20 +35,29 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class AccountEditShippingAddressViewModelTest {
 
-    @Mock private lateinit var formValidator: FormValidator
-    @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
-    @Mock private lateinit var userAddressesRepository: UserAddressesRepository
+    @Mock
+    private lateinit var formValidator: FormValidator
+
+    @Mock
+    private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+
+    @Mock
+    private lateinit var userAddressesRepository: UserAddressesRepository
 
     private val countries = listOf(
-            Country("FRA", "France"),
-            Country("GER", "Deutschland"),
-            Country("UK", "England")
+        Country("FRA", "France"),
+        Country("GER", "Deutschland"),
+        Country("UK", "England")
     )
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userAddressesRepository.getCityNamesForZipcode(any())).willReturn(Single.error(RuntimeException("Not your business !")))
+        given(userAddressesRepository.getCityNamesForZipcode(any())).willReturn(
+            Single.error(
+                RuntimeException("Not your business !")
+            )
+        )
     }
 
     @Test
@@ -57,7 +66,9 @@ class AccountEditShippingAddressViewModelTest {
         val initialAddress = fullAddress
         val viewModel = createViewModel(initialAddress)
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.complete()
+        )
 
         // When
         viewModel.validate()
@@ -103,9 +114,8 @@ class AccountEditShippingAddressViewModelTest {
         // When
         val viewModel = createViewModel(initialAddress, true)
 
-        //then
+        // then
         assertThat(viewModel.favoriteAddressSwitcherVisibility.get()).isEqualTo(false)
-
     }
 
     @Test
@@ -116,9 +126,8 @@ class AccountEditShippingAddressViewModelTest {
         // When
         val viewModel = createViewModel(initialAddress, false)
 
-        //then
+        // then
         assertThat(viewModel.favoriteAddressSwitcherVisibility.get()).isEqualTo(true)
-
     }
 
     @Test
@@ -126,7 +135,9 @@ class AccountEditShippingAddressViewModelTest {
         // Given
         val initialAddress = fullAddress.copy(id = 12345)
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.complete()
+        )
         val viewModel = createViewModel(initialAddress)
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -137,10 +148,14 @@ class AccountEditShippingAddressViewModelTest {
         // Then
         assertThat(viewModel.isSubmitting.get()).isFalse()
         inOrder(upsertShippingAddressInteractor, listener) {
-            verify(upsertShippingAddressInteractor).execute(eq(12345), eq(initialAddress.label), eq(fullAddress.isMainAddress), any())
+            verify(upsertShippingAddressInteractor).execute(
+                eq(12345),
+                eq(initialAddress.label),
+                eq(fullAddress.isMainAddress),
+                any()
+            )
             verify(listener).onAddressSaved()
         }
-
     }
 
     @Test
@@ -162,7 +177,9 @@ class AccountEditShippingAddressViewModelTest {
         // Given
         val viewModel = createViewModel()
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.complete()
+        )
 
         viewModel.label.set("Label")
         viewModel.isFavorite.set(true)
@@ -181,10 +198,10 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.isSubmitting.get()).isFalse()
         verify(listener).onAddressSaved()
         verify(upsertShippingAddressInteractor).execute(
-                isNull(),
-                eq("Label"),
-                eq(true),
-                argThat { it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011" }
+            isNull(),
+            eq("Label"),
+            eq(true),
+            argThat { it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011" }
         )
     }
 
@@ -193,7 +210,9 @@ class AccountEditShippingAddressViewModelTest {
         // Given
         val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.error(RuntimeException("Test Error")))
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.error(RuntimeException("Test Error"))
+        )
 
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -211,7 +230,9 @@ class AccountEditShippingAddressViewModelTest {
         // Given
         val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.create { /* Will not complete */ })
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.create { /* Will not complete */ }
+        )
 
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -243,7 +264,8 @@ class AccountEditShippingAddressViewModelTest {
         val viewModel = createViewModel()
 
         // When
-        val validate = viewModel.countryValidator.validate(Country(Country.FRANCE_CODE, "France etc..."), true)
+        val validate =
+            viewModel.countryValidator.validate(Country(Country.FRANCE_CODE, "France etc..."), true)
 
         // Then
         assertThat(validate.value).isTrue()
@@ -252,7 +274,19 @@ class AccountEditShippingAddressViewModelTest {
     /* ****************************************
      * Helpers
      * ****************************************/
-    private fun createViewModel(initialAddress: UserAddress? = null, forceFavorite: Boolean = false) =
-            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository, forceFavorite = forceFavorite, restrictToStore = false, placeSearch = mock(), locationSource = mock())
-
+    private fun createViewModel(
+        initialAddress: UserAddress? = null,
+        forceFavorite: Boolean = false
+    ) =
+        AccountEditShippingAddressViewModel(
+            countries = countries,
+            initialAddress = initialAddress,
+            validator = formValidator,
+            upsertShippingAddressInteractor = upsertShippingAddressInteractor,
+            userAddressesRepository = userAddressesRepository,
+            forceFavorite = forceFavorite,
+            restrictToStore = false,
+            placeSearch = mock(),
+            locationSource = mock()
+        )
 }

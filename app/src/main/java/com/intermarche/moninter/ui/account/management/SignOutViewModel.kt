@@ -22,11 +22,11 @@ import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
 open class SignOutViewModel(
-        private val signOutUseCase: SignOutUseCase,
-        val authConfig: AppAuthConfiguration,
-        private val luckyCartUseCase: LuckyCartUseCase,
-        private val tagManager: TagManager,
-        private val tagContext: TagContext,
+    private val signOutUseCase: SignOutUseCase,
+    val authConfig: AppAuthConfiguration,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext,
 ) : ViewModel(), LifecycleObserver {
     protected val compositeDisposable = CompositeDisposable()
 
@@ -37,27 +37,26 @@ open class SignOutViewModel(
     @OnLifecycleEvent(ON_RESUME)
     fun setNeedReloggingObservable() {
         compositeDisposable += signOutUseCase.shouldSignOut()
-                .subscribe({
-                               doSignOut()
-                           }, {
-                               Timber.e(it)
-                           })
+            .subscribe({
+                doSignOut()
+            }, {
+                Timber.e(it)
+            })
     }
-
 
     @SuppressLint("CheckResult")
     fun doSignOut() {
         compositeDisposable += signOutUseCase.doSignOut()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               signOutTagsAndAds(it)
-                               actionShowLogoutTab.pushEvent()
-                           }, { error ->
-                               signOutTagsAndAds(SignOutInfos())
-                               actionShowLogoutTab.pushEvent()
-                               Timber.w(error)
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                signOutTagsAndAds(it)
+                actionShowLogoutTab.pushEvent()
+            }, { error ->
+                signOutTagsAndAds(SignOutInfos())
+                actionShowLogoutTab.pushEvent()
+                Timber.w(error)
+            })
     }
 
     @OnLifecycleEvent(ON_PAUSE)
@@ -72,20 +71,25 @@ open class SignOutViewModel(
         tagManager.resetUsabillaCustomVariables()
         tagManager.removeStickersBalances(signOutInfos.stickersBalances)
         Batch.User.editor()
-                .setIdentifier(null)
-                .removeAttribute(BatchTagSender.BATCH_RC_ID)
-                .save()
+            .setIdentifier(null)
+            .removeAttribute(BatchTagSender.BATCH_RC_ID)
+            .save()
         tagContext.getDataLayer()
     }
 }
 
 class SignOutViewModelFactory(
-        private val signOutUseCase: SignOutUseCase,
-        private val authConfig: AppAuthConfiguration,
-        private val luckyCartUseCase: LuckyCartUseCase,
-        private val tagManager: TagManager,
-        private val tagContext: TagContext,
+    private val signOutUseCase: SignOutUseCase,
+    private val authConfig: AppAuthConfiguration,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    private val tagManager: TagManager,
+    private val tagContext: TagContext,
 ) {
-    fun supply(): SignOutViewModel = SignOutViewModel(signOutUseCase = signOutUseCase, authConfig = authConfig, luckyCartUseCase = luckyCartUseCase, tagManager = tagManager, tagContext = tagContext)
+    fun supply(): SignOutViewModel = SignOutViewModel(
+        signOutUseCase = signOutUseCase,
+        authConfig = authConfig,
+        luckyCartUseCase = luckyCartUseCase,
+        tagManager = tagManager,
+        tagContext = tagContext
+    )
 }
-

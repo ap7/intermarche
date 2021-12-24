@@ -1,8 +1,8 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
-import org.junit.Test
 import java.util.Locale
+import org.junit.Test
 
 class DistanceFormatterTest {
 
@@ -29,5 +29,4 @@ class DistanceFormatterTest {
         val formattedDistance = DistanceFormatter.formatDistance(Locale.FRANCE, 1749)
         Truth.assertThat(formattedDistance).isEqualTo("1,7 km")
     }
-
 }

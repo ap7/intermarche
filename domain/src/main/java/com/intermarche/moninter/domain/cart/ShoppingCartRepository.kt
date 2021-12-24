@@ -29,7 +29,6 @@ interface UserShoppingCartRepository {
      */
     val snapshot: CartSnapshot?
 
-
     /**
      * Get the current identifier of the cart
      */
@@ -39,7 +38,6 @@ interface UserShoppingCartRepository {
      * Get the flag alcohol present product for the cart.
      */
     val isPresentAlcoholProduct: Boolean
-
 
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
@@ -65,8 +63,11 @@ interface UserShoppingCartRepository {
      */
     fun delete(productId: String, offerId: String? = null, onSuccess: (() -> Unit)? = null)
 
-
-    fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)? = null): Item
+    fun updateSubstitution(
+        product: Product,
+        substitutable: Boolean,
+        onSuccess: (() -> Unit)? = null
+    ): Item
 
     fun updateCartSubstitution(hasUserAcceptSubstitution: Boolean, onSuccess: (() -> Unit)?)
 
@@ -74,7 +75,13 @@ interface UserShoppingCartRepository {
      * Add products into cart.
      */
     fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)? = null): Item
-    fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean): Item
+    fun addMkpProductToCart(
+        product: Product,
+        offerId: String,
+        quantityDiff: Int,
+        onSuccess: (() -> Unit)?,
+        isUserConnected: Boolean
+    ): Item
 
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 
@@ -89,11 +96,10 @@ interface UserShoppingCartRepository {
 
     fun getTotalItems(): Int
 
-    //Get new cart total items count
+    // Get new cart total items count
     fun getTotalItemsV2(): Int
 
     fun isStillEventsToProcess(): Single<Boolean>
-
 }
 
 /**
@@ -111,8 +117,19 @@ interface SyncingCartRepository {
      * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
      * @param synchronizedItems the contents of the snapshot
      */
-    fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null)
-    fun setSnapshotAfterSyncBlock(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null): Single<SynchronizedItems>
+    fun setSnapshotAfterSync(
+        validatedItems: List<CartEvent>,
+        synchronizedItems: SynchronizedItems,
+        isUserConnected: Boolean,
+        cartId: String? = null
+    )
+
+    fun setSnapshotAfterSyncBlock(
+        validatedItems: List<CartEvent>,
+        synchronizedItems: SynchronizedItems,
+        isUserConnected: Boolean,
+        cartId: String? = null
+    ): Single<SynchronizedItems>
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

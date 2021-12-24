@@ -20,7 +20,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import javax.inject.Inject
 
-class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_activity, Type.ACCOUNT) {
+class AccountConsoMieuxActivity :
+    NavigableActivity(R.layout.account_consomieux_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountConsoMieuxActivity>()
@@ -38,17 +39,39 @@ class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.redirectionLiveData.observe(this, Observer {
-            it?.let { redirection ->
-                when (redirection) {
-                    ConsoMieuxRedirection.PREFERENCES -> startActivity(SmartConsoPrefencesRecapActivity.createIntent(this))
-                    ConsoMieuxRedirection.SAVINGS -> startActivity(BilanConsoSavingsActivity.createIntent(this))
-                    ConsoMieuxRedirection.SPENDABLE -> startActivity(BilanConsoSpendableActivity.createIntent(this))
-                    ConsoMieuxRedirection.PRODUCTS -> startActivity(BilanConsoReportsActivity.createIntent(this))
-                    ConsoMieuxRedirection.LOYALTY -> goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+        viewModel.redirectionLiveData.observe(
+            this,
+            Observer {
+                it?.let { redirection ->
+                    when (redirection) {
+                        ConsoMieuxRedirection.PREFERENCES -> startActivity(
+                            SmartConsoPrefencesRecapActivity.createIntent(this)
+                        )
+                        ConsoMieuxRedirection.SAVINGS -> startActivity(
+                            BilanConsoSavingsActivity.createIntent(
+                                this
+                            )
+                        )
+                        ConsoMieuxRedirection.SPENDABLE -> startActivity(
+                            BilanConsoSpendableActivity.createIntent(
+                                this
+                            )
+                        )
+                        ConsoMieuxRedirection.PRODUCTS -> startActivity(
+                            BilanConsoReportsActivity.createIntent(
+                                this
+                            )
+                        )
+                        ConsoMieuxRedirection.LOYALTY -> goTo(
+                            LoyaltyActivity.createIntent(
+                                this,
+                                Type.ACCOUNT
+                            )
+                        )
+                    }
                 }
             }
-        })
+        )
         loadUsabillaConsomieux()
     }
 
@@ -59,7 +82,10 @@ class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_
 
     private fun loadUsabillaConsomieux() {
         if (FeatureFlippingConfig.isIntercalaireConsomieuxEnabled()) {
-            loadUsabilla(USABILLA_FORM_ID_BILANCONSO, getString(R.string.usabilla_button_consomieux_title))
+            loadUsabilla(
+                USABILLA_FORM_ID_BILANCONSO,
+                getString(R.string.usabilla_button_consomieux_title)
+            )
         }
     }
 

@@ -14,7 +14,9 @@ import org.junit.Test
 
 class CheckoutApiTest {
 
-    @Rule @JvmField val mockServer = MockServer()
+    @Rule
+    @JvmField
+    val mockServer = MockServer()
 
     private lateinit var data: Data
     private lateinit var httpApiFactory: HttpApiFactory

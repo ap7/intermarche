@@ -2,9 +2,24 @@ package com.intermarche.moninter.domain.order
 
 import android.graphics.Color
 
-enum class ORDER_STATUS(val isPending: Boolean?, val color: Int, val minimumInfos: Boolean = false, val hasMoreDataToShow: Boolean = true) {
-    CREATION_IN_PROGRESS(isPending = true, color = Color.parseColor("#F48A3A"), minimumInfos = true, hasMoreDataToShow = false),
-    ABORTED(isPending = false, color = Color.parseColor("#E2001A"), minimumInfos = true, hasMoreDataToShow = false),
+enum class ORDER_STATUS(
+    val isPending: Boolean?,
+    val color: Int,
+    val minimumInfos: Boolean = false,
+    val hasMoreDataToShow: Boolean = true
+) {
+    CREATION_IN_PROGRESS(
+        isPending = true,
+        color = Color.parseColor("#F48A3A"),
+        minimumInfos = true,
+        hasMoreDataToShow = false
+    ),
+    ABORTED(
+        isPending = false,
+        color = Color.parseColor("#E2001A"),
+        minimumInfos = true,
+        hasMoreDataToShow = false
+    ),
     PENDING(isPending = true, color = Color.parseColor("#F48A3A")),
     PENDING_DEBIT(isPending = true, color = Color.parseColor("#F48A3A")),
     PENDING_DEBIT_PAYMENT(isPending = true, color = Color.parseColor("#F48A3A")),

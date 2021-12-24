@@ -5,9 +5,10 @@ import androidx.recyclerview.widget.SnapHelper
 import com.intermarche.moninter.ui.utils.databinding.getSnapPosition
 
 class SnapOnScrollListener(
-        private val snapHelper: SnapHelper,
-        var behavior: Behavior = Behavior.NOTIFY_ON_SCROLL,
-        var onSnapPositionChangeListener: OnSnapPositionChangeListener? = null) : RecyclerView.OnScrollListener() {
+    private val snapHelper: SnapHelper,
+    var behavior: Behavior = Behavior.NOTIFY_ON_SCROLL,
+    var onSnapPositionChangeListener: OnSnapPositionChangeListener? = null
+) : RecyclerView.OnScrollListener() {
 
     enum class Behavior {
         NOTIFY_ON_SCROLL,
@@ -23,8 +24,9 @@ class SnapOnScrollListener(
     }
 
     override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-        if (behavior == Behavior.NOTIFY_ON_SCROLL_STATE_IDLE
-                && newState == RecyclerView.SCROLL_STATE_IDLE) {
+        if (behavior == Behavior.NOTIFY_ON_SCROLL_STATE_IDLE &&
+            newState == RecyclerView.SCROLL_STATE_IDLE
+        ) {
             maybeNotifySnapPositionChange(recyclerView)
         }
     }

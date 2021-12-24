@@ -5,15 +5,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <androidx.appcompat.widget.Toolbar android:id="@id/toolbar"
+        <androidx.appcompat.widget.Toolbar
+            android:id="@id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize">
 
-            <FrameLayout android:id="@+id/toolbar_notification"
+            <FrameLayout
+                android:id="@+id/toolbar_notification"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical|end"
@@ -22,13 +25,15 @@
                 android:foreground="?android:attr/selectableItemBackgroundBorderless"
                 android:padding="@dimen/value_8dp">
 
-                <ImageView android:layout_width="wrap_content"
+                <ImageView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start|bottom"
                     android:src="@drawable/ic_notification"
                     tools:ignore="ContentDescription" />
 
-                <TextView android:id="@+id/toolbar_notification_count"
+                <TextView
+                    android:id="@+id/toolbar_notification_count"
                     style="@style/AppTheme.TextAppearance.NotificatonIconStyle"
                     android:layout_width="@dimen/value_12dp"
                     android:layout_height="@dimen/value_12dp"
@@ -43,12 +48,14 @@
     </com.google.android.material.appbar.AppBarLayout>
 
 
-    <FrameLayout android:id="@+id/fragment_placeholder"
+    <FrameLayout
+        android:id="@+id/fragment_placeholder"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/messenger"
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/messenger"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"

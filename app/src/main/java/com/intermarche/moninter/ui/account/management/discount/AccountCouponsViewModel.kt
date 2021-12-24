@@ -19,12 +19,14 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
+import timber.log.Timber
 
-class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInteractor,
-                              private val userStoresManager: UserStoresManager,
-                              private val saveStoreInteractor: SaveUserDriveStoreInteractor) : BaseObservable() {
+class AccountCouponsViewModel(
+    private val couponsInteractor: GetUserCouponsInteractor,
+    private val userStoresManager: UserStoresManager,
+    private val saveStoreInteractor: SaveUserDriveStoreInteractor
+) : BaseObservable() {
 
     val isLoading = ObservableBoolean(false)
 
@@ -56,37 +58,47 @@ class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInter
         compositeDisposable.clear()
 
         compositeDisposable += userStoresManager
-                .observeStoreStatus()
-                .subscribe({ storeStatus ->
-                               currentStoreStatus.set(storeStatus)
-                               (storeStatus as? StorePresent)?.let {
-                                   val storeId = it.store.id
-                                   items.forEach { viewModel -> viewModel.currentStoreId = storeId }
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
-                           })
+            .observeStoreStatus()
+            .subscribe({ storeStatus ->
+                currentStoreStatus.set(storeStatus)
+                (storeStatus as? StorePresent)?.let {
+                    val storeId = it.store.id
+                    items.forEach { viewModel -> viewModel.currentStoreId = storeId }
+                }
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeStoreStatus()"
+                )
+            })
 
         compositeDisposable += couponsInteractor.getAllCoupons()
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(
-                        ::onSuccess,
-                        ::onError
-                )
+            .subscribeOn(ItmSchedulers.io())
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribe(
+                ::onSuccess,
+                ::onError
+            )
     }
 
     private fun onSuccess(result: List<StoreCoupons>) {
         val storeId = (currentStoreStatus.get() as? StorePresent)?.store?.id ?: ""
-        items = result.map { storeCoupons -> AccountStoreCouponsViewModel(storeCoupons, storeId, ::onStoreChosen) }
+        items = result.map { storeCoupons ->
+            AccountStoreCouponsViewModel(
+                storeCoupons,
+                storeId,
+                ::onStoreChosen
+            )
+        }
 
         emptyState = if (items.isEmpty()) {
             EmptyStateViewModel(
-                    titleRes = R.string.account_coupons_no_coupon_title,
-                    infoRes = R.string.account_coupons_no_coupon_subtitle,
-                    imageRes = R.drawable.img_coupons)
+                titleRes = R.string.account_coupons_no_coupon_title,
+                infoRes = R.string.account_coupons_no_coupon_subtitle,
+                imageRes = R.drawable.img_coupons
+            )
         } else {
             null
         }
@@ -94,25 +106,23 @@ class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInter
 
     fun onStoreChosen(storeId: String) {
         compositeDisposable += saveStoreInteractor.execute(storeId)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe({ Timber.i("Store was changed successfully") }, { onGlobalError(it) })
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribe({ Timber.i("Store was changed successfully") }, { onGlobalError(it) })
     }
-
 
     private fun onError(throwable: Throwable) {
         emptyState = EmptyStateViewModel(
-                titleRes = throwable.toCommonErrorStringRes(),
-                actions = listOf(
-                        ActionViewModel(
-                                actionRes = R.string.retry,
-                                isPrimary = false,
-                                onClick = { loadData() }
-                        )
+            titleRes = throwable.toCommonErrorStringRes(),
+            actions = listOf(
+                ActionViewModel(
+                    actionRes = R.string.retry,
+                    isPrimary = false,
+                    onClick = { loadData() }
                 )
+            )
         )
     }
 
@@ -120,4 +130,3 @@ class AccountCouponsViewModel(private val couponsInteractor: GetUserCouponsInter
         compositeDisposable.clear()
     }
 }
-

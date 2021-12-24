@@ -6,7 +6,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel"/>
+            type="com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel" />
     </data>
 
     <LinearLayout
@@ -21,7 +21,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            tools:text="Description de l'action "/>
+            tools:text="Description de l'action " />
 
         <Button
             android:id="@+id/secondary_action"
@@ -32,7 +32,7 @@
             android:onClick="@{() -> model.onClick.invoke()}"
             android:paddingEnd="@dimen/value_8dp"
             android:paddingStart="@dimen/value_8dp"
-            tools:text="Action secondaire"/>
+            tools:text="Action secondaire" />
 
     </LinearLayout>
 </layout>

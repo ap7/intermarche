@@ -5,7 +5,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.StoreECommerceServicesViewModel"/>
+            type="com.intermarche.moninter.ui.store.StoreECommerceServicesViewModel" />
     </data>
 
     <LinearLayout
@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/off_white"
-            android:text="@string/store_detail_next_slots"/>
+            android:text="@string/store_detail_next_slots" />
 
         <LinearLayout
             android:id="@+id/store_services"
@@ -32,8 +32,7 @@
             android:background="@color/white"
             android:divider="@drawable/divider_grey"
             android:orientation="vertical"
-            android:showDividers="middle"
-            />
+            android:showDividers="middle" />
 
     </LinearLayout>
 </layout>

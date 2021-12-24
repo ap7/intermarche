@@ -3,11 +3,13 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.utils.DividerViewHolder" />
     </data>
 
-    <FrameLayout android:layout_width="match_parent"
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="1dp"
         backgroundColorRes="@{model.colorBackground}">
 

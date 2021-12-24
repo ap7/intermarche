@@ -29,67 +29,115 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteI
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteMkpOrderLabel
 import com.intermarche.moninter.system.AndroidResources
 
-
 fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
-    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.PENDING_VALIDATION) ?: getStringI18N(string.order_status_pending_validation)
-    Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONFIRMED) ?: getStringI18N(string.order_status_confirmed)
-    Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_PREPARATION) ?: getStringI18N(string.order_status_in_preparation)
-    Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.READY) ?: getStringI18N(string.order_status_ready)
-    Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_DELIVERY) ?: getStringI18N(string.order_status_in_delivery)
-    Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.DELIVERED) ?: getStringI18N(string.order_status_delivered)
-    Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.DENIED) ?: getStringI18N(string.order_status_denied)
-    Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CANCELED) ?: getStringI18N(string.order_status_canceled)
-    Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONTACT_STORE) ?: getStringI18N(string.order_status_contact_store)
+    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.PENDING_VALIDATION)
+        ?: getStringI18N(string.order_status_pending_validation)
+    Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONFIRMED)
+        ?: getStringI18N(string.order_status_confirmed)
+    Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_PREPARATION)
+        ?: getStringI18N(string.order_status_in_preparation)
+    Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.READY) ?: getStringI18N(
+        string.order_status_ready
+    )
+    Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.IN_DELIVERY)
+        ?: getStringI18N(string.order_status_in_delivery)
+    Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.DELIVERED)
+        ?: getStringI18N(string.order_status_delivered)
+    Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.DENIED)
+        ?: getStringI18N(string.order_status_denied)
+    Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CANCELED)
+        ?: getStringI18N(string.order_status_canceled)
+    Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONTACT_STORE)
+        ?: getStringI18N(string.order_status_contact_store)
 }
 
-fun OrderPlaced.toStatusColorRes(androidResources: AndroidResources, remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
-    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.PENDING_VALIDATION) ?: androidResources.getColor(R.color.order_status_pending)
-    Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONFIRMED) ?: androidResources.getColor(R.color.order_status_pending)
-    Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_PREPARATION) ?: androidResources.getColor(R.color.order_status_pending)
-    Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_DELIVERY) ?: androidResources.getColor(R.color.order_status_pending)
-    Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.READY) ?: androidResources.getColor(R.color.order_status_confirmed)
-    Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DELIVERED) ?: androidResources.getColor(R.color.order_status_confirmed)
-    Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DENIED) ?: androidResources.getColor(R.color.order_status_canceled)
-    Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CANCELED) ?: androidResources.getColor(R.color.order_status_canceled)
-    Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONTACT_STORE) ?: androidResources.getColor(R.color.order_status_contact_store)
+fun OrderPlaced.toStatusColorRes(
+    androidResources: AndroidResources,
+    remoteOrderStatusConfig: RemoteOrderStatusConfig?
+) = when (status) {
+    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.PENDING_VALIDATION)
+        ?: androidResources.getColor(R.color.order_status_pending)
+    Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONFIRMED)
+        ?: androidResources.getColor(R.color.order_status_pending)
+    Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_PREPARATION)
+        ?: androidResources.getColor(R.color.order_status_pending)
+    Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_DELIVERY)
+        ?: androidResources.getColor(R.color.order_status_pending)
+    Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.READY)
+        ?: androidResources.getColor(R.color.order_status_confirmed)
+    Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DELIVERED)
+        ?: androidResources.getColor(R.color.order_status_confirmed)
+    Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DENIED)
+        ?: androidResources.getColor(R.color.order_status_canceled)
+    Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CANCELED)
+        ?: androidResources.getColor(R.color.order_status_canceled)
+    Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONTACT_STORE)
+        ?: androidResources.getColor(R.color.order_status_contact_store)
 }
 
-fun ORDER_STATUS.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?, resources: AndroidResources) : String = when (this) {
-    CREATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CREATION_IN_PROGRESS) ?: resources.getString(
-        string.order_status_pending_2)
+fun ORDER_STATUS.toStatusLabel(
+    remoteOrderStatusConfig: RemoteOrderStatusConfig?,
+    resources: AndroidResources
+): String = when (this) {
+    CREATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CREATION_IN_PROGRESS)
+        ?: resources.getString(
+            string.order_status_pending_2
+        )
     PENDING -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING) ?: resources.getString(
-        string.order_status_pending_2)
-    PENDING_DEBIT -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT) ?: resources.getString(
-        string.order_status_pending_2)
-    PENDING_DEBIT_PAYMENT ->remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT_PAYMENT) ?: resources.getString(
-        string.order_status_pending_2)
+        string.order_status_pending_2
+    )
+    PENDING_DEBIT -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT)
+        ?: resources.getString(
+            string.order_status_pending_2
+        )
+    PENDING_DEBIT_PAYMENT -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PENDING_DEBIT_PAYMENT)
+        ?: resources.getString(
+            string.order_status_pending_2
+        )
     VALIDATED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(VALIDATED) ?: resources.getString(
-        string.order_status_validated_2)
-    PREPARATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PREPARATION_IN_PROGRESS) ?: resources.getString(
-        string.order_status_preparation_in_progress)
+        string.order_status_validated_2
+    )
+    PREPARATION_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(
+        PREPARATION_IN_PROGRESS
+    ) ?: resources.getString(
+        string.order_status_preparation_in_progress
+    )
     PREPARED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(PREPARED) ?: resources.getString(
-        string.order_status_prepared)
-    DELIVERY_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(DELIVERY_IN_PROGRESS) ?: resources.getString(
-        string.order_status_delivery_in_progress)
+        string.order_status_prepared
+    )
+    DELIVERY_IN_PROGRESS -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(DELIVERY_IN_PROGRESS)
+        ?: resources.getString(
+            string.order_status_delivery_in_progress
+        )
     DELIVERED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(DELIVERED) ?: resources.getString(
-        string.order_status_delivered)
+        string.order_status_delivered
+    )
     REFUSED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(REFUSED) ?: resources.getString(
-        string.order_status_refused)
+        string.order_status_refused
+    )
     CANCELED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CANCELED) ?: resources.getString(
-        string.order_status_canceled)
-    CLOSED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CLOSED) ?: resources.getString(string.order_status_closed)
+        string.order_status_canceled
+    )
+    CLOSED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CLOSED)
+        ?: resources.getString(string.order_status_closed)
     REFUNDED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(REFUNDED) ?: resources.getString(
-        string.order_status_refunded)
-    INCIDENT_OPEN -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(INCIDENT_OPEN) ?: resources.getString(
-        string.order_status_incident_open)
+        string.order_status_refunded
+    )
+    INCIDENT_OPEN -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(INCIDENT_OPEN)
+        ?: resources.getString(
+            string.order_status_incident_open
+        )
     UNKNOWN -> resources.getString(string.empty)
     ABORTED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(ABORTED) ?: resources.getString(
-        string.order_status_refused)
-    CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CONTACT_STORE) ?: resources.getString(
-        string.order_mkp_status_contact_store)
+        string.order_status_refused
+    )
+    CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(CONTACT_STORE)
+        ?: resources.getString(
+            string.order_mkp_status_contact_store
+        )
 }
 
-fun ORDER_STATUS.shouldShowDateIndicative() : Boolean = when (this) {
+fun ORDER_STATUS.shouldShowDateIndicative(): Boolean = when (this) {
     VALIDATED, PREPARATION_IN_PROGRESS, PREPARED, DELIVERY_IN_PROGRESS -> true
     else -> false
 }
@@ -101,5 +149,3 @@ fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
         else -> ""
     }
 }
-
-

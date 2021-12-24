@@ -1,6 +1,11 @@
 package com.intermarche.moninter.ui.scan
 
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -15,9 +20,8 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import timber.log.Timber
-import java.util.*
-import kotlin.collections.ArrayList
 
 class ScanHistoryViewModelFactory(
     private val scanHistoryUseCase: ScanHistoryUseCase,
@@ -28,7 +32,14 @@ class ScanHistoryViewModelFactory(
     private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return ScanHistoryViewModel(scanHistoryUseCase, shoppingCart, resources, userSession, tagContext, remoteParamsUseCase) as T
+        return ScanHistoryViewModel(
+            scanHistoryUseCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        ) as T
     }
 }
 
@@ -39,7 +50,8 @@ class ScanHistoryViewModel(
     userSession: UserSession,
     tagContext: TagContext,
     remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase), LifecycleObserver {
+) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -52,10 +64,10 @@ class ScanHistoryViewModel(
             .getScannedProductsDetails()?.apply {
                 compositeDisposable += this.subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-                        .doFinally {
-                            loading.value = false
-                        }
-                        .subscribe({ listProducts ->
+                    .doFinally {
+                        loading.value = false
+                    }
+                    .subscribe({ listProducts ->
                         listProductDetails = arrayListOf()
                         listProductDetails?.addAll(listProducts)
                         updateCellList()
@@ -80,10 +92,12 @@ class ScanHistoryViewModel(
     fun isUserSignedIn() = userSession.isSignedIn()
 
     fun deleteEan(ean: String) {
-        listProductDetails?.firstOrNull {  it.product.idProduit == ean }?.let {
+        listProductDetails?.firstOrNull { it.product.idProduit == ean }?.let {
             listProductDetails?.remove(it)
         }
-        listCellProductsScanned.value = listCellProductsScanned.value?.filter { it.product.idProduit != ean }?.toMutableList() ?: arrayListOf()
+        listCellProductsScanned.value =
+            listCellProductsScanned.value?.filter { it.product.idProduit != ean }?.toMutableList()
+                ?: arrayListOf()
         scanHistoryUseCase.deleteEan(ean)
     }
 
@@ -97,5 +111,3 @@ class ScanHistoryViewModel(
         compositeDisposable.clear()
     }
 }
-
-

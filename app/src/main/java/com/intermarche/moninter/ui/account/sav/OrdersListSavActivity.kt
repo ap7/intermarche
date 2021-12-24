@@ -26,26 +26,27 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
         private const val EXTRA_SCREEN_TITLE = "EXTRA_SCREEN_TITLE"
         const val REQUEST_SEND_SAV_ORDER = 1223
         fun createIntent(source: Context, savTheme: SavTheme? = null, title: String? = null) =
-                source.intentFor<OrdersListSavActivity>().apply {
-                    putExtra(EXTRA_SAV_THEME, savTheme)
-                    putExtra(EXTRA_SCREEN_TITLE, title)
-                }
+            source.intentFor<OrdersListSavActivity>().apply {
+                putExtra(EXTRA_SAV_THEME, savTheme)
+                putExtra(EXTRA_SCREEN_TITLE, title)
+            }
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
     private var savTheme: SavTheme? = null
     private var title: String? = null
 
-    @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
+    @Inject
+    lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
     private val bindings by bind<OrdersListActivityBinding>(R.id.account_orders)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,10 +64,20 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
                 if (savTheme != null) {
                     // V1
                     val theme = savTheme as SavTheme
-                    goTo(SendMessageSavActivity.createIntent(this@OrdersListSavActivity, savTheme = theme, command = order.orderNumber), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER)
+                    goTo(
+                        SendMessageSavActivity.createIntent(
+                            this@OrdersListSavActivity,
+                            savTheme = theme,
+                            command = order.orderNumber
+                        ),
+                        SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER
+                    )
                 } else {
                     // V2
-                    setResult(Activity.RESULT_OK, Intent().apply { putExtra(ORDER_NUMBER_EXTRA_KEY, order.orderNumber) })
+                    setResult(
+                        Activity.RESULT_OK,
+                        Intent().apply { putExtra(ORDER_NUMBER_EXTRA_KEY, order.orderNumber) }
+                    )
                     finish()
                 }
             }
@@ -102,5 +113,4 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
             finish()
         }
     }
-
 }

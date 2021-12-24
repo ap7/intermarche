@@ -1,6 +1,5 @@
 package com.intermarche.moninter.analytics.trackers.contentsquare
 
-
 import com.contentsquare.android.Contentsquare
 import com.contentsquare.android.api.Currencies
 import com.contentsquare.android.api.model.Transaction
@@ -11,7 +10,8 @@ class ContentSquareTagManager {
 
     private val tagDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger: String = "ContentSquare"
-        override fun Pair<String, String>.format(): Pair<String, List<String>>  = first to listOf(second)
+        override fun Pair<String, String>.format(): Pair<String, List<String>> =
+            first to listOf(second)
     }
 
     fun getDebugger() = tagDebug
@@ -38,8 +38,13 @@ class ContentSquareTagManager {
         }
     }
 
-
-    fun orderRecap(price: Float, orderNumber: String, orderType: String, itmOrderValue: String, itmOrderId: String) {
+    fun orderRecap(
+        price: Float,
+        orderNumber: String,
+        orderType: String,
+        itmOrderValue: String,
+        itmOrderId: String
+    ) {
         if (DidomiFeatureFlipping.contentSquareEnabled) {
             tagDebug.addTag("Order recap" to "Price: $price - Order number: $orderNumber")
             Contentsquare.send(Transaction.builder(price, Currencies.EUR).id(orderNumber).build())

@@ -12,7 +12,19 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.score.*
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnswerResponseType
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionAnswer
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionStyleType
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
+import com.intermarche.moninter.domain.score.getChosenValue
+import com.intermarche.moninter.domain.score.getColorFromTheme
+import com.intermarche.moninter.domain.score.getResponseTypeFromQuestion
+import com.intermarche.moninter.domain.score.getThemeFromQuestion
+import com.intermarche.moninter.domain.score.hasAnswer
+import com.intermarche.moninter.domain.score.hasExlusiveAnswer
+import com.intermarche.moninter.domain.score.hasTemporaryAnswer
+import com.intermarche.moninter.domain.score.resetTemporaryAnswers
 import com.intermarche.moninter.ui.account.management.smartconso.answers.SmartConsoAnswerCheckboxEntryViewHolder
 import com.intermarche.moninter.ui.account.management.smartconso.answers.SmartConsoAnswerDateEntryViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.answers.SmartConsoAnswerListEntryViewHolder
@@ -27,16 +39,18 @@ const val QUESTIONNAIRE_CARD_BIG_MARGIN = R.dimen.value_32dp
 const val ALPHA_ENABLED = 1f
 const val ALPHA_DISABLED = 0.5f
 
-class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuestionEntry: SmartConsoPreferencesQuestion,
-                                                  private val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire,
-                                                  private val indexQuestionDisplayed: Int,
-                                                  private val questionsSize: Int,
-                                                  screenSize: DisplayMetrics,
-                                                  var horizontalScroll: Boolean,
-                                                  private val onQuestionIgnored: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
-                                                  private val onQuestionValidated: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
-                                                  override val layout: Int = R.layout.smartconso_preferences_question_page,
-                                                  override val variable: Int = BR.model) : AutobindedViewModel {
+class SmartConsoPreferencesQuestionEntryViewModel(
+    val smartConsoPreferencesQuestionEntry: SmartConsoPreferencesQuestion,
+    private val smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire,
+    private val indexQuestionDisplayed: Int,
+    private val questionsSize: Int,
+    screenSize: DisplayMetrics,
+    var horizontalScroll: Boolean,
+    private val onQuestionIgnored: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
+    private val onQuestionValidated: ((SmartConsoPreferencesQuestion) -> Unit)? = null,
+    override val layout: Int = R.layout.smartconso_preferences_question_page,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val skipEnabled = ObservableBoolean(isSkipQuestionEnabled())
     val validateEnabled = ObservableBoolean(getEnableValueForButton())
@@ -57,7 +71,11 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
         when (smartConsoPreferencesQuestionEntry.style) {
             SmartConsoPreferencesQuestionStyleType.CHECKBOX -> {
                 val checkboxEntries = smartConsoPreferencesQuestionEntry.answers?.map {
-                    SmartConsoAnswerCheckboxEntryViewHolder(it, onAnswerSelectedListener = ::onAnswerSelectedListener, tintColor = getThemeColor())
+                    SmartConsoAnswerCheckboxEntryViewHolder(
+                        it,
+                        onAnswerSelectedListener = ::onAnswerSelectedListener,
+                        tintColor = getThemeColor()
+                    )
                 }
                 checkboxEntries?.let {
                     list.addAll(it)
@@ -65,7 +83,12 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
             }
             SmartConsoPreferencesQuestionStyleType.LIST -> {
                 val listEntries = smartConsoPreferencesQuestionEntry.answers?.map {
-                    SmartConsoAnswerListEntryViewHolder(it, onAnswerSelectedListener = ::onAnswerSelectedListener, tintColor = getThemeColor(), layout = R.layout.smartconso_preferences_answer_list)
+                    SmartConsoAnswerListEntryViewHolder(
+                        it,
+                        onAnswerSelectedListener = ::onAnswerSelectedListener,
+                        tintColor = getThemeColor(),
+                        layout = R.layout.smartconso_preferences_answer_list
+                    )
                 }
                 listEntries?.let {
                     list.addAll(it)
@@ -73,7 +96,12 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
             }
             SmartConsoPreferencesQuestionStyleType.COLLECTION -> {
                 val listEntries = smartConsoPreferencesQuestionEntry.answers?.map {
-                    SmartConsoAnswerListEntryViewHolder(it, onAnswerSelectedListener = ::onAnswerSelectedListener, tintColor = getThemeColor(), layout = R.layout.smartconso_preferences_answer_collection)
+                    SmartConsoAnswerListEntryViewHolder(
+                        it,
+                        onAnswerSelectedListener = ::onAnswerSelectedListener,
+                        tintColor = getThemeColor(),
+                        layout = R.layout.smartconso_preferences_answer_collection
+                    )
                 }
                 listEntries?.let {
                     list.addAll(it)
@@ -81,11 +109,23 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
             }
             SmartConsoPreferencesQuestionStyleType.RADIO -> {
                 smartConsoPreferencesQuestionEntry.answers?.let {
-                    list.add(SmartConsoAnswerRadiogroupEntryViewHolder(it, onRadioAnswerSelectedListener = ::onRadioAnswerSelectedListener, tintColor = getThemeColor()))
+                    list.add(
+                        SmartConsoAnswerRadiogroupEntryViewHolder(
+                            it,
+                            onRadioAnswerSelectedListener = ::onRadioAnswerSelectedListener,
+                            tintColor = getThemeColor()
+                        )
+                    )
                 }
             }
             SmartConsoPreferencesQuestionStyleType.DATEPICKER -> {
-                list.add(SmartConsoAnswerDateEntryViewModel(question = smartConsoPreferencesQuestionEntry, onAnswerValueReceived = ::onAnswerValueReceived, tintColor = getThemeColor()))
+                list.add(
+                    SmartConsoAnswerDateEntryViewModel(
+                        question = smartConsoPreferencesQuestionEntry,
+                        onAnswerValueReceived = ::onAnswerValueReceived,
+                        tintColor = getThemeColor()
+                    )
+                )
             }
             else -> { // Style Type unknown
                 Timber.e("SmartConso error, style type unknown, unable to create answers")
@@ -125,7 +165,9 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
     }
 
     private fun getResponseTypeFromQuestion(): SmartConsoPreferencesAnswerResponseType? {
-        return smartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(smartConsoPreferencesQuestionEntry.responseTypeId)?.typeSmartConsoPreferencesAnswer
+        return smartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(
+            smartConsoPreferencesQuestionEntry.responseTypeId
+        )?.typeSmartConsoPreferencesAnswer
     }
     //endregion
 
@@ -142,15 +184,17 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
 
         if ((getResponseTypeFromQuestion() != null && getResponseTypeFromQuestion() == SmartConsoPreferencesAnswerResponseType.SINGLE_SELECT) || answer.exclusive) {
             needToRefresh = true
-            smartConsoPreferencesQuestionEntry.answers?.filter { it.answerId != answer.answerId }?.forEach {
-                it.temporarySelected = false
-            }
+            smartConsoPreferencesQuestionEntry.answers?.filter { it.answerId != answer.answerId }
+                ?.forEach {
+                    it.temporarySelected = false
+                }
         }
 
         if (smartConsoPreferencesQuestionEntry.hasExlusiveAnswer() && !answer.exclusive && smartConsoPreferencesQuestionEntry.answers?.any { it.getChosenValue() && it.exclusive } ?: false) {
             // Uncheck the exclusive if others were found checked
             needToRefresh = true
-            smartConsoPreferencesQuestionEntry.answers?.firstOrNull { it.getChosenValue() && it.exclusive }?.temporarySelected = false
+            smartConsoPreferencesQuestionEntry.answers?.firstOrNull { it.getChosenValue() && it.exclusive }?.temporarySelected =
+                false
         }
 
         if (needToRefresh) {
@@ -245,20 +289,25 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
     }
 
     fun getThemeLabel(): String {
-        return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(smartConsoPreferencesQuestionEntry.themeId)?.name
-                ?: ""
+        return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(
+            smartConsoPreferencesQuestionEntry.themeId
+        )?.name
+            ?: ""
     }
 
     fun getThemeColor(): Int {
-        return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(smartConsoPreferencesQuestionEntry.themeId)?.getColorFromTheme()
-                ?: 0
+        return smartConsoPreferencesQuestionnaire.getThemeFromQuestion(
+            smartConsoPreferencesQuestionEntry.themeId
+        )?.getColorFromTheme()
+            ?: 0
     }
 
     private fun updateValidateButton() {
         smartConsoPreferencesQuestionEntry.apply {
-            answers?.filter { it.temporarySelected != null && it.temporarySelected == it.selected }?.forEach {
-                it.temporarySelected = null
-            }
+            answers?.filter { it.temporarySelected != null && it.temporarySelected == it.selected }
+                ?.forEach {
+                    it.temporarySelected = null
+                }
             if (temporaryAnsweredValue != null && temporaryAnsweredValue == answeredValue) {
                 temporaryAnsweredValue = null
             }
@@ -282,5 +331,4 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
         return if (smartConsoPreferencesQuestionEntry.hasAnswer()) R.string.smart_conso_modify else R.string.smart_conso_validate
     }
     //endregion
-
 }

@@ -67,9 +67,12 @@ class ProductDetailsViewModelTest {
     private val productDetails = Data.Domain().productDetails
 
     private val mockCartObservable = BehaviorSubject.create<Collection<Item>>()
-    @Mock private lateinit var mockPrefs: SharedPreferences
 
-    @Mock private lateinit var userSession: UserSession
+    @Mock
+    private lateinit var mockPrefs: SharedPreferences
+
+    @Mock
+    private lateinit var userSession: UserSession
 
     @Before
     fun setUp() {
@@ -80,8 +83,26 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails: ProductDetails? = null, openedFrom: OpenedFrom? = null, product: Product = this.product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, userSession = userSession, productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), stoFormat = mock(), openedFrom = openedFrom, remoteParamsUseCase = mock())
-
+    fun viewModel(
+        productDetails: ProductDetails? = null,
+        openedFrom: OpenedFrom? = null,
+        product: Product = this.product
+    ) = ProductDetailsViewModel(
+        storesManager,
+        shoppingCart,
+        productDetailsInteractor,
+        product,
+        userSession = userSession,
+        productDetails = productDetails,
+        tagManager = tagManager,
+        resources = mock(),
+        tagContext = mock(),
+        scoreLevelsRepository = mock(),
+        dynamicPositionsRepository = mock(),
+        stoFormat = mock(),
+        openedFrom = openedFrom,
+        remoteParamsUseCase = mock()
+    )
 
     /* ****************************************
      * Tests
@@ -108,9 +129,16 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         viewModel.initViewModel()
 
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        eCommerceServices = listOf(ECommerceService(DRIVE))
+                    )
+                )
+            )
+        )
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
-
 
         // When
         viewModel.onResume()
@@ -128,8 +156,15 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         viewModel.initViewModel()
 
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
-
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    store.copy(
+                        eCommerceServices = emptyList()
+                    )
+                )
+            )
+        )
 
         // When
         viewModel.onResume()
@@ -153,7 +188,6 @@ class ProductDetailsViewModelTest {
         assertThat(viewModel.brand).isEqualTo(product.brand)
         assertThat(viewModel.conditioning).isEqualTo(product.conditioning)
         assertThat(viewModel.imageUrl).isEqualTo(product.imageUrl)
-
     }
 
     @Test
@@ -162,7 +196,6 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         viewModel.initViewModel()
 
-
         // When
         viewModel.addToCart()
 
@@ -170,7 +203,6 @@ class ProductDetailsViewModelTest {
         viewModel.onAddToCart.observeForever {
             Truth.assertThat(it.product).isEqualTo(product)
         }
-
     }
 
     @Test
@@ -179,7 +211,17 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         viewModel.initViewModel()
 
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true, comment = "")))
+        val newCart = shoppingCart(
+            items = listOf(
+                ShoppingCart.Item(
+                    product,
+                    1,
+                    product.isSubstitutable,
+                    true,
+                    comment = ""
+                )
+            )
+        )
 
         // When
         mockCartObservable.onNext(newCart)
@@ -188,14 +230,23 @@ class ProductDetailsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.isInCart.get()).isTrue()
         assertThat(viewModel.currentQuantity.get()).isEqualTo("1")
-
     }
 
     @Test
     fun should_item_not_be_in_cart_when_it_is_absent() {
         // Given
         val viewModel = viewModel()
-        val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product.copy(idProduit = "somethingElse"), 1, product.isSubstitutable, true, comment = "")))
+        val newCart = shoppingCart(
+            items = listOf(
+                ShoppingCart.Item(
+                    product.copy(idProduit = "somethingElse"),
+                    1,
+                    product.isSubstitutable,
+                    true,
+                    comment = ""
+                )
+            )
+        )
 
         // When
         mockCartObservable.onNext(newCart)
@@ -203,9 +254,7 @@ class ProductDetailsViewModelTest {
         // Then
         assertThat(viewModel.isInCart.get()).isFalse()
         assertThat(viewModel.currentQuantity.get().toString().isBlank()).isTrue()
-
     }
-
 
     @Test
     fun should_fail_silently_when_interactor_was_in_failure() {
@@ -221,80 +270,140 @@ class ProductDetailsViewModelTest {
         // Then
         assertThat(nutritionFacts).isNull()
         assertThat(productInfo).isNull()
-
     }
 
     @Test
     fun should_product_have_important_picto() {
-        //given
+        // given
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), stoFormat = mock(), openedFrom = null, remoteParamsUseCase = mock())
+        val viewModel = ProductDetailsViewModel(
+            storesManager,
+            shoppingCart,
+            productDetailsInteractor,
+            product,
+            mock(),
+            productDetails = productDetails,
+            tagManager = tagManager,
+            resources = mock(),
+            tagContext = mock(),
+            scoreLevelsRepository = mock(),
+            dynamicPositionsRepository = mock(),
+            stoFormat = mock(),
+            openedFrom = null,
+            remoteParamsUseCase = mock()
+        )
         viewModel.initViewModel()
 
-        //Then
+        // Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
 
     @Test
     fun should_not_have_collector() {
-        //given
+        // given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), stoFormat = mock(), openedFrom = null, remoteParamsUseCase = mock())
+        val viewModel = ProductDetailsViewModel(
+            storesManager,
+            shoppingCart,
+            productDetailsInteractor,
+            product,
+            mock(),
+            productDetails = productDetails,
+            tagManager = tagManager,
+            resources = mock(),
+            tagContext = mock(),
+            scoreLevelsRepository = mock(),
+            dynamicPositionsRepository = mock(),
+            stoFormat = mock(),
+            openedFrom = null,
+            remoteParamsUseCase = mock()
+        )
         viewModel.initViewModel()
 
-        //Then
+        // Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }
 
     @Test
     fun should_be_minimum_product_info_when_is_catalogue_zero() {
-        //given
-        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = false)))
-        val viewModelTest2 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = null)))
-        //then
+        // given
+        val viewModelTest1 = viewModel(
+            productDetails = Data().domain.productDetails.copy(
+                product = product.copy(isAvailableInStore = false)
+            )
+        )
+        val viewModelTest2 = viewModel(
+            productDetails = Data().domain.productDetails.copy(
+                product = product.copy(isAvailableInStore = null)
+            )
+        )
+        // then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
         assertThat(viewModelTest2.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
-
-
     }
 
     @Test
     fun should_be_unavailable_product_info_when_stock_is_zero_and_isAvailable_in_store_true() {
-        //given
-        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, stock = 0)))
-        //then
+        // given
+        val viewModelTest1 = viewModel(
+            productDetails = Data().domain.productDetails.copy(
+                product = product.copy(
+                    isAvailableInStore = true,
+                    stock = 0
+                )
+            )
+        )
+        // then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_STOCK_ZERO)
-
     }
-
 
     @Test
     fun should_be_available_product_info_when_stock_is_not_zero_and_isAvailable_in_store_true() {
-        //given
-        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, stock = 10)))
-        //then
+        // given
+        val viewModelTest1 = viewModel(
+            productDetails = Data().domain.productDetails.copy(
+                product = product.copy(
+                    isAvailableInStore = true,
+                    stock = 10
+                )
+            )
+        )
+        // then
         assertThat(viewModelTest1.productInfoUnavailableType).isNull()
     }
 
     @Test
     fun should_not_update_price_when_opened_form_prospectus() {
-        //given
+        // given
         val viewModelTest = viewModel(productDetails = null, openedFrom = FROM_PROSPECTUS)
 
-        given(productDetailsInteractor.get(product)).willReturn(Single.just(Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, initialPrice = 13.0, stock = 10))))
+        given(productDetailsInteractor.get(product)).willReturn(
+            Single.just(
+                Data().domain.productDetails.copy(
+                    product = product.copy(
+                        isAvailableInStore = true,
+                        initialPrice = 13.0,
+                        stock = 10
+                    )
+                )
+            )
+        )
         viewModelTest.initViewModel()
-        //then
+        // then
         Truth.assertThat(viewModelTest.price.get().toString()).contains("7.43")
     }
 
     @Test
     fun should_not_show_add_to_list_when_product_id_is_blank() {
-        //given
+        // given
         given(userSession.isSignedIn()).willReturn(true)
-        val viewModelTest = viewModel(productDetails = productDetails.copy(product = product.copy(idProduit = "")),product = product.copy(idProduit = ""))
-        //then
+        val viewModelTest = viewModel(
+            productDetails = productDetails.copy(product = product.copy(idProduit = "")),
+            product = product.copy(idProduit = "")
+        )
+        // then
         assertThat(viewModelTest.isAddToListVisible.get()).isFalse()
     }
 

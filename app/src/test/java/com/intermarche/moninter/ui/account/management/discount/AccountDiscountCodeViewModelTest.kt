@@ -7,6 +7,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.discount.Type.AMOUNT
 import com.intermarche.moninter.domain.discount.Type.PERCENTAGE
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -14,7 +15,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -36,7 +36,17 @@ class AccountDiscountCodeViewModelTest {
         val minCartAmount = 70.0
         val startDate = ZonedDateTime.of(2019, 1, 1, 12, 0, 1, 1, ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(2019, 1, 2, 12, 0, 1, 0, ZONE_ID_PARIS)
-        val viewModel = AccountDiscountCodeViewModel(discount(code = "BENEFIT1", amount = amount, minCartAmount = minCartAmount, isImmediate = true, startDate = startDate, endDate = endDate), {})
+        val viewModel = AccountDiscountCodeViewModel(
+            discount(
+                code = "BENEFIT1",
+                amount = amount,
+                minCartAmount = minCartAmount,
+                isImmediate = true,
+                startDate = startDate,
+                endDate = endDate
+            ),
+            {}
+        )
 
         // When
         val title = viewModel.getTitle(context)
@@ -55,7 +65,17 @@ class AccountDiscountCodeViewModelTest {
         val startDate = null
         val endDate = null
         val isImmediate = true
-        val viewModel = AccountDiscountCodeViewModel(discount(code = "BENEFIT1", amount = amount, minCartAmount = minCartAmount, isImmediate = isImmediate, startDate = startDate, endDate = endDate), {})
+        val viewModel = AccountDiscountCodeViewModel(
+            discount(
+                code = "BENEFIT1",
+                amount = amount,
+                minCartAmount = minCartAmount,
+                isImmediate = isImmediate,
+                startDate = startDate,
+                endDate = endDate
+            ),
+            {}
+        )
 
         // When
         val title = viewModel.getTitle(context)
@@ -73,7 +93,18 @@ class AccountDiscountCodeViewModelTest {
         val minCartAmount = 10.0
         val startDate = ZonedDateTime.of(2019, 1, 1, 12, 0, 1, 1, ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(2019, 1, 2, 12, 0, 1, 0, ZONE_ID_PARIS)
-        val viewModel = AccountDiscountCodeViewModel(discount(type = PERCENTAGE, code = "BENEFIT1", amount = amount, minCartAmount = minCartAmount, isImmediate = true, startDate = startDate, endDate = endDate), {})
+        val viewModel = AccountDiscountCodeViewModel(
+            discount(
+                type = PERCENTAGE,
+                code = "BENEFIT1",
+                amount = amount,
+                minCartAmount = minCartAmount,
+                isImmediate = true,
+                startDate = startDate,
+                endDate = endDate
+            ),
+            {}
+        )
 
         // When
         val title = viewModel.getTitle(context)
@@ -84,7 +115,6 @@ class AccountDiscountCodeViewModelTest {
         assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
     }
 
-
     @Test
     fun should_get_correct_reduction_text_when_benefit_is_deferred() {
         // Given
@@ -93,16 +123,27 @@ class AccountDiscountCodeViewModelTest {
         val startDate = ZonedDateTime.of(2019, 1, 1, 12, 0, 1, 1, ZONE_ID_PARIS)
         val endDate = ZonedDateTime.of(2019, 1, 2, 12, 0, 1, 0, ZONE_ID_PARIS)
         val isImmediate = false
-        val viewModel = AccountDiscountCodeViewModel(discount(type = AMOUNT, code = "BENEFIT1", amount = amount, minCartAmount = minCartAmount, isImmediate = isImmediate, startDate = startDate, endDate = endDate), {})
+        val viewModel = AccountDiscountCodeViewModel(
+            discount(
+                type = AMOUNT,
+                code = "BENEFIT1",
+                amount = amount,
+                minCartAmount = minCartAmount,
+                isImmediate = isImmediate,
+                startDate = startDate,
+                endDate = endDate
+            ),
+            {}
+        )
 
         // When
         val title = viewModel.getTitle(context)
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de réduction sous forme de bon d'achat à partir de 10 € d'achats sur votre prochaine commande")
+        val expectedTitle = "5 € de réduction sous forme de bon d'achat à partir de" +
+            " 10 € d'achats sur votre prochaine commande"
+        assertThat(title).isEqualTo(expectedTitle)
         assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
     }
-
-
 }

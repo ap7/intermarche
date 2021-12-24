@@ -16,51 +16,76 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
-class PlaceOrderService(private val shoppingCartRepository: ShoppingCartRepository,
-                        private val checkoutApi: CheckoutApi,
-                        private val cartSyncer: ShoppingCartSyncer,
-                        private val onlinePreferences: OnlinePreferences) {
+class PlaceOrderService(
+    private val shoppingCartRepository: ShoppingCartRepository,
+    private val checkoutApi: CheckoutApi,
+    private val cartSyncer: ShoppingCartSyncer,
+    private val onlinePreferences: OnlinePreferences
+) {
 
-
-    fun placeOrder(order: OrderPlacement, onOrderPlaced: ((String) -> Unit)? = null): Single<OrderRecap> =
-            shoppingCartRepository.getElementsForSync(true)
-                    .flatMap { (snapshot) ->
-                        when (snapshot) {
-                            null -> Single.error(IllegalStateException("Should not happen, snapshot should be filled"))
-                            else -> checkoutApi
-                                    .placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString(), customerInfosJson = getCustomerInfo(onlinePreferences)))
-                                    .map { orderResponse ->
-                                        orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
-                                    }
-                        }
-                    }
-                    .map {
-                        onOrderPlaced?.invoke(it.orderId)
-                        it
-                    }
-                    .flatMap { orderRecap ->
-                        cartSyncer.clearData(ITM)
-                                .toSingleDefault(orderRecap)
-                    }
-
-    fun placeOrderWithPayment(order: OrderPlacement, isPaylineEnabled: Boolean = false): Single<OrderPaymentRedirection> =
-            shoppingCartRepository.getElementsForSync(true)
-                    .flatMap { (snapshot) ->
-                        when (snapshot) {
-                            null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
-                            else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString(), isPaylineEnabled, customerInfosJson = getCustomerInfo(onlinePreferences))).map { orderResponse ->
-                                orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
+    fun placeOrder(
+        order: OrderPlacement,
+        onOrderPlaced: ((String) -> Unit)? = null
+    ): Single<OrderRecap> =
+        shoppingCartRepository.getElementsForSync(true)
+            .flatMap { (snapshot) ->
+                when (snapshot) {
+                    null -> Single.error(IllegalStateException("Should not happen, snapshot should be filled"))
+                    else ->
+                        checkoutApi
+                            .placeOrder(
+                                order.toJson(
+                                    snapshot.toJson(),
+                                    ZonedDateTime.now().toOffsetDateTime().toString(),
+                                    customerInfosJson = getCustomerInfo(onlinePreferences)
+                                )
+                            )
+                            .map { orderResponse ->
+                                orderResponse.toOrderRecap(
+                                    shoppingCartRepository.cartId,
+                                    shoppingCartRepository.getAll(ITM).toList()
+                                )
                             }
-                        }
+                }
+            }
+            .map {
+                onOrderPlaced?.invoke(it.orderId)
+                it
+            }
+            .flatMap { orderRecap ->
+                cartSyncer.clearData(ITM)
+                    .toSingleDefault(orderRecap)
+            }
+
+    fun placeOrderWithPayment(
+        order: OrderPlacement,
+        isPaylineEnabled: Boolean = false
+    ): Single<OrderPaymentRedirection> =
+        shoppingCartRepository.getElementsForSync(true)
+            .flatMap { (snapshot) ->
+                when (snapshot) {
+                    null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
+                    else -> checkoutApi.placeOrder(
+                        order.toJson(
+                            snapshot.toJson(),
+                            ZonedDateTime.now().toOffsetDateTime().toString(),
+                            isPaylineEnabled,
+                            customerInfosJson = getCustomerInfo(onlinePreferences)
+                        )
+                    ).map { orderResponse ->
+                        orderResponse.toOrderPaymentRedirection(
+                            shoppingCartRepository.cartId,
+                            shoppingCartRepository.getAll(ITM).toList()
+                        )
                     }
+                }
+            }
 
     fun orderWasPaid(): Completable = cartSyncer.clearData(ITM)
-
 }
 
 private fun getCustomerInfo(onlinePreferences: OnlinePreferences): CustomerInfosJson? {
@@ -69,4 +94,14 @@ private fun getCustomerInfo(onlinePreferences: OnlinePreferences): CustomerInfos
     return CustomerInfosJson(firstName, lastName)
 }
 
-private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(lastSyncDate, this.syncedItems.map { ItemJson(ProductJson(it.productId, emptyList(), it.privateData), it.quantity, it.comment, it.acceptSubstitution) })
+private fun CartSnapshot.toJson() = LastSynchronizedShoppingCartJson(
+    lastSyncDate,
+    this.syncedItems.map {
+        ItemJson(
+            ProductJson(it.productId, emptyList(), it.privateData),
+            it.quantity,
+            it.comment,
+            it.acceptSubstitution
+        )
+    }
+)

@@ -58,18 +58,29 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
-class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
-                              private val userProfile: UserProfile,
-                              private val accountService: AccountService,
-                              private val getUserVouchersInteractor: GetUserVouchersInteractor,
-                              private val localPreferences: LocalPreferences,
-                              private val userSession: UserSession,
-                              private val stickersUseCase: StickersUseCase,
-                              private val storesManager: UserStoresManager,
-                              private val paramsUseCase: RemoteParamsUseCase) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager, paramsUseCase)
+class LoyaltyViewModelFactory(
+    private val loyaltyRepository: LoyaltyRepository,
+    private val userProfile: UserProfile,
+    private val accountService: AccountService,
+    private val getUserVouchersInteractor: GetUserVouchersInteractor,
+    private val localPreferences: LocalPreferences,
+    private val userSession: UserSession,
+    private val stickersUseCase: StickersUseCase,
+    private val storesManager: UserStoresManager,
+    private val paramsUseCase: RemoteParamsUseCase
+) {
+    fun supply() = LoyaltyViewModel(
+        loyaltyRepository,
+        userProfile,
+        accountService,
+        getUserVouchersInteractor,
+        localPreferences,
+        userSession,
+        stickersUseCase,
+        storesManager,
+        paramsUseCase
+    )
 }
-
 
 abstract class LoyaltyInfoViewModel : ViewModel() {
     abstract val loyaltyDiscountPercent: LiveData<Int>
@@ -78,15 +89,17 @@ abstract class LoyaltyInfoViewModel : ViewModel() {
     abstract val numberVisitToBonus: LiveData<Int>
 }
 
-class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
-                       private val userProfile: UserProfile,
-                       private val accountService: AccountService,
-                       getUserVouchersInteractor: GetUserVouchersInteractor,
-                       private val localPreferences: LocalPreferences,
-                       private val userSession: UserSession,
-                       private val stickersUseCase: StickersUseCase,
-                       private val storesManager: UserStoresManager,
-                       private val paramsUseCase: RemoteParamsUseCase) : LoyaltyInfoViewModel(), LifecycleObserver {
+class LoyaltyViewModel(
+    private val loyaltyRepository: LoyaltyRepository,
+    private val userProfile: UserProfile,
+    private val accountService: AccountService,
+    getUserVouchersInteractor: GetUserVouchersInteractor,
+    private val localPreferences: LocalPreferences,
+    private val userSession: UserSession,
+    private val stickersUseCase: StickersUseCase,
+    private val storesManager: UserStoresManager,
+    private val paramsUseCase: RemoteParamsUseCase
+) : LoyaltyInfoViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -100,7 +113,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val actionDataChanged = LiveEvent<Boolean>()
     val isFidOptimEnabled = FeatureFlippingConfig.isOptimFidEnabled()
 
-    //(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
+    // (showLoadedVouchers: Boolean, isPressOnZone: Boolean)
     val actionGotoVouchers = LiveEvent<Pair<Boolean, Boolean>>()
     val actionShowAuthenticateOrSigintUp = EmptyLiveEvent()
     val actionShowCreationLoyaltyFlow = EmptyLiveEvent()
@@ -111,7 +124,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val emptyState: LiveData<EmptyStateViewModel?> = _emptyState
     private val _loyaltyInfoEmptyState: MutableLiveData<EmptyStateViewModel?> = MutableLiveData()
     val loyaltyInfoEmptyState: LiveData<EmptyStateViewModel?> = _loyaltyInfoEmptyState
-    override val isLoyaltyInfoOnError: LiveData<Boolean> = Transformations.map(_loyaltyInfoEmptyState) { it != null }
+    override val isLoyaltyInfoOnError: LiveData<Boolean> =
+        Transformations.map(_loyaltyInfoEmptyState) { it != null }
     val loyaltyVisitsContents = ObservableField<String>()
     private val _loyaltyDiscountPercent = MutableLiveData(5)
     override val loyaltyDiscountPercent: LiveData<Int> = _loyaltyDiscountPercent
@@ -120,7 +134,9 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     override val nbVisits: LiveData<Int> = _nbVisits
     val nbVisitsForBonus = ObservableInt(0)
     val cardNumber = ObservableField<String>()
-    fun getRotateCardTextDescription(context: Context) = context.resources.getString(R.string.loyalty_rotate_phone_description).toHtmlSpanned()
+    fun getRotateCardTextDescription(context: Context) =
+        context.resources.getString(R.string.loyalty_rotate_phone_description).toHtmlSpanned()
+
     var localAccount: Account? = null
     var loyaltyBalanceSectionVisibility = ObservableBoolean(true)
     var loyaltyAdvantagesSectionVisibility = ObservableBoolean(true)
@@ -130,7 +146,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     var isWaitingForActivation = false
     val stickersBanner = ObservableField<String>()
 
-    private val _numberVisitToBonus = MutableLiveData(LoyaltyHomeViewModel.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS)
+    private val _numberVisitToBonus =
+        MutableLiveData(LoyaltyHomeViewModel.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS)
     override val numberVisitToBonus: LiveData<Int> = _numberVisitToBonus
     val reset = ObservableField<ResetViewModel>()
 
@@ -141,7 +158,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     var cardAssociationRequestNotAuth: Boolean? = null
     var cardCreationRequestNotAuth: Boolean? = null
     var autoRefresh = true
-
 
     fun onShowAdvantages() {
         actionShowAdvantages.pushEvent()
@@ -163,7 +179,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)
-
 
     /* *********************************************
      * Show / Hide card
@@ -195,13 +210,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     fun refreshData(force: Boolean) {
 
-
         if (!userSession.isSignedIn()) {
             manageNoLoyalty()
             actionSendLoyaltyScreenTag.pushEvent()
             return
         }
-
 
         val localAccount = userProfile.getAccount()
         val accountId = userProfile.getAuthProfile()?.accountId
@@ -216,18 +229,21 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
         val getAccount = if (localAccount.isLoyaltyPending) {
             accountService.fetchAccount(accountId)
-                    .doOnSubscribe { isLoading.set(true) }
-                    .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .subscribeOn(ItmSchedulers.io())
         } else {
             Single.just(localAccount)
         }
 
         compositeDisposable += getAccount.observeOn(ItmSchedulers.mainThread())
-                .subscribe({ account ->
+            .subscribe(
+                { account ->
                     val loyaltyCard = account.loyaltyCard
                     when {
                         account.isPro -> managePro()
-                        account.isLoyaltyPending -> if (!isWaitingForActivation) manageLoyaltyPending(account)
+                        account.isLoyaltyPending -> if (!isWaitingForActivation) manageLoyaltyPending(
+                            account
+                        )
                         loyaltyCard == null -> {
                             if (!isWaitingForActivation) {
                                 when {
@@ -247,32 +263,36 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                     }
                     actionSendLoyaltyScreenTag.pushEvent()
                 },
-                        { t ->
-                            actionSendLoyaltyScreenTag.pushEvent()
-                            if (!isWaitingForActivation) {
-                                onError(t)
-                            }
-                        })
+                { t ->
+                    actionSendLoyaltyScreenTag.pushEvent()
+                    if (!isWaitingForActivation) {
+                        onError(t)
+                    }
+                }
+            )
 
         compositeDisposable += stickersUseCase.getOperationBanner()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    stickersBanner.set("${BuildConfig.CDN_URL}${it.url}")
-                    stickersBannerOperationCode = it.target
-                }, {
-                    Timber.e(it)
-                    stickersBanner.set(null)
-                })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                stickersBanner.set("${BuildConfig.CDN_URL}${it.url}")
+                stickersBannerOperationCode = it.target
+            }, {
+                Timber.e(it)
+                stickersBanner.set(null)
+            })
     }
 
     init {
         compositeDisposable += hasData.observe()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ actionDataChanged.pushEvent(it) }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.hasData.observe()")
-                })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ actionDataChanged.pushEvent(it) }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.hasData.observe()"
+                )
+            })
     }
 
     override fun onCleared() {
@@ -285,7 +305,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * Base cases
      * *********************************************/
 
-
     private fun manageLoyalty(account: Account, force: Boolean) {
         localAccount = account
         loadVouchers(force)
@@ -293,32 +312,38 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
         val loyaltyIdentifier = account.toLoyaltyIdentifiers()!!
         compositeDisposable += paramsUseCase.getRemoteNumberVisitToBonus()
-                .onErrorReturn { DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS }
-                .map {
-                    _numberVisitToBonus.value = it
-                }.flatMap {
-                    loyaltyRepository.getLoyaltyInfos(
-                            loyaltyIdentifiers = loyaltyIdentifier,
-                            dateTime = ZonedDateTime.now(),
-                            forceLoad = force
-                    ).subscribeOn(ItmSchedulers.io())
-                }
-
-                .doOnSubscribe { isLoading.set(true) }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        ::onLoyaltyResult,
-                        ::onError
-                )
+            .onErrorReturn { DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS }
+            .map {
+                _numberVisitToBonus.value = it
+            }.flatMap {
+                loyaltyRepository.getLoyaltyInfos(
+                    loyaltyIdentifiers = loyaltyIdentifier,
+                    dateTime = ZonedDateTime.now(),
+                    forceLoad = force
+                ).subscribeOn(ItmSchedulers.io())
+            }
+            .doOnSubscribe { isLoading.set(true) }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                ::onLoyaltyResult,
+                ::onError
+            )
     }
 
     private fun onLoyaltyResult(loyaltyState: LoyaltyState) {
         val info = loyaltyState.infos
-                ?: return onError(IllegalStateException("Should have loyaltyState.infos at that point !"))
+            ?: return onError(IllegalStateException("Should have loyaltyState.infos at that point !"))
 
         loyaltyVisitsContents.set(info.bonusSentence)
         _loyaltyDiscountPercent.value = info.currentAdvantagePercent
-        balance.set(PriceFormatter.format(Locale.getDefault(), currency, info.balance / 100.0, true))
+        balance.set(
+            PriceFormatter.format(
+                Locale.getDefault(),
+                currency,
+                info.balance / 100.0,
+                true
+            )
+        )
         _nbVisits.value = info.visitsInProgress
         nbVisitsForBonus.set(info.minVisitsForBonus)
         updateDate.set(info.dateTime.toLocalDate().formatToSimpleDate())
@@ -330,21 +355,21 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             loyaltyWarningSectionVisibility.set(true)
         } ?: loyaltyWarningSectionVisibility.set(false)
 
-
         isLoading.set(false)
         _emptyState.value = null
         _loyaltyInfoEmptyState.value = null
         hasData.set(true)
-
     }
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(
-            balance = PriceFormatter.format(locale = Locale.getDefault(),
-                    currency = currency,
-                    price = amount / 100.0,
-                    round = true),
-            ceilingDate = DateFormatter.format(endDate),
-            updateDate = DateFormatter.format(lastUpdateDate)
+        balance = PriceFormatter.format(
+            locale = Locale.getDefault(),
+            currency = currency,
+            price = amount / 100.0,
+            round = true
+        ),
+        ceilingDate = DateFormatter.format(endDate),
+        updateDate = DateFormatter.format(lastUpdateDate)
     )
 
     private fun onError(throwable: Throwable) {
@@ -353,32 +378,47 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         if (throwable is LoyaltyException && throwable.type == CANCELED) {
             userProfile.getAccount()?.let { account ->
                 userProfile.getAuthProfile()?.accountId?.let { accountId ->
-                    compositeDisposable.add(loyaltyRepository.deleteLoyaltyCard(accountId = accountId, oldCartNumber = account.loyaltyCard?.cardNumber, lastName = account.lastName, firstName = account.firstName)
+                    compositeDisposable.add(
+                        loyaltyRepository.deleteLoyaltyCard(
+                            accountId = accountId,
+                            oldCartNumber = account.loyaltyCard?.cardNumber,
+                            lastName = account.lastName,
+                            firstName = account.firstName
+                        )
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({
-
                             }, {
                                 Timber.e(it.toString())
-                                CrashlyticsExceptionReporter.reportNotFatalException(it, "deleteLoyaltyCard")
-                            }))
-
+                                CrashlyticsExceptionReporter.reportNotFatalException(
+                                    it,
+                                    "deleteLoyaltyCard"
+                                )
+                            })
+                    )
                 }
             }
-            _emptyState.value = EmptyStateViewModel(titleRes = R.string.card_loyalty_canceled_title_dialog,
-                    imageRes = R.drawable.img_loyalty, infoRes = R.string.card_loyalty_canceled_message_dialog,
-                    actions = listOf(
-                            ActionViewModel(actionRes = R.string.card_loyalty_canceled_button_positive_dialog,
-                                    onClick = {
-                                        refresh()
-                                    },
-                                    isPrimary = true),
-                            ActionViewModel(actionRes = R.string.card_loyalty_canceled_button_cancel,
-                                    onClick = {
-                                        refreshData(true)
-                                    },
-                                    isPrimary = false)
-                    ))
+            _emptyState.value = EmptyStateViewModel(
+                titleRes = R.string.card_loyalty_canceled_title_dialog,
+                imageRes = R.drawable.img_loyalty,
+                infoRes = R.string.card_loyalty_canceled_message_dialog,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.card_loyalty_canceled_button_positive_dialog,
+                        onClick = {
+                            refresh()
+                        },
+                        isPrimary = true
+                    ),
+                    ActionViewModel(
+                        actionRes = R.string.card_loyalty_canceled_button_cancel,
+                        onClick = {
+                            refreshData(true)
+                        },
+                        isPrimary = false
+                    )
+                )
+            )
             return
         }
 
@@ -394,18 +434,25 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         cardNumber.set(it.cardNumber)
         hasData.set(true)
         _emptyState.value = null
-        _loyaltyInfoEmptyState.value = EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+        _loyaltyInfoEmptyState.value = EmptyStateViewModel(
+            titleRes = throwable.toCommonErrorStringRes(),
+            imageRes = R.drawable.img_warning_connect,
+            actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
-        ))
+            )
+        )
     }
-
 
     private fun showGlobalEmptyState(throwable: Throwable) {
         hasData.set(false)
         _loyaltyInfoEmptyState.value = null
-        _emptyState.value = EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
+        _emptyState.value = EmptyStateViewModel(
+            titleRes = throwable.toCommonErrorStringRes(),
+            imageRes = R.drawable.img_warning_connect,
+            actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
-        ))
+            )
+        )
     }
 
     /* *********************************************
@@ -420,45 +467,45 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         downloadableVouchers.load(force)
     }
 
-
     /* *********************************************
      * Empty states
      * *********************************************/
 
     private fun manageNoLoyalty() {
         _emptyState.value = EmptyStateViewModel(
-                titleRes = R.string.loyalty_setup_title,
-                infoRes = R.string.loyalty_setup_text,
-                imageRes = R.drawable.img_loyalty,
-                actions = listOf(
-                        ActionViewModel(
-                                actionRes = R.string.loyalty_cta_create_card,
-                                isPrimary = true,
-                                onClick = {
-                                    if (userSession.isSignedIn()) {
-                                        actionGoToCreateLoyalty.pushEvent()
-                                    } else {
-                                        cardCreationRequestNotAuth = true
-                                        cardAssociationRequestNotAuth = false
-                                        actionShowAuthenticateOrSigintUp.pushEvent()
-                                        autoRefresh = false
-                                    }
-                                }),
-                        ActionViewModel(
-                                actionRes = R.string.loyalty_setup_linking_cta,
-                                isPrimary = false,
-                                onClick = {
-                                    if (userSession.isSignedIn()) {
-                                        actionGoToLinkLoyalty.pushEvent()
-                                    } else {
-                                        cardAssociationRequestNotAuth = true
-                                        cardCreationRequestNotAuth = false
-                                        actionShowAuthenticateOrSigintUp.pushEvent()
-                                        autoRefresh = false
-                                    }
-                                }
-                        )
+            titleRes = R.string.loyalty_setup_title,
+            infoRes = R.string.loyalty_setup_text,
+            imageRes = R.drawable.img_loyalty,
+            actions = listOf(
+                ActionViewModel(
+                    actionRes = R.string.loyalty_cta_create_card,
+                    isPrimary = true,
+                    onClick = {
+                        if (userSession.isSignedIn()) {
+                            actionGoToCreateLoyalty.pushEvent()
+                        } else {
+                            cardCreationRequestNotAuth = true
+                            cardAssociationRequestNotAuth = false
+                            actionShowAuthenticateOrSigintUp.pushEvent()
+                            autoRefresh = false
+                        }
+                    }
+                ),
+                ActionViewModel(
+                    actionRes = R.string.loyalty_setup_linking_cta,
+                    isPrimary = false,
+                    onClick = {
+                        if (userSession.isSignedIn()) {
+                            actionGoToLinkLoyalty.pushEvent()
+                        } else {
+                            cardAssociationRequestNotAuth = true
+                            cardCreationRequestNotAuth = false
+                            actionShowAuthenticateOrSigintUp.pushEvent()
+                            autoRefresh = false
+                        }
+                    }
                 )
+            )
         )
         hasData.set(false)
         isLoading.set(false)
@@ -466,10 +513,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private fun manageLoyaltyPending(account: Account) {
         _emptyState.value = EmptyStateViewModel(
-                titleRes = R.string.loyalty_pending_title,
-                imageRes = R.drawable.img_loyalty,
-                infoRes = R.string.loyalty_pending_msg,
-                infoArgs = arrayOf(account.email)
+            titleRes = R.string.loyalty_pending_title,
+            imageRes = R.drawable.img_loyalty,
+            infoRes = R.string.loyalty_pending_msg,
+            infoArgs = arrayOf(account.email)
         )
         isLoading.set(false)
         hasData.set(false)
@@ -477,7 +524,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private fun manageNoAccount() {
         _emptyState.value = EmptyStateViewModel(
-                titleRes = R.string.error_unexpected
+            titleRes = R.string.error_unexpected
         )
         isLoading.set(false)
         hasData.set(false)
@@ -485,35 +532,35 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private fun managePro() {
         compositeDisposable += observeSearchType(storesManager)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    if (it == SearchType.TEXT_AND_SCAN) {
-                        _emptyState.value = EmptyStateViewModel(
-                                titleRes = R.string.conso_mieux_savings_pro_title_ecommerce,
-                                infoRes = R.string.conso_mieux_savings_pro_message_ecommerce,
-                                actions = listOf(ActionViewModel(
-                                        actionRes = R.string.conso_mieux_spendable_cta_money,
-                                        onClick = {
-                                            actionGoPromotions.pushEvent()
-                                        },
-                                        isPrimary = true
-                                )),
-                                imageRes = R.drawable.img_loyalty
-                        )
-                    } else {
-                        _emptyState.value = EmptyStateViewModel(
-                                titleRes = R.string.conso_mieux_savings_pro_title_not_ecommerce,
-                                infoRes = R.string.conso_mieux_savings_pro_message_not_ecommerce,
-                                imageRes = R.drawable.img_loyalty
-                        )
-                    }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                if (it == SearchType.TEXT_AND_SCAN) {
+                    _emptyState.value = EmptyStateViewModel(
+                        titleRes = R.string.conso_mieux_savings_pro_title_ecommerce,
+                        infoRes = R.string.conso_mieux_savings_pro_message_ecommerce,
+                        actions = listOf(
+                            ActionViewModel(
+                                actionRes = R.string.conso_mieux_spendable_cta_money,
+                                onClick = {
+                                    actionGoPromotions.pushEvent()
+                                },
+                                isPrimary = true
+                            )
+                        ),
+                        imageRes = R.drawable.img_loyalty
+                    )
+                } else {
+                    _emptyState.value = EmptyStateViewModel(
+                        titleRes = R.string.conso_mieux_savings_pro_title_not_ecommerce,
+                        infoRes = R.string.conso_mieux_savings_pro_message_not_ecommerce,
+                        imageRes = R.drawable.img_loyalty
+                    )
+                }
 
-                    isLoading.set(false)
-                    hasData.set(false)
-
-                }, { error -> Timber.w(error) })
-
+                isLoading.set(false)
+                hasData.set(false)
+            }, { error -> Timber.w(error) })
     }
 
     /* *********************************************
@@ -521,21 +568,24 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     * *********************************************/
     fun loyaltyActivationReceiverRegistration(action: () -> Unit): LoyaltyCardActivationReceiver? {
         if (localPreferences.isLSUpdateRequested()) {
-            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, action)
+            return LoyaltyCardActivationReceiver(
+                localPreferences,
+                accountService,
+                userProfile,
+                action
+            )
         }
         return null
     }
 
     private fun setWaitingActivation() {
         isWaitingForActivation = true
-        _emptyState.value = EmptyStateViewModel(titleRes = R.string.loyalty_state_waiting_association_title,
-                imageRes = R.drawable.img_loyalty,
-                infoRes = R.string.loyalty_state_waiting_association_message)
+        _emptyState.value = EmptyStateViewModel(
+            titleRes = R.string.loyalty_state_waiting_association_title,
+            imageRes = R.drawable.img_loyalty,
+            infoRes = R.string.loyalty_state_waiting_association_message
+        )
         hasData.set(false)
         isLoading.set(false)
     }
-
-
 }
-
-

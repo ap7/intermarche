@@ -19,15 +19,16 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
-import org.threeten.bp.format.DateTimeFormatter
 import java.lang.System.currentTimeMillis
 import java.util.Locale
-import com.intermarche.moninter.utils.capitalize
+import org.threeten.bp.format.DateTimeFormatter
 
-class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) :
+    ConstraintLayout(context, attrs) {
 
     private val storeNameView by bindView<TextView>(R.id.home_store_name)
     private val storeSchedulesView by bindView<TextView>(R.id.home_store_schedules)
@@ -40,10 +41,12 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private val nextLadTimeSlotGroup by bindView<Group>(R.id.next_lad_time_slot_group)
     private val nextLadTimeSlotText by bindView<TextView>(R.id.next_lad_time_slot)
 
-    fun bindStore(store: Store,
-                  onChangeStoreClickListener: () -> Unit,
-                  onStoreDetailsClickListener: () -> Unit,
-                  onTimeSlotsClickListener: () -> Unit) {
+    fun bindStore(
+        store: Store,
+        onChangeStoreClickListener: () -> Unit,
+        onStoreDetailsClickListener: () -> Unit,
+        onTimeSlotsClickListener: () -> Unit
+    ) {
 
         storeNameView.wording = store.fullStoreName
 
@@ -68,7 +71,8 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         setOnClickListener { onStoreDetailsClickListener() }
 
         homeStoreMore.setOnClickListener { view ->
-            val menu = if (store.eCommerceIsAvailable()) R.menu.home_store_menu else R.menu.home_store_no_ecommerce_menu
+            val menu =
+                if (store.eCommerceIsAvailable()) R.menu.home_store_menu else R.menu.home_store_no_ecommerce_menu
             view.showPopupMenu(menu) { item ->
                 when (item.itemId) {
                     R.id.home_store_menu_change -> onChangeStoreClickListener()
@@ -105,12 +109,15 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     fun displayTimeSlotErrorValues() {
-        nextTimeSlotTitle.wording = context.resources.getString(R.string.home_next_timeslot_error_title)
-        nextTimeSlotView.wording = context.resources.getString(R.string.home_next_timeslot_error_message)
+        nextTimeSlotTitle.wording =
+            context.resources.getString(R.string.home_next_timeslot_error_title)
+        nextTimeSlotView.wording =
+            context.resources.getString(R.string.home_next_timeslot_error_message)
         nextTimeSlotImageView.setImageResource(0)
         nextTimeSlotGroup.show(true)
         nextLadTimeSlotGroup.go()
     }
 }
 
-private fun TimeSlot.formatSlotDate() = start.format(DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm", Locale.FRANCE)).capitalize()
+private fun TimeSlot.formatSlotDate() =
+    start.format(DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm", Locale.FRANCE)).capitalize()

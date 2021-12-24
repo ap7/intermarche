@@ -17,29 +17,36 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toHistoryCellModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
-import java.util.*
+import java.util.Calendar
+import java.util.Locale
 
 class BilanConsoProductByScoreViewModelFactory(
-        private val useCase: ProductsByScoreUseCase,
-        private val shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val remoteParamsUseCase: RemoteParamsUseCase
+    private val useCase: ProductsByScoreUseCase,
+    private val shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BilanConsoProductByScoreViewModel(useCase, shoppingCart, resources, userSession, tagContext, remoteParamsUseCase) as T
+        return BilanConsoProductByScoreViewModel(
+            useCase,
+            shoppingCart,
+            resources,
+            userSession,
+            tagContext,
+            remoteParamsUseCase
+        ) as T
     }
 }
 
 class BilanConsoProductByScoreViewModel(
-        private val useCase: ProductsByScoreUseCase,
-        shoppingCart: ShoppingCart,
-        private val resources: AndroidResources,
-        userSession: UserSession,
-        tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+    private val useCase: ProductsByScoreUseCase,
+    shoppingCart: ShoppingCart,
+    private val resources: AndroidResources,
+    userSession: UserSession,
+    tagContext: TagContext,
+    remoteParamsUseCase: RemoteParamsUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -50,7 +57,11 @@ class BilanConsoProductByScoreViewModel(
 
     val error = MutableLiveData<Throwable?>()
 
-    fun getProductsByScore(scoreLevel: ScoreLevel, date: BilanConsoDateSelected, reportEntry: BilanConsoReportEntry?) {
+    fun getProductsByScore(
+        scoreLevel: ScoreLevel,
+        date: BilanConsoDateSelected,
+        reportEntry: BilanConsoReportEntry?
+    ) {
         val listProductsRequest = when (date) {
             BilanConsoDateSelected.CURRENT_MONTH,
             BilanConsoDateSelected.LAST_THREE_MONTHS -> {
@@ -65,19 +76,20 @@ class BilanConsoProductByScoreViewModel(
             }
         }
 
-        compositeDisposable += listProductsRequest.doOnSubscribe { loading.value = true }.doFinally { loading.value = false }
-                .subscribe({ listProducts ->
-            listCellProductsByScore.value = listProducts.map { detail ->
-                detail.toHistoryCellModel(
-                    findQuantityFromReport(reportEntry, detail.idProduit),
-                    Locale.getDefault(),
-                    resources
-                )
-            }
-        }, {
-            listCellProductsByScore.value = null
-            error.value = it
-        })
+        compositeDisposable += listProductsRequest.doOnSubscribe { loading.value = true }
+            .doFinally { loading.value = false }
+            .subscribe({ listProducts ->
+                listCellProductsByScore.value = listProducts.map { detail ->
+                    detail.toHistoryCellModel(
+                        findQuantityFromReport(reportEntry, detail.idProduit),
+                        Locale.getDefault(),
+                        resources
+                    )
+                }
+            }, {
+                listCellProductsByScore.value = null
+                error.value = it
+            })
     }
 
     private fun findQuantityFromReport(reportEntry: BilanConsoReportEntry?, ean: String): Int {
@@ -98,5 +110,3 @@ class BilanConsoProductByScoreViewModel(
         compositeDisposable.clear()
     }
 }
-
-

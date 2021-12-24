@@ -16,9 +16,14 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
-import java.lang.Exception
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true, needReWording: Boolean = true, remoteConfigFetchEnabled: Boolean = false) : PagerViewBaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
+abstract class CheckoutFlowActivity(
+    layoutId: Int,
+    val checkUserInActivity: Boolean = true,
+    val sendEcomCheckoutProgress: Boolean = true,
+    needReWording: Boolean = true,
+    remoteConfigFetchEnabled: Boolean = false
+) : PagerViewBaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
 
     abstract var viewModel: CheckoutViewModel
 
@@ -86,7 +91,7 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
     abstract fun injectAndInit(savedInstanceState: Bundle?)
 
     protected fun leaveFlow(resultCode: Int = RESULT_CANCELED) {
-        //Reset tag variables
+        // Reset tag variables
         tagContext.updateUserDeliveryPartnerProperties(null)
         tagContext.updateStoreDeliveryPartners()
         tagContext.updateStoreSelectedSlotDeliveryPartners()
@@ -98,14 +103,18 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         goTo(ShoppingCartActivity.createIntent(this))
     }
 
-    protected fun initCheckoutFooter(actionNameResource: Int,
-                                     isDisplayingCartSummary: Boolean,
-                                     footerAction: () -> Unit) {
+    protected fun initCheckoutFooter(
+        actionNameResource: Int,
+        isDisplayingCartSummary: Boolean,
+        footerAction: () -> Unit
+    ) {
         findViewById<ViewGroup>(R.id.shopping_cart_footer)?.run {
-            footerView = FooterCartView(this,
-                                        actionNameResource = actionNameResource,
-                                        isDisplayingCartSummary = isDisplayingCartSummary,
-                                        actionCart = footerAction)
+            footerView = FooterCartView(
+                this,
+                actionNameResource = actionNameResource,
+                isDisplayingCartSummary = isDisplayingCartSummary,
+                actionCart = footerAction
+            )
         }
     }
 
@@ -117,15 +126,18 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
             setPositiveButton("OK") { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
-            setOnDismissListener(DialogInterface.OnDismissListener {
-                leaveFlow(LEAVE_FLOW_RESULT_CODE)
-            })
-
+            setOnDismissListener(
+                DialogInterface.OnDismissListener {
+                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                }
+            )
         }
     }
 
     fun displayCashbackAlertDialog() {
-        showBusinessExceptionDialog(getString(R.string.payment_cashback_alert_title), getString(R.string.payment_cashback_alert_message))
+        showBusinessExceptionDialog(
+            getString(R.string.payment_cashback_alert_title),
+            getString(R.string.payment_cashback_alert_message)
+        )
     }
-
 }

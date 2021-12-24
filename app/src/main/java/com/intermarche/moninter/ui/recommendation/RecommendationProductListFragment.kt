@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
@@ -14,7 +13,6 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_L
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
-import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -25,7 +23,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
-
 class RecommendationProductListFragment : BaseFragment() {
     companion object {
         private const val PRODUCT_ID_KEY = "product_id"
@@ -33,34 +30,33 @@ class RecommendationProductListFragment : BaseFragment() {
         private const val SCOPE_KEY = "scope"
         private const val IS_REPLACE_SCOPE = "isReplaceScope"
 
-
         @JvmStatic
         fun newInstance(productId: String, scope: RecommendationScope, isReplaceScope: Boolean) =
-                RecommendationProductListFragment().apply {
-                    arguments = Bundle().apply {
-                        putString(PRODUCT_ID_KEY, productId)
-                        putSerializable(SCOPE_KEY, scope)
-                        putSerializable(IS_REPLACE_SCOPE, isReplaceScope)
-                    }
+            RecommendationProductListFragment().apply {
+                arguments = Bundle().apply {
+                    putString(PRODUCT_ID_KEY, productId)
+                    putSerializable(SCOPE_KEY, scope)
+                    putSerializable(IS_REPLACE_SCOPE, isReplaceScope)
                 }
+            }
 
         fun newInstance(productList: List<Product>, scope: RecommendationScope) =
-                RecommendationProductListFragment().apply {
-                    arguments = Bundle().apply {
-                        putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
-                        putSerializable(SCOPE_KEY, scope)
-                        putSerializable(IS_REPLACE_SCOPE, false)
-
-                    }
+            RecommendationProductListFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
+                    putSerializable(SCOPE_KEY, scope)
+                    putSerializable(IS_REPLACE_SCOPE, false)
                 }
-
+            }
     }
 
     lateinit var binding: FragmentRecommendationProductListBinding
     private var productId: String? = null
     private lateinit var scope: RecommendationScope
     private var productList: List<Product>? = null
-    @Inject lateinit var viewModelFactoryBuilder: RecommendationListViewModelFactoryBuilder
+
+    @Inject
+    lateinit var viewModelFactoryBuilder: RecommendationListViewModelFactoryBuilder
 
     var isReplaceScope = false
     val viewModel: RecommendationListViewModel by viewModels {
@@ -91,10 +87,18 @@ class RecommendationProductListFragment : BaseFragment() {
         injector.appComponent().inject(this)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         // Inflate the layout for this fragment
-        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_recommendation_product_list, container, false)
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.fragment_recommendation_product_list,
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -110,37 +114,81 @@ class RecommendationProductListFragment : BaseFragment() {
                 activity?.finish()
             }
         }
-        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
-            addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
-                viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
-            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
-            tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
-        })
-        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
-            activity?.let { context ->
-                productLocal?.let {
-                    goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+        viewModel.onAddToCart.observe(
+            viewLifecycleOwner,
+            Observer { addToCartParams ->
+                addToShoppingCart(
+                    addToCartParams.product,
+                    tagManager = tagManager,
+                    isInDetails = true,
+                    productNutrition = addToCartParams.productNutrition,
+                    action = { quantity ->
+                        viewModel.updateItemQuantity(
+                            addToCartParams.product,
+                            quantity,
+                            offerId = addToCartParams.offerId
+                        )
+                    },
+                    isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                        listOf(addToCartParams.product)
+                    )
+                )
+                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
+            }
+        )
+        viewModel.onShowDetails.observe(
+            viewLifecycleOwner,
+            Observer { productLocal ->
+                activity?.let { context ->
+                    productLocal?.let {
+                        goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+                    }
                 }
             }
-        })
-        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer { quantityUpdateParams ->
-            activity?.let { context ->
-                quantityUpdateParams?.let { paramas ->
-                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, isProductReplace = isReplaceScope, offerId = paramas.offerId, stoFormat = null)
+        )
+        viewModel.onOpenQuantityPicker.observe(
+            viewLifecycleOwner,
+            Observer { quantityUpdateParams ->
+                activity?.let { context ->
+                    quantityUpdateParams?.let { paramas ->
+                        QuantityPickerDialog.show(
+                            context,
+                            paramas.product,
+                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
+                                ?: paramas.quantityIncrementCount,
+                            isProductReplace = isReplaceScope,
+                            offerId = paramas.offerId,
+                            stoFormat = null
+                        )
+                    }
                 }
             }
-        })
-        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer { params ->
-            activity?.let { context ->
-                params?.let {
-                    tagManager.sendAddToCartECom(it.product, context, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = it.productNutrition)
-                    tagManager.sendAddToSHoppingListInteractionEvent(context, it.product.idProduit)
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(product = it.product, fragmentManager = context.supportFragmentManager)
+        )
+        viewModel.onAddToShoppingListClick.observe(
+            viewLifecycleOwner,
+            Observer { params ->
+                activity?.let { context ->
+                    params?.let {
+                        tagManager.sendAddToCartECom(
+                            it.product,
+                            context,
+                            1,
+                            0,
+                            form = SHOPPING_LIST,
+                            isInDetails = true,
+                            productNutrition = it.productNutrition
+                        )
+                        tagManager.sendAddToSHoppingListInteractionEvent(
+                            context,
+                            it.product.idProduit
+                        )
+                        ChooseBetweenShoppingListsDialogFragment.newInstance(
+                            product = it.product,
+                            fragmentManager = context.supportFragmentManager
+                        )
+                    }
                 }
             }
-        })
+        )
     }
-
-
 }

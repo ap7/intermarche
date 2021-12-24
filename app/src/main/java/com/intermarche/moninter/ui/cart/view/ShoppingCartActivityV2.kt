@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.SNACK_BAR_INFO_CART
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
@@ -19,11 +18,11 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.SnackbarType.ERROR
-import com.intermarche.moninter.utils.SnackbarType.NORMAL
-import io.reactivex.disposables.Disposable
-import io.reactivex.rxkotlin.Observables
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
 import timber.log.Timber
 
@@ -40,62 +39,79 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
         swipeRefresh.setOnRefreshListener(::refreshData)
         viewModel.snackBarInfoStat.observe(this, {
             when (it) {
-                SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY -> displaySnackbar(messageResId = R.string.shopping_cart_payment_online_message, actionResId = R.string.ok, duration = Snackbar.LENGTH_INDEFINITE, snackbarType = SnackbarType.NORMAL, view = getSnackBarContainer()) {
+                SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY -> displaySnackbar(
+                    messageResId = R.string.shopping_cart_payment_online_message,
+                    actionResId = R.string.ok,
+                    duration = Snackbar.LENGTH_INDEFINITE,
+                    snackbarType = SnackbarType.NORMAL,
+                    view = getSnackBarContainer()
+                ) {
                 }
                 SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED -> {
-                    displaySnackbar(messageResId = R.string.shopping_cart_substion_enable_message, actionResId = R.string.modify, duration = 3000, snackbarType = SnackbarType.ERROR, view = getSnackBarContainer()) {
+                    displaySnackbar(
+                        messageResId = R.string.shopping_cart_substion_enable_message,
+                        actionResId = R.string.modify,
+                        duration = 3000,
+                        snackbarType = SnackbarType.ERROR,
+                        view = getSnackBarContainer()
+                    ) {
                         viewModel.updateCartItmSubstition(false)
                     }
                     viewModel.updateAlertUserSubstitutionTimesCount()
                 }
                 null -> {
-
                 }
             }
         })
-
-
     }
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {
         return rootView.let { rootView ->
-            ShoppingCartViewV2(FilledCartViewV2(rootView.findViewById(R.id.filled_view),
-                                                { showQuantityPicker(it) },
-                                                ::onDeleteProduct,
-                                                { showProductCategory(it) },
-                                                ::replaceProduct,
-                                                ::onSubstitutionClicked,
-                                                ::onCommentClicked,
-                                                deleteUnavailableItems = ::onDeleteUnavailableItems,
-                                                onProductClicked = {
-                                                    //In the case where the user add the product from product details
-                                                    if (recommendationsSet) {
-                                                        reCallStep1AfterRecommendation = true
-                                                    }
-                                                    goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
-                                                },
-                                                ::showFidelityIncentiveDialog,
-                                                onClearCart = { sellerId, sellerName ->
-                                                    showClearCartConfirmDialog(sellerId, sellerName)
-                                                }),
-                               EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
-                               NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
-                               shopping_cart_v2_footer.apply {
-                                   setLifecycleOwner(this@ShoppingCartActivityV2)
-                                   setNextText(R.string.op_cart_footer_validate) {
-                                       if (recommendationsSet) {
-                                           nextStepAfterRecommendation()
-                                       } else {
-                                           validateUserStatus()
-                                       }
-                                   }
-                               },
-                               onStateChange = {
-                                   invalidateOptionsMenu()
-                               })
+            ShoppingCartViewV2(
+                FilledCartViewV2(
+                    rootView.findViewById(R.id.filled_view),
+                    { showQuantityPicker(it) },
+                    ::onDeleteProduct,
+                    { showProductCategory(it) },
+                    ::replaceProduct,
+                    ::onSubstitutionClicked,
+                    ::onCommentClicked,
+                    deleteUnavailableItems = ::onDeleteUnavailableItems,
+                    onProductClicked = {
+                        // In the case where the user add the product from product details
+                        if (recommendationsSet) {
+                            reCallStep1AfterRecommendation = true
+                        }
+                        goTo(
+                            ProductDetailsActivity.createIntent(
+                                this,
+                                product = it,
+                                from = FROM_CART
+                            )
+                        )
+                    },
+                    ::showFidelityIncentiveDialog,
+                    onClearCart = { sellerId, sellerName ->
+                        showClearCartConfirmDialog(sellerId, sellerName)
+                    }
+                ),
+                EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
+                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
+                shopping_cart_v2_footer.apply {
+                    setLifecycleOwner(this@ShoppingCartActivityV2)
+                    setNextText(R.string.op_cart_footer_validate) {
+                        if (recommendationsSet) {
+                            nextStepAfterRecommendation()
+                        } else {
+                            validateUserStatus()
+                        }
+                    }
+                },
+                onStateChange = {
+                    invalidateOptionsMenu()
+                }
+            )
         }
-
-
     }
 
     override fun getSnackBarContainer(): View {
@@ -137,35 +153,56 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
         super.onResume()
 
         disposables += viewModel.observeShoppingCartV2()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               val sellerCartViewData = mutableListOf<SellerCartViewData>()
-                               it.third.forEach { entry ->
-                                   val shoppingCart = entry.value.a
-                                   val universes = entry.value.b
-                                   val benefits = entry.value.c
-                                   val animations = entry.value.d
-                                   if (entry.key == ITM_SELLER_ID) {
-                                       sellerCartViewData.add(0, SellerCartViewData(entry.key, ITM_SELLER_NAME, shoppingCart, universes, benefits, animations))
-                                   } else {
-                                       sellerCartViewData.add(SellerCartViewData(entry.key, shoppingCart.sellerName, shoppingCart, universes, benefits, animations))
-                                   }
-                               }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    val sellerCartViewData = mutableListOf<SellerCartViewData>()
+                    it.third.forEach { entry ->
+                        val shoppingCart = entry.value.a
+                        val universes = entry.value.b
+                        val benefits = entry.value.c
+                        val animations = entry.value.d
+                        if (entry.key == ITM_SELLER_ID) {
+                            sellerCartViewData.add(
+                                0,
+                                SellerCartViewData(
+                                    entry.key,
+                                    ITM_SELLER_NAME,
+                                    shoppingCart,
+                                    universes,
+                                    benefits,
+                                    animations
+                                )
+                            )
+                        } else {
+                            sellerCartViewData.add(
+                                SellerCartViewData(
+                                    entry.key,
+                                    shoppingCart.sellerName,
+                                    shoppingCart,
+                                    universes,
+                                    benefits,
+                                    animations
+                                )
+                            )
+                        }
+                    }
 
+                    isEcommerceAvailable = it.first
+                    (shoppingCartView as ShoppingCartViewV2).setData(
+                        isEcommerceAvailable,
+                        it.second,
+                        sellerCartViewData
+                    )
 
-                               isEcommerceAvailable = it.first
-                               (shoppingCartView as ShoppingCartViewV2).setData(isEcommerceAvailable, it.second, sellerCartViewData)
-
-                               disposables += viewModel.observeSnackBarState()
-                           },
-                           {
-                               Timber.e(it.toString())
-                           })
-
-
+                    disposables += viewModel.observeSnackBarState()
+                },
+                {
+                    Timber.e(it.toString())
+                }
+            )
     }
-
 
     override fun onPause() {
         dialog?.dismiss()
@@ -174,7 +211,6 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
         viewModel.updateValorizationNeeds(false)
         super.onPause()
     }
-
 
     override fun validateCart(isRetry: Boolean) {
         validate(isRetry)

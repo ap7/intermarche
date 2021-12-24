@@ -3,25 +3,23 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import android.view.Menu
-import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.checkout_recap_activity.*
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.checkout_recap_activity.*
 
 class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
     override var id: Int? = null
@@ -30,16 +28,18 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     companion object {
         const val PAYMENT_REQUEST_CODE = 1602
         const val SHOW_DELETE_MESSAGE_SNACK_BAR = "show_delete_snack_bar"
-        fun createIntent(source: Context, showDeleteMessage: Boolean = true) = source.intentFor<CheckoutRecapActivity>().apply {
-            putExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, showDeleteMessage)
-        }
+        fun createIntent(source: Context, showDeleteMessage: Boolean = true) =
+            source.intentFor<CheckoutRecapActivity>().apply {
+                putExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, showDeleteMessage)
+            }
     }
 
     var callbacks: OnValidationListener? = null
 
     private val disposable = CompositeDisposable()
 
-    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
 
     /* ******************* */
     /*      Lifecycle      */
@@ -50,12 +50,18 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         viewModel.updateFromCheckoutInfosRepository()
         intent?.getBooleanExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, false)?.let {
             if (it) {
-                displaySnackbar(message = getString(R.string.rayons_items_delet), view = root_checkout_recap, duration = Snackbar.LENGTH_SHORT)
+                displaySnackbar(
+                    message = getString(R.string.rayons_items_delet),
+                    view = root_checkout_recap,
+                    duration = Snackbar.LENGTH_SHORT
+                )
             }
         }
-        initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
-                           isDisplayingCartSummary = true,
-                           footerAction = ::validateDeliveryMethod)
+        initCheckoutFooter(
+            actionNameResource = R.string.delivery_cart_footer_next_action,
+            isDisplayingCartSummary = true,
+            footerAction = ::validateDeliveryMethod
+        )
 
         viewModel.form.pickedDeliveryMethod?.let { deliveryMethod ->
             if (savedInstanceState == null) {
@@ -63,18 +69,20 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
                     CheckoutRecapShippingFragment.newInstance() else CheckoutRecapFragment.newInstance()
                 callbacks = fragment
                 supportFragmentManager.beginTransaction()
-                        .add(R.id.checkout_recap_container, fragment)
-                        .commit()
+                    .add(R.id.checkout_recap_container, fragment)
+                    .commit()
             }
 
             viewModel.form.pickedSlot?.let {
                 tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
             }
         } ?: run {
-            CrashlyticsExceptionReporter.reportNotFatalException(Exception("picked delivery method null!"), "${this::class.java.simpleName}.injectAndInit()")
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                Exception("picked delivery method null!"),
+                "${this::class.java.simpleName}.injectAndInit()"
+            )
             finish()
         }
-
     }
 
     override fun onPause() {
@@ -113,21 +121,32 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         if (validationResult.value) {
             if (viewModel.needsShippingAddressUpdate) {
                 disposable += viewModel.updateAddressWithShippingInstructions()
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .doOnSubscribe { footerView?.startLoading() }
-                        .doFinally { footerView?.stopLoading() }
-                        .subscribe(::goToPayment, ::onSaveFailed)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { footerView?.startLoading() }
+                    .doFinally { footerView?.stopLoading() }
+                    .subscribe(::goToPayment, ::onSaveFailed)
             } else {
                 goToPayment()
             }
         } else {
-            showBusinessExceptionDialog(getString(R.string.delivery_fragment_validation_err_dialog_title), message = getString(validationResult.message), iconId = R.drawable.img_warning, cta = getString(R.string.delivery_fragment_validation_err_dialog_ok))
+            showBusinessExceptionDialog(
+                getString(R.string.delivery_fragment_validation_err_dialog_title),
+                message = getString(validationResult.message),
+                iconId = R.drawable.img_warning,
+                cta = getString(R.string.delivery_fragment_validation_err_dialog_ok)
+            )
         }
     }
 
     private fun onSaveFailed(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorString(resources = resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            throwable.toCommonErrorString(
+                resources = resources,
+                isWriteOperation = true
+            ),
+            Snackbar.LENGTH_LONG
+        )
     }
 
     private fun goToPayment() {
@@ -140,4 +159,3 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         fun isFormValid(): Boolean
     }
 }
-

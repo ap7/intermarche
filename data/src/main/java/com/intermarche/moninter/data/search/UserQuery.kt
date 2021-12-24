@@ -13,13 +13,14 @@ import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.sql.Timestamp
 
 @Entity(tableName = "user_query")
-data class UserQuery(@PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0,
-                     val query: String,
-                     val accountId: String,
-                     val timestamp: Long)
+data class UserQuery(
+    @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0,
+    val query: String,
+    val accountId: String,
+    val timestamp: Long
+)
 
 @Dao
 interface UserQueryDao {
@@ -43,7 +44,6 @@ interface UserQueryDao {
 
     @Delete
     fun deleteUserQueries(userQuery: List<UserQuery>): Single<Int>
-
 }
 
 fun UserQuery.toLastSearchQuery(): LastSearchQuery {

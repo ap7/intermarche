@@ -15,7 +15,11 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
         fun newInstance() = GotoStoreLocatorDialogFragment()
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.store_status_goto_locator_dialog, container, false)
     }
 
@@ -33,7 +37,12 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
 
     private fun gotoStoreLocator() {
         val context = context
-        if (isAdded && context != null) startActivity(StoreLocatorActivity.createIntent(context, DRIVE))
+        if (isAdded && context != null) startActivity(
+            StoreLocatorActivity.createIntent(
+                context,
+                DRIVE
+            )
+        )
         dismiss()
     }
 }

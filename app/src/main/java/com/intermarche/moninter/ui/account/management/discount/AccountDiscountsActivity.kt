@@ -13,13 +13,19 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.account_discount_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.account_discount_activity.*
 
-class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_discount_activity, type = NavigableActivity.Type.ACCOUNT, isRootActivity = false),
-        AccountDiscountsViewModel.Listener {
+class AccountDiscountsActivity :
+    NavigableActivity(
+        layoutId = R.layout.account_discount_activity,
+        type = NavigableActivity.Type.ACCOUNT,
+        isRootActivity = false
+    ),
+    AccountDiscountsViewModel.Listener {
 
-    @Inject lateinit var viewModelFactory: AccountDiscountsViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: AccountDiscountsViewModelFactory
     lateinit var viewModel: AccountDiscountsViewModel
 
     companion object {
@@ -65,36 +71,57 @@ class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_d
 
     private fun showMainFragment() {
         supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder, AccountDiscountsMainFragment.newInstance())
-                .commit()
+            .replace(R.id.fragment_placeholder, AccountDiscountsMainFragment.newInstance())
+            .commit()
     }
-
 
     override fun onShowCoupons() {
         supportFragmentManager.beginTransaction()
-                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
-                .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
-                .addToBackStack(null)
-                .commit()
+            .setCustomAnimations(
+                R.anim.slide_in_left,
+                R.anim.slide_out_left,
+                R.anim.slide_in_right,
+                R.anim.slide_out_right
+            )
+            .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onShowDiscountCodes() {
         supportFragmentManager.beginTransaction()
-                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
-                .replace(R.id.fragment_placeholder, AccountDiscountCodesFragment.newInstance())
-                .addToBackStack(null)
-                .commit()
+            .setCustomAnimations(
+                R.anim.slide_in_left,
+                R.anim.slide_out_left,
+                R.anim.slide_in_right,
+                R.anim.slide_out_right
+            )
+            .replace(R.id.fragment_placeholder, AccountDiscountCodesFragment.newInstance())
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onShowDiscountCodeDetails(code: BenefitCode) {
         supportFragmentManager.beginTransaction()
-                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right)
-                .replace(R.id.fragment_placeholder, AccountDiscountCodeDetailsFragment.newInstance(code))
-                .addToBackStack(null)
-                .commit()
+            .setCustomAnimations(
+                R.anim.slide_in_left,
+                R.anim.slide_out_left,
+                R.anim.slide_in_right,
+                R.anim.slide_out_right
+            )
+            .replace(
+                R.id.fragment_placeholder,
+                AccountDiscountCodeDetailsFragment.newInstance(code)
+            )
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onGlobalError(throwable: Throwable) {
-        displaySnackbar(message = throwable.toCommonErrorString(resources, true), duration = Snackbar.LENGTH_LONG, view = coordinator)
+        displaySnackbar(
+            message = throwable.toCommonErrorString(resources, true),
+            duration = Snackbar.LENGTH_LONG,
+            view = coordinator
+        )
     }
 }

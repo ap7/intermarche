@@ -36,7 +36,8 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
+class DeliveryMethodsActivity :
+    CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(
         SCREEN_EVENT_CHECKOUT_DRIVE_STEP,
@@ -56,6 +57,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     @Inject
     lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
+
     @Inject
     override lateinit var viewModel: CheckoutViewModel
 
@@ -95,18 +97,24 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     private fun onViewCreated() {
         mainViewModel.deliveryMethodsViewModel.observe(this, Observer { updateViews(it) })
-        mainViewModel.onCumbersomeDeletionEvent.observe(this, Observer {
-            leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
-        })
+        mainViewModel.onCumbersomeDeletionEvent.observe(
+            this,
+            Observer {
+                leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
+            }
+        )
         mainViewModel.actionNavigate.observe(this, ::navigate)
-        mainViewModel.finishWithResult.observe(this, Observer { (resultCode, synchronizedItems) ->
-            synchronizedItems?.let {
-                val intent = Intent()
-                intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, synchronizedItems)
-                setResult(resultCode, intent)
-            } ?: setResult(resultCode)
-            finish()
-        })
+        mainViewModel.finishWithResult.observe(
+            this,
+            Observer { (resultCode, synchronizedItems) ->
+                synchronizedItems?.let {
+                    val intent = Intent()
+                    intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, synchronizedItems)
+                    setResult(resultCode, intent)
+                } ?: setResult(resultCode)
+                finish()
+            }
+        )
     }
 
     private fun updateViews(deliveryMethodsViewModel: DeliveryMethodsViewModel) {
@@ -171,15 +179,27 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private fun navigate(redirection: DeliveryMethodsRedirections) {
         when (redirection) {
             is DeliveryServiceProviders ->
-                goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+                goTo(
+                    DeliveryServicesProvidersActivity.createIntent(this),
+                    INSTRUCTIONS_REQUEST_CODE
+                )
             is MKPPackagesSeller -> {
                 if (redirection.doFinish) {
                     finish()
                     goTo(PackagesSellerActivity.createIntent(this))
                 } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             }
-            is CheckoutRecap -> goTo(CheckoutRecapActivity.createIntent(this, redirection.showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
-            is RecapAddress -> goTo(RecapAddressActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+            is CheckoutRecap -> goTo(
+                CheckoutRecapActivity.createIntent(
+                    this,
+                    redirection.showMessageDelete
+                ),
+                INSTRUCTIONS_REQUEST_CODE
+            )
+            is RecapAddress -> goTo(
+                RecapAddressActivity.createIntent(this),
+                INSTRUCTIONS_REQUEST_CODE
+            )
             is DeliveryMethodsRedirections.PopupBag ->
                 OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
             is DeliveryMethodsRedirections.ClosedShelf -> {
@@ -195,8 +215,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 }
 
-private class DeliveryMethodsFragmentPagerAdapter(activity: FragmentActivity,
-                                                  private val viewModel: DeliveryMethodsViewModel) : FragmentStateAdapter(activity) {
+private class DeliveryMethodsFragmentPagerAdapter(
+    activity: FragmentActivity,
+    private val viewModel: DeliveryMethodsViewModel
+) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = viewModel.tabsCount
 
     override fun createFragment(position: Int): Fragment {
@@ -204,15 +226,18 @@ private class DeliveryMethodsFragmentPagerAdapter(activity: FragmentActivity,
 
         return when (deliveryMethod.accessMode) {
             AccessMode.DRIVE24 -> DeliverySlotsDrive24Fragment.newInstance(
-                    deliveryMethod = deliveryMethod,
-                    isInSingleMode = !viewModel.isManyTabs,
-                    cumbersome = viewModel.cumbersome)
+                deliveryMethod = deliveryMethod,
+                isInSingleMode = !viewModel.isManyTabs,
+                cumbersome = viewModel.cumbersome
+            )
             AccessMode.SHIPPING -> DeliverySlotsShippingFragment.newInstance(
-                    deliveryMethod = deliveryMethod,
-                    isInSingleMode = !viewModel.isManyTabs)
+                deliveryMethod = deliveryMethod,
+                isInSingleMode = !viewModel.isManyTabs
+            )
             else -> DeliverySlotsFragment.newInstance(
-                    deliveryMethod = deliveryMethod,
-                    isInSingleMode = !viewModel.isManyTabs)
+                deliveryMethod = deliveryMethod,
+                isInSingleMode = !viewModel.isManyTabs
+            )
         }
     }
 }

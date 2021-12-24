@@ -12,9 +12,7 @@ import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.utils.buildGson
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,7 +22,8 @@ import org.threeten.bp.ZonedDateTime
 
 @RunWith(MockitoJUnitRunner::class)
 class ProductToDatabaseEntityConverterTest {
-    @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
 
     private val gson: Gson = buildGson()
 
@@ -36,7 +35,6 @@ class ProductToDatabaseEntityConverterTest {
         FeatureFlippingLocal.init(mockPrefs)
         converter = ProductToDatabaseEntityConverter(gson)
     }
-
 
     @Test
     fun should_get_what_was_converted_when_unconvert() {
@@ -68,17 +66,58 @@ class ProductToDatabaseEntityConverterTest {
     fun should_succeed_when_data_has_benefits_of_all_kinds_legacy() {
         // Given
         FeatureFlippingLocal.isTesting = true
-        val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
-        val product = data.puProduct.copy(benefits = listOf(
+        val expirationDate = ZonedDateTime.now().withNano(0)
+            .withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
+        val product = data.puProduct.copy(
+            benefits = listOf(
                 CurrentlyBenefit(maxAllowedCount = 1, expirationDate = expirationDate),
                 CurrentlyBenefit(maxAllowedCount = null, expirationDate = expirationDate),
-                LoyaltyCardBenefit(maxAllowedCount = 1, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
-                LoyaltyCardBenefit(maxAllowedCount = null, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
-                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = 1, expirationDate = expirationDate),
-                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = null, expirationDate = expirationDate),
-                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = 19, expirationDate = expirationDate),
-                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = null, expirationDate = expirationDate)
-        ))
+                LoyaltyCardBenefit(
+                    maxAllowedCount = 1,
+                    expirationDate = expirationDate,
+                    type = AMOUNT,
+                    value = 1.0,
+                    amount = 5.0
+                ),
+                LoyaltyCardBenefit(
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate,
+                    type = AMOUNT,
+                    value = 1.0,
+                    amount = 5.0
+                ),
+                BundleDiscount(
+                    type = BundleDiscount.Type.UNIT,
+                    value = 5.0,
+                    amount = 7.0,
+                    bundleSize = 3,
+                    maxAllowedCount = 1,
+                    expirationDate = expirationDate
+                ),
+                BundleDiscount(
+                    type = BundleDiscount.Type.UNIT,
+                    value = 5.0,
+                    amount = 7.0,
+                    bundleSize = 3,
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate
+                ),
+                ImmediateReduction(
+                    type = PERCENTAGE,
+                    value = 3.0,
+                    amount = 11.0,
+                    maxAllowedCount = 19,
+                    expirationDate = expirationDate
+                ),
+                ImmediateReduction(
+                    type = PERCENTAGE,
+                    value = 3.0,
+                    amount = 11.0,
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate
+                )
+            )
+        )
         val json = converter.toJson(product)
 
         // When
@@ -92,17 +131,58 @@ class ProductToDatabaseEntityConverterTest {
     fun should_succeed_when_data_has_benefits_of_all_kinds() {
         // Given
         FeatureFlippingLocal.isTesting = true
-        val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
-        val product = data.puProduct.copy(benefits = listOf(
+        val expirationDate = ZonedDateTime.now().withNano(0)
+            .withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
+        val product = data.puProduct.copy(
+            benefits = listOf(
                 CurrentlyBenefit(maxAllowedCount = 1, expirationDate = expirationDate),
                 GoodDealBenefit(maxAllowedCount = null, expirationDate = expirationDate),
-                LoyaltyCardBenefit(maxAllowedCount = 1, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
-                LoyaltyCardBenefit(maxAllowedCount = null, expirationDate = expirationDate, type = AMOUNT, value = 1.0, amount = 5.0),
-                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = 1, expirationDate = expirationDate),
-                BundleDiscount(type = BundleDiscount.Type.UNIT, value = 5.0, amount = 7.0, bundleSize = 3, maxAllowedCount = null, expirationDate = expirationDate),
-                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = 19, expirationDate = expirationDate),
-                ImmediateReduction(type = PERCENTAGE, value = 3.0, amount = 11.0, maxAllowedCount = null, expirationDate = expirationDate)
-        ))
+                LoyaltyCardBenefit(
+                    maxAllowedCount = 1,
+                    expirationDate = expirationDate,
+                    type = AMOUNT,
+                    value = 1.0,
+                    amount = 5.0
+                ),
+                LoyaltyCardBenefit(
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate,
+                    type = AMOUNT,
+                    value = 1.0,
+                    amount = 5.0
+                ),
+                BundleDiscount(
+                    type = BundleDiscount.Type.UNIT,
+                    value = 5.0,
+                    amount = 7.0,
+                    bundleSize = 3,
+                    maxAllowedCount = 1,
+                    expirationDate = expirationDate
+                ),
+                BundleDiscount(
+                    type = BundleDiscount.Type.UNIT,
+                    value = 5.0,
+                    amount = 7.0,
+                    bundleSize = 3,
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate
+                ),
+                ImmediateReduction(
+                    type = PERCENTAGE,
+                    value = 3.0,
+                    amount = 11.0,
+                    maxAllowedCount = 19,
+                    expirationDate = expirationDate
+                ),
+                ImmediateReduction(
+                    type = PERCENTAGE,
+                    value = 3.0,
+                    amount = 11.0,
+                    maxAllowedCount = null,
+                    expirationDate = expirationDate
+                )
+            )
+        )
         val json = converter.toJson(product)
 
         // When

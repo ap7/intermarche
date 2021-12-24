@@ -28,22 +28,31 @@ import javax.inject.Inject
 /**
  * Edit an address.
  */
-class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity),
-        AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks, OnConnectionFailedListener {
+class AccountEditShippingAddressActivity :
+    BaseActivity(R.layout.account_address_edit_activity),
+    AccountEditShippingAddressMainFragment.Callbacks,
+    AccountEditShippingAddressRestrictZipcodeFragment.Callbacks,
+    OnConnectionFailedListener {
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
         private const val MARK_AS_FAVORITE_EXTRA = "MARK_AS_FAVORITE_EXTRA"
         private const val RESTRICT_TO_STORE_EXTRA = "RESTRICT_TO_STORE_EXTRA"
-        fun createIntent(source: Context, address: UserAddress? = null, markAsFavorite: Boolean = false, restrictToCurrentStore: Boolean = false): Intent =
-                source.intentFor<AccountEditShippingAddressActivity>().apply {
-                    address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
-                    putExtra(MARK_AS_FAVORITE_EXTRA, markAsFavorite)
-                    putExtra(RESTRICT_TO_STORE_EXTRA, restrictToCurrentStore)
-                }
+        fun createIntent(
+            source: Context,
+            address: UserAddress? = null,
+            markAsFavorite: Boolean = false,
+            restrictToCurrentStore: Boolean = false
+        ): Intent =
+            source.intentFor<AccountEditShippingAddressActivity>().apply {
+                address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
+                putExtra(MARK_AS_FAVORITE_EXTRA, markAsFavorite)
+                putExtra(RESTRICT_TO_STORE_EXTRA, restrictToCurrentStore)
+            }
     }
 
-    @Inject lateinit var vmFactory: EditShippingAddressAssets
+    @Inject
+    lateinit var vmFactory: EditShippingAddressAssets
     lateinit var sharedViewModel: AccountEditShippingAddressViewModel
     private var initialAddress: UserAddress? = null
     private var forceFavorite: Boolean = false
@@ -59,36 +68,58 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
 
         val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
 
+        val placeSearch = GooglePlaceSearch(
+            geocoder = Geocoder(this, Locale.getDefault()),
+            client = monInterApplication.placesClient
+        )
+        val locationSource = AndroidLocationSource(
+            this,
+            AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+        )
 
-        val placeSearch = GooglePlaceSearch(geocoder = Geocoder(this, Locale.getDefault()), client = monInterApplication.placesClient)
-        val locationSource = AndroidLocationSource(this,
-                                                   AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this)))
-
-        sharedViewModel = ViewModelProviders.of(this, AccountEditShippingAddressViewModelPlacesFactory(vmFactory, intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
-                ?: false, intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
-                                                                                                               ?: false, placeSearch, locationSource))
-                .get(AccountEditShippingAddressViewModel::class.java)
-
+        sharedViewModel = ViewModelProviders.of(
+            this,
+            AccountEditShippingAddressViewModelPlacesFactory(
+                vmFactory,
+                intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA),
+                intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
+                    ?: false,
+                intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
+                    ?: false,
+                placeSearch,
+                locationSource
+            )
+        )
+            .get(AccountEditShippingAddressViewModel::class.java)
 
         if (savedInstanceState == null) {
             if (restrictToCurrentStore && initialAddress == null) {
                 supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_placeholder,
-                                 AccountEditShippingAddressRestrictZipcodeFragment.newInstance(forceFavorite)
+                    .replace(
+                        R.id.fragment_placeholder,
+                        AccountEditShippingAddressRestrictZipcodeFragment.newInstance(forceFavorite)
 
-                        )
-                        .commit()
+                    )
+                    .commit()
             } else {
                 supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_placeholder, AccountEditShippingAddressMainFragment.newInstance(forceFavorite))
-                        .commit()
+                    .replace(
+                        R.id.fragment_placeholder,
+                        AccountEditShippingAddressMainFragment.newInstance(forceFavorite)
+                    )
+                    .commit()
             }
         }
-
     }
 
     override fun onSaveFailed(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorString(resources = resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            throwable.toCommonErrorString(
+                resources = resources,
+                isWriteOperation = true
+            ),
+            Snackbar.LENGTH_LONG
+        )
     }
 
     override fun onAddressSaved() {
@@ -104,9 +135,11 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     override fun onDeleteFailed(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorString(resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            throwable.toCommonErrorString(resources, isWriteOperation = true),
+            Snackbar.LENGTH_LONG
+        )
     }
-
 
     override fun onBackToZipcodeRestrictedPart() {
         supportFragmentManager.popBackStack()
@@ -114,10 +147,12 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
 
     override fun onZipcodeValidated(zipcodeView: View, cityView: View) {
         supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_placeholder,
-                         AccountEditShippingAddressMainFragment.newInstance(forceFavorite, true))
-                .addToBackStack(null)
-                .commit()
+            .replace(
+                R.id.fragment_placeholder,
+                AccountEditShippingAddressMainFragment.newInstance(forceFavorite, true)
+            )
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onBackPressed() {
@@ -131,6 +166,5 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
-
     }
 }

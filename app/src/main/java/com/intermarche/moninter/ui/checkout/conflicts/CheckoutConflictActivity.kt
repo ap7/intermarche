@@ -29,13 +29,16 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.shopping_cart_activity.*
 
-class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activity), OnDialogInteractionListener, ShouldFinishActivityListener {
+class CheckoutConflictActivity :
+    BaseActivity(R.layout.checkout_conflict_activity),
+    OnDialogInteractionListener,
+    ShouldFinishActivityListener {
 
-
-    @Inject lateinit var vmFactory: CheckoutConflictViewModelFactory
+    @Inject
+    lateinit var vmFactory: CheckoutConflictViewModelFactory
     lateinit var viewModel: CheckoutConflictViewModel
     private val bindings by bind<CheckoutConflictActivityBinding>(R.id.checkout_conflict_activity)
     private var conflictAdapter: CheckoutConflictAdapter? = null
@@ -46,7 +49,11 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
         private const val REPLACE_REQUEST_CODE = 170
         const val CODE_GO_TO_DELIVERY_METHODS = 171
 
-        fun createIntent(source: Activity, conflicts: CheckoutConflicts? = null, deliveries: Deliveries? = null): Intent {
+        fun createIntent(
+            source: Activity,
+            conflicts: CheckoutConflicts? = null,
+            deliveries: Deliveries? = null
+        ): Intent {
             val intent = source.intentFor<CheckoutConflictActivity>()
             intent.putExtra(CHECKOUT_CONFLICTS_PARAM, conflicts)
             intent.putExtra(DELIVERIES_PARAM, deliveries)
@@ -58,9 +65,20 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     /*   Quantity Picker   */
     /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = null, stoFormat = null)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(
+        this,
+        item.product,
+        item.quantityIncrementCount,
+        offerId = null,
+        stoFormat = null
+    )
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
@@ -68,13 +86,14 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
-        displaySnackbar(view = shopping_cart_snackbar_container,
-                        messageResId = R.string.shopping_cart_cancel_deletion_message,
-                        actionResId = R.string.shopping_cart_cancel_deletion_action,
-                        duration = Snackbar.LENGTH_LONG) {
+        displaySnackbar(
+            view = shopping_cart_snackbar_container,
+            messageResId = R.string.shopping_cart_cancel_deletion_message,
+            actionResId = R.string.shopping_cart_cancel_deletion_action,
+            duration = Snackbar.LENGTH_LONG
+        ) {
             viewModel.updateItemQuantity(product, oldQuantity)
         }
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,21 +105,24 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
             intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
         } else {
             intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
-                    ?: deliveries?.itmDeliveryMethods?.conflict
+                ?: deliveries?.itmDeliveryMethods?.conflict
         }
-
 
         if (checkoutConflicts != null) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
             title = getString(R.string.checkout_conflict_activity)
             injector.appComponent().inject(this)
             viewModel = getViewModel {
-                vmFactory.supply(deliveries = deliveries,
-                                 footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
-                                                                 actionNameResource = R.string.checkout_conflict_validation,
-                                                                 actionCart = ::onNextButtonClick),
-                                 tagContext = tagContext,
-                                 conflicts = checkoutConflicts)
+                vmFactory.supply(
+                    deliveries = deliveries,
+                    footerCartView = FooterCartView(
+                        findViewById(id.shopping_cart_footer),
+                        actionNameResource = R.string.checkout_conflict_validation,
+                        actionCart = ::onNextButtonClick
+                    ),
+                    tagContext = tagContext,
+                    conflicts = checkoutConflicts
+                )
             }
             bindings.model = viewModel
             viewModel.shouldFinishActivityListener = this
@@ -113,42 +135,65 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                 override fun onDeleteAll() = onDeleteUnavailableItems()
             }
 
-            viewModel.unavailableProductsList.observe(this, Observer {
+            viewModel.unavailableProductsList.observe(
+                this,
+                Observer {
 
-                if (bindings.rcvLstProducts.adapter == null) {
-                    conflictAdapter = CheckoutConflictAdapter(it, itemViewCallbacks)
-                    bindings.rcvLstProducts.apply {
-                        layoutManager = LinearLayoutManager(this@CheckoutConflictActivity)
-                        addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-                        ItemTouchHelper(SwipeDismissCallbacks(
-                                context = context,
-                                isDismissable = { position -> !(conflictAdapter?.getItem(position)?.isHeaderView)!! },
-                                deleteItem = { position ->
-                                    if (!(conflictAdapter?.getItem(position)?.isHeaderView)!!) {
-                                        conflictAdapter?.let { onDeleteProduct((it.getItem(position) as UiConflictCartItem).cartItem) }
-                                        conflictAdapter?.removeItemAt(position)
+                    if (bindings.rcvLstProducts.adapter == null) {
+                        conflictAdapter = CheckoutConflictAdapter(it, itemViewCallbacks)
+                        bindings.rcvLstProducts.apply {
+                            layoutManager = LinearLayoutManager(this@CheckoutConflictActivity)
+                            addItemDecoration(
+                                DividerItemDecoration(
+                                    context,
+                                    DividerItemDecoration.VERTICAL
+                                )
+                            )
+                            ItemTouchHelper(
+                                SwipeDismissCallbacks(
+                                    context = context,
+                                    isDismissable = { position ->
+                                        !(
+                                            conflictAdapter?.getItem(
+                                                position
+                                            )?.isHeaderView
+                                            )!!
+                                    },
+                                    deleteItem = { position ->
+                                        if (!(conflictAdapter?.getItem(position)?.isHeaderView)!!) {
+                                            conflictAdapter?.let {
+                                                onDeleteProduct(
+                                                    (
+                                                        it.getItem(
+                                                            position
+                                                        ) as UiConflictCartItem
+                                                        ).cartItem
+                                                )
+                                            }
+                                            conflictAdapter?.removeItemAt(position)
+                                        }
                                     }
-                                }
-                        )).attachToRecyclerView(this)
-                        adapter = conflictAdapter
-                    }
-                } else
-                    conflictAdapter?.updateData(it)
-
-            })
-
+                                )
+                            ).attachToRecyclerView(this)
+                            adapter = conflictAdapter
+                        }
+                    } else
+                        conflictAdapter?.updateData(it)
+                }
+            )
         } else {
             finish()
         }
-
     }
 
     private fun onDeleteUnavailableItems() {
         val undoRemove = viewModel.deleteUnavailableItems()
-        displaySnackbar(view = shopping_cart_snackbar_container,
-                        messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
-                        actionResId = R.string.shopping_cart_cancel_deletion_action,
-                        duration = Snackbar.LENGTH_LONG) {
+        displaySnackbar(
+            view = shopping_cart_snackbar_container,
+            messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
+            actionResId = R.string.shopping_cart_cancel_deletion_action,
+            duration = Snackbar.LENGTH_LONG
+        ) {
             viewModel.addListOfProductToCart(undoRemove)
         }
 
@@ -156,21 +201,43 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun replaceProduct(shoppingCartItem: Item) {
-        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_replace_product), eventLabel = shoppingCartItem.product.idProduit)
-        goTo(RecommendationActivity.createIntent(this, shoppingCartItem.product, isReplaceScope = true), REPLACE_REQUEST_CODE)
+        tagManager.tagEvent(
+            context = this,
+            appellant = getString(R.string.interaction_cart_replace_product),
+            eventLabel = shoppingCartItem.product.idProduit
+        )
+        goTo(
+            RecommendationActivity.createIntent(
+                this,
+                shoppingCartItem.product,
+                isReplaceScope = true
+            ),
+            REPLACE_REQUEST_CODE
+        )
     }
 
     private fun onDeleteProduct(shoppingCartItem: Item) {
-        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
+        cancellableRemoveFromShoppingCart(
+            shoppingCartItem.product,
+            shoppingCartItem.quantityIncrementCount
+        )
     }
 
     private fun onNextButtonClick() {
-        viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.map {
-            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = it)
-        }
+        viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()
+            ?.map { it.cartItem.product.idProduit }?.map {
+                tagManager.tagEvent(
+                    this,
+                    appellant = getString(R.string.interaction_cart_continue_without_replace),
+                    eventLabel = it
+                )
+            }
         when (val redirection = viewModel.getRedirectionOnActionButton()) {
             is ToDeliveryMethods -> {
-                finishActivity(code = CODE_GO_TO_DELIVERY_METHODS, intent = Intent().putExtra(DELIVERIES_PARAM, redirection.deliveries))
+                finishActivity(
+                    code = CODE_GO_TO_DELIVERY_METHODS,
+                    intent = Intent().putExtra(DELIVERIES_PARAM, redirection.deliveries)
+                )
             }
             is ToShoppingCart -> {
                 onDeleteUnavailableItems()
@@ -186,7 +253,6 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
         finish()
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
@@ -194,9 +260,11 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
                 viewModel.updateData()
-                displaySnackbar(messageResId = R.string.product_replace_success,
-                                duration = Snackbar.LENGTH_LONG,
-                                view = shopping_cart_snackbar_container)
+                displaySnackbar(
+                    messageResId = R.string.product_replace_success,
+                    duration = Snackbar.LENGTH_LONG,
+                    view = shopping_cart_snackbar_container
+                )
             }
         }
     }
@@ -204,5 +272,4 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     override fun onShouldFinishActivity() {
         finishActivity()
     }
-
 }

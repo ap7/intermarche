@@ -15,13 +15,13 @@ import androidx.room.util.TableInfo.ForeignKey
 import androidx.room.util.TableInfo.Index
 import com.intermarche.moninter.data.local.sqlite.SQLiteMigration
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
-import org.junit.rules.ExternalResource
 import java.io.Closeable
 import java.io.File
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.ResultSet
 import java.util.TreeMap
+import org.junit.rules.ExternalResource
 
 class MigrationHelper(private val dbName: String) : ExternalResource() {
 
@@ -37,7 +37,12 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
         jdbcHelper.close()
     }
 
-    fun runMigrationsAndValidate(dbToUpgrade: DatabaseBundle, toVersion: Int, validateDroppedTables: Boolean, vararg migrations: SQLiteMigration) {
+    fun runMigrationsAndValidate(
+        dbToUpgrade: DatabaseBundle,
+        toVersion: Int,
+        validateDroppedTables: Boolean,
+        vararg migrations: SQLiteMigration
+    ) {
         runMigrations(dbToUpgrade, toVersion, *migrations)
         validateMigration(loadSchema(toVersion).database, validateDroppedTables)
     }
@@ -50,14 +55,23 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
 
     fun executeQuery(sql: String) = jdbcHelper.execute(sql)
 
-    private fun runMigrations(dbToUpgrade: DatabaseBundle, toVersion: Int, vararg migrations: SQLiteMigration) {
+    private fun runMigrations(
+        dbToUpgrade: DatabaseBundle,
+        toVersion: Int,
+        vararg migrations: SQLiteMigration
+    ) {
         val roomMigrationMapping = migrations.associateBy { it.toRoomMigration() }
-        val migrationContainer = MigrationContainer().apply { addMigrations(*roomMigrationMapping.keys.toTypedArray()) }
+        val migrationContainer =
+            MigrationContainer().apply { addMigrations(*roomMigrationMapping.keys.toTypedArray()) }
         val roomMigrations = migrationContainer.findMigrationPath(dbToUpgrade.version, toVersion)
-        roomMigrations?.map(roomMigrationMapping::get)?.flatMap { it!!.migrate() }?.forEach { jdbcHelper.execute(it) }
+        roomMigrations?.map(roomMigrationMapping::get)?.flatMap { it!!.migrate() }
+            ?.forEach { jdbcHelper.execute(it) }
     }
 
-    private fun validateMigration(expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean) {
+    private fun validateMigration(
+        expectedDatabase: DatabaseBundle,
+        validateDroppedTables: Boolean
+    ) {
         val tables = expectedDatabase.entitiesByTableName
         val diffErrors = arrayListOf<Pair<TableInfo, TableInfo>>()
         tables.values.forEach { entity ->
@@ -69,15 +83,19 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
         }
         if (diffErrors.isNotEmpty()) {
             val errorStringBuilder = StringBuilder("Migration failed")
-            diffErrors.forEach { (expected, found) -> errorStringBuilder.append("\n\n\n\nexpected:$expected \n\nfound:$found") }
+            diffErrors.forEach { (expected, found) ->
+                errorStringBuilder.append("\n\n\n\nexpected:$expected \n\nfound:$found")
+            }
             errorStringBuilder.append("\n\n\n\n")
             throw IllegalStateException(errorStringBuilder.toString())
         }
         if (validateDroppedTables) {
             // now ensure tables that should be removed are removed.
             jdbcHelper.executeQuery(
-                    "SELECT name FROM sqlite_master WHERE type='table'" +
-                            " AND name NOT IN('${Room.MASTER_TABLE_NAME}', 'android_metadata', 'sqlite_sequence')").use {
+                "SELECT name FROM sqlite_master WHERE type='table'" +
+                    " AND name NOT IN('${Room.MASTER_TABLE_NAME}', " +
+                    "'android_metadata', 'sqlite_sequence')"
+            ).use {
 
                 it.forEach { rs ->
                     val tableName = rs.getString("name")
@@ -90,7 +108,10 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
     }
 
     private fun loadSchema(version: Int): SchemaBundle {
-        val schemaStream = Thread.currentThread().contextClassLoader.getResourceAsStream("schemas/${MonInterDatabase::class.java.canonicalName}/$version.json")
+        val schemaStream =
+            Thread.currentThread().contextClassLoader.getResourceAsStream(
+                "schemas/${MonInterDatabase::class.java.canonicalName}/$version.json"
+            )
         return SchemaBundle.deserialize(schemaStream)
     }
 
@@ -100,9 +121,9 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
 
         init {
             Class.forName("org.sqlite.JDBC")
-            connection = DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}").apply { autoCommit = false }
+            connection = DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}")
+                .apply { autoCommit = false }
         }
-
 
         fun executeQuery(sql: String): ResultSet = connection.executeQuery(sql)
 
@@ -114,7 +135,6 @@ class MigrationHelper(private val dbName: String) : ExternalResource() {
             connection.close()
         }
     }
-
 }
 
 private fun EntityBundle.toTableInfo(): TableInfo {
@@ -123,15 +143,22 @@ private fun EntityBundle.toTableInfo(): TableInfo {
 
 private fun EntityBundle.toColumnMap(): Map<String, TableInfo.Column> {
     return fields
-            .map { field -> TableInfo.Column(field.columnName, field.affinity, field.isNonNull, primaryKey.findPosition(field)) }
-            .associateBy { column -> column.name }
+        .map { field ->
+            TableInfo.Column(
+                field.columnName,
+                field.affinity,
+                field.isNonNull,
+                primaryKey.findPosition(field)
+            )
+        }
+        .associateBy { column -> column.name }
 }
 
 private fun PrimaryKeyBundle.findPosition(field: FieldBundle): Int {
     return columnNames
-            .mapIndexed { index, columnName -> index to columnName }
-            .find { (_, columnName) -> field.columnName.equals(columnName, ignoreCase = true) }
-            ?.let { (index, _) -> index + 1 } ?: 0
+        .mapIndexed { index, columnName -> index to columnName }
+        .find { (_, columnName) -> field.columnName.equals(columnName, ignoreCase = true) }
+        ?.let { (index, _) -> index + 1 } ?: 0
 }
 
 private fun List<ForeignKeyBundle>?.toForeignKeys(): Set<TableInfo.ForeignKey> {
@@ -140,9 +167,13 @@ private fun List<ForeignKeyBundle>?.toForeignKeys(): Set<TableInfo.ForeignKey> {
     }
     return fold(hashSetOf()) { set, foreignKeyBundle ->
         set.apply {
-            add(TableInfo.ForeignKey(foreignKeyBundle.table,
-                                     foreignKeyBundle.onDelete, foreignKeyBundle.onUpdate,
-                                     foreignKeyBundle.columns, foreignKeyBundle.referencedColumns))
+            add(
+                TableInfo.ForeignKey(
+                    foreignKeyBundle.table,
+                    foreignKeyBundle.onDelete, foreignKeyBundle.onUpdate,
+                    foreignKeyBundle.columns, foreignKeyBundle.referencedColumns
+                )
+            )
         }
     }
 }
@@ -163,7 +194,6 @@ fun Connection.read(tableName: String): TableInfo {
     return TableInfo(tableName, columns, foreignKeys, indices)
 }
 
-
 private fun Connection.readForeignKeys(tableName: String): Set<ForeignKey> {
     val foreignKeyQuery = "PRAGMA foreign_key_list('$tableName')"
     // this seems to return everything in order but it is not documented so better be safe
@@ -182,13 +212,15 @@ private fun Connection.readForeignKeys(tableName: String): Set<ForeignKey> {
                         refColumns.add(it.to)
                     }
                 }
-                foreignKeys.add(ForeignKey(
+                foreignKeys.add(
+                    ForeignKey(
                         cursor.getString("table"),
                         cursor.getString("on_delete"),
                         cursor.getString("on_update"),
                         myColumns,
                         refColumns
-                ))
+                    )
+                )
             }
             foreignKeys
         }
@@ -198,12 +230,14 @@ private fun Connection.readForeignKeys(tableName: String): Set<ForeignKey> {
 private fun ResultSet.readForeignKeyFieldMappings(): List<ForeignKeyWithSequence> {
     return fold(arrayListOf<ForeignKeyWithSequence>()) { result, cursor ->
         result.apply {
-            add(ForeignKeyWithSequence(
+            add(
+                ForeignKeyWithSequence(
                     cursor.getInt("id"),
                     cursor.getInt("seq"),
                     cursor.getString("from"),
                     cursor.getString("to")
-            ))
+                )
+            )
         }
     }.apply { sort() }
 }
@@ -243,13 +277,17 @@ private fun Connection.readIndex(name: String, unique: Boolean): Index {
     }
 }
 
-
 /**
  * Temporary data holder for a foreign key row in the pragma result. We need this to ensure
  * sorting in the generated foreign key object.
  *
  */
-internal class ForeignKeyWithSequence(val mId: Int, val sequence: Int, val from: String, val to: String) : Comparable<ForeignKeyWithSequence> {
+internal class ForeignKeyWithSequence(
+    val mId: Int,
+    val sequence: Int,
+    val from: String,
+    val to: String
+) : Comparable<ForeignKeyWithSequence> {
 
     override fun compareTo(o: ForeignKeyWithSequence): Int {
         val idCmp = mId - o.mId
@@ -273,7 +311,6 @@ private inline fun ResultSet.forEach(f: (ResultSet) -> Unit) {
         f(this)
     }
 }
-
 
 private fun Connection.executeQuery(sql: String) = createStatement().executeQuery(sql)
 

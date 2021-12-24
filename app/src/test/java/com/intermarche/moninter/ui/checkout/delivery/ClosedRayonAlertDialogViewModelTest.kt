@@ -4,24 +4,19 @@ import android.content.Context
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
-import org.mockito.Mock
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import com.intermarche.moninter.ui.product.Data
 import org.threeten.bp.ZonedDateTime
-
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -45,30 +40,53 @@ class ClosedRayonAlertDialogViewModelTest {
         rayonsLabelsOne = listOf<String>("pain")
         rayonsLabelTwo = listOf<String>("pain", "poisson")
         rayonsLabelThree = listOf("pain", "poisson", "viande")
-        oneItemList = listOf<Item>(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true))
-        twoItemList = listOf(Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
-                             Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
+        oneItemList = listOf<Item>(
+            Item(
+                product = product.copy(idProduit = "1", isCumbersome = false),
+                quantityIncrementCount = 3,
+                acceptsSubstitution = product.isSubstitutable,
+                isSynced = true
+            )
+        )
+        twoItemList = listOf(
+            Item(
+                product = product.copy(idProduit = "1", isCumbersome = false),
+                quantityIncrementCount = 3,
+                acceptsSubstitution = product.isSubstitutable,
+                isSynced = true
+            ),
+            Item(
+                product = product.copy(idProduit = "2", isCumbersome = true),
+                quantityIncrementCount = 2,
+                acceptsSubstitution = product.isSubstitutable,
+                isSynced = true
+            )
+        )
     }
 
     private fun buildTimeSlot(rayonsLabels: List<String>): DeliveryMethod.TimeSlot {
         val start = ZonedDateTime.now().withDayOfYear(1)
-                .withYear(2018)
-                .withHour(17)
-                .withMinute(0)
+            .withYear(2018)
+            .withHour(17)
+            .withMinute(0)
 
-        return DeliveryMethod.TimeSlot(start = start,
-                end = start.plusHours(2),
-                id = 40058,
-                fees = 0.0,
-                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
-                status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                freeShipping = true,
-                rayonTimeSlots = rayonsLabels.map {
-                    DeliveryMethod.RayonTimeSlot(id = 1,
-                            labelRayon = it,
-                            productsIds = null,
-                            open = null)
-                })
+        return DeliveryMethod.TimeSlot(
+            start = start,
+            end = start.plusHours(2),
+            id = 40058,
+            fees = 0.0,
+            type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+            status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
+            freeShipping = true,
+            rayonTimeSlots = rayonsLabels.map {
+                DeliveryMethod.RayonTimeSlot(
+                    id = 1,
+                    labelRayon = it,
+                    productsIds = null,
+                    open = null
+                )
+            }
+        )
     }
 
     @Test
@@ -80,7 +98,7 @@ class ClosedRayonAlertDialogViewModelTest {
         // When
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.setupTitle(context)).contains("Un produit")
         Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
     }
@@ -92,7 +110,7 @@ class ClosedRayonAlertDialogViewModelTest {
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
         Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
     }
@@ -104,8 +122,7 @@ class ClosedRayonAlertDialogViewModelTest {
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
-
-        //Then
+        // Then
         Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
         Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
         Truth.assertThat(viewModel.setupTitle(context)).contains("pain et poisson")
@@ -118,10 +135,9 @@ class ClosedRayonAlertDialogViewModelTest {
         given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
-        //Then
+        // Then
         Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
         Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
         Truth.assertThat(viewModel.setupTitle(context)).contains("pain, poisson et viande")
     }
-
 }

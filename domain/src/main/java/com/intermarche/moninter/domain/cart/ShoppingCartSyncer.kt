@@ -18,7 +18,6 @@ abstract class ShoppingCartSyncer : StartAppWorker() {
      */
     abstract fun initialize()
 
-
     /**
      * Notify the syncer that it could be interesting to trigger a synchro.
      */
@@ -39,5 +38,4 @@ abstract class ShoppingCartSyncer : StartAppWorker() {
     abstract fun retryStep1withBlockingCall(): Observable<Deliveries>
 
     abstract fun retryStepOneWithBlockingCallV2(): Observable<Deliveries>
-
 }

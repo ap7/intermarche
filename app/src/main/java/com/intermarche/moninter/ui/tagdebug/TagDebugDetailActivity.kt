@@ -4,14 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.ActivityTagDebugBinding
 import com.intermarche.moninter.databinding.ActivityTagDebugDetailBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import java.util.ArrayList
 import javax.inject.Inject
 
 class TagDebugDetailActivity : BaseActivity(layoutId = R.layout.activity_tag_debug_detail) {
@@ -22,7 +20,10 @@ class TagDebugDetailActivity : BaseActivity(layoutId = R.layout.activity_tag_deb
 
         fun createIntent(context: Context, tagList: List<String>, title: String): Intent {
             return context.intentFor<TagDebugDetailActivity>().apply {
-                putStringArrayListExtra(TAG_LIST_DETAIL, ArrayList<String>().apply { addAll(tagList) })
+                putStringArrayListExtra(
+                    TAG_LIST_DETAIL,
+                    ArrayList<String>().apply { addAll(tagList) }
+                )
                 putExtra(TAG_LIST_DETAIL_TITLE, title)
             }
         }
@@ -53,12 +54,10 @@ class TagDebugDetailActivity : BaseActivity(layoutId = R.layout.activity_tag_deb
             toolbar?.title = it
             setSupportActionBar(toolbar)
         }
-
     }
 
     override fun onSupportNavigateUp(): Boolean {
         onBackPressed()
         return true
     }
-
 }

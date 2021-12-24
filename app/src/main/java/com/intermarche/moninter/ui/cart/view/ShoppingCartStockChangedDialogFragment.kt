@@ -18,7 +18,6 @@ import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Locale
 
-
 class ShoppingCartStockChangedDialogFragment : DialogFragment() {
 
     lateinit var binding: ShoppingCartStockChangedDialogBinding
@@ -28,22 +27,38 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
         super.onCreate(savedInstanceState)
         val items = arguments?.getParcelableArrayList<ShoppingCart.Item>(ITEMS_KEY)
         activity?.applicationContext?.let { context ->
-            viewModel = ShoppingCartStockChangedDialogViewModel(items?.map {
-                ProductItemViewModel(cellModel = it.product.toCellModel(it, locale = Locale.FRANCE, resources = AndroidResources(context)),
+            viewModel = ShoppingCartStockChangedDialogViewModel(
+                items?.map {
+                    ProductItemViewModel(
+                        cellModel = it.product.toCellModel(
+                            it,
+                            locale = Locale.FRANCE,
+                            resources = AndroidResources(context)
+                        ),
                         expandedViews = mutableSetOf(),
                         resources = AndroidResources(context),
                         readOnly = true,
                         listener = null,
-                        isEditable = false)
-            } ?: emptyList())
-
+                        isEditable = false
+                    )
+                } ?: emptyList()
+            )
         } ?: kotlin.run {
             dismiss()
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.shopping_cart_stock_changed_dialog, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.shopping_cart_stock_changed_dialog,
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -54,7 +69,6 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
             binding.dialogButton?.setOnClickListener {
                 dismiss()
             }
-
         } else {
             dismiss()
         }
@@ -84,6 +98,5 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
         }
     }
 }
-
 
 data class ShoppingCartStockChangedDialogViewModel(val items: List<ProductItemViewModel>)

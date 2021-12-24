@@ -8,7 +8,8 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 
-class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Context) : NotificationRepository {
+class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Context) :
+    NotificationRepository {
 
     private val notificationContent = mutableMapOf<String, BatchInboxNotificationContent>()
 
@@ -21,7 +22,16 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
     }
 
     private fun Map.Entry<String, BatchInboxNotificationContent>.toModel(): NotificationModel {
-        return NotificationModel(value.isUnread, value.title, value.body, value.pushPayload.getBigPictureURL(context), value.date, value.pushPayload.deeplink, value.notificationIdentifier, landingMessage = if (value.pushPayload.hasLandingMessage()) value.pushPayload.landingMessage else null)
+        return NotificationModel(
+            value.isUnread,
+            value.title,
+            value.body,
+            value.pushPayload.getBigPictureURL(context),
+            value.date,
+            value.pushPayload.deeplink,
+            value.notificationIdentifier,
+            landingMessage = if (value.pushPayload.hasLandingMessage()) value.pushPayload.landingMessage else null
+        )
     }
 
     override fun getAvailableNotifications(): List<NotificationModel> {
@@ -44,7 +54,11 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
     override fun fetchNotifications(): Observable<List<NotificationModel>> {
         val publisher = PublishSubject.create<List<NotificationModel>>()
         fetcher.fetchNewNotifications(object : BatchInboxFetcher.OnNewNotificationsFetchedListener {
-            override fun onFetchSuccess(content: MutableList<BatchInboxNotificationContent>, p1: Boolean, p2: Boolean) {
+            override fun onFetchSuccess(
+                content: MutableList<BatchInboxNotificationContent>,
+                p1: Boolean,
+                p2: Boolean
+            ) {
                 val list = getFetchedNotifications(content)
                 publisher.onNext(list)
             }

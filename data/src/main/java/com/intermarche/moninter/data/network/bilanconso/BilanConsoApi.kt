@@ -10,25 +10,24 @@ interface BilanConsoApi {
 
     @GET("customers/{accountId}/savings")
     fun getSavings(
-            @Path("accountId") accountId: String,
-            @Query("previousMonths") previousMonths: Int?,
-            @Query("year") year: Int?
+        @Path("accountId") accountId: String,
+        @Query("previousMonths") previousMonths: Int?,
+        @Query("year") year: Int?
     ): Single<BilanConsoSavingsJson>
-
-
 
     @GET("customers/{accountId}/reports")
     fun getReports(
-            @Path("accountId") accountId: String,
-            @Query("previousMonths") previousMonths: Int?,
-            @Query("year") year: Int?): Single<BilanConsoReportsJson>
+        @Path("accountId") accountId: String,
+        @Query("previousMonths") previousMonths: Int?,
+        @Query("year") year: Int?
+    ): Single<BilanConsoReportsJson>
 
     @GET("products/customers/{accountId}/alternatives_products")
     fun getProductsByScore(
-            @Path("accountId") accountId: String,
-            @Query("category") scoreKey: String,
-            @Query("previousMonths") previousMonths: Int?,
-            @Query("year") year: Int?,
-            @Query("storeId") pdvId: String
+        @Path("accountId") accountId: String,
+        @Query("category") scoreKey: String,
+        @Query("previousMonths") previousMonths: Int?,
+        @Query("year") year: Int?,
+        @Query("storeId") pdvId: String
     ): Single<List<ProductJson>>
 }

@@ -20,29 +20,27 @@ internal class ConfigBuilder(private val featureFlippingFile: File) {
 
     fun build(fileName: String): TypeSpec {
 
-
         val featureFlippingJson = featureFlippingFile.readText()
-
 
         if (featureFlippingJson.isEmpty()) {
             throw IllegalStateException("Resource debug file $fileName is empty")
         }
 
-
         val ffModel = Gson().fromJson(featureFlippingJson, FeaturesData::class.java)
 
         return TypeSpec.objectBuilder(fileName)
-                .addFunctions(ffModel.features)
-                .addProperty(PropertySpec.builder("defaultValues", List::class.parameterizedBy(Feature::class))
-                                     .mutable(false)
-                                     .initializer("%L", "listOf<Feature>(\n${ffModel.toFormattedString()})")
-                                     .build())
-
-                .build()
+            .addFunctions(ffModel.features)
+            .addProperty(
+                PropertySpec.builder("defaultValues", List::class.parameterizedBy(Feature::class))
+                    .mutable(false)
+                    .initializer("%L", "listOf<Feature>(\n${ffModel.toFormattedString()})")
+                    .build()
+            )
+            .build()
     }
 
-    private fun FeaturesData.toFormattedString(): String = this.features.joinToString(separator = ",\n") { it.toFormattedString() }
-
+    private fun FeaturesData.toFormattedString(): String =
+        this.features.joinToString(separator = ",\n") { it.toFormattedString() }
 
     private fun Feature.toFormattedString(): String {
         return "Feature(id=\"${this.id}\",\n name=\"${this.name}\" ,\n isEnabled=${this.isEnabled})"
@@ -52,32 +50,39 @@ internal class ConfigBuilder(private val featureFlippingFile: File) {
 
         features.forEach {
 
-
             val functionName = getFeatureFunName(it.id)
 
+            addFunction(
+                FunSpec.builder("is${functionName}Enabled") // 2
+                    .returns(BOOLEAN) // 4
+                    .addStatement("return FeatureFlippingLocal.isFeatureActivated(\"${it.id}\")") // 5
+                    .build()
+            )
 
-            addFunction(FunSpec.builder("is${functionName}Enabled") // 2
-                                .returns(BOOLEAN) // 4
-                                .addStatement("return FeatureFlippingLocal.isFeatureActivated(\"${it.id}\")") // 5
-                                .build())
-
-            addFunction(FunSpec.builder("get${functionName}Id") // 2
-                                .returns(STRING) // 4
-                                .addStatement("return \"${it.id}\"") // 5
-                                .build())
-
+            addFunction(
+                FunSpec.builder("get${functionName}Id") // 2
+                    .returns(STRING) // 4
+                    .addStatement("return \"${it.id}\"") // 5
+                    .build()
+            )
         }
     }
 
     private fun getFeatureFunName(nameOrigin: String): String {
-        var functionName = nameOrigin.lowercase(Locale.US).removePrefix(TEMPORARY_FEATURE_PREFIX + "_").replace("_", " ")
+        var functionName =
+            nameOrigin.lowercase(Locale.US).removePrefix(TEMPORARY_FEATURE_PREFIX + "_")
+                .replace("_", " ")
         functionName = functionName.replaceRange(0, 1, functionName[0].uppercase().toString())
 
         var cursor = 0
         while (cursor < functionName.length) {
             while (functionName[cursor].isWhitespace()) {
                 if (functionName.length > cursor + 1) {
-                    functionName = functionName.replaceRange(cursor, cursor + 2, functionName[cursor + 1].uppercase())
+                    functionName = functionName.replaceRange(
+                        cursor,
+                        cursor + 2,
+                        functionName[cursor + 1].uppercase()
+                    )
                 } else {
                     functionName = functionName.replaceRange(cursor, cursor + 1, "")
                 }

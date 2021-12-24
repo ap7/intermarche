@@ -11,7 +11,6 @@ import com.intermarche.moninter.databinding.VouchersActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.PartialLoadException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -25,12 +24,15 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.vouchers_activity.*
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
+import kotlinx.android.synthetic.main.vouchers_activity.*
+import timber.log.Timber
 
-class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), UserVouchersListener {
+class DownloadableVouchersActivity :
+    BaseActivity(R.layout.vouchers_activity),
+    UserVouchersListener {
 
     companion object {
         private const val EXTRA_SHOW_LOADED_VOUCHERS: String = "showLoadedVouchers"
@@ -49,9 +51,9 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         private const val TAB_LOADED_POSITION = 1
     }
 
-    @Inject lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
+    @Inject
+    lateinit var userVouchersViewModelFactory: UserVouchersViewModelFactory
     private lateinit var viewModel: UserVouchersViewModel
-
 
     /* *********************************************
      * Lifecycle
@@ -81,17 +83,21 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     }
 
     private val availableVouchersFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_AVAILABLE_VOUCHERS) ?: AvailableVouchersFragment.newInstance()
+        supportFragmentManager.findFragmentByTag(TAG_AVAILABLE_VOUCHERS)
+            ?: AvailableVouchersFragment.newInstance()
     }
 
     private val loadedVouchersFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_LOADED_VOUCHERS) ?: LoadedVouchersFragment.newInstance()
+        supportFragmentManager.findFragmentByTag(TAG_LOADED_VOUCHERS)
+            ?: LoadedVouchersFragment.newInstance()
     }
     private val filtersFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS) ?: VouchersFiltersFragment.newInstance()
+        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS)
+            ?: VouchersFiltersFragment.newInstance()
     }
     private val filtersListFragment by unsafeLazy {
-        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST) ?: VouchersFiltersListFragment.newInstance()
+        supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST)
+            ?: VouchersFiltersListFragment.newInstance()
     }
 
     override fun onStart() {
@@ -134,19 +140,22 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         }
 
         supportFragmentManager
-                .beginTransaction()
-                .replace(R.id.fragment_placeholder, availableVouchersFragment, TAG_AVAILABLE_VOUCHERS)
-                .commit()
+            .beginTransaction()
+            .replace(R.id.fragment_placeholder, availableVouchersFragment, TAG_AVAILABLE_VOUCHERS)
+            .commit()
 
-        //Wait for 1sec to send tag, for view model to get vouchers from repository
+        // Wait for 1sec to send tag, for view model to get vouchers from repository
         compositeDisposable += Observable.timer(1L, SECONDS)
-                .subscribeOn(ItmSchedulers.computation())
-                .subscribe({
-                               tagManager.sendAvailableVouchersShown(viewModel.loadedCountViewModel.full)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.timer()")
-                           })
+            .subscribeOn(ItmSchedulers.computation())
+            .subscribe({
+                tagManager.sendAvailableVouchersShown(viewModel.loadedCountViewModel.full)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.timer()"
+                )
+            })
     }
 
     /**
@@ -156,17 +165,17 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     private fun showFilterFragment() {
         if (supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS)?.isVisible == true) return
         supportFragmentManager
-                .beginTransaction()
-                .replace(R.id.fragment_filter, filtersFragment, TAG_VOUCHERS_FILTERS)
-                .commit()
+            .beginTransaction()
+            .replace(R.id.fragment_filter, filtersFragment, TAG_VOUCHERS_FILTERS)
+            .commit()
     }
 
     private fun showFilterListFragment() {
         if (supportFragmentManager.findFragmentByTag(TAG_VOUCHERS_FILTERS_LIST)?.isVisible == true) return
         supportFragmentManager
-                .beginTransaction()
-                .replace(R.id.fragment_filter, filtersListFragment, TAG_VOUCHERS_FILTERS_LIST)
-                .commit()
+            .beginTransaction()
+            .replace(R.id.fragment_filter, filtersListFragment, TAG_VOUCHERS_FILTERS_LIST)
+            .commit()
     }
 
     private fun gotoLoaded() {
@@ -178,9 +187,9 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
     private fun showLoadedFragment() {
         supportFragmentManager
-                .beginTransaction()
-                .replace(R.id.fragment_placeholder, loadedVouchersFragment, TAG_LOADED_VOUCHERS)
-                .commit()
+            .beginTransaction()
+            .replace(R.id.fragment_placeholder, loadedVouchersFragment, TAG_LOADED_VOUCHERS)
+            .commit()
 
         tagManager.sendLoadedVouchersShown(hasLoadedVouchers = viewModel.loadedCountViewModel.loadedCount > 0)
     }
@@ -214,9 +223,19 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
      * ************************************/
 
     override fun onShowDetails(voucher: DownloadableVoucher, voucherView: View) {
-        val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(this@DownloadableVouchersActivity, voucherView, toolbar!!)
+        val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(
+            this@DownloadableVouchersActivity,
+            voucherView,
+            toolbar!!
+        )
         this@DownloadableVouchersActivity.window.applyDefaultTransitions()
-        startActivity(VoucherDetailsActivity.createIntent(this@DownloadableVouchersActivity, voucher), activityOptions.toBundle())
+        startActivity(
+            VoucherDetailsActivity.createIntent(
+                this@DownloadableVouchersActivity,
+                voucher
+            ),
+            activityOptions.toBundle()
+        )
     }
 
     override fun onLoadSuccess() {
@@ -226,7 +245,7 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
     override fun onLoadError(throwable: Throwable) {
         val message = when (throwable) {
             is PartialLoadException -> resources.getString(R.string.voucher_partial_load)
-            else -> throwable.toCommonErrorString(resources,true)
+            else -> throwable.toCommonErrorString(resources, true)
         }
         showAlertDialog {
             setCancelable(false)
@@ -256,5 +275,4 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
         else
             showFilterListFragment()
     }
-
 }

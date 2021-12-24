@@ -20,29 +20,34 @@ import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
-                                 val sellerPickedPackage: Package?,
-                                 val pickedDeliveryMethod: DeliveryMethod?,
-                                 val pickedTimeSlot: TimeSlot?,
-                                 val paymentDetailsViewModel: PaymentDetailsViewModel?,
-                                 val pickedServiceProvider: ServiceProviderMetaData?,
-                                 val transactionId: String,
-                                 val productsNumber: Int,
-                                 val price: String,
-                                 private val orderStatus: OrderStatus?,
-                                 override val layout: Int = R.layout.seller_order_recap_item_layout,
-                                 override val variable: Int = BR.model) : AutobindedViewModel {
+class SellerOrderRecapViewHolder(
+    val cartSeller: CartSeller,
+    val sellerPickedPackage: Package?,
+    val pickedDeliveryMethod: DeliveryMethod?,
+    val pickedTimeSlot: TimeSlot?,
+    val paymentDetailsViewModel: PaymentDetailsViewModel?,
+    val pickedServiceProvider: ServiceProviderMetaData?,
+    val transactionId: String,
+    val productsNumber: Int,
+    val price: String,
+    private val orderStatus: OrderStatus?,
+    override val layout: Int = R.layout.seller_order_recap_item_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val recapItems = ObservableArrayList<AutobindedViewModel>()
     val productCountTextRes: Int = R.plurals.op_cart_header_product_number
     val productCountArgs = arrayOf(productsNumber)
-    val orderStatusTextRes: ObservableInt = ObservableInt(when (orderStatus) {
-                                                              SENT_BO -> R.string.order_recap_status_success
-                                                              SENT_BO_TIMEOUT -> R.string.order_recap_status_time_out
-                                                              else -> R.string.order_recap_status_fail
-                                                          })
+    val orderStatusTextRes: ObservableInt = ObservableInt(
+        when (orderStatus) {
+            SENT_BO -> R.string.order_recap_status_success
+            SENT_BO_TIMEOUT -> R.string.order_recap_status_time_out
+            else -> R.string.order_recap_status_fail
+        }
+    )
 
-    val isOrderSuccessful: ObservableBoolean = ObservableBoolean(orderStatus in listOf(SENT_BO, SENT_BO_TIMEOUT))
+    val isOrderSuccessful: ObservableBoolean =
+        ObservableBoolean(orderStatus in listOf(SENT_BO, SENT_BO_TIMEOUT))
 
     init {
         getSellerRecapInfo()
@@ -52,21 +57,31 @@ class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
         recapItems.clear()
         if (cartSeller.id == ITM_SELLER_ID) {
             pickedDeliveryMethod?.let {
-                recapItems.add(RecapDeliveryItemItm(
+                recapItems.add(
+                    RecapDeliveryItemItm(
                         pickedTimeSlot,
                         it.accessMode,
                         pickedServiceProvider,
                         ShippingExtraCostViewModel(it),
                         paymentDetailsViewModel,
                         isEnabled = isOrderSuccessful.get(),
-                        isOrderRecap = true))
+                        isOrderRecap = true
+                    )
+                )
             }
         } else {
             sellerPickedPackage?.pickedShippingType?.let {
-                recapItems.add(ShippingPackageItemViewModel(packId = 1, timeToShip = sellerPickedPackage.totalDeliveryTime
-                        ?: sellerPickedPackage.leadTimeToShip, shippingType = it, isEnabled = isOrderSuccessful.get(), isOrderRecapView = true))
+                recapItems.add(
+                    ShippingPackageItemViewModel(
+                        packId = 1,
+                        timeToShip = sellerPickedPackage.totalDeliveryTime
+                            ?: sellerPickedPackage.leadTimeToShip,
+                        shippingType = it,
+                        isEnabled = isOrderSuccessful.get(),
+                        isOrderRecapView = true
+                    )
+                )
             }
         }
     }
-
 }

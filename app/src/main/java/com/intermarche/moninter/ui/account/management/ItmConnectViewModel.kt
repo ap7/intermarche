@@ -10,17 +10,24 @@ import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.*
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import net.openid.appauth.*
+import net.openid.appauth.AuthorizationException
+import net.openid.appauth.AuthorizationRequest
+import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.AuthorizationService
+import net.openid.appauth.AuthorizationServiceConfiguration
+import net.openid.appauth.ResponseTypeValues
 
 class ItmConnectViewModel(
-        private val manageAuthUseCase: ManageAuthUseCase,
-        private val authStateManager: AuthStateManager,
-        private val authorizationService: AuthorizationService,
-        private val crashlyticsExceptionReporter: ExceptionReporter
-): ViewModel() {
+    private val manageAuthUseCase: ManageAuthUseCase,
+    private val authStateManager: AuthStateManager,
+    private val authorizationService: AuthorizationService,
+    private val crashlyticsExceptionReporter: ExceptionReporter
+) : ViewModel() {
 
     val redirectionAction = LiveEvent<ItmConnectRedirections>()
 
@@ -32,10 +39,10 @@ class ItmConnectViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .map(::getItmConnectIntent)
             .subscribe({
-               redirectionAction.pushEvent(RequestCode(it))
+                redirectionAction.pushEvent(RequestCode(it))
             }, {
-               crashlyticsExceptionReporter.reportException(ItmConnectNotFatalException())
-               redirectionAction.pushEvent(Finish(ItmConnectActivity.FAIL_RESULT_CODE))
+                crashlyticsExceptionReporter.reportException(ItmConnectNotFatalException())
+                redirectionAction.pushEvent(Finish(ItmConnectActivity.FAIL_RESULT_CODE))
             })
     }
 
@@ -43,14 +50,17 @@ class ItmConnectViewModel(
         val authorizationResponse = AuthorizationResponse.fromIntent(data)
         val authorizationException = AuthorizationException.fromIntent(data)
 
-
         authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
 
         if (authorizationResponse != null) {
             authorizationService.performTokenRequest(
-                    authorizationResponse.createTokenExchangeRequest()) { tokenResponse, tokenAuthorizationException ->
+                authorizationResponse.createTokenExchangeRequest()
+            ) { tokenResponse, tokenAuthorizationException ->
 
-                authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
+                authStateManager.updateAfterTokenResponse(
+                    tokenResponse,
+                    tokenAuthorizationException
+                )
                 if (tokenResponse != null) {
                     disposable += manageAuthUseCase.loadDataOnConnect()
                         .subscribeOn(ItmSchedulers.io())
@@ -59,7 +69,6 @@ class ItmConnectViewModel(
                             redirectionAction.pushEvent(Finish(Activity.RESULT_OK))
                         }, {
                             redirectionAction.pushEvent(SignOut)
-
                         })
                 } else {
                     redirectionAction.pushEvent(Finish(Activity.RESULT_CANCELED))
@@ -70,43 +79,45 @@ class ItmConnectViewModel(
         }
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun getItmConnectIntent(authServiceConfig: AuthorizationServiceConfiguration): Intent {
         val authRequestBuilder = AuthorizationRequest.Builder(
-                authServiceConfig,
-                ManageAuthUseCase.AUTH_CLIENT_ID,
-                ResponseTypeValues.CODE,
-                Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
+            authServiceConfig,
+            ManageAuthUseCase.AUTH_CLIENT_ID,
+            ResponseTypeValues.CODE,
+            Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
         ).setScope("offline_access")
         val builder = authorizationService.createCustomTabsIntentBuilder()
         builder.setShowTitle(true)
 
-        return authorizationService.getAuthorizationRequestIntent(authRequestBuilder.build(), builder.build())
+        return authorizationService.getAuthorizationRequestIntent(
+            authRequestBuilder.build(),
+            builder.build()
+        )
     }
-
-
 }
 
 sealed class ItmConnectRedirections {
-    class RequestCode(val intent: Intent): ItmConnectRedirections()
-    class Finish(val resultCode: Int): ItmConnectRedirections()
-    object SignOut: ItmConnectRedirections()
+    class RequestCode(val intent: Intent) : ItmConnectRedirections()
+    class Finish(val resultCode: Int) : ItmConnectRedirections()
+    object SignOut : ItmConnectRedirections()
 }
 
 class ItmConnectViewModelFactory(
-        private val manageAuthUseCase: ManageAuthUseCase,
-        private val authStateManager: AuthStateManager,
-        private val authorizationService: AuthorizationService,
-        private val crashlyticsExceptionReporter: ExceptionReporter
-): Factory {
+    private val manageAuthUseCase: ManageAuthUseCase,
+    private val authStateManager: AuthStateManager,
+    private val authorizationService: AuthorizationService,
+    private val crashlyticsExceptionReporter: ExceptionReporter
+) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return ItmConnectViewModel(
-                manageAuthUseCase,
-                authStateManager,
-                authorizationService,
-                crashlyticsExceptionReporter) as T
+            manageAuthUseCase,
+            authStateManager,
+            authorizationService,
+            crashlyticsExceptionReporter
+        ) as T
     }
 }

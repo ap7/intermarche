@@ -58,7 +58,7 @@ abstract class BaseTest {
         // Launch the blueprint app
         val context = ApplicationProvider.getApplicationContext<Context>()
         val intent = context.packageManager.getLaunchIntentForPackage(APP_PACKAGE)
-        intent?.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)    // Clear out any previous instances
+        intent?.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK) // Clear out any previous instances
         context.startActivity(intent)
 
         screenshotter = Screenshotter(testName, context)
@@ -96,14 +96,15 @@ abstract class BaseTest {
         tryClick(R.id.button_agree) // Didomi
 
         // If Welcome message is one of the default ones, then user is not connected.
-        val isDisconnected = checkDisplayed(R.id.txtUserName, R.string.bonjour_home_screen)
-                || checkDisplayed(R.id.txtUserName, R.string.bonsoir_home_screen)
+        val isDisconnected = checkDisplayed(R.id.txtUserName, R.string.bonjour_home_screen) ||
+            checkDisplayed(R.id.txtUserName, R.string.bonsoir_home_screen)
 
         if (startConnected != null) {
             when {
-                startConnected == null
-                ||startConnected == !isDisconnected -> {} // skip, nothing to do.
-                isDisconnected -> {// and startConnected is true
+                startConnected == null ||
+                    startConnected == !isDisconnected -> {
+                } // skip, nothing to do.
+                isDisconnected -> { // and startConnected is true
                     clickOn(R.string.nav_bar_account)
                     waitUntilActivityVisible<AccountActivity>()
                     login()
@@ -111,7 +112,7 @@ abstract class BaseTest {
                     waitUntilActivityVisible<HomeActivity>()
                 }
 
-                !isDisconnected -> {// and startConnected is false
+                !isDisconnected -> { // and startConnected is false
                     logout()
                     clickOn(R.string.nav_bar_store)
                     waitUntilActivityVisible<HomeActivity>()
@@ -123,7 +124,6 @@ abstract class BaseTest {
         // Activity Home, connected as startConnected choice, pdv chosen
         takeScreenshot("Start")
     }
-
 
     protected fun takeScreenshot(tag: String) {
         screenshotter.capture(tag)

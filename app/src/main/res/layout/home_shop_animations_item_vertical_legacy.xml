@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel"/>
+            type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsItemViewModel" />
     </data>
 
     <androidx.cardview.widget.CardView
@@ -30,8 +30,7 @@
             android:adjustViewBounds="true"
             android:importantForAccessibility="no"
             android:scaleType="centerCrop"
-            tools:src="@drawable/bg_shop_promotion"
-            />
+            tools:src="@drawable/bg_shop_promotion" />
 
         <!-- Contents -->
         <LinearLayout
@@ -52,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_128dp"
                 android:importantForAccessibility="no"
-                tools:src="@drawable/ic_product_no_visual"/>
+                tools:src="@drawable/ic_product_no_visual" />
 
             <TextView
                 android:id="@+id/textView"
@@ -64,7 +63,7 @@
                 android:layout_weight="1"
                 android:gravity="top"
                 android:text="@{model.text}"
-                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux"/>
+                tools:text="Un ticket de caisse c'est nul sauf quand ça vous fait gagner des milliers de cadeaux" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 </layout>

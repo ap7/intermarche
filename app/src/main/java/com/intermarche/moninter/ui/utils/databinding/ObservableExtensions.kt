@@ -39,7 +39,7 @@ fun ObservableBoolean.observe(): io.reactivex.Observable<Boolean> {
 }
 
 fun ObservableBoolean.addObserver(observer: (Boolean) -> Unit) {
-    this.addOnPropertyChangedCallback(object: Observable.OnPropertyChangedCallback() {
+    this.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
         override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
             observer(this@addObserver.get())
         }
@@ -47,7 +47,7 @@ fun ObservableBoolean.addObserver(observer: (Boolean) -> Unit) {
 }
 
 fun ObservableInt.addObserver(observer: (Int) -> Unit) {
-    this.addOnPropertyChangedCallback(object: Observable.OnPropertyChangedCallback() {
+    this.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
         override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
             observer(this@addObserver.get())
         }

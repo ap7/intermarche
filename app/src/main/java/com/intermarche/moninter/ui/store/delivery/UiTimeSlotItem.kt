@@ -9,8 +9,11 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-
-data class UiTimeSlotItem(val slot: TimeSlot, val closedRayons: List<RayonTimeSlot>, var selected: Boolean = false) : MixedDelegate.Item {
+data class UiTimeSlotItem(
+    val slot: TimeSlot,
+    val closedRayons: List<RayonTimeSlot>,
+    var selected: Boolean = false
+) : MixedDelegate.Item {
     override val viewType = R.id.type_delivery_slot_item
 
     val label = slot.formattedSlot

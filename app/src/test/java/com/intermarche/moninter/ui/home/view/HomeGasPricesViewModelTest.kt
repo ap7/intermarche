@@ -12,14 +12,10 @@ import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_GAS_PRICES_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
-import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E85
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
-import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -42,21 +38,21 @@ import org.mockito.Mock
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
-import org.mockito.junit.MockitoJUnitRunner
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Calendar
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])class HomeGasPricesViewModelTest {
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+class HomeGasPricesViewModelTest {
     @Rule
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock private lateinit var  gasStationUseCase: GasStationUseCase
-    @Mock private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
+    @Mock
+    private lateinit var gasStationUseCase: GasStationUseCase
+
+    @Mock
+    private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
 
     lateinit var viewModel: HomeGasPricesViewModel
 
@@ -70,8 +66,11 @@ import java.util.Calendar
     @Test
     fun should_have_default_style() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
 
         // When
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
@@ -83,23 +82,31 @@ import java.util.Calendar
         assertEquals(Color.parseColor("#FFFFFF"), viewModel.textColor.get())
 
         assertTrue(viewModel.imageUrl.get().isNullOrBlank())
-
     }
 
     @Test
     fun should_apply_dynamicui() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(
-                DynamicUiItem(
-                    id = DYNAMIC_UI_GAS_PRICES_ID,
-                    textColor = Color.parseColor("#000000"),
-                    isBold = true,
-                    textAlignment = "left",
-                    fontSize = 18,
-                    textPosition = null,
-                    backgroundImage = "BIO.jpg",
-                    gridImage = null))))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(
+            Single.just(
+                Optional(
+                    DynamicUiItem(
+                        id = DYNAMIC_UI_GAS_PRICES_ID,
+                        textColor = Color.parseColor("#000000"),
+                        isBold = true,
+                        textAlignment = "left",
+                        fontSize = 18,
+                        textPosition = null,
+                        backgroundImage = "BIO.jpg",
+                        gridImage = null
+                    )
+                )
+            )
+        )
 
         // When
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
@@ -110,15 +117,20 @@ import java.util.Calendar
         assertEquals(18, viewModel.textSize.get())
         assertEquals(Color.parseColor("#000000"), viewModel.textColor.get())
 
-        assertEquals("https://cdn.intermarche.com/mobileAppAssets/BIO.jpg", viewModel.imageUrl.get())
-
+        assertEquals(
+            "https://cdn.intermarche.com/mobileAppAssets/BIO.jpg",
+            viewModel.imageUrl.get()
+        )
     }
 
     @Test
     fun should_display_remote_prices() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
 
@@ -135,8 +147,11 @@ import java.util.Calendar
     @Test
     fun should_hide_empty_prices() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(Single.error(NoDataAvailableException()))
 
@@ -147,14 +162,16 @@ import java.util.Calendar
 
         // Then
         assertFalse(viewModel.isShown.get())
-
     }
 
     @Test
     fun should_show_open247() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
 
         given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
@@ -171,9 +188,12 @@ import java.util.Calendar
     @Test
     fun should_show_all_gas_type_in_edit_mode() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-            DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
-     //   given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
+        //   given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
         val order = listOf(GAZOLE, SP95, E85)
         given(gasStationUseCase.getPersonalizedOrder()).willReturn(order)
         val view: View = mock(View::class.java)
@@ -195,11 +215,13 @@ import java.util.Calendar
     @Test
     fun should_save_gas_order_on_quit_edit() {
         // Given
-        given(getDynamicUiUseCase.getCategoryDynamicUi(
-            DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME)).willReturn(Single.just(Optional(null)))
+        given(
+            getDynamicUiUseCase.getCategoryDynamicUi(
+                DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
+            )
+        ).willReturn(Single.just(Optional(null)))
         given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
-
 
         viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
         val order = listOf(GAZOLE, SP95, E85)
@@ -222,6 +244,5 @@ import java.util.Calendar
         assertEquals(viewModel.editOrderRes.get(), R.drawable.ic_edit)
 
         assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
-
     }
 }

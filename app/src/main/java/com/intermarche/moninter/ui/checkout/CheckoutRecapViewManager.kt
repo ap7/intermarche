@@ -18,17 +18,19 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.wording
 import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.wording
 
-open class CheckoutRecapViewManager(private val view: View,
-                                    accessMode: AccessMode,
-                                    timeSlotInfo: TimeSlotInfo,
-                                    private val country: Country,
-                                    private val storeInfoViewManager: StoreInfoViewManager? = null,
-                                    val tagManager: TagManager,
-                                    pickedDeliveryPartner: Pair<ServiceProvider, ServiceProviderMetaData?>?,
-                                    showPartnerDescDialog: (() -> Unit)) {
+open class CheckoutRecapViewManager(
+    private val view: View,
+    accessMode: AccessMode,
+    timeSlotInfo: TimeSlotInfo,
+    private val country: Country,
+    private val storeInfoViewManager: StoreInfoViewManager? = null,
+    val tagManager: TagManager,
+    pickedDeliveryPartner: Pair<ServiceProvider, ServiceProviderMetaData?>?,
+    showPartnerDescDialog: (() -> Unit)
+) {
 
     private val phoneInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_recap_tel_input_layout) }
     private val smsPhoneNotificationSwitch by unsafeLazy { view.findViewById<Switch>(R.id.checkout_recap_phone_notification_switch) }
@@ -36,13 +38,17 @@ open class CheckoutRecapViewManager(private val view: View,
     private val addressGroupView by unsafeLazy { view.findViewById<Group>(R.id.checkout_recap_address_group) }
 
     init {
-        SlotInfoView(view = view.findViewById(R.id.delivery_time_slot_detail),
-                     accessMode = accessMode,
-                     timeSlot = timeSlotInfo.timeSlot,
-                     pickedPartner = pickedDeliveryPartner?.second,
-                     showPartnerDescDialog = { showPartnerDescDialog.invoke() })
-        SlotFeesView(view = view.findViewById(R.id.delivery_time_slot_fees),
-                     fees = timeSlotInfo.fees)
+        SlotInfoView(
+            view = view.findViewById(R.id.delivery_time_slot_detail),
+            accessMode = accessMode,
+            timeSlot = timeSlotInfo.timeSlot,
+            pickedPartner = pickedDeliveryPartner?.second,
+            showPartnerDescDialog = { showPartnerDescDialog.invoke() }
+        )
+        SlotFeesView(
+            view = view.findViewById(R.id.delivery_time_slot_fees),
+            fees = timeSlotInfo.fees
+        )
     }
 
     fun bindStore(store: Store) {
@@ -62,7 +68,11 @@ open class CheckoutRecapViewManager(private val view: View,
 
         smsPhoneNotificationSwitch.setOnCheckedChangeListener { _, isChecked ->
             val context = view.context
-            tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_checkout_inform_sms), eventLabel = null)
+            tagManager.tagEvent(
+                context,
+                appellant = context.getString(R.string.interaction_checkout_inform_sms),
+                eventLabel = null
+            )
             phoneInputLayout.updateUi(isChecked)
             onSwitchChange(isChecked)
         }
@@ -71,7 +81,8 @@ open class CheckoutRecapViewManager(private val view: View,
     private fun FormTextInputLayout.updateUi(isChecked: Boolean) {
         if (isChecked) {
             show()
-            validator = { value, required -> PhoneField(MOBILE, { country }).validate(value, required) }
+            validator =
+                { value, required -> PhoneField(MOBILE, { country }).validate(value, required) }
         } else {
             go()
             validator = { _, _ -> Either.OK }

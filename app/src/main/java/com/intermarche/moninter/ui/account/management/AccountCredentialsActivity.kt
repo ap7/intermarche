@@ -16,7 +16,6 @@ import com.intermarche.moninter.databinding.AccountCredentialsActivityBinding
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -25,22 +24,33 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.setImeOption
+import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
-
-class AccountCredentialsActivity : NavigableActivity(R.layout.account_credentials_activity, Type.ACCOUNT, false) {
+class AccountCredentialsActivity :
+    NavigableActivity(R.layout.account_credentials_activity, Type.ACCOUNT, false) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountCredentialsActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
-    @Inject lateinit var factory: AccountCredentialsViewModelFactory
+    @Inject
+    lateinit var factory: AccountCredentialsViewModelFactory
     lateinit var viewModel: AccountCredentialsViewModel
     private val bindings by bind<AccountCredentialsActivityBinding>(R.id.account_credentials_layout)
 
@@ -58,9 +68,9 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     private var snackbar: Snackbar? = null
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,15 +98,15 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         super.onStop()
     }
 
-    //================================================
+    // ================================================
     // Private methods
-    //================================================
+    // ================================================
 
     private fun initViews() {
         val passwordTextWatcher = object : TextWatcher {
-            override fun afterTextChanged(s: Editable) { }
+            override fun afterTextChanged(s: Editable) {}
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 currentPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
@@ -132,20 +142,31 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
             textChangeListener = { viewModel.newEmail = it }
             editText?.apply {
                 setOnEditorActionListener(
-                        OnEditorActionListener { _, actionId, _ ->
-                            if (actionId == EditorInfo.IME_ACTION_SEND) {
-                                submitEmailChange()
-                                return@OnEditorActionListener true
-                            }
-                            false
+                    OnEditorActionListener { _, actionId, _ ->
+                        if (actionId == EditorInfo.IME_ACTION_SEND) {
+                            submitEmailChange()
+                            return@OnEditorActionListener true
                         }
+                        false
+                    }
                 )
                 addTextChangedListener(object : TextWatcher {
-                    override fun afterTextChanged(s: Editable) { }
+                    override fun afterTextChanged(s: Editable) {}
 
-                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
+                    override fun beforeTextChanged(
+                        s: CharSequence?,
+                        start: Int,
+                        count: Int,
+                        after: Int
+                    ) {
+                    }
 
-                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    override fun onTextChanged(
+                        s: CharSequence?,
+                        start: Int,
+                        before: Int,
+                        count: Int
+                    ) {
                         viewModel.isModifyEmailButtonEnabledWithStyle.set(false)
                         emailLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
                         if (emailLayout.validate()) {
@@ -163,13 +184,13 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
             editText?.apply {
                 addTextChangedListener(passwordTextWatcher)
                 setOnEditorActionListener(
-                        OnEditorActionListener { _, actionId, _ ->
-                            if (actionId == EditorInfo.IME_ACTION_NEXT) {
-                                newPasswordParentLayout.requestFocus()
-                                return@OnEditorActionListener true
-                            }
-                            false
+                    OnEditorActionListener { _, actionId, _ ->
+                        if (actionId == EditorInfo.IME_ACTION_NEXT) {
+                            newPasswordParentLayout.requestFocus()
+                            return@OnEditorActionListener true
                         }
+                        false
+                    }
                 )
             }
         }
@@ -183,17 +204,22 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
         newPasswordLayout.editText?.apply {
             setOnEditorActionListener(
-                    OnEditorActionListener { _, actionId, _ ->
-                        if (actionId == EditorInfo.IME_ACTION_SEND) {
-                            submitPasswordChange()
-                            return@OnEditorActionListener true
-                        }
-                        false
+                OnEditorActionListener { _, actionId, _ ->
+                    if (actionId == EditorInfo.IME_ACTION_SEND) {
+                        submitPasswordChange()
+                        return@OnEditorActionListener true
                     }
+                    false
+                }
             )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    Handler(mainLooper).postDelayed({ scrollView.smoothScrollTo(0, obligatoryFieldsTextView.bottom + 45) }, 200)
+                    Handler(mainLooper).postDelayed({
+                        scrollView.smoothScrollTo(
+                            0,
+                            obligatoryFieldsTextView.bottom + 45
+                        )
+                    }, 200)
                 }
             }
             addTextChangedListener(passwordTextWatcher)
@@ -207,37 +233,50 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         } else {
             tagManager.sendSaveNewEmail()
             compositeDisposable += viewModel.updateEmail()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        modifyEmailButton.startAnimation()
-                        hideKeyboard(emailLayout)
-                    }
-                    .doFinally { modifyEmailButton.revertAnimation() }
-                    .subscribe(
-                            { goTo(AccountCredentialsSuccessActivity.createIntent(this, viewModel.newEmail!!)) },
-                            { throwable ->
-                                when (throwable) {
-                                    is UpdateAccountException -> {
-                                        displaySnackbar(message = throwable.apiErrorMessage,
-                                                        duration = Snackbar.LENGTH_LONG,
-                                                        snackbarType = SnackbarType.ERROR)
-                                    }
-                                    is InvalidEmailException -> {
-                                        displaySnackbar(message = getString(R.string.signup_error_invalid_email),
-                                                        duration = Snackbar.LENGTH_LONG,
-                                                        snackbarType = SnackbarType.ERROR)
-                                    }
-                                    else -> {
-                                        displaySnackbar(messageResId = R.string.account_credentials_error_message,
-                                                        actionResId = R.string.account_credentials_error_retry,
-                                                        duration = Snackbar.LENGTH_LONG,
-                                                        snackbarType = SnackbarType.ERROR,
-                                                        action = { submitEmailChange() })
-                                    }
-                                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    modifyEmailButton.startAnimation()
+                    hideKeyboard(emailLayout)
+                }
+                .doFinally { modifyEmailButton.revertAnimation() }
+                .subscribe(
+                    {
+                        goTo(
+                            AccountCredentialsSuccessActivity.createIntent(
+                                this,
+                                viewModel.newEmail!!
+                            )
+                        )
+                    },
+                    { throwable ->
+                        when (throwable) {
+                            is UpdateAccountException -> {
+                                displaySnackbar(
+                                    message = throwable.apiErrorMessage,
+                                    duration = Snackbar.LENGTH_LONG,
+                                    snackbarType = SnackbarType.ERROR
+                                )
                             }
-                    )
+                            is InvalidEmailException -> {
+                                displaySnackbar(
+                                    message = getString(R.string.signup_error_invalid_email),
+                                    duration = Snackbar.LENGTH_LONG,
+                                    snackbarType = SnackbarType.ERROR
+                                )
+                            }
+                            else -> {
+                                displaySnackbar(
+                                    messageResId = R.string.account_credentials_error_message,
+                                    actionResId = R.string.account_credentials_error_retry,
+                                    duration = Snackbar.LENGTH_LONG,
+                                    snackbarType = SnackbarType.ERROR,
+                                    action = { submitEmailChange() }
+                                )
+                            }
+                        }
+                    }
+                )
         }
     }
 
@@ -248,30 +287,31 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         if (isCurrentPasswordValid && isNewPasswordValid) {
             tagManager.sendSaveNewPassword()
             compositeDisposable += viewModel.updatePassword()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        modifyPasswordButton.startAnimation()
-                    }
-                    .doFinally { modifyPasswordButton.revertAnimation() }
-                    .subscribe(
-                            {
-                                clearPasswordInputs()
-                                displaySnackbar(messageResId = R.string.account_credentials_password_success,
-                                        duration = Snackbar.LENGTH_LONG
-                                )
-                            },
-                            { throwable ->
-                                showAlertDialog {
-                                    setTitle(getString(R.string.account_credentials_password_fail))
-                                    when (throwable) {
-                                        is UpdateAccountException -> setMessage(throwable.apiErrorMessage)
-                                        else -> setMessage(throwable.toCommonErrorString(resources, true))
-                                    }
-                                    setPositiveButton(getString(R.string.ok)) { dialog, _ -> dialog.dismiss() }
-                                }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    modifyPasswordButton.startAnimation()
+                }
+                .doFinally { modifyPasswordButton.revertAnimation() }
+                .subscribe(
+                    {
+                        clearPasswordInputs()
+                        displaySnackbar(
+                            messageResId = R.string.account_credentials_password_success,
+                            duration = Snackbar.LENGTH_LONG
+                        )
+                    },
+                    { throwable ->
+                        showAlertDialog {
+                            setTitle(getString(R.string.account_credentials_password_fail))
+                            when (throwable) {
+                                is UpdateAccountException -> setMessage(throwable.apiErrorMessage)
+                                else -> setMessage(throwable.toCommonErrorString(resources, true))
                             }
-                    )
+                            setPositiveButton(getString(R.string.ok)) { dialog, _ -> dialog.dismiss() }
+                        }
+                    }
+                )
         }
     }
 

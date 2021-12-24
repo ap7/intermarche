@@ -33,7 +33,8 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
 
     private val button by bindView<LoadingButton>(R.id.account_deletion_action)
 
-    @Inject lateinit var viewModel: AccountDeletionViewModel
+    @Inject
+    lateinit var viewModel: AccountDeletionViewModel
 
     private var disposable: Disposable? = null
 
@@ -46,26 +47,39 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
     override fun onResume() {
         super.onResume()
         disposable = button.observeClicks()
-                .switchMap { viewModel.deleteAccount().subscribeOn(ItmSchedulers.io()) }
-                .startWith(AccountDeletionViewModel.AccountDeletionState(false, false, false))
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .safeSubscribe { state ->
-                    when {
-                        state.loading -> button.startAnimation()
-                        state.success -> {
-                            tagManager.tagEvent(context = this,appellant = getString(R.string.interaction_delete_account),eventLabel = getString(R.string.event_label_succes))
-                            button.revertAnimation()
-                            setResult(Activity.RESULT_OK)
-                            finish()
-                        }
-                        state.error -> {
-                            tagManager.tagEvent(context = this,appellant = getString(R.string.interaction_delete_account),eventLabel = getString(R.string.event_label_fail))
-                            button.revertAnimation()
-                            displaySnackbar(R.string.error_ws, R.string.ok, Snackbar.LENGTH_INDEFINITE, SnackbarType.ERROR) { it.dismiss() }
-                        }
+            .switchMap { viewModel.deleteAccount().subscribeOn(ItmSchedulers.io()) }
+            .startWith(AccountDeletionViewModel.AccountDeletionState(false, false, false))
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .safeSubscribe { state ->
+                when {
+                    state.loading -> button.startAnimation()
+                    state.success -> {
+                        tagManager.tagEvent(
+                            context = this,
+                            appellant = getString(R.string.interaction_delete_account),
+                            eventLabel = getString(R.string.event_label_succes)
+                        )
+                        button.revertAnimation()
+                        setResult(Activity.RESULT_OK)
+                        finish()
+                    }
+                    state.error -> {
+                        tagManager.tagEvent(
+                            context = this,
+                            appellant = getString(R.string.interaction_delete_account),
+                            eventLabel = getString(R.string.event_label_fail)
+                        )
+                        button.revertAnimation()
+                        displaySnackbar(
+                            R.string.error_ws,
+                            R.string.ok,
+                            Snackbar.LENGTH_INDEFINITE,
+                            SnackbarType.ERROR
+                        ) { it.dismiss() }
                     }
                 }
+            }
     }
 
     override fun onPause() {
@@ -76,19 +90,21 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
     override fun onSupportNavigateUp() = finish().let { true }
 }
 
-class AccountDeletionViewModel @Inject constructor(val accountRepository: AccountService,
-                                                   val userProfile: UserProfile,
-                                                   val userSession: UserSession) {
+class AccountDeletionViewModel @Inject constructor(
+    val accountRepository: AccountService,
+    val userProfile: UserProfile,
+    val userSession: UserSession
+) {
 
     fun deleteAccount(): Observable<AccountDeletionState> {
         return accountRepository
-                .delete(userProfile.getAuthProfile()!!.accountId)
-                .doOnComplete {
-                    userSession.signOut()
-                }
-                .andThen(Observable.fromCallable { AccountDeletionState(false, true, false) })
-                .onErrorReturn { AccountDeletionState(false, false, true) }
-                .startWith(AccountDeletionState(true, false, false))
+            .delete(userProfile.getAuthProfile()!!.accountId)
+            .doOnComplete {
+                userSession.signOut()
+            }
+            .andThen(Observable.fromCallable { AccountDeletionState(false, true, false) })
+            .onErrorReturn { AccountDeletionState(false, false, true) }
+            .startWith(AccountDeletionState(true, false, false))
     }
 
     data class AccountDeletionState(val loading: Boolean, val success: Boolean, val error: Boolean)

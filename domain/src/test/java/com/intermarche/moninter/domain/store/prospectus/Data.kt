@@ -8,7 +8,8 @@ import com.intermarche.moninter.utils.toZonedDateTime
 object Data {
     val prospectusPage = Prospectus.ProspectusPage(
         pageImageUrl = "page0.jpg",
-        position = 0)
+        position = 0
+    )
 
     val prospectus = Prospectus(
         pages = listOf(
@@ -16,7 +17,8 @@ object Data {
             prospectusPage.copy(position = 1)
         ),
         prospectusProducts = null,
-        hasFilter = false)
+        hasFilter = false
+    )
 
     val prospectusProduct = ProspectusProduct(
         id = 1,
@@ -33,7 +35,11 @@ object Data {
         conditioning = "Avec plein de déchets plastique",
         thumbnailUrl = "http://thumb.url",
         zoomImageUrl = "http://zoom.url",
-        advantage = CurrentlyBenefit(4, startDate = null, expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime()),
+        advantage = CurrentlyBenefit(
+            4,
+            startDate = null,
+            expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime()
+        ),
         mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
         type = Product.ProductType.PU,
         pricePerUnitLabel = "Kg",
@@ -47,15 +53,17 @@ object Data {
     val prospectusProducts = ProspectusProducts(
         products = listOf(
             prospectusProduct,
-            prospectusProduct.copy(id = 2)),
+            prospectusProduct.copy(id = 2)
+        ),
         filters = listOf(
             searchData.filter11.copy(
                 type = Query.Filter.Type.BRAND,
-                state = Query.FilterState.ENABLED),
+                state = Query.FilterState.ENABLED
+            ),
             searchData.filter11.copy(
                 type = Query.Filter.Type.UNIVERSE,
-                state = Query.FilterState.ENABLED),
+                state = Query.FilterState.ENABLED
+            ),
         )
     )
-
 }

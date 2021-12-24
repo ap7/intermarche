@@ -30,28 +30,32 @@ class AccountFullFormViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
 
-    @Mock lateinit var localPreferences: LocalPreferences
+    @Mock
+    lateinit var localPreferences: LocalPreferences
 
-    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    @Mock
+    private lateinit var onlinePreferences: OnlinePreferences
     private lateinit var userProfile: UserProfile
-    private val mockPreferences= mock<SharedPreferences>()
+    private val mockPreferences = mock<SharedPreferences>()
 
     @Rule
     @JvmField
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
     private lateinit var viewModel: AccountCompletionViewModel
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
-        viewModel = AccountCompletionViewModel(mockedAccountService,
-                                               userProfile,
-                                               form = FullFormModel(null, listOf(), listOf()))
+        viewModel = AccountCompletionViewModel(
+            mockedAccountService,
+            userProfile,
+            form = FullFormModel(null, listOf(), listOf())
+        )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
-
 
     @Test
     fun should_complete_when_no_errors() {
@@ -62,7 +66,11 @@ class AccountFullFormViewModelTest {
 
     @Test
     fun should_handle_unexpected_error() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.error(Exception()))
+        given(mockedAccountService.updateAccount(any(), any())).willReturn(
+            Completable.error(
+                Exception()
+            )
+        )
         val observer = TestObserver<Unit>()
         viewModel.validateForm()
     }

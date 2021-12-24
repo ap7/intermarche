@@ -9,11 +9,14 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import java.util.Locale
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.TextStyle.FULL
-import java.util.Locale
 
-class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_loaded_amount, override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
+class VoucherLoadedHeaderViewModel(
+    override val layout: Int = R.layout.voucher_loaded_amount,
+    override val variable: Int = BR.model
+) : AutobindedViewModel, BaseObservable() {
 
     var loaded: List<DownloadableVoucher> = emptyList()
         set(value) {

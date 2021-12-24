@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.coupon.Coupon
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -19,38 +18,41 @@ import io.reactivex.rxkotlin.toMaybe
 
 class UseItmReductionsUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-        private val couponRepository: CouponRepository,
-        private val discountCodeRepository: DiscountCodeRepository,
-        private val loyaltyRepository: LoyaltyRepository,
-        private val userProfile: UserProfile,
-        shoppingCart: ShoppingCart
+    private val couponRepository: CouponRepository,
+    private val discountCodeRepository: DiscountCodeRepository,
+    private val loyaltyRepository: LoyaltyRepository,
+    private val userProfile: UserProfile,
+    shoppingCart: ShoppingCart
 ) {
-    class PaymentTotalMustBePositiveException(): Exception()
+    class PaymentTotalMustBePositiveException() : Exception()
 
     private val itmCartPrice = shoppingCart.totalPriceItm
 
-    val discountAmount: Double get() = checkoutInfosRepository.checkoutData.usedDiscount
-            ?.computeImmediateAmount(itmCartPrice)?: 0.0
+    val discountAmount: Double
+        get() = checkoutInfosRepository.checkoutData.usedDiscount
+            ?.computeImmediateAmount(itmCartPrice) ?: 0.0
 
-    val vouchersAmount: Double get() = if (checkoutInfosRepository.checkoutData.useVouchers == true)
+    val vouchersAmount: Double
+        get() = if (checkoutInfosRepository.checkoutData.useVouchers == true)
             checkoutInfosRepository.checkoutData.usableVouchersAmount
         else 0.0
 
     val cashbackAmount: Double get() = checkoutInfosRepository.checkoutData.usedLoyalty
 
     private fun validateAmounts(
-            benefit: Double = discountAmount,
-            coupons: Double = vouchersAmount,
-            cashback: Double = cashbackAmount) {
+        benefit: Double = discountAmount,
+        coupons: Double = vouchersAmount,
+        cashback: Double = cashbackAmount
+    ) {
         if (toCents(itmCartPrice - (benefit + coupons + cashback)) < 100) {
             throw PaymentTotalMustBePositiveException()
         }
     }
 
     val usableReductionAmount: Observable<Double> = checkoutInfosRepository.checkoutDataObservable
-            .map {
-                itmCartPrice - (discountAmount + vouchersAmount + cashbackAmount) - 1.0
-            }.distinctUntilChanged()
+        .map {
+            itmCartPrice - (discountAmount + vouchersAmount + cashbackAmount) - 1.0
+        }.distinctUntilChanged()
 
     // *********************************************
     // Discount
@@ -60,7 +62,7 @@ class UseItmReductionsUseCase(
 
     @Throws(PaymentTotalMustBePositiveException::class)
     fun setDiscount(discount: BenefitCode?) {
-        val amount = discount?.computeImmediateAmount(itmCartPrice)?: 0.0
+        val amount = discount?.computeImmediateAmount(itmCartPrice) ?: 0.0
         validateAmounts(benefit = amount)
         if (amount != discountAmount) {
             val data = checkoutInfosRepository.checkoutData
@@ -71,12 +73,14 @@ class UseItmReductionsUseCase(
 
     fun validateDiscount(discountCode: String): Single<BenefitCode> {
         return userProfile.getAuthProfile().toMaybe()
-                .subscribeOn(ItmSchedulers.io())
-                .flatMapSingle {
-                    discountCodeRepository.validateDiscountCode(accountId = it.accountId,
-                                                                discountCode = discountCode,
-                                                                deliveryType = checkoutInfosRepository.checkoutData.getMethod()?.deliveryType)
-                }
+            .subscribeOn(ItmSchedulers.io())
+            .flatMapSingle {
+                discountCodeRepository.validateDiscountCode(
+                    accountId = it.accountId,
+                    discountCode = discountCode,
+                    deliveryType = checkoutInfosRepository.checkoutData.getMethod()?.deliveryType
+                )
+            }
     }
 
     // *********************************************
@@ -90,9 +94,9 @@ class UseItmReductionsUseCase(
         val deliveryMode: Store.AccessMode = checkoutInfosRepository.checkoutData.chosenAccessMode
             ?: return Single.error(IllegalStateException("A delivery method should have been chosen at this point !"))
         val accountId = userProfile.getAuthProfile()?.accountId
-           ?: return Single.error(IllegalStateException("An account should exist at that point !"))
+            ?: return Single.error(IllegalStateException("An account should exist at that point !"))
         val userStoreId = userProfile.getAccount()?.storeId
-                ?: return Single.error(IllegalStateException("A store should be set at that time"))
+            ?: return Single.error(IllegalStateException("A store should be set at that time"))
 
         // No filter needed, all coupons are filtered by backend service
         // -> only AVAILABLE
@@ -131,8 +135,7 @@ class UseItmReductionsUseCase(
         return hasLoyaltyCard()
     }
 
-    fun getLoyaltyStoreName(): String? =  userProfile.getLoyaltyStore()?.fullStoreName
-
+    fun getLoyaltyStoreName(): String? = userProfile.getLoyaltyStore()?.fullStoreName
 
     fun getAvailableBalance(): Single<Double> {
         val loyaltyCard = requireAccount().loyaltyCard
@@ -145,7 +148,7 @@ class UseItmReductionsUseCase(
 
     @Throws(PaymentTotalMustBePositiveException::class)
     fun setLoyaltyCashback(amount: Double? = 0.0) {
-        val amountNonNull = amount?: 0.0
+        val amountNonNull = amount ?: 0.0
         validateAmounts(cashback = amountNonNull)
 
         if (amount != cashbackAmount) {
@@ -159,16 +162,18 @@ class UseItmReductionsUseCase(
         val loyaltyIdentifiers = userProfile.getAccount()?.toLoyaltyIdentifiers()
         return if (loyaltyIdentifiers != null) {
             loyaltyRepository.getLoyaltyInfos(
-                    loyaltyIdentifiers = loyaltyIdentifiers,
-                    forceLoad = true,
-                    withCacheFallBack = false)
+                loyaltyIdentifiers = loyaltyIdentifiers,
+                forceLoad = true,
+                withCacheFallBack = false
+            )
         } else {
             Single.error(IllegalStateException("Loyalty identifiers should be valid at this point !"))
         }
     }
 
     private fun requireAccount(): Account {
-        return userProfile.getAccount()?: throw IllegalStateException("Account should be present at this point !")
+        return userProfile.getAccount()
+            ?: throw IllegalStateException("Account should be present at this point !")
     }
 
     private fun toCents(price: Double): Int {

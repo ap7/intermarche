@@ -13,14 +13,14 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class SmartConsoRecapViewModelTest {
@@ -49,19 +49,25 @@ class SmartConsoRecapViewModelTest {
     @Mock
     lateinit var mockPreferences: SharedPreferences
 
-
     @Before
     fun setup() {
         FeatureFlippingLocal.init(mockPreferences)
         FeatureFlippingLocal.isTesting = true
         given(androidResources.getString(any())).willReturn("test")
-        viewModel = SmartConsoRecapViewModel(onlinePreferences = onlinePreferences, accountService = accountService, userProfile = userProfile, smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, androidResources = androidResources, syncAccountInteractor = syncAccountInteractor)
+        viewModel = SmartConsoRecapViewModel(
+            onlinePreferences = onlinePreferences,
+            accountService = accountService,
+            userProfile = userProfile,
+            smartConsoPreferencesRepository = smartConsoPreferencesRepository,
+            questionnairePreferencesRepository = questionnairePreferencesRepository,
+            androidResources = androidResources,
+            syncAccountInteractor = syncAccountInteractor
+        )
     }
 
     @Rule
     @JvmField
     var instantTaskExecutorRule: InstantTaskExecutorRule = InstantTaskExecutorRule()
-
 
     @Test
     fun should_redirect_to_optin_when_option_is_off() {
@@ -75,7 +81,6 @@ class SmartConsoRecapViewModelTest {
         }
         viewModel.onUpdatePreferencesClicked()
     }
-
 
     @Test
     fun should_redirect_to_tuto_when_tuto_not_showed() {

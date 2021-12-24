@@ -33,7 +33,9 @@ class ShoppingCartApiTest {
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var api: ShoppingCartApi
     private lateinit var apiV2: CartApi
-    @Mock lateinit var mockPrefs: SharedPreferences
+
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
 
     @Before
     fun before() {

@@ -30,15 +30,21 @@ import kotlinx.android.synthetic.main.view_date_picker.view.*
 import org.threeten.bp.LocalDate
 
 @BindingMethods(
-        BindingMethod(type = DateInputView::class, attribute = "minDate", method = "setMinDate"),
-        BindingMethod(type = DateInputView::class, attribute = "maxDate", method = "setMaxDate"),
-        BindingMethod(type = DateInputView::class, attribute = "date", method = "setDate")
+    BindingMethod(type = DateInputView::class, attribute = "minDate", method = "setMinDate"),
+    BindingMethod(type = DateInputView::class, attribute = "maxDate", method = "setMaxDate"),
+    BindingMethod(type = DateInputView::class, attribute = "date", method = "setDate")
 )
 @InverseBindingMethods(
-        InverseBindingMethod(type = DateInputView::class, attribute = "date", method = "getDate")
+    InverseBindingMethod(type = DateInputView::class, attribute = "date", method = "getDate")
 )
-class DateInputView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr: Int = 0)
-    : TextInputLayout(context, attrs, defStyleAttr), FormInputValidator, OnClickListener, OnDateSetListener {
+class DateInputView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    @AttrRes defStyleAttr: Int = 0
+) : TextInputLayout(context, attrs, defStyleAttr),
+    FormInputValidator,
+    OnClickListener,
+    OnDateSetListener {
 
     interface Listener {
         fun onDateChanged(date: LocalDate?)
@@ -89,7 +95,10 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
 
             localHint = attributes.getText(R.styleable.DateInputView_hint)
 
-            val calendarView = attributes.getResourceId(R.styleable.DateInputView_calendarDrawable, R.drawable.ic_calendar)
+            val calendarView = attributes.getResourceId(
+                R.styleable.DateInputView_calendarDrawable,
+                R.drawable.ic_calendar
+            )
             date_text_field.setDrawableRight(calendarView)
 
             isRequired = attributes.getBoolean(R.styleable.DateInputView_isRequired, false)
@@ -125,12 +134,13 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
 
         val date = this.date ?: LocalDate.now()
 
-        dialog = DatePickerDialog(context,
-                                  style.custom_datepicker_spinner_style,
-                                  this,
-                                  date.year,
-                                  date.monthValue.minus(1),
-                                  date.dayOfMonth
+        dialog = DatePickerDialog(
+            context,
+            style.custom_datepicker_spinner_style,
+            this,
+            date.year,
+            date.monthValue.minus(1),
+            date.dayOfMonth
         ).apply {
             localHint?.let { setTitle(it) }
             maxDate?.let { datePicker.maxDate = it.toEpochMilli() }
@@ -152,7 +162,6 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
             maxDate != null && it > maxDate -> Either(false, R.string.common_error_invalid_date)
             else -> Either.OK
         }
-
     }
 
     override fun isEmpty(): Boolean = date == null
@@ -164,7 +173,6 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
         val (isValid, message) = validator.validate(date, isRequired)
         this.error = if (isValid) null else context.getString(message)
         return isValid
-
     }
 
     override val view: View

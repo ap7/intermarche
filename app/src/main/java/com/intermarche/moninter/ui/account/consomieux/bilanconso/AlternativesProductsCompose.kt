@@ -2,7 +2,12 @@ package com.intermarche.moninter.ui.account.consomieux.bilanconso
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
@@ -16,15 +21,22 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.compose.*
-import com.intermarche.moninter.ui.shared.composable.*
+import com.intermarche.moninter.ui.compose.CellProduct
+import com.intermarche.moninter.ui.compose.CellProductActions
+import com.intermarche.moninter.ui.compose.listPreviewCells
+import com.intermarche.moninter.ui.compose.listenerCell
+import com.intermarche.moninter.ui.compose.previewCell1
+import com.intermarche.moninter.ui.shared.composable.ErrorState
+import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
 fun AlternativesActivityProductList(
-        viewModel: AlternativesProductViewModel,
-        listenerRetry: () -> Unit,
-        listener: (CellProductActions, CellProductModel) -> Unit
+    viewModel: AlternativesProductViewModel,
+    listenerRetry: () -> Unit,
+    listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     val loading = viewModel.loading.observeAsState()
     val mainProduct = viewModel.mainProduct.observeAsState()
@@ -32,24 +44,25 @@ fun AlternativesActivityProductList(
     val error = viewModel.error.observeAsState()
 
     AlternativesCellProductList(
-            mainProduct = mainProduct.value,
-            listProducts = listProducts.value,
-            isUserConnected = viewModel.isUserSignedIn(),
-            loading = loading.value ?: true,
-            listenerRetry = listenerRetry,
-            listener = listener,
-            throwable = error.value)
+        mainProduct = mainProduct.value,
+        listProducts = listProducts.value,
+        isUserConnected = viewModel.isUserSignedIn(),
+        loading = loading.value ?: true,
+        listenerRetry = listenerRetry,
+        listener = listener,
+        throwable = error.value
+    )
 }
 
 @Composable
 fun AlternativesCellProductList(
-        mainProduct: CellProductModel?,
-        listProducts: List<CellProductModel>?,
-        isUserConnected: Boolean = false,
-        loading: Boolean,
-        listenerRetry: () -> Unit,
-        listener: (CellProductActions, CellProductModel) -> Unit,
-        throwable: Throwable? = null
+    mainProduct: CellProductModel?,
+    listProducts: List<CellProductModel>?,
+    isUserConnected: Boolean = false,
+    loading: Boolean,
+    listenerRetry: () -> Unit,
+    listener: (CellProductActions, CellProductModel) -> Unit,
+    throwable: Throwable? = null
 ) {
     MonInterTheme {
         Column(modifier = Modifier.fillMaxHeight()) {
@@ -97,10 +110,10 @@ private fun HeaderAlternatives() {
     Column(
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
-                .fillMaxWidth()
-                .height(40.dp)
-                .border(1.dp, color = colorResource(id = R.color.very_light_grey))
-                .background(color = colorResource(id = R.color.light_grey))
+            .fillMaxWidth()
+            .height(40.dp)
+            .border(1.dp, color = colorResource(id = R.color.very_light_grey))
+            .background(color = colorResource(id = R.color.light_grey))
     ) {
         Text(
             text = stringResource(id = R.string.alternatives_product_subtitle),
@@ -114,23 +127,47 @@ private fun HeaderAlternatives() {
 @Preview
 @Composable
 fun previewComposeAlternatesLoading() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = null, loading = true, listenerRetry = {}, listener = listenerCell)
+    AlternativesCellProductList(
+        mainProduct = previewCell1,
+        listProducts = null,
+        loading = true,
+        listenerRetry = {},
+        listener = listenerCell
+    )
 }
 
 @Preview
 @Composable
 fun previewComposeAlternatesError() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = null, loading = false, listenerRetry = {}, listener = listenerCell)
+    AlternativesCellProductList(
+        mainProduct = previewCell1,
+        listProducts = null,
+        loading = false,
+        listenerRetry = {},
+        listener = listenerCell
+    )
 }
 
 @Preview
 @Composable
 fun previewComposeAlternatesLoaded() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = listPreviewCells, loading = false, listenerRetry = {}, listener = listenerCell)
+    AlternativesCellProductList(
+        mainProduct = previewCell1,
+        listProducts = listPreviewCells,
+        loading = false,
+        listenerRetry = {},
+        listener = listenerCell
+    )
 }
 
 @Preview
 @Composable
 fun previewComposeAlternatesEmpty() {
-    AlternativesCellProductList(mainProduct = previewCell1, listProducts = arrayListOf(), loading = true, listenerRetry = {}, listener = listenerCell)
+    AlternativesCellProductList(
+        mainProduct = previewCell1,
+        listProducts = arrayListOf(),
+        loading = true,
+        listenerRetry = {},
+        listener = listenerCell
+    )
 }

@@ -35,11 +35,10 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
-import org.threeten.bp.ZonedDateTime
-import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
-
+import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 
 class MKPOrderDetailViewModelFactoryBuilder(
     private val shoppingCart: ShoppingCart,
@@ -57,11 +56,9 @@ class MKPOrderDetailViewModelFactoryBuilder(
                     orderPlacedPagUseCase
                 ) as T
             }
-
         }
     }
 }
-
 
 class MKPOrderDetailViewModel(
     override val shoppingCart: ShoppingCart,
@@ -84,23 +81,26 @@ class MKPOrderDetailViewModel(
 
     private fun initPackages() {
         listItemsBoughtMKP.apply {
-            addAll(order.toProductList().map {
-                MKPOrderItemViewHolder(it)
-            })
+            addAll(
+                order.toProductList().map {
+                    MKPOrderItemViewHolder(it)
+                }
+            )
         }
 
         disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(order.id)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ it ->
-                           it.shippingDetails?.urlTracking?.let { it1 ->
-                               urlTrackingForParcel.set(
-                                   it1
-                               )
-                           }
-                       }, {
-                           Timber.e(it)
-                       }
+            .subscribe(
+                { it ->
+                    it.shippingDetails?.urlTracking?.let { it1 ->
+                        urlTrackingForParcel.set(
+                            it1
+                        )
+                    }
+                }, {
+                Timber.e(it)
+            }
             )
     }
 
@@ -155,7 +155,6 @@ class MKPOrderDetailViewModel(
         _onEvent.value = TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
     }
 
-
     fun askCancelOrderConfirmation() {
         _onEvent.value = AskToCancelMkpOrder
     }
@@ -171,7 +170,6 @@ class MKPOrderDetailViewModel(
             }
             .subscribeBy(onError = {
                 _onEvent.value = CancelMkpOrderFail
-
             }, onComplete = {
                 _onEvent.value = CancelMkpOrderSuccess
             })
@@ -183,7 +181,6 @@ class MKPOrderDetailViewModel(
 
     fun getLayoutManager(context: Context) =
         LinearLayoutManager(context, RecyclerView.VERTICAL, false)
-
 }
 
 @BindingAdapter("getDatePrevision")
@@ -215,7 +212,7 @@ fun getCartDetails(txtView: TextView, order: OrderPlacedV2Created) {
 fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
     if (order.shippingDetails?.price != null) {
         return if (order.shippingDetails?.price.toString()
-                .isBlank() || order.shippingDetails?.price == 0.0
+            .isBlank() || order.shippingDetails?.price == 0.0
         ) {
             txtView.text = ""
         } else {

@@ -11,29 +11,29 @@ import com.intermarche.moninter.domain.favourite.memo.MemoItem
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import timber.log.Timber
 
-data class MemoItemViewHolder(val memoItem: MemoItem,
-                              override val layout: Int = R.layout.grocery_memo_item,
-                              override val variable: Int = BR.model,
-                              private val onChecked: (MemoItem) -> Unit,
-                              private val onSelectedItemChanged: () -> Unit,
-                              private val isAlreadySelected: Boolean) :
-        AutobindedViewModel, BaseObservable() {
+data class MemoItemViewHolder(
+    val memoItem: MemoItem,
+    override val layout: Int = R.layout.grocery_memo_item,
+    override val variable: Int = BR.model,
+    private val onChecked: (MemoItem) -> Unit,
+    private val onSelectedItemChanged: () -> Unit,
+    private val isAlreadySelected: Boolean
+) :
+    AutobindedViewModel, BaseObservable() {
 
     val done: ObservableBoolean = ObservableBoolean(memoItem.done)
     val isSelected: ObservableBoolean = ObservableBoolean(isAlreadySelected)
-            .apply {
-                addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
-                    override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                        onSelectedItemChanged()
-                    }
-
-                })
-            }
+        .apply {
+            addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+                override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                    onSelectedItemChanged()
+                }
+            })
+        }
 
     fun onClicked(@Suppress("UNUSED_PARAMETER") view: View) {
         done.set(!done.get())
     }
-
 
     init {
         done.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
@@ -44,7 +44,6 @@ data class MemoItemViewHolder(val memoItem: MemoItem,
                     isSelected.set(false)
                 }
             }
-
         })
     }
 }

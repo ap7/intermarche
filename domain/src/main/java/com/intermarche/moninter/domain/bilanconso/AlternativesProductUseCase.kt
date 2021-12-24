@@ -11,12 +11,16 @@ import io.reactivex.Single
 import timber.log.Timber
 
 class AlternativesProductUseCase(
-        val productRepository: ProductDetailsRepository,
-        val scoreLevelsRepository: ScoreLevelsRepository,
-        val storesManager: UserStoresManager,
-        val userProfile: UserProfile) {
+    val productRepository: ProductDetailsRepository,
+    val scoreLevelsRepository: ScoreLevelsRepository,
+    val storesManager: UserStoresManager,
+    val userProfile: UserProfile
+) {
 
-    fun getAlternatives(source: AlternativesProductSource?, idProduct: String): Single<List<Product>>? {
+    fun getAlternatives(
+        source: AlternativesProductSource?,
+        idProduct: String
+    ): Single<List<Product>>? {
         return when (source) {
             AlternativesProductSource.INNIT -> {
                 getAlternativesFromInnit(idProduct)
@@ -29,23 +33,24 @@ class AlternativesProductUseCase(
 
     private fun getAlternativesFromInnit(ean: String): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
-                .onErrorReturn {
-                    Timber.e(it)
-                    emptyList()
-                }.flatMap { scoreLevels ->
-                    storesManager.getStoreOrError()
-                            .flatMap { store ->
-                                productRepository.getProductDetails(
-                                        storeId = store.id,
-                                        considerStock = true,
-                                        productId = handleEan8IfNeeded(ean),
-                                        scoreLevels = scoreLevels
-                                ).flatMap { productDetails ->
-                                    val listProducts = if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()
-                                    Single.just(listProducts)
-                                }
-                            }
-                }
+            .onErrorReturn {
+                Timber.e(it)
+                emptyList()
+            }.flatMap { scoreLevels ->
+                storesManager.getStoreOrError()
+                    .flatMap { store ->
+                        productRepository.getProductDetails(
+                            storeId = store.id,
+                            considerStock = true,
+                            productId = handleEan8IfNeeded(ean),
+                            scoreLevels = scoreLevels
+                        ).flatMap { productDetails ->
+                            val listProducts =
+                                if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()
+                            Single.just(listProducts)
+                        }
+                    }
+            }
     }
 }
 

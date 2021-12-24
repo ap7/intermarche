@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
-import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -34,7 +33,6 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -82,11 +80,17 @@ import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
+import timber.log.Timber
 
-abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resourceId), OnDialogInteractionListener, Listener, ShouldLogoutListener, ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
+abstract class ShoppingCartBaseActivity(resourceId: Int) :
+    BaseActivity(resourceId),
+    OnDialogInteractionListener,
+    Listener,
+    ShouldLogoutListener,
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
         internal const val CLEAR_CART_DIALOG_SCREEN_TAG = "alert_cart_delete"
@@ -98,12 +102,16 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         internal const val COMPLETE_CONFLICT_DELETION_CODE = 140
         internal const val RECOMMENDATION_FRAGMENT_TAG = "recommendation_fragment_tag"
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
-
     }
 
-    @Inject lateinit var viewModel: ShoppingCartViewModel
-    @Inject lateinit var locale: Locale
-    @Inject lateinit var urlEnvConfig: UrlEnvConfig
+    @Inject
+    lateinit var viewModel: ShoppingCartViewModel
+
+    @Inject
+    lateinit var locale: Locale
+
+    @Inject
+    lateinit var urlEnvConfig: UrlEnvConfig
 
     internal lateinit var androidResources: AndroidResources
     internal var isEcommerceAvailable: Boolean = false
@@ -118,16 +126,18 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         shoppingCartView = onCreateShoppingCartView()
-        viewModel.clearLiveData.observe(this, Observer {
-            tagManager.sendClearCartECOM(this, it)
-        })
+        viewModel.clearLiveData.observe(
+            this,
+            Observer {
+                tagManager.sendClearCartECOM(this, it)
+            }
+        )
         initToolbar()
         displayUpAsBack(true)
         toolbar?.setNavigationOnClickListener { onBackPressed() }
         androidResources = AndroidResources(this)
         checkPaymentError(intent)
         recommendationContainer = findViewById(R.id.recommendation_container)
-
     }
 
     abstract fun onCreateShoppingCartView(): BaseShoppingCartView
@@ -170,18 +180,22 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 } else if (resultCode == CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS) {
                     retryStepOne = false
 
-                    data?.getParcelableExtra<Deliveries>(CheckoutConflictActivity.DELIVERIES_PARAM)?.let { deliveries ->
-                        resolveNextStep(deliveries, emptyList())
-                    }
+                    data?.getParcelableExtra<Deliveries>(CheckoutConflictActivity.DELIVERIES_PARAM)
+                        ?.let { deliveries ->
+                            resolveNextStep(deliveries, emptyList())
+                        }
                 }
-
 
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     tagManager.sendSignInSuccess()
                     data?.let {
-                        val hasCartChanged = it.getBooleanExtra(AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
-                        val hasToChangeStore = it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
+                        val hasCartChanged = it.getBooleanExtra(
+                            AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION,
+                            false
+                        )
+                        val hasToChangeStore =
+                            it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
 
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
@@ -189,9 +203,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                                 validateCart(isRetry = true)
                             }
                         }
-
                     }
-
                 }
 
             REPLACE_REQUEST_CODE -> {
@@ -199,9 +211,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 data?.getParcelableExtra<Product>(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT)
                     ?.let { newProduct -> shoppingCartView.scrollToProduct(newProduct.idProduit) }
 
-                displaySnackbar(messageResId = R.string.product_replace_success,
-                                duration = Snackbar.LENGTH_LONG,
-                                view = getSnackBarContainer())
+                displaySnackbar(
+                    messageResId = R.string.product_replace_success,
+                    duration = Snackbar.LENGTH_LONG,
+                    view = getSnackBarContainer()
+                )
             }
 
             COMPLETE_FORM_REQUEST_CODE -> {
@@ -216,9 +230,16 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     showCumbersomeSnackbar()
                 } else {
                     if (resultCode == DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE) {
-                        data?.getParcelableExtra<FilledSynchronizedItems>(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM)?.let {
-                            handleError(ShoppingCartConflictFoundException(synchronizedItems = it, null, Throwable("cart conflict")))
-                        }
+                        data?.getParcelableExtra<FilledSynchronizedItems>(DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM)
+                            ?.let {
+                                handleError(
+                                    ShoppingCartConflictFoundException(
+                                        synchronizedItems = it,
+                                        null,
+                                        Throwable("cart conflict")
+                                    )
+                                )
+                            }
                     }
                 }
             }
@@ -229,12 +250,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         super.onResume()
         viewModel.updateValorizationNeeds(true)
         disposables += viewModel.observeStore()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({ handleStoreStatus(it) }, {
-                    Timber.e(it)
-                    if (it is StoreStatusException) handleStoreStatus(it.storeStatus)
-                })
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .subscribe({ handleStoreStatus(it) }, {
+                Timber.e(it)
+                if (it is StoreStatusException) handleStoreStatus(it.storeStatus)
+            })
 
         if (!retryStepOne) {
             refreshData()
@@ -242,38 +263,33 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
         if (recommendationsSet) {
             disposables += viewModel.shoppingCart.observeChanges(ALL)
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   reCallStep1AfterRecommendation = true
-                               }, {
-
-                               })
-
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    reCallStep1AfterRecommendation = true
+                }, {
+                })
         }
         viewModel.listener = this
     }
 
-
     internal fun refreshData() {
         disposables += viewModel.syncCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { swipeRefresh.isRefreshing = true }
-                .doFinally { swipeRefresh.isRefreshing = false }
-                .subscribe({
-                               val stockChanged = viewModel.getStockChanged()
-                               showStockChangedDialog(stockChanged)
-                           }, {
-                               when (it) {
-                                   is NotECommerceStoreException -> swipeRefresh.isEnabled = false
-                                   else -> {
-                                       Timber.e(it)
-                                       displaySnackbar(it.toCommonErrorString(resources))
-                                   }
-                               }
-
-
-                           })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { swipeRefresh.isRefreshing = true }
+            .doFinally { swipeRefresh.isRefreshing = false }
+            .subscribe({
+                val stockChanged = viewModel.getStockChanged()
+                showStockChangedDialog(stockChanged)
+            }, {
+                when (it) {
+                    is NotECommerceStoreException -> swipeRefresh.isEnabled = false
+                    else -> {
+                        Timber.e(it)
+                        displaySnackbar(it.toCommonErrorString(resources))
+                    }
+                }
+            })
     }
 
     /* ********************** */
@@ -282,8 +298,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     internal fun showStockChangedDialog(products: List<Item>) {
         if (products.isEmpty()) return
         dialog?.dismiss()
-        val shoppingCartStockChangedDialogFragment = ShoppingCartStockChangedDialogFragment.newInstance(products)
-        shoppingCartStockChangedDialogFragment.show(supportFragmentManager, this::class.java.simpleName)
+        val shoppingCartStockChangedDialogFragment =
+            ShoppingCartStockChangedDialogFragment.newInstance(products)
+        shoppingCartStockChangedDialogFragment.show(
+            supportFragmentManager,
+            this::class.java.simpleName
+        )
     }
 
     internal fun showClearCartConfirmDialog(cartType: CartType) {
@@ -311,15 +331,14 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             setMessage(R.string.op_shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
                 disposables += viewModel.clearShoppingCart(sellerId)
-                        .subscribe({}, {
-                            Timber.e(it)
-                        })
+                    .subscribe({}, {
+                        Timber.e(it)
+                    })
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
-
 
     internal fun showCartChangedDialog() {
         dialog?.dismiss()
@@ -343,64 +362,86 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
-
     internal fun showAccountCompletionFailedSnackBar() {
-        displaySnackbar(view = getSnackBarContainer(),
-                        messageResId = R.string.shopping_cart_account_completion_failed,
-                        actionResId = R.string.retry,
-                        duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
+        displaySnackbar(
+            view = getSnackBarContainer(),
+            messageResId = R.string.shopping_cart_account_completion_failed,
+            actionResId = R.string.retry,
+            duration = Snackbar.LENGTH_LONG
+        ) { startAccountCompletionFlow() }
     }
 
     internal fun showCumbersomeSnackbar() {
-        displaySnackbar(view = getSnackBarContainer(),
-                        messageResId = R.string.shopping_cart_cumbersome_products_deleted,
-                        duration = Snackbar.LENGTH_LONG)
-
+        displaySnackbar(
+            view = getSnackBarContainer(),
+            messageResId = R.string.shopping_cart_cumbersome_products_deleted,
+            duration = Snackbar.LENGTH_LONG
+        )
     }
 
     internal fun showProductCategory(productCategory: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
-
     }
 
 /* ******************* */
 /*   Quantity Picker   */
 /* ******************* */
 
-    internal fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = item.offerId, stoFormat = null)
+    internal fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(
+        this,
+        item.product,
+        item.quantityIncrementCount,
+        offerId = item.offerId,
+        stoFormat = null
+    )
 
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
+    ) {
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
             shoppingCartView.startLoading()
-            viewModel.updateItemQuantity(product = product, newQuantity = newQuantity, oldQuantity = oldQuantity, offerId = offerId, observer = object : CompletableObserver {
-                override fun onComplete() {
-                    shoppingCartView.stopLoading()
-                    showStockChangedDialog(viewModel.getStockChanged())
-                }
+            viewModel.updateItemQuantity(
+                product = product,
+                newQuantity = newQuantity,
+                oldQuantity = oldQuantity,
+                offerId = offerId,
+                observer = object : CompletableObserver {
+                    override fun onComplete() {
+                        shoppingCartView.stopLoading()
+                        showStockChangedDialog(viewModel.getStockChanged())
+                    }
 
-                override fun onSubscribe(d: Disposable) {
-                }
+                    override fun onSubscribe(d: Disposable) {
+                    }
 
-                override fun onError(e: Throwable) {
-                    shoppingCartView.stopLoading()
-                    Timber.e(e.toString())
+                    override fun onError(e: Throwable) {
+                        shoppingCartView.stopLoading()
+                        Timber.e(e.toString())
+                    }
                 }
-
-            })
+            )
         }
     }
 
-
-    internal fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int, offerId: String? = null) {
+    internal fun cancellableRemoveFromShoppingCart(
+        product: Product,
+        oldQuantity: Int,
+        offerId: String? = null
+    ) {
         viewModel.updateItemQuantity(product, 0, oldQuantity, offerId = offerId)
-        displaySnackbar(view = getSnackBarContainer(),
-                        messageResId = R.string.shopping_cart_cancel_deletion_message,
-                        actionResId = R.string.shopping_cart_cancel_deletion_action,
-                        duration = Snackbar.LENGTH_LONG) {
+        displaySnackbar(
+            view = getSnackBarContainer(),
+            messageResId = R.string.shopping_cart_cancel_deletion_message,
+            actionResId = R.string.shopping_cart_cancel_deletion_action,
+            duration = Snackbar.LENGTH_LONG
+        ) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
             tagManager.sendRemoveFromCartECom(product, this, oldQuantity)
         }
@@ -408,17 +449,23 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     abstract fun getSnackBarContainer(): View
 
-
 /* *********************************************
  * Callbacks on delete
  * *********************************************/
 
     internal fun onDeleteProduct(shoppingCartItem: Item) {
-        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount, shoppingCartItem.offerId)
+        cancellableRemoveFromShoppingCart(
+            shoppingCartItem.product,
+            shoppingCartItem.quantityIncrementCount,
+            shoppingCartItem.offerId
+        )
     }
 
     internal fun replaceProduct(shoppingCartItem: Item) {
-        goTo(RecommendationActivity.createIntent(this, shoppingCartItem.product, true), REPLACE_REQUEST_CODE)
+        goTo(
+            RecommendationActivity.createIntent(this, shoppingCartItem.product, true),
+            REPLACE_REQUEST_CODE
+        )
     }
 
 /* ******************* */
@@ -428,16 +475,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     internal fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
             disposables += viewModel.observeAccount()
-                    .subscribe({ account ->
-                                   if (account.isMinimal) {
-                                       startAccountCompletionFlow()
-                                   } else {
-                                       validateCart()
-                                   }
-                               }, {
-                                   Timber.e(it)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
-                               })
+                .subscribe({ account ->
+                    if (account.isMinimal) {
+                        startAccountCompletionFlow()
+                    } else {
+                        validateCart()
+                    }
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.observeAccount()"
+                    )
+                })
         } else {
             attemptLogin()
         }
@@ -448,31 +498,33 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     fun validate(isRetry: Boolean) {
         if (checkProductLimit()) return
         val cartItemsRecommendable = viewModel.getCartItemsRecommendable()
-        val needRecommendation = FeatureFlippingConfig.isPocEmerchEnabled() && !recommendationsSet && cartItemsRecommendable.isNotEmpty()
+        val needRecommendation =
+            FeatureFlippingConfig.isPocEmerchEnabled() && !recommendationsSet && cartItemsRecommendable.isNotEmpty()
         disposables += viewModel.getDeliveriesObservable(isRetry)
-                .flatMapSingle { deliveries ->
-                    if (needRecommendation) {
-                        viewModel.getCartRecommendation()
-                                .map {
-                                    Pair(deliveries, it)
-                                }
-                    } else {
-                        Single.just(Pair(deliveries, emptyList()))
-                    }
+            .flatMapSingle { deliveries ->
+                if (needRecommendation) {
+                    viewModel.getCartRecommendation()
+                        .map {
+                            Pair(deliveries, it)
+                        }
+                } else {
+                    Single.just(Pair(deliveries, emptyList()))
                 }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { shoppingCartView.startLoading() }
-                .doFinally { shoppingCartView.stopLoading() }
-                .subscribe({
-                               resolveNextStep(it.first, it.second)
-                           },
-                           { throwable ->
-                               Timber.e(throwable)
-                               retryStepOne = false
-                               handleError(throwable)
-                           }
-                )
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { shoppingCartView.startLoading() }
+            .doFinally { shoppingCartView.stopLoading() }
+            .subscribe(
+                {
+                    resolveNextStep(it.first, it.second)
+                },
+                { throwable ->
+                    Timber.e(throwable)
+                    retryStepOne = false
+                    handleError(throwable)
+                }
+            )
     }
 
     fun nextStepAfterRecommendation() {
@@ -492,15 +544,20 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         if (recommendations.isNotEmpty() && viewModel.getCartSummary(ITM).itemCount > 0) {
             shoppingCartView.stopLoading()
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.recommendation_container, RecommendationProductListFragment.newInstance(recommendations, CART), RECOMMENDATION_FRAGMENT_TAG)
-                    .commit()
+                .replace(
+                    R.id.recommendation_container,
+                    RecommendationProductListFragment.newInstance(recommendations, CART),
+                    RECOMMENDATION_FRAGMENT_TAG
+                )
+                .commit()
             recommendationContainer?.show(true)
             toolbar?.setTitle(R.string.cart_recommendation_title)
             recommendationsSet = true
             invalidateOptionsMenu()
             shoppingCartView.onRecommendationSet()
         } else {
-            val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
+            val cartSummary =
+                viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
             injector.initializeCheckoutComponent(deliveries, cartSummary)
             val itmDeliveries = deliveries.itmDeliveryMethods
             val mkpDeliveries = deliveries.mkpDeliveryMethods
@@ -520,17 +577,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 var nextStepIntent = it
                 if (viewModel.isPresentAlcoholProduct() && FeatureFlippingConfig.isMlAlcoolEnabled()) {
                     nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
-                            source = this,
-                            nextStep = it,
-                            cartSummary = cartSummary,
-                            requestCode = CHECKOUT_REQUEST_CODE)
+                        source = this,
+                        nextStep = it,
+                        cartSummary = cartSummary,
+                        requestCode = CHECKOUT_REQUEST_CODE
+                    )
                 }
 
                 tagManager.sendEnterCheckout(
-                        if (FeatureFlippingConfig.isMkpV2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
-                        viewModel.shoppingCart.count(),
-                        viewModel.shoppingCart.cartId,
-                        viewModel.shoppingCart.getItems().flatMap { it.toList() })
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
+                    viewModel.shoppingCart.count(),
+                    viewModel.shoppingCart.cartId,
+                    viewModel.shoppingCart.getItems().flatMap { it.toList() }
+                )
 
                 goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
             }
@@ -539,8 +598,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     private fun checkProductLimit(): Boolean {
         if (viewModel.isProductAdditionLimitExceededForProducts()) {
-            val numberOfProductsToDelete = viewModel.shoppingCart.getItems(ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
-            showAddProductLimitationDialog(context = this, numberOfProductsToDelete = numberOfProductsToDelete)
+            val numberOfProductsToDelete =
+                viewModel.shoppingCart.getItems(ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
+            showAddProductLimitationDialog(
+                context = this,
+                numberOfProductsToDelete = numberOfProductsToDelete
+            )
             return true
         }
         return false
@@ -558,20 +621,24 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         shoppingCartView.startLoading()
         viewModel.deleteUnavailableItems(onDeleted = { undoRemove ->
             shoppingCartView.stopLoading()
-            displaySnackbar(view = getSnackBarContainer(),
-                            messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
-                            actionResId = R.string.shopping_cart_cancel_deletion_action,
-                            duration = Snackbar.LENGTH_LONG) {
+            displaySnackbar(
+                view = getSnackBarContainer(),
+                messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
+                actionResId = R.string.shopping_cart_cancel_deletion_action,
+                duration = Snackbar.LENGTH_LONG
+            ) {
                 viewModel.addListOfProductToCart(undoRemove)
             }
         }, onDeletedFail = {
             shoppingCartView.stopLoading()
-
         })
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(AccountCompletionActivity.createIntent(this, isFromCart = true), COMPLETE_FORM_REQUEST_CODE)
+        goTo(
+            AccountCompletionActivity.createIntent(this, isFromCart = true),
+            COMPLETE_FORM_REQUEST_CODE
+        )
     }
 
     private fun handleError(throwable: Throwable) {
@@ -581,8 +648,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
                         tagManager.tagScreenView(this, MINIMUM_CART_DIALOG_SCREEN_TAG)
-                        getString(R.string.shopping_cart_validation_warning_dialog_msg,
-                                  PriceFormatter.format(price = throwable.minDeliveryAmount))
+                        getString(
+                            R.string.shopping_cart_validation_warning_dialog_msg,
+                            PriceFormatter.format(price = throwable.minDeliveryAmount)
+                        )
                     }
                     is GetDeliveriesUseCase.NoDeliveryOptionsException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_TIME_SLOTS_REQUEST, throwable)
@@ -593,15 +662,28 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         getString(R.string.error_operation_failed)
                     }
                 }
-                showBusinessExceptionDialog(getString(R.string.shopping_cart_validation_warning_dialog_title), message, iconId = R.drawable.img_warning)
+                showBusinessExceptionDialog(
+                    getString(R.string.shopping_cart_validation_warning_dialog_title),
+                    message,
+                    iconId = R.drawable.img_warning
+                )
             }
             is ValidationShoppingCartConflictFoundException -> {
                 val deliveryMethods = throwable.deliveryMethods
                 deliveryMethods?.conflict?.let {
                     if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
-                        resolveNextStep(Deliveries(itmDeliveryMethods = deliveryMethods), emptyList())
+                        resolveNextStep(
+                            Deliveries(itmDeliveryMethods = deliveryMethods),
+                            emptyList()
+                        )
                     } else {
-                        goTo(CheckoutConflictActivity.createIntent(this, deliveries = Deliveries(itmDeliveryMethods = deliveryMethods)), COMPLETE_CONFLICT_DELETION_CODE)
+                        goTo(
+                            CheckoutConflictActivity.createIntent(
+                                this,
+                                deliveries = Deliveries(itmDeliveryMethods = deliveryMethods)
+                            ),
+                            COMPLETE_CONFLICT_DELETION_CODE
+                        )
                     }
                 } ?: kotlin.run {
                     displayCommonError(throwable)
@@ -611,7 +693,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             is ShoppingCartConflictFoundException -> {
                 if (FeatureFlippingConfig.isMkpV2Enabled()) {
                     manageConflicts(throwable)
-                } else goTo(CheckoutConflictActivity.createIntent(this, throwable.synchronizedItems.conflict))
+                } else goTo(
+                    CheckoutConflictActivity.createIntent(
+                        this,
+                        throwable.synchronizedItems.conflict
+                    )
+                )
             }
 
             else -> {
@@ -625,7 +712,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         conflicts?.let {
             val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
             val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
-            val deliveries = Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = mkpDeliveries, defaultPaymentTypes = throwable.synchronizedItems.defaultPayments)
+            val deliveries = Deliveries(
+                itmDeliveryMethods = itmDeliveries,
+                mkpDeliveryMethods = mkpDeliveries,
+                defaultPaymentTypes = throwable.synchronizedItems.defaultPayments
+            )
             if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
                 if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
                     resolveNextStep(deliveries, emptyList())
@@ -638,7 +729,14 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         refreshData()
                     }
                 } else {
-                    goTo(CheckoutConflictActivity.createIntent(this, deliveries = deliveries, conflicts = throwable.synchronizedItems.conflict), COMPLETE_CONFLICT_DELETION_CODE)
+                    goTo(
+                        CheckoutConflictActivity.createIntent(
+                            this,
+                            deliveries = deliveries,
+                            conflicts = throwable.synchronizedItems.conflict
+                        ),
+                        COMPLETE_CONFLICT_DELETION_CODE
+                    )
                 }
             }
         } ?: kotlin.run {
@@ -648,9 +746,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     private fun displayCommonError(throwable: Throwable) {
         val message = throwable.toCommonErrorString(resources)
-        displaySnackbar(view = getSnackBarContainer(),
-                        message = message,
-                        duration = Snackbar.LENGTH_SHORT)
+        displaySnackbar(
+            view = getSnackBarContainer(),
+            message = message,
+            duration = Snackbar.LENGTH_SHORT
+        )
     }
 
     internal fun tokenRefreshFailedLogOutUser() {
@@ -661,7 +761,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     internal fun attemptLogin() {
         goTo(AuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
     }
-
 
     /* *********************************************
      * Interactions with viewModel
@@ -676,16 +775,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
         Timber.e("onJackpotChecked Activity")
-        tagManager.tagEvent(this, eventLabel = animation.title, appellant = getString(R.string.interaction_check_jackpot))
+        tagManager.tagEvent(
+            this,
+            eventLabel = animation.title,
+            appellant = getString(R.string.interaction_check_jackpot)
+        )
     }
-
 
     override fun onBackPressed() {
 
         supportFragmentManager.findFragmentByTag(RECOMMENDATION_FRAGMENT_TAG)?.let {
             supportFragmentManager.beginTransaction()
-                    .remove(it)
-                    .commit()
+                .remove(it)
+                .commit()
             toolbar?.setTitle(packageManager.getActivityInfo(this.componentName, 0).labelRes)
             shoppingCartView.onRecommendationUnSet()
             recommendationsSet = false
@@ -700,7 +802,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             }
         }
     }
-
 
     override fun onPause() {
         dialog?.dismiss()

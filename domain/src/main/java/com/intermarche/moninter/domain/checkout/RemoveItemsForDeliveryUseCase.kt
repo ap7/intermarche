@@ -7,17 +7,20 @@ import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.ZonedDateTime
 
 class RemoveItemsForDeliveryUseCase(
-        private val checkoutInfosRepository: CheckoutInfosRepository,
-        private val shoppingCart: ShoppingCart
+    private val checkoutInfosRepository: CheckoutInfosRepository,
+    private val shoppingCart: ShoppingCart
 ) {
 
     fun getClosedRayonItems(accessMode: Store.AccessMode?, slotId: Int?): List<ShoppingCart.Item> {
         val eans = checkoutInfosRepository.checkoutData.getSlot(slotId, accessMode)?.rayonTimeSlots
-                ?.flatMap { it.productsIds ?: emptyList() }?.distinct()?: emptyList()
+            ?.flatMap { it.productsIds ?: emptyList() }?.distinct() ?: emptyList()
         return shoppingCart.filter { it.product.idProduit in eans }
     }
 
-    fun getLoyaltyBenefitExpiredItems(accessMode: Store.AccessMode?, slotId: Int?): List<ShoppingCart.Item> {
+    fun getLoyaltyBenefitExpiredItems(
+        accessMode: Store.AccessMode?,
+        slotId: Int?
+    ): List<ShoppingCart.Item> {
         val timeSlotStart = checkoutInfosRepository.checkoutData.getSlot(slotId, accessMode)?.start
         return shoppingCart.filter {
             it.product.benefits.any { benefit ->
@@ -37,8 +40,7 @@ class RemoveItemsForDeliveryUseCase(
     fun getBenefitExpirationDate(): ZonedDateTime? {
         return shoppingCart.getItems().mapNotNull { item ->
             item.product.benefits.filter { it is LoyaltyCardBenefit }
-                    .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.minOrNull()
-        }.minOrNull()//TODO Test unitaire CF PR 694
+                .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.minOrNull()
+        }.minOrNull() // TODO Test unitaire CF PR 694
     }
-
 }

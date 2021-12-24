@@ -33,7 +33,6 @@ class GaugeExplanationDialogFragment : DialogFragment() {
                     this.putSerializable(TAB_KEY, reportsNavigationTabs)
                 }
             }
-
         }
     }
 
@@ -52,17 +51,29 @@ class GaugeExplanationDialogFragment : DialogFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val nutritionBinding = DataBindingUtil.inflate<GaugeExplanationsDialogBinding>(inflater, R.layout.gauge_explanations_dialog, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val nutritionBinding = DataBindingUtil.inflate<GaugeExplanationsDialogBinding>(
+            inflater,
+            R.layout.gauge_explanations_dialog,
+            container,
+            false
+        )
         nutritionBinding.model = viewModel
         return nutritionBinding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.closeDialogClicked.observe(this, Observer {
-            if (it == true) dismiss()
-        })
+        viewModel.closeDialogClicked.observe(
+            this,
+            Observer {
+                if (it == true) dismiss()
+            }
+        )
     }
 
     override fun onResume() {

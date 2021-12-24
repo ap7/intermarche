@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class PlaceholderMarketPlaceOrdersListFragment : BaseFragment()  {
+class PlaceholderMarketPlaceOrdersListFragment : BaseFragment() {
     @Inject
     lateinit var urlEnvConfig: UrlEnvConfig
 
@@ -23,10 +23,12 @@ class PlaceholderMarketPlaceOrdersListFragment : BaseFragment()  {
     }
 
     override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
-        val root = inflater.inflate(R.layout.fragment_mkp_order_placeholder_layout, container, false)
+        val root =
+            inflater.inflate(R.layout.fragment_mkp_order_placeholder_layout, container, false)
         root?.findViewById<Button>(R.id.goto_partners_orders)?.setOnClickListener {
             (activity as AccountOrdersListWithMarketPlaceActivity).openCustomTab(urlEnvConfig.mkpOrders)
         }

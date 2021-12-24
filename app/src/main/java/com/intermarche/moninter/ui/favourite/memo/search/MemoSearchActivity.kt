@@ -12,17 +12,18 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityMemoSearchBinding
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.BaseProductFamiliesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class MemoSearchActivity : BaseProductFamiliesActivity(layoutId = R.layout.activity_memo_search, type = Type.FAVOURITES) {
+class MemoSearchActivity :
+    BaseProductFamiliesActivity(layoutId = R.layout.activity_memo_search, type = Type.FAVOURITES) {
     companion object {
         const val MEMO_LIST_EXTRA_KEY = "memo_key"
         fun createIntent(source: Context, memos: List<String>): Intent {
@@ -56,33 +57,45 @@ class MemoSearchActivity : BaseProductFamiliesActivity(layoutId = R.layout.activ
         } ?: finish()
     }
 
-    override fun onShowDetails(productItemViewModel: ProductItemViewModel, view: ViewGroup, stoFormat: StoFormat?) {
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        view: ViewGroup,
+        stoFormat: StoFormat?
+    ) {
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
-                ?: 0)
-        startActivity(ProductDetailsActivity.createIntent(this, product, OpenedFrom.FROM_SEARCH,
+        tagManager.sendProductClickECom(
+            this,
+            product,
+            viewModel.getShoppingCartItem(
+                product.getIdProduct(product.marketPlace?.offerId),
+                product.marketPlace?.offerId
+            )?.quantityIncrementCount
+                ?: 0
+        )
+        startActivity(
+            ProductDetailsActivity.createIntent(
+                this,
+                product,
+                OpenedFrom.FROM_SEARCH,
 
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "", stoFormat = stoFormat), activityOptions.toBundle())
-
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
+                stoFormat = stoFormat
+            ),
+            activityOptions.toBundle()
+        )
     }
-
 
     override fun getCurrentFragment(): BaseListProductFragment<*>? {
         return if (::viewPager.isInitialized && ::adapter.isInitialized) {
-             supportFragmentManager.findFragmentByTag("android:switcher:" + R.id.pager + ":" + viewPager.currentItem) as? MemoSearchFragment
+            supportFragmentManager.findFragmentByTag("android:switcher:" + R.id.pager + ":" + viewPager.currentItem) as? MemoSearchFragment
         } else {
             null
         }
-
     }
 
     override fun handelBack() {
         finish()
     }
-
-
 }
-
-

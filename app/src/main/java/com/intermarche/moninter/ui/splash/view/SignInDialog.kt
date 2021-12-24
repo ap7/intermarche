@@ -17,7 +17,8 @@ import javax.inject.Inject
 
 class SignInDialog : DialogFragment() {
 
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var tagManager: TagManager
 
     companion object {
         private const val AUTH_REQUEST_CODE = 150
@@ -47,7 +48,11 @@ class SignInDialog : DialogFragment() {
         return R.style.FullScreenDialog
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.splash_screen_layout, container, false)
     }
 
@@ -60,13 +65,21 @@ class SignInDialog : DialogFragment() {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     requireActivity().let {
-                        tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_signin_sign_in))
+                        tagManager.tagEvent(
+                            it.applicationContext,
+                            eventLabel = getString(R.string.event_label_succes),
+                            appellant = getString(R.string.interaction_signin_sign_in)
+                        )
                     }
                     callbacks?.onSignInSuccess()
                     dismiss()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     requireActivity().let {
-                        tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_signin_sign_in))
+                        tagManager.tagEvent(
+                            it.applicationContext,
+                            eventLabel = getString(R.string.event_label_fail),
+                            appellant = getString(R.string.interaction_signin_sign_in)
+                        )
                     }
                     callbacks?.onSignInFailure()
                     dismiss()

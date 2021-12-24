@@ -2,16 +2,19 @@ package com.intermarche.moninter.data.network.product.category
 
 import com.google.gson.annotations.SerializedName
 
-data class ProductCategoryResponseJson(@SerializedName("categories") val categories: List<ProductCategoryJson>)
+data class ProductCategoryResponseJson(
+    @SerializedName("categories") val categories: List<ProductCategoryJson>
+)
 
 data class ProductCategoryJson(
-        @SerializedName("id_categorie") val categoryId: Int? = null,
-        @SerializedName("libelle") val name: String? = null,
-        @SerializedName("image") val imageUrl: String? = null,
-        @SerializedName("nb_produits") val productCount: Int? = null,
-        @SerializedName("categories") val categories: List<ProductCategoryJson>? = null,
-        @SerializedName("images") val images: List<ProductCategoryImageJson>? = null,
-        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null)
+    @SerializedName("id_categorie") val categoryId: Int? = null,
+    @SerializedName("libelle") val name: String? = null,
+    @SerializedName("image") val imageUrl: String? = null,
+    @SerializedName("nb_produits") val productCount: Int? = null,
+    @SerializedName("categories") val categories: List<ProductCategoryJson>? = null,
+    @SerializedName("images") val images: List<ProductCategoryImageJson>? = null,
+    @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
+)
 
 data class ProductCategoryImageJson(val url: String?, val format: ProductCategoryImageFormat)
 enum class ProductCategoryImageFormat {

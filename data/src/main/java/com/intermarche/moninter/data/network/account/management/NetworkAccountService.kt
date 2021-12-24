@@ -22,26 +22,28 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
 
-class NetworkAccountService(private val accountApi: AccountApi,
-                            private val authStateRepository: AuthStateRepository,
-                            private val onlinePreferences: OnlinePreferences,
-                            private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
-                            private val genders: List<Gender>,
-                            private val countries: List<Country>,
-                            private val gson: Gson) : AccountService {
+class NetworkAccountService(
+    private val accountApi: AccountApi,
+    private val authStateRepository: AuthStateRepository,
+    private val onlinePreferences: OnlinePreferences,
+    private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+    private val genders: List<Gender>,
+    private val countries: List<Country>,
+    private val gson: Gson
+) : AccountService {
 
     override fun fetchAccount(accountId: String): Single<Account> {
         return accountApi.getAccount(accountId)
-                .map { it.toAccount(genders, countries) }
-                .flatMap { account ->
-                    account.loyaltyCard?.storeId?.let { saveLoyaltyStoreInteractor.execute(it) }
-                            ?.andThen(Single.just(account))
-                            ?.onErrorResumeNext(Single.just(account))
-                            ?: Single.just(account)
-                }
-                .doOnSuccess { account ->
-                    onlinePreferences.saveAccount(account)
-                }
+            .map { it.toAccount(genders, countries) }
+            .flatMap { account ->
+                account.loyaltyCard?.storeId?.let { saveLoyaltyStoreInteractor.execute(it) }
+                    ?.andThen(Single.just(account))
+                    ?.onErrorResumeNext(Single.just(account))
+                    ?: Single.just(account)
+            }
+            .doOnSuccess { account ->
+                onlinePreferences.saveAccount(account)
+            }
     }
 
     override fun createAccount(account: AccountRequest): Completable {
@@ -50,21 +52,25 @@ class NetworkAccountService(private val accountApi: AccountApi,
 
     override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {
         return accountApi.updateAccount(accountId, accountRequest.toJson())
-                .onErrorResumeNext(::wrapUpdateError)
-                .andThen(accountApi.getAccount(accountId)
-                        .doOnSuccess { accountJson ->
-                            if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
-                            onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
-                        }
-                        .ignoreElement())
+            .onErrorResumeNext(::wrapUpdateError)
+            .andThen(
+                accountApi.getAccount(accountId)
+                    .doOnSuccess { accountJson ->
+                        if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
+                        onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
+                    }
+                    .ignoreElement()
+            )
     }
-
 
     private fun wrapUpdateError(throwable: Throwable): Completable {
         if (throwable is ApiException) {
             throwable.errorBody?.let { errorBody ->
                 try {
-                    gson.fromJson(errorBody, AccountErrorJson::class.java).message?.let { apiMessage ->
+                    gson.fromJson(
+                        errorBody,
+                        AccountErrorJson::class.java
+                    ).message?.let { apiMessage ->
                         return Completable.error(UpdateAccountException(apiMessage, throwable))
                     }
                     // Have to do that because the structure of error is different depending error....... -_-"""
@@ -86,7 +92,8 @@ class NetworkAccountService(private val accountApi: AccountApi,
     }
 
     override fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable {
-        return accountApi.validateFields(account.toJson(),recaptchaToken).onErrorResumeNext(this::handleError)
+        return accountApi.validateFields(account.toJson(), recaptchaToken)
+            .onErrorResumeNext(this::handleError)
     }
 
     override fun delete(accountId: String): Completable {

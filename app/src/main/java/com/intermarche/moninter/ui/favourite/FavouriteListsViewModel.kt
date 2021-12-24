@@ -26,7 +26,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository) : ViewModel(), LifecycleObserver {
+class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository) :
+    ViewModel(), LifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     var visibilityPullToRefresh = ObservableBoolean(true)
@@ -34,7 +35,8 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     var disposable = CompositeDisposable()
     var emptyState = ObservableField<EmptyStateViewModel>()
     val shoppingList = ObservableArrayList<AutobindedViewModel>()
-    fun getItemDecoration(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    fun getItemDecoration(context: Context) =
+        listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     @OnLifecycleEvent(ON_RESUME)
     fun reloadLists() {
@@ -47,11 +49,11 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
 
     private fun refreshingLists(force: Boolean = false) {
         disposable += favouriteListsRepository.getFavouriteShoppingLists(force = force)
-                .doOnSubscribe { isLoading.set(true) }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .doFinally { isLoading.set(false) }
-                .subscribe({ onRefreshSuccess(it) }, { onRefreshFailure(it) })
+            .doOnSubscribe { isLoading.set(true) }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
+            .doFinally { isLoading.set(false) }
+            .subscribe({ onRefreshSuccess(it) }, { onRefreshFailure(it) })
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -64,24 +66,30 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         visibilityPullToRefresh.set(true)
         if (list.isEmpty()) {
             listVisibility.set(false)
-            emptyState.set(EmptyStateViewModel(titleRes = R.string.favourite_shopping_empty_lists_title,
-                                               imageRes = R.drawable.ic_shopping_empty_list_error,
-                                               infoRes = R.string.favourite_shopping_empty_lists_description))
+            emptyState.set(
+                EmptyStateViewModel(
+                    titleRes = R.string.favourite_shopping_empty_lists_title,
+                    imageRes = R.drawable.ic_shopping_empty_list_error,
+                    infoRes = R.string.favourite_shopping_empty_lists_description
+                )
+            )
         } else {
             listVisibility.set(true)
             emptyState.set(null)
-            shoppingList.addAll(list.map { shoppingListItem ->
-                FavouriteListItemViewModel(shoppingListItem, onItemClick = {
-                    callback?.onListItemClick(it)
-                }, onMoreMenuClick = { view: View, item: ShoppingListItem ->
-                    val itemPosition = shoppingList.indexOfFirst {
-                        (it as FavouriteListItemViewModel).item == item
-                    }
-                    if (itemPosition != -1) {
-                        callback?.onMoreMenuCLick(view, itemPosition)
-                    }
-                })
-            })
+            shoppingList.addAll(
+                list.map { shoppingListItem ->
+                    FavouriteListItemViewModel(shoppingListItem, onItemClick = {
+                        callback?.onListItemClick(it)
+                    }, onMoreMenuClick = { view: View, item: ShoppingListItem ->
+                        val itemPosition = shoppingList.indexOfFirst {
+                            (it as FavouriteListItemViewModel).item == item
+                        }
+                        if (itemPosition != -1) {
+                            callback?.onMoreMenuCLick(view, itemPosition)
+                        }
+                    })
+                }
+            )
         }
     }
 
@@ -89,12 +97,20 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
         Timber.e(throwable)
         listVisibility.set(false)
         visibilityPullToRefresh.set(false)
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = string.retry,
-                                onClick = {
-                                    refreshingLists(true)
-                                }, isPrimary = false)
-        )))
+        emptyState.set(
+            EmptyStateViewModel(
+                titleRes = throwable.toCommonErrorStringRes(),
+                imageRes = drawable.img_warning_connect,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = string.retry,
+                        onClick = {
+                            refreshingLists(true)
+                        }, isPrimary = false
+                    )
+                )
+            )
+        )
     }
 
     fun onCreateListClick() {
@@ -103,14 +119,14 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
 
     fun deleteShoppingList(listId: Int) {
         disposable += favouriteListsRepository.deleteFavouriteShoppingList(listId)
-                .doOnSubscribe { isLoading.set(true) }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doFinally {
-                    isLoading.set(false)
-                    callback?.notifyAdapter()
-                }
-                .subscribe({ onDeleteSuccess() }, { onDeleteFailure(it) })
+            .doOnSubscribe { isLoading.set(true) }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doFinally {
+                isLoading.set(false)
+                callback?.notifyAdapter()
+            }
+            .subscribe({ onDeleteSuccess() }, { onDeleteFailure(it) })
     }
 
     private fun onDeleteFailure(it: Throwable) {
@@ -135,17 +151,26 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     }
 }
 
-class FavouriteListItemViewModel(val item: ShoppingListItem, val onItemClick: ((ShoppingListItem) -> Unit)? = null,
-                                 val onMoreMenuClick: ((View, ShoppingListItem) -> Unit)? = null,
-                                 override val layout: Int = R.layout.favourite_lists_item_layout,
-                                 override val variable: Int = BR.model) : AutobindedViewModel {
+class FavouriteListItemViewModel(
+    val item: ShoppingListItem,
+    val onItemClick: ((ShoppingListItem) -> Unit)? = null,
+    val onMoreMenuClick: ((View, ShoppingListItem) -> Unit)? = null,
+    override val layout: Int = R.layout.favourite_lists_item_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
     val listTitle = item.libelle
 
     fun getProductsNumber(context: Context): String {
         val productsNumber = item.nbProduct
         return if (productsNumber > 1) {
-            context.resources.getString(R.string.favourite_shopping_lists_product_number_plural, productsNumber)
-        } else context.resources.getString(R.string.favourite_shopping_lists_product_number, productsNumber)
+            context.resources.getString(
+                R.string.favourite_shopping_lists_product_number_plural,
+                productsNumber
+            )
+        } else context.resources.getString(
+            R.string.favourite_shopping_lists_product_number,
+            productsNumber
+        )
     }
 
     fun onItemClick(view: View) {

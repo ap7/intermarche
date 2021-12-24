@@ -28,7 +28,8 @@ import javax.inject.Inject
  */
 class MarketPlaceOrdersListFragment : BaseFragment() {
 
-    @Inject lateinit var viewModelFactory: MarketPlaceOrdersListFragmentViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: MarketPlaceOrdersListFragmentViewModelFactory
 
     private val mkpOrderDetailActivityResultLauncher =
         registerForActivityResult(MkpOrderDetailActivityResultContract()) { result ->
@@ -55,7 +56,8 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         binding = DataBindingUtil.inflate(

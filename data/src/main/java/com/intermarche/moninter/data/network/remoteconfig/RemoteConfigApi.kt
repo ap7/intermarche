@@ -7,19 +7,21 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Completable
 import io.reactivex.Observable
 
-class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultValue: Int) : RemoteConfigContract {
-
+class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultValue: Int) :
+    RemoteConfigContract {
 
     private val remoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance().apply {
-        setConfigSettingsAsync(FirebaseRemoteConfigSettings.Builder()
-                                       .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
-                                       .build())
+        setConfigSettingsAsync(
+            FirebaseRemoteConfigSettings.Builder()
+                .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
+                .build()
+        )
         setDefaultsAsync(defaultValue)
     }
 
     override fun fetchRemoteConfigData(): Completable {
-        return  Completable.fromCallable {
-            val task =  remoteConfig.fetchAndActivate()
+        return Completable.fromCallable {
+            val task = remoteConfig.fetchAndActivate()
             Tasks.await(task)
         }
     }

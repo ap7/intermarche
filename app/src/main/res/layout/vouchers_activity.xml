@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel" />
     </data>
 
     <androidx.drawerlayout.widget.DrawerLayout
@@ -30,7 +30,7 @@
                     android:layout_height="?android:attr/actionBarSize"
                     android:elevation="0dp"
                     android:transitionName="@string/shared_elt_toolbar"
-                    app:layout_scrollFlags="scroll|enterAlways|snap"/>
+                    app:layout_scrollFlags="scroll|enterAlways|snap" />
 
                 <com.google.android.material.tabs.TabLayout
                     android:id="@+id/voucher_tabs"
@@ -42,12 +42,12 @@
                     <com.google.android.material.tabs.TabItem
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/voucher_tab_available_offers"/>
+                        android:text="@string/voucher_tab_available_offers" />
 
                     <com.google.android.material.tabs.TabItem
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/voucher_tab_loaded_offers"/>
+                        android:text="@string/voucher_tab_loaded_offers" />
                 </com.google.android.material.tabs.TabLayout>
 
             </com.google.android.material.appbar.AppBarLayout>
@@ -58,8 +58,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
-                bind:model="@{model.errorState}"
-                />
+                bind:model="@{model.errorState}" />
 
             <!-- Swipe refresh (with embedded loader) -->
             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -74,8 +73,7 @@
                 <FrameLayout
                     android:id="@+id/fragment_placeholder"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    />
+                    android:layout_height="match_parent" />
 
             </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
@@ -87,7 +85,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/semi_transparent_shadow"
-                android:touchscreenBlocksFocus="true"/>
+                android:touchscreenBlocksFocus="true" />
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
@@ -96,8 +94,7 @@
             android:id="@+id/fragment_filter"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_gravity="end"
-            />
+            android:layout_gravity="end" />
 
     </androidx.drawerlayout.widget.DrawerLayout>
 </layout>

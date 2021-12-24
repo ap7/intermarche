@@ -21,7 +21,10 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
         const val TAG_DELIVERY_PARTNER_DESC_DIALOG = "TAG_DELIVERY_PARTNER_DESC_DIALOG"
         private const val PARTNER_ARG = "PARTNER_ARG"
         private const val DELIVERY_RULE_ARG = "DELIVERY_RULE_ARG"
-        fun newInstance(pickedPartner: DeliveryMethod.ServiceProviderMetaData, deliveryRule: String? = null) = DeliveryPartnerDescriptionDialogFragment().apply {
+        fun newInstance(
+            pickedPartner: DeliveryMethod.ServiceProviderMetaData,
+            deliveryRule: String? = null
+        ) = DeliveryPartnerDescriptionDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PARTNER_ARG, pickedPartner)
                 putString(DELIVERY_RULE_ARG, deliveryRule)
@@ -29,7 +32,11 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.partner_description_dialog_layout, container, false)
     }
 
@@ -58,5 +65,4 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
             setGravity(Gravity.CENTER)
         }
     }
-
 }

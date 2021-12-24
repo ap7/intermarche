@@ -64,7 +64,7 @@ val ProductCategory.localGridImageResId: Int
         11184 -> R.drawable.univers_ic_nes_app_23
         11283 -> R.drawable.univers_ic_nes_app_24
         10022 -> R.drawable.univers_ic_nes_app_3
-        //To modify later when having the right resources
+        // To modify later when having the right resources
         11599 -> R.drawable.univers_ic_nes_app_25
         else -> R.drawable.rectangle_with_light_grey_radius
     }
@@ -87,5 +87,4 @@ fun categoryIdToSmallImageRes(idCategory: Int): Int? {
         7748 -> R.drawable.bg_rayon_high_teck_small
         else -> null
     }
-
 }

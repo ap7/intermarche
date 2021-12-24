@@ -11,7 +11,16 @@ class UserAddressViewModelTest {
     @Test
     fun should_show_address3_as_principal_address_when_shown() {
         // Given
-        val viewModel = UserAddressViewModel(address.copy(label ="My Label", addressInfo = address.addressInfo.copy(mainAddress = "33 rue du chemin vert", cityName = "Paris", zipCode = "75011")))
+        val viewModel = UserAddressViewModel(
+            address.copy(
+                label = "My Label",
+                addressInfo = address.addressInfo.copy(
+                    mainAddress = "33 rue du chemin vert",
+                    cityName = "Paris",
+                    zipCode = "75011"
+                )
+            )
+        )
 
         // Then
         assertThat(viewModel.address).isEqualTo("33 rue du chemin vert")
@@ -22,10 +31,10 @@ class UserAddressViewModelTest {
     @Test
     fun should_map_floors_properly_when_floor_information_available() {
         // Given
-        val viewModel = UserAddressViewModel(address.copy(addressInfo = address.addressInfo.copy(floor = Floor.FLOOR_1)))
+        val viewModel =
+            UserAddressViewModel(address.copy(addressInfo = address.addressInfo.copy(floor = Floor.FLOOR_1)))
 
         // Then
         assertThat(viewModel.floor).isEqualTo(R.string.floor_1)
     }
-
 }

@@ -6,20 +6,21 @@ import android.graphics.Canvas
 import android.view.View
 import android.view.ViewParent
 import android.widget.FrameLayout
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.sin
 
 @SuppressLint("ViewConstructor")
-class VerticalLayout(context: Context, var startPercentX: Float = 100.0f, var startPercentY: Float = 15.0f) : FrameLayout(context) {
+class VerticalLayout(
+    context: Context,
+    var startPercentX: Float = 100.0f,
+    var startPercentY: Float = 15.0f
+) : FrameLayout(context) {
     private var isSetup: Boolean = false
     private var isRotationChanged: Boolean = false
 
-
-    //Add the view to the window.
+    // Add the view to the window.
     val params = LayoutParams(
-            LayoutParams.WRAP_CONTENT,
-            LayoutParams.WRAP_CONTENT)
+        LayoutParams.WRAP_CONTENT,
+        LayoutParams.WRAP_CONTENT
+    )
 
     init {
         setWillNotDraw(false)
@@ -45,7 +46,7 @@ class VerticalLayout(context: Context, var startPercentX: Float = 100.0f, var st
         }
     }
 
-    private fun updateRotation(){
+    private fun updateRotation() {
         if (!isRotationChanged && childCount == 1 && getChildAt(0).height != 0 && getChildAt(0).width != 0) {
             val child = getChildAt(0)
 
@@ -64,7 +65,6 @@ class VerticalLayout(context: Context, var startPercentX: Float = 100.0f, var st
             isRotationChanged = true
         }
     }
-
 
     override fun onDraw(canvas: Canvas?) {
         super.onDraw(canvas)

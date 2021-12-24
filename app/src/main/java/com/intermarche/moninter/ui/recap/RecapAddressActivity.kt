@@ -32,7 +32,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
 
-    //No need for this model
+    // No need for this model
     @Inject
     override lateinit var viewModel: CheckoutViewModel
 
@@ -51,7 +51,6 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         private const val CODE_CREATE_SHIPPING_ADDRESS = 122
         private const val CODE_BILLING_ADDRESS = 124
         private const val PAYMENT_REQUEST_CODE = 1602
-
     }
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
@@ -67,23 +66,31 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         bindings.model = recapAddressViewModel
         bindings.lifecycleOwner = this
 
-
         setupActions()
 
         formValidator.setFormRootView(findViewById(R.id.recap_address_content))
     }
 
     private fun setupActions() {
-        recapAddressViewModel.actionNext.observe(this, EventObserver {
-            onNext()
-        })
-        recapAddressViewModel.actionEditShippingAddress.observe(this, EventObserver {
-            editShippingAddress(it)
-        })
-        recapAddressViewModel.actionEditBillingAddress.observe(this, EventObserver {
-            if (it != null)
-                editBillingAddress(it)
-        })
+        recapAddressViewModel.actionNext.observe(
+            this,
+            EventObserver {
+                onNext()
+            }
+        )
+        recapAddressViewModel.actionEditShippingAddress.observe(
+            this,
+            EventObserver {
+                editShippingAddress(it)
+            }
+        )
+        recapAddressViewModel.actionEditBillingAddress.observe(
+            this,
+            EventObserver {
+                if (it != null)
+                    editBillingAddress(it)
+            }
+        )
 
         recapAddressViewModel.actionRedirection.observe(this, ::onRedirect)
     }
@@ -99,43 +106,55 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     private fun onNext() {
         if (formValidator.validateForm()) {
-            //Todo: go to next screen
+            // Todo: go to next screen
             goTo(PaymentActivity.Companion.createIntent(this), PAYMENT_REQUEST_CODE)
         }
     }
 
-
     private fun editShippingAddress(userAddress: UserAddress?) {
         userAddress?.let {
-            goTo(SelectShippingAddressActivity.createIntent(this, userAddress, recapAddressViewModel.isAddressRestrictedToCurrentStore()), CODE_SHIPPING_ADDRESS)
-
+            goTo(
+                SelectShippingAddressActivity.createIntent(
+                    this,
+                    userAddress,
+                    recapAddressViewModel.isAddressRestrictedToCurrentStore()
+                ),
+                CODE_SHIPPING_ADDRESS
+            )
         } ?: run {
-            goTo(AccountEditShippingAddressActivity.createIntent(this,
+            goTo(
+                AccountEditShippingAddressActivity.createIntent(
+                    this,
                     userAddress,
                     markAsFavorite = true,
-                    restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore()),
-                    CODE_CREATE_SHIPPING_ADDRESS)
+                    restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore()
+                ),
+                CODE_CREATE_SHIPPING_ADDRESS
+            )
         }
     }
 
     private fun editBillingAddress(billingAddress: BillingAddress) {
-        goTo(AccountEditBillingAddressActivity.createIntent(this, billingAddress), CODE_BILLING_ADDRESS)
+        goTo(
+            AccountEditBillingAddressActivity.createIntent(this, billingAddress),
+            CODE_BILLING_ADDRESS
+        )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {
             when (requestCode) {
                 CODE_CREATE_SHIPPING_ADDRESS -> {
-                    recapAddressViewModel.updateShippingAddress(true,null)
+                    recapAddressViewModel.updateShippingAddress(true, null)
                 }
                 CODE_SHIPPING_ADDRESS -> {
                     recapAddressViewModel.updateShippingAddress(
-                            data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
-                            data?.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS))
+                        data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false),
+                        data?.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
+                    )
                 }
                 CODE_BILLING_ADDRESS -> {
                     recapAddressViewModel.updateBillingData()
-
                 }
             }
         }

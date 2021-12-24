@@ -3,11 +3,9 @@ package com.intermarche.moninter.analytics.trackers.dynatrace
 import com.dynatrace.android.agent.DTXAction
 import com.dynatrace.android.agent.Dynatrace
 
-
 class DynatraceActionSender {
 
     private var currentActionList: LinkedHashMap<String, DTXAction> = LinkedHashMap()
-
 
     /**
      * Create a Dynatrace action
@@ -25,8 +23,6 @@ class DynatraceActionSender {
             action.leaveAction()
             currentActionList.remove(actionName)
         }
-
-
     }
 
     /**
@@ -38,7 +34,6 @@ class DynatraceActionSender {
             action.leaveAction()
             currentActionList.remove(actionName)
         }
-
     }
 
     /**
@@ -52,7 +47,6 @@ class DynatraceActionSender {
         }
     }
 
-
     /**
      * abort Action
      */
@@ -64,12 +58,11 @@ class DynatraceActionSender {
         }
     }
 
-
     /**
      * report error for action without leaving action
      */
-    fun reportError(actionName: String, errorName: String) = currentActionList[actionName]?.reportError(errorName, 2)
-
+    fun reportError(actionName: String, errorName: String) =
+        currentActionList[actionName]?.reportError(errorName, 2)
 
     /**
      * leave all actions that are still not left and delete from currentListAction
@@ -80,5 +73,4 @@ class DynatraceActionSender {
         }
         currentActionList.clear()
     }
-
 }

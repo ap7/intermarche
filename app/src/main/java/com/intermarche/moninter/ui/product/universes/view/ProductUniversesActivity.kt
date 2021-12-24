@@ -22,7 +22,8 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
+class ProductUniversesActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
@@ -41,30 +42,48 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        bindings.model=viewModel
-        viewModel.onGalleryClick.observe(this, Observer {
-            goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
-        })
-        viewModel.onFaildToRefresh.observe(this, Observer {
-            displaySnackbar(messageResId = R.string.refresh_data_failed)
-        })
-        viewModel.onProductCategoryClick.observe(this, Observer { event ->
-            event?.getValue()?.let {
-                tagContext.updatePageCategory(it)
-                tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
-                tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon), eventLabel = it.name)
-                goTo(ProductShelvesActivity.createIntent(this, it))
+        bindings.model = viewModel
+        viewModel.onGalleryClick.observe(
+            this,
+            Observer {
+                goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
             }
-
-        })
-        viewModel.handelStoreStatus.observe(this, Observer {event->
-            event?.getValue()?.let {
-                handleStoreStatus(it.storeStatus)
+        )
+        viewModel.onFaildToRefresh.observe(
+            this,
+            Observer {
+                displaySnackbar(messageResId = R.string.refresh_data_failed)
             }
-        })
-        viewModel.changeStore.observe(this, Observer {
-            goTo(StoreLocatorActivity.createIntent(this))
-        })
+        )
+        viewModel.onProductCategoryClick.observe(
+            this,
+            Observer { event ->
+                event?.getValue()?.let {
+                    tagContext.updatePageCategory(it)
+                    tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
+                    tagManager.tagEvent(
+                        this,
+                        appellant = getString(R.string.interaction_show_rayon),
+                        eventLabel = it.name
+                    )
+                    goTo(ProductShelvesActivity.createIntent(this, it))
+                }
+            }
+        )
+        viewModel.handelStoreStatus.observe(
+            this,
+            Observer { event ->
+                event?.getValue()?.let {
+                    handleStoreStatus(it.storeStatus)
+                }
+            }
+        )
+        viewModel.changeStore.observe(
+            this,
+            Observer {
+                goTo(StoreLocatorActivity.createIntent(this))
+            }
+        )
     }
 
     override fun onResume() {
@@ -81,5 +100,4 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
             super.onBackPressed()
         }
     }
-
 }

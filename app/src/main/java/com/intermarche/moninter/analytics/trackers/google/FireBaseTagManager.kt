@@ -19,12 +19,17 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.didomi.sdk.Didomi
 import timber.log.Timber
 
-class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, private val dmpTagUseCase: DmpTagUseCase, context: Context) {
+class FireBaseTagManager(
+    private val fireBaseAnalytics: FirebaseAnalytics,
+    private val dmpTagUseCase: DmpTagUseCase,
+    context: Context
+) {
     companion object {
         const val UNDEFINED_VALUE = "undefined"
     }
 
-    private val consentValue = PreferenceManager.getDefaultSharedPreferences(context).getString(CONSENT_KEY, null)
+    private val consentValue =
+        PreferenceManager.getDefaultSharedPreferences(context).getString(CONSENT_KEY, null)
     private var userProperties = mapOf<String, Any?>()
 
     private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
@@ -39,7 +44,8 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
 
     private val userDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger: String = "User properties"
-        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+        override fun Pair<String, String>.format(): Pair<String, List<String>> =
+            first to listOf(second)
     }
 
     private val interactionDebug = object : TagDebug<Pair<String, Bundle>>() {
@@ -107,12 +113,18 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
     fun sendDmpTag(eventType: String, bundle: Bundle) {
         if (FeatureFlippingConfig.isWeboramaEnabled()) {
             if (DidomiFeatureFlipping.dmpEnabled) {
-                dmpTagUseCase.sendTag(consentValue, Didomi.getInstance().isConsentRequired, bundle, userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String, userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String, eventType = eventType)
-                        .subscribe({
-
-                                   }, {
-                                       Timber.e(it.toString())
-                                   })
+                dmpTagUseCase.sendTag(
+                    consentValue,
+                    Didomi.getInstance().isConsentRequired,
+                    bundle,
+                    userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String,
+                    userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String,
+                    eventType = eventType
+                )
+                    .subscribe({
+                    }, {
+                        Timber.e(it.toString())
+                    })
             } else {
                 dmpTagQueue.add(EventTrace(eventType, bundle))
             }
@@ -129,13 +141,16 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
                     fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
                     userDebug.addTag("user_id_itm" to it.value.toString())
                 } else {
-                    fireBaseAnalytics.setUserProperty(it.key, value?.toString()
-                            ?: UNDEFINED_VALUE)
+                    fireBaseAnalytics.setUserProperty(
+                        it.key,
+                        value?.toString()
+                            ?: UNDEFINED_VALUE
+                    )
                     userDebug.addTag(it.key to (value?.toString() ?: UNDEFINED_VALUE))
                 }
             } else {
                 userPropertiesTrace[it.key] = value?.toString()
-                        ?: UNDEFINED_VALUE
+                    ?: UNDEFINED_VALUE
                 userDebug.addTag("trace ${it.key}" to (value?.toString() ?: UNDEFINED_VALUE))
             }
         }
@@ -166,8 +181,6 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
                 dmpTagQueue.clear()
             }
         }
-
-
     }
 
     fun sendEventTag(eventTag: EventTag) {
@@ -208,7 +221,6 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
             queueTag.add(EventTrace(name, orderBundle))
         }
         sendDmpTag(name, orderBundle)
-
     }
 
     val queueTag = mutableListOf<EventTrace>()
@@ -217,4 +229,3 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics, priva
 }
 
 data class EventTrace(val name: String, val bundle: Bundle)
-

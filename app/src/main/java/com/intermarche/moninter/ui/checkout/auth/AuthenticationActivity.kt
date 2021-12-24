@@ -10,7 +10,6 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.rxkotlin.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
@@ -24,33 +23,34 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
-import timber.log.Timber
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import timber.log.Timber
 
+class AuthenticationActivity :
+    BaseActivity(R.layout.account_not_connected_fragment),
+    SignInDialog.Callbacks {
 
-class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragment), SignInDialog.Callbacks {
-
-    //================================================
+    // ================================================
     // Companion object
-    //================================================
-
+    // ================================================
 
     companion object {
 
         const val NEED_CART_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
         const val NEED_STORE_CHANGED = "NEED_STORE_CHANGED"
         const val INTENT_AFTER_AUTHENTICATION = "INTENT_AFTER_AUTHENTICATION"
-        fun createIntent(source: Activity, intentAfterAuthentication: Intent? = null) = source.intentFor<AuthenticationActivity>().apply {
-            intentAfterAuthentication?.let {
-                putExtra(INTENT_AFTER_AUTHENTICATION, intentAfterAuthentication)
+        fun createIntent(source: Activity, intentAfterAuthentication: Intent? = null) =
+            source.intentFor<AuthenticationActivity>().apply {
+                intentAfterAuthentication?.let {
+                    putExtra(INTENT_AFTER_AUTHENTICATION, intentAfterAuthentication)
+                }
             }
-        }
     }
 
-
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
@@ -63,16 +63,16 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
 
     var disposables = CompositeDisposable()
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
 
-        //Toolbar
+        // Toolbar
         toolbarVisibility.show()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -86,9 +86,9 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
 
     override fun onSupportNavigateUp() = finish().let { true }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun initViews() {
         signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
@@ -100,20 +100,21 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
             finish()
         }
         goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
-
     }
-
 
     private fun checkForStoreAndCartUpdates() {
         disposables += viewModel.observeShopOrCartUpdates()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (hasCartChanged, isStorePresent) ->
-                    finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShopOrCartUpdates()")
-                })
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ (hasCartChanged, isStorePresent) ->
+                finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeShopOrCartUpdates()"
+                )
+            })
     }
 
     private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, isStorePresent: Boolean) {
@@ -121,18 +122,20 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
             goTo(it)
             finish()
         } ?: let {
-            setResult(RESULT_OK, Intent().apply {
-                putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
-                putExtra(NEED_STORE_CHANGED, !isStorePresent)
-            })
+            setResult(
+                RESULT_OK,
+                Intent().apply {
+                    putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
+                    putExtra(NEED_STORE_CHANGED, !isStorePresent)
+                }
+            )
             finish()
         }
-
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()
@@ -144,7 +147,7 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
     }
 
     override fun onBackPressed() {
-        //Since handleBack() checks for isTaskRoot(), we go back to Home screen instead of killing the app
+        // Since handleBack() checks for isTaskRoot(), we go back to Home screen instead of killing the app
         handleBack(intent = HomeActivity.createIntent(this))
     }
 
@@ -160,5 +163,3 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
         }
     }
 }
-
-

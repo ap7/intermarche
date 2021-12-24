@@ -24,16 +24,16 @@ class CollectorViewModelTest {
 
     @Test
     fun should_show_collector_when_has_collector() {
-        //Given
+        // Given
         val label = "joker"
         val url = "http://test.com/Joker.jng"
         val point = 10
         val collector = Collector(label, url, point)
 
-        //When
+        // When
         viewModel = CollectorViewModel(collector = collector)
 
-        //Then
+        // Then
         assertThat(viewModel.imageUrl).isEqualTo(url)
         assertThat(viewModel.label).isEqualTo(label)
         assertThat(viewModel.points).isEqualTo("+$point")

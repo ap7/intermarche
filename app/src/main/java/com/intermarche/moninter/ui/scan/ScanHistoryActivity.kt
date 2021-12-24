@@ -7,7 +7,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ScanHistoryActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -20,9 +19,9 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-
-class ScanHistoryActivity : NavigableShoppingCartToolbarActivity(R.layout.scan_history_activity, Type.FAVOURITES),
-        QuantityPickerDialog.OnDialogInteractionListener {
+class ScanHistoryActivity :
+    NavigableShoppingCartToolbarActivity(R.layout.scan_history_activity, Type.FAVOURITES),
+    QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<ScanHistoryActivity>()
@@ -50,10 +49,10 @@ class ScanHistoryActivity : NavigableShoppingCartToolbarActivity(R.layout.scan_h
     }
 
     override fun onQuantityItemPicked(
-            product: Product,
-            newQuantity: Int,
-            oldQuantity: Int,
-            offerId: String?
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         viewModel.updateCellList()
@@ -73,52 +72,56 @@ class ScanHistoryActivity : NavigableShoppingCartToolbarActivity(R.layout.scan_h
         }
     }
 
-    private val listenerCellActions: (actions: CellProductActions, cellProductModel: CellProductModel) -> Unit = { action, cellProductModel ->
-        when (action) {
-            CellProductActions.PRODUCT -> {
-                startActivity(
+    private val listenerCellActions: (
+        actions: CellProductActions,
+        cellProductModel: CellProductModel
+    ) -> Unit =
+        { action, cellProductModel ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    startActivity(
                         ProductDetailsActivity.createIntent(
-                                this,
-                                cellProductModel.product,
-                                null, null,
-                                null, null,
-                                "", null
+                            this,
+                            cellProductModel.product,
+                            null, null,
+                            null, null,
+                            "", null
                         )
-                )
-            }
-            CellProductActions.SHOPPING_LIST -> {
-                tagManager.sendAddToSHoppingListInteractionEvent(
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    tagManager.sendAddToSHoppingListInteractionEvent(
                         this@ScanHistoryActivity,
                         cellProductModel.product.idProduit
-                )
-                ChooseBetweenShoppingListsDialogFragment.newInstance(
+                    )
+                    ChooseBetweenShoppingListsDialogFragment.newInstance(
                         product = cellProductModel.product,
                         fragmentManager = supportFragmentManager
-                )
-            }
-            CellProductActions.ADD_CART -> {
-                addToShoppingCart(
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    addToShoppingCart(
                         cellProductModel.product,
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
                             viewModel.updateCellList()
-                        })
-            }
-            CellProductActions.ADD_CART_QUANTITY -> {
-                QuantityPickerDialog.show(
+                        }
+                    )
+                }
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    QuantityPickerDialog.show(
                         activity = this@ScanHistoryActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
                         offerId = null, stoFormat = null
-                )
-            }
-            CellProductActions.DELETE -> {
-                viewModel.deleteEan(cellProductModel.product.idProduit)
-            }
-            else -> {
-
+                    )
+                }
+                CellProductActions.DELETE -> {
+                    viewModel.deleteEan(cellProductModel.product.idProduit)
+                }
+                else -> {
+                }
             }
         }
-    }
 }

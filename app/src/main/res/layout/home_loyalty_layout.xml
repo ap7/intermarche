@@ -6,17 +6,21 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel" />
     </data>
 
-    <FrameLayout android:id="@+id/home_loyalty_container"
+    <FrameLayout
+        android:id="@+id/home_loyalty_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:orientation="vertical"
         visible="@{!model.hideLoyalty}">
 
-        <androidx.cardview.widget.CardView android:id="@+id/home_loyalty"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/home_loyalty"
             style="@style/AppTheme.CardView.LoyalityCard"
             android:minHeight="@dimen/min_width_loyality_card"
             app:cardElevation="@dimen/value_2dp"
@@ -24,13 +28,15 @@
             visible="@{model.hasLoyalty}"
             tools:visibility="visible">
 
-            <include layout="@layout/home_loyalty"
+            <include
+                layout="@layout/home_loyalty"
                 android:layout_width="match_parent"
                 bind:model="@{model}"
                 android:layout_height="match_parent" />
         </androidx.cardview.widget.CardView>
 
-        <androidx.cardview.widget.CardView android:id="@+id/home_no_loyalty"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/home_no_loyalty"
             style="@style/AppTheme.CardView.welcomeCardHome"
             app:cardElevation="@dimen/value_2dp"
             app:cardUseCompatPadding="true"

@@ -6,7 +6,7 @@ import com.intermarche.moninter.R
 
 class ScanNoResultViewModelFactory {
     fun supply(ean: String): ScanNoResultViewModel {
-        return  ScanNoResultViewModel(ean)
+        return ScanNoResultViewModel(ean)
     }
 }
 
@@ -16,10 +16,10 @@ open class ScanNoResultViewModel(val ean: String) : ViewModel() {
     val retryClicked = MutableLiveData<Boolean>()
 
     val textTitle = if (isTechnicalError) R.string.scan_title_error else R.string.scan_title_unknown
-    val textMessage = if (isTechnicalError) R.string.scan_message_error else R.string.scan_message_unknown
+    val textMessage =
+        if (isTechnicalError) R.string.scan_message_error else R.string.scan_message_unknown
 
     fun clickRetry() {
         retryClicked.value = true
     }
 }
-

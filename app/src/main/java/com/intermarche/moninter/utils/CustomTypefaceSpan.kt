@@ -11,7 +11,8 @@ import android.graphics.Typeface
 import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 
-class CustomTypefaceSpan(private val normalTypeface: Typeface, private val boldTypeface: Typeface) : MetricAffectingSpan() {
+class CustomTypefaceSpan(private val normalTypeface: Typeface, private val boldTypeface: Typeface) :
+    MetricAffectingSpan() {
 
     override fun updateDrawState(paint: TextPaint) {
         applyCustomTypeFace(paint)

@@ -31,21 +31,31 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     var onTouchMapListener: ((View, MotionEvent) -> Unit)? = null
 
     val map: Single<GoogleMap> = mapFragment.mapAsObservable
-            .doOnSuccess(this::initGoogleMap)
-            .cache()
+        .doOnSuccess(this::initGoogleMap)
+        .cache()
 
     init {
-        mapFragment.setOnTouchListener { view, motionEvent -> onTouchMapListener?.invoke(view, motionEvent) }
+        mapFragment.setOnTouchListener { view, motionEvent ->
+            onTouchMapListener?.invoke(
+                view,
+                motionEvent
+            )
+        }
     }
 
     private fun initGoogleMap(map: GoogleMap) {
         onMapReady?.invoke(map)
 
         clusterManager = MapClusterManager(mapFragment.requireContext(), map).apply {
-            algorithm = PreCachingAlgorithmDecorator<StoreClusterItem>(NonHierarchicalDistanceBasedAlgorithm())
+            algorithm =
+                PreCachingAlgorithmDecorator<StoreClusterItem>(NonHierarchicalDistanceBasedAlgorithm())
             onCameraIdleListener = {
-                mapChangeRelay.accept(MapUpdate(map.cameraPosition,
-                                                map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
+                mapChangeRelay.accept(
+                    MapUpdate(
+                        map.cameraPosition,
+                        map.projection.visibleRegion.latLngBounds.toLatLonBounds()
+                    )
+                )
             }
             onClusterItemSelectedListener = {
                 clusterItemSelectedRelay.accept(it)
@@ -70,14 +80,23 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     fun observeStoreClicked(): Observable<StoreCellLayout.Model> = mapItemSelectedObservable
 
     fun centerMap(latLon: LatLon, zoom: Float) {
-        _map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(latLon.toLatLng(), zoom)), 500, null)
+        _map?.animateCamera(
+            CameraUpdateFactory.newCameraPosition(
+                CameraPosition.fromLatLngZoom(
+                    latLon.toLatLng(),
+                    zoom
+                )
+            ),
+            500, null
+        )
     }
 
     fun showMap(latLon: LatLon) {
         _map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLon.toLatLng(), 15f))
     }
 
-    fun addMarker(latLon: LatLon, isEcommerceOnly: Boolean) = clusterManager?.addMarker(latLon.toLatLng(), isEcommerceOnly)
+    fun addMarker(latLon: LatLon, isEcommerceOnly: Boolean) =
+        clusterManager?.addMarker(latLon.toLatLng(), isEcommerceOnly)
 
     fun setMarkers(stores: Collection<StoreCellLayout.Model>) {
         clusterManager?.setItems(stores.map { StoreClusterItem(it) })

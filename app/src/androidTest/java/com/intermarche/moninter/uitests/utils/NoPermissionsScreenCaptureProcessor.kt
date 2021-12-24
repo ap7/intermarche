@@ -12,9 +12,11 @@ import java.io.File
  * Firebase test lab can find them using _gcloud firebase test_ option :
  * --directories-to-pull /sdcard/Android/data/[APP_ID]/files/Pictures/screenshots/
  */
-class NoPermissionsScreenCaptureProcessor(context: Context): BasicScreenCaptureProcessor() {
+class NoPermissionsScreenCaptureProcessor(context: Context) : BasicScreenCaptureProcessor() {
     init {
-        mDefaultScreenshotPath = File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES),
-                                "screenshots")
+        mDefaultScreenshotPath = File(
+            context.getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+            "screenshots"
+        )
     }
 }

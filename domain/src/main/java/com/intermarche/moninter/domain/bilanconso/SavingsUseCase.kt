@@ -5,32 +5,45 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
-import java.util.*
+import java.util.Calendar
 
-class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfile: UserProfile, val pdvsPilot: RemotePilotPdvRepo, val onlinePreferences: OnlinePreferences) {
+class SavingsUseCase(
+    val repository: BilanConsoSavingsRepository,
+    val userProfile: UserProfile,
+    val pdvsPilot: RemotePilotPdvRepo,
+    val onlinePreferences: OnlinePreferences
+) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
     fun getSavingsForMonth(): Single<BilanConsoSavings> {
-        return repository.getSavingsByMonths(getAccountId(), 1).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByMonths(getAccountId(), 1).subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForTrimester(): Single<BilanConsoSavings> {
-        return repository.getSavingsByMonths(getAccountId(), 3).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByMonths(getAccountId(), 3).subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForYear(): Single<BilanConsoSavings> {
-        return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByYears(
+            getAccountId(),
+            Calendar.getInstance().get(Calendar.YEAR)
+        ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForLastYear(): Single<BilanConsoSavings> {
-        return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().get(Calendar.YEAR) - 1).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByYears(
+            getAccountId(),
+            Calendar.getInstance().get(Calendar.YEAR) - 1
+        ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun isUserInPdvWithoutUpdatedSavings(): Single<Boolean> {
-        return pdvsPilot.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BILAN_CONSO.key).map {
-            onlinePreferences.getAccount()?.storeId in it
-        }
+        return pdvsPilot.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BILAN_CONSO.key)
+            .map {
+                onlinePreferences.getAccount()?.storeId in it
+            }
     }
-
 }

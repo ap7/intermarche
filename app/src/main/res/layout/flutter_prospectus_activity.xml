@@ -1,34 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:bind="http://schemas.android.com/tools"
-	xmlns:tools="http://schemas.android.com/tools">
+    xmlns:bind="http://schemas.android.com/tools">
 
     <data>
 
-        <variable name="shoppingCartToolbarViewModel"
+        <variable
+            name="shoppingCartToolbarViewModel"
             type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
 
-        <variable name="model" type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/flutter_prospectus_activty"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/flutter_prospectus_activty"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <androidx.fragment.app.FragmentContainerView android:layout_width="match_parent"
+        <androidx.fragment.app.FragmentContainerView
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-			app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
             android:id="@+id/flutter_fragment_container_view" />
-		<include
-			layout="@layout/commons_empty_state"
-			bind:model="@{model.emptyState}"
- 			/>
-		<ProgressBar
-			android:layout_width="wrap_content"
-			android:layout_gravity="center"
-			visible="@{model.isLoading()}"
-			android:layout_height="wrap_content"/>
+
+        <include
+            layout="@layout/commons_empty_state"
+            bind:model="@{model.emptyState}" />
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_gravity="center"
+            visible="@{model.isLoading()}"
+            android:layout_height="wrap_content" />
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
@@ -53,7 +58,7 @@
                     <androidx.legacy.widget.Space
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1.0"/>
+                        android:layout_weight="1.0" />
                     <!-- Shopping Cart -->
                     <include
                         layout="@layout/toolbar_shopping_cart_summary"

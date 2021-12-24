@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -15,7 +14,7 @@
         android:layout_marginBottom="@dimen/value_4dp"
         android:layout_marginStart="@dimen/value_16dp"
         android:maxLines="2"
-        tools:text="Express Intermarché Paris"/>
+        tools:text="Express Intermarché Paris" />
 
     <TextView
         android:id="@+id/store_description_address"
@@ -24,7 +23,7 @@
         android:layout_marginStart="@dimen/value_16dp"
         android:ellipsize="end"
         android:maxLines="1"
-        tools:text="30 rue du chemin vert"/>
+        tools:text="30 rue du chemin vert" />
 
     <TextView
         android:id="@+id/store_description_city"
@@ -32,7 +31,7 @@
         android:layout_marginStart="@dimen/value_16dp"
         android:layout_height="wrap_content"
         android:maxLines="1"
-        tools:text="75001 Paris"/>
+        tools:text="75001 Paris" />
 
     <LinearLayout
         android:id="@+id/store_locator_store_cell_services"
@@ -51,7 +50,7 @@
             android:visibility="invisible"
             tools:drawableTop="@drawable/ic_drive"
             tools:text="@string/store_access_mode_drive"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
         <TextView
             android:id="@+id/store_locator_store_cell_mode2"
@@ -63,7 +62,7 @@
             android:visibility="invisible"
             tools:drawableTop="@drawable/ic_pickup"
             tools:text="@string/store_access_mode_pickup"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
         <TextView
             android:id="@+id/store_locator_store_cell_mode3"
@@ -75,7 +74,7 @@
             android:visibility="invisible"
             tools:drawableTop="@drawable/ic_drive_24"
             tools:text="@string/store_access_mode_drive24"
-            tools:visibility="visible"/>
+            tools:visibility="visible" />
 
     </LinearLayout>
 </LinearLayout>

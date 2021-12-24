@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build.VERSION
@@ -16,17 +18,14 @@ import android.text.style.ImageSpan
 import android.text.style.URLSpan
 import android.util.TypedValue
 import android.view.MotionEvent
-import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
@@ -44,9 +43,8 @@ import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.getStringResourceId
-import timber.log.Timber
 import java.util.Locale
-
+import timber.log.Timber
 
 @BindingAdapter("bold")
 fun setBold(view: TextView, bold: Boolean) {
@@ -62,7 +60,13 @@ fun setBold(view: TextView, bold: Boolean) {
 }
 
 @BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)
-fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?, textStringValue: String?) {
+fun setTextResource(
+    view: TextView,
+    stringRes: Int?,
+    args: Array<Any?>?,
+    isPlural: Boolean?,
+    textStringValue: String?
+) {
     if (stringRes == null) return
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
@@ -79,7 +83,6 @@ fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlura
             if (isPlural) {
                 val getQuantity: Int = args[0] as Int
                 view.context.resources.getQuantityString(stringRes, getQuantity, *args)
-
             } else {
                 view.context.getString(stringRes, *args)
             }
@@ -88,7 +91,6 @@ fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlura
 
     if (text.containsHtml()) view.setTextUrlSpan(text) else view.wording = text
 }
-
 
 @BindingAdapter("numericText")
 fun setNumericText(view: TextView, number: Number?) {
@@ -101,46 +103,80 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
         view.wording = null
         return
     }
-    view.wording = images.joinTo(buffer = SpannableStringBuilder(), separator = " ") { drawableRes ->
-        " ".toSpannable().withSpan(ImageSpan(view.context, drawableRes))
-    }
+    view.wording =
+        images.joinTo(buffer = SpannableStringBuilder(), separator = " ") { drawableRes ->
+            " ".toSpannable().withSpan(ImageSpan(view.context, drawableRes))
+        }
 }
 
- @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes",
-                "drawableTint", "drawableTintRes",
-                "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
-                "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
-                requireAll = false)
-fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?, @ColorRes colorRes: Int?,
-                totalPaddingStart: Float?, totalPaddingTop: Float?, totalPaddingEnd: Float?, totalPaddingBottom: Float?,
-                drawableStartWidthDp: Int?, drawableTopHeightDp: Int?, drawableEndWidthDp: Int?, drawableBottomHeightDp: Int?) {
+@BindingAdapter(
+    "drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes",
+    "drawableTint", "drawableTintRes",
+    "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
+    "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
+    requireAll = false
+)
+fun drawableRes(
+    view: TextView,
+    @DrawableRes start: Int?,
+    @DrawableRes top: Int?,
+    @DrawableRes end: Int?,
+    @DrawableRes bottom: Int?,
+    @ColorInt color: Int?,
+    @ColorRes colorRes: Int?,
+    totalPaddingStart: Float?,
+    totalPaddingTop: Float?,
+    totalPaddingEnd: Float?,
+    totalPaddingBottom: Float?,
+    drawableStartWidthDp: Int?,
+    drawableTopHeightDp: Int?,
+    drawableEndWidthDp: Int?,
+    drawableBottomHeightDp: Int?
+) {
     try {
         val drawables = listOf(start, top, end, bottom).map {
             if (it != null)
-            AppCompatResources.getDrawable(view.context, it) else null
+                AppCompatResources.getDrawable(view.context, it) else null
         }
-        drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
-                 totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
-                 drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp)
+        drawable(
+            view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
+            totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
+            drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp
+        )
     } catch (e: Exception) {
         Timber.e(e)
     }
-
 }
 
-@BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom",
-                "drawableTint", "drawableTintRes",
-                "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
-                "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
-                requireAll = false)
-fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, bottom: Drawable?, @ColorInt color: Int?, @ColorRes colorRes: Int?,
-             totalPaddingStart: Float?, totalPaddingTop: Float?, totalPaddingEnd: Float?, totalPaddingBottom: Float?,
-             drawableStartWidthDp: Int?, drawableTopHeightDp: Int?, drawableEndWidthDp: Int?, drawableBottomHeightDp: Int?) {
+@BindingAdapter(
+    "drawableStart", "drawableTop", "drawableEnd", "drawableBottom",
+    "drawableTint", "drawableTintRes",
+    "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
+    "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
+    requireAll = false
+)
+fun drawable(
+    view: TextView,
+    start: Drawable?,
+    top: Drawable?,
+    end: Drawable?,
+    bottom: Drawable?,
+    @ColorInt color: Int?,
+    @ColorRes colorRes: Int?,
+    totalPaddingStart: Float?,
+    totalPaddingTop: Float?,
+    totalPaddingEnd: Float?,
+    totalPaddingBottom: Float?,
+    drawableStartWidthDp: Int?,
+    drawableTopHeightDp: Int?,
+    drawableEndWidthDp: Int?,
+    drawableBottomHeightDp: Int?
+) {
     val drawables = mutableListOf(start, top, end, bottom)
-    val paddings = mutableListOf(view.paddingStart, view.paddingTop, view.paddingEnd, view.paddingBottom)
+    val paddings =
+        mutableListOf(view.paddingStart, view.paddingTop, view.paddingEnd, view.paddingBottom)
     val totalPaddings = listOf(totalPaddingStart)
     val sizes = listOf(drawableStartWidthDp)
-
 
     listOf(start, top, end, bottom).forEachIndexed { index, drawable ->
         if (drawable == null) return@forEachIndexed
@@ -150,7 +186,7 @@ fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, b
         if (index < totalPaddings.size) {
             totalPaddings[index]?.let { totalPadding ->
                 val drawableWidth = sizes[index]?.let { view.context.convertDpToPixel(it) }
-                        ?: run { drawable.intrinsicWidth }
+                    ?: run { drawable.intrinsicWidth }
                 val padding = ((totalPadding - drawableWidth) / 2).toInt()
                 paddings[index] = padding
                 view.compoundDrawablePadding = padding
@@ -167,14 +203,20 @@ fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, b
 
     view.setPadding(paddings[0], paddings[1], paddings[2], paddings[3])
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(
-            drawables[0], drawables[1], drawables[2], drawables[3])
+        drawables[0], drawables[1], drawables[2], drawables[3]
+    )
 }
 
-private fun getBitmap(context: Context, drawable: Drawable, desireWidth: Int? = null, desireHeight: Int? = null): Bitmap? {
+private fun getBitmap(
+    context: Context,
+    drawable: Drawable,
+    desireWidth: Int? = null,
+    desireHeight: Int? = null
+): Bitmap? {
     val bitmap = Bitmap.createBitmap(
-            desireWidth ?: drawable.intrinsicWidth,
-            desireHeight ?: drawable.intrinsicHeight,
-            Bitmap.Config.ARGB_8888
+        desireWidth ?: drawable.intrinsicWidth,
+        desireHeight ?: drawable.intrinsicHeight,
+        Bitmap.Config.ARGB_8888
     )
     val canvas = Canvas(bitmap)
     drawable.setBounds(0, 0, canvas.width, canvas.height)
@@ -200,16 +242,30 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
     view.paintFlags = flags
 }
 
-@BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
+@BindingMethods(
+    BindingMethod(
+        type = TextView::class,
+        attribute = "maxLines",
+        method = "setMaxLines"
+    )
+)
 class TextViewExtensionsExtensions
 
 @BindingAdapter("styleResourceString")
 fun setStyleResource(view: TextView, resourceString: String) {
     if (VERSION.SDK_INT >= VERSION_CODES.M) {
-        view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+        view.setTextAppearance(
+            view.context.resources.getIdentifier(
+                resourceString,
+                "style",
+                view.context.packageName
+            )
+        )
     } else {
-        view.setTextAppearance(view.context, view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
-
+        view.setTextAppearance(
+            view.context,
+            view.context.resources.getIdentifier(resourceString, "style", view.context.packageName)
+        )
     }
 }
 
@@ -217,7 +273,12 @@ fun setStyleResource(view: TextView, resourceString: String) {
 fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
     var priceText: String = ""
     if (price != null) {
-        priceText = if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(Locale.FRANCE, currency = currency, price = price)
+        priceText =
+            if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
+                Locale.FRANCE,
+                currency = currency,
+                price = price
+            )
     }
     if (specialMention != null && specialMention) {
         priceText = "$priceText*"
@@ -229,7 +290,12 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
 fun setPriceWithFormat(view: TextView, price: Double?) {
     var priceText: String = ""
     if (price != null) {
-        priceText = if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(Locale.FRANCE, currency = currency, price = price)
+        priceText =
+            if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
+                Locale.FRANCE,
+                currency = currency,
+                price = price
+            )
     }
     view.wording = priceText
 }
@@ -270,7 +336,12 @@ fun setTextHtml(textView: TextView, textHtml: String?) {
     if (textHtml == null) return
     val spannable = textHtml.toHtmlSpanned() as Spannable
     for (urlSpan in spannable.getSpans(0, spannable.length, URLSpan::class.java)) {
-        spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)
+        spannable.setSpan(
+            ItmLinkSpan(),
+            spannable.getSpanStart(urlSpan),
+            spannable.getSpanEnd(urlSpan),
+            0
+        )
     }
     textView.text = spannable
 }
@@ -312,7 +383,6 @@ fun setTextViewBackgroundColor(view: TextView, colorCode: Int) {
     view.setBackgroundColor(colorCode)
 }
 
-
 abstract class TextViewLinkHandler : LinkMovementMethod() {
     override fun onTouchEvent(widget: TextView, buffer: Spannable, event: MotionEvent): Boolean {
         if (event.action != MotionEvent.ACTION_UP) return super.onTouchEvent(widget, buffer, event)
@@ -334,7 +404,6 @@ abstract class TextViewLinkHandler : LinkMovementMethod() {
 
     abstract fun onLinkClick(url: String?)
 }
-
 
 var TextView.wording: CharSequence?
     get() = this.text

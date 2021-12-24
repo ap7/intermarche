@@ -5,9 +5,16 @@ import com.intermarche.moninter.domain.NotModifiedException
 import io.reactivex.Single
 import java.net.HttpURLConnection.HTTP_NOT_MODIFIED
 
-class NetworkProductCategoryRepository(private val productCategoryApi: ProductCategoryApi, private val cache: Cache<RawProductCategories>) {
+class NetworkProductCategoryRepository(
+    private val productCategoryApi: ProductCategoryApi,
+    private val cache: Cache<RawProductCategories>
+) {
 
-    fun getCategories(lastHash: String?, storeId: String, forceLoad: Boolean = false): Single<RawProductCategories> {
+    fun getCategories(
+        lastHash: String?,
+        storeId: String,
+        forceLoad: Boolean = false
+    ): Single<RawProductCategories> {
 
         if (!forceLoad) {
             cache.get(storeId)?.let {
@@ -16,14 +23,17 @@ class NetworkProductCategoryRepository(private val productCategoryApi: ProductCa
         }
         val lastHash = if (forceLoad) null else lastHash
         return productCategoryApi
-                .categories(lastHash, storeId)
-                .map { response ->
-                    when {
-                        response.isSuccessful -> RawProductCategories(response.headers()["etag"]!!, response.body()!!.categories)
-                        response.code() == HTTP_NOT_MODIFIED -> throw NotModifiedException()
-                        else -> throw Exception()
-                    }
-                }.doOnSuccess { cache.put(storeId, it) }
+            .categories(lastHash, storeId)
+            .map { response ->
+                when {
+                    response.isSuccessful -> RawProductCategories(
+                        response.headers()["etag"]!!,
+                        response.body()!!.categories
+                    )
+                    response.code() == HTTP_NOT_MODIFIED -> throw NotModifiedException()
+                    else -> throw Exception()
+                }
+            }.doOnSuccess { cache.put(storeId, it) }
     }
 }
 

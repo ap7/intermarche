@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.substitution.SubstitutionViewModel"/>
+            type="com.intermarche.moninter.ui.substitution.SubstitutionViewModel" />
     </data>
 
     <LinearLayout
@@ -17,7 +16,7 @@
         android:orientation="vertical"
         tools:context="com.intermarche.moninter.ui.substitution.SubstitutionActivity">
 
-        <include layout="@layout/toolbar"/>
+        <include layout="@layout/toolbar" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/usual_products_lists"
@@ -27,7 +26,7 @@
             android:layout_height="wrap_content"
             android:clipChildren="false"
             android:transitionGroup="false"
-            tools:listitem="@layout/substitution_list_item"/>
+            tools:listitem="@layout/substitution_list_item" />
 
     </LinearLayout>
 </layout>

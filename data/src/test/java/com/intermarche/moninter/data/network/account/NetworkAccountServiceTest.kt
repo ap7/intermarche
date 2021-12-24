@@ -43,9 +43,15 @@ class NetworkAccountServiceTest {
     private lateinit var accountService: AccountService
     private lateinit var onLinePreferences: OnlinePreferences
     private lateinit var accountApi: AccountApi
-    @Mock private lateinit var prefsStorage: PreferencesStorage
-    @Mock private lateinit var authStateManager: AuthStateRepository
-    @Mock private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
+
+    @Mock
+    private lateinit var prefsStorage: PreferencesStorage
+
+    @Mock
+    private lateinit var authStateManager: AuthStateRepository
+
+    @Mock
+    private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
 
     @Before
     fun before() {
@@ -53,7 +59,15 @@ class NetworkAccountServiceTest {
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
         accountApi = httpApiFactory.createHttpAPi()
-        accountService = NetworkAccountService(accountApi, authStateManager, onLinePreferences, saveLoyaltyStoreInteractor, listOf(), listOf(), Gson())
+        accountService = NetworkAccountService(
+            accountApi,
+            authStateManager,
+            onLinePreferences,
+            saveLoyaltyStoreInteractor,
+            listOf(),
+            listOf(),
+            Gson()
+        )
     }
 
     @After
@@ -65,45 +79,51 @@ class NetworkAccountServiceTest {
     @Test
     fun should_parse_bad_request_errors() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("{\n" +
-                                                                "\t\"errors\": [{\n" +
-                                                                "\t\t\"code\": \"EMAIL_ALREADY_USED\",\n" +
-                                                                "\t\t\"message\": \"The email acthg@yopmail.com is already used\"\n" +
-                                                                "\t}]\n" +
-                                                                "}")
+            MockResponse().setResponseCode(400).setBody(
+                "{\n" +
+                    "\t\"errors\": [{\n" +
+                    "\t\t\"code\": \"EMAIL_ALREADY_USED\",\n" +
+                    "\t\t\"message\": \"The email acthg@yopmail.com is already used\"\n" +
+                    "\t}]\n" +
+                    "}"
+            )
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { },"recaptcha").subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recaptcha")
+            .subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
-            it is FieldValidationException
-                    && it.code == "EMAIL_ALREADY_USED"
+            it is FieldValidationException &&
+                it.code == "EMAIL_ALREADY_USED"
         }
     }
 
     @Test
     fun should_throw_unexpected_exception_when_parsing_fail() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("""
+            MockResponse().setResponseCode(400).setBody(
+                """
             [
                 {
                   "code": "erreur.civilite.valide",
                   "message": "L'identifiant de civilité est incorrect.",
                 }
             ]
-            """)
+            """
+            )
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { },"recpatcha").subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recpatcha")
+            .subscribe(observer)
         observer.assertError(UnexpectedException::class.java)
-
     }
 
     @Test
     fun should_complete_when_request_successful() {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { },"recaptcha").subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recaptcha")
+            .subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
     }
@@ -111,17 +131,20 @@ class NetworkAccountServiceTest {
     @Test
     fun should_complete_when_update_request_successful() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody("""
+            MockResponse().setResponseCode(200).setBody(
+                """
                 {
                 "civilite": "1",
                 "nom": "DUPONT",
                 "prenom": "Yop",
                 "dateN": "15/01/1982"
                 }
-            """)
+            """
+            )
         }
         val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { })
+            .subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
     }
@@ -132,48 +155,52 @@ class NetworkAccountServiceTest {
             MockResponse().setResponseCode(401)
         }
         val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { })
+            .subscribe(observer)
         observer.assertError(Exception::class.java)
-
     }
 
     @Test
     fun should_ask_for_fresh_token_when_updating_store() {
-        //given
+        // given
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody("""
+            MockResponse().setResponseCode(200).setBody(
+                """
                 {
                 "civilite": "1",
                 "nom": "DUPONT",
                 "prenom": "Yop",
                 "dateN": "15/01/1982"
                 }
-            """)
+            """
+            )
         }
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        //when
+        // when
         accountService.updateAccount("idAccount", accountRequest).test()
-        //then
+        // then
         verify(authStateManager, once()).askForAFreshToken()
     }
 
     @Test
     fun should_not_ask_for_fresh_token_if_not_updating_store() {
-        //given
+        // given
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody("""
+            MockResponse().setResponseCode(200).setBody(
+                """
                 {
                 "civilite": "1",
                 "nom": "DUPONT",
                 "prenom": "Yop",
                 "dateN": "15/01/1982"
                 }
-            """)
+            """
+            )
         }
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = null }
-        //when
+        // when
         accountService.updateAccount("idAccount", accountRequest).test()
-        //then
+        // then
         verify(authStateManager, never()).askForAFreshToken()
     }
 
@@ -191,24 +218,24 @@ class NetworkAccountServiceTest {
 
     @Test
     fun should_complete_after_creation_account() {
-        //given
+        // given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        //when
+        // when
         val testObserver = accountService.createAccount(accountRequest).test()
-        //then
+        // then
         testObserver.assertComplete()
     }
 
     @Test
     fun should_get_error_after_creation_account_failure() {
-        //given
+        // given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400)
         }
-        //when
+        // when
         val testObserver = accountService.createAccount(accountRequest).test()
-        //then
+        // then
         testObserver.assertError(Exception::class.java)
     }
 
@@ -217,7 +244,8 @@ class NetworkAccountServiceTest {
         // Given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("{\"code\":\"erreur.id.mdp.inconnu\",\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}")
+            MockResponse().setResponseCode(400)
+                .setBody("{\"code\":\"erreur.id.mdp.inconnu\",\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}")
         }
 
         // When
@@ -225,7 +253,7 @@ class NetworkAccountServiceTest {
 
         // Then
         testObserver
-                .assertError { it is UpdateAccountException && it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu." }
+            .assertError { it is UpdateAccountException && it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu." }
     }
 
     @Test
@@ -233,7 +261,8 @@ class NetworkAccountServiceTest {
         // Given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("{ \"err\": [{ \"code\": \"erreur.email.unique\", \"message\": \"Il existe déjà un compte avec cet email.\", \"champs\": [] }]}")
+            MockResponse().setResponseCode(400)
+                .setBody("{ \"err\": [{ \"code\": \"erreur.email.unique\", \"message\": \"Il existe déjà un compte avec cet email.\", \"champs\": [] }]}")
         }
 
         // When
@@ -241,7 +270,7 @@ class NetworkAccountServiceTest {
 
         // Then
         testObserver
-                .assertError { it is UpdateAccountException && it.apiErrorMessage == "Il existe déjà un compte avec cet email." }
+            .assertError { it is UpdateAccountException && it.apiErrorMessage == "Il existe déjà un compte avec cet email." }
     }
 
     @Test
@@ -249,43 +278,44 @@ class NetworkAccountServiceTest {
         // Given
         val api = mock<AccountApi>()
         val accountJson = AccountJson(
-                email = "email",
-                password = "password",
-                oldPassword = "old",
-                gender = 1,
-                firstName = "first",
-                lastName = "last",
-                birthDate = null,
-                phone = null,
-                cellPhone = null,
-                floor = null,
-                address = null,
-                building = null,
-                sublocality = null,
-                postCode = null,
-                city = null,
-                country = null,
-                optins = null,
-                corporation = null,
-                storeId = null,
-                loyaltyStoreId = "12345",
-                loyaltyCardNumber = "123456789",
-                isCreatingLoyaltyCard = false,
-                loyaltyCardStatus = 0,
-                addressValidationStatus = 0,
-                addressValidationDate = null,
-                emailValidationDate = null,
-                optOuts = null)
+            email = "email",
+            password = "password",
+            oldPassword = "old",
+            gender = 1,
+            firstName = "first",
+            lastName = "last",
+            birthDate = null,
+            phone = null,
+            cellPhone = null,
+            floor = null,
+            address = null,
+            building = null,
+            sublocality = null,
+            postCode = null,
+            city = null,
+            country = null,
+            optins = null,
+            corporation = null,
+            storeId = null,
+            loyaltyStoreId = "12345",
+            loyaltyCardNumber = "123456789",
+            isCreatingLoyaltyCard = false,
+            loyaltyCardStatus = 0,
+            addressValidationStatus = 0,
+            addressValidationDate = null,
+            emailValidationDate = null,
+            optOuts = null
+        )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
-                accountApi = api,
-                authStateRepository = mock(),
-                onlinePreferences = onlinePreferences,
-                saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
-                genders = emptyList(),
-                countries = emptyList(),
-                gson = mock()
+            accountApi = api,
+            authStateRepository = mock(),
+            onlinePreferences = onlinePreferences,
+            saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
+            genders = emptyList(),
+            countries = emptyList(),
+            gson = mock()
         )
 
         // When
@@ -293,8 +323,8 @@ class NetworkAccountServiceTest {
 
         // Then
         test.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.email == "email" }
+            .assertValueCount(1)
+            .assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
         verify(saveLoyaltyStoreInteractor, once()).execute(eq("12345"))
     }
@@ -304,44 +334,44 @@ class NetworkAccountServiceTest {
         // Given
         val api = mock<AccountApi>()
         val accountJson = AccountJson(
-                email = "email",
-                password = "password",
-                oldPassword = "old",
-                gender = 1,
-                firstName = "first",
-                lastName = "last",
-                birthDate = null,
-                phone = null,
-                cellPhone = null,
-                floor = null,
-                address = null,
-                building = null,
-                sublocality = null,
-                postCode = null,
-                city = null,
-                country = null,
-                optins = null,
-                corporation = null,
-                storeId = null,
-                loyaltyStoreId = null,
-                loyaltyCardNumber = null,
-                isCreatingLoyaltyCard = false,
-                loyaltyCardStatus = 0,
-                addressValidationStatus = 0,
-                addressValidationDate = null,
-                emailValidationDate = null,
-                optOuts = null
+            email = "email",
+            password = "password",
+            oldPassword = "old",
+            gender = 1,
+            firstName = "first",
+            lastName = "last",
+            birthDate = null,
+            phone = null,
+            cellPhone = null,
+            floor = null,
+            address = null,
+            building = null,
+            sublocality = null,
+            postCode = null,
+            city = null,
+            country = null,
+            optins = null,
+            corporation = null,
+            storeId = null,
+            loyaltyStoreId = null,
+            loyaltyCardNumber = null,
+            isCreatingLoyaltyCard = false,
+            loyaltyCardStatus = 0,
+            addressValidationStatus = 0,
+            addressValidationDate = null,
+            emailValidationDate = null,
+            optOuts = null
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
-                accountApi = api,
-                authStateRepository = mock(),
-                onlinePreferences = onlinePreferences,
-                saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
-                genders = emptyList(),
-                countries = emptyList(),
-                gson = mock()
+            accountApi = api,
+            authStateRepository = mock(),
+            onlinePreferences = onlinePreferences,
+            saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
+            genders = emptyList(),
+            countries = emptyList(),
+            gson = mock()
         )
 
         // When
@@ -349,8 +379,8 @@ class NetworkAccountServiceTest {
 
         // Then
         test.assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.email == "email" }
+            .assertValueCount(1)
+            .assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
         verify(saveLoyaltyStoreInteractor, never()).execute(any<String>())
     }

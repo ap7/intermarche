@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <include layout="@layout/toolbar"/>
+    <include layout="@layout/toolbar" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -25,7 +24,7 @@
                 android:gravity="center_vertical"
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
-                android:text="@string/loyalty_delete_warning"/>
+                android:text="@string/loyalty_delete_warning" />
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Title.H4"
@@ -34,7 +33,7 @@
                 android:layout_marginTop="@dimen/value_16dp"
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
-                android:text="@string/loyalty_delete_1"/>
+                android:text="@string/loyalty_delete_1" />
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -44,7 +43,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:paddingTop="@dimen/value_16dp"
-                android:text="@string/loyalty_delete_2"/>
+                android:text="@string/loyalty_delete_2" />
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Title.H4"
@@ -54,7 +53,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
                 android:paddingTop="@dimen/value_16dp"
-                android:text="@string/loyalty_delete_4"/>
+                android:text="@string/loyalty_delete_4" />
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/loyalty_delete_action"
@@ -62,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/value_32dp"
                 android:layout_marginStart="@dimen/value_32dp"
-                android:text="@string/loyalty_delete_action"/>
+                android:text="@string/loyalty_delete_action" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

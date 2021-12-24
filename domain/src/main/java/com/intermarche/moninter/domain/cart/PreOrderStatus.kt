@@ -7,8 +7,8 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class PreOrderStatus(
-        val totalLoyaltyBenefit: Double?,
-        val totalDiscount: Double?,
-        val animations: List<ShopAnimation>?,
-        val collectors: List<Collector> = emptyList()) : Parcelable
-
+    val totalLoyaltyBenefit: Double?,
+    val totalDiscount: Double?,
+    val animations: List<ShopAnimation>?,
+    val collectors: List<Collector> = emptyList()
+) : Parcelable

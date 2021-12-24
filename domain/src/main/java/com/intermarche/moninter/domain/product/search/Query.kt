@@ -4,15 +4,18 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 const val DEFAULT_PAGE_SIZE = 20
-data class Query(val text: String? = null,
-                 val categoryId: Int? = null,
-                 val shopCategory: ShopCategory? = null,
-                 val pageIndex: Int = 0,
-                 val pageSize: Int = DEFAULT_PAGE_SIZE,
-                 val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
-                 val sortOrder: SortOrder = SortOrder.DESCENDING,
-                 val filters: List<Filter> = listOf(),
-                 val totalPages: Int = 1) {
+
+data class Query(
+    val text: String? = null,
+    val categoryId: Int? = null,
+    val shopCategory: ShopCategory? = null,
+    val pageIndex: Int = 0,
+    val pageSize: Int = DEFAULT_PAGE_SIZE,
+    val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
+    val sortOrder: SortOrder = SortOrder.DESCENDING,
+    val filters: List<Filter> = listOf(),
+    val totalPages: Int = 1
+) {
 
     enum class SortCriteria(val value: String) {
         FAVOURITES("favourites"),
@@ -27,24 +30,26 @@ data class Query(val text: String? = null,
         DESCENDING("descending")
     }
 
-    enum class FilterState(val order :Int) {
+    enum class FilterState(val order: Int) {
         ENABLED(1), DISABLED(2), SELECTED(0)
     }
 
     @Parcelize
-    data class Filter(val id: String,
-                      val type: Type,
-                      val name: String,
-                      val productCount: Int?,
-                      var state: FilterState= FilterState.ENABLED,
-                      var lastUpdateTimeStamp: Long = 0) : Parcelable {
+    data class Filter(
+        val id: String,
+        val type: Type,
+        val name: String,
+        val productCount: Int?,
+        var state: FilterState = FilterState.ENABLED,
+        var lastUpdateTimeStamp: Long = 0
+    ) : Parcelable {
 
         enum class Type(val value: String, val tagName: String) {
             BRAND("brand", "marques"),
             CRITERIA("criteria", "criteres"),
             PROMO("promo", "promos"),
             CATEGORY("category", "categories"),
-            UNIVERSE("universe","univers")
+            UNIVERSE("universe", "univers")
         }
 
         override fun equals(other: Any?): Boolean {
@@ -69,11 +74,12 @@ data class Query(val text: String? = null,
             result = 31 * result + lastUpdateTimeStamp.hashCode()
             return result
         }
-
     }
 
-    data class ShopCategory(val shopId: String,
-                            val categoryId: String)
+    data class ShopCategory(
+        val shopId: String,
+        val categoryId: String
+    )
 }
 
 fun List<Query.Filter>.removeFilter(filter: Query.Filter) = filterNot { it.id == filter.id }

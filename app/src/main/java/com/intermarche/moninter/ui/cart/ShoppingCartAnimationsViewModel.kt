@@ -19,29 +19,39 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import timber.log.Timber
 
-class ShoppingCartAnimationsViewModel(animations: List<ShopAnimation>,
-                                      shoppingCartAnimationsListener: ShoppingCartAnimationsListener,
-                                      override val layout: Int = R.layout.shopping_cart_animations,
-                                      override val variable: Int = BR.model) : AutobindedViewModel {
+class ShoppingCartAnimationsViewModel(
+    animations: List<ShopAnimation>,
+    shoppingCartAnimationsListener: ShoppingCartAnimationsListener,
+    override val layout: Int = R.layout.shopping_cart_animations,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val hasAnimations: Boolean = animations.isNotEmpty()
     val onlyOneAnimation: Boolean = animations.size == 1
-    val animations = animations.mapIndexed { index, anim -> ShoppingCartAnimationViewModel(animation = anim, listener = shoppingCartAnimationsListener) }
-    fun getAvailableLayoutManager(context: Context): RecyclerView.LayoutManager = StaggeredGridLayoutManager(1, RecyclerView.HORIZONTAL)
+    val animations = animations.mapIndexed { index, anim ->
+        ShoppingCartAnimationViewModel(
+            animation = anim,
+            listener = shoppingCartAnimationsListener
+        )
+    }
 
+    fun getAvailableLayoutManager(context: Context): RecyclerView.LayoutManager =
+        StaggeredGridLayoutManager(1, RecyclerView.HORIZONTAL)
 }
 
-class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
-                                     private val listener: ShoppingCartAnimationsListener,
-                                     override val layout: Int = R.layout.shopping_cart_animation,
-                                     override val variable: Int = BR.model) : AutobindedViewModel {
-
+class ShoppingCartAnimationViewModel(
+    private val animation: ShopAnimation,
+    private val listener: ShoppingCartAnimationsListener,
+    override val layout: Int = R.layout.shopping_cart_animation,
+    override val variable: Int = BR.model
+) : AutobindedViewModel {
 
     val backgroundUrl = if (animation.isJackpotGame) null else {
         animation.images.firstOrNull { it.type == BACKGROUND }?.url
     }
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
-    val isJackpot = if (FeatureFlippingConfig.isJackpotAnimationEnabled()) animation.isJackpotGame else false
+    val isJackpot =
+        if (FeatureFlippingConfig.isJackpotAnimationEnabled()) animation.isJackpotGame else false
     val isChecked: ObservableBoolean = ObservableBoolean(animation.consentChecked)
     private val cta = animation.actions.find {
         it.type != URL_JACKPOT
@@ -49,11 +59,13 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
 
     init {
         isChecked.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: androidx.databinding.Observable?, propertyId: Int) {
+            override fun onPropertyChanged(
+                sender: androidx.databinding.Observable?,
+                propertyId: Int
+            ) {
                 animation.consentChecked = isChecked.get()
                 listener.onJackpotChecked(isChecked.get(), animation)
             }
-
         })
     }
 
@@ -102,7 +114,6 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
     fun onJackpotChecked(checked: Boolean) {
         Timber.e("Jackpot Checked $checked")
         isChecked.set(checked)
-
     }
 }
 

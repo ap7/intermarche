@@ -15,9 +15,18 @@ fun setTitle(toolbar: Toolbar, @StringRes titleRes: Int) {
 }
 
 @BindingAdapter("navigationIconId", "navigationIcon", "navigationListener", requireAll = false)
-fun setNavigationIconAndListener(toolbar: Toolbar, @DrawableRes navigationIconId: Int?, navigationIcon: Drawable?, navigationListener: OnClickListener?) {
+fun setNavigationIconAndListener(
+    toolbar: Toolbar,
+    @DrawableRes navigationIconId: Int?,
+    navigationIcon: Drawable?,
+    navigationListener: OnClickListener?
+) {
     toolbar.apply {
-        navigationIconId?.let { setNavigationIcon(it) } ?: navigationIcon?.let { setNavigationIcon(it) }
+        navigationIconId?.let { setNavigationIcon(it) } ?: navigationIcon?.let {
+            setNavigationIcon(
+                it
+            )
+        }
         setNavigationOnClickListener(navigationListener)
     }
 }
@@ -28,15 +37,16 @@ fun setMenuValues(toolbar: Toolbar, menuBinding: List<NavigationMenuBinding>) {
         menu.clear()
         menuBinding.forEach {
             menu.add(it.titleRes)
-                    .setEnabled(it.isEnabled)
-                    .setOnMenuItemClickListener(it.listener)
-                    .setShowAsAction(it.isActionMenu)
+                .setEnabled(it.isEnabled)
+                .setOnMenuItemClickListener(it.listener)
+                .setShowAsAction(it.isActionMenu)
         }
     }
 }
 
-data class NavigationMenuBinding(val titleRes: Int,
-                                 val isEnabled: Boolean,
-                                 val listener: OnMenuItemClickListener,
-                                 val isActionMenu: Int = MenuItem.SHOW_AS_ACTION_ALWAYS
+data class NavigationMenuBinding(
+    val titleRes: Int,
+    val isEnabled: Boolean,
+    val listener: OnMenuItemClickListener,
+    val isActionMenu: Int = MenuItem.SHOW_AS_ACTION_ALWAYS
 )

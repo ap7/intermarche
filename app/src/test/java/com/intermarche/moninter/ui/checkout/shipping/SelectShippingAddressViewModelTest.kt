@@ -18,7 +18,6 @@ import io.reactivex.Single
 import junit.framework.Assert.assertEquals
 import junit.framework.Assert.assertNotNull
 import junit.framework.Assert.assertTrue
-import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -27,28 +26,41 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
-
 @RunWith(MockitoJUnitRunner::class)
 class SelectShippingAddressViewModelTest {
-    @JvmField @Rule var instantTaskExecutorRule = InstantTaskExecutorRule()
+    @JvmField
+    @Rule
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock lateinit var userAddressesRepository: UserAddressesRepository
-    @Mock lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    @Mock
+    lateinit var userAddressesRepository: UserAddressesRepository
+
+    @Mock
+    lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
 
     private lateinit var viewModel: SelectShippingAddressViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
-        viewModel = SelectShippingAddressViewModel(userAddressesRepository, upsertShippingAddressInteractor)
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                emptyList()
+            )
+        )
+        viewModel =
+            SelectShippingAddressViewModel(userAddressesRepository, upsertShippingAddressInteractor)
     }
 
     @Test
     fun should_fetch_addresses_successfully_when_response_success_with_no_address() {
         // Given
         val shippingAddresses = emptyList<CandidateUserAddress>()
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -62,7 +74,11 @@ class SelectShippingAddressViewModelTest {
     fun should_show_1_result_when_response_success_with_1_address() {
         // Given
         val shippingAddresses = listOf(address.shippable(true))
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -78,7 +94,11 @@ class SelectShippingAddressViewModelTest {
         // Given
         val address2 = address.copy(7897897)
         val shippingAddresses = listOf(address.shippable(true), address2.shippable(true))
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -99,8 +119,14 @@ class SelectShippingAddressViewModelTest {
         // Given
         val address2 = address.copy(7897897)
         val shippingAddresses = listOf(address.shippable(true), address2.shippable(true))
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+            Completable.complete()
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -130,7 +156,11 @@ class SelectShippingAddressViewModelTest {
     @Test
     fun should_not_be_loading_when_result_error() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.error(RuntimeException("Test error")))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.error(
+                RuntimeException("Test error")
+            )
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -143,7 +173,11 @@ class SelectShippingAddressViewModelTest {
     fun should_not_be_loading_when_result_success() {
         // Given
         val shippingAddresses = emptyList<CandidateUserAddress>()
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
 
         // When
         viewModel.fetchUserAddresses()
@@ -157,17 +191,32 @@ class SelectShippingAddressViewModelTest {
         // Given
         val address2 = address.copy(7897897)
         val shippingAddresses = listOf(address.shippable(true), address2.shippable(true))
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(shippingAddresses))
-        given(upsertShippingAddressInteractor.execute(eq(address.id), eq(address.label), eq(true), eq(address.addressInfo))).willReturn(Completable.complete())
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(
+            Single.just(
+                shippingAddresses
+            )
+        )
+        given(
+            upsertShippingAddressInteractor.execute(
+                eq(address.id),
+                eq(address.label),
+                eq(true),
+                eq(address.addressInfo)
+            )
+        ).willReturn(Completable.complete())
 
         // When
         viewModel.fetchUserAddresses()
         viewModel.addresses[0].onClick(null)
 
         // Then
-        verify(upsertShippingAddressInteractor).execute(eq(address.id), eq(address.label), eq(true), eq(address.addressInfo))
+        verify(upsertShippingAddressInteractor).execute(
+            eq(address.id),
+            eq(address.label),
+            eq(true),
+            eq(address.addressInfo)
+        )
     }
-
 
     @Test
     fun should_redirect_to_edit_address_on_edit_pressed() {
@@ -179,7 +228,8 @@ class SelectShippingAddressViewModelTest {
         viewModel.onEdit(address2)
 
         // Then
-        val redirection = viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.EditAddress
+        val redirection =
+            viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.EditAddress
 
         assertNotNull(redirection)
         assertEquals(address2, redirection?.address)
@@ -196,13 +246,13 @@ class SelectShippingAddressViewModelTest {
         viewModel.onOptionsItemSelected(R.id.create_address)
 
         // Then
-        val redirection = viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.CreateAddress
+        val redirection =
+            viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.CreateAddress
 
         assertNotNull(redirection)
         assertTrue(redirection?.isRestrictedToCurrentStore == false)
     }
-
 }
 
-private fun UserAddress.shippable(shippable: Boolean): CandidateUserAddress = CandidateUserAddress(this, shippable)
-
+private fun UserAddress.shippable(shippable: Boolean): CandidateUserAddress =
+    CandidateUserAddress(this, shippable)

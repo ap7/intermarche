@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
 import android.view.View
 import android.view.View.OnFocusChangeListener
 import android.view.View.OnLayoutChangeListener
@@ -20,7 +18,6 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.MenuRes
-import androidx.annotation.RequiresApi
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
@@ -33,8 +30,14 @@ import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.*
-
+import com.intermarche.moninter.utils.collapse
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.deepEnable
+import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.inputMethodManager
+import com.intermarche.moninter.utils.show
 
 /**
  * Databinding extension method to avoid using this kind of code inside the XML :
@@ -122,13 +125,23 @@ fun setExpandable(view: View, expand: Boolean?) {
     }
 }
 
-
 @BindingAdapter("backgroundColorRes", "backgroundRes", "backgroundColorCode", requireAll = false)
-fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableRes: Int?, colorCode: String?) {
+fun setBackgroundColor(
+    view: View,
+    @ColorRes color: Int?,
+    @DrawableRes drawableRes: Int?,
+    colorCode: String?
+) {
     when {
         color == null && drawableRes == null && colorCode == null -> view.background = null
         drawableRes != null -> view.setBackgroundResource(drawableRes)
-        color != null -> view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))
+        color != null -> view.setBackgroundColor(
+            ResourcesCompat.getColor(
+                view.resources,
+                color,
+                null
+            )
+        )
         colorCode != null -> if (view is CardView) {
             view.setCardBackgroundColor(Color.parseColor(colorCode))
         } else {
@@ -155,7 +168,6 @@ fun setLayoutWeight(view: View, weight: Float) {
     }
 }
 
-
 @BindingAdapter("blockTouchEvents")
 fun blockTouchEvents(view: View, block: Boolean) {
     if (block) {
@@ -170,8 +182,18 @@ fun enable(view: View, enable: Boolean) {
     view.deepEnable(enable)
 }
 
-@BindingAdapter("backgroundUrl", "backgroundPlaceholder", "backgroundPlaceholderRes", requireAll = false)
-fun setBackgroundUrl(view: View, url: String?, placeholder: Drawable?, @DrawableRes placeholderRes: Int?) {
+@BindingAdapter(
+    "backgroundUrl",
+    "backgroundPlaceholder",
+    "backgroundPlaceholderRes",
+    requireAll = false
+)
+fun setBackgroundUrl(
+    view: View,
+    url: String?,
+    placeholder: Drawable?,
+    @DrawableRes placeholderRes: Int?
+) {
     placeholderRes?.let { view.setBackgroundResource(it) }
     placeholder?.let { view.background = it }
 
@@ -181,26 +203,36 @@ fun setBackgroundUrl(view: View, url: String?, placeholder: Drawable?, @Drawable
 
     if (!loadIntoBackground(view, url)) {
         view.addOnLayoutChangeListener(object : OnLayoutChangeListener {
-            override fun onLayoutChange(v: View?, left: Int, top: Int, right: Int, bottom: Int, oldLeft: Int, oldTop: Int, oldRight: Int, oldBottom: Int) {
+            override fun onLayoutChange(
+                v: View?,
+                left: Int,
+                top: Int,
+                right: Int,
+                bottom: Int,
+                oldLeft: Int,
+                oldTop: Int,
+                oldRight: Int,
+                oldBottom: Int
+            ) {
                 if (loadIntoBackground(view, url)) view.removeOnLayoutChangeListener(this)
             }
         })
     }
-
 }
 
 private fun loadIntoBackground(view: View, url: String?): Boolean {
     return if (view.width > 0 && view.height > 0) {
         Glide.with(view)
-                .load(url)
-                .into(BackgroundTarget(view))
+            .load(url)
+            .into(BackgroundTarget(view))
         true
     } else {
         false
     }
 }
 
-private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(view.width, view.height) {
+private class BackgroundTarget(private val view: View) :
+    SimpleTarget<Drawable>(view.width, view.height) {
     override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
         view.background = resource
     }
@@ -217,8 +249,11 @@ fun setSolid(view: View, color: Int?) {
 @BindingAdapter("stroke")
 fun setStroke(view: View, color: Int?) {
     if (color != null) {
-        (view.background as? GradientDrawable)?.setStroke(view.context?.convertDpToPixel(1)
-                ?: 1, color)
+        (view.background as? GradientDrawable)?.setStroke(
+            view.context?.convertDpToPixel(1)
+                ?: 1,
+            color
+        )
     }
 }
 
@@ -226,7 +261,12 @@ fun setStroke(view: View, color: Int?) {
 fun setMargin(view: View, margin: Int) {
     val layoutParams = view.layoutParams
     if (layoutParams is MarginLayoutParams) {
-        layoutParams.setMargins(view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin))
+        layoutParams.setMargins(
+            view.context.convertDpToPixel(margin),
+            view.context.convertDpToPixel(margin),
+            view.context.convertDpToPixel(margin),
+            view.context.convertDpToPixel(margin)
+        )
         view.requestLayout()
     }
 }
@@ -318,7 +358,12 @@ fun setViewFocus(editText: EditText, isFocused: Boolean) {
         editText.requestFocus()
         editText.context.inputMethodManager.showSoftInput(editText, 0)
     } else {
-        editText.windowToken?.let { editText.context.inputMethodManager.hideSoftInputFromWindow(it, 0) }
+        editText.windowToken?.let {
+            editText.context.inputMethodManager.hideSoftInputFromWindow(
+                it,
+                0
+            )
+        }
     }
 }
 
@@ -331,10 +376,10 @@ fun setLayoutWidthHeightDp(view: View, width: Int?, height: Int?) {
             else -> view.context.convertDpToPixel(dimenDp)
         }
     }
-        val layoutParams = view.layoutParams
-        if (width != null) layoutParams.width = toLayoutParamsValue(width)
-        if (height != null) layoutParams.height = toLayoutParamsValue(height)
-        view.layoutParams = layoutParams
+    val layoutParams = view.layoutParams
+    if (width != null) layoutParams.width = toLayoutParamsValue(width)
+    if (height != null) layoutParams.height = toLayoutParamsValue(height)
+    view.layoutParams = layoutParams
 }
 
 fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) -> Boolean) {
@@ -364,13 +409,11 @@ fun setClipToOutline(view: View, clipToOutLine: Boolean?) {
     clipToOutLine?.let { view.clipToOutline = it }
 }
 
-
 @BindingAdapter("onLongClick")
 fun setOnLongClick(view: View, action: () -> Unit) {
     view.setOnLongClickListener {
         action()
         return@setOnLongClickListener true
-
     }
 }
 
@@ -380,7 +423,6 @@ fun setLayoutConstraintGuideBegin(guideline: Guideline, percent: Float) {
     params.guidePercent = percent
     guideline.layoutParams = params
 }
-
 
 @BindingAdapter("load_dynamic_string", "format_dynamic_string")
 fun setLoadFormatDynamicString(textview: TextView, stringId: Int, formatValue: String) {

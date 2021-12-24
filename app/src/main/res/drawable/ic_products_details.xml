@@ -3,29 +3,29 @@
     android:height="15dp"
     android:viewportWidth="12"
     android:viewportHeight="15">
-  <path
-      android:pathData="M10,0c0.552,0 1,0.448 1,1v11c0,0.552 -0.448,1 -1,1s-1,-0.448 -1,-1V5.863h0V1c0,-0.552 0.448,-1 1,-1z"
-      android:strokeWidth=".67"
-      android:fillColor="#00000000"
-      android:strokeColor="#000"
-      android:fillType="evenOdd"/>
-  <path
-      android:pathData="M6,5L6,5A1,1 0,0 1,7 6L7,12A1,1 0,0 1,6 13L6,13A1,1 0,0 1,5 12L5,6A1,1 0,0 1,6 5z"
-      android:strokeWidth=".67"
-      android:fillColor="#00000000"
-      android:strokeColor="#000"
-      android:fillType="evenOdd"/>
-  <path
-      android:pathData="M2,9c0.552,0 1,0.448 1,1v2c0,0.552 -0.448,1 -1,1s-1,-0.448 -1,-1v-2c0,-0.552 0.448,-1 1,-1z"
-      android:strokeWidth=".67"
-      android:fillColor="#00000000"
-      android:strokeColor="#000"
-      android:fillType="evenOdd"/>
-  <path
-      android:pathData="M0.5,14.5L11.5,14.5"
-      android:strokeWidth=".67"
-      android:fillColor="#00000000"
-      android:strokeColor="#000"
-      android:fillType="evenOdd"
-      android:strokeLineCap="square"/>
+    <path
+        android:pathData="M10,0c0.552,0 1,0.448 1,1v11c0,0.552 -0.448,1 -1,1s-1,-0.448 -1,-1V5.863h0V1c0,-0.552 0.448,-1 1,-1z"
+        android:strokeWidth=".67"
+        android:fillColor="#00000000"
+        android:strokeColor="#000"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M6,5L6,5A1,1 0,0 1,7 6L7,12A1,1 0,0 1,6 13L6,13A1,1 0,0 1,5 12L5,6A1,1 0,0 1,6 5z"
+        android:strokeWidth=".67"
+        android:fillColor="#00000000"
+        android:strokeColor="#000"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M2,9c0.552,0 1,0.448 1,1v2c0,0.552 -0.448,1 -1,1s-1,-0.448 -1,-1v-2c0,-0.552 0.448,-1 1,-1z"
+        android:strokeWidth=".67"
+        android:fillColor="#00000000"
+        android:strokeColor="#000"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M0.5,14.5L11.5,14.5"
+        android:strokeWidth=".67"
+        android:fillColor="#00000000"
+        android:strokeColor="#000"
+        android:fillType="evenOdd"
+        android:strokeLineCap="square" />
 </vector>

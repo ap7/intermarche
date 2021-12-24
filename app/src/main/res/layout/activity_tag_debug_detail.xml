@@ -4,11 +4,13 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModel" />
     </data>
 
-    <LinearLayout android:id="@+id/activity_tag_debug_detail"
+    <LinearLayout
+        android:id="@+id/activity_tag_debug_detail"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
@@ -16,12 +18,14 @@
 
         <include layout="@layout/toolbar" />
 
-        <androidx.recyclerview.widget.RecyclerView autobind="@{model.tagSent}"
+        <androidx.recyclerview.widget.RecyclerView
+            autobind="@{model.tagSent}"
             visible="@{model.error == null}"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <include layout="@layout/commons_empty_state"
+        <include
+            layout="@layout/commons_empty_state"
             model="@{model.error}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

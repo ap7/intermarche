@@ -7,12 +7,13 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
 import timber.log.Timber.DebugTree
 
-class TestApplication: Application(){
+class TestApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         Timber.plant(DebugTree())
-        MonInterApplication.resources = ApplicationProvider.getApplicationContext<Application>().resources
+        MonInterApplication.resources =
+            ApplicationProvider.getApplicationContext<Application>().resources
     }
 }

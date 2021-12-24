@@ -19,17 +19,24 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.inflateStub
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 
-
-class SearchViewManager(rootView: View,
-                        callbacks: ProductListViewManager.Callbacks,
-                        private val initalQuery: String = "",
-                        private val firstSubmit: Boolean = true,
-                        isUserConnected: Boolean,
-                        tagContext: TagContext,
-                        tagManager: TagManager,
-                        luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?) {
+class SearchViewManager(
+    rootView: View,
+    callbacks: ProductListViewManager.Callbacks,
+    private val initalQuery: String = "",
+    private val firstSubmit: Boolean = true,
+    isUserConnected: Boolean,
+    tagContext: TagContext,
+    tagManager: TagManager,
+    luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?
+) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -46,15 +53,17 @@ class SearchViewManager(rootView: View,
     var searchTerms = ""
 
     val productListViewManager by unsafeLazy {
-        ProductListViewManager(recyclerView,
-                emptyView,
-                headerView,
-                progressBar,
-                callbacks,
-                tagContext = tagContext,
-                tagManager = tagManager,
-                isUserConnected = isUserConnected,
-                luckyCartClickListener = luckyCartClickListener)
+        ProductListViewManager(
+            recyclerView,
+            emptyView,
+            headerView,
+            progressBar,
+            callbacks,
+            tagContext = tagContext,
+            tagManager = tagManager,
+            isUserConnected = isUserConnected,
+            luckyCartClickListener = luckyCartClickListener
+        )
     }
 
     private val noStoreView by unsafeLazy {
@@ -67,7 +76,9 @@ class SearchViewManager(rootView: View,
         searchButton.setOnClickListener { setSearchMode() }
     }
 
-    fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
+    fun shouldRunSearch(currentTerms: String, forceReload: Boolean) =
+        forceReload || currentTerms != searchTerms
+
     fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
         searchView.setOnQueryTextListener(onQueryTextListener)
         if (this.initalQuery.isNotEmpty()) {
@@ -117,16 +128,20 @@ class SearchViewManager(rootView: View,
         productListViewManager.onSaveInstanceState(outState)
     }
 
-    fun setData(totalItemCount: Int,
-                selectedFilters: List<Query.Filter>,
-                items: List<CellProductModel>,
-                recalculatedTotalItemCount: Int,
-                containsAlcoholBanner: Boolean) {
-        productListViewManager.setData(totalItemCount = totalItemCount,
-                selectedFilters = selectedFilters,
-                items = items,
-                recalculatedTotalItemCount = recalculatedTotalItemCount,
-                containsAlcoholBanner = containsAlcoholBanner)
+    fun setData(
+        totalItemCount: Int,
+        selectedFilters: List<Query.Filter>,
+        items: List<CellProductModel>,
+        recalculatedTotalItemCount: Int,
+        containsAlcoholBanner: Boolean
+    ) {
+        productListViewManager.setData(
+            totalItemCount = totalItemCount,
+            selectedFilters = selectedFilters,
+            items = items,
+            recalculatedTotalItemCount = recalculatedTotalItemCount,
+            containsAlcoholBanner = containsAlcoholBanner
+        )
     }
 
     fun showEmptyStateScan(barCodeText: String) {
@@ -136,7 +151,8 @@ class SearchViewManager(rootView: View,
 
     fun onLoading() = productListViewManager.onLoading()
 
-    fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) = shoppingCartView.update(shoppingCartInfo)
+    fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) =
+        shoppingCartView.update(shoppingCartInfo)
 
     fun setNotEcommerce() {
 //        productListViewManager.setNotECommerce()
@@ -151,7 +167,8 @@ class SearchViewManager(rootView: View,
 
     fun onError(message: String) = productListViewManager.onError(message)
 
-    fun onRestoreInstanceState(savedInstanceState: Bundle) = productListViewManager.onRestoreInstanceState(savedInstanceState)
+    fun onRestoreInstanceState(savedInstanceState: Bundle) =
+        productListViewManager.onRestoreInstanceState(savedInstanceState)
 
     fun hideKeyboard() = searchView.hideKeyboard()
 

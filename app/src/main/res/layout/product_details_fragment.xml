@@ -6,23 +6,31 @@
 
     <data>
 
-        <variable name="model"
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
 
 
-        <variable name="alpha" type="Float" />
+        <variable
+            name="alpha"
+            type="Float" />
 
-        <variable name="visible" type="Boolean" />
+        <variable
+            name="visible"
+            type="Boolean" />
     </data>
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
         android:id="@+id/coordinator"
         android:layout_height="wrap_content">
 
-        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <androidx.core.widget.NestedScrollView android:id="@+id/scroll_view"
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scroll_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipChildren="false"
@@ -30,22 +38,27 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <LinearLayout android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clipChildren="false"
                     android:orientation="vertical"
                     android:transitionGroup="false">
 
-                    <include layout="@layout/product_details_header"
+                    <include
+                        layout="@layout/product_details_header"
                         bind:model="@{model}"
                         bind:modelNutriscore="@{model.productNutriscore}"
                         bind:modelInnit="@{model.scoreInnitViewModel.value}" />
 
                     <View style="@style/separatorHorizontal" />
 
-                    <include layout="@layout/product_details_price_and_add" bind:model="@{model}" />
+                    <include
+                        layout="@layout/product_details_price_and_add"
+                        bind:model="@{model}" />
 
-                    <include layout="@layout/product_details_unavailable"
+                    <include
+                        layout="@layout/product_details_unavailable"
                         bind:productUnavailable="@{model.productUnavailable}"
                         bind:model="@{model}"
                         bind:featureFlippingScan="@{model.isScanExtendedEnabled}"
@@ -54,19 +67,22 @@
                     <View style="@style/separatorHorizontal" />
 
 
-                    <me.zhanghai.android.materialprogressbar.MaterialProgressBar style="@style/AppTheme.Progress.Horizontal"
+                    <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                        style="@style/AppTheme.Progress.Horizontal"
                         visible="@{model.isLoading}"
                         android:indeterminate="true"
                         android:transitionGroup="false"
                         android:visibility="gone" />
 
-                    <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                         visible="@{model.hasBenefit}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/product_details_benefits_header_title" />
 
-                    <LinearLayout autobind="@{model.benefitConditions}"
+                    <LinearLayout
+                        autobind="@{model.benefitConditions}"
                         visible="@{model.hasBenefit}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -75,7 +91,8 @@
                     </LinearLayout>
 
 
-                    <com.intermarche.moninter.ui.widget.GATagConstraintLayout visible="@{model.hasMarketPlaceSeller}"
+                    <com.intermarche.moninter.ui.widget.GATagConstraintLayout
+                        visible="@{model.hasMarketPlaceSeller}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:onClick="@{() -> model.onDetailSellerClick()}"
@@ -83,7 +100,8 @@
                         app:eventLabel="@{model.sellerName}"
                         app:eventName="@string/interaction_seller_mkp">
 
-                        <TextView android:id="@+id/about_seller_title"
+                        <TextView
+                            android:id="@+id/about_seller_title"
                             style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -92,7 +110,8 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
-                        <TextView android:id="@+id/seller_name"
+                        <TextView
+                            android:id="@+id/seller_name"
                             style="@style/AppTheme.TextAppearance.Red"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -106,7 +125,8 @@
                             app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
                             tools:text="Amino Shop" />
 
-                        <TextView android:id="@+id/seller_count_review"
+                        <TextView
+                            android:id="@+id/seller_count_review"
                             style="@style/AppTheme.TextAppearance.black"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -119,7 +139,8 @@
                             app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
                             tools:text="(14 avis)" />
 
-                        <RatingBar android:id="@+id/seller_rating"
+                        <RatingBar
+                            android:id="@+id/seller_rating"
                             style="?android:attr/ratingBarStyleSmall"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -133,7 +154,8 @@
                             tools:rating="2.4" />
 
 
-                        <LinearLayout autobind="@{model.deliveryModesMarketPlaceViewModel}"
+                        <LinearLayout
+                            autobind="@{model.deliveryModesMarketPlaceViewModel}"
                             visible="@{model.hasModesDelivery}"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -144,35 +166,41 @@
                             app:layout_constraintTop_toBottomOf="@id/seller_name" />
                     </com.intermarche.moninter.ui.widget.GATagConstraintLayout>
 
-                    <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                         visible="@{model.productDetailsInfoVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:id="@+id/details_product_header"
                         android:text="@string/product_details_header_title" />
 
-                    <TextView android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="match_parent"
                         android:padding="@dimen/value_16dp"
                         visible="@{model.productFullDescriptionVisibility}"
                         android:text="@{model.productFullDescription}"
                         android:layout_height="wrap_content" />
 
-                    <LinearLayout visible="@{model.productNutriscore.hasNutriscore || model.scoreInnitViewModel.value!=null}"
+                    <LinearLayout
+                        visible="@{model.productNutriscore.hasNutriscore || model.scoreInnitViewModel.value!=null}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="@dimen/value_16dp">
 
-                        <include layout="@layout/product_details_nutriscore"
+                        <include
+                            layout="@layout/product_details_nutriscore"
                             bind:model="@{model.productNutriscore}" />
 
-                        <include layout="@layout/product_details_ecoscore"
-							android:layout_width="match_parent"
-							android:layout_height="wrap_content"
-							android:layout_marginTop="@dimen/value_16dp"
-							bind:model="@{model.scoreInnitViewModel.value}" />
+                        <include
+                            layout="@layout/product_details_ecoscore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            bind:model="@{model.scoreInnitViewModel.value}" />
 
-                        <include layout="@layout/product_score_innit_section"
+                        <include
+                            layout="@layout/product_score_innit_section"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/value_16dp"
@@ -180,18 +208,21 @@
                     </LinearLayout>
 
 
-                    <LinearLayout visible="@{model.infoNutritionVisibility}"
+                    <LinearLayout
+                        visible="@{model.infoNutritionVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:divider="@drawable/divider_grey"
                         android:orientation="vertical"
                         android:showDividers="middle">
 
-                        <View android:layout_width="match_parent"
+                        <View
+                            android:layout_width="match_parent"
                             android:layout_height="0.5dp"
                             android:background="@drawable/divider_grey" />
 
-                        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+                        <Button
+                            style="@style/AppTheme.Button.Borderless.Toggler"
                             toggleView="@{productDetailsInfoContainer}"
                             visible="@{model.productInfoSectionVisibility}"
                             android:layout_width="match_parent"
@@ -204,18 +235,21 @@
                             android:paddingBottom="@dimen/value_8dp"
                             android:text="@{model.productInfo.sectionLabel}" />
 
-                        <FrameLayout android:id="@+id/product_details_info_container"
+                        <FrameLayout
+                            android:id="@+id/product_details_info_container"
                             visible="@{model.productInfoSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
                             <!-- Wrapper to enable toggle on/off -->
-                            <include layout="@layout/product_details_info"
+                            <include
+                                layout="@layout/product_details_info"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 bind:model="@{model.productInfo}" />
                         </FrameLayout>
 
-                        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+                        <Button
+                            style="@style/AppTheme.Button.Borderless.Toggler"
                             toggleView="@{productDetailsNutritionContainer}"
                             visible="@{model.productNutritionSectionVisibility}"
                             android:layout_width="match_parent"
@@ -229,7 +263,8 @@
                             android:text="@{model.nutritionGroupLabel}"
                             tools:visibility="visible" />
 
-                        <com.google.android.material.card.MaterialCardView android:id="@+id/productDetailsNutritionContainer"
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/productDetailsNutritionContainer"
                             margin="@{model.hasScoreInnitNutrition?16:0}"
                             strokeWidth="@{model.hasScoreInnitNutrition?1:0}"
                             android:layout_width="match_parent"
@@ -240,27 +275,32 @@
                             app:cardElevation="0dp"
                             app:strokeColor="@color/stroke_score_color">
 
-                            <LinearLayout android:layout_width="match_parent"
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <com.google.android.material.tabs.TabLayout android:id="@+id/nutrition_tabs"
+                                <com.google.android.material.tabs.TabLayout
+                                    android:id="@+id/nutrition_tabs"
                                     style="@style/AppTheme.TabLayout.nutrition"
                                     visible="@{model.hasScoreInnitNutrition}"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     app:tabGravity="fill">
 
-                                    <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                    <com.google.android.material.tabs.TabItem
+                                        android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:text="@string/nutrition_tab_itm" />
 
-                                    <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                    <com.google.android.material.tabs.TabItem
+                                        android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:icon="@drawable/ic_score_innit" />
                                 </com.google.android.material.tabs.TabLayout>
 
-                                <LinearLayout android:id="@+id/nutrition_table"
+                                <LinearLayout
+                                    android:id="@+id/nutrition_table"
                                     autobind="@{model.nutritionFacts.sections}"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
@@ -270,7 +310,8 @@
 
                         </com.google.android.material.card.MaterialCardView>
 
-                        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+                        <Button
+                            style="@style/AppTheme.Button.Borderless.Toggler"
                             visible="@{model.productAlternativesSectionVisibility}"
                             android:drawableEnd="@{model.productAlternativesContentVisibility ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
                             android:onClick="@{()->model.onAlternativesToggleClicked()}"
@@ -284,12 +325,14 @@
                             android:id="@+id/section_alternatives"
                             android:text="@string/product_alternatives_details_header" />
 
-                        <FrameLayout android:id="@+id/product_alternatives_container"
+                        <FrameLayout
+                            android:id="@+id/product_alternatives_container"
                             visible="@{model.productAlternativesContentVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
 
-                            <include android:id="@+id/recommended"
+                            <include
+                                android:id="@+id/recommended"
                                 layout="@layout/alternative_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -298,10 +341,12 @@
                                 bind:modelRecommended="@{model.productAlternatives}" />
                         </FrameLayout>
 
-                        <include layout="@layout/product_qualifaction_details_container_layout"
+                        <include
+                            layout="@layout/product_qualifaction_details_container_layout"
                             bind:model="@{model.productQualificationViewModel}" />
 
-                        <TextView android:id="@+id/similar_offer_title"
+                        <TextView
+                            android:id="@+id/similar_offer_title"
                             style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                             visible="@{model.hasSimilarOffer}"
                             android:layout_width="match_parent"
@@ -316,19 +361,22 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:visibility="gone" />
 
-                        <LinearLayout autobind="@{model.similarOfferViewModels}"
+                        <LinearLayout
+                            autobind="@{model.similarOfferViewModels}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="#FFD8D8D8"
                             android:orientation="vertical" />
 
-                        <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                        <TextView
+                            style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                             visible="@{model.hasLotProduct}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/products_heterogeneous_header_title" />
 
-                        <LinearLayout autobind="@{model.lotProductsViewModelList}"
+                        <LinearLayout
+                            autobind="@{model.lotProductsViewModelList}"
                             visible="@{model.hasLotProduct}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -336,14 +384,17 @@
                             android:orientation="vertical"
                             android:showDividers="beginning|middle" />
 
-                        <View android:layout_width="wrap_content" android:layout_height="500dp" />
+                        <View
+                            android:layout_width="wrap_content"
+                            android:layout_height="500dp" />
 
 
                     </LinearLayout>
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>
 
-            <com.google.android.material.tabs.TabLayout android:id="@+id/nav_bar_sections_product"
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/nav_bar_sections_product"
                 style="@style/AppTheme.TabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -358,7 +409,8 @@
                 app:tabPaddingEnd="@dimen/value_16dp"
                 app:tabPaddingStart="@dimen/value_16dp" />
 
-            <FrameLayout android:layout_width="0dp"
+            <FrameLayout
+                android:layout_width="0dp"
                 android:layout_height="0dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"

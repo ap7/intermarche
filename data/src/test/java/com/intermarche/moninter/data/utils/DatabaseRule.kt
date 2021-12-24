@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.utils
 
-import androidx.room.Room
 import android.content.Context
+import androidx.room.Room
 import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
 import com.intermarche.moninter.data.local.DaoProvider
 import com.intermarche.moninter.data.local.MonInterDatabase
@@ -25,8 +25,8 @@ class DatabaseRule(private val getContext: () -> Context) : ExternalResource(), 
 
     override fun before() {
         db = Room.inMemoryDatabaseBuilder(getContext(), MonInterDatabase::class.java)
-                .allowMainThreadQueries()
-                .build()
+            .allowMainThreadQueries()
+            .build()
     }
 
     override fun after() {

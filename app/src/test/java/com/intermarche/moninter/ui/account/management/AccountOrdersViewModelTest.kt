@@ -33,11 +33,20 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AccountOrdersViewModelTest {
 
-    @Mock lateinit var resources: AndroidResources
-    @Mock private lateinit var context: Context
-    @Mock lateinit var userProfile: UserProfile
-    @Mock private lateinit var ordersPlacedRepository: OrdersPlacedRepository
-    @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Mock
+    lateinit var resources: AndroidResources
+
+    @Mock
+    private lateinit var context: Context
+
+    @Mock
+    lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var ordersPlacedRepository: OrdersPlacedRepository
+
+    @Mock
+    private lateinit var userLocalStoreRepository: UserLocalStoreRepository
     lateinit var viewModel: AccountOrdersViewModel
     private val order = Data().domain.orders[0]
 
@@ -51,12 +60,29 @@ class AccountOrdersViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
     }
 
-
     @Test
     fun should_have_only_one_order_history() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-                .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
+        given(
+            ordersPlacedRepository.placedOrders(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        )
+            .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
+        viewModel = AccountOrdersViewModel(
+            resources,
+            context,
+            userProfile,
+            ordersPlacedRepository,
+            userLocalStoreRepository,
+            mock()
+        )
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
@@ -66,9 +92,27 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_only_one_ongoing_order() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-                .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
+        given(
+            ordersPlacedRepository.placedOrders(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        )
+            .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
+        viewModel = AccountOrdersViewModel(
+            resources,
+            context,
+            userProfile,
+            ordersPlacedRepository,
+            userLocalStoreRepository,
+            mock()
+        )
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -82,9 +126,27 @@ class AccountOrdersViewModelTest {
         orders.add(order.copy(status = Status.READY))
         orders.add(order.copy(status = Status.DELIVERED))
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-                .willAnswer { Single.just(orders) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
+        given(
+            ordersPlacedRepository.placedOrders(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        )
+            .willAnswer { Single.just(orders) }
+        viewModel = AccountOrdersViewModel(
+            resources,
+            context,
+            userProfile,
+            ordersPlacedRepository,
+            userLocalStoreRepository,
+            mock()
+        )
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -97,15 +159,32 @@ class AccountOrdersViewModelTest {
         assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus).isEqualTo("Livrée")
 
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
-
     }
 
     @Test
     fun should_have_no_order_history() {
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
-                .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
+        given(
+            ordersPlacedRepository.placedOrders(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
+            )
+        )
+            .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
+        viewModel = AccountOrdersViewModel(
+            resources,
+            context,
+            userProfile,
+            ordersPlacedRepository,
+            userLocalStoreRepository,
+            mock()
+        )
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get()).isNotNull()

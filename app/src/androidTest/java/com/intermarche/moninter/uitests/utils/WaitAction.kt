@@ -3,14 +3,13 @@ package com.intermarche.moninter.uitests.utils
 import android.view.View
 import androidx.test.espresso.UiController
 import androidx.test.espresso.ViewAction
+import java.util.concurrent.TimeoutException
 import org.hamcrest.CoreMatchers.anything
 import org.hamcrest.Matcher
-import java.util.concurrent.TimeoutException
-
 
 const val DEFAULT_TIMEOUT = 10000L
 
-class WaitAction(private val condition: Matcher<View>, private val timeoutMs: Long): ViewAction {
+class WaitAction(private val condition: Matcher<View>, private val timeoutMs: Long) : ViewAction {
 
     override fun getConstraints(): Matcher<View> {
         return anything() as Matcher<View>
@@ -30,7 +29,7 @@ class WaitAction(private val condition: Matcher<View>, private val timeoutMs: Lo
                 return
             }
 
-            controller.loopMainThreadForAtLeast(100);
+            controller.loopMainThreadForAtLeast(100)
         }
 
         // Timeout.

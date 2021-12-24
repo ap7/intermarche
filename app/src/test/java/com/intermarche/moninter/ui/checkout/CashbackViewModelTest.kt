@@ -26,8 +26,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class CashbackViewModelTest {
 
-    @Mock private lateinit var reductionsUseCase: UseItmReductionsUseCase
-    @Mock lateinit var sharedPref: SharedPreferences
+    @Mock
+    private lateinit var reductionsUseCase: UseItmReductionsUseCase
+
+    @Mock
+    lateinit var sharedPref: SharedPreferences
 
     lateinit var viewModel: CashbackViewModel
 
@@ -38,15 +41,21 @@ class CashbackViewModelTest {
     }
 
     private fun givenLoyalty(
-            hasLoyalty: Boolean = true,
-            isLoyaltyUsableOnCurrentStore: Boolean = true,
-            balance: Double = 12.5,
-            usableReductionAmount: Double = 19.0
+        hasLoyalty: Boolean = true,
+        isLoyaltyUsableOnCurrentStore: Boolean = true,
+        balance: Double = 12.5,
+        usableReductionAmount: Double = 19.0
     ) {
         given(reductionsUseCase.hasLoyaltyCard()).willReturn(hasLoyalty)
-        given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(isLoyaltyUsableOnCurrentStore)
+        given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(
+            isLoyaltyUsableOnCurrentStore
+        )
         given(reductionsUseCase.getAvailableBalance()).willReturn(Single.just(balance))
-        given(reductionsUseCase.usableReductionAmount).willReturn(Observable.just(usableReductionAmount))
+        given(reductionsUseCase.usableReductionAmount).willReturn(
+            Observable.just(
+                usableReductionAmount
+            )
+        )
     }
 
     @Test
@@ -77,7 +86,6 @@ class CashbackViewModelTest {
         assertThat(viewModel.isShown).isFalse()
         assertThat(viewModel.isValid()).isTrue()
     }
-
 
     @Test
     fun should_be_my_fid_store_with_correct_info_when_account_fid_storeId_is_loyaltyCard_storeId() {
@@ -112,7 +120,6 @@ class CashbackViewModelTest {
         assertThat(viewModel.maxCashbackAmount.get()).isEqualTo(.0)
         assertThat(viewModel.isValid()).isTrue()
     }
-
 
     @Test
     fun should_interprete_user_amount_when_it_is_correct() {
@@ -182,7 +189,6 @@ class CashbackViewModelTest {
         assertThat(viewModel.isValid()).isFalse()
     }
 
-
     @Test
     fun should_still_be_valid_when_user_unchecked_the_switch() {
         // Given
@@ -202,7 +208,6 @@ class CashbackViewModelTest {
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isValid()).isTrue()
     }
-
 
     @Test
     fun should_value_be_set_to_0_when_switch_is_off() {
@@ -269,5 +274,4 @@ class CashbackViewModelTest {
         assertThat(viewModel.amountError.get()).isEqualTo(R.string.cashback_maximum_value)
         assertThat(viewModel.isValid()).isFalse()
     }
-
 }

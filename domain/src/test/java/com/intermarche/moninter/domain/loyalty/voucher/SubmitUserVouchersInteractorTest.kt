@@ -18,39 +18,64 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class SubmitUserVouchersInteractorTest {
 
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var voucherRepository: VoucherRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+
+    @Mock
+    private lateinit var voucherRepository: VoucherRepository
     lateinit var interactor: SubmitUserVouchersInteractor
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         interactor = SubmitUserVouchersInteractor(
-                voucherRepository = voucherRepository,
-                userProfile = userProfile
+            voucherRepository = voucherRepository,
+            userProfile = userProfile
         )
     }
-
 
     @Test
     fun should_submit_vouchers_when_userProfile_is_full() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId"), email = "email"))
-        given(voucherRepository.submitVouchers(eq("storeId"), eq("12345"), eq("email"), eq(listOf("itm_a", "itm_b", "itm_c"))))
-                .willReturn(Completable.complete())
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                loyaltyCard = LoyaltyCard(
+                    "12345",
+                    "storeId"
+                ),
+                email = "email"
+            )
+        )
+        given(
+            voucherRepository.submitVouchers(
+                eq("storeId"),
+                eq("12345"),
+                eq("email"),
+                eq(listOf("itm_a", "itm_b", "itm_c"))
+            )
+        )
+            .willReturn(Completable.complete())
 
         // When
         val test = interactor.loadVouchers(listOf(voucher("a"), voucher("b"), voucher("c"))).test()
 
         // Then
         test.assertNoErrors()
-                .assertComplete()
+            .assertComplete()
     }
 
     @Test
     fun should_fail_with_an_error_when_email_does_not_exist() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId"), email = null))
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                loyaltyCard = LoyaltyCard(
+                    "12345",
+                    "storeId"
+                ),
+                email = null
+            )
+        )
 
         // When
         val test = interactor.loadVouchers(listOf(voucher("a"), voucher("b"), voucher("c"))).test()
@@ -62,7 +87,15 @@ class SubmitUserVouchersInteractorTest {
     @Test
     fun should_fail_with_an_error_when_loyalty_has_no_store() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", null), email = "email"))
+        given(userProfile.getAccount()).willReturn(
+            Data.partAccount.copy(
+                loyaltyCard = LoyaltyCard(
+                    "12345",
+                    null
+                ),
+                email = "email"
+            )
+        )
 
         // When
         val test = interactor.loadVouchers(listOf(voucher("a"), voucher("b"), voucher("c"))).test()
@@ -71,18 +104,19 @@ class SubmitUserVouchersInteractorTest {
         test.assertError(IllegalStateException::class.java)
     }
 
-    private fun voucher(id: String) = DownloadableVoucher(id = id,
-                                                          itmId = "itm_$id",
-                                                          label = "label",
-                                                          headline = null,
-                                                          description = null,
-                                                          startAvailability = now(),
-                                                          endAvailability = now(),
-                                                          amount = 12.0,
-                                                          uri = null,
-                                                          imageUrl = null,
-                                                          thumbnailUrl = null,
-                                                          brands = emptyList(),
-                                                          categories = emptyList()
+    private fun voucher(id: String) = DownloadableVoucher(
+        id = id,
+        itmId = "itm_$id",
+        label = "label",
+        headline = null,
+        description = null,
+        startAvailability = now(),
+        endAvailability = now(),
+        amount = 12.0,
+        uri = null,
+        imageUrl = null,
+        thumbnailUrl = null,
+        brands = emptyList(),
+        categories = emptyList()
     )
 }

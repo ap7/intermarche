@@ -4,7 +4,6 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -17,24 +16,22 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.utils.injector
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
-
-class MemoSearchFragment : BaseListProductFragment<MemoSearchListViewModelFactory>(R.layout.product_families_fragment) {
-
+class MemoSearchFragment :
+    BaseListProductFragment<MemoSearchListViewModelFactory>(R.layout.product_families_fragment) {
 
     companion object {
         const val MEMO_KEY = "memo_key"
 
         @JvmStatic
         fun newInstance(memoValue: String) =
-                MemoSearchFragment().apply {
-                    arguments = Bundle().apply {
-                        putString(MEMO_KEY, memoValue)
-                    }
-
+            MemoSearchFragment().apply {
+                arguments = Bundle().apply {
+                    putString(MEMO_KEY, memoValue)
                 }
+            }
     }
 
     @Inject
@@ -64,23 +61,32 @@ class MemoSearchFragment : BaseListProductFragment<MemoSearchListViewModelFactor
     }
 
     override fun sendAddToCart(product: Product) {
-
     }
 }
 
-
 class MemoSearchListViewModelFactory(
-        private val productSearchRepository: ProductSearchRepository,
-        val shoppingCart: ShoppingCart,
-        private val locale: Locale,
-        private val resources: AndroidResources,
-        private val exceptionReporter: ExceptionReporter,
-        private val userSession: UserSession,
-        private val tagContext: TagContext,
-        private val storesManager: UserStoresManager,
-        private val luckyCartUseCase: LuckyCartUseCase,
+    private val productSearchRepository: ProductSearchRepository,
+    val shoppingCart: ShoppingCart,
+    private val locale: Locale,
+    private val resources: AndroidResources,
+    private val exceptionReporter: ExceptionReporter,
+    private val userSession: UserSession,
+    private val tagContext: TagContext,
+    private val storesManager: UserStoresManager,
+    private val luckyCartUseCase: LuckyCartUseCase,
 ) : ProductListViewModelFactory() {
     override fun supply(): BaseViewModelProductList<Any?> {
-        return BaseViewModelProductList<Any?>(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, luckyCartUseCase = luckyCartUseCase, modeFilter = Mode.SEARCH)
+        return BaseViewModelProductList<Any?>(
+            productSearchRepository,
+            shoppingCart,
+            locale,
+            resources,
+            exceptionReporter,
+            userSession,
+            tagContext,
+            storesManager,
+            luckyCartUseCase = luckyCartUseCase,
+            modeFilter = Mode.SEARCH
+        )
     }
 }

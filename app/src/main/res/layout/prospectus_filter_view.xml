@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.prospectus.ProspectusFilterViewModel"/>
+            type="com.intermarche.moninter.ui.prospectus.ProspectusFilterViewModel" />
     </data>
 
     <androidx.appcompat.widget.AppCompatCheckBox
@@ -20,6 +21,5 @@
         tools:text="Intermarché"
         style="@style/AppTheme.TextAppearance.StoreFilter"
         android:text="@{model.filterName}"
-        android:checked="@={model.checked}"
-        />
+        android:checked="@={model.checked}" />
 </layout>

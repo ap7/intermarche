@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.remoteconfig
 
 import com.google.gson.Gson
-import com.google.gson.GsonBuilder
 import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.intermarche.moninter.domain.NoDataAvailableException
@@ -12,8 +11,6 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.BANNER_REMOTE_KEY
 import io.reactivex.Single
 import org.threeten.bp.LocalDate
-import java.lang.Exception
-import java.util.Date
 
 class RemoteBannersRepositoryImpl(
     private val remoteConfigContract: RemoteConfigContract,
@@ -22,10 +19,13 @@ class RemoteBannersRepositoryImpl(
 
     override fun getBanners(): Single<List<Banner>> {
         return remoteConfigContract.getRemoteConfigString(BANNER_REMOTE_KEY)
-                .map { jsonStr ->
-                    gson.fromJson<List<BannerJson>>(jsonStr, object : TypeToken<List<BannerJson>>() {}.type)
-                        .mapNotNull { it.toDomain() }
-                }.firstOrError()
+            .map { jsonStr ->
+                gson.fromJson<List<BannerJson>>(
+                    jsonStr,
+                    object : TypeToken<List<BannerJson>>() {}.type
+                )
+                    .mapNotNull { it.toDomain() }
+            }.firstOrError()
     }
 
     override fun getBannerById(bannerId: Type): Single<Banner> {

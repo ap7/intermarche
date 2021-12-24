@@ -4,7 +4,6 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.uitests.utils.*
 import com.schibsted.spain.barista.assertion.BaristaAssertions.assertAny
 import com.schibsted.spain.barista.assertion.BaristaListAssertions.assertListNotEmpty
 import com.schibsted.spain.barista.assertion.BaristaVisibilityAssertions.assertDisplayed
@@ -13,7 +12,7 @@ import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn
 import com.schibsted.spain.barista.interaction.BaristaListInteractions.clickListItem
 import org.junit.Test
 
-class `09_SearchFilterSort`: BaseTest() {
+class `09_SearchFilterSort` : BaseTest() {
     private val searchQuery = "chocolat"
 
     @Test
@@ -54,7 +53,6 @@ class `09_SearchFilterSort`: BaseTest() {
         assertDisplayed(R.id.search_emptyview)
     }
 
-
     @Test
     fun sortBy() {
         findProduct()
@@ -66,7 +64,6 @@ class `09_SearchFilterSort`: BaseTest() {
 
         takeScreenshot("SortedByPriceAsc")
         assertListNotEmpty(R.id.search_recyclerview)
-
 
         clickOn(R.id.product_list_header_sort)
         clickOn(R.string.search_sort_price_desc)
@@ -85,7 +82,6 @@ class `09_SearchFilterSort`: BaseTest() {
         waitForViewHidden(R.id.search_progressbar)
         assertListNotEmpty(R.id.search_recyclerview)
         takeScreenshot("SortedByPriceCapDesc")
-
 
         // TODO : espresso - recup des valeurs.
     }
@@ -113,7 +109,6 @@ class `09_SearchFilterSort`: BaseTest() {
 
         assertDisplayed(R.id.product_list_header_filter_count, "1")
 
-
         //
         clickOn(R.id.product_list_header_filter_label)
         waitForRecyclerViewNotEmpty(R.id.search_filter_list)
@@ -130,7 +125,7 @@ class `09_SearchFilterSort`: BaseTest() {
         assertListNotEmpty(R.id.search_recyclerview)
 
         // TODO : Bug ?
-        //assertDisplayed(R.id.product_list_header_filter_count, "2")
+        // assertDisplayed(R.id.product_list_header_filter_count, "2")
 
         clickOn(R.id.product_list_header_filter_label)
         clickOn(R.string.search_filter_deselect_all)

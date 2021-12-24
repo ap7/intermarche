@@ -1,15 +1,13 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
-        android:viewportWidth="87"
-        android:viewportHeight="96"
-        android:width="87dp"
-        android:height="96dp">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:viewportWidth="87"
+    android:viewportHeight="96"
+    android:width="87dp"
+    android:height="96dp">
     <group
         android:translateX="-31"
         android:translateY="-87">
-        <group
-            android:translateY="80">
-            <group
-                android:translateX="16">
+        <group android:translateY="80">
+            <group android:translateX="16">
                 <path
                     android:pathData="M94.6 55A39.6 39.6 0 0 1 15.4 55A39.6 39.6 0 0 1 94.6 55Z"
                     android:fillColor="#EFEEEE" />

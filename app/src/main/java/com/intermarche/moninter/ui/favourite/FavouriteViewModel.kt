@@ -32,13 +32,14 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class FavouriteViewModel(private val storesManager: UserStoresManager,
-                         private val userSession: UserSession) : ViewModel(), LifecycleObserver {
+class FavouriteViewModel(
+    private val storesManager: UserStoresManager,
+    private val userSession: UserSession
+) : ViewModel(), LifecycleObserver {
 
     private val _callback: MutableLiveData<FavouriteCallback> = MutableLiveData()
 
     val callback: LiveData<FavouriteCallback> = _callback
-
 
     val layoutVisibility = ObservableBoolean(false)
 
@@ -71,27 +72,25 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
         } else observeStoreState()
     }
 
-
     private fun observeStoreState() {
         disposable += storesManager.observeStoreStatus()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               when (it) {
-                                   is StorePresent -> {
-                                       if (it.store.eCommerceIsAvailable()) {
-                                           emptyStateViewModel.set(null)
-                                           layoutVisibility.set(true)
-                                       } else showNotEcomEmptyState()
-                                   }
-                                   else -> {
-                                       _callback.value = HandleStoreState(it)
-                                   }
-                               }
-                           }, {
-                               Timber.e(it)
-                           })
-
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                when (it) {
+                    is StorePresent -> {
+                        if (it.store.eCommerceIsAvailable()) {
+                            emptyStateViewModel.set(null)
+                            layoutVisibility.set(true)
+                        } else showNotEcomEmptyState()
+                    }
+                    else -> {
+                        _callback.value = HandleStoreState(it)
+                    }
+                }
+            }, {
+                Timber.e(it)
+            })
     }
 
     @OnLifecycleEvent(ON_STOP)
@@ -100,35 +99,52 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun showNotEcomEmptyState() {
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = string.favourite_activity_not_ecommerce_pdv_title,
-                                                    imageRes = drawable.img_usual_products,
-                                                    infoRes = string.favourite_activity_not_ecommerce_pdv_description,
-                                                    actions = listOf(
-                                                            ActionViewModel(actionRes = string.home_change_store,
-                                                                            onClick = {
-                                                                                _callback.value = OnChangePdv
-                                                                            },
-                                                                            isPrimary = true)
-                                                    )))
+        emptyStateViewModel.set(
+            EmptyStateViewModel(
+                titleRes = string.favourite_activity_not_ecommerce_pdv_title,
+                imageRes = drawable.img_usual_products,
+                infoRes = string.favourite_activity_not_ecommerce_pdv_description,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = string.home_change_store,
+                        onClick = {
+                            _callback.value = OnChangePdv
+                        },
+                        isPrimary = true
+                    )
+                )
+            )
+        )
     }
 
     private fun showNotConnectedEmptyState() {
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.favourite_activity_not_connected_title,
-                                                    imageRes = R.drawable.img_usual_products,
-                                                    infoRes = R.string.favourite_activity_not_connected_description,
-                                                    actions = listOf(ActionViewModel(actionRes = string.usual_products_not_signed_state_sign_up,
-                                                                                     onClick = { _callback.value = OnSignUpClick },
-                                                                                     isPrimary = true),
-                                                                     ActionViewModel(actionRes = string.usual_products_not_signed_state_sign_in,
-                                                                                     onClick = { _callback.value = OnSignInClick },
-                                                                                     isPrimary = false,
-                                                                                     actionDescriptionRes = string.favourite_activity_create_account))))
+        emptyStateViewModel.set(
+            EmptyStateViewModel(
+                titleRes = R.string.favourite_activity_not_connected_title,
+                imageRes = R.drawable.img_usual_products,
+                infoRes = R.string.favourite_activity_not_connected_description,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = string.usual_products_not_signed_state_sign_up,
+                        onClick = { _callback.value = OnSignUpClick },
+                        isPrimary = true
+                    ),
+                    ActionViewModel(
+                        actionRes = string.usual_products_not_signed_state_sign_in,
+                        onClick = { _callback.value = OnSignInClick },
+                        isPrimary = false,
+                        actionDescriptionRes = string.favourite_activity_create_account
+                    )
+                )
+            )
+        )
     }
-
-
 }
 
-class FavouriteViewModelFactory(val storesManager: UserStoresManager, val userSession: UserSession) {
+class FavouriteViewModelFactory(
+    val storesManager: UserStoresManager,
+    val userSession: UserSession
+) {
     fun supply() = FavouriteViewModel(storesManager, userSession = userSession)
 }
 

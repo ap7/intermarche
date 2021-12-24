@@ -33,12 +33,12 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
 class ShopViewModel(
-        private val getShopUseCase: GetShopUseCase,
-        override val shoppingCart: ShoppingCart,
-        userSession: UserSession,
-        private val storesManager: UserStoresManager,
-        private val luckyCartUseCase: LuckyCartUseCase,
-        tagContext: TagContext,
+    private val getShopUseCase: GetShopUseCase,
+    override val shoppingCart: ShoppingCart,
+    userSession: UserSession,
+    private val storesManager: UserStoresManager,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    tagContext: TagContext,
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -54,14 +54,14 @@ class ShopViewModel(
     val currentCategoryProductsCount = MediatorLiveData<Pair<String, Int>>()
 
     fun observeShop(
-            shopId: String,
-            imageUrl: String?,
-            scheduler: Scheduler = ItmSchedulers.io(),
+        shopId: String,
+        imageUrl: String?,
+        scheduler: Scheduler = ItmSchedulers.io(),
     ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
-                .toObservable()
-                .subscribeOn(scheduler)
-                .mapStateWithRetry(retry)
+            .toObservable()
+            .subscribeOn(scheduler)
+            .mapStateWithRetry(retry)
     }
 
     fun onSearch() = listener?.onSearch()
@@ -82,22 +82,25 @@ class ShopViewModel(
         } else {
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
                 compositeDisposable += storesManager.getStoreOrError()
-                        .flatMap {
-                            luckyCartUseCase.getLuckyCartAd(if(shopId== PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP, categoryId = shopId)
-                        }
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe({
-                                       it.imageUrl?.let { url ->
-                                           bannerImageUrl.set(url)
-                                           bannerImageVisibility.set(true)
-                                           it.redirectUrl?.let { redirectionUrl ->
-                                               bannerImageRedirectionUrl = redirectionUrl
-                                           }
-                                       } ?: manageBannerImageFallback(imageUrl)
-                                   }, {
-                                       manageBannerImageFallback(imageUrl)
-                                   })
+                    .flatMap {
+                        luckyCartUseCase.getLuckyCartAd(
+                            if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
+                            categoryId = shopId
+                        )
+                    }
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                        it.imageUrl?.let { url ->
+                            bannerImageUrl.set(url)
+                            bannerImageVisibility.set(true)
+                            it.redirectUrl?.let { redirectionUrl ->
+                                bannerImageRedirectionUrl = redirectionUrl
+                            }
+                        } ?: manageBannerImageFallback(imageUrl)
+                    }, {
+                        manageBannerImageFallback(imageUrl)
+                    })
             } else manageBannerImageFallback(imageUrl)
         }
     }
@@ -122,14 +125,13 @@ class ShopViewModel(
      */
     fun isEcommerceAvailable(): Single<Boolean> {
         return storesManager.getStoreOrError()
-                .map {
-                    it.eCommerceIsAvailable()
-                }
-                .onErrorReturn { false }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
+            .map {
+                it.eCommerceIsAvailable()
+            }
+            .onErrorReturn { false }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io())
     }
-
 }
 
 interface ShopViewModelListener {

@@ -1,4 +1,10 @@
-<vector android:height="16.133333dp" android:viewportHeight="11"
-    android:viewportWidth="15" android:width="22dp" xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#FFF" android:fillType="nonZero" android:pathData="M14.739,0.238c-0.317,-0.317 -0.831,-0.317 -1.148,0l-8.628,8.627 -3.561,-3.563c-0.284,-0.284 -0.736,-0.338 -1.063,-0.103 -0.414,0.303 -0.45,0.887 -0.102,1.234l4.128,4.128c0.322,0.322 0.843,0.322 1.167,0l2.69,-2.689 6.517,-6.489c0.317,-0.314 0.317,-0.829 0,-1.145z"/>
+<vector android:height="16.133333dp"
+    android:viewportHeight="11"
+    android:viewportWidth="15"
+    android:width="22dp"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <path
+        android:fillColor="#FFF"
+        android:fillType="nonZero"
+        android:pathData="M14.739,0.238c-0.317,-0.317 -0.831,-0.317 -1.148,0l-8.628,8.627 -3.561,-3.563c-0.284,-0.284 -0.736,-0.338 -1.063,-0.103 -0.414,0.303 -0.45,0.887 -0.102,1.234l4.128,4.128c0.322,0.322 0.843,0.322 1.167,0l2.69,-2.689 6.517,-6.489c0.317,-0.314 0.317,-0.829 0,-1.145z" />
 </vector>

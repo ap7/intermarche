@@ -8,11 +8,12 @@ object QuantityFormatter {
     private var currentLocale: Locale = Locale.getDefault()
     private var numberFormat: NumberFormat = DecimalFormat.getInstance(currentLocale)
 
-
-    fun format(locale: Locale,
-               quantity: Int,
-               ratio: Int,
-               unitLabel: String?): String {
+    fun format(
+        locale: Locale,
+        quantity: Int,
+        ratio: Int,
+        unitLabel: String?
+    ): String {
 
         return synchronized(this) {
             if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
@@ -24,6 +25,5 @@ object QuantityFormatter {
                 "${numberFormat.format(quantity.toDouble())} $unitLabel"
             }
         }
-
     }
 }

@@ -5,7 +5,8 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 
-class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : RecyclerView(context, attrs) {
+class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) :
+    RecyclerView(context, attrs) {
 
     var emptyView: View? = null
         set(value) {

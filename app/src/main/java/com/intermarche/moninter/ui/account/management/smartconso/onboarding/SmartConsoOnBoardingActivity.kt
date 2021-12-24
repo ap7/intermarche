@@ -14,7 +14,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SM
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
@@ -22,11 +21,12 @@ import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
 import kotlinx.android.synthetic.main.smart_conso_on_boarding_activity.*
 import timber.log.Timber
-import javax.inject.Inject
 
-class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso_on_boarding_activity) {
+class SmartConsoOnBoardingActivity :
+    BaseSmartConsoActivity(R.layout.smart_conso_on_boarding_activity) {
 
     private val binding by bind<SmartConsoOnBoardingActivityBinding>(R.id.smart_conso_onboarding)
 
@@ -55,23 +55,45 @@ class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso
             clipToPadding = false
             clipChildren = false
             offscreenPageLimit = adapter?.itemCount ?: 3
-            pager.setPageTransformer(MarginPageTransformer(this@SmartConsoOnBoardingActivity.convertDpToPixel(8)))
+            pager.setPageTransformer(
+                MarginPageTransformer(
+                    this@SmartConsoOnBoardingActivity.convertDpToPixel(
+                        8
+                    )
+                )
+            )
             indicator.setViewPager2(pager)
         }
 
-        viewModel.nextClicked.observe(this, Observer {
-            val nextPosition = pager.currentItem + 1
-            if (nextPosition < (pager?.adapter?.itemCount ?: 0)) {
-                pager.currentItem = nextPosition
-            } else {
-                goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null))
+        viewModel.nextClicked.observe(
+            this,
+            Observer {
+                val nextPosition = pager.currentItem + 1
+                if (nextPosition < (pager?.adapter?.itemCount ?: 0)) {
+                    pager.currentItem = nextPosition
+                } else {
+                    goTo(
+                        SmartConsoPreferencesQuestionnaireActivity.createIntent(
+                            this,
+                            smartConsoPreferences = null
+                        )
+                    )
+                    finish()
+                }
+            }
+        )
+        viewModel.skipClicked.observe(
+            this,
+            Observer {
+                goTo(
+                    SmartConsoPreferencesQuestionnaireActivity.createIntent(
+                        this,
+                        smartConsoPreferences = null
+                    )
+                )
                 finish()
             }
-        })
-        viewModel.skipClicked.observe(this, Observer {
-            goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null))
-            finish()
-        })
+        )
     }
 
     override fun sendScreenTag() {
@@ -86,14 +108,12 @@ class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso
     override fun onResume() {
         super.onResume()
         pager.registerOnPageChangeCallback(onPageChangeCallback)
-
     }
 
     override fun onPause() {
         super.onPause()
         pager.unregisterOnPageChangeCallback(onPageChangeCallback)
     }
-
 
     /* ***************** */
 /*       Static      */
@@ -104,8 +124,11 @@ class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso
     }
 }
 
-class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
-    private val fragments: List<ONBARDING_FRAGEMENT> =listOf(BETA, SCROLL,SHAKE, THEMES).filter { it.enabled }
+class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) :
+    FragmentStateAdapter(fragmentActivity) {
+    private val fragments: List<ONBARDING_FRAGEMENT> =
+        listOf(BETA, SCROLL, SHAKE, THEMES).filter { it.enabled }
+
     override fun getItemCount(): Int = fragments.size
 
     override fun createFragment(position: Int): Fragment {
@@ -113,16 +136,28 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
     }
 
     fun getItem(position: Int) = fragments[position]
-
 }
 
-sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String?,val enabled : Boolean=true)
-object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO)
-object SHAKE : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
-object SCROLL : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_scroll_layout, screenName = SCREEN_TUTO_SCROLL_SMART_CONSO)
-object THEMES : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_themes_layout, screenName = SCREEN_TUTO_THEMES_SMART_CONSO)
+sealed class ONBARDING_FRAGEMENT(
+    val layout: Int,
+    val screenName: String?,
+    val enabled: Boolean = true
+)
 
+object BETA : ONBARDING_FRAGEMENT(
+    layout = R.layout.smart_conso_beta_onboarding_fragment,
+    screenName = SCREEN_TUTO_BETA_SMART_CONSO
+)
 
+object SHAKE :
+    ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
 
+object SCROLL : ONBARDING_FRAGEMENT(
+    layout = R.layout.smart_conso_scroll_layout,
+    screenName = SCREEN_TUTO_SCROLL_SMART_CONSO
+)
 
-
+object THEMES : ONBARDING_FRAGEMENT(
+    layout = R.layout.smart_conso_themes_layout,
+    screenName = SCREEN_TUTO_THEMES_SMART_CONSO
+)

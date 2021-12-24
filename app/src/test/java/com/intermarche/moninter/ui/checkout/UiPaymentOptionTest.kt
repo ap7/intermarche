@@ -7,13 +7,13 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -33,10 +33,10 @@ class UiPaymentOptionTest {
         val paymentOption = mock<DeliveryMethod.PaymentOption>()
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
 
-        //when
+        // when
         val model = paymentOption.toUiPaymentOption(androidResources)
 
-        //then
+        // then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
         Truth.assertThat(model.label).isEqualTo("Paiement à la borne")
     }
@@ -46,10 +46,10 @@ class UiPaymentOptionTest {
         val paymentOption = mock<DeliveryMethod.PaymentOption>()
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.ONLINE }
 
-        //when
+        // when
         val model = paymentOption.toUiPaymentOption(androidResources)
 
-        //then
+        // then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
         Truth.assertThat(model.label).isEqualTo("Paiement en ligne")
     }
@@ -59,10 +59,10 @@ class UiPaymentOptionTest {
         val paymentOption = mock<DeliveryMethod.PaymentOption>()
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.PICKUP }
 
-        //when
+        // when
         val model = paymentOption.toUiPaymentOption(androidResources)
 
-        //then
+        // then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
         Truth.assertThat(model.label).isEqualTo("Paiement à la réception")
     }
@@ -72,10 +72,10 @@ class UiPaymentOptionTest {
         val paymentOption = mock<DeliveryMethod.PaymentOption>()
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.DELIVERY }
 
-        //when
+        // when
         val model = paymentOption.toUiPaymentOption(androidResources)
 
-        //then
+        // then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
         Truth.assertThat(model.label).isEqualTo("Paiement à la livraison")
     }

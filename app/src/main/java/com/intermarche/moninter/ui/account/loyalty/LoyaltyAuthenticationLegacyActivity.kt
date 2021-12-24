@@ -17,19 +17,21 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class LoyaltyAuthenticationLegacyActivity : NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY), SignInDialog.Callbacks {
+class LoyaltyAuthenticationLegacyActivity :
+    NavigableActivity(R.layout.loyalty_authentication_activity, Type.LOYALTY),
+    SignInDialog.Callbacks {
 
-    //================================================
+    // ================================================
     // Companion object
-    //================================================
+    // ================================================
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltyAuthenticationActivity>()
     }
 
-    //================================================
+    // ================================================
     // Fields
-    //================================================
+    // ================================================
 
     private val signUpImage by bindView<ImageView>(R.id.sign_up_image)
     private val singInButton by bindView<Button>(R.id.sign_in_button)
@@ -37,9 +39,9 @@ class LoyaltyAuthenticationLegacyActivity : NavigableActivity(R.layout.loyalty_a
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
     private val signInDescText by bindView<TextView>(R.id.sign_in_description)
 
-    //================================================
+    // ================================================
     // Lifecycle
-    //================================================
+    // ================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,9 +51,9 @@ class LoyaltyAuthenticationLegacyActivity : NavigableActivity(R.layout.loyalty_a
         initViews()
     }
 
-    //================================================
+    // ================================================
     // Private
-    //================================================
+    // ================================================
 
     private fun initViews() {
         signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
@@ -71,9 +73,9 @@ class LoyaltyAuthenticationLegacyActivity : NavigableActivity(R.layout.loyalty_a
         finish()
     }
 
-    //================================================
+    // ================================================
     // SignInFragment Callbacks
-    //================================================
+    // ================================================
 
     override fun onSignInSuccess() {
         reloadDataLayer()

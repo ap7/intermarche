@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogViewModel"/>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogViewModel" />
     </data>
 
 
@@ -21,7 +24,7 @@
             android:text="@{model.getPopupTitle(context)}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Créer une liste de courses​"/>
+            tools:text="Créer une liste de courses​" />
 
         <EditText
             android:id="@+id/text_to_submit"
@@ -35,7 +38,7 @@
             android:maxLines="1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/popup_title"/>
+            app:layout_constraintTop_toBottomOf="@+id/popup_title" />
 
         <TextView
             android:id="@+id/error"
@@ -50,7 +53,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/text_to_submit"
-            tools:text="Une erreur est survenue"/>
+            tools:text="Une erreur est survenue" />
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             android:id="@+id/add_to_list_button"
@@ -64,8 +67,7 @@
             android:onClick="@{() -> model.onSubmitButtonClick()}"
             android:text="@{model.getSubmitButtonName(context)}"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/error"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/error" />
 
         <Button
             android:id="@+id/cancel"
@@ -77,8 +79,7 @@
             android:onClick="@{() -> model.onCancelButtonClick()}"
             android:text="@string/cancel"
             app:layout_constraintEnd_toStartOf="@+id/add_to_list_button"
-            app:layout_constraintTop_toBottomOf="@id/error"
-            />
+            app:layout_constraintTop_toBottomOf="@id/error" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

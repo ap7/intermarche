@@ -25,5 +25,4 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
     override fun reportException(throwable: Throwable, log: String?) {
         reportNotFatalException(throwable, log)
     }
-
 }

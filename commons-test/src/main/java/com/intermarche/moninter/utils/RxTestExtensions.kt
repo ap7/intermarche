@@ -22,7 +22,10 @@ import io.reactivex.observers.TestObserver
  * ```
  * which has more consistent error reports when an error happens.
  */
-inline fun <T> TestObserver<T>.check(index: Int, crossinline assertions: (T) -> Unit): TestObserver<T> = this.assertValueAt(index) {
+inline fun <T> TestObserver<T>.check(
+    index: Int,
+    crossinline assertions: (T) -> Unit
+): TestObserver<T> = this.assertValueAt(index) {
     assertions(it)
     true
 }

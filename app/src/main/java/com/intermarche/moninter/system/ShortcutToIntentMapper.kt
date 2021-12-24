@@ -47,5 +47,4 @@ class ShortcutToIntentMapper(val activity: Activity, val shortcut: String?) {
                 }
             }
         }
-
 }

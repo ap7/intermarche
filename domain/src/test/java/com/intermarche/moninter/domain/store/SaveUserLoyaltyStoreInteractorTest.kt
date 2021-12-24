@@ -15,8 +15,11 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class SaveUserLoyaltyStoreInteractorTest {
 
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var storeRepository: StoreRepository
+    @Mock
+    lateinit var userProfile: UserProfile
+
+    @Mock
+    lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: SaveUserLoyaltyStoreInteractor
 

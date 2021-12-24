@@ -19,7 +19,8 @@ class VouchersFiltersFragment : BaseFragment() {
         fun newInstance(): VouchersFiltersFragment = VouchersFiltersFragment()
     }
 
-    @Inject lateinit var viewModelFactory: UserVouchersViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: UserVouchersViewModelFactory
     lateinit var viewModel: UserVouchersViewModel
     lateinit var bindings: VouchersFiltersFragmentBinding
 
@@ -28,11 +29,15 @@ class VouchersFiltersFragment : BaseFragment() {
         injector.appComponent().inject(this)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        bindings = DataBindingUtil.inflate(inflater, R.layout.vouchers_filters_fragment, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        bindings =
+            DataBindingUtil.inflate(inflater, R.layout.vouchers_filters_fragment, container, false)
         viewModel = getActivityViewModel { viewModelFactory.supply() }
         bindings.model = viewModel.availableAndFiltersViewModel
         return bindings.root
     }
-
 }

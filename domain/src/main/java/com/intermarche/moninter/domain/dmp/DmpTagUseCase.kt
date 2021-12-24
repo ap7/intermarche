@@ -6,9 +6,19 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import org.json.JSONObject
 
-class DmpTagUseCase(private val dmpRepository: DmpRepository, private val uniqueIdGenerator: UniqueIdGenerator) {
+class DmpTagUseCase(
+    private val dmpRepository: DmpRepository,
+    private val uniqueIdGenerator: UniqueIdGenerator
+) {
 
-    fun sendTag(conset: String?, grpd: Boolean, bundle: Bundle, userIdSha256: String?, userIdRcuSha256: String?, eventType: String): Completable {
+    fun sendTag(
+        conset: String?,
+        grpd: Boolean,
+        bundle: Bundle,
+        userIdSha256: String?,
+        userIdRcuSha256: String?,
+        eventType: String
+    ): Completable {
         val bundleToSend = Bundle(bundle)
         if (userIdRcuSha256 != null) {
             bundleToSend.putString("user_id_rcu_sha256", userIdRcuSha256)
@@ -22,11 +32,10 @@ class DmpTagUseCase(private val dmpRepository: DmpRepository, private val unique
         bundleToSend.putString("event", eventType)
         bundleToSend.putString("site", "inapp")
         return uniqueIdGenerator.observeAdvertisingInfo()
-                .flatMapCompletable {
-                    dmpRepository.sendTag(it, bundleToSend.toJson().toString(), conset, grpd)
-                }
-                .subscribeOn(ItmSchedulers.io())
-
+            .flatMapCompletable {
+                dmpRepository.sendTag(it, bundleToSend.toJson().toString(), conset, grpd)
+            }
+            .subscribeOn(ItmSchedulers.io())
     }
 }
 
@@ -35,12 +44,14 @@ fun Bundle.toJson(): JSONObject {
     this.keySet().forEach { key ->
         val value = this.get(key)
         if (key != null && value != null) {
-            val warpedValue = JSONObject.wrap(when (value) {
-                                                  is Bundle -> value.toJson()
-                                                  is Array<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
-                                                  is ArrayList<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
-                                                  else -> value
-                                              })
+            val warpedValue = JSONObject.wrap(
+                when (value) {
+                    is Bundle -> value.toJson()
+                    is Array<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
+                    is ArrayList<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
+                    else -> value
+                }
+            )
             jsonObject.put(key, warpedValue)
         }
     }

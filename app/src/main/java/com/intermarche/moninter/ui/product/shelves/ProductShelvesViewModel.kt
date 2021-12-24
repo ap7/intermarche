@@ -12,15 +12,19 @@ import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
 
-class ProductShelvesViewModelFactory(private val repository: ProductCategoryRepository,
-                                     private val shoppingCart: ShoppingCart,
-                                     private val storesManager: UserStoresManager) {
+class ProductShelvesViewModelFactory(
+    private val repository: ProductCategoryRepository,
+    private val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager
+) {
     fun supply() = ProductShelvesViewModel(repository, shoppingCart, storesManager)
 }
 
-class ProductShelvesViewModel(private val repository: ProductCategoryRepository,
-                              private val shoppingCart: ShoppingCart,
-                              private val storesManager: UserStoresManager) : ViewModel() {
+class ProductShelvesViewModel(
+    private val repository: ProductCategoryRepository,
+    private val shoppingCart: ShoppingCart,
+    private val storesManager: UserStoresManager
+) : ViewModel() {
 
     val isShelveAlcoholVisible = ObservableBoolean(false)
 
@@ -32,7 +36,7 @@ class ProductShelvesViewModel(private val repository: ProductCategoryRepository,
         }
 
         return repository.observeCategories(parent)
-                .map { categories -> categories.map { UiCategory(it) } }
+            .map { categories -> categories.map { UiCategory(it) } }
     }
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)

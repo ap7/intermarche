@@ -19,7 +19,14 @@ interface ChangeStoreManager {
     fun saveStore(store: Store, storeType: StoreType, force: Boolean = false): Completable
 }
 
-class ChangeStoreManagerImp(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val shoppingCart: ShoppingCart, private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor, private val usualProductsRepository: ProductSearchRepository) : ChangeStoreManager {
+class ChangeStoreManagerImp(
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager,
+    private val shoppingCart: ShoppingCart,
+    private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+    private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
+    private val usualProductsRepository: ProductSearchRepository
+) : ChangeStoreManager {
     override fun saveStore(store: Store, storeType: StoreType, force: Boolean): Completable {
         return when (storeType) {
             DRIVE -> {
@@ -37,17 +44,23 @@ class ChangeStoreManagerImp(private val userProfile: UserProfile, private val st
     private fun saveStoreDriveObservable(store: Store): Completable {
         return saveUserDriveStoreInteractor.execute(store) {
             storesManager.getStoreSafe()
-                    .toObservable()
-                    .flatMap {
-                        return@flatMap usualProductsRepository.invalidateCacheUsualProducts(accountId = userProfile.getAuthProfile()?.accountId
-                                ?: "", store = it)
-                    }
-                    .subscribe({
-                                   Timber.e("Entry deleted")
-                               }, {
-                                   Timber.e(it.toString())
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${StoreLocatorViewModel::class.java.simpleName}saveStore")
-                               })
+                .toObservable()
+                .flatMap {
+                    return@flatMap usualProductsRepository.invalidateCacheUsualProducts(
+                        accountId = userProfile.getAuthProfile()?.accountId
+                            ?: "",
+                        store = it
+                    )
+                }
+                .subscribe({
+                    Timber.e("Entry deleted")
+                }, {
+                    Timber.e(it.toString())
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${StoreLocatorViewModel::class.java.simpleName}saveStore"
+                    )
+                })
         }
     }
 }

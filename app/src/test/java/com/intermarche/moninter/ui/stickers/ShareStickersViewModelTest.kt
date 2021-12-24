@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.stickers.StickersOperation.Status
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
@@ -34,7 +33,8 @@ class ShareStickersViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Mock lateinit var stickersUseCase: StickersUseCase
+    @Mock
+    lateinit var stickersUseCase: StickersUseCase
 
     private lateinit var viewModel: ShareStickersViewModel
 
@@ -43,7 +43,6 @@ class ShareStickersViewModelTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
     }
-
 
     @Test
     fun should_display_operation_infos() {
@@ -58,11 +57,12 @@ class ShareStickersViewModelTest {
         assertEquals("PYREX", viewModel.shortName)
         assertEquals("01/01/2021", viewModel.periodStart)
         assertEquals("31/03/2021", viewModel.periodEnd)
-        assertEquals("https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png", viewModel.logoUrl)
+        assertEquals(
+            "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
+            viewModel.logoUrl
+        )
         assertEquals("5", viewModel.count)
         assertEquals(R.string.stickers_item_counter_label, viewModel.countLabelRes)
-
-
     }
 
     @Test
@@ -72,8 +72,7 @@ class ShareStickersViewModelTest {
         val recipientCardNumber = "1234567890123456789"
 
         viewModel = ShareStickersViewModel(operation, stickersUseCase)
-        viewModel.isCTAActive.observeForever {  }
-
+        viewModel.isCTAActive.observeForever { }
 
         // When
         viewModel.recipientCardNumber.value = recipientCardNumber
@@ -89,9 +88,8 @@ class ShareStickersViewModelTest {
         val operation = Data.stickersOperation
 
         viewModel = ShareStickersViewModel(operation, stickersUseCase)
-        viewModel.isCTAActive.observeForever {  }
-        viewModel.recipientCardError.observeForever {  }
-
+        viewModel.isCTAActive.observeForever { }
+        viewModel.recipientCardError.observeForever { }
 
         viewModel.stickersQuantity.value = "2"
         viewModel.consent.value = true
@@ -121,8 +119,8 @@ class ShareStickersViewModelTest {
         val operation = Data.stickersOperation
 
         viewModel = ShareStickersViewModel(operation, stickersUseCase)
-        viewModel.isCTAActive.observeForever {  }
-        viewModel.stickersQuantityError.observeForever {  }
+        viewModel.isCTAActive.observeForever { }
+        viewModel.stickersQuantityError.observeForever { }
 
         viewModel.recipientCardNumber.value = "123456789A123456789"
         viewModel.consent.value = true
@@ -133,7 +131,10 @@ class ShareStickersViewModelTest {
         viewModel.stickersQuantity.value = quantity
 
         // Then
-        assertEquals(R.string.stickers_share_error_quantity_zero, viewModel.stickersQuantityError.value)
+        assertEquals(
+            R.string.stickers_share_error_quantity_zero,
+            viewModel.stickersQuantityError.value
+        )
 //        assertFalse(viewModel.isCTAActive.value == true)
 
         // Given
@@ -143,24 +144,33 @@ class ShareStickersViewModelTest {
         viewModel.stickersQuantity.value = quantity
 
         // Then
-        assertEquals(R.string.stickers_share_error_quantity_format, viewModel.stickersQuantityError.value)
+        assertEquals(
+            R.string.stickers_share_error_quantity_format,
+            viewModel.stickersQuantityError.value
+        )
         assertFalse(viewModel.isCTAActive.value == true)
-
     }
 
     @Test
     fun should_close_and_display_message_on_share_success() {
         // Given
         val operation = Data.stickersOperation
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.complete())
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.complete())
         viewModel = ShareStickersViewModel(operation, stickersUseCase)
 
         viewModel.recipientCardNumber.value = "1234567890123456789"
         viewModel.stickersQuantity.value = "2"
         viewModel.consent.value = true
 
-        viewModel.isCTAActive.observeForever {  }
+        viewModel.isCTAActive.observeForever { }
 
         // When
         viewModel.onClickGiveStickers(null)
@@ -183,10 +193,17 @@ class ShareStickersViewModelTest {
         viewModel.stickersQuantity.value = "2"
         viewModel.consent.value = true
 
-        viewModel.isCTAActive.observeForever {  }
+        viewModel.isCTAActive.observeForever { }
 
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.error(RecipientCardUnknownException("1234567890123456789")))
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.error(RecipientCardUnknownException("1234567890123456789")))
 
         // When
         viewModel.onClickGiveStickers(null)
@@ -197,8 +214,15 @@ class ShareStickersViewModelTest {
         assertEquals("1234567890123456789", event?.second)
 
         // Given
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.error(RecipientCardInvalidException("1234567890123456789")))
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.error(RecipientCardInvalidException("1234567890123456789")))
 
         // When
         viewModel.onClickGiveStickers(null)
@@ -209,8 +233,15 @@ class ShareStickersViewModelTest {
         assertEquals("1234567890123456789", event?.second)
 
         // Given
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.error(StickerQuantityExceededException()))
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.error(StickerQuantityExceededException()))
 
         // When
         viewModel.onClickGiveStickers(null)
@@ -220,8 +251,15 @@ class ShareStickersViewModelTest {
         assertEquals(R.string.stickers_share_error_quantity_exceeded, event?.first)
 
         // Given
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.error(RecipientCardIsSenderException()))
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.error(RecipientCardIsSenderException()))
 
         // When
         viewModel.onClickGiveStickers(null)
@@ -235,15 +273,22 @@ class ShareStickersViewModelTest {
     fun should_close_and_display_error_on_share_technial_error() {
         // Given
         val operation = Data.stickersOperation
-        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
-                .willReturn(Completable.error(Exception()))
+        given(
+            stickersUseCase.shareStickers(
+                eq(operation),
+                eq("1234567890123456789"),
+                eq(2),
+                eq(true)
+            )
+        )
+            .willReturn(Completable.error(Exception()))
         viewModel = ShareStickersViewModel(operation, stickersUseCase)
 
         viewModel.recipientCardNumber.value = "1234567890123456789"
         viewModel.stickersQuantity.value = "2"
         viewModel.consent.value = true
 
-        viewModel.isCTAActive.observeForever {  }
+        viewModel.isCTAActive.observeForever { }
 
         // When
         viewModel.onClickGiveStickers(null)

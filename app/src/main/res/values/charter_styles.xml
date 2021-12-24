@@ -89,8 +89,7 @@
         <item name="android:fontFamily">@font/intermarche</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.Title.H3.OpenSansBold"
-        parent="AppTheme.TextAppearance.Title.H3">
+    <style name="AppTheme.TextAppearance.Title.H3.OpenSansBold" parent="AppTheme.TextAppearance.Title.H3">
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -279,8 +278,7 @@
 
     </style>
 
-    <style name="AppTheme.TabLayout.nutrition.text"
-        parent="@android:style/TextAppearance.Widget.TabWidget">
+    <style name="AppTheme.TabLayout.nutrition.text" parent="@android:style/TextAppearance.Widget.TabWidget">
         <item name="android:fontFamily">@font/opensans_semibold</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textAllCaps">false</item>
@@ -297,8 +295,7 @@
         <item name="android:fontFamily">@font/opensans</item>
     </style>
 
-    <style name="AppTheme.TabLayout.Text.AllCaps"
-        parent="@android:style/TextAppearance.Widget.TabWidget">
+    <style name="AppTheme.TabLayout.Text.AllCaps" parent="@android:style/TextAppearance.Widget.TabWidget">
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">@font/opensans</item>

@@ -2,13 +2,13 @@ package com.intermarche.moninter.data.network.loyalty.voucher
 
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
+import javax.crypto.Cipher
 import org.junit.Assume.assumeNoException
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import javax.crypto.Cipher
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [Build.VERSION_CODES.P])
@@ -36,5 +36,4 @@ class CatalinaEncrypterTest {
         // Then
         assertThat(result).isEqualTo("IXRK5TY8tiVQJebGbOxgoH39is1b6fWlRa6Ofw2YYN8=")
     }
-
 }

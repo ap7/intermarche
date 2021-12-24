@@ -4,43 +4,69 @@ import android.content.res.Resources
 import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.account.activation.ErrorBody
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnauthorizedException
-import com.intermarche.moninter.data.network.account.activation.ErrorBody
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
-
 
 /**
  * Get the common transverse error resId translation for a given error. This method does not manage specific per-screen
  * errors.
  */
-fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specificMessageRes: Int? = null) = when (this) {
+fun Throwable.toCommonErrorStringRes(
+    isWriteOperation: Boolean = false,
+    specificMessageRes: Int? = null
+) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceUnavailableException -> R.string.error_no_network
     is ServiceNotFoundException -> R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
     is LoyaltyException -> this.toMessageRes()
-    else -> specificMessageRes
+    else ->
+        specificMessageRes
             ?: if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
 }
 
-fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolean = false, specificMessageRes: Int? = null, showServiceMessage: Boolean = false): String {
+fun Throwable.toCommonErrorString(
+    resources: Resources,
+    isWriteOperation: Boolean = false,
+    specificMessageRes: Int? = null,
+    showServiceMessage: Boolean = false
+): String {
     return when (this) {
-        is NetworkBaseException -> generateMessage(this, resources, isWriteOperation, specificMessageRes, showServiceMessage)
+        is NetworkBaseException -> generateMessage(
+            this,
+            resources,
+            isWriteOperation,
+            specificMessageRes,
+            showServiceMessage
+        )
         else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
     }
 }
 
-fun generateMessage(error: NetworkBaseException, resources: Resources, writeOperation: Boolean, specificMessageRes: Int?, showServiceMessage: Boolean): String {
-    if (error is OrderErrorNeedReturnToCart){
+fun generateMessage(
+    error: NetworkBaseException,
+    resources: Resources,
+    writeOperation: Boolean,
+    specificMessageRes: Int?,
+    showServiceMessage: Boolean
+): String {
+    if (error is OrderErrorNeedReturnToCart) {
         (error.cause as? NetworkBaseException)?.let {
-           return generateMessage(it,resources=resources,writeOperation=true,specificMessageRes = null,showServiceMessage = true)
+            return generateMessage(
+                it,
+                resources = resources,
+                writeOperation = true,
+                specificMessageRes = null,
+                showServiceMessage = true
+            )
         }
     }
     return if (error is ApiException && showServiceMessage) {
@@ -49,14 +75,42 @@ fun generateMessage(error: NetworkBaseException, resources: Resources, writeOper
                 Gson().fromJson<ErrorBody>(body, ErrorBody::class.java)?.message?.let {
                     it + "\n\n" + error.message
                 }
-                        ?: "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+                    ?: "${
+                    resources.getString(
+                        error.toCommonErrorStringRes(
+                            writeOperation,
+                            specificMessageRes
+                        )
+                    )
+                    }\n\n${error.message}"
             } catch (exception: JsonSyntaxException) {
-                "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+                "${
+                resources.getString(
+                    error.toCommonErrorStringRes(
+                        writeOperation,
+                        specificMessageRes
+                    )
+                )
+                }\n\n${error.message}"
             }
         }
-                ?: "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+            ?: "${
+            resources.getString(
+                error.toCommonErrorStringRes(
+                    writeOperation,
+                    specificMessageRes
+                )
+            )
+            }\n\n${error.message}"
     } else {
-        "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+        "${
+        resources.getString(
+            error.toCommonErrorStringRes(
+                writeOperation,
+                specificMessageRes
+            )
+        )
+        }\n\n${error.message}"
     }
 }
 

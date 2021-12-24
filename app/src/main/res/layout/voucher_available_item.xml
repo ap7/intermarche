@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherAvailableItemViewModel"/>
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherAvailableItemViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -41,7 +41,7 @@
             android:text="@{model.name}"
             android:transitionName="@{model.transitionName(@string/shared_elt_loyalty_voucher_label)}"
             app:layout_constraintTop_toBottomOf="@+id/voucher_item_image"
-            tools:text="Père Dodu crousty Croc'fromage"/>
+            tools:text="Père Dodu crousty Croc'fromage" />
 
         <ToggleButton
             android:id="@+id/voucher_select_toggler"
@@ -64,7 +64,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/voucher_select_toggler"
             app:layout_constraintVertical_chainStyle="packed"
-            tools:text="1,20€"/>
+            tools:text="1,20€" />
 
         <TextView
             style="@style/AppTheme.TextAppearance.Legend.Black"
@@ -74,7 +74,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/voucher_select_toggler"
             app:layout_constraintEnd_toStartOf="@+id/voucher_select_toggler"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/voucher_price"/>
+            app:layout_constraintTop_toBottomOf="@+id/voucher_price" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

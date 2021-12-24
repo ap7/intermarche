@@ -10,17 +10,16 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import java.util.Currency
+import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Currency
-import java.util.Locale
-import com.intermarche.moninter.ui.order.Data as OrderData
-import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -29,102 +28,129 @@ class UiCartItemTest {
     private val productData = ProductData()
     private val resources = AndroidResources(RuntimeEnvironment.application)
 
-    private val shoppingCartItem = Item(productData.domain.product, 5, productData.domain.product.isSubstitutable, true, comment = "")
+    private val shoppingCartItem = Item(
+        productData.domain.product,
+        5,
+        productData.domain.product.isSubstitutable,
+        true,
+        comment = ""
+    )
 
     private val currency = Currency.getInstance("EUR")
 
     @Test
     fun should_format_price() {
-        //given
+        // given
         val item = shoppingCartItem.copy()
-        //when
+        // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(decoratePrice.toString()).isEqualTo("37,15 €")
     }
 
     @Test
     fun should_apply_size_span_to_integer_portion_of_price() {
-        //given
+        // given
         val item = shoppingCartItem.copy(product = productData.domain.product)
         val decimalSeparatorIndex = 2
-        //when
+        // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decimalSeparatorIndex - 1, RelativeSizeSpan::class.java)
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decimalSeparatorIndex - 1, RelativeSizeSpan::class.java)
         Truth.assertThat((styleSpan[0].sizeChange)).isEqualTo(1f)
     }
 
     @Test
     fun should_not_apply_size_span_to_fraction_portion_of_price() {
-        //given
+        // given
         val item = shoppingCartItem.copy(product = shoppingCartItem.product)
         val decimalSeparatorIndex = 2
-        //when
+        // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(decimalSeparatorIndex, decoratePrice.length, RelativeSizeSpan::class.java)
+        // then
+        val styleSpan = decoratePrice.getSpans(
+            decimalSeparatorIndex,
+            decoratePrice.length,
+            RelativeSizeSpan::class.java
+        )
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
 
     @Test
     fun should_apply_color_span_to_price_when_it_is_discount() {
-        //given
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(mock())))
-        //when
+        // given
+        val item =
+            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(mock())))
+        // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
-        Truth.assertThat((styleSpan[0].foregroundColor)).isEqualTo(resources.getColor(R.color.intermarche_red))
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
+        Truth.assertThat((styleSpan[0].foregroundColor))
+            .isEqualTo(resources.getColor(R.color.intermarche_red))
     }
 
     @Test
     fun should_not_apply_color_span_to_price_when_no_benefits() {
-        //given
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = emptyList()))
-        //when
+        // given
+        val item =
+            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = emptyList()))
+        // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
+        // then
+        val styleSpan =
+            decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
 
     @Test
     fun should_compute_initial_price_if_discount_present() {
-        //given
+        // given
         val discount = mock<Discount>()
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(discount), initialPrice = 37.00),
-                                         quantityIncrementCount = 2)
+        val item = shoppingCartItem.copy(
+            product = shoppingCartItem.product.copy(
+                benefits = listOf(discount),
+                initialPrice = 37.00
+            ),
+            quantityIncrementCount = 2
+        )
         val expected = "74,00 €"
-        //when
+        // when
         val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
     }
 
     @Test
     fun should_apply_strikethrough_to_initial_price_if_discount_present() {
-        //given
+        // given
         val discount = mock<Discount>()
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(discount)))
-        //when
+        val item =
+            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(discount)))
+        // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
-        val styleSpan = decorateTotalPrice!!.getSpans(0, decorateTotalPrice.length, StrikethroughSpan::class.java)
+        // then
+        val styleSpan = decorateTotalPrice!!.getSpans(
+            0,
+            decorateTotalPrice.length,
+            StrikethroughSpan::class.java
+        )
         Truth.assertThat(styleSpan[0] is StrikethroughSpan).isTrue()
     }
 
     @Test
     fun should_return_null_for_total_price_before_discount_when_none() {
-        //given
-        val item = shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = emptyList()))
-        //when
+        // given
+        val item =
+            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = emptyList()))
+        // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        //then
+        // then
         Truth.assertThat(decorateTotalPrice).isNull()
     }
 }

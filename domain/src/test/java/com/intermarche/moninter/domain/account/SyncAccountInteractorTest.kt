@@ -21,7 +21,8 @@ import org.threeten.bp.temporal.ChronoUnit
 @RunWith(MockitoJUnitRunner::class)
 class SyncAccountInteractorTest {
 
-    @Mock private lateinit var syncAccountService: SyncAccountService
+    @Mock
+    private lateinit var syncAccountService: SyncAccountService
     lateinit var interactor: SyncAccountInteractor
 
     @Before
@@ -45,7 +46,13 @@ class SyncAccountInteractorTest {
     @Test
     fun should_fail_when_itmService_failed() {
         // Given
-        given(syncAccountService.syncUserInfo(any())).willReturn(Completable.error(RuntimeException("Test error")))
+        given(syncAccountService.syncUserInfo(any())).willReturn(
+            Completable.error(
+                RuntimeException(
+                    "Test error"
+                )
+            )
+        )
 
         // When
         val test = interactor.doSync().test()
@@ -85,14 +92,15 @@ class SyncAccountInteractorTest {
     @Test
     fun should_attach_to_ongoing_completable_when_1_call_is_still_running() {
         // Given
-        val remote = BehaviorSubject.create<Unit>() // Create a remote to trigger completion when we want it to happen
+        val remote =
+            BehaviorSubject.create<Unit>() // Create a remote to trigger completion when we want it to happen
         val completable = remote.flatMapCompletable { Completable.complete() }
         given(syncAccountService.syncUserInfo(any())).willReturn(completable)
 
         // When
         val c1 = interactor.doSync().test()
         val c2 = interactor.doSync().test()
-        remote.onComplete()// Trigger completion
+        remote.onComplete() // Trigger completion
         val c3 = interactor.doSync().test()
 
         // Then

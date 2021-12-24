@@ -4,10 +4,9 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.product.Sort
-import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -15,6 +14,7 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -39,7 +39,6 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -73,14 +72,19 @@ class SearchViewModelTest {
 
     @Mock
     private lateinit var networkInfoStream: NetworkInfoStream
+
     @Mock
     private lateinit var productSearchRepository: ProductSearchRepository
+
     @Mock
     private lateinit var storesManager: UserStoresManager
+
     @Mock
     private lateinit var errorReporter: ExceptionReporter
+
     @Mock
     private lateinit var luckyCartUseCase: LuckyCartUseCase
+
     @Mock
     private lateinit var retailMediaUseCase: RetailMediaUseCase
     private val productData = ProductData()
@@ -101,13 +105,22 @@ class SearchViewModelTest {
         val mockPref = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPref)
         resources = AndroidResources(RuntimeEnvironment.application)
-        searchViewModel = SearchViewModel(networkInfoStream,
-                productSearchRepository,
-                shoppingCart,
-                storesManager,
-                Locale.FRANCE,
-                resources,
-                errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock(), modeFilter = SEARCH, remoteParamsUseCase = mock(), luckyCartUseCase = luckyCartUseCase, retailMediaUseCase = retailMediaUseCase)
+        searchViewModel = SearchViewModel(
+            networkInfoStream,
+            productSearchRepository,
+            shoppingCart,
+            storesManager,
+            Locale.FRANCE,
+            resources,
+            errorReporter,
+            userSession = mock(),
+            tagContext = mock(),
+            getHomeGalleriesInteractor = mock(),
+            modeFilter = SEARCH,
+            remoteParamsUseCase = mock(),
+            luckyCartUseCase = luckyCartUseCase,
+            retailMediaUseCase = retailMediaUseCase
+        )
         FeatureFlippingLocal.init(mockPreferences)
     }
 
@@ -116,12 +129,16 @@ class SearchViewModelTest {
         // Given
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(),
                         filters = listOf(),
-                        containsAlcohol = false))
+                        containsAlcohol = false
+                    )
+                )
             }
         }
         val observer = searchViewModel.productListSubject.test()
@@ -130,12 +147,12 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("query", emptyList())
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(4)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.success }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.success }
+            .assertNoErrors()
+            .assertValueCount(4)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.success }
+            .assertValueAt(2) { it.loading }
+            .assertValueAt(3) { it.success }
     }
 
     @Test
@@ -145,38 +162,68 @@ class SearchViewModelTest {
         val priceAscList2 = listOf(mockedRandomProductFixedEan(2))
         val capDescList3 = listOf(mockedRandomProductFixedEan(3))
 
-        given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" }, any())).willReturn(
-                Single.create<ProductList> { emitter ->
-                    emitter.onSuccess(ProductList(totalCount = 0,
-                            lastPageIndex = 1,
-                            totalPageCount = 1,
-                            products = defaultList1,
-                            filters = listOf(),
-                            itemsByPage = 20,
-                            containsAlcohol = false))
-                }
+        given(
+            productSearchRepository.getProductByQuery(
+                eq("pdvId"),
+                argThat { it.text == "query" },
+                any()
+            )
+        ).willReturn(
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = defaultList1,
+                        filters = listOf(),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            }
         )
-        given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
-                Single.create<ProductList> { emitter ->
-                    emitter.onSuccess(ProductList(totalCount = 0,
-                            lastPageIndex = 1,
-                            totalPageCount = 1,
-                            products = priceAscList2,
-                            filters = listOf(),
-                            itemsByPage = 20,
-                            containsAlcohol = false))
-                }
+        given(
+            productSearchRepository.getProductByQuery(
+                eq("pdvId"),
+                argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING },
+                any()
+            )
+        ).willReturn(
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = priceAscList2,
+                        filters = listOf(),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            }
         )
-        given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
-                Single.create<ProductList> { emitter ->
-                    emitter.onSuccess(ProductList(totalCount = 0,
-                            lastPageIndex = 1,
-                            totalPageCount = 1,
-                            products = capDescList3,
-                            filters = listOf(),
-                            itemsByPage = 20,
-                            containsAlcohol = false))
-                }
+        given(
+            productSearchRepository.getProductByQuery(
+                eq("pdvId"),
+                argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING },
+                any()
+            )
+        ).willReturn(
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = capDescList3,
+                        filters = listOf(),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            }
         )
         val observer = searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
@@ -185,14 +232,14 @@ class SearchViewModelTest {
         searchViewModel.setSort(Sort.PRICE_PER_KILO_DESCENDING)
         // Then
         observer.assertNoErrors()
-                .assertNotComplete()
-                .assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products[0].product.idProduit == defaultList1[0].idProduit }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products[0].product.idProduit == priceAscList2[0].idProduit }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products[0].product.idProduit == capDescList3[0].idProduit }
+            .assertNotComplete()
+            .assertValueCount(6)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.asSuccess().data.products[0].product.idProduit == defaultList1[0].idProduit }
+            .assertValueAt(2) { it.loading }
+            .assertValueAt(3) { it.asSuccess().data.products[0].product.idProduit == priceAscList2[0].idProduit }
+            .assertValueAt(4) { it.loading }
+            .assertValueAt(5) { it.asSuccess().data.products[0].product.idProduit == capDescList3[0].idProduit }
     }
 
     @Test
@@ -200,27 +247,33 @@ class SearchViewModelTest {
         val observer = searchViewModel.productListSubject.test()
 
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertNoValues()
+            .assertNoErrors()
+            .assertNoValues()
     }
 
     @Test
     fun should_format_search_results() {
-        val product = productData.domain.product.copy(brand = "labeyrie",
-                label = "Saumon fumé BIO",
-                initialPrice = 7.43,
-                priceUnitLabel = "€/Kilo",
-                type = Product.ProductType.PU,
-                benefits = emptyList())
+        val product = productData.domain.product.copy(
+            brand = "labeyrie",
+            label = "Saumon fumé BIO",
+            initialPrice = 7.43,
+            priceUnitLabel = "€/Kilo",
+            type = Product.ProductType.PU,
+            benefits = emptyList()
+        )
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 1,
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 1,
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(product),
                         filters = listOf(),
                         itemsByPage = 20,
-                        containsAlcohol = false))
+                        containsAlcohol = false
+                    )
+                )
             }
         }
 
@@ -228,15 +281,15 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("query", emptyList())
 
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) {
-                    it.asSuccess().data.products[0].run {
-                        description.toString() == "labeyrie - Saumon fumé BIO"
-                                && price.toString() == "7,43 €"
-                                && pricePerUnit == "7,43 €/Kilo"
-                    }
+            .assertNoErrors()
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) {
+                it.asSuccess().data.products[0].run {
+                    description.toString() == "labeyrie - Saumon fumé BIO" &&
+                        price.toString() == "7,43 €" &&
+                        pricePerUnit == "7,43 €/Kilo"
                 }
+            }
     }
 
     @Test
@@ -250,12 +303,11 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("Any Query", emptyList())
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
     }
-
 
     @Test
     fun should_retry_search() {
@@ -269,23 +321,23 @@ class SearchViewModelTest {
         searchViewModel.retry()
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(4)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
+            .assertNoErrors()
+            .assertValueCount(4)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
+            .assertValueAt(2) { it.loading }
+            .assertValueAt(3) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
     }
-
 
     @Test
     fun should_observe_network_even_when_stream_do_not_complete() {
         given(networkInfoStream.observeNetworkInfo()).willReturn(
-                Observable.create<NetworkInfo> {
-                    it.onNext(NetworkInfo(false))
-                    it.onNext(NetworkInfo(true))
-                    //Do not complete on purpose
-                })
+            Observable.create<NetworkInfo> {
+                it.onNext(NetworkInfo(false))
+                it.onNext(NetworkInfo(true))
+                // Do not complete on purpose
+            }
+        )
 
         val testObserver = TestObserver<NetworkInfo>()
         searchViewModel.observeNetworkInfo().subscribe(testObserver)
@@ -293,7 +345,6 @@ class SearchViewModelTest {
         testObserver.assertValue { !it.isConnected }
         testObserver.assertComplete()
     }
-
 
     @Test
     fun should_emit_last_results_whenever_an_observer_subscribes() {
@@ -303,14 +354,16 @@ class SearchViewModelTest {
         }
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         searchViewModel.setSearchQuery("Any Query", emptyList())
-        com.intermarche.moninter.utils.given(shoppingCart.observeToolbar()).willReturn(Observable.create {
-            it.onNext(0)
-        })
+        com.intermarche.moninter.utils.given(shoppingCart.observeToolbar()).willReturn(
+            Observable.create {
+                it.onNext(0)
+            }
+        )
         // When
         val observer = searchViewModel.observeShoppingCart().test()
         // Then
         observer.assertValueCount(1)
-                .assertNotComplete()
+            .assertNotComplete()
     }
 
     @Test
@@ -320,12 +373,66 @@ class SearchViewModelTest {
         val product1 = product.copy(idProduit = "firstProduct")
         val product2 = product.copy(idProduit = "secondProduct")
         val product3 = product.copy(idProduit = "thirdProduct")
-        given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1), itemsByPage = 20, containsAlcohol = false)))
-        given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2), itemsByPage = 20, containsAlcohol = false)))
-        given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3), itemsByPage = 20, containsAlcohol = false)))
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 1,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product1),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            )
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 2 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 2,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product2),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            )
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 3 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 3,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product3),
+                        itemsByPage = 20,
+                        containsAlcohol = false
+                    )
+                )
+            )
 
         val observer = searchViewModel.productListSubject.test()
         // When
@@ -334,41 +441,68 @@ class SearchViewModelTest {
         searchViewModel.nextPage()
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
+            .assertNoErrors()
+            .assertValueCount(6)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+            .assertValueAt(2) { it.loading }
+            .assertValueAt(3) {
+                it.asSuccess().data.products.map { it.product } == listOf(
+                    product1,
+                    product2
+                )
+            }
+            .assertValueAt(4) { it.loading }
+            .assertValueAt(5) {
+                it.asSuccess().data.products.map { it.product } == listOf(
+                    product1,
+                    product2,
+                    product3
+                )
+            }
     }
 
     @Test
     fun should_reset_paging_when_new_query_text() {
         // Given
         val product = productData.domain.product
-        given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 },
+                any()
+            )
+        ).willReturn(
+            Single.just(
                 ProductList(
-                        totalCount = 1,
-                        lastPageIndex = 1,
-                        totalPageCount = 2,
-                        products = listOf(product),
-                        filters = emptyList(),
-                        itemsByPage = 20,
-                        containsAlcohol = false
-                ))
+                    totalCount = 1,
+                    lastPageIndex = 1,
+                    totalPageCount = 2,
+                    products = listOf(product),
+                    filters = emptyList(),
+                    itemsByPage = 20,
+                    containsAlcohol = false
+                )
+            )
         )
-        given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 2 },
+                any()
+            )
+        ).willReturn(
+            Single.just(
                 ProductList(
-                        totalCount = 1,
-                        lastPageIndex = 2,
-                        totalPageCount = 2,
-                        products = listOf(product),
-                        filters = emptyList(),
-                        itemsByPage = 20,
-                        containsAlcohol = false
-                ))
+                    totalCount = 1,
+                    lastPageIndex = 2,
+                    totalPageCount = 2,
+                    products = listOf(product),
+                    filters = emptyList(),
+                    itemsByPage = 20,
+                    containsAlcohol = false
+                )
+            )
         )
         val observer = searchViewModel.productListSubject.test()
         // When
@@ -377,19 +511,36 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("other", emptyList())
         // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(6)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product) }
-                .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product, product) }
-                .assertValueAt(4) { it.loading }
-                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product) }
+            .assertNoErrors()
+            .assertValueCount(6)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product) }
+            .assertValueAt(2) { it.loading }
+            .assertValueAt(3) {
+                it.asSuccess().data.products.map { it.product } == listOf(
+                    product,
+                    product
+                )
+            }
+            .assertValueAt(4) { it.loading }
+            .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product) }
 
         inOrder(productSearchRepository) {
-            verify(productSearchRepository).getProductByQuery(any(), argThat { it.pageIndex == 1 && it.text == "query" }, any())
-            verify(productSearchRepository).getProductByQuery(any(), argThat { it.pageIndex == 2 && it.text == "query" }, any())
-            verify(productSearchRepository).getProductByQuery(any(), argThat { it.pageIndex == 1 && it.text == "other" }, any())
+            verify(productSearchRepository).getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 && it.text == "query" },
+                any()
+            )
+            verify(productSearchRepository).getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 2 && it.text == "query" },
+                any()
+            )
+            verify(productSearchRepository).getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 && it.text == "other" },
+                any()
+            )
             verifyNoMoreInteractions()
         }
         verify(errorReporter, never()).reportError(any())
@@ -397,46 +548,67 @@ class SearchViewModelTest {
 
     @Test
     fun should_searchWithFilter_when_searchQuery_has_filter() {
-        //Given
+        // Given
         val query: Query = Query(text = "query", filters = listOf(filterData.domain.filter11))
         given(productSearchRepository.getProductByQuery(any(), eq(query), any())).will {
             Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(),
                         filters = listOf(filterData.domain.filter11),
-                        containsAlcohol = false))
+                        containsAlcohol = false
+                    )
+                )
             }
         }
-        //When
+        // When
         val observer = searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", listOf(filterData.domain.filter11))
-        //Then
+        // Then
         observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
+            .assertNoErrors()
+            .assertValueCount(2)
 
-        verify(productSearchRepository).getProductByQuery(any(), argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) }, any())
-
+        verify(productSearchRepository).getProductByQuery(
+            any(),
+            argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) },
+            any()
+        )
     }
 
     @Test
     fun should_call_lucky_cart_when_have_id() {
         // Given
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getLuckyCartSearchId(), false)).willReturn(true)
+        given(
+            mockPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getLuckyCartSearchId()),
+                any()
+            )
+        ).willReturn(true)
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(),
                         filters = listOf(),
                         luckyCartSearchCategoryId = "123",
-                        containsAlcohol = false))
+                        containsAlcohol = false
+                    )
+                )
             }
         }
-        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES, "123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
+        given(
+            luckyCartUseCase.getLuckyCartAd(
+                LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,
+                "123"
+            )
+        ).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
         searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
 
@@ -446,37 +618,55 @@ class SearchViewModelTest {
     @Test
     fun should_call_lucky_cart_when_have_id_ff_off() {
         // Given
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getLuckyCartSearchId(), false)).willReturn(false)
+        given(
+            mockPreferences.getBoolean(
+                FeatureFlippingConfig.getLuckyCartSearchId(),
+                false
+            )
+        ).willReturn(false)
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(),
                         filters = listOf(),
                         luckyCartSearchCategoryId = "123",
-                        containsAlcohol = false))
+                        containsAlcohol = false
+                    )
+                )
             }
         }
-        given(luckyCartUseCase.getLuckyCartAd(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES, "123")).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
+        given(
+            luckyCartUseCase.getLuckyCartAd(
+                LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,
+                "123"
+            )
+        ).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
         searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
 
-        verify(luckyCartUseCase, never()).getLuckyCartAd(eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"))
+        verify(luckyCartUseCase, never()).getLuckyCartAd(
+            eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES),
+            eq("123")
+        )
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
-        return productData.domain.product.copy(idProduit = "${int}",
-                brand = "Brand" + "${random.nextInt(100)}",
-                label = "Label" + "${random.nextInt(100)}",
-                conditioning = "Conditionning" + "${random.nextInt(100)}",
-                initialPrice = random.nextDouble())
+        return productData.domain.product.copy(
+            idProduit = "$int",
+            brand = "Brand" + "${random.nextInt(100)}",
+            label = "Label" + "${random.nextInt(100)}",
+            conditioning = "Conditionning" + "${random.nextInt(100)}",
+            initialPrice = random.nextDouble()
+        )
     }
 
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.create { it.onNext(items) })
     }
-
 }

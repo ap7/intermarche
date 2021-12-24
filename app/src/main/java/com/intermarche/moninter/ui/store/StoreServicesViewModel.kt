@@ -10,9 +10,7 @@ class StoreServicesViewModel(modelServices: List<Service>) {
     val services = modelServices.map { StoreServiceViewModel(it) }
 }
 
-
 class StoreServiceViewModel(service: Service) {
     val serviceName = service.serviceName
     val icon = service.getIcon()
 }
-

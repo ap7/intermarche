@@ -14,12 +14,13 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import timber.log.Timber
 import javax.inject.Inject
+import timber.log.Timber
 
 class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_activity) {
 
-    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
+    @Inject
+    override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val title by bindView<TextView>(R.id.loyalty_success_title)
     private val msg by bindView<TextView>(R.id.loyalty_success_msg)
@@ -57,10 +58,12 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 titleText = getStringI18N(R.string.loyalty_success_card_activation_title)
                 msgText = getStringI18N(
                     if (flowType.isActivationOnly) R.string.loyalty_success_card_activation_message
-                    else R.string.loyalty_success_card_attach_message)
+                    else R.string.loyalty_success_card_attach_message
+                )
                 btnText = getStringI18N(
                     if (flowType.isActivationOnly) R.string.loyalty_ls_activation_success_button
-                    else R.string.loyalty_ls_attach_success_button)
+                    else R.string.loyalty_ls_attach_success_button
+                )
                 if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }
@@ -71,7 +74,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         button.setOnClickListener {
             leaveFlow()
         }
-
     }
 
     override fun onStart() {
@@ -80,7 +82,10 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
             Timber.d("Loyalty card activated, profile updated")
             leaveFlow()
         }?.also {
-            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+            registerReceiver(
+                it,
+                IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED)
+            )
         }
     }
 
@@ -91,7 +96,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         }
         super.onStop()
     }
-
 
     private fun leaveFlow() {
         injector.releaseSignUpComponent()

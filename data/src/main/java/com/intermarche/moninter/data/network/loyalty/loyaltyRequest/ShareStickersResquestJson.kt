@@ -15,22 +15,22 @@ data class ShareStickersRequestJson(
     )
 
     data class ShareStickersHeaderJson(
-        @SerializedName("loyaltyCode") val loyaltyCode: String =  "IF",
+        @SerializedName("loyaltyCode") val loyaltyCode: String = "IF",
         @SerializedName("language") val language: String = "FR",
         @SerializedName("channel") val channel: String = "WEB"
     )
-
-
 }
 
 internal fun createShareStickersRequest(
-        senderCardNumber: String,
-        recipientCardNumber: String,
-        stickersQty: Int,
-        recipientOptIn: Boolean) = ShareStickersRequestJson(
+    senderCardNumber: String,
+    recipientCardNumber: String,
+    stickersQty: Int,
+    recipientOptIn: Boolean
+) = ShareStickersRequestJson(
     body = ShareStickersBodyJson(
-            senderCardNumber = senderCardNumber,
-            recipientCardNumber = recipientCardNumber,
-            stickersQty = stickersQty,
-            recipientOptIn = recipientOptIn
-    ))
+        senderCardNumber = senderCardNumber,
+        recipientCardNumber = recipientCardNumber,
+        stickersQty = stickersQty,
+        recipientOptIn = recipientOptIn
+    )
+)

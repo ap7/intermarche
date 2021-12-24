@@ -19,14 +19,21 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 
-abstract class FullFormFragment: BasePlacesFragment(), FullFormViewModel.Listener,
-    OnConnectionFailedListener, OnAddressResolved {
+abstract class FullFormFragment :
+    BasePlacesFragment(),
+    FullFormViewModel.Listener,
+    OnConnectionFailedListener,
+    OnAddressResolved {
 
     abstract val viewModel: FullFormViewModel
     private lateinit var binding: FullFormLayoutBinding
     private var alertDialog: AlertDialog? = null
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         binding = FullFormLayoutBinding.inflate(inflater, container, false)
         binding.model = viewModel
         return binding.root
@@ -81,7 +88,6 @@ abstract class FullFormFragment: BasePlacesFragment(), FullFormViewModel.Listene
         addressSearchViewModel.countryFilterCode = country.code
     }
 
-
     override fun onAddressResolved(address: Address) {
         viewModel.form.postCode = address.postalCode ?: ""
         viewModel.form.city = address.locality ?: ""
@@ -90,9 +96,9 @@ abstract class FullFormFragment: BasePlacesFragment(), FullFormViewModel.Listene
     override val onAddressResolvedListener: OnAddressResolved
         get() = this
 
-    override fun getAutoCompleteAddress(): AutoCompleteTextView = binding.root.findViewById(R.id.address_auto_complete)
+    override fun getAutoCompleteAddress(): AutoCompleteTextView =
+        binding.root.findViewById(R.id.address_auto_complete)
 
     override fun onConnectionFailed(p0: ConnectionResult) {
-
     }
 }

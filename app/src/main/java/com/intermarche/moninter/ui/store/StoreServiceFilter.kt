@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store
 import com.intermarche.moninter.domain.store.Store
 import java.util.TreeMap
 
-
 class StoreServiceFilter {
 
     private val algorithm = FilterAlgorithm<StoreCellLayout.Model>()
@@ -20,7 +19,6 @@ class StoreServiceFilter {
         }
         return Result(stores, activatedFilters)
     }
-
 
     fun size(service: StoreService) = algorithm.size(service.value)
 
@@ -47,16 +45,18 @@ class StoreServiceFilter {
                     }
                 }
                 store.services.let {
-                    mask = mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0
+                    mask =
+                        mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0
                 }
                 return mask
-
             }
         }
     }
 
-    class Result(val filteredStores: List<StoreCellLayout.Model>,
-                 val activatedFilters: Int)
+    class Result(
+        val filteredStores: List<StoreCellLayout.Model>,
+        val activatedFilters: Int
+    )
 }
 
 private class FilterAlgorithm<T> {
@@ -78,5 +78,4 @@ private class FilterAlgorithm<T> {
     fun find(mask: Int): List<T> = tree[mask] ?: listOf()
 
     fun size(filter: Int) = tree[filter]?.size ?: 0
-
 }

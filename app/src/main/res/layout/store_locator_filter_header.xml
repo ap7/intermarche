@@ -1,7 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,7 +14,7 @@
             android:layout_weight="1"
             android:padding="16dp"
             android:text="@string/store_locator_filters_header_title"
-            android:textSize="14sp"/>
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/store_filter_reset"
@@ -27,12 +27,12 @@
             android:text="@string/store_locator_filters_header_reset"
             android:textAllCaps="true"
             android:textColor="@color/accent"
-            android:textSize="14sp"/>
+            android:textSize="14sp" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/grey_border"/>
+        android:background="@color/grey_border" />
 
 </LinearLayout>

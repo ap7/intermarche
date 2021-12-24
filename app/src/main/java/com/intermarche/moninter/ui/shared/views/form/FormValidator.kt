@@ -13,12 +13,12 @@ class FormValidator {
     fun validateForm(): Boolean {
         var fieldInError: View? = null
         fields.filter { it.view.isEnabled }
-                .forEach { field ->
-                    if (!validateField(field) && fieldInError == null) {
-                        if (field.hasFocus()) field.view.clearFocus()
-                        fieldInError = field.view
-                    }
+            .forEach { field ->
+                if (!validateField(field) && fieldInError == null) {
+                    if (field.hasFocus()) field.view.clearFocus()
+                    fieldInError = field.view
                 }
+            }
         fieldInError?.requestFocus()
         return fieldInError == null
     }
@@ -39,8 +39,10 @@ class FormValidator {
         return (!checkIfEmpty && view.isEmpty()) || view.validate()
     }
 
-    private fun lookupAndFillFields(view: ViewGroup,
-                                    acc: MutableList<FormInputValidator> = mutableListOf()): MutableList<FormInputValidator> {
+    private fun lookupAndFillFields(
+        view: ViewGroup,
+        acc: MutableList<FormInputValidator> = mutableListOf()
+    ): MutableList<FormInputValidator> {
         view.forEachChild { childView ->
             when (childView) {
                 is FormTextInputLayout -> {

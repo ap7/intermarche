@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.delivery
 import android.content.Context
 import android.view.View
 import android.widget.TextView
-import androidx.appcompat.widget.SwitchCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
 import androidx.recyclerview.widget.RecyclerView
@@ -23,7 +22,6 @@ import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.delivery.OwnBagsItemViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
-import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -36,38 +34,49 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.LocalDate
 
-class TimeSlotsView(private val view: RecyclerView,
-                    private val accessMode: AccessMode,
-                    private val isInSingleMode: Boolean = false,
-                    private val days: List<Day>,
-                    onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
-                    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-                    private val price: Double? = null,
-                    private val bagsItemViewModel: OwnBagsItemViewModel? = null,
-                    val tagManager: TagManager) {
+class TimeSlotsView(
+    private val view: RecyclerView,
+    private val accessMode: AccessMode,
+    private val isInSingleMode: Boolean = false,
+    private val days: List<Day>,
+    onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
+    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+    private val price: Double? = null,
+    private val bagsItemViewModel: OwnBagsItemViewModel? = null,
+    val tagManager: TagManager
+) {
 
     private val adapter by unsafeLazy {
-        val also = ArrayAdapter(MixedDelegate(
-                Binder(R.id.type_delivery_slot_desc,
-                       R.layout.delivery_slot_desc
+        val also = ArrayAdapter(
+            MixedDelegate(
+                Binder(
+                    R.id.type_delivery_slot_desc,
+                    R.layout.delivery_slot_desc
                 ) { view -> DeliverySlotDescView(view) },
-                Binder(R.id.type_delivery_slot_bag_management,
-                       R.layout.delivery_slot_bag_management
+                Binder(
+                    R.id.type_delivery_slot_bag_management,
+                    R.layout.delivery_slot_bag_management
                 ) { view -> BagManagementView(view) },
-                Binder(R.id.type_delivery_slot_item,
-                       R.layout.delivery_slot_list_item
+                Binder(
+                    R.id.type_delivery_slot_item,
+                    R.layout.delivery_slot_list_item
                 ) { view -> TimeSlotItemView(view, onDeliverySlotSelected) },
-                Binder(R.id.type_delivery_slot_header,
-                       R.layout.delivery_slot_list_header
+                Binder(
+                    R.id.type_delivery_slot_header,
+                    R.layout.delivery_slot_list_header
                 ) { view -> HeaderView(view, accessMode) },
-                Binder(R.id.type_delivery_slot_bonus_expiration,
-                       R.layout.delivery_slot_ac_warrning) { view -> BonusExpirationErrorMessageView(view) },
-                Binder<Item, ClosedRayonErrorMessage>(R.id.type_delivery_slot_closed_rayon,
-                                                      R.layout.delivery_slots_error_message
+                Binder(
+                    R.id.type_delivery_slot_bonus_expiration,
+                    R.layout.delivery_slot_ac_warrning
+                ) { view -> BonusExpirationErrorMessageView(view) },
+                Binder<Item, ClosedRayonErrorMessage>(
+                    R.id.type_delivery_slot_closed_rayon,
+                    R.layout.delivery_slots_error_message
                 ) { view ->
                     ClosedRayonErrorMessageView(view)
                 }
-        )).also { view.adapter = it }
+            )
+        ).also { view.adapter = it }
         also
     }
 
@@ -76,10 +85,10 @@ class TimeSlotsView(private val view: RecyclerView,
             layoutManager = GridLayoutManager(context, 3).apply {
                 spanSizeLookup = object : SpanSizeLookup() {
                     override fun getSpanSize(position: Int): Int =
-                            when (adapter?.getItemViewType(position)) {
-                                R.id.type_delivery_slot_item -> 1
-                                else -> 3
-                            }
+                        when (adapter?.getItemViewType(position)) {
+                            R.id.type_delivery_slot_item -> 1
+                            else -> 3
+                        }
                 }
             }
             addItemDecoration(TimeSlotDividerItemDecoration(context))
@@ -100,7 +109,16 @@ class TimeSlotsView(private val view: RecyclerView,
                 }
             }
         }
-        listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
+        listItems.add(
+            0,
+            UiDeliverySlotDesc(
+                accessMode,
+                isInSingleMode,
+                AndroidResources(view.context),
+                price,
+                shippingExtraCostViewModel
+            )
+        )
 
         bagsItemViewModel?.let {
             if (it.visible) {
@@ -126,14 +144,14 @@ class TimeSlotsView(private val view: RecyclerView,
     fun onResume() {
         bagsItemViewModel?.let {
             it.onResume()
-            if (it.visible
-                && adapter.itemCount > 1
-                && adapter.getItemViewType(1) != R.id.type_delivery_slot_bag_management) {
+            if (it.visible &&
+                adapter.itemCount > 1 &&
+                adapter.getItemViewType(1) != R.id.type_delivery_slot_bag_management
+            ) {
                 setData(days)
             }
         }
     }
-
 
     /* ***************** */
     /*       VIEWS      */
@@ -143,15 +161,18 @@ class TimeSlotsView(private val view: RecyclerView,
         override val viewType = R.id.type_delivery_slot_header
     }
 
-    class HeaderView(override val view: View, val accessMode: AccessMode) : ViewHolderDelegate<Header> {
+    class HeaderView(override val view: View, val accessMode: AccessMode) :
+        ViewHolderDelegate<Header> {
         private val oldContainer = view.findViewById<View>(R.id.delivery_slot_header_old_format)
         private val newContainer = view.findViewById<View>(R.id.delivery_slot_header_new_format)
         private val day = view.findViewById<TextView>(R.id.delivery_slot_picker_day)
         private val count = view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count)
 
         private val dayOfWeek = view.findViewById<TextView>(R.id.delivery_slot_picker_day_of_week)
-        private val dayNewFormat = view.findViewById<TextView>(R.id.delivery_slot_picker_day_new_format)
-        private val countNewFormat = view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count_new_format)
+        private val dayNewFormat =
+            view.findViewById<TextView>(R.id.delivery_slot_picker_day_new_format)
+        private val countNewFormat =
+            view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count_new_format)
 
         override fun bindItem(item: Header) {
             if (FeatureFlippingConfig.isLadEnabled() && accessMode == AccessMode.SHIPPING) {
@@ -168,8 +189,8 @@ class TimeSlotsView(private val view: RecyclerView,
                         dayNewFormat.text = item.day.format()
                     }
                 }
-                countNewFormat.wording = item.day.toSlotsAvailableCount(AndroidResources(view.context))
-
+                countNewFormat.wording =
+                    item.day.toSlotsAvailableCount(AndroidResources(view.context))
             } else {
                 newContainer.go()
                 oldContainer.show()
@@ -187,11 +208,13 @@ class TimeSlotsView(private val view: RecyclerView,
         override val viewType = R.id.type_delivery_slot_closed_rayon
     }
 
-    class ClosedRayonErrorMessageView(override val view: View) : ViewHolderDelegate<ClosedRayonErrorMessage> {
+    class ClosedRayonErrorMessageView(override val view: View) :
+        ViewHolderDelegate<ClosedRayonErrorMessage> {
         override fun bindItem(item: ClosedRayonErrorMessage) {}
     }
 
-    class BonusExpirationErrorMessageView(override val view: View) : ViewHolderDelegate<BonusExpirationErrorMessage> {
+    class BonusExpirationErrorMessageView(override val view: View) :
+        ViewHolderDelegate<BonusExpirationErrorMessage> {
         override fun bindItem(item: BonusExpirationErrorMessage) {}
     }
 
@@ -209,12 +232,16 @@ class TimeSlotsView(private val view: RecyclerView,
     }
 }
 
-//TODO: test
+// TODO: test
 fun Day.toSlotsAvailableCount(resources: AndroidResources) = when {
     unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
     else -> if (!FeatureFlippingConfig.isLadEnabled()) {
-        resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
+        resources.getString(
+            R.string.delivery_slot_picker_list_header_count,
+            availableSlots.size,
+            timeSlots.size
+        )
     } else {
         resources.getString(R.string.delivery_shipping_slots_left, availableSlots.size)
     }
@@ -231,5 +258,5 @@ fun Day.toDayOfWeek(resources: AndroidResources): String {
     }
 }
 
-
-internal fun DeliveryMethod.toTitle(context: Context) = accessMode.toLabel(AndroidResources(context))
+internal fun DeliveryMethod.toTitle(context: Context) =
+    accessMode.toLabel(AndroidResources(context))

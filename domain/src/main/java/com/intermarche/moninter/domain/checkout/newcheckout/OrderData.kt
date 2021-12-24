@@ -9,21 +9,20 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class OrderData(
-        val amount: Double?,
-        val billingAddress: BillingAddress?,
-        val id: String?,
-        val orders: List<Order>?,
-        val shippingAddress: UserAddress?,
-        val smsInfos: SmsInfos?,
-        val valuations: Valorization?,
-        val paymentType: String
-) : OrderContractOffline,Parcelable
+    val amount: Double?,
+    val billingAddress: BillingAddress?,
+    val id: String?,
+    val orders: List<Order>?,
+    val shippingAddress: UserAddress?,
+    val smsInfos: SmsInfos?,
+    val valuations: Valorization?,
+    val paymentType: String
+) : OrderContractOffline, Parcelable
 
 fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 

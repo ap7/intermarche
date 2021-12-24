@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,23 +25,30 @@ import com.intermarche.moninter.ui.compose.CellProduct
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.compose.listPreviewCells
 import com.intermarche.moninter.ui.compose.listenerCell
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.composable.DP_12
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
-fun ScanHistoryActivityList(viewmodel: ScanHistoryViewModel,
-                            listenerDelete: () -> Unit,
-                            listener: (CellProductActions, CellProductModel) -> Unit) {
+fun ScanHistoryActivityList(
+    viewmodel: ScanHistoryViewModel,
+    listenerDelete: () -> Unit,
+    listener: (CellProductActions, CellProductModel) -> Unit
+) {
     val listProductsState = viewmodel.listCellProductsScanned.observeAsState()
     val loadingState = viewmodel.loading.observeAsState()
 
-    ScanHistoryList(listProducts = listProductsState.value, isUserConnected = viewmodel.isUserSignedIn(), loading = loadingState.value ?: true, listenerDelete = listenerDelete, listener = listener)
+    ScanHistoryList(
+        listProducts = listProductsState.value,
+        isUserConnected = viewmodel.isUserSignedIn(),
+        loading = loadingState.value ?: true,
+        listenerDelete = listenerDelete,
+        listener = listener
+    )
 }
-
 
 @Composable
 fun ScanHistoryList(
@@ -53,47 +59,51 @@ fun ScanHistoryList(
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     MonInterTheme {
-    if (loading) {
-        HorizontalLoadingBar()
-    }
+        if (loading) {
+            HorizontalLoadingBar()
+        }
 
-    listProducts?.let {
-        if (it.isNotEmpty()) {
-            LazyColumn {
-                item {
-                    CreateScanHistoryHeader(listProducts, listenerDelete)
-                }
-                items(listProducts) { product ->
-                    // Actions available in overflow
-                    val listItemsMenu = arrayListOf<Pair<String, () -> Unit>>()
-                    listItemsMenu.add(
-                        Pair(stringResource(id = R.string.scan_history_delete), {
-                            listener.invoke(CellProductActions.DELETE, product)
-                        })
-                    )
+        listProducts?.let {
+            if (it.isNotEmpty()) {
+                LazyColumn {
+                    item {
+                        CreateScanHistoryHeader(listProducts, listenerDelete)
+                    }
+                    items(listProducts) { product ->
+                        // Actions available in overflow
+                        val listItemsMenu = arrayListOf<Pair<String, () -> Unit>>()
+                        listItemsMenu.add(
+                            Pair(stringResource(id = R.string.scan_history_delete), {
+                                listener.invoke(CellProductActions.DELETE, product)
+                            })
+                        )
 
-                    CellProduct(
-                        cellModel = product,
-                        isUserConnected = isUserConnected,
-                        listener = listener,
-                        listActionsOverflow = listItemsMenu
-                    )
-                    Divider(color = colorResource(id = R.color.light_grey))
+                        CellProduct(
+                            cellModel = product,
+                            isUserConnected = isUserConnected,
+                            listener = listener,
+                            listActionsOverflow = listItemsMenu
+                        )
+                        Divider(color = colorResource(id = R.color.light_grey))
+                    }
                 }
-            }
-        } else {
-            EmptyState(
+            } else {
+                EmptyState(
                     R.string.scan_history_empty_title,
                     buildAnnotatedString {
                         val wording = stringResource(id = R.string.scan_history_empty_message)
-                        val boldWording = stringResource(id = R.string.scan_history_empty_message_bold)
+                        val boldWording =
+                            stringResource(id = R.string.scan_history_empty_message_bold)
                         append(wording)
                         addStyle(
-                                SpanStyle(fontFamily = boldOpen), start = wording.indexOf(boldWording), end = wording.indexOf(boldWording) + boldWording.length
+                            SpanStyle(fontFamily = boldOpen),
+                            start = wording.indexOf(boldWording),
+                            end = wording.indexOf(boldWording) + boldWording.length
                         )
-                    })
+                    }
+                )
+            }
         }
-    }
     }
 }
 
@@ -104,13 +114,13 @@ fun CreateScanHistoryHeader(
 ) {
     Box(
         modifier = Modifier
-                .fillMaxWidth()
-                .background(colorResource(id = R.color.background_grey))
-                .padding(DP_12)
+            .fillMaxWidth()
+            .background(colorResource(id = R.color.background_grey))
+            .padding(DP_12)
     ) {
         val resources = LocalContext.current.resources
         val text = resources.getQuantityString(
-                R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
+            R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
         )
         Text(
             text = text,
@@ -124,19 +134,18 @@ fun CreateScanHistoryHeader(
             fontFamily = boldOpen,
             fontSize = 14.sp,
             modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .clickable {
-                        listenerDelete.invoke()
-                    }
+                .align(Alignment.CenterEnd)
+                .clickable {
+                    listenerDelete.invoke()
+                }
         )
     }
 }
 
-
 @Preview
 @Composable
 fun PreviewLoading() {
-    ScanHistoryList(listProducts = null, false, true, {},  listenerCell)
+    ScanHistoryList(listProducts = null, false, true, {}, listenerCell)
 }
 
 @Preview

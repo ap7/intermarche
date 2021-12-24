@@ -7,9 +7,11 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
 
-class GetOptInsUseCase(private val accountService: AccountService,
-                       private val newsletterService: NewsletterService,
-                       private val onlinePreferences: OnlinePreferences) {
+class GetOptInsUseCase(
+    private val accountService: AccountService,
+    private val newsletterService: NewsletterService,
+    private val onlinePreferences: OnlinePreferences
+) {
 
     fun get(force: Boolean = false): Single<OptinStatus> {
 
@@ -20,73 +22,103 @@ class GetOptInsUseCase(private val accountService: AccountService,
             // Account is absent from disk or user requested explicit force
             force || account == null -> {
                 val authProfile = onlinePreferences.getAuthProfile()
-                        ?: return Single.error(IllegalStateException("Auth profile should be present at that point"))
+                    ?: return Single.error(IllegalStateException("Auth profile should be present at that point"))
                 accountService.fetchAccount(authProfile.accountId)
             }
 
             // Account is present on disk and force is not requested
             else -> Single.just(account)
-
-        }.map { val optins = it.optins ?: Optins(null, null, null, null, null, null, null, null, null, null,null)
+        }.map {
+            val optins = it.optins ?: Optins(
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            )
             val optouts = it.optOuts ?: OptOuts(null, null, null)
-            Pair(optins, optouts)}
-
+            Pair(optins, optouts)
+        }
 
         // Prepare get newsletter
         val getNewsletter = newsletterService.getNewsletterOptions(force)
 
         // Zip both calls and map to OptinStatus
         return getAccountOptinsOptous
-                .flatMap { accountOptinsOptouts ->
-                    getNewsletter.onErrorResumeNext {
-                        Timber.w(it)
-                        when {
-                            accountOptinsOptouts.first.email != true -> Single.just(NewsletterOptions(null, null, null, null))
-                            else -> Single.error(it)
-                        }
-                    }.map { OptinStatus(accountOptins = accountOptinsOptouts.first, accountOptOuts = accountOptinsOptouts.second, newsletterOptions = it) }
+            .flatMap { accountOptinsOptouts ->
+                getNewsletter.onErrorResumeNext {
+                    Timber.w(it)
+                    when {
+                        accountOptinsOptouts.first.email != true -> Single.just(
+                            NewsletterOptions(
+                                null,
+                                null,
+                                null,
+                                null
+                            )
+                        )
+                        else -> Single.error(it)
+                    }
+                }.map {
+                    OptinStatus(
+                        accountOptins = accountOptinsOptouts.first,
+                        accountOptOuts = accountOptinsOptouts.second,
+                        newsletterOptions = it
+                    )
                 }
+            }
     }
-
 }
 
-class UpdateOptInsUseCase(private val accountService: AccountService,
-                          private val newsletterService: NewsletterService,
-                          private val onlinePreferences: OnlinePreferences) {
+class UpdateOptInsUseCase(
+    private val accountService: AccountService,
+    private val newsletterService: NewsletterService,
+    private val onlinePreferences: OnlinePreferences
+) {
 
     fun set(status: OptinStatus): Completable {
         val account = onlinePreferences.getAccount()
-                ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
+            ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
 
         if (hasSmsIssue(status, account)) {
             return Completable.error(NoMobilePhoneNumberException())
         }
 
-        val accountCompletable = if (status.accountOptins != account.optins || status.accountOptOuts != account.optOuts) {
-            val authProfile = onlinePreferences.getAuthProfile()
+        val accountCompletable =
+            if (status.accountOptins != account.optins || status.accountOptOuts != account.optOuts) {
+                val authProfile = onlinePreferences.getAuthProfile()
                     ?: return Completable.error(IllegalStateException("Auth Profile should exist at that point !"))
 
-            accountService.updateAccount(authProfile.accountId, AccountRequestBuilder.createAccountRequest {
-                optins {
-                    email = status.accountOptins.email
-                    mail = status.accountOptins.mail
-                    shareDetails = status.accountOptins.shareDetails
-                    sms = status.accountOptins.sms
-                    groupement = status.accountOptins.groupement
-                    emailPartner = status.accountOptins.emailPartner
-                    smsPartner = status.accountOptins.smsPartner
-                    emailItm = status.accountOptins.emailItm
-                    smsItm = status.accountOptins.smsItm
-                }
-                optouts {
-                    communication = status.accountOptOuts.communications
-                    navigation = status.accountOptOuts.navigation
-                    cibling = status.accountOptOuts.cibling
-                }
-            })
-        } else {
-            Completable.complete()
-        }
+                accountService.updateAccount(
+                    authProfile.accountId,
+                    AccountRequestBuilder.createAccountRequest {
+                        optins {
+                            email = status.accountOptins.email
+                            mail = status.accountOptins.mail
+                            shareDetails = status.accountOptins.shareDetails
+                            sms = status.accountOptins.sms
+                            groupement = status.accountOptins.groupement
+                            emailPartner = status.accountOptins.emailPartner
+                            smsPartner = status.accountOptins.smsPartner
+                            emailItm = status.accountOptins.emailItm
+                            smsItm = status.accountOptins.smsItm
+                        }
+                        optouts {
+                            communication = status.accountOptOuts.communications
+                            navigation = status.accountOptOuts.navigation
+                            cibling = status.accountOptOuts.cibling
+                        }
+                    }
+                )
+            } else {
+                Completable.complete()
+            }
 
         val newsletterCompletable = if (status.accountOptins.email == true) {
             newsletterService.updateNewsletterIfNecessary(status.newsletterOptions)
@@ -95,7 +127,7 @@ class UpdateOptInsUseCase(private val accountService: AccountService,
         }
 
         return accountCompletable
-                .andThen(newsletterCompletable)
+            .andThen(newsletterCompletable)
     }
 
     private fun hasSmsIssue(status: OptinStatus, account: Account): Boolean = when {
@@ -105,6 +137,11 @@ class UpdateOptInsUseCase(private val accountService: AccountService,
     }
 }
 
-class NoMobilePhoneNumberException : Exception("User's phone number is missing or is not a mobile phone number")
+class NoMobilePhoneNumberException :
+    Exception("User's phone number is missing or is not a mobile phone number")
 
-data class OptinStatus(val accountOptins: Optins, val accountOptOuts: OptOuts, val newsletterOptions: NewsletterOptions)
+data class OptinStatus(
+    val accountOptins: Optins,
+    val accountOptOuts: OptOuts,
+    val newsletterOptions: NewsletterOptions
+)

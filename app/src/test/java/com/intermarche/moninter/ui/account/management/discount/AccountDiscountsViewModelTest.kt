@@ -12,13 +12,15 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class AccountDiscountsViewModelTest {
 
-    @Mock private lateinit var coupons: AccountCouponsViewModel
-    @Mock private lateinit var codes: AccountDiscountCodesViewModel
+    @Mock
+    private lateinit var coupons: AccountCouponsViewModel
+
+    @Mock
+    private lateinit var codes: AccountDiscountCodesViewModel
 
     private val viewModel by lazy {
         AccountDiscountsViewModel(coupons, codes)
     }
-
 
     @Before
     fun setUp() {

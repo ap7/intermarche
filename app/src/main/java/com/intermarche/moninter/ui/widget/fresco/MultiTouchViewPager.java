@@ -2,10 +2,11 @@ package com.intermarche.moninter.ui.widget.fresco;
 
 
 import android.content.Context;
-import androidx.annotation.NonNull;
-import androidx.viewpager.widget.ViewPager;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
+
+import androidx.annotation.NonNull;
+import androidx.viewpager.widget.ViewPager;
 
 /*
  * Created by Alexander Krol (troy379) on 29.08.16.

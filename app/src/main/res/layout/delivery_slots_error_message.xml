@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView
-    style="@style/AppTheme.TextAppearance.Warning"
+<TextView style="@style/AppTheme.TextAppearance.Warning"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,4 +7,4 @@
     android:paddingLeft="@dimen/value_16dp"
     android:paddingRight="@dimen/value_16dp"
     android:paddingTop="@dimen/value_8dp"
-    android:text="@string/closed_rayon_error_message"/>
+    android:text="@string/closed_rayon_error_message" />

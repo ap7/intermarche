@@ -5,7 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.*
+import java.util.Locale
 
 class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
 
@@ -13,15 +13,27 @@ class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
         var res = resources.getString(R.string.delivery_services_provider_fees_description_base)
 
         if (deliveryMethod.hasLocationExtraCost) {
-            res += resources.getString(R.string.delivery_services_provider_fees_location,
-                    PriceFormatter.format(Locale.FRANCE, currency, deliveryMethod.locationExtraCostAmount),
-                    deliveryMethod.floorType.toString())
+            res += resources.getString(
+                R.string.delivery_services_provider_fees_location,
+                PriceFormatter.format(
+                    Locale.FRANCE,
+                    currency,
+                    deliveryMethod.locationExtraCostAmount
+                ),
+                deliveryMethod.floorType.toString()
+            )
         }
 
         if (deliveryMethod.hasVolumeExtraCost) {
-            res += resources.getString(R.string.delivery_services_provider_fees_volume,
-                    PriceFormatter.format(Locale.FRANCE, currency, deliveryMethod.volumeExtraCostAmount),
-                    deliveryMethod.volumeExtraCost.toString())
+            res += resources.getString(
+                R.string.delivery_services_provider_fees_volume,
+                PriceFormatter.format(
+                    Locale.FRANCE,
+                    currency,
+                    deliveryMethod.volumeExtraCostAmount
+                ),
+                deliveryMethod.volumeExtraCost.toString()
+            )
         }
 
         res += resources.getString(R.string.delivery_services_provider_fees_partner)

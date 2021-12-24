@@ -16,7 +16,11 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>, val contactFormCache: Cache<Array<ContactFormTheme>>) : SavRepository {
+class NetworkSavRepository(
+    val savApi: SavApi,
+    val cache: Cache<Array<SavTheme>>,
+    val contactFormCache: Cache<Array<ContactFormTheme>>
+) : SavRepository {
 
     companion object {
         const val SAV_THEMES_CACHE_KEY = "SAV_THEMES_CACHE_KEY"
@@ -24,20 +28,23 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
     }
 
     override fun sendMessageToSav(clientId: String, sendMessageRequest: SendMessageRequest) =
-            savApi.sendMessageToSav(clientId = clientId, sendMessageRequestJson = sendMessageRequest.toSendMessageRequestJson())
+        savApi.sendMessageToSav(
+            clientId = clientId,
+            sendMessageRequestJson = sendMessageRequest.toSendMessageRequestJson()
+        )
 
     override fun getThemesForSav(): Single<List<SavTheme>> {
         val savThemes = cache.get(SAV_THEMES_CACHE_KEY)
         return if (savThemes != null) {
             Single.just(savThemes.toList())
         } else savApi.getThemesForSav()
-                .map {
-                    it.listSavThemeJson.map { savTheme ->
-                        savTheme.toSavTheme()
-                    }
-                }.doOnSubscribe {
-                    cache.drop(SAV_THEMES_CACHE_KEY)
-                }.doOnSuccess { cache.put(SAV_THEMES_CACHE_KEY, it.toTypedArray()) }
+            .map {
+                it.listSavThemeJson.map { savTheme ->
+                    savTheme.toSavTheme()
+                }
+            }.doOnSubscribe {
+                cache.drop(SAV_THEMES_CACHE_KEY)
+            }.doOnSuccess { cache.put(SAV_THEMES_CACHE_KEY, it.toTypedArray()) }
     }
 
     override fun getContactFormThemes(): Single<List<ContactFormTheme>> {
@@ -45,24 +52,31 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
         return contactFormThemesCache?.let {
             Single.just(it.toList())
         } ?: savApi.getContactFormThemes()
-                .map {
-                    it.contactFormThemesJson.map { contactThemeJson ->
-                        contactThemeJson.toDomain()
-                    }
-                }.doOnSubscribe {
-                    contactFormCache.drop(SAV_CONTACT_FORM_CACHE_KEY)
-                }.doOnSuccess { contactFormCache.put(SAV_CONTACT_FORM_CACHE_KEY, it.toTypedArray()) }
+            .map {
+                it.contactFormThemesJson.map { contactThemeJson ->
+                    contactThemeJson.toDomain()
+                }
+            }.doOnSubscribe {
+                contactFormCache.drop(SAV_CONTACT_FORM_CACHE_KEY)
+            }.doOnSuccess { contactFormCache.put(SAV_CONTACT_FORM_CACHE_KEY, it.toTypedArray()) }
     }
 
-    override fun uploadContactForm(contactFormRequest: SavContactFormRequest, inputStream: InputStream?, filename: String?): Completable {
+    override fun uploadContactForm(
+        contactFormRequest: SavContactFormRequest,
+        inputStream: InputStream?,
+        filename: String?
+    ): Completable {
         var fileToSend: MultipartBody.Part? = null
         inputStream?.let {
-            val requestFile = inputStream.readBytes().toRequestBody("multipart/form-data".toMediaTypeOrNull())
+            val requestFile =
+                inputStream.readBytes().toRequestBody("multipart/form-data".toMediaTypeOrNull())
             fileToSend = MultipartBody.Part.createFormData("file", filename, requestFile)
         }
         return savApi.uploadContactForm(
-                demand = Gson().toJson(contactFormRequest.toJson()).toRequestBody("application/json".toMediaTypeOrNull()),
-                file = fileToSend)
+            demand = Gson().toJson(contactFormRequest.toJson())
+                .toRequestBody("application/json".toMediaTypeOrNull()),
+            file = fileToSend
+        )
     }
 
     override fun getPdvForSav(

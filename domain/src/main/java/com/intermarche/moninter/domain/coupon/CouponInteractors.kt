@@ -15,32 +15,35 @@ class ComputeAvailableCouponsAmountInteractor(private val userProfile: UserProfi
         if (allCoupons.isEmpty()) return 0.0
 
         val userStoreId = userProfile.getAccount()?.storeId
-                ?: throw IllegalStateException("A store should be set at that time")
+            ?: throw IllegalStateException("A store should be set at that time")
 
         return allCoupons
             .filter { it.storeId == userStoreId }
             .flatMap { it.coupons }
             .filter {
-                it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(now())
+                it.status == ACTIVE && it.deliveryModes.contains(deliveryMode) && it.endDate.isAfter(
+                    now()
+                )
             }
             .sumOf { it.amount }
     }
-
 }
 
 /**
  * Interactor that will fetch user coupons
  */
-class GetUserCouponsInteractor(private val couponRepository: CouponRepository, private val userProfile: UserProfile) {
+class GetUserCouponsInteractor(
+    private val couponRepository: CouponRepository,
+    private val userProfile: UserProfile
+) {
 
     fun getAllCoupons(): Single<List<StoreCoupons>> {
         val accountId = userProfile.getAuthProfile()?.accountId
-                ?: return Single.error(java.lang.IllegalStateException("An account should exist at that point !"))
+            ?: return Single.error(java.lang.IllegalStateException("An account should exist at that point !"))
 
         // No filter needed, all coupons are filtered by backend service
         // -> only AVAILABLE
         // -> only with expiration date in the future
         return couponRepository.getCoupons(accountId)
     }
-
 }

@@ -24,7 +24,6 @@ import org.mockito.Mockito.spy
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 
-
 @RunWith(JUnit4::class)
 class ConsentManagementCenterTest {
 
@@ -46,7 +45,6 @@ class ConsentManagementCenterTest {
         testActivity = spy(AppCompatActivity())
         given(testActivity.lifecycle).willReturn(lifecycle)
         consentManagementCenter = ConsentManagementCenter(testActivity, didomi)
-
 
         given(didomi.isReady).willReturn(true)
         given(didomi.addEventListener(any())).willCallRealMethod()

@@ -16,14 +16,15 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
     }
 
     private fun getError(throwable: BadRequestException): Throwable {
-        val errorObject = gson.fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
+        val errorObject =
+            gson.fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
         return when (errorObject?.code) {
-            //legacy 400 case
+            // legacy 400 case
             "PAYLINE_TRANSACTION_REFUSED" -> {
                 PaylineTransactionRefusedException(throwable)
             }
 
-            //V2 400 cases
+            // V2 400 cases
             "INVALID_ORDER_SNAPSHOT" -> {
                 InvalidOrderSnapshotException(throwable)
             }
@@ -47,7 +48,6 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
             else -> throwable
         }
     }
-
 }
 
 class PaylineTransactionRefusedException(throwable: Throwable) : Exception(throwable)

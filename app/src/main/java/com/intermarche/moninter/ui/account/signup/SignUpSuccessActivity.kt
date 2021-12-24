@@ -9,8 +9,10 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class SignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.signup_success_loyalty_message,
-                                                        actionLabel = R.string.signup_success_cta) {
+class SignUpSuccessActivity : SignUpSuccessBaseActivity(
+    signUpMessageRes = R.string.signup_success_loyalty_message,
+    actionLabel = R.string.signup_success_cta
+) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,9 +31,10 @@ class SignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.str
     }
 
     override val onAction = {
-        goTo(HomeActivity.createIntent(this).apply {
-            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        })
+        goTo(
+            HomeActivity.createIntent(this).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            }
+        )
     }
-
 }

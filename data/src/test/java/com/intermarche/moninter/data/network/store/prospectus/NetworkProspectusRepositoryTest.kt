@@ -68,6 +68,7 @@ class NetworkProspectusRepositoryTest {
             prospectusCache,
             prospectusListCache
         )
+        FeatureFlippingLocal.init(mockPrefs)
     }
 
     @Test

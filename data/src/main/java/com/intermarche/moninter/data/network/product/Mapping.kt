@@ -28,7 +28,6 @@ import com.intermarche.moninter.domain.product.filterOut
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter

@@ -29,7 +29,10 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.product.Data as ProductData
+import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.store.Data as StoreData
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -38,6 +41,8 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import java.util.Locale
+import java.util.Random
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -52,11 +57,6 @@ import org.mockito.junit.MockitoRule
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
-import java.util.Random
-import com.intermarche.moninter.ui.product.Data as ProductData
-import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
-import com.intermarche.moninter.ui.store.Data as StoreData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])

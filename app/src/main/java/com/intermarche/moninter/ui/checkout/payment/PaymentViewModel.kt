@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
+import com.intermarche.moninter.data.network.checkout.PaymentCardRefusedException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
 import com.intermarche.moninter.data.network.checkout.SessionExpiredException
@@ -411,7 +412,7 @@ class PaymentViewModel(
                 )
             )
 
-            // TODO 20211130 - RefusedPayment is on Validate, note Order request.
+            // TODO 20211130 - RefusedPayment is on Validate, not Order request.
             is RefusedPaymentException,
             is OnlinePaymentUnavailableException ->
                 singleEvent.pushEvent(
@@ -470,6 +471,11 @@ class PaymentViewModel(
                 is SessionExpiredException -> ShowErrorDialog(
                     R.string.payment_validation_error_session_expired_title,
                     R.string.payment_validation_error_session_expired_desc
+                )
+
+                is PaymentCardRefusedException -> ShowErrorDialog(
+                    R.string.payment_validation_error_card_refused_title,
+                    R.string.payment_validation_error_card_refused_desc
                 )
 
                 else -> ShowErrorMessage(R.string.payment_validation_error_drop)

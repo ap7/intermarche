@@ -750,6 +750,8 @@
     <string name="payment_validation_error_mean_of_payment_desc">Votre demande de paiement a été refusée, votre commande n\'a pas pu aboutir. Nous vous invitons à changer de moyen de paiement.</string>
     <string name="payment_validation_error_session_expired_title">Une erreur s\'est produite.</string>
     <string name="payment_validation_error_session_expired_desc"> Votre session de paiement a expiré. Nous vous invitions à réessayer.</string>
+    <string name="payment_validation_error_card_refused_title">Une erreur s\'est produite.</string>
+    <string name="payment_validation_error_card_refused_desc">Un problème est survenu, merci de vérifier les informations de votre carte ou de tenter le paiement avec une autre carte.</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

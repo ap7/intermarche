@@ -31,12 +31,6 @@
       "isEnabled": false
     },
     {
-      "id": "bon_plan",
-      "name": "Avantage Bon Plan",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "chatbot",
       "name": "Chatbot",
       "description": "",

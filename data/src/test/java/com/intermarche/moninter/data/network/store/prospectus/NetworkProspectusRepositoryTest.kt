@@ -68,8 +68,6 @@ class NetworkProspectusRepositoryTest {
             prospectusCache,
             prospectusListCache
         )
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
-        FeatureFlippingLocal.init(mockPrefs)
     }
 
     @Test
@@ -747,7 +745,6 @@ class NetworkProspectusRepositoryTest {
             )
         ).willAnswer { false }
 
-        given(FeatureFlippingConfig.isBonPlanEnabled()).willAnswer { false }
         val p1 = Json().prospectusProduct1
 
         val response = listOf(p1).toResponse()

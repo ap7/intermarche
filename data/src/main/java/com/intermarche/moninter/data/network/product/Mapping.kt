@@ -212,9 +212,7 @@ internal fun ProductJson.BenefitJson.toBenefit(
         in BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(dataFormatter)
         in BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(dataFormatter)
         BENEFIT_CATEGORY_PROSPECTUS -> toCurrentlyBenefit(dataFormatter)
-        in BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException(
-            "Benefit type not known $this"
-        )
+        in BENEFIT_CATEGORY_GOOD_DEAL -> toGOODDEALBenefit()
         else -> throw IllegalArgumentException("Benefit type not known $this")
     }
 

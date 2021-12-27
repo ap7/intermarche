@@ -2,8 +2,8 @@ package com.intermarche.moninter.uitests
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -91,8 +91,8 @@ class `05_Checkout` : BaseTest() {
 
         clickOn("11:00 - 12:00")
 
-        waitUntilActivityVisible<CheckoutRecapActivity>(mandatory = true)
-        takeScreenshot("CheckoutRecapActivity")
+        // waitUntilActivityVisible<CheckoutRecapActivity>(mandatory = true)
+        // takeScreenshot("CheckoutRecapActivity")
 
         clickOn(R.id.footer_button)
 

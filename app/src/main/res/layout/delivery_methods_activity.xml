@@ -28,13 +28,13 @@
             android:layout_height="?attr/actionBarSize"
             android:elevation="0dp" />
 
-        <!-- marginTop and marginBottom gives space to the Toolbar and the (optional) Footer -->
-        <androidx.coordinatorlayout.widget.CoordinatorLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginTop="?attr/actionBarSize"
-            layoutMarginBottom="@{viewModel.cartFooterVisible ? @dimen/value_56dp : 0 }"
-            tools:context=".ui.checkout.delivery.DeliveryMethodsActivity">
+	<!-- marginTop and marginBottom gives space to the Toolbar and the (optional) Footer -->
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+		android:layout_marginTop="?attr/actionBarSize"
+		android:layout_marginBottom="@dimen/value_56dp"
+        tools:context=".ui.checkout.delivery.DeliveryMethodsActivity">
 
             <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/delivery_methods_appbar"
@@ -43,14 +43,14 @@
                 app:layout_constraintBottom_toTopOf="@+id/delivery_methods_viewpager"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <include
-                    android:id="@+id/cart_header"
-                    layout="@layout/cart_header"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_scrollFlags="scroll"
-                    app:viewModel="@{methodsViewModel.cartHeaderViewModel}"
-                    android:visibility="@{viewModel.cartHeaderVisible ? View.VISIBLE : View.GONE}" />
+			<include
+				android:id="@+id/cart_header"
+				layout="@layout/cart_header"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				app:layout_scrollFlags="scroll"
+				app:viewModel="@{methodsViewModel.cartHeaderViewModel}"
+				/>
 
                 <com.google.android.material.tabs.TabLayout
                     android:id="@+id/delivery_methods_tablayout"
@@ -72,14 +72,14 @@
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-        <include
-            layout="@layout/cart_footer_view"
-            app:viewModel="@{viewModel.cartFooterViewModel}"
-            android:id="@+id/cart_footer"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/value_56dp"
-            android:layout_gravity="bottom"
-            android:visibility="@{viewModel.isCartFooterVisible ? View.VISIBLE : View.GONE}" />
+	<include
+		layout="@layout/cart_footer_view"
+		app:viewModel="@{viewModel.cartFooterViewModel}"
+		android:id="@+id/cart_footer"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_56dp"
+		android:layout_gravity="bottom"
+		/>
 
         <FrameLayout
             android:id="@+id/progress_deleting"

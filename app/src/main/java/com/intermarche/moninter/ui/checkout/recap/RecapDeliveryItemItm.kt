@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.recap
+package com.intermarche.moninter.ui.checkout.recap
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatActivity

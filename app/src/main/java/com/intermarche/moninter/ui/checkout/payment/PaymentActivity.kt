@@ -19,27 +19,23 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
-import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.KEY_ERROR
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.RESULT_ERROR
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent
-import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.composable.InfoCard
@@ -55,11 +51,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class PaymentActivity :
-    CheckoutFlowActivity(
-        if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
-        else R.layout.payment_activity_premkpv2
-    ),
-    DialogInterface.OnDismissListener {
+    CheckoutFlowActivity(R.layout.payment_activity), DialogInterface.OnDismissListener {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
@@ -77,12 +69,7 @@ class PaymentActivity :
     /*       Fields       */
     /* ****************** */
 
-    @Deprecated("")
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-
-    @Inject
-    lateinit var paymentViewModelFactory: PaymentViewModelFactory
+    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private val paymentViewModel: PaymentViewModel by viewModels<PaymentViewModel> { paymentViewModelFactory }
     private val bindings by bind<ViewDataBinding>(R.id.payment_activity)
@@ -124,18 +111,6 @@ class PaymentActivity :
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        if (paymentViewModel.isOldFooter) {
-            initCheckoutFooter(
-                actionNameResource = R.string.payment_footer_action,
-                isDisplayingCartSummary = false
-            ) { paymentViewModel.order() }
-            paymentViewModel.isLoading.observe(
-                this,
-                Observer {
-                    if (it) footerView?.startLoading() else footerView?.stopLoading()
-                }
-            )
-        }
 
         bindings.setVariable(BR.viewModel, paymentViewModel)
         bindings.lifecycleOwner = this
@@ -203,7 +178,7 @@ class PaymentActivity :
                     showBusinessExceptionDialog(
                         getStringI18N(it.title),
                         getStringI18N(it.message),
-                        cta = getStringI18N(string.close_dialog),
+                        cta = getStringI18N(R.string.close_dialog),
                         iconId = null
                     )
 
@@ -258,26 +233,18 @@ class PaymentActivity :
                 }
                 is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(
                     this,
-                    getStringI18N(string.interaction_mkp_payment_state),
-                    getStringI18N(string.interaction_timeout)
+                    getStringI18N(R.string.interaction_mkp_payment_state),
+                    getStringI18N(R.string.interaction_timeout)
                 )
 
                 is SingleEvent.TagOrderSuccess -> {
-                    tagManager.sendOrderConfirmation(
-                        itmOrderId = it.itmOrderId,
-                        totalPrice = it.totalPrice,
-                        orderType = it.orderType,
-                        itmOrderValue = it.itmOrderValue,
-                        orderId = it.orderId,
-                        items = it.cartItmItems
-                    )
+                    tagManager.sendOrderConfirmation(itmOrderId = it.itmOrderId, totalPrice = it.totalPrice, orderType = it.orderType, itmOrderValue = it.itmOrderValue, orderId = it.orderId, items = it.cartItmItems)
                     it.orderData?.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
                         val isSuccess = order.status == SENT_BO
                         tagManager.tagEvent(
                             this,
-                            getStringI18N(string.interaction_mkp_payment_state),
-                            "${
-                            getStringI18N(
+                            getStringI18N(R.string.interaction_mkp_payment_state),
+                            "${getStringI18N(
                                 if (isSuccess) R.string.interaction_success else R.string.interaction_error
                             )
                             }::${order.seller.name?.toSlugify()}"
@@ -384,21 +351,6 @@ class PaymentActivity :
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)
-            }
-        }
-    }
-
-    private fun showRetryPaymentDialog() {
-        dialog = showAlertDialog {
-            setTitle("Retry Paiment")
-            setMessage("Réessayer avec :")
-            setPositiveButton("Paiement à la reception") { dialog, _ ->
-                paymentViewModel.retryPaymentDriveOrder(false)
-                dialog.dismiss()
-            }
-            setNegativeButton("Réessayer paiment en ligne") { dialog, _ ->
-                paymentViewModel.retryPaymentDriveOrder(true)
-                dialog.dismiss()
             }
         }
     }

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout.recap
+package com.intermarche.moninter.ui.checkout.orderrecap
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R

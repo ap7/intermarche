@@ -3,10 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder" />
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder" />
     </data>
 
     <LinearLayout

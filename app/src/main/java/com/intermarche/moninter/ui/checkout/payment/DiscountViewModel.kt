@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
 import com.intermarche.moninter.domain.discount.Type
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -22,9 +21,7 @@ class DiscountViewModel(
     private val reductionsUseCase: UseItmReductionsUseCase,
     private val resources: AndroidResources
 ) : AutobindedViewModel {
-    override val layout: Int = if (FeatureFlippingConfig.isMkpV2Enabled())
-        R.layout.payment_discount_view
-    else R.layout.payment_discount_view_premkpv2
+    override val layout: Int = R.layout.payment_discount_view
     override val variable: Int = BR.model
 
     /**
@@ -180,7 +177,7 @@ class DiscountViewModel(
             benefitCodeValue.set(previousBenefitCode.code)
             onChangeDiscountActive(true)
         } else {
-            isDiscountActive.set(!FeatureFlippingConfig.isMkpV2Enabled())
+            isDiscountActive.set(false)
         }
     }
 

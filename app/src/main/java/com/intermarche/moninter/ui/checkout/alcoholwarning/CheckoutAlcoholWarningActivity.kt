@@ -3,22 +3,16 @@ package com.intermarche.moninter.ui.checkout.alcoholwarning
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutWarningActivityBinding
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -63,21 +57,7 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
         displayUpAsBack(true)
         toolbar?.setNavigationOnClickListener { onBackPressed() }
 
-        if (actViewModel.isOldFooter) {
-            val footerView = FooterCartView(
-                bindings.shoppingCartFooter as ViewGroup,
-                actionNameResource = R.string.checkout_warning_footer_next_action,
-                isDisplayingCartSummary = true,
-                actionCart = actViewModel::onClickOk
-            )
-
-            intent.getParcelableExtra<ShoppingCartSummary?>(CART_SUMMARY_PARAM)?.let {
-                val viewModel = it.toUiShoppingCartSummary(AndroidResources(this))
-                footerView.update(viewModel.priceLabel, viewModel.itemCountLabel)
-            }
-        }
-
-        actViewModel.actionNextActivity.observe(this, Observer { if (it) goToNextStep() })
+        actViewModel.actionNextActivity.observe(this) { if (it) goToNextStep() }
     }
 
     private fun goToNextStep() {
@@ -97,7 +77,6 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
 class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
-    val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
     var footerViewModel = CartFooterViewModel(
         price = totalCommandUseCase.totalPayable.toLiveData(),
         count = MutableLiveData(totalCommandUseCase.count),

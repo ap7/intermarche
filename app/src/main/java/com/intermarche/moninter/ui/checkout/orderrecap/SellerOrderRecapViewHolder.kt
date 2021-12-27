@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout.recap
+package com.intermarche.moninter.ui.checkout.orderrecap
 
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -16,8 +16,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProv
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
-import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class SellerOrderRecapViewHolder(

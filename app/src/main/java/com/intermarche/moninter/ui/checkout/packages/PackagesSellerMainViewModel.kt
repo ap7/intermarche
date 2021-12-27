@@ -8,8 +8,8 @@ import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
-import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.toLiveData

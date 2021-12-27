@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.recap
+package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase

@@ -9,15 +9,11 @@ import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
-import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -47,24 +43,21 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
-import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
-import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.CheckoutFlowViewModelFactory
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
+import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
-import com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModelFactory
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressViewModelFactory
+import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
-import com.intermarche.moninter.ui.recap.RecapAddressViewModelFactory
-import com.intermarche.moninter.ui.recap.RecapDeliveryViewModelFactory
 import dagger.Module
 import dagger.Provides
 
@@ -73,55 +66,12 @@ class CheckoutModule {
 
     @CheckoutScope
     @Provides
-    fun provideCheckoutViewModel(
-        checkoutInfosRepository: CheckoutInfosRepository,
-        deliveries: Deliveries,
-        userProfile: UserProfile,
-        couponRepository: CouponRepository,
-        storeRepository: StoreRepository,
-        upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
-        shoppingCartSummary: ShoppingCartSummary,
+    fun provideCheckoutFlowViewModelFactory(
         shoppingCart: ShoppingCart,
-        placeOrderService: PlaceOrderService,
-        orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
-        storesManager: UserStoresManager,
-        androidResources: AndroidResources,
-        usualProductsRepository: ProductSearchRepository,
-        getDeliveriesUseCase: GetDeliveriesUseCase,
-        userSession: UserSession,
-        onlinePreferences: OnlinePreferences,
-        luckyCartUseCase: LuckyCartUseCase,
-        tagManager: TagManager,
-        @OrderErrorQualifier orderErrorMapper: ErrorMapper,
-        paymentUseCase: PaymentUseCase
-    ): CheckoutViewModel {
-        return CheckoutViewModel(
-            checkoutInfosRepository = checkoutInfosRepository,
-            checkoutMethods = deliveries.itmDeliveryMethods,
-            packages = deliveries.mkpDeliveryMethods,
-            couponRepository = couponRepository,
-            upsertShippingAddressInteractor = upsertShippingAddressInteractor,
-            storeRepository = storeRepository,
-            shoppingCartSummary = shoppingCartSummary,
-            shoppingCart = shoppingCart,
-            placeOrderService = placeOrderService,
-            orderAnimationsInteractor = orderRecapAnimationsInteractor,
-            userProfile = userProfile,
-            storesManager = storesManager,
-            androidResources = androidResources,
-            country = france,
-            usualProductsRepository = usualProductsRepository,
-            getDeliveriesUseCase = getDeliveriesUseCase,
-            userSession = userSession,
-            onlinePreferences = onlinePreferences,
-            tagContext = tagManager.tagContext,
-            luckyCartUseCase = luckyCartUseCase,
-            tagManager = tagManager,
-            orderErrorMapper = orderErrorMapper,
-            paymentUseCase = paymentUseCase
-        ).apply {
-            saveStartTime()
-        }
+        userProfile: UserProfile
+    ): CheckoutFlowViewModelFactory {
+        // TODO: 20211216 - start timer when entering tunnel.
+        return CheckoutFlowViewModelFactory(shoppingCart, userProfile)
     }
 
     @Provides
@@ -300,7 +250,6 @@ class CheckoutModule {
         orderRecapUseCase: OrderRecapUseCase,
         shoppingCartSummary: ShoppingCartSummary,
         shoppingCart: ShoppingCart,
-        orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
         userStoresManager: UserStoresManager,
         orderTotalCommandUseCase: TotalCommandUseCase,
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -316,7 +265,6 @@ class CheckoutModule {
         orderRecapUseCase,
         shoppingCartSummary,
         shoppingCart,
-        orderRecapAnimationsInteractor,
         userStoresManager,
         orderTotalCommandUseCase,
         chooseDeliveryUseCase,

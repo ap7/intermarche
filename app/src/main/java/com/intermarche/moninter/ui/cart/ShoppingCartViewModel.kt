@@ -514,6 +514,10 @@ class ShoppingCartViewModel(
             .onErrorReturn { emptyList() }
     }
 
+    fun saveStartCheckoutTime() {
+        userProfile.saveTimeStartTunnel(System.currentTimeMillis())
+    }
+
     interface Listener : ShoppingCartAnimationsListener
 }
 

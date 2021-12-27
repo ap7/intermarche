@@ -2,10 +2,7 @@
 <layout>
 
     <data>
-
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.checkout.recap.OderRecapBottomInfoViewHolder" />
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.orderrecap.OderRecapBottomInfoViewHolder" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"

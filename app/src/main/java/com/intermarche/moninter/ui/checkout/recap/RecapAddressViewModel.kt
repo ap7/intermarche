@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.recap
+package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
@@ -11,8 +11,8 @@ import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.checkout.recap.toFormattedAddress
-import com.intermarche.moninter.ui.recap.RecapAddressRedirections.FinishLaunchStepOne
+import com.intermarche.moninter.ui.checkout.orderrecap.toFormattedAddress
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.FinishLaunchStepOne
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign

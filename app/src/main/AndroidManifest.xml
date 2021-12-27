@@ -222,16 +222,6 @@
             android:label="@string/checkout_authentication_title"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.checkout.CheckoutRecapActivity"
-            android:label="@string/checkout_recap_title"
-            android:theme="@style/ToolbarLowerCase"
-            android:windowSoftInputMode="adjustPan"
-            android:screenOrientation="sensorPortrait" />
-        <activity
-            android:name=".ui.checkout.recap.OrderRecapActivity"
-            android:theme="@style/AppTheme.Modal"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
             android:label="@string/shipping_addresses_title"
             android:screenOrientation="sensorPortrait" />
@@ -249,6 +239,14 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.checkout.delivery.DeliveryMethodsActivity"
+            android:label="@string/checkout_delivery_methods_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.checkout.recap.RecapAddressActivity"
+            android:label="@string/checkout_delivery_methods_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.checkout.recap.RecapDeliveryDetailsActivity"
             android:label="@string/checkout_delivery_methods_title"
             android:screenOrientation="sensorPortrait" />
         <activity
@@ -560,14 +558,6 @@
         <activity
             android:name=".ui.checkout.packages.PackagesSellerActivity"
             android:label="Retrait et créneaux"
-            android:screenOrientation="sensorPortrait" />
-        <activity
-            android:name=".ui.recap.RecapDeliveryDetailsActivity"
-            android:label="@string/recap_delivery_title"
-            android:screenOrientation="sensorPortrait" />
-        <activity
-            android:name=".ui.recap.RecapAddressActivity"
-            android:label="@string/recap_address_title"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.search.ScanStoreNoEcommerceEmptyStateActivity"

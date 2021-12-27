@@ -4,17 +4,17 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.ViewGroup
+import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.di.DaggerComponentInjector
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import java.lang.Exception
+import javax.inject.Inject
 import timber.log.Timber
 
 abstract class CheckoutFlowActivity(
@@ -25,10 +25,10 @@ abstract class CheckoutFlowActivity(
     remoteConfigFetchEnabled: Boolean = false
 ) : PagerViewBaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
 
-    abstract var viewModel: CheckoutViewModel
+    @Inject
+    lateinit var checkoutFlowViewModelFactory: CheckoutFlowViewModelFactory
 
-    protected var footerView: FooterCartView? = null
-
+    private val viewModel by viewModels<CheckoutFlowViewModel>() { checkoutFlowViewModelFactory }
     private var mustShowPopupInactivity = false
 
     companion object {
@@ -65,12 +65,9 @@ abstract class CheckoutFlowActivity(
     override fun onResume() {
         super.onResume()
         if (sendEcomCheckoutProgress) {
-            tagManager.sendCheckoutStepECom(this, viewModel.shoppingCart.getItems(ITM).toList())
+            tagManager.sendCheckoutStepECom(this, viewModel.getItmItems())
         }
-        if (footerView?.isDisplayingCartSummary == true)
-            viewModel.cartFooter().apply {
-                footerView!!.update(viewModel.totalPayableLabel(), itemCountLabel)
-            }
+
         mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()
         Timber.e(mustShowPopupInactivity.toString())
         if (checkUserInActivity && mustShowPopupInactivity) {
@@ -95,27 +92,11 @@ abstract class CheckoutFlowActivity(
         tagContext.updateUserDeliveryPartnerProperties(null)
         tagContext.updateStoreDeliveryPartners()
         tagContext.updateStoreSelectedSlotDeliveryPartners()
-        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)
         tagManager.sendAbortCheckout()
         finish()
         goTo(ShoppingCartActivity.createIntent(this))
-    }
-
-    protected fun initCheckoutFooter(
-        actionNameResource: Int,
-        isDisplayingCartSummary: Boolean,
-        footerAction: () -> Unit
-    ) {
-        findViewById<ViewGroup>(R.id.shopping_cart_footer)?.run {
-            footerView = FooterCartView(
-                this,
-                actionNameResource = actionNameResource,
-                isDisplayingCartSummary = isDisplayingCartSummary,
-                actionCart = footerAction
-            )
-        }
     }
 
     private fun showPopupInActivity() {

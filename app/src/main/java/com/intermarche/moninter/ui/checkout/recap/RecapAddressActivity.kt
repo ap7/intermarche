@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.recap
+package com.intermarche.moninter.ui.checkout.recap
 
 import android.app.Activity
 import android.content.Context
@@ -13,13 +13,12 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.FinishLaunchStepOne
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_REQUEST_UPDATE
-import com.intermarche.moninter.ui.recap.RecapAddressRedirections.FinishLaunchStepOne
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -31,10 +30,6 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
-
-    // No need for this model
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
 
     @Inject
     lateinit var viewModelFactory: RecapAddressViewModelFactory

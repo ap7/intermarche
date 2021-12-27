@@ -18,7 +18,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.RESULT_ERROR
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -43,9 +42,6 @@ class PaymentWebViewActivity :
     }
 
     private val webView by bindView<WebView>(R.id.payment_webview)
-
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
 
     @Inject
     lateinit var crashlyticsExceptionReporter: ExceptionReporter

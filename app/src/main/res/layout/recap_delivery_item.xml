@@ -2,12 +2,8 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
-
-        <import type="android.view.View" />
-
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.recap.RecapDeliveryItemItm" />
+        <import type="android.view.View"/>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm" />
     </data>
 
 
@@ -171,18 +167,17 @@
                     android:gravity="end"
                     android:textStyle="bold"
                     android:text="@{model.details.getDeliveryFeeAmount(context)}"
-                    tools:text="189,90 €" />
+                    tools:text="189,90 €"/>
             </TableRow>
 
             <!-- Preparation fees -->
-            <TableRow
-                visible="@{model.details.hasPreparationFees &amp;&amp; model.isOrderRecap}"
+            <TableRow visible="@{model.details.hasPreparationFees &amp;&amp; model.isOrderRecap}"
                 android:layout_marginBottom="@dimen/value_4dp">
 
                 <TextView
                     android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
                     style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/recap_fees_preparation" />
+                    android:text="@string/recap_fees_preparation"/>
 
                 <TextView
                     android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"

@@ -20,16 +20,12 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_S
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.RecapAddress
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
-import com.intermarche.moninter.ui.recap.RecapAddressActivity
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -47,6 +43,7 @@ class DeliveryMethodsActivity :
 
     companion object {
         const val INSTRUCTIONS_REQUEST_CODE = 1601
+        const val SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE = 1738
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
         const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
         const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
@@ -57,9 +54,6 @@ class DeliveryMethodsActivity :
 
     @Inject
     lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
-
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
 
     private val mainViewModel: DeliveryMethodsMainViewModel by viewModels() { viewModelFactory }
 
@@ -141,7 +135,6 @@ class DeliveryMethodsActivity :
             object : ViewPager2.OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
                     deliveryMethodsViewModel.onPageSelected(position)
-                    viewModel.onDeliveryMethodSelection()
                 }
             })
     }
@@ -167,7 +160,6 @@ class DeliveryMethodsActivity :
     }
 
     fun clear() {
-        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         tagManager.sendCancelTimeSlot()
     }
@@ -189,13 +181,6 @@ class DeliveryMethodsActivity :
                     goTo(PackagesSellerActivity.createIntent(this))
                 } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             }
-            is CheckoutRecap -> goTo(
-                CheckoutRecapActivity.createIntent(
-                    this,
-                    redirection.showMessageDelete
-                ),
-                INSTRUCTIONS_REQUEST_CODE
-            )
             is RecapAddress -> goTo(
                 RecapAddressActivity.createIntent(this),
                 INSTRUCTIONS_REQUEST_CODE

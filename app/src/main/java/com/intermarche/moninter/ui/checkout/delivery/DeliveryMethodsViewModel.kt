@@ -27,16 +27,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.BackToCart
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.CheckoutRecap
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.ClosedShelf
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.PopupBag
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.RecapAddress
-import com.intermarche.moninter.ui.checkout.isAboveMinimumOrder
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.shared.composable.EmptyStateModel
 import com.intermarche.moninter.ui.store.delivery.toTitle
@@ -66,9 +57,6 @@ class DeliveryMethodsMainViewModel(
 ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
-
-    val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
-    val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
     val actionNavigate = LiveEvent<DeliveryMethodsRedirections>()
 
@@ -199,7 +187,7 @@ class DeliveryMethodsMainViewModel(
         selectedTimeSlot.value = Pair(accessMode, timeSlot.id)
 
         if (timeSlot.rayonTimeSlots.isNotEmpty()) {
-            actionNavigate.pushEvent(ClosedShelf)
+            actionNavigate.pushEvent(DeliveryMethodsRedirections.ClosedShelf)
             return
         }
 
@@ -219,11 +207,7 @@ class DeliveryMethodsMainViewModel(
                 )
             }
 
-            if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-                goToNextScreen()
-            } else {
-                isValid.value = true
-            }
+            isValid.value = true
         }
     }
 
@@ -233,7 +217,7 @@ class DeliveryMethodsMainViewModel(
             accessMode = selectedTimeSlot.value?.first,
             successCallback = {
                 if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
-                    actionNavigate.pushEvent(MKPPackagesSeller(doFinish = true))
+                    actionNavigate.pushEvent(DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true))
                     return@retryStepOne
                 }
                 val accessMode = selectedTimeSlot.value?.first
@@ -257,8 +241,8 @@ class DeliveryMethodsMainViewModel(
         }
 
         return chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
-            if (!deliveryMethod.isAboveMinimumOrder(getCartPrice())) {
-                EmptyStateModel(
+            if (deliveryMethod.minAmount > getCartPrice()) {
+                return EmptyStateModel(
                     title = getStringI18N(
                         R.string.delivery_empty_state_title,
                         PriceFormatter.format(price = deliveryMethod.minAmount)
@@ -280,7 +264,7 @@ class DeliveryMethodsMainViewModel(
                     },
                     imageRef = imageRef,
                     primaryActionLabel = R.string.payment_max_volume_cta,
-                    primaryAction = { actionNavigate.pushEvent(BackToCart) }
+                    primaryAction = { actionNavigate.pushEvent(DeliveryMethodsRedirections.BackToCart) }
                 )
             }
         }
@@ -296,22 +280,18 @@ class DeliveryMethodsMainViewModel(
 
     fun goToNextScreen() {
         if (ownBagsUseCase.userHasToChoose()) {
-            actionNavigate.pushEvent(PopupBag)
+            actionNavigate.pushEvent(DeliveryMethodsRedirections.PopupBag)
             return
         }
 
         val servicesProviders = chooseDeliveryUseCase.getDeliveryServiceProviders()
 
-        val next = if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
-            DeliveryServiceProviders
-        } else if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            if (chooseDeliveryUseCase.hasMkpDeliveries) {
-                MKPPackagesSeller()
-            } else {
-                RecapAddress
-            }
+        val next = if (servicesProviders.size > 1) {
+            DeliveryMethodsRedirections.DeliveryServiceProviders
+        } else if (chooseDeliveryUseCase.hasMkpDeliveries) {
+            DeliveryMethodsRedirections.MKPPackagesSeller()
         } else {
-            CheckoutRecap(showMessageDelete)
+            DeliveryMethodsRedirections.RecapAddress
         }
 
         actionNavigate.pushEvent(next)
@@ -335,7 +315,6 @@ class DeliveryMethodsMainViewModel(
 sealed class DeliveryMethodsRedirections {
     object DeliveryServiceProviders : DeliveryMethodsRedirections()
     class MKPPackagesSeller(val doFinish: Boolean = false) : DeliveryMethodsRedirections()
-    class CheckoutRecap(val showMessageDelete: Boolean) : DeliveryMethodsRedirections()
     object RecapAddress : DeliveryMethodsRedirections()
     object PopupBag : DeliveryMethodsRedirections()
     object ClosedShelf : DeliveryMethodsRedirections()

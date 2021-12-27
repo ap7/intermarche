@@ -3,10 +3,8 @@
     xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
-
-        <variable
-            name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.recap.OderRecapBenefitsInfoViewHolder" />
+        <variable name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.orderrecap.OderRecapBenefitsInfoViewHolder" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

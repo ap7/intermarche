@@ -16,7 +16,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
@@ -46,9 +45,6 @@ class PELWebViewActivity :
     @Inject
     lateinit var paymentValidationViewModelFactory: PaymentValidationViewModelFactory
     val paymentValidationViewModel: PaymentValidationViewModel by viewModels { paymentValidationViewModelFactory }
-
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
 
     @Inject
     lateinit var crashlyticsExceptionReporter: ExceptionReporter

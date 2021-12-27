@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
@@ -37,8 +36,6 @@ class DeliveryServicesProvidersViewModel(
 
     val chosenPartnerLabel: String?
         get() = chooseDeliveryUseCase.getDeliveryServiceMetadatasById(selectedDeliveryProviderId.value)?.label
-    val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
-    val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
     var cartHeaderViewModel: CartHeaderViewModel = CartHeaderViewModel(
         sellerId = ITM_SELLER_ID,
@@ -90,10 +87,6 @@ class DeliveryServicesProvidersViewModel(
     private fun onClickItem(partnerId: String) {
         selectedDeliveryProviderId.postValue(partnerId)
         chooseDeliveryUseCase.setDeliveryServiceProvider(partnerId)
-
-        if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-            goToNextActivity()
-        }
     }
 
     enum class NextActivityType {
@@ -104,15 +97,12 @@ class DeliveryServicesProvidersViewModel(
     val nextActivityToDisplay = MutableLiveData<NextActivityType>()
     private fun goToNextActivity() {
         val next: NextActivityType
-        if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            if (chooseDeliveryUseCase.hasMkpDeliveries) {
-                next = NextActivityType.MKP_PACKAGES_SELLER
-            } else {
-                next = NextActivityType.CHECKOUT_RECAP_ACTIVITY
-            }
+        if (chooseDeliveryUseCase.hasMkpDeliveries) {
+            next = NextActivityType.MKP_PACKAGES_SELLER
         } else {
             next = NextActivityType.CHECKOUT_RECAP_ACTIVITY
         }
+
         nextActivityToDisplay.postValue(next)
     }
 }

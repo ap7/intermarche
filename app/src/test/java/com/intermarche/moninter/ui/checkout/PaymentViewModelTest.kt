@@ -29,7 +29,6 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -124,40 +123,6 @@ class PaymentViewModelTest {
             shoppingCart = mock(),
             incidentsUseCase = incidentsUseCase
         )
-    }
-
-    @Test
-    fun should_update_payment_details_when_totalpayable_value_changed() {
-        // Given
-        val olderDetails = viewModel.paymentDetails.get()
-        val totalPayable = BehaviorSubject.createDefault(20.0)
-        given(totalCommandUseCase.totalPayable).willReturn(totalPayable)
-
-        viewModel = PaymentViewModel(
-            userProfile,
-            itmReductionsUseCase,
-            paymentMethodUseCase = paymentMethodUseCase,
-            totalCommandUseCase = totalCommandUseCase,
-            checkoutAddressesUseCase = checkoutAddressesUseCase,
-            paymentUseCase = paymentUseCase,
-            getOrderValidationUseCase = getOrderValidationUseCase,
-            resources = AndroidResources(RuntimeEnvironment.application),
-            getCheckoutStockChangedUseCase = mock(),
-            formValidator = mock(),
-            chooseDeliveryUseCase = mock(),
-            shoppingCartSummary = mock(),
-            recapUseCase = mock(),
-            orderRecapUseCase = mock(),
-            shoppingCart = mock(),
-            incidentsUseCase = incidentsUseCase
-        )
-
-        // When
-        totalPayable.onNext(19.0)
-
-        // Then
-        val newerDetails = viewModel.paymentDetails.get()
-        assertThat(newerDetails).isNotSameAs(olderDetails)
     }
 
     @Test

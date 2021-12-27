@@ -78,6 +78,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             setMessage(R.string.delivery_drive24_cumbersome_recap_delete_dialog_msg)
             setCancelable(false)
             setPositiveButton(R.string.delete) { dialog, _ ->
+                activityViewModel.deleteCumbersomeProducts()
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }

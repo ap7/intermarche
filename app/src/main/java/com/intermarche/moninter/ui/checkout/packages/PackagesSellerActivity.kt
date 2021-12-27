@@ -12,10 +12,9 @@ import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
-import com.intermarche.moninter.ui.recap.RecapAddressActivity
-import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
+import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -25,9 +24,6 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
         fun createIntent(source: Context): Intent =
             Intent(source, PackagesSellerActivity::class.java)
     }
-
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
 
     @Inject
     lateinit var viewModelFactory: PackagesSellerMainViewModelFactory
@@ -73,8 +69,8 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (resultCode == CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
-            setResult(CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+        if (resultCode == SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
+            setResult(SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
             finish()
         } else {
             super.onActivityResult(requestCode, resultCode, data)

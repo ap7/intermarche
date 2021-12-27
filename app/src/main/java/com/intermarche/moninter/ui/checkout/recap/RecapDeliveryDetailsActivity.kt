@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.recap
+package com.intermarche.moninter.ui.checkout.recap
 
 import android.content.Context
 import android.content.Intent
@@ -8,8 +8,7 @@ import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -22,12 +21,7 @@ class RecapDeliveryDetailsActivity :
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
 
-    // No need for this model
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-
-    @Inject
-    lateinit var viewModelFactory: RecapDeliveryViewModelFactory
+    @Inject lateinit var viewModelFactory: RecapDeliveryViewModelFactory
     lateinit var recapDeliveryViewModel: RecapDeliveryViewModel
 
     private val bindings by bind<ActivityRecapDeliveryDetailsBinding>(R.id.recap_delivery_details_activity)

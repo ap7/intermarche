@@ -61,33 +61,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
+import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.GotoEditBillingAddress
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.GotoHome
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.GotoOrderRecap
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.GotoPayboxWebview
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.GotoPaylineWebview
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.OpenUrl
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowBackToCartError
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowBackToCartErrorDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowError
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowErrorDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowErrorMessage
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowLoyaltyExceededDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowPelIncident
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowRetryPaymentDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowShoppingCartStockChangedDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowUnavailableTimeSlotDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.ShowUnsynchronizedCartDialog
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.TagOrderFailedTimeout
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.TagOrderSuccess
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent.TagPlaceOrder
-import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -185,7 +164,7 @@ class PaymentViewModel(
         chooseDeliveryUseCase.hasMkpDeliveries
     ) { url ->
         singleEvent.pushEvent(
-            OpenUrl(url)
+            SingleEvent.OpenUrl(url)
         )
     }
 
@@ -199,7 +178,7 @@ class PaymentViewModel(
         paymentMethodUseCase = paymentMethodUseCase
     )
 
-    val itmCartHeaderViewModel = if (FeatureFlippingConfig.isMkpV2Enabled() && hasItmDeliveries) {
+    val itmCartHeaderViewModel = if (hasItmDeliveries) {
         CartHeaderViewModel(
             sellerId = ITM_SELLER_ID,
             sellerName = ITM_SELLER_NAME,
@@ -211,14 +190,13 @@ class PaymentViewModel(
         )
     } else null
 
-    val itmPaymentDeliveryFeesViewModel =
-        if (FeatureFlippingConfig.isMkpV2Enabled() && hasItmDeliveries) {
-            PaymentDeliveryFeesViewModel(
-                chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) },
-                paymentMethodUseCase.itmFees
-            )
-        } else null
+    val itmPaymentDeliveryFeesViewModel = if (hasItmDeliveries) {
+        PaymentDeliveryFeesViewModel(
+            chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+            chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) },
+            paymentMethodUseCase.itmFees
+        )
+    } else null
 
     val scrollToChild = ObservableInt(-1)
 
@@ -228,7 +206,6 @@ class PaymentViewModel(
     val vouchersAmount get() = itmReductionsUseCase.vouchersAmount
     val cashbackAmount get() = itmReductionsUseCase.cashbackAmount
 
-    val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
     val isLoading = MutableLiveData<Boolean>(false)
 
     var footerViewModel = CartFooterViewModel(
@@ -318,7 +295,7 @@ class PaymentViewModel(
             isLoading.value = false
             return
         }
-        singleEvent.pushEvent(TagPlaceOrder)
+        singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
         val serviceProvider = chooseDeliveryUseCase.getSelectedDeliveryServiceProvider()
 
         val observable = if (isOnlinePayment()) {
@@ -341,11 +318,11 @@ class PaymentViewModel(
                     paymentRedirectionUrl = url
                     singleEvent.pushEvent(
                         if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
-                            GotoPaylineWebview(url, isCashbackUsed())
-                        else GotoPayboxWebview(url, isCashbackUsed())
+                            SingleEvent.GotoPaylineWebview(url, isCashbackUsed())
+                        else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
                     )
                 } else {
-                    singleEvent.pushEvent(GotoOrderRecap)
+                    singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
                 }
                 // Tags
                 if (!isOnlinePayment()) {
@@ -369,15 +346,19 @@ class PaymentViewModel(
         ) {
             showRetryPaymentElements()
         } else when (throwable) {
-            is UnavailableProductException -> singleEvent.pushEvent(ShowUnsynchronizedCartDialog)
+            is UnavailableProductException -> singleEvent.pushEvent(SingleEvent.ShowUnsynchronizedCartDialog)
             is StockChangedProductsCheckout -> singleEvent.pushEvent(
-                ShowShoppingCartStockChangedDialog(getCheckoutStockChangedUseCase.execute(throwable.productsId))
+                SingleEvent.ShowShoppingCartStockChangedDialog(
+                    getCheckoutStockChangedUseCase.execute(
+                        throwable.productsId
+                    )
+                )
             )
-            is UnavailableTimeSlotException -> singleEvent.pushEvent(ShowUnavailableTimeSlotDialog)
-            is LoyaltyBalanceExceededException -> singleEvent.pushEvent(ShowLoyaltyExceededDialog)
+            is UnavailableTimeSlotException -> singleEvent.pushEvent(SingleEvent.ShowUnavailableTimeSlotDialog)
+            is LoyaltyBalanceExceededException -> singleEvent.pushEvent(SingleEvent.ShowLoyaltyExceededDialog)
 
             is MaxVolumeExceededException -> singleEvent.pushEvent(
-                ShowBackToCartErrorDialog(
+                SingleEvent.ShowBackToCartErrorDialog(
                     titleRes = R.string.information,
                     message = getStringI18N(
                         R.string.payment_max_volume_dialog_error_msg,
@@ -386,7 +367,7 @@ class PaymentViewModel(
                 )
             )
             is MaxAmountExceededException -> singleEvent.pushEvent(
-                ShowBackToCartErrorDialog(
+                SingleEvent.ShowBackToCartErrorDialog(
                     titleRes = R.string.information,
                     message = getStringI18N(
                         R.string.payment_max_amount_dialog_error_msg,
@@ -396,7 +377,7 @@ class PaymentViewModel(
             )
 
             is MinAmountNotReachedException -> singleEvent.pushEvent(
-                ShowBackToCartErrorDialog(
+                SingleEvent.ShowBackToCartErrorDialog(
                     titleRes = R.string.information,
                     message = getStringI18N(
                         R.string.payment_min_amount_dialog_error_msg,
@@ -406,7 +387,7 @@ class PaymentViewModel(
             )
 
             is OnlinePaymentNotSupportedException -> singleEvent.pushEvent(
-                ShowErrorDialog(
+                SingleEvent.ShowErrorDialog(
                     titleRes = R.string.payment_validation_error_mean_of_payment_title,
                     messageRes = R.string.payment_validation_error_mean_of_payment_desc
                 )
@@ -416,14 +397,14 @@ class PaymentViewModel(
             is RefusedPaymentException,
             is OnlinePaymentUnavailableException ->
                 singleEvent.pushEvent(
-                    ShowErrorDialog(
+                    SingleEvent.ShowErrorDialog(
                         titleRes = R.string.payment_validation_error_invalid_snapshot_title,
                         messageRes = R.string.payment_validation_error_invalid_snapshot_desc
                     )
                 )
 
             is UnavailableServiceException -> singleEvent.pushEvent(
-                GotoHome(action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP)
+                SingleEvent.GotoHome(action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP)
             )
 
             is OrderErrorNeedReturnToCart -> {
@@ -433,11 +414,11 @@ class PaymentViewModel(
                         PaymentActivity::class.simpleName.toString()
                     )
                 }
-                singleEvent.pushEvent(ShowBackToCartError(throwable))
+                singleEvent.pushEvent(SingleEvent.ShowBackToCartError(throwable))
             }
 
             else -> {
-                singleEvent.pushEvent(ShowError(throwable.cause ?: throwable))
+                singleEvent.pushEvent(SingleEvent.ShowError(throwable.cause ?: throwable))
             }
         }
     }
@@ -457,28 +438,28 @@ class PaymentViewModel(
                 is InvalidOrderSnapshotException,
                 is RefusedPaymentException,
                 is MissingTokenException ->
-                    ShowErrorDialog(
+                    SingleEvent.ShowErrorDialog(
                         R.string.payment_validation_error_invalid_snapshot_title,
                         R.string.payment_validation_error_invalid_snapshot_desc
                     )
 
                 is OnlinePaymentNotSupportedException,
-                is RefusedPaymentCardException -> ShowErrorDialog(
+                is RefusedPaymentCardException -> SingleEvent.ShowErrorDialog(
                     R.string.payment_validation_error_mean_of_payment_title,
                     R.string.payment_validation_error_mean_of_payment_desc
                 )
 
-                is SessionExpiredException -> ShowErrorDialog(
+                is SessionExpiredException -> SingleEvent.ShowErrorDialog(
                     R.string.payment_validation_error_session_expired_title,
                     R.string.payment_validation_error_session_expired_desc
                 )
 
-                is PaymentCardRefusedException -> ShowErrorDialog(
+                is PaymentCardRefusedException -> SingleEvent.ShowErrorDialog(
                     R.string.payment_validation_error_card_refused_title,
                     R.string.payment_validation_error_card_refused_desc
                 )
 
-                else -> ShowErrorMessage(R.string.payment_validation_error_drop)
+                else -> SingleEvent.ShowErrorMessage(R.string.payment_validation_error_drop)
             }
         )
     }
@@ -488,23 +469,23 @@ class PaymentViewModel(
             showRetryPaymentElements()
         } else singleEvent.pushEvent(
             when (status) {
-                CBPaymentStatus.FAIL_SECURITY -> ShowErrorDialog(
+                CBPaymentStatus.FAIL_SECURITY -> SingleEvent.ShowErrorDialog(
                     R.string.payment_error_dialog_title_ko_security,
                     R.string.payment_error_dialog_desc_ko_security
                 )
-                CBPaymentStatus.FAIL -> ShowErrorDialog(
+                CBPaymentStatus.FAIL -> SingleEvent.ShowErrorDialog(
                     R.string.payment_error_dialog_title_ko,
                     R.string.payment_error_dialog_desc_ko
                 )
-                CBPaymentStatus.TIMEOUT -> ShowErrorDialog(
+                CBPaymentStatus.TIMEOUT -> SingleEvent.ShowErrorDialog(
                     R.string.payment_error_dialog_title_timeout,
                     R.string.payment_error_dialog_desc_timeout
                 )
-                CBPaymentStatus.ERROR -> ShowErrorDialog(
+                CBPaymentStatus.ERROR -> SingleEvent.ShowErrorDialog(
                     R.string.payment_error_dialog_title_error,
                     R.string.payment_error_dialog_desc_error
                 )
-                else -> ShowErrorDialog(
+                else -> SingleEvent.ShowErrorDialog(
                     R.string.payment_error_dialog_title_error,
                     R.string.payment_error_dialog_desc_error
                 )
@@ -514,7 +495,7 @@ class PaymentViewModel(
 
     private fun showRetryPaymentElements() {
         onlineErrorWarning.value = true
-        singleEvent.pushEvent(ShowRetryPaymentDialog)
+        singleEvent.pushEvent(SingleEvent.ShowRetryPaymentDialog)
     }
 
     // Paybox case.
@@ -523,43 +504,39 @@ class PaymentViewModel(
             return
         }
 
-        val orderRecap = if (FeatureFlippingConfig.isMkpV2Enabled())
-            OrderData(
-                id = orderId,
-                amount = totalCommandUseCase.totalPayableValue,
-                paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
-                // only one ITM order in this case.
-                orders = listOf(
-                    OrderResponse.Order(
-                        amount = totalCommandUseCase.totalPayableValue,
-                        id = orderId,
-                        backOfficeOrderId = orderId,
-                        catalog = CatalogType.PDV,
-                        deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
-                        discountCodeAmount = discountAmount,
-                        itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
-                        selectedPackage = null, // PDV delivery.
-                        seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
-                        shippingPrice = paymentMethodUseCase.getItmShippingFees(),
-                        status = OrderResponse.OrderStatus.SENT_BO,
-                        usedLoyaltyAmount = cashbackAmount,
-                        voucherAmount = vouchersAmount,
-                        valuations = null // Unused in PaymentRecap.
-                    )
-                ),
-                billingAddress = addressesViewModel.get()?.billingAddress,
-                shippingAddress = addressesViewModel.get()?.shippingAddress,
-                smsInfos = SmsInfos(
-                    recapUseCase.isDeliveryConfirmationOn,
-                    recapUseCase.phoneNumber
-                ),
-                valuations = Valorization(
-                    totalDiscount = shoppingCartSummary.valorization?.totalDiscount,
-                    totalLoyaltyCardBenefit = shoppingCartSummary.valorization?.totalLoyaltyBenefit,
-                    collectors = shoppingCartSummary.valorization?.collectors
-                        ?: emptyList()
+        val orderRecap = OrderData(
+            id = orderId,
+            amount = totalCommandUseCase.totalPayableValue,
+            paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
+            // only one ITM order in this case.
+            orders = listOf(
+                OrderResponse.Order(
+                    amount = totalCommandUseCase.totalPayableValue,
+                    id = orderId,
+                    backOfficeOrderId = orderId,
+                    catalog = CatalogType.PDV,
+                    deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
+                    discountCodeAmount = discountAmount,
+                    itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
+                    selectedPackage = null, // PDV delivery.
+                    seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
+                    shippingPrice = paymentMethodUseCase.getItmShippingFees(),
+                    status = OrderResponse.OrderStatus.SENT_BO,
+                    usedLoyaltyAmount = cashbackAmount,
+                    voucherAmount = vouchersAmount,
+                    valuations = null // Unused in PaymentRecap.
                 )
-            ) else null
+            ),
+            billingAddress = addressesViewModel.get()?.billingAddress,
+            shippingAddress = addressesViewModel.get()?.shippingAddress,
+            smsInfos = SmsInfos(recapUseCase.isDeliveryConfirmationOn, recapUseCase.phoneNumber),
+            valuations = Valorization(
+                totalDiscount = shoppingCartSummary.valorization?.totalDiscount,
+                totalLoyaltyCardBenefit = shoppingCartSummary.valorization?.totalLoyaltyBenefit,
+                collectors = shoppingCartSummary.valorization?.collectors
+                    ?: emptyList()
+            )
+        )
 
         compositeDisposable += getOrderValidationUseCase.orderWasPaid(orderRecap, orderId)
             .subscribeOn(ItmSchedulers.computation())
@@ -581,7 +558,7 @@ class PaymentViewModel(
     fun onlinePaymentDone() {
         isOnlinePaymentRequested = false
         tagOrderSuccess()
-        singleEvent.pushEvent(GotoOrderRecap)
+        singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
     }
 
     /* *********************************************
@@ -625,7 +602,7 @@ class PaymentViewModel(
                 .subscribe({
                     singleEvent.pushEvent(
                         if (it.statusIncidents == LIVE) {
-                            ShowPelIncident(
+                            SingleEvent.ShowPelIncident(
                                 R.string.incidents_pel_title,
                                 if (shoppingCart.countUniqueMkp != 0)
                                     R.string.incidents_pel_with_payment_online_only
@@ -634,7 +611,7 @@ class PaymentViewModel(
                                 else R.string.incidents_pel_with_differents_payment_modes
                             )
                         } else {
-                            ShowPelIncident(
+                            SingleEvent.ShowPelIncident(
                                 R.string.incidents_pel_title_closed,
                                 R.string.incidents_pel_end
                             )
@@ -645,48 +622,21 @@ class PaymentViewModel(
                 })
         }
 
-        if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-            compositeDisposable += totalCommandUseCase.totalPayable
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    paymentDetails.set(
-                        PaymentDetailsViewModel(
-                            totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-                            paymentMethodUseCase.itmFees,
-                            itmReductionsUseCase.cashbackAmount,
-                            itmReductionsUseCase.discountAmount,
-                            itmReductionsUseCase.vouchersAmount
-                        )
-                    )
-                }
-        }
-
         // initAddresses
         compositeDisposable += checkoutAddressesUseCase.getCheckoutAddresses()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
-                if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    addressesViewModel.set(
-                        OrderRecapAddressesViewHolder(
-                            userProfile.getAccount()?.firstName,
-                            userProfile.getAccount()?.lastName,
-                            billingAddress = billingAddress,
-                            shippingAddress = shippingAddress,
-                            pickUpAddress = pickupAddress,
-                            isSectionHeaderVisible = true
-                        )
+                addressesViewModel.set(
+                    OrderRecapAddressesViewHolder(
+                        userProfile.getAccount()?.firstName,
+                        userProfile.getAccount()?.lastName,
+                        billingAddress = billingAddress,
+                        shippingAddress = shippingAddress,
+                        pickUpAddress = pickupAddress,
+                        isSectionHeaderVisible = true
                     )
-                } else {
-                    billingAddressViewModel.set(
-                        BillingUserAddressViewModel(
-                            billingAddress,
-                            { singleEvent.pushEvent(GotoEditBillingAddress(billingAddress)) },
-                            R.string.payment_billing_address
-                        )
-                    )
-                }
+                )
             }, { Timber.e(it) })
 
         if (hasItmDeliveries) {
@@ -714,25 +664,23 @@ class PaymentViewModel(
      *   Tags
      ***************/
     private fun tagOrderFailure(throwable: Throwable) {
-        if (FeatureFlippingConfig.isMkpV2Enabled() && throwable is UnavailableServiceException) {
-            singleEvent.pushEvent(TagOrderFailedTimeout)
+        if (throwable is UnavailableServiceException) {
+            singleEvent.pushEvent(SingleEvent.TagOrderFailedTimeout)
         }
     }
 
     private fun tagOrderSuccess() {
-        if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            singleEvent.pushEvent(
-                TagOrderSuccess(
-                    itmOrderId = orderRecapUseCase.getItmOrderId() ?: "",
-                    totalPrice = totalCommandUseCase.totalPayableValue,
-                    orderData = orderRecapUseCase.orderRecap,
-                    orderType = orderRecapUseCase.getOrderType(),
-                    cartItmItems = orderRecapUseCase.getItmSellerItems(),
-                    orderId = orderRecapUseCase.orderRecap?.id ?: "",
-                    itmOrderValue = orderRecapUseCase.itmOrderTotalAmount
-                )
+        singleEvent.pushEvent(
+            SingleEvent.TagOrderSuccess(
+                itmOrderId = orderRecapUseCase.getItmOrderId() ?: "",
+                totalPrice = totalCommandUseCase.totalPayableValue,
+                orderData = orderRecapUseCase.orderRecap,
+                orderType = orderRecapUseCase.getOrderType(),
+                cartItmItems = orderRecapUseCase.getItmSellerItems(),
+                orderId = orderRecapUseCase.orderRecap?.id ?: "",
+                itmOrderValue = orderRecapUseCase.itmOrderTotalAmount
             )
-        }
+        )
     }
 }
 

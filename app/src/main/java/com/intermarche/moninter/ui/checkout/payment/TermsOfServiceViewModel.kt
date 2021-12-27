@@ -9,7 +9,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.showMoreMenu
 
 class TermsOfServiceViewModel(
@@ -50,8 +49,6 @@ class TermsOfServiceViewModel(
 
     fun getCgvText(context: Context): String {
         val textRes = when {
-            !FeatureFlippingConfig.isMkpV2Enabled() -> R.string.payment_tos
-
             isMultipleCartsPresent() -> R.string.payment_tos_mixed
 
             hasItmCart -> R.string.payment_tos_itm

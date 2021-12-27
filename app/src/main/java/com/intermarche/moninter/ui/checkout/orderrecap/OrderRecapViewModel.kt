@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout.recap
+package com.intermarche.moninter.ui.checkout.orderrecap
 
 import android.content.Context
 import android.view.View
@@ -18,9 +18,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
-import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.toPreOrderStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -42,29 +40,24 @@ import com.intermarche.moninter.domain.checkout.newcheckout.isDriveMode
 import com.intermarche.moninter.domain.checkout.newcheckout.isShippingMode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
-import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
-import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.toUiCartBenefits
+import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
+import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
+import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
+import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
-import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
-import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.PARTIAL
-import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.SUCCESS
-import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.BiFunction
 import java.util.Locale
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import timber.log.Timber
@@ -75,7 +68,6 @@ class OrderRecapViewModel(
     val orderRecapUseCase: OrderRecapUseCase,
     val shoppingCartSummary: ShoppingCartSummary,
     val shoppingCart: ShoppingCart,
-    private val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -102,33 +94,17 @@ class OrderRecapViewModel(
     val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        paymentDetailsViewModel =
-            if (FeatureFlippingConfig.isMkpV2Enabled()) PaymentDetailsViewModel(
-                cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
-                fees = paymentMethodUseCase.itmFees,
-                couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
-                discountValue = orderRecap?.getItmOrder()?.discountCodeAmount ?: 0.0,
-                cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0
-            )
-            else PaymentDetailsViewModel(
-                orderTotalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-                paymentMethodUseCase.itmFees,
-                itmReductionsUseCase.cashbackAmount,
-                itmReductionsUseCase.discountAmount,
-                itmReductionsUseCase.vouchersAmount
-            )
+        paymentDetailsViewModel = PaymentDetailsViewModel(
+            cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
+            fees = paymentMethodUseCase.itmFees,
+            couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
+            discountValue = orderRecap?.getItmOrder()?.discountCodeAmount ?: 0.0,
+            cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0
+        )
 
         orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
-            uiCartBenefits = if (FeatureFlippingConfig.isMkpV2Enabled()) orderRecap?.valuations?.toPreOrderStatus()
-                ?.toUiCartBenefits(
-                    Locale.getDefault(),
-                    currency,
-                    userProfile.hasLoyaltyCard()
-                ) else shoppingCartSummary.valorization?.toUiCartBenefits(
-                Locale.getDefault(),
-                currency,
-                userProfile.hasLoyaltyCard()
-            ),
+            uiCartBenefits = orderRecap?.valuations?.toPreOrderStatus()
+                ?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()),
             isGrayBackground = true
         )
         addressesViewHolder = OrderRecapAddressesViewHolder(
@@ -139,27 +115,26 @@ class OrderRecapViewModel(
             pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null
         )
 
-        if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            disposables.add(
-                getLuckyCartGame()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { isLoading.set(true) }
-                    .doFinally {
-                        isLoading.set(false)
-                        pageVisibility.set(true)
-                        prepareViews()
-                    }
-                    .subscribe({ banner ->
-                        luckyCartBannerViewHolder =
-                            LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
-                                luckyCartUrl.postValue(url)
-                            })
-                    }, {
-                        Timber.e(it)
-                    })
-            )
-        }
+        disposables.add(
+            getLuckyCartGame()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally {
+                    isLoading.set(false)
+                    pageVisibility.set(true)
+                    prepareViews()
+                }
+                .subscribe({ banner ->
+                    luckyCartBannerViewHolder =
+                        LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
+                            luckyCartUrl.postValue(url)
+                        })
+                }, {
+                    Timber.e(it)
+                })
+        )
+
         recommendationUseCase.updateShouldShowCartRecommendation(true)
     }
 
@@ -275,24 +250,6 @@ class OrderRecapViewModel(
             .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun observeMkpItems(): Observable<Collection<Item>> {
-        val items = shoppingCart.getItems(cartType = MKP)
-        return Observable.just(items)
-    }
-
-    fun prepareLegacyRecap(onAnimationClick: (url: String) -> Unit): Single<Pair<Store, CheckoutShopAnimationsViewModel>> {
-        return Single.zip(
-            userStoresManager.getStoreOrError(),
-            orderRecapAnimationsInteractor.execute(
-                orderRecapUseCase.getItmOrderId()
-                    ?: ""
-            ),
-            BiFunction<Store, List<ShopAnimation>, Pair<Store, CheckoutShopAnimationsViewModel>> { store, animations ->
-                Pair(store, animations.toShopAnimationsViewModel(onAnimationClick))
-            }
-        )
-    }
-
     override fun onCleared() {
         super.onCleared()
         disposables.clear()
@@ -305,7 +262,6 @@ class OrderRecapViewModelFactory(
     val orderRecapUseCase: OrderRecapUseCase,
     val shoppingCartSummary: ShoppingCartSummary,
     val shoppingCart: ShoppingCart,
-    val orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -323,7 +279,6 @@ class OrderRecapViewModelFactory(
             orderRecapUseCase,
             shoppingCartSummary,
             shoppingCart,
-            orderRecapAnimationsInteractor,
             userStoresManager,
             orderTotalCommandUseCase,
             chooseDeliveryUseCase,
@@ -414,14 +369,14 @@ private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
 
-    val action = actions.firstOrNull() { it.type == URL }
+    val action = actions.firstOrNull() { it.type == ShopAnimationActionType.URL }
     return CheckoutShopAnimationViewModel(
         title = title,
         text = text,
         footer = footerText,
         actionName = action?.text
             ?: "",
-        imageUrl = images.firstOrNull { it.type == FOREGROUND }?.url,
+        imageUrl = images.firstOrNull { it.type == ShopAnimationImageType.FOREGROUND }?.url,
         action = {
             if (action != null) {
                 onAnimationClick(action.value)

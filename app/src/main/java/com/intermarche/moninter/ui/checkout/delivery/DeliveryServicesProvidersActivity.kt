@@ -3,19 +3,15 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
-import com.intermarche.moninter.ui.recap.RecapAddressActivity
-import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
+import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
+import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -32,11 +28,7 @@ class DeliveryServicesProvidersActivity :
         fun createIntent(source: Context) = source.intentFor<DeliveryServicesProvidersActivity>()
     }
 
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-
-    @Inject
-    lateinit var viewModelFactory: DeliveryServicesProvidersViewModelFactory
+    @Inject lateinit var viewModelFactory: DeliveryServicesProvidersViewModelFactory
 
     private lateinit var deliveryServicesProvidersViewModel: DeliveryServicesProvidersViewModel
     override fun injectAndInit(savedInstanceState: Bundle?) {
@@ -51,10 +43,7 @@ class DeliveryServicesProvidersActivity :
         binding.model = deliveryServicesProvidersViewModel
         binding.lifecycleOwner = this
 
-        deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(
-            this,
-            Observer { goToNextActivity(it) }
-        )
+        deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(this) { goToNextActivity(it) }
     }
 
     override fun onResume() {
@@ -63,8 +52,8 @@ class DeliveryServicesProvidersActivity :
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (resultCode == CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
-            setResult(CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+        if (resultCode == SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
+            setResult(SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
             finish()
         } else {
             super.onActivityResult(requestCode, resultCode, data)
@@ -87,14 +76,10 @@ class DeliveryServicesProvidersActivity :
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
-                if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    if (deliveryServicesProvidersViewModel.chooseDeliveryUseCase.isRecapForOneCart()) {
-                        RecapAddressActivity.createIntent(this)
-                    } else {
-                        RecapDeliveryDetailsActivity.createIntent(this)
-                    }
+                if (deliveryServicesProvidersViewModel.chooseDeliveryUseCase.isRecapForOneCart()) {
+                    RecapAddressActivity.createIntent(this)
                 } else {
-                    CheckoutRecapActivity.createIntent(this, false)
+                    RecapDeliveryDetailsActivity.createIntent(this)
                 }
         }
         goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)

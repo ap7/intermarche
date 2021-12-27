@@ -2,9 +2,7 @@ package com.intermarche.moninter.data.network.product
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -82,12 +80,6 @@ class BenefitMappingTest {
     @Test
     fun should_map_good_deal_benefit() {
         FeatureFlippingLocal.isTesting = true
-        given(
-            mockPreferences.getBoolean(
-                FeatureFlippingConfig.getBonPlanId(),
-                false
-            )
-        ).willAnswer { true }
         Truth.assertThat(data.json.goodDealBenefit.toBenefit())
             .isEqualTo(data.domain.goodDealBenefit)
     }

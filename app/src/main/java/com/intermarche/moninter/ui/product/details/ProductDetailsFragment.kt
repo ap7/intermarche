@@ -341,17 +341,25 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         )
 
-        viewModel.onEcoTaxClick.observe(
+        viewModel.onTaxClick.observe(
             viewLifecycleOwner,
-            Observer {
-                activity?.let {
-                    it.showAlertDialog {
-                        setTitle(it.resources.getString(R.string.product_details_eco_participaiton_title))
-                        setMessage(it.resources.getString(R.string.product_details_eco_participaiton_message))
-                        setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+                {taxType->
+                    if (taxType != null) {
+                        activity?.let {
+                            it.showAlertDialog {
+                                setTitle(taxType.title)
+                                setMessage(taxType.message)
+                                val actionText  = taxType.actionText
+                                if (actionText!=null){
+                                    setPositiveButton(actionText){_,_->
+                                        taxType.action?.invoke(it)
+                                    }
+                                }
+                                setNegativeButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+                            }
+                        }
                     }
                 }
-            }
         )
 
         viewModel.onShowStatePopup.observe(

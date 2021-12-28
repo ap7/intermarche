@@ -46,7 +46,8 @@ data class ProductDetails(
     val isPresentAlcoholProduct: Boolean? = false,
     var isFromZoom: Boolean = false,
     val repairIndex: String? = null,
-    val energyClass: String? = null
+    val energyClass: String? = null,
+    val privateCopyTax: Double? = null,
 ) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 @Parcelize
@@ -252,3 +253,6 @@ const val BIO_KEY_JSON = 69
 fun ProductDetails.hasNoAlimentaryLegalMention(): Boolean {
     return !energyClass.isNullOrBlank() || !repairIndex.isNullOrBlank()
 }
+
+
+const val PRIVATE_COPY_TAX_ID = "taxe_copie_privee"

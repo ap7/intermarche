@@ -167,4 +167,6 @@
     <color name="loyalty_divider">#ececec</color>
 
     <color name="black_eighty">#cc000000</color>
+    <!--tax-->
+    <color name="tax_text_color">#80000000</color>
 </resources>

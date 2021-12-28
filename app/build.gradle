@@ -426,6 +426,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION","\"https://www.culture.gouv.fr/Thematiques/Propriete-litteraire-et-artistique/Commission-pour-la-remuneration-de-la-copie-privee/Notice-explicative-relative-a-la-remuneration-pour-copie-privee-a-destination-des-acquereurs-de-supports-d-enregistrement-article-L.-311-4-1-du-co\""
 }
 
 private setupDefaultPTBuildConfig(variant) {
@@ -469,6 +470,8 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION",""
+
 }
 
 private setupDebugFRBuildConfig(variant) {

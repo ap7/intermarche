@@ -8,6 +8,7 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
+        <import type="com.intermarche.moninter.ui.product.details.TaxType"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -25,14 +26,15 @@
 
 
         <LinearLayout
+            android:id="@+id/linearLayout2"
             android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/textView16"
             app:layout_constraintHorizontal_bias="0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:orientation="vertical"
-            android:layout_height="wrap_content">
+            app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
                 android:id="@+id/linearLayout"
@@ -49,23 +51,23 @@
 
             <TextView
                 android:id="@+id/mention_prospectus"
+                visible="@{model.mentionProspectusVisibility}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/mention_prospectus_product"
-                android:textStyle="italic"
-                visible="@{model.mentionProspectusVisibility}"
-                android:textColor="@color/text_color_prospctus_mention" />
+                android:textColor="@color/text_color_prospctus_mention"
+                android:textStyle="italic" />
         </LinearLayout>
 
         <FrameLayout
+            android:id="@+id/product_details_shopping_cart"
+            visible="@{model.addToCartVisibility}"
+            android:layout_width="44dp"
+            android:layout_height="@dimen/value_40dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            visible="@{model.addToCartVisibility}"
-            android:id="@+id/product_details_shopping_cart"
-            tools:visibility="visible"
-            android:layout_width="44dp"
-            android:layout_height="@dimen/value_40dp">
+            tools:visibility="visible">
             <!-- Shopping Cart Quantity -->
 
             <Button
@@ -81,11 +83,11 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 android:gravity="center"
-                app:layout_constraintHorizontal_bias="1"
                 android:onClick="@{() -> model.openQuantityPicker()}"
                 android:padding="@dimen/value_4dp"
                 android:text="@{model.currentQuantity}"
                 android:transitionName="@string/shared_elt_picker_button"
+                app:layout_constraintHorizontal_bias="1"
                 tools:text="10"
                 tools:visibility="visible" />
             <!-- Shopping Cart Button -->
@@ -147,16 +149,27 @@
 
         <!-- EcoTaxe Price -->
         <TextView
-            android:id="@+id/textView16"
-            style="@style/AppTheme.TextAppearance.EcoPartStyle"
-            visible="@{model.priceVisibility &amp;&amp; model.ecoTaxPrice != null &amp;&amp; model.ecoTaxPrice != 0}"
+            android:id="@+id/eco_tax"
+            style="@style/AppTheme.TextAppearance.TaxTextStyle"
+            visible="@{model.priceVisibility &amp;&amp; model.ecoTaxPrice != null}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:onClick="@{() -> model.openEcoTaxInfoPopup()}"
+            android:onClick="@{() -> model.onTaxClicked(TaxType.DEEE)}"
             android:text="@{@string/product_details_eco_participation_amount_information(model.ecoTaxPrice)}"
             app:layout_constraintEnd_toEndOf="@+id/product_details_price"
             app:layout_constraintTop_toBottomOf="@+id/product_details_quantity_price"
             tools:text="Dont 1,43€ d'éco-part.(DEEE)" />
+        <TextView
+            android:id="@+id/private_copy_tax"
+            style="@style/AppTheme.TextAppearance.TaxTextStyle"
+            visible="@{model.priceVisibility &amp;&amp; model.privateCopyTax != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> model.onTaxClicked(TaxType.PRIVATE_COPY)}"
+            android:text="@{@string/product_details_private_copy_tax_information(model.privateCopyTax)}"
+            app:layout_constraintEnd_toEndOf="@+id/product_details_price"
+            app:layout_constraintTop_toBottomOf="@+id/eco_tax"
+            tools:text="Dont 1,43€ de copie privée" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

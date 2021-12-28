@@ -4,25 +4,7 @@ import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.details.Additive
-import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
-import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
-import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
-import com.intermarche.moninter.domain.product.details.NutritionFacts
-import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
-import com.intermarche.moninter.domain.product.details.OriginInfo
-import com.intermarche.moninter.domain.product.details.OriginInfosProductType
-import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductInfo
-import com.intermarche.moninter.domain.product.details.ProductInfoSection
-import com.intermarche.moninter.domain.product.details.ProductInformations
-import com.intermarche.moninter.domain.product.details.ProductInnitQualification
-import com.intermarche.moninter.domain.product.details.ProductNutriscore
-import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
-import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductNutritionSection
-import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 
@@ -57,7 +39,8 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
         customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels),
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled(),
         energyClass = energyClass,
-        repairIndex = repairIndex.toDomain()
+        repairIndex = repairIndex.toDomain(),
+        privateCopyTax = extension?.features?.sections?.firstOrNull { it.id == PRIVATE_COPY_TAX_ID }?.value?.toDoubleOrNull()
     )
 
 private fun RepairIndexJson?.toDomain(): String? {
@@ -105,7 +88,7 @@ private fun ProductInformationsJson?.toDomain(features: ProductFeaturesJson?) = 
 private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?): List<ProductInfoSection> {
     val listOfInformations = mutableListOf<ProductInfoSection>()
     listOfInformations.addAll(this.map { it.toDomain() })
-    features?.sections?.let { list ->
+    features?.sections?.filter { it.id != PRIVATE_COPY_TAX_ID }.let { list ->
         if (!list.isNullOrEmpty()) {
             listOfInformations.addAll(list.map { it.toDomain() })
         }
@@ -175,7 +158,7 @@ fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(
     id = id,
     type = type,
     label = label,
-    value = value
+    value = value.toString()
 )
 
 fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(

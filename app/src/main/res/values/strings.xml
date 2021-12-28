@@ -1543,9 +1543,15 @@
     <string name="product_details_add_to_shopping_list">Ajouter à une liste de courses</string>
     <string name="product_details_nutirscore_image_description">Le Nutri-Score vous informe sur la qualité nutritionnelle du produit. De A pour les produits les + favorables à E pour les produits – favorables sur le plan nutritionnel.</string>
     <!-- ecoParticipation-->
-    <string name="product_details_eco_participation_amount_information">Dont %s€ d\'éco-part.(DEEE)</string>
-    <string name="product_details_eco_participaiton_title">Eco participation</string>
-    <string name="product_details_eco_participaiton_message">Conformément à l’Article 17 du décret du 20 juillet 2005 dit décret DEEE, les consommateurs participent au financement de la filière de recyclage grâce à une éco participation. L’éco participation est applicable à tout produit électroménager et électrique.\n\nLes prix des Produits indiqué sur le Site Marchand comprennent, le cas échéant, le coût de l’éco participation à la charge du Client.</string>
+    <string name="product_details_eco_participation_amount_information">Dont %s d\'éco-part.(DEEE)</string>
+    <string name="product_details_eco_participaiton_title">L’éco-participation,\nc’est quoi ?</string>
+    <string name="product_details_eco_participaiton_message">Lorsque vous achetez un nouvel appareil électronique ou électrique et/ou ses accessoires associés, vous devez régler une éco-participation. Cette contribution est une obligation légale qui permet la collecte, le recyclage et l’élimination du produit en fin de vie. Son montant dépend du produit acheté.\n\nLa contribution est directement versée à un éco-organisme. En résumé, un petit geste pour vous mais un grand geste pour l’environnement. </string>
+    <string name="product_details_private_copy_tax_information">dont %s de copie privée</string>
+    <string name="product_details_private_copy_tax_title">La redevance pour copie privée, c’est quoi ?</string>
+    <string name="private_copy_tax_redirection">Voir la notice</string>
+    <string name="product_details_private_copy_tax_message">Lorsque vous achetez un support de stockage (clé USB, carte mémoire, disque dur, téléphone, ordinateur, etc.), une partie de son prix correspond à la redevance pour copie privée. Elle vous permet de copier des contenus que vous avez légalement acquis pour votre usage privé, comme par exemple enregistrer votre musique sur votre téléphone.\n\nCette redevance est reversée aux auteurs, artistes-interprètes et producteurs des œuvres copiées.\n\nPour plus d’informations, consultez la notice explicative.</string>
+
+
     <!-- product details image views content desctription-->
     <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>
     <string name="product_details_add_to_list_image_content_description">image du boutton ajouter un produit à une liste de course</string>

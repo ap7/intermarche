@@ -263,13 +263,14 @@
         <item name="android:paddingEnd">16dp</item>
     </style>
 
-    <style name="AppTheme.TextAppearance.EcoPartStyle">
-        <item name="android:textSize">8sp</item>
+    <style name="AppTheme.TextAppearance.TaxTextStyle">
+        <item name="android:textSize">12sp</item>
         <item name="android:gravity">center</item>
         <item name="android:drawableStart">@drawable/ic_information</item>
         <item name="android:drawablePadding">@dimen/value_4dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
+        <item name="android:textColor">@color/tax_text_color</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Checkout.Slot.Alert" parent="AppTheme.TextAppearance.Link">

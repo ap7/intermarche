@@ -14,8 +14,8 @@ class ItmConnectTokenProvider(
     private val authorizationService: AuthorizationService,
     private val reporter: ExceptionReporter
 ) : TokenProvider() {
-    override fun isUserConnected(): Boolean {
-        return authStateManager.containsState()
+    override fun isAuthorized(): Boolean {
+        return authStateManager.currentState.isAuthorized
     }
 
     override fun isTokenExpired(): Boolean {

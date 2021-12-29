@@ -58,9 +58,9 @@ class TokenProviderTest {
 
     @Test
     fun should_return_no_token() {
-        given(authStateManager.containsState()).willReturn(false)
+        given(authStateManager.currentState.isAuthorized).willReturn(false)
 
-        assertFalse(tokenProvider.isUserConnected())
+        assertFalse(tokenProvider.isAuthorized())
     }
 
     @Test

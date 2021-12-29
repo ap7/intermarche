@@ -52,7 +52,8 @@ class ItmInterceptor(
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        if (!tokenProvider.isUserConnected() || baseRequest.url.toString().contains("weborama")) {
+        val needToken = if (tokenProvider.isAuthorized()) true else onlinePreferences.containsAccount()
+        if (!needToken || baseRequest.url.toString().contains("weborama")) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
@@ -160,7 +161,7 @@ class ItmInterceptor(
         )
 
         abstract fun getAccessToken(): String?
-        abstract fun isUserConnected(): Boolean
+        abstract fun isAuthorized(): Boolean
         abstract fun isTokenExpired(): Boolean
     }
 }

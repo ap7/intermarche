@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -16,7 +17,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(MockitoJUnitRunner.Silent::class)
 class ItmInterceptorTest {
 
     private lateinit var mockServer: MockServer
@@ -28,6 +29,8 @@ class ItmInterceptorTest {
 
     @Mock
     private lateinit var tokenProvider: ItmInterceptor.TokenProvider
+    @Mock
+    private lateinit var onlinePreferences: OnlinePreferences
 
     @Before
     fun before() {
@@ -35,8 +38,10 @@ class ItmInterceptorTest {
         appVersion = "v1"
         platformId = "platformId"
         itmInterceptor =
-            ItmInterceptor(tokenProvider, Config(platformId, appVersion), mock(), mock(), mock())
-        given(tokenProvider.isUserConnected()).willAnswer { true }
+            ItmInterceptor(tokenProvider, Config(platformId, appVersion), mock(), onlinePreferences, mock())
+        given(tokenProvider.isAuthorized()).willAnswer { true }
+        given(onlinePreferences.containsAccount()).willAnswer { true }
+
         okHttpClient = OkHttpClient()
             .newBuilder()
             .addInterceptor(itmInterceptor)
@@ -82,7 +87,8 @@ class ItmInterceptorTest {
 
     @Test
     fun should_not_add_header_authorization_to_request_when_not_logged() {
-        given(tokenProvider.isUserConnected()).willAnswer { false }
+        given(tokenProvider.isAuthorized()).willAnswer { false }
+        given(onlinePreferences.containsAccount()).willAnswer { false }
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 

@@ -1050,17 +1050,7 @@ abstract class BaseActivity(
 
     open fun onSignOut() {}
 
-    fun goToScanActivity(ecommerce: Boolean = true) {
-        if (FeatureFlippingConfig.isScanExtendedEnabled()) {
-            goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
-        } else {
-            goTo(
-                Intent(this, SearchActivity::class.java).apply {
-                    putExtra(SearchActivity.ARG_START_SCAN, true)
-                }
-            )
-        }
-    }
+
 
     fun openEmailsApps() {
         val intent = Intent(Intent.ACTION_MAIN)
@@ -1152,5 +1142,18 @@ class MandatoryUpdateDialog : DialogFragment() {
     interface Delegate {
         fun onUpdate(url: String)
         fun onCancel()
+    }
+}
+
+
+fun Activity.goToScanActivity(ecommerce: Boolean = true) {
+    if (FeatureFlippingConfig.isScanExtendedEnabled()) {
+        goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
+    } else {
+        goTo(
+                Intent(this, SearchActivity::class.java).apply {
+                    putExtra(SearchActivity.ARG_START_SCAN, true)
+                }
+        )
     }
 }

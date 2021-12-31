@@ -47,6 +47,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersVi
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel

@@ -159,7 +159,7 @@ class SearchBarCodeScannerActivity :
                 lastEanScanned = ""
                 if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
                     barCodeviewModel.storeEan(it.first)
-                    showScanResult(ProductQuickViewFragment.newInstance(productDetails))
+                    showScanResult(ProductQuickViewFragment.newInstance(productDetails,true))
                 } else {
                     goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
                     if (!FeatureFlippingConfig.isScanExtendedEnabled()) {

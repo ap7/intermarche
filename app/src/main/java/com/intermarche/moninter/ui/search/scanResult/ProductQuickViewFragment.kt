@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsFragment
@@ -42,6 +43,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import javax.inject.Inject
+import kotlin.properties.Delegates
 
 class ProductQuickViewFragment : BottomSheetDialogFragment() {
     lateinit var binding: ProductQuickViewLayoutBinding
@@ -59,13 +61,16 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
     var toolbarExpanded = false
     var previousState = STATE_COLLAPSED
+    var scanScope by Delegates.notNull<Boolean>()
 
     companion object {
         const val PRODUCT_DETAILS_KEY = "product_details"
-        fun newInstance(productDetails: ProductDetails): ProductQuickViewFragment {
+        const val FROM_SCAN_KEY = "from scan"
+        fun newInstance(productDetails: ProductDetails, isFromScan: Boolean): ProductQuickViewFragment {
             return ProductQuickViewFragment().apply {
                 val bundle = Bundle()
                 bundle.putParcelable(PRODUCT_DETAILS_KEY, productDetails)
+                bundle.putBoolean(FROM_SCAN_KEY, isFromScan)
                 this.arguments = bundle
             }
         }
@@ -77,6 +82,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
+        scanScope = arguments?.getBoolean(FROM_SCAN_KEY, false) ?: false
         arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_KEY)?.let { productDetails ->
             viewModel = getViewModel {
                 productQuickViewViewModelFactory.supply(productDetails)
@@ -84,11 +90,15 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             shoppingCartToolbarViewModel =
                 shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
             shoppingCartToolbarViewModel.searchClicked.observe(
-                this,
-                Observer { searchType ->
-                    // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
-                    dismiss()
-                }
+                    this,
+                    Observer { searchType ->
+                        if (scanScope) {
+                            // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
+                            dismiss()
+                        }else{
+                            activity?.handleSearchType(searchType)
+                        }
+                    }
             )
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
             context?.let {

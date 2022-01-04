@@ -254,5 +254,4 @@ fun ProductDetails.hasNoAlimentaryLegalMention(): Boolean {
     return !energyClass.isNullOrBlank() || !repairIndex.isNullOrBlank()
 }
 
-
 const val PRIVATE_COPY_TAX_ID = "taxe_copie_privee"

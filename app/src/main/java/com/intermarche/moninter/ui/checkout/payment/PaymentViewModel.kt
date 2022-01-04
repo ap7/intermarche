@@ -11,8 +11,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
+import com.intermarche.moninter.data.network.checkout.InvalidPaymentCardException
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
-import com.intermarche.moninter.data.network.checkout.PaymentCardRefusedException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
 import com.intermarche.moninter.data.network.checkout.SessionExpiredException
@@ -454,9 +454,9 @@ class PaymentViewModel(
                     R.string.payment_validation_error_session_expired_desc
                 )
 
-                is PaymentCardRefusedException -> SingleEvent.ShowErrorDialog(
-                    R.string.payment_validation_error_card_refused_title,
-                    R.string.payment_validation_error_card_refused_desc
+                is InvalidPaymentCardException -> SingleEvent.ShowErrorDialog(
+                    R.string.payment_validation_error_invalid_card_title,
+                    R.string.payment_validation_error_invalid_card_desc
                 )
 
                 else -> SingleEvent.ShowErrorMessage(R.string.payment_validation_error_drop)

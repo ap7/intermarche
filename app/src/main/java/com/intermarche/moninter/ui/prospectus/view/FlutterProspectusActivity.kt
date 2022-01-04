@@ -311,7 +311,7 @@ class FlutterProspectusActivity :
     private fun showQuickView(zoomId: Int) {
         val productDetails = viewModel.getProductByZoomId(zoomId)
         if (productDetails != null) {
-            showQuickViewFragment(ProductQuickViewFragment.newInstance(productDetails,false))
+            showQuickViewFragment(ProductQuickViewFragment.newInstance(productDetails, false))
         }
     }
 

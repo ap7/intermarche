@@ -72,10 +72,10 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.*
 import java.util.concurrent.TimeUnit.*
 import kotlin.collections.ArrayList
+import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
@@ -466,9 +466,7 @@ open class ProductDetailsViewModel(
 
     fun onTaxClicked(taxType: TaxType) {
         onTaxClick.value = taxType
-
     }
-
 
     fun onInnitTopClicked() {
         innitTopClickedObservable.value = true
@@ -1319,11 +1317,18 @@ data class QuantityUpdateParams(
     val offerId: String?
 )
 
-enum class TaxType(val title: Int, val message: Int, val action: ((Activity) -> Unit)?, val actionText: Int?) {
+enum class TaxType(
+    val title: Int,
+    val message: Int,
+    val action: ((Activity) -> Unit)?,
+    val actionText: Int?
+) {
     DEEE(R.string.product_details_eco_participaiton_title, message = R.string.product_details_eco_participaiton_message, action = null, actionText = null),
-    PRIVATE_COPY(title = R.string.product_details_private_copy_tax_title,
-            message = R.string.product_details_private_copy_tax_message,
-            action = {
-                     it.openCustomTab(com.intermarche.moninter.BuildConfig.PRIVATE_TAX_REDIRECTION)
-            }, actionText = R.string.private_copy_tax_redirection)
+    PRIVATE_COPY(
+        title = R.string.product_details_private_copy_tax_title,
+        message = R.string.product_details_private_copy_tax_message,
+        action = {
+            it.openCustomTab(com.intermarche.moninter.BuildConfig.PRIVATE_TAX_REDIRECTION)
+        }, actionText = R.string.private_copy_tax_redirection
+    )
 }

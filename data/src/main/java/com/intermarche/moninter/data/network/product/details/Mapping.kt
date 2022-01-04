@@ -4,7 +4,26 @@ import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.details.Additive
+import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
+import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
+import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
+import com.intermarche.moninter.domain.product.details.NutritionFacts
+import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
+import com.intermarche.moninter.domain.product.details.OriginInfo
+import com.intermarche.moninter.domain.product.details.OriginInfosProductType
+import com.intermarche.moninter.domain.product.details.PRIVATE_COPY_TAX_ID
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductInfoSection
+import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductInnitQualification
+import com.intermarche.moninter.domain.product.details.ProductNutriscore
+import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductNutritionSection
+import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 

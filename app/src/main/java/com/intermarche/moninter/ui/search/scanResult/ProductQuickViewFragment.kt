@@ -90,15 +90,15 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             shoppingCartToolbarViewModel =
                 shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
             shoppingCartToolbarViewModel.searchClicked.observe(
-                    this,
-                    Observer { searchType ->
-                        if (scanScope) {
-                            // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
-                            dismiss()
-                        }else{
-                            activity?.handleSearchType(searchType)
-                        }
+                this,
+                Observer { searchType ->
+                    if (scanScope) {
+                        // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
+                        dismiss()
+                    } else {
+                        activity?.handleSearchType(searchType)
                     }
+                }
             )
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
             context?.let {

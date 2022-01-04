@@ -65,15 +65,15 @@ abstract class NavigableShoppingCartToolbarActivity(
         this.lifecycle.addObserver(shoppingCartToolbarViewModel)
         shoppingCartToolbarViewModel.searchClicked.observe(
             this,
-                { searchType ->
-                    handleSearchType(searchType)
-                }
+            { searchType ->
+                handleSearchType(searchType)
+            }
         )
         bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
     }
 }
 
-fun Activity.handleSearchType(searchType: SearchType?){
+fun Activity.handleSearchType(searchType: SearchType?) {
     searchType?.let {
         when (it) {
             SCAN_ONLY -> goToScanActivity()

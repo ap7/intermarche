@@ -343,23 +343,23 @@ open class ProductDetailsFragment : BaseFragment() {
 
         viewModel.onTaxClick.observe(
             viewLifecycleOwner,
-                {taxType->
-                    if (taxType != null) {
-                        activity?.let {
-                            it.showAlertDialog {
-                                setTitle(taxType.title)
-                                setMessage(taxType.message)
-                                val actionText  = taxType.actionText
-                                if (actionText!=null){
-                                    setPositiveButton(actionText){_,_->
-                                        taxType.action?.invoke(it)
-                                    }
+            { taxType ->
+                if (taxType != null) {
+                    activity?.let {
+                        it.showAlertDialog {
+                            setTitle(taxType.title)
+                            setMessage(taxType.message)
+                            val actionText = taxType.actionText
+                            if (actionText != null) {
+                                setPositiveButton(actionText) { _, _ ->
+                                    taxType.action?.invoke(it)
                                 }
-                                setNegativeButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
                             }
+                            setNegativeButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
                         }
                     }
                 }
+            }
         )
 
         viewModel.onShowStatePopup.observe(

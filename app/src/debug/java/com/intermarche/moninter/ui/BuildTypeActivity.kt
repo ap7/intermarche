@@ -45,6 +45,9 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
+import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
+import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
+import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProduct
 import com.intermarche.moninter.ui.shared.composable.DesignSystem
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
@@ -346,6 +349,15 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     title = "New feature",
                     view = view
                 ) { PreviewNewFeatureCompose() }
+                SecondaryDesignSystemView(title = "Tuiles Produit “Panier“", view = view) {
+                    PresentCartCellProduct()
+                }
+                SecondaryDesignSystemView(title = "Tuiles Produit “Alternative History“", view = view) {
+                    PresentAlternativeHistoryCellProduct()
+                }
+                SecondaryDesignSystemView(title = "Tuiles Produit “Encombrants“", view = view) {
+                    PresentCumbersomeCellProduct()
+                }
             }
         }
     }

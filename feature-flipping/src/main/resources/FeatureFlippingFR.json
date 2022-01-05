@@ -337,10 +337,10 @@
       "isEnabled": true
     },
     {
-      "id": "tech_mkp_cancel",
+      "id": "mkp_cancel",
       "name": "Cancel MkpOrder",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "courses_minute",

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.consomieux.bilanconso
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanConsoProductsScoreActivityBinding
@@ -132,4 +133,13 @@ class BilanConsoProductByScoreActivity :
                 }
             }
         }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return if (item.itemId == android.R.id.home) {
+            finish()
+            true
+        } else {
+            super.onOptionsItemSelected(item)
+        }
+    }
 }

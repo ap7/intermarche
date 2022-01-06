@@ -41,6 +41,10 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
         sharedPref.edit().putStringSet(key, newSet).apply()
     }
 
+    override fun save(key: String, value: Set<String>) {
+        sharedPref.edit().putStringSet(key, value).apply()
+    }
+
     override fun clear() {
         sharedPref.edit().clear().apply()
     }

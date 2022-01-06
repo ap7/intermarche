@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.SNACK_BAR_INFO_CART
+import com.intermarche.moninter.ui.cart.exceededitems.ShoppingCartScreen
 import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
@@ -63,6 +65,10 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                 }
             }
         })
+
+        findViewById<ComposeView>(R.id.compose_container).setContent {
+            ShoppingCartScreen(viewModel)
+        }
     }
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {

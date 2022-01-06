@@ -8,9 +8,13 @@
 
     <!-- TOOLBAR -->
     <include layout="@layout/toolbar" />
-
-    <com.intermarche.moninter.ui.CustomSwipeToRefresh
-        android:id="@+id/swipe_refresh_cart"
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/compose_container"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        />
+    <com.intermarche.moninter.ui.CustomSwipeToRefresh android:id="@+id/swipe_refresh_cart"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:focusableInTouchMode="true"

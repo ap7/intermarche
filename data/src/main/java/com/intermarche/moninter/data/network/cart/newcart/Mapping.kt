@@ -35,6 +35,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
@@ -193,7 +194,8 @@ fun ShoppingCartJsonV2.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = C
         ?: emptyList(),
     unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId }
         ?: emptyList(),
-    maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume
+    maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume,
+    exceededQuantities = invalid?.exceededQuantities?.map { it.toDomain() } ?: emptyList()
 )
 
 private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {
@@ -204,3 +206,31 @@ private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {
         collectorPictoUrl = vignettePicto
     )
 }
+
+fun ShoppingCartJsonV2.InvalidCartItemJson.toDomain(): Product = Product(
+    itemId = itemId,
+    imageUrl = images?.firstOrNull(),
+    imageUrls = images,
+    label = label ?: "",
+    brand = brand,
+    conditioning = conditioning,
+    itemParentId = parentItemId,
+    quantityIncrement = quantity ?: 0,
+
+    collector = null,
+    familyId = null,
+    firstQuantityIncrement = 0,
+    idProduit = "",
+    initialPrice = 0.0,
+    isAvailableInStore = false,
+    maxQuantityIncrementCount = maximumAllowedQuantity ?: 0,
+    pictograms = emptyList(),
+    pricePerUnit = 0.0,
+    priceUnitLabel = "",
+    privateData = null,
+    shelveId = null,
+    stock = availableStock ?: 0,
+    type = null,
+    universeId = null,
+    volume = 0
+)

@@ -8,7 +8,9 @@ import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.ui.shared.logic.SearchType.*
+import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
+import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
+import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject

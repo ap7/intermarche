@@ -12,9 +12,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
-import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

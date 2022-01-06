@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.compose
+package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -90,6 +90,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
+import kotlin.collections.ArrayList
 
 @Preview
 @Composable
@@ -261,7 +262,16 @@ fun CellProduct(
             val (image, textContent, catRef, box) = createRefs()
 
             // PRODUCT IMAGE
-            CreateImageProduct(this, cellModel.imageUrl, cellModel.isAvailable, image)
+            ProductImage(
+                imageUrl = cellModel.imageUrl,
+                isAvailable = cellModel.isAvailable,
+                modifier = Modifier
+                    .constrainAs(image) {
+                        top.linkTo(parent.top, margin = 32.dp)
+                        start.linkTo(parent.start, margin = DP_16)
+                    }
+                    .padding(bottom = DP_4, top = DP_8)
+            )
 
             // PRODUCT CATEGORY
             Text(
@@ -360,43 +370,30 @@ fun CreateVolumeContent(
 }
 
 @Composable
-fun CreateImageProduct(
-    constraintLayoutScope: ConstraintLayoutScope,
+fun ProductImage(
     imageUrl: String?,
-    isAvailable: Boolean,
-    image: ConstrainedLayoutReference
+    isAvailable: Boolean = true,
+    modifier: Modifier = Modifier
 ) {
-    constraintLayoutScope.apply {
-        val unavailable = createRef()
-
-        val modifierPicture = Modifier
-            .constrainAs(image) {
-                top.linkTo(parent.top, margin = 32.dp)
-                start.linkTo(parent.start, margin = DP_16)
-            }
-            .width(100.dp)
-            .height(100.dp)
-            .padding(bottom = DP_4, top = DP_8)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+    ) {
         LoadImage(
-            modifier = modifierPicture,
             url = imageUrl,
             placeholderRes = R.drawable.bg_product_placeholder,
-            errorRes = R.drawable.ic_product_error
+            errorRes = R.drawable.ic_product_error,
+            modifier = Modifier
+                .width(100.dp)
+                .height(100.dp)
         )
 
         if (!isAvailable) {
             Text(
                 text = stringResource(id = R.string.delivery_slot_picker_list_header_unavailable),
-                textAlign = TextAlign.Center,
                 fontFamily = RegularOpen,
                 fontSize = 12.sp,
                 modifier = Modifier
-                    .constrainAs(unavailable) {
-                        top.linkTo(image.top)
-                        start.linkTo(image.start)
-                        end.linkTo(image.end)
-                        bottom.linkTo(image.bottom)
-                    }
                     .background(
                         color = ItmColors.shadeWhite75,
                         RoundedCornerShape(4.dp)
@@ -502,38 +499,16 @@ fun CreateBasicProductInfos(
     cellModel: CellProductModelV2,
     modifier: Modifier
 ) {
-    val colorText =
-        if (cellModel.isAvailable) ItmColors.grey900 else ItmColors.grey400
+    val colorText = if (cellModel.isAvailable) ItmColors.grey900 else ItmColors.grey400
 
-    val brandAndLabel = buildAnnotatedString {
-        var regularFontInitialPos = 0
-        cellModel.brand?.let {
-            append(it)
-            addStyle(
-                SpanStyle(color = colorText, fontFamily = boldOpen),
-                start = 0,
-                end = it.length
-            )
-            append(" - ")
-            regularFontInitialPos = it.length + 1
-        }
-        append(cellModel.label)
-        addStyle(
-            SpanStyle(color = colorText, fontFamily = RegularOpen),
-            start = regularFontInitialPos,
-            end = this.length
-        )
-    }
     Column(modifier = modifier) {
-        Text(text = brandAndLabel, color = colorText)
-        cellModel.conditioning?.let {
-            Text(
-                text = it,
-                color = ItmColors.grey400,
-                fontFamily = RegularOpen,
-                fontSize = 14.sp
-            )
-        }
+        Description(
+            brand = cellModel.brand,
+            label = cellModel.label,
+            conditioning = cellModel.conditioning,
+            isAvailable = cellModel.isAvailable
+        )
+
         Text(
             text = cellModel.productOrigin,
             color = colorText,
@@ -553,6 +528,70 @@ fun CreateBasicProductInfos(
             CreateBenefits(cellModel.benefit)
         }
     }
+}
+
+@Composable
+fun Description(
+    brand: String?,
+    label: String,
+    conditioning: String?,
+    modifier: Modifier = Modifier,
+    isAvailable: Boolean = true
+) {
+    Column(
+        modifier = modifier
+    ) {
+        // Brand and Label
+        BrandAndLabel(
+            brand = brand,
+            label = label,
+            isAvailable = isAvailable
+        )
+
+        // conditionning
+        conditioning?.let {
+            Text(
+                text = it,
+                color = ItmColors.grey400,
+                fontFamily = RegularOpen
+            )
+        }
+    }
+}
+
+@Composable
+private fun BrandAndLabel(
+    brand: String?,
+    label: String,
+    modifier: Modifier = Modifier,
+    isAvailable: Boolean = true
+) {
+    val colorText = if (isAvailable) ItmColors.grey900 else ItmColors.grey400
+
+    val brandAndLabel = buildAnnotatedString {
+        var regularFontInitialPos = 0
+        brand?.let {
+            append(it)
+            addStyle(
+                SpanStyle(color = colorText, fontFamily = boldOpen),
+                start = 0,
+                end = it.length
+            )
+            append(" - ")
+            regularFontInitialPos = it.length + 1
+        }
+        append(label)
+        addStyle(
+            SpanStyle(color = colorText, fontFamily = RegularOpen),
+            start = regularFontInitialPos,
+            end = this.length
+        )
+    }
+    Text(
+        text = brandAndLabel,
+        color = colorText,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -720,25 +759,7 @@ fun CreateCartContent(
 
             // QUANTITY ORDERED
             if (shouldDisplayHistory(cellModel.renderingMode)) {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(ItmColors.grey50)
-                        .border(
-                            1.dp,
-                            color = ItmColors.grey200,
-                            RoundedCornerShape(6.dp)
-                        )
-                ) {
-                    Text(
-                        text = cellModel.quantityLabel,
-                        textAlign = TextAlign.Center,
-                        fontFamily = boldOpen,
-                        fontSize = 14.sp,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+                QuantityOrdered(cellModel.quantityLabel)
             }
 
             when (cellModel.renderingMode) {
@@ -835,33 +856,28 @@ fun CreateCartContent(
 }
 
 @Composable
-fun CreateQuantityOrderedContent(
-    constraintLayoutScope: ConstraintLayoutScope,
-    quantity: String,
-    cart: ConstrainedLayoutReference
+fun QuantityOrdered(
+    quantityLabel: String,
+    modifier: Modifier = Modifier
 ) {
-    constraintLayoutScope.apply {
-        val quantityRef = createRef()
-        Column(
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .constrainAs(quantityRef) {
-                    end.linkTo(cart.start, margin = 8.dp)
-                    bottom.linkTo(cart.bottom)
-                    top.linkTo(cart.top)
-                }
-                .size(44.dp)
-                .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(6.dp))
-                .padding(2.dp)
-        ) {
-            Text(
-                text = quantity,
-                textAlign = TextAlign.Center,
-                fontFamily = RegularIntermarche,
-                fontSize = 14.sp,
-                modifier = Modifier.fillMaxWidth()
+    Column(
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .size(40.dp)
+            .background(ItmColors.grey50)
+            .border(
+                1.dp,
+                color = ItmColors.grey200,
+                RoundedCornerShape(6.dp)
             )
-        }
+    ) {
+        Text(
+            text = quantityLabel,
+            textAlign = TextAlign.Center,
+            fontFamily = boldOpen,
+            fontSize = 14.sp,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -997,7 +1013,8 @@ enum class CellProductCartRendering {
     ALTERNATIVES,
     ALTERNATIVES_HISTORY,
     HISTORY,
-    CUMBERSOME
+    CUMBERSOME,
+    QUANTITY_ERROR
 }
 
 enum class CellProductActions {

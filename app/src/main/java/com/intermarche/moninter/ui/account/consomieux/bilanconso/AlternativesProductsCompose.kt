@@ -20,11 +20,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.compose.CellProduct
-import com.intermarche.moninter.ui.compose.CellProductActions
-import com.intermarche.moninter.ui.compose.listPreviewCells
-import com.intermarche.moninter.ui.compose.listenerCell
-import com.intermarche.moninter.ui.compose.previewCell1
+import com.intermarche.moninter.ui.product.productcell.CellProduct
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.listPreviewCells
+import com.intermarche.moninter.ui.product.productcell.listenerCell
+import com.intermarche.moninter.ui.product.productcell.previewCell1
 import com.intermarche.moninter.ui.shared.composable.ErrorState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors

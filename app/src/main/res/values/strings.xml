@@ -1146,6 +1146,16 @@
     <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
     <string name="shopping_cart_number_product">nombre des produits</string>
 
+    <string name="exceededitems_title">Vérifier mon panier</string>
+    <plurals name="exceededitems_products_count">
+        <item quantity="one">1 PRODUIT RETIRÉ</item>
+        <item quantity="other">%d PRODUITS RETURÉS</item>
+    </plurals>
+
+    <plurals name="exceededitems_message">
+        <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
+        <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
+    </plurals>
 
     <string name="label_choose_shooping_cart">Pour chaque panier, choisissez votre mode de retrait et votre mode de paiement afin de terminer votre commande.</string>
 

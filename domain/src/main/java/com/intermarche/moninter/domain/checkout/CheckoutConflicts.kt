@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -10,5 +11,6 @@ data class CheckoutConflicts(
     val noStockProducts: List<String> = emptyList(),
     val stockChanged: List<String> = emptyList(),
     val unsynchronizedItems: List<String> = emptyList(),
-    val maxVolumeExceeded: Int? = null
+    val maxVolumeExceeded: Int? = null,
+    val exceededQuantities: List<Product> = emptyList()
 ) : Parcelable

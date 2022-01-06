@@ -108,6 +108,22 @@ class LocalShoppingCartRepository(
         return "Anonymous -${simpleDateFormat.format(currentDate)}"
     }
 
+    // Store during session the error, to show it on cart screen.
+    private val productsSeenInExceededQuantities = mutableListOf<Product>()
+
+    private fun saveExceededQuantities(products: Collection<Product>) {
+        if (products.isNotEmpty()) {
+            val productsIds = productsSeenInExceededQuantities.map { it.itemId }.toSet()
+            productsSeenInExceededQuantities.addAll(products.filterNot { it.itemId in productsIds })
+        }
+    }
+
+    override fun popExceededQuantities(): List<Product> {
+        val res = productsSeenInExceededQuantities.toList()
+        productsSeenInExceededQuantities.clear()
+        return res
+    }
+
     /* *********************************************
      * Internal
      * *********************************************/
@@ -1009,6 +1025,8 @@ class LocalShoppingCartRepository(
                 false
             )
             is FilledSynchronizedItems -> {
+                synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
+
                 val eventsV2 = getNewSnapshotEventsV2(synchronizedItems)
                 tuple(
                     if (FeatureFlippingConfig.isMkpV2Enabled()) eventsV2 else synchronizedItems.items.map {
@@ -1142,6 +1160,9 @@ class LocalShoppingCartRepository(
      * Clear the basket (user action). Adds a CLEAR_BASKET event with it's sellerId on the stack of events.
      */
     override fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable {
+        if (sellerId == ITM_SELLER_ID) {
+            productsSeenInExceededQuantities.clear()
+        }
         return if (!isUserConnected) {
             Completable.create { emitter ->
                 dao.removeSellerEvents(sellerId)

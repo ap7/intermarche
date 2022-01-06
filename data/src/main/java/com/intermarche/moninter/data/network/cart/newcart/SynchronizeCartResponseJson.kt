@@ -103,17 +103,18 @@ class SynchronizeCartResponseJson {
         )
 
         data class CheckoutConflictsJson(
-            @SerializedName("advantages") val invalidAdvantagesProducts: List<InvalidItem> = emptyList(),
-            @SerializedName("unavailables") val unavailableProducts: List<InvalidItem> = emptyList(),
-            @SerializedName("stocks") val noStockProducts: List<InvalidItem> = emptyList(),
-            @SerializedName("partialStocks") val stockChanged: List<InvalidItem> = emptyList(),
-            @SerializedName("clientItems") val unsynchronizedClientItems: List<InvalidItem> = emptyList(),
+            @SerializedName("advantages") val invalidAdvantagesProducts: List<InvalidCartItemJson> = emptyList(),
+            @SerializedName("unavailables") val unavailableProducts: List<InvalidCartItemJson> = emptyList(),
+            @SerializedName("stocks") val noStockProducts: List<InvalidCartItemJson> = emptyList(),
+            @SerializedName("partialStocks") val stockChanged: List<InvalidCartItemJson> = emptyList(),
+            @SerializedName("clientItems") val unsynchronizedClientItems: List<InvalidCartItemJson> = emptyList(),
             @SerializedName("volume") val volumeConflict: List<VolumeConflict> = emptyList(),
-            @SerializedName("deliveryMethods") val deliveryMethods: List<InvalidDeliveryMethod> = emptyList()
+            @SerializedName("deliveryMethods") val deliveryMethods: List<InvalidDeliveryMethod> = emptyList(),
+            @SerializedName("exceededQuantities") val exceededQuantities: List<InvalidCartItemJson> = emptyList()
         )
 
         data class InvalidDeliveryMethod(
-            @SerializedName("items") val items: List<InvalidItem>?,
+            @SerializedName("items") val items: List<InvalidCartItemJson>?,
             @SerializedName("authorizedPaymentTypes") val authorizedPaymentTypes: List<String>?,
             @SerializedName("deliveryMethod") val deliveryMethod: String?
         )
@@ -127,9 +128,18 @@ class SynchronizeCartResponseJson {
             @SerializedName("authorizedVolume") val authorizedVolume: Int?
         )
 
-        data class InvalidItem(
-            @SerializedName("itemId") val itemId: String?,
-            @SerializedName("catalog") val catalog: CartType?
+        data class InvalidCartItemJson(
+            val itemId: String?,
+            val images: List<String>?,
+            val label: String?,
+            val brand: String?,
+            val conditioning: String?,
+            val parentItemId: String?,
+            val quantity: Int?,
+            val catalog: CartType?,
+            val requestedQuantity: Int?,
+            val availableStock: Int?,
+            val maximumAllowedQuantity: Int?
         )
 
         data class DeliveryJson(

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.compose
+package com.intermarche.moninter.ui.product.productcell
 
 import android.graphics.Color
 import com.intermarche.moninter.domain.AddToCartRules

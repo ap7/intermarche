@@ -56,6 +56,8 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 import kotlin.collections.set
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -81,6 +83,16 @@ class ShoppingCartViewModel(
     tagContext = tagContext
 ) {
 
+    data class State(
+        val exceededItems: List<Product> = emptyList(),
+        val totalProductsCount: Int = 0,
+        val totalPrice: Double = 0.0,
+        val savings: Double? = null
+    )
+
+    private val _state = MutableStateFlow(State())
+    val state: StateFlow<State> = _state
+
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
 
@@ -91,9 +103,16 @@ class ShoppingCartViewModel(
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
     fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
-
         if (it.eCommerceIsAvailable()) {
             shoppingCart.syncForCheckout()
+                .doOnComplete {
+                    _state.value = _state.value.copy(
+                        exceededItems = shoppingCart.popExceededQuantities(),
+                        totalProductsCount = shoppingCart.getTotalItemsCount(),
+                        totalPrice = shoppingCart.getTotalCartsPrice(),
+                        savings = shoppingCart.lastGlobalCartValorisationV2?.totalDiscount
+                    )
+                }
         } else {
             Completable.error(NotECommerceStoreException)
         }
@@ -199,6 +218,7 @@ class ShoppingCartViewModel(
             shoppingCart.observeSynchronizedItems(),
             observeCartAcceptsSubstitution(),
         ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstitionOptionel ->
+
             Triple(
                 eCommerceStatus,
                 (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct ?: false,
@@ -479,6 +499,10 @@ class ShoppingCartViewModel(
         return productIds.mapNotNull { ean13 ->
             shoppingCart[ean13]
         }
+    }
+
+    fun onExceededItemsViewed() {
+        _state.value = _state.value.copy(exceededItems = emptyList())
     }
 
     private fun conflictCheck(deliveries: Deliveries): Observable<Deliveries> {

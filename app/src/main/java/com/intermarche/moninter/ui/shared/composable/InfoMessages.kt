@@ -1,8 +1,14 @@
 package com.intermarche.moninter.ui.shared.composable
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
@@ -50,10 +56,45 @@ fun InfoCard(
     }
 }
 
+@Composable
+fun InfoHeader(text: Any, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(ItmColors.orange50)
+            .padding(16.dp)
+    ) {
+        Icon(
+            painterResource(id = R.drawable.ic_info),
+            contentDescription = null,
+            tint = ItmColors.grey900,
+            modifier = Modifier
+                .height(16.dp)
+                .width(16.dp)
+                .padding(end = 8.dp)
+        )
+        Text(
+            toAnnotatedString(text),
+            color = ItmColors.grey900,
+            lineHeight = 18.sp,
+            fontSize = 13.sp,
+            fontFamily = RegularOpen
+
+        )
+    }
+}
+
 @Preview
 @Composable
 fun PresentInfoCard() {
+    val message =
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+
     MonInterTheme {
-        InfoCard("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ")
+        Column {
+            InfoCard(message)
+            Spacer(Modifier.height(24.dp))
+            InfoHeader(text = message)
+        }
     }
 }

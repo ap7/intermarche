@@ -21,10 +21,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.compose.CellProductReadOnly
-import com.intermarche.moninter.ui.compose.previewProduct1
-import com.intermarche.moninter.ui.compose.previewProduct2
-import com.intermarche.moninter.ui.compose.previewProduct3
+import com.intermarche.moninter.ui.product.productcell.CellProductReadOnly
+import com.intermarche.moninter.ui.product.productcell.previewProduct1
+import com.intermarche.moninter.ui.product.productcell.previewProduct2
+import com.intermarche.moninter.ui.product.productcell.previewProduct3
 import com.intermarche.moninter.ui.shared.composable.H5
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Legend

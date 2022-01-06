@@ -227,7 +227,7 @@ class MonInterApplication : BuildTypeApplication() {
         })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
-        Batch.Push.setNotificationsColor(ContextCompat.getColor(this, R.color.intermarche_red))
+        Batch.Push.setNotificationsColor(ContextCompat.getColor(this, R.color.red500))
     }
 
     override fun onTerminate() {

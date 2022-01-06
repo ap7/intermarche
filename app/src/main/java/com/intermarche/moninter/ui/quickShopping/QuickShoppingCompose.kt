@@ -22,9 +22,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,6 +39,7 @@ import com.intermarche.moninter.ui.compose.CellProduct
 import com.intermarche.moninter.ui.compose.CellProductActions
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.RegularOpen
@@ -93,7 +92,7 @@ fun QuickShoppingMainScreen(
             val pagerState = rememberPagerState()
             ScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
-                backgroundColor = Color.White,
+                backgroundColor = ItmColors.white,
                 edgePadding = 0.dp,
                 indicator = { tabPositions ->
                     TabRowDefaults.Indicator(
@@ -196,7 +195,7 @@ fun CreateLastOrderView(
                         isUserConnected = isUserConnected,
                         listener = listener
                     )
-                    Divider(color = colorResource(id = R.color.light_grey))
+                    Divider(color = ItmColors.grey50)
                 }
             }
         }
@@ -236,7 +235,7 @@ fun CreateFavouritesProductsView(
                         isUserConnected = isUserConnected,
                         listener = listener
                     )
-                    Divider(color = colorResource(id = R.color.light_grey))
+                    Divider(color = ItmColors.grey50)
                 }
             }
         }
@@ -273,7 +272,7 @@ fun CreateShoppingListView(
                     Text(
                         stringResource(id = R.string.add_shopping_list_popup_title),
                         style = MaterialTheme.typography.h4,
-                        color = Color.Red,
+                        color = ItmColors.red500,
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }
@@ -312,7 +311,7 @@ fun CreateShoppingListView(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                Divider(color = colorResource(id = R.color.light_grey))
+                Divider(color = ItmColors.grey50)
             }
         }
     }
@@ -327,7 +326,7 @@ fun QuickShoppingAddAll(
     Row(
         verticalAlignment = CenterVertically,
         modifier = Modifier
-            .background(color = Color.White)
+            .background(color = ItmColors.white)
             .padding(8.dp)
     ) {
         Text(

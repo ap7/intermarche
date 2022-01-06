@@ -299,5 +299,5 @@ class BarCodeViewModeSearch(
 }
 
 enum class CornerStatus(val color: Int) {
-    RED(R.color.scan_red), ORANGE(R.color.scan_orange), GREEN(R.color.scan_green)
+    RED(R.color.red500), ORANGE(R.color.scan_orange), GREEN(R.color.green500)
 }

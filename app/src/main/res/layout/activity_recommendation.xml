@@ -59,9 +59,9 @@
             style="@style/AppTheme.TextAppearance.Title.Divider"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             android:text="@string/recommendation_list_title"
-            android:textColor="@color/black"
+            android:textColor="@color/grey900"
             android:textAllCaps="false"
             android:id="@+id/separator_recommendation"
             android:textSize="@dimen/value_16sp" />

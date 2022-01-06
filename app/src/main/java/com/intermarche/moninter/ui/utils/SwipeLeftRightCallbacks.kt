@@ -32,10 +32,10 @@ class SwipeLeftRightCallbacks(
         context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
     private val bgRect = Rect()
     private val bgEditPaint = Paint().apply {
-        color = ContextCompat.getColor(context, R.color.map_pin_store)
+        color = ContextCompat.getColor(context, R.color.grey700)
     }
     private val bgDeletePaint = Paint().apply {
-        color = ContextCompat.getColor(context, R.color.intermarche_red)
+        color = ContextCompat.getColor(context, R.color.red500)
     }
 
     override fun onMove(

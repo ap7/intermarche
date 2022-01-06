@@ -78,7 +78,7 @@ class HighlightUtils(
             }
 
             tapTarget
-                .outerCircleColor(R.color.smart_conso_feature_discovery)
+                .outerCircleColor(R.color.grey900)
                 .textColor(R.color.white)
                 .transparentTarget(true)
                 .targetRadius(44)

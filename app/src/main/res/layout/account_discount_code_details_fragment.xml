@@ -25,7 +25,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/background_grey_darker"
+                android:background="@color/grey50"
                 android:padding="@dimen/value_16dp">
 
                 <include

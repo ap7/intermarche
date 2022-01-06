@@ -14,7 +14,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +26,7 @@ import com.intermarche.moninter.ui.compose.previewProduct1
 import com.intermarche.moninter.ui.compose.previewProduct2
 import com.intermarche.moninter.ui.compose.previewProduct3
 import com.intermarche.moninter.ui.shared.composable.H5
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Legend
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
@@ -48,7 +48,7 @@ fun CumbersomeView(
 
         cumbersomeProducts.forEach { cartItem ->
             CellProductReadOnly(item = cartItem)
-            Divider(color = colorResource(R.color.light_grey))
+            Divider(color = ItmColors.grey50)
         }
     }
 }
@@ -78,10 +78,10 @@ private fun CumbersomeHeader(
                 onClick = onClickDeleteAll
             )
         }
-        Divider(color = colorResource(R.color.light_grey))
+        Divider(color = ItmColors.grey50)
         Box(
             modifier = Modifier
-                .background(color = colorResource(id = R.color.off_white))
+                .background(color = ItmColors.grey50)
                 .padding(16.dp)
                 .fillMaxWidth()
         ) {
@@ -97,7 +97,7 @@ private fun CumbersomeHeader(
                 modifier = Modifier.align(Alignment.CenterEnd)
             )
         }
-        Divider(color = colorResource(R.color.light_grey))
+        Divider(color = ItmColors.grey50)
     }
 }
 

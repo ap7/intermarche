@@ -23,8 +23,8 @@ class OngoingVisitsView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private val visitedColor = ContextCompat.getColor(context, R.color.benefit_loyalty_card)
-    private val notVisitedColor = ContextCompat.getColor(context, R.color.grey_shade)
+    private val visitedColor = ContextCompat.getColor(context, R.color.conifer500)
+    private val notVisitedColor = ContextCompat.getColor(context, R.color.grey400)
 
     private val visitedPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG).apply {
         color = visitedColor

@@ -22,7 +22,7 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:fontFamily="@font/opensans_regular"
             android:text="@{model.item.value}"
-            android:textColor="@color/text_normal_shade"
+            android:textColor="@color/grey700"
             android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"

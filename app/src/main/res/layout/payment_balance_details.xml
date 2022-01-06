@@ -12,7 +12,7 @@
     <TableLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/off_white"
+        android:background="@color/grey50"
         android:padding="@dimen/value_16dp"
         android:shrinkColumns="0"
         android:stretchColumns="0">
@@ -165,7 +165,7 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                 tools:text="622,50 €"
                 android:text="@{paymentDetails.total}"
-                android:textColor="@color/black" />
+                android:textColor="@color/grey900" />
         </TableRow>
     </TableLayout>
 </layout>

@@ -92,7 +92,7 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:background="@color/off_white">
+        android:background="@color/grey50">
 
         <TextView
             android:id="@+id/sign_in_need_help"

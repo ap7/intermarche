@@ -32,7 +32,7 @@ class ProspectusOverlayView @JvmOverloads constructor(
     private fun initHeader() {
         findViewById<ImageView>(R.id.prospectus_back).setOnClickListener { onClickListener?.onClose() }
         findViewById<ImageView>(R.id.prospectus_grid).setOnClickListener { onClickListener?.onGridChoosen() }
-        findViewById<ImageView>(R.id.prospectus_single_page).drawable.tint(context.getColorCompat(R.color.red_promo))
+        findViewById<ImageView>(R.id.prospectus_single_page).drawable.tint(context.getColorCompat(R.color.red500))
     }
 
     fun updatePosition(position: String) {

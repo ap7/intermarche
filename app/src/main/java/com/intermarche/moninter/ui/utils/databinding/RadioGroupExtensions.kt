@@ -26,7 +26,7 @@ fun setRadioAnswers(
 ) {
     val colorStateList = ColorStateList(
         arrayOf(intArrayOf(android.R.attr.state_enabled)),
-        intArrayOf(radioButtonTint ?: R.color.black)
+        intArrayOf(radioButtonTint ?: R.color.grey900)
     )
 
     var rprms: RadioGroup.LayoutParams

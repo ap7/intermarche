@@ -59,7 +59,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_slot"
-                    app:tint="@color/black" />
+                    app:tint="@color/grey900" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -70,7 +70,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_store_label"
-                    app:tint="@color/black" />
+                    app:tint="@color/grey900" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -81,7 +81,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment"
-                    app:tint="@color/black" />
+                    app:tint="@color/grey900" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -92,7 +92,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_seller_name"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_seller"
-                    app:tint="@color/black" />
+                    app:tint="@color/grey900" />
 
                 <!-- ORDER STORE -->
 

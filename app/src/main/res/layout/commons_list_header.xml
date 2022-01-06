@@ -13,7 +13,7 @@
         android:id="@+id/orders_list_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/off_white"
+        android:background="@color/grey50"
         android:padding="@dimen/value_16dp"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
         textRes="@{model.title}"

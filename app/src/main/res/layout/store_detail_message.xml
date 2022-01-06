@@ -25,7 +25,7 @@
             drawableStartWidthDp="@{26}"
             drawableStart="@{@drawable/ic_store_message}"
             android:text="@string/store_detail_message_title"
-            android:textColor="@color/black"
+            android:textColor="@color/grey900"
             app:toggleView="@{message}" />
 
 

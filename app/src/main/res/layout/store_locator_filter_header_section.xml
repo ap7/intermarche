@@ -9,7 +9,7 @@
         android:id="@+id/horizantalSeparator"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/comment_separator"
+        android:background="@color/grey200"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 
@@ -33,7 +33,7 @@
         android:background="?attr/selectableItemBackground"
         android:clickable="true"
         android:text="@string/voucher_filters_delete_all"
-        android:textColor="@color/soft_red"
+        android:textColor="@color/red500"
         android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

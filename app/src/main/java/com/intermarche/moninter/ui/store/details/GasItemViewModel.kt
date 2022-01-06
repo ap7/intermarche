@@ -25,7 +25,7 @@ abstract class GasItemViewModel(val type: GasPrice.Type) : AutobindedViewModel {
         E85 -> R.color.gas_E85
         GAZOLE -> R.color.gas_GAZOLE
         GPL -> R.color.gas_GPL
-        UNKNOWN -> R.color.black
+        UNKNOWN -> R.color.grey900
     }
 }
 

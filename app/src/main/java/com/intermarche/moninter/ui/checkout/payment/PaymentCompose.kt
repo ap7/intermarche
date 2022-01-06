@@ -12,7 +12,6 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -23,6 +22,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.BodyText
 import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.H4
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 
@@ -51,7 +51,7 @@ fun PaymentFallbackDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(color = Color.White, shape = RoundedCornerShape(4.dp))
+                    .background(color = ItmColors.white, shape = RoundedCornerShape(4.dp))
                     .padding(vertical = 24.dp, horizontal = 24.dp)
             ) {
                 Image(

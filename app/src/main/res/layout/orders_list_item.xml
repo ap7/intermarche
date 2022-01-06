@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:text="@{model.orderStoreName}"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
-            android:textColor="@color/grey_shade"
+            android:textColor="@color/grey400"
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_details"
             tools:text="Intermarché Bastille" />
@@ -71,7 +71,7 @@
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_store_name"
             tools:text="Récupérée"
-            tools:textColor="@color/order_status_confirmed" />
+            tools:textColor="@color/green500" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

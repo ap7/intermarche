@@ -14,7 +14,7 @@
         style="@style/AppTheme.TextAppearance.Title.H4.Regular"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_raz"
+        android:background="@color/orange50"
         android:drawablePadding="@dimen/value_16dp"
         android:drawableStart="@drawable/ic_warning"
         android:gravity="start"

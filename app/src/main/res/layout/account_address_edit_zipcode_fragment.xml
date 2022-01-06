@@ -21,7 +21,7 @@
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"
             android:paddingTop="@dimen/value_16dp"
@@ -30,7 +30,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             android:paddingBottom="@dimen/value_16dp"
             android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"

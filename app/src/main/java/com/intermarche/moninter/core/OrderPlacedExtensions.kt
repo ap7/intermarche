@@ -56,23 +56,23 @@ fun OrderPlaced.toStatusColorRes(
     remoteOrderStatusConfig: RemoteOrderStatusConfig?
 ) = when (status) {
     Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.PENDING_VALIDATION)
-        ?: androidResources.getColor(R.color.order_status_pending)
+        ?: androidResources.getColor(R.color.orange500)
     Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONFIRMED)
-        ?: androidResources.getColor(R.color.order_status_pending)
+        ?: androidResources.getColor(R.color.orange500)
     Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_PREPARATION)
-        ?: androidResources.getColor(R.color.order_status_pending)
+        ?: androidResources.getColor(R.color.orange500)
     Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_DELIVERY)
-        ?: androidResources.getColor(R.color.order_status_pending)
+        ?: androidResources.getColor(R.color.orange500)
     Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.READY)
-        ?: androidResources.getColor(R.color.order_status_confirmed)
+        ?: androidResources.getColor(R.color.green500)
     Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DELIVERED)
-        ?: androidResources.getColor(R.color.order_status_confirmed)
+        ?: androidResources.getColor(R.color.green500)
     Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DENIED)
-        ?: androidResources.getColor(R.color.order_status_canceled)
+        ?: androidResources.getColor(R.color.grey400)
     Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CANCELED)
-        ?: androidResources.getColor(R.color.order_status_canceled)
+        ?: androidResources.getColor(R.color.grey400)
     Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONTACT_STORE)
-        ?: androidResources.getColor(R.color.order_status_contact_store)
+        ?: androidResources.getColor(R.color.red500)
 }
 
 fun ORDER_STATUS.toStatusLabel(

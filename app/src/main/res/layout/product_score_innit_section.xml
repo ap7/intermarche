@@ -30,7 +30,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:strokeColor="@color/stroke_score_color"
+            app:strokeColor="@color/grey200"
             app:strokeWidth="@dimen/value_1dp">
 
             <LinearLayout
@@ -123,7 +123,7 @@
                         android:fontFamily="@font/opensans_bold"
                         android:text="@{model.label}"
                         android:layout_marginStart="@dimen/value_16dp"
-                        android:textColor="@color/black_score"
+                        android:textColor="@color/grey900"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@+id/image_circle"
                         app:layout_constraintTop_toTopOf="parent"
@@ -157,14 +157,14 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:background="@color/stroke_score_color"
+                    android:background="@color/grey200"
                     android:layout_height="@dimen/value_1dp" />
 
                 <LinearLayout
                     visible="@{model.isExpanded}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/off_white"
+                    android:background="@color/grey50"
                     android:orientation="vertical"
                     android:paddingBottom="8dp"
                     android:clipToPadding="false"
@@ -233,7 +233,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/opensans_semibold"
-                            android:textColor="@color/black"
+                            android:textColor="@color/grey900"
                             tools:text="98 points sur 100"
                             app:layout_constraintEnd_toStartOf="@+id/tapTargetText"
                             app:layout_constraintTop_toTopOf="parent"
@@ -251,7 +251,7 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/anchor_title"
                             app:layout_constraintHorizontal_bias="0.0"
-                            android:textColor="@color/text_color_title_score"
+                            android:textColor="@color/grey900"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             tools:text="Votre score" />
@@ -273,7 +273,7 @@
                         android:layout_marginTop="@dimen/value_8dp"
                         visible="@{!model.avoidableScore}"
                         android:layout_marginHorizontal="@dimen/value_8dp"
-                        android:background="@color/stroke_score_color" />
+                        android:background="@color/grey200" />
 
                     <LinearLayout
                         visible="@{model.avoidablesVisibility}"
@@ -408,7 +408,7 @@
                             android:layout_marginStart="@dimen/value_8dp"
                             android:fontFamily="@font/opensans_bold"
                             android:text="@string/additifs"
-                            android:textColor="@color/text_color_title_score"
+                            android:textColor="@color/grey900"
                             android:textSize="13sp"
                             app:layout_constraintLeft_toLeftOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -423,7 +423,7 @@
                             android:fontFamily="@font/opensans_regular"
                             android:onClick="@{()->model.goToAdditivesExplanation()}"
                             android:text="@string/score_additives_know_more"
-                            android:textColor="@color/red_init_explanation"
+                            android:textColor="@color/red500"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="@id/text_additives"
@@ -463,7 +463,7 @@
                             android:fontFamily="@font/intermarche_bold"
                             android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
                             android:text="@string/personalize_smartconso_incentive"
-                            android:textColor="@color/black"
+                            android:textColor="@color/grey900"
                             android:textSize="17sp"
                             android:textStyle="bold"
                             app:layout_constraintTop_toTopOf="parent"
@@ -477,7 +477,7 @@
                             android:layout_marginStart="@dimen/value_2dp"
                             android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
                             android:text="@string/personalize_smartconso_incentive_copyright"
-                            android:textColor="@color/black"
+                            android:textColor="@color/grey900"
                             android:textSize="12sp"
                             app:layout_constraintBottom_toBottomOf="@id/text_innit_incentive"
                             app:layout_constraintLeft_toRightOf="@id/text_innit_incentive" />
@@ -490,7 +490,7 @@
                             android:layout_marginHorizontal="@dimen/value_32dp"
                             android:layout_marginTop="@dimen/value_24dp"
                             android:fontFamily="@font/opensans_regular"
-                            android:background="@color/green_custom_innit"
+                            android:background="@color/smart_conso_accent_color"
                             android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
                             android:paddingHorizontal="@dimen/value_32dp"
                             android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"

@@ -9,20 +9,20 @@
         <!-- textAppearanceMediumInverse is used by SearchView -->
         <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium
         </item>
-        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimary">@color/white</item>
         <item name="android:textColorPrimary">@color/text_normal</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
-        <item name="android:navigationBarColor">@color/intermarche_grey</item>
+        <item name="colorPrimaryDark">@color/grey900</item>
+        <item name="colorAccent">@color/red500</item>
+        <item name="android:navigationBarColor">@color/grey700</item>
         <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
         <item name="android:spinnerItemStyle">@style/AppTheme.SpinnerItem</item>
         <item name="android:textColorLink">?attr/colorAccent</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:panelBackground">@color/white</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
-        <item name="android:colorButtonNormal">@color/intermarche_red</item>
+        <item name="android:colorButtonNormal">@color/red500</item>
         <!-- colorButtonNormal is used by Button for background -->
-        <item name="colorButtonNormal">@color/intermarche_red</item>
+        <item name="colorButtonNormal">@color/red500</item>
         <!-- progressButtonStyle is used by LoadingButton (custom) -->
         <item name="progressButtonStyle">@style/AppTheme.Button.Loading</item>
         <!-- buttonStyle is used by Button -->
@@ -48,7 +48,7 @@
 
     <style name="AppTheme.Dialog" parent="ThemeOverlay.AppCompat.Dialog">
         <item name="android:textAppearanceSmall">@style/AppTheme.TextAppearance</item>
-        <item name="android:textColor">@color/intermarche_red</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="android:listDivider">@drawable/recyclerview_horizontal_divider</item>
@@ -56,7 +56,7 @@
 
     <style name="AppTheme.Dialog.Alert" parent="ThemeOverlay.AppCompat.Dialog.Alert">
         <item name="android:textAppearanceSmall">@style/AppTheme.TextAppearance</item>
-        <item name="android:textColor">@color/intermarche_red</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="android:listDivider">@drawable/recyclerview_horizontal_divider</item>
@@ -74,8 +74,8 @@
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="android:windowActionBar">false</item>
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorAccent">@color/accent</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorAccent">@color/red500</item>
     </style>
 
     <style name="AppTheme.Modal" parent="AppTheme">
@@ -154,23 +154,23 @@
 
     <!-- Home -->
     <style name="AppTheme.NavigableActivity.Home">
-        <item name="android:windowBackground">@color/off_white</item>
+        <item name="android:windowBackground">@color/grey50</item>
     </style>
 
     <!-- Checkout -->
     <style name="AppTheme.ColorAccent">
-        <item name="android:actionMenuTextColor">@color/accent</item>
+        <item name="android:actionMenuTextColor">@color/red500</item>
     </style>
 
     <!-- Lowercase Toolbar titles-->
     <style name="ToolbarLowerCase" parent="AppTheme">
         <item name="textAllCaps">false</item>
-        <item name="android:actionMenuTextColor">@color/accent</item>
+        <item name="android:actionMenuTextColor">@color/red500</item>
     </style>
 
     <!-- Substitution -->
     <style name="AppTheme.Substitution">
-        <item name="android:actionMenuTextColor">@color/accent</item>
+        <item name="android:actionMenuTextColor">@color/red500</item>
     </style>
 
     <style name="FullScreenDialog" parent="Theme.AppCompat.Dialog">
@@ -181,8 +181,8 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowBackground">@android:color/white</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorAccent">@color/accent</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorAccent">@color/red500</item>
     </style>
 
     <!-- Apptentive override theme -->
@@ -194,20 +194,20 @@
         <!-- textAppearanceMediumInverse is used by SearchView -->
         <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium
         </item>
-        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimary">@color/white</item>
         <item name="android:textColorPrimary">@color/text_normal</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
-        <item name="android:navigationBarColor">@color/intermarche_grey</item>
+        <item name="colorPrimaryDark">@color/grey900</item>
+        <item name="colorAccent">@color/red500</item>
+        <item name="android:navigationBarColor">@color/grey700</item>
         <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
         <item name="android:spinnerItemStyle">@style/AppTheme.SpinnerItem</item>
         <item name="android:textColorLink">?attr/colorAccent</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:panelBackground">@color/white</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
-        <item name="android:colorButtonNormal">@color/intermarche_red</item>
+        <item name="android:colorButtonNormal">@color/red500</item>
         <!-- colorButtonNormal is used by Button for background -->
-        <item name="colorButtonNormal">@color/intermarche_red</item>
+        <item name="colorButtonNormal">@color/red500</item>
         <!-- progressButtonStyle is used by LoadingButton (custom) -->
         <item name="progressButtonStyle">@style/AppTheme.Button.Loading</item>
         <!-- buttonStyle is used by Button -->

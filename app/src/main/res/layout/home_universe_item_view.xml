@@ -42,7 +42,7 @@
                 bold="@{model.isBold??true}"
                 textSize="@{model.textSize}"
                 textAlignment="@{model.textAlignment}"
-                android:textColor="@{model.textColor??@color/black}"
+                android:textColor="@{model.textColor??@color/grey900}"
                 android:fontFamily="@font/intermarche"
                 android:maxLines="2"
                 tools:textAlignment="center"

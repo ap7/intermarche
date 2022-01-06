@@ -19,7 +19,7 @@
             android:id="@+id/background"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_40dp"
-            android:background="@color/score_innit_text_background"
+            android:background="@color/grey50"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <ImageView
@@ -50,7 +50,7 @@
                 android:layout_marginTop="1dp"
                 android:layout_marginBottom="1dp"
                 android:background="@color/transparent"
-                android:buttonTint="@color/text_normal_shade"
+                android:buttonTint="@color/grey700"
                 android:fontFamily="@font/opensans_semibold"
                 android:paddingLeft="@dimen/value_8dp"
                 android:textSize="13sp"

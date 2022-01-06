@@ -124,8 +124,8 @@ private fun Amount.toLabel(context: Context): String =
 private fun Amount.toTextColor(context: Context, isEnabled: Boolean = true): Int {
     return if (isEnabled) {
         when {
-            isFree || value == 0.0 -> ContextCompat.getColor(context, R.color.package_price_free)
-            else -> ContextCompat.getColor(context, R.color.black)
+            isFree || value == 0.0 -> ContextCompat.getColor(context, R.color.green500)
+            else -> ContextCompat.getColor(context, R.color.grey900)
         }
-    } else ContextCompat.getColor(context, R.color.grey_shade)
+    } else ContextCompat.getColor(context, R.color.grey400)
 }

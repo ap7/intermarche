@@ -20,7 +20,7 @@
 
     <style name="AppTheme.TextAppearance.mandatoryFields">
         <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:textColor">@color/very_light_grey</item>
+        <item name="android:textColor">@color/grey400</item>
         <item name="android:textSize">11sp</item>
     </style>
 
@@ -31,7 +31,7 @@
     </style>
 
     <style name="AppTheme.TextAppearance.scoreMax">
-        <item name="android:textColor">@color/score_max_text</item>
+        <item name="android:textColor">@color/grey500</item>
     </style>
 
 
@@ -45,13 +45,13 @@
 
     <style name="AppTheme.TextAppearance.Reduction">
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/payment_discounts</item>
+        <item name="android:textColor">@color/green500</item>
     </style>
 
     <style name="AppTheme.TextAppearance.price.unit">
         <item name="fontFamily">@font/intermarche</item>
         <item name="android:textSize">10sp</item>
-        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textColor">@color/grey400</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Description" parent="AppTheme">
@@ -65,7 +65,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Conditioning" parent="AppTheme.TextAppearence.ProductCell.Description">
-        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textColor">@color/grey400</item>
         <item name="android:maxLines">1</item>
     </style>
 
@@ -78,7 +78,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.UnitsPerWeight" parent="AppTheme">
-        <item name="android:textColor">@color/intermarche_basket_red</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:fontFamily">@font/intermarche</item>
         <item name="android:textSize">10sp</item>
         <item name="android:maxLines">1</item>
@@ -105,7 +105,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.VolumePrice" parent="AppTheme">
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:fontFamily">@font/intermarche</item>
         <item name="android:textSize">10sp</item>
         <item name="android:maxLines">1</item>
@@ -113,7 +113,7 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Quantity" parent="AppTheme">
-        <item name="android:textColor">@color/intermarche_basket_red</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:background">@drawable/cart_textview_shape</item>
         <item name="android:textStyle">bold</item>
@@ -123,12 +123,12 @@
     </style>
 
     <style name="AppTheme.TextAppearence.splash.version" parent="AppTheme">
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly">
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:layout_width">@dimen/value_40dp</item>
         <item name="android:gravity">center</item>
         <item name="android:layout_height">@dimen/value_40dp</item>
@@ -198,7 +198,7 @@
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">12sp</item>
         <item name="android:gravity">left</item>
-        <item name="android:background">@color/white_eighty</item>
+        <item name="android:background">@color/shade_white_75</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">2</item>
     </style>
@@ -256,7 +256,7 @@
         <item name="android:textAllCaps">true</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/text_normal_shade</item>
+        <item name="android:textColor">@color/grey700</item>
         <item name="android:paddingTop">12dp</item>
         <item name="android:paddingBottom">12dp</item>
         <item name="android:paddingStart">16dp</item>
@@ -270,7 +270,7 @@
         <item name="android:drawablePadding">@dimen/value_4dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-        <item name="android:textColor">@color/tax_text_color</item>
+        <item name="android:textColor">@color/grey500</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Checkout.Slot.Alert" parent="AppTheme.TextAppearance.Link">
@@ -307,8 +307,8 @@
     </style>
 
     <style name="AppTheme.TextAppearance.productDetailsSectionsHeader" parent="AppTheme.TextAppearance.Title.H3.Bold">
-        <item name="android:textColor">@color/black_header_title</item>
-        <item name="android:background">@color/grey_header</item>
+        <item name="android:textColor">@color/grey700</item>
+        <item name="android:background">@color/grey50</item>
         <item name="android:padding">@dimen/value_16dp</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -350,7 +350,7 @@
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">normal</item>
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:drawablePadding">@dimen/value_16dp</item>
         <item name="android:textSize">13sp</item>
     </style>
@@ -363,7 +363,7 @@
 
     <style name="AppTheme.Button.Borderless.Toggler.recap" parent="AppTheme.Button.Borderless.Toggler">
         <item name="android:fontFamily">@font/opensans_bold</item>
-        <item name="android:textColor">@color/text_normal_shade</item>
+        <item name="android:textColor">@color/grey700</item>
 
 
     </style>
@@ -379,7 +379,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/bg_benefit</item>
-        <item name="android:backgroundTint">@color/benefit_bundle_discount</item>
+        <item name="android:backgroundTint">@color/purple500</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">10sp</item>
         <item name="android:textStyle">bold</item>
@@ -400,7 +400,7 @@
     <style name="AppTheme.Benefit.Collector.Text" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans</item>
     </style>
@@ -480,7 +480,7 @@
     <!-- Special theme to apply to DatePickerDialogs in order to obtain spinners instead of calendars for date selection -->
     <style name="custom_datepicker_spinner_style" parent="AppTheme.Dialog.Alert">
         <item name="android:datePickerStyle">@style/custom_datepicker</item>
-        <item name="colorControlNormal">@color/intermarche_red</item>
+        <item name="colorControlNormal">@color/red500</item>
     </style>
 
     <style name="custom_datepicker" parent="android:Widget.Material.DatePicker">
@@ -493,7 +493,7 @@
     </style>
 
     <style name="AppTheme.Optin" parent="Widget.AppCompat.CompoundButton.RadioButton">
-        <item name="android:buttonTint">@color/optin_radio_button</item>
+        <item name="android:buttonTint">@color/grey700</item>
     </style>
 
     <style name="AppTheme.BooleanRadioGroup">
@@ -506,7 +506,7 @@
     </style>
 
     <style name="AppTheme.Button.Flattened.Header">
-        <item name="android:background">@color/off_white</item>
+        <item name="android:background">@color/grey50</item>
         <item name="android:foreground">?selectableItemBackground</item>
         <item name="android:padding">@dimen/value_16dp</item>
         <item name="android:textColor">@color/text_black</item>
@@ -546,11 +546,11 @@
     </style>
 
     <style name="LoyaltyRecap" parent="AppTheme.Cart.Benefit.Price.Loyalty">
-        <item name="android:textColor">@color/shopping_cart_benefit_loyalty</item>
+        <item name="android:textColor">@color/conifer500</item>
     </style>
 
     <style name="AppTheme.Cart.Benefit.Price.Discount">
-        <item name="android:textColor">@color/shopping_cart_benefit_discount</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:drawableLeft">@drawable/ic_cart_wallet</item>
     </style>
 
@@ -573,7 +573,7 @@
     <style name="AppTheme.Cart.Benefit.Recap.Text" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:duplicateParentState">true</item>
     </style>
 
@@ -588,24 +588,24 @@
     </style>
 
     <style name="AppTheme.TextAppearance.LoyaltyBenefit" parent="AppTheme.TextAppearance.Title.H1">
-        <item name="android:textColor">@color/benefit_loyalty_card</item>
+        <item name="android:textColor">@color/conifer500</item>
     </style>
 
     <style name="AppTheme.TextAppearance.LoyaltyBalance" parent="AppTheme.TextAppearance.Title.H1">
         <item name="android:textSize">44sp</item>
-        <item name="android:textColor">@color/benefit_loyalty_card</item>
+        <item name="android:textColor">@color/conifer500</item>
     </style>
 
 
     <style name="AppTheme.TextAppearance.VoucherBenefit">
-        <item name="android:textColor">@color/benefit_voucher</item>
+        <item name="android:textColor">@color/conifer500</item>
         <item name="android:textStyle">bold</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">20sp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.VoucherProgress">
-        <item name="android:textColor">@color/benefit_voucher</item>
+        <item name="android:textColor">@color/conifer500</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">12sp</item>
@@ -644,21 +644,21 @@
     </style>
 
     <style name="AppTheme.TextAppearance.VoucherBenefit.Inactive">
-        <item name="android:textColor">@color/text_disabled</item>
+        <item name="android:textColor">@color/grey400</item>
     </style>
 
 
     <style name="AppTheme.TextAppearance.LoyaltyDiscount">
         <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:fontFamily">@font/intermarche</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">16sp</item>
     </style>
 
     <style name="AppTheme.Progress.Horizontal.Voucher">
-        <item name="android:progressBackgroundTint">@color/grey_separator</item>
-        <item name="android:progressTint">@color/benefit_voucher</item>
+        <item name="android:progressBackgroundTint">@color/grey300</item>
+        <item name="android:progressTint">@color/conifer500</item>
         <item name="android:secondaryProgressTint">@color/benefit_voucher_transparent</item>
     </style>
 
@@ -666,7 +666,6 @@
         <item name="android:progressBackgroundTint">@color/white</item>
         <item name="android:progressTint">@color/smart_conso_progression_end_color</item>
         <item name="android:secondaryProgressTint">@color/smart_conso_progression_start_color</item>
-
     </style>
 
 
@@ -683,12 +682,12 @@
     </style>
 
     <style name="AppTheme.TextAppearance.Subtitle">
-        <item name="android:textColor">@color/text_grey_shade</item>
+        <item name="android:textColor">@color/grey500</item>
         <item name="android:textSize">12sp</item>
     </style>
 
     <style name="AppTheme.FeedbackFloatingButton" parent="Apptentive.Style.Widget.FloatingActionButton">
-        <item name="backgroundTint">@color/feedback_button</item>
+        <item name="backgroundTint">@color/grey800</item>
         <item name="android:src">@drawable/ic_feedback_fab</item>
         <item name="fabSize">normal</item>
     </style>
@@ -746,7 +745,7 @@
     <style name="AppTheme.TextAppearence.ProductCell.ProductOrigin.cartCellOriginStyle">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@color/white_eighty</item>
+        <item name="android:background">@color/shade_white_75</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">2</item>
         <item name="android:paddingTop">@dimen/value_4dp</item>
@@ -838,7 +837,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/value_4dp</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/grey_shade</item>
+        <item name="android:textColor">@color/grey400</item>
         <item name="android:textSize">11sp</item>
     </style>
 
@@ -854,7 +853,7 @@
         <item name="android:ellipsize">end</item>
         <item name="android:gravity">center_horizontal</item>
         <item name="android:maxLines">2</item>
-        <item name="android:textColor">@color/text_strong_shade</item>
+        <item name="android:textColor">@color/grey900</item>
     </style>
 
     <style name="store_title_style" parent="AppTheme.TextAppearance.Title.H4">
@@ -870,7 +869,7 @@
         <item name="android:paddingStart">@dimen/value_32dp</item>
         <item name="android:paddingEnd">@dimen/value_32dp</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:lineSpacingMultiplier">1.2</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textAlignment">center</item>
@@ -881,7 +880,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
@@ -894,7 +893,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:layout_marginStart">@dimen/value_12dp</item>
@@ -905,7 +904,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">2</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:layout_marginStart">@dimen/value_12dp</item>
@@ -942,7 +941,7 @@
     </style>
 
     <style name="AppTheme.TextAppearance.redBold">
-        <item name="android:textColor">@color/intermarche_red</item>
+        <item name="android:textColor">@color/red500</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -958,7 +957,7 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">13sp</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/grey900</item>
     </style>
 
     <style name="dyptique_button_style">
@@ -998,7 +997,7 @@
 
     <style name="title_onboarding_smart_conso">
         <item name="android:fontFamily">@font/opensans_bold</item>
-        <item name="android:textColor">@color/text_smart_conso_title</item>
+        <item name="android:textColor">@color/grey800</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -1010,7 +1009,7 @@
     <style name="score_text_title">
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/text_color_title_score</item>
+        <item name="android:textColor">@color/grey900</item>
     </style>
 
     <style name="score_text_sub_title">
@@ -1018,27 +1017,27 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/text_color_title_score</item>
+        <item name="android:textColor">@color/grey900</item>
     </style>
 
     <style name="ItmInputLayoutStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">@color/text_input_layout_border_default</item>
-        <item name="boxStrokeErrorColor">@color/text_input_layout_border_error</item>
+        <item name="boxStrokeColor">@color/grey500</item>
+        <item name="boxStrokeErrorColor">@color/red600</item>
         <item name="boxStrokeWidth">1dp</item>
-        <item name="android:textColorHint">@color/gray_default</item>
-        <item name="hintTextColor">@color/gray_default</item>
-        <item name="errorTextColor">@color/red_error</item>
+        <item name="android:textColorHint">@color/grey500</item>
+        <item name="hintTextColor">@color/grey500</item>
+        <item name="errorTextColor">@color/red600</item>
         <item name="android:theme">@style/redCursor</item>
     </style>
 
     <style name="redCursor" parent="ThemeOverlay.MaterialComponents.TextInputEditText.OutlinedBox">
-        <item name="colorControlActivated">@color/accent</item>
+        <item name="colorControlActivated">@color/red500</item>
     </style>
 
     <style name="BaseBottomSheetDialog" parent="@style/Theme.MaterialComponents.Light.BottomSheetDialog">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorPrimaryDark">@color/grey900</item>
+        <item name="colorAccent">@color/red500</item>
 
     </style>
 

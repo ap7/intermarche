@@ -195,7 +195,7 @@
                                         android:layout_height="@dimen/value_0dp"
                                         android:layout_marginBottom="@dimen/value_4dp"
                                         android:layout_marginTop="@dimen/value_4dp"
-                                        android:background="@color/grey_border"
+                                        android:background="@color/grey200"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintHorizontal_bias="0.825"

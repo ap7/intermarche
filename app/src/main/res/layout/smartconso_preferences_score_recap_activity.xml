@@ -292,7 +292,7 @@
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_marginBottom="@dimen/value_8dp"
                     android:layout_width="match_parent"
-                    android:textColor="@color/text_light_shade"
+                    android:textColor="@color/grey400"
                     android:textSize="13sp"
                     app:layout_constraintBottom_toTopOf="@+id/buttons_container"
                     app:layout_constraintEnd_toEndOf="@id/title"

@@ -63,7 +63,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:text="@string/init_params_custom_home"
-                android:textColor="@color/intermarche_red"
+                android:textColor="@color/red500"
                 android:textSize="16sp"
                 android:onClick="@{()->model.onInitParamsClicked()}"
                 android:gravity="center_horizontal"

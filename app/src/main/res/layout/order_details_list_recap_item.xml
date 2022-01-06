@@ -50,7 +50,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_16dp"
-        android:background="@color/order_status_confirmed"
+        android:background="@color/green500"
         android:drawablePadding="@dimen/value_16dp"
         android:drawableStart="@drawable/ic_cart"
         android:padding="@dimen/value_16dp"
@@ -65,7 +65,7 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_pickup"
-        android:tint="@color/black"
+        android:tint="@color/grey900"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_slot" />
@@ -100,7 +100,7 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_store"
-        android:tint="@color/black"
+        android:tint="@color/grey900"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_store_label" />
@@ -136,7 +136,7 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_wallet"
-        android:tint="@color/black"
+        android:tint="@color/grey900"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment" />

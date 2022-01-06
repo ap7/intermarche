@@ -16,7 +16,7 @@
         shoppingCartInfo="@{model}"
         android:layout_width="@dimen/width_shooping_cart_toolbar"
         android:layout_height="@dimen/value_56dp"
-        android:background="@color/intermarche_red"
+        android:background="@color/red500"
         android:foreground="?selectableItemBackground"
         tools:context=".ui.home.HomeActivity">
 
@@ -40,7 +40,7 @@
             android:id="@+id/cart_summary_circular_effect_layer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/shopping_cart_reveal_effect"
+            android:background="@color/shade_white_75"
             android:visibility="gone" />
 
         <TextSwitcher

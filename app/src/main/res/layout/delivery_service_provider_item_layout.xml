@@ -19,7 +19,7 @@
         android:orientation="vertical"
         app:cardCornerRadius="@dimen/value_4dp"
         app:strokeWidth="@{model.selected ? 3 : 0 }"
-        app:strokeColor="@color/red_itm">
+        app:strokeColor="@color/red500">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -60,7 +60,7 @@
                 android:layout_marginTop="@dimen/value_16dp"
                 android:maxLines="4"
                 android:text="@{model.providerMetaData.description}"
-                android:textColor="@color/black"
+                android:textColor="@color/grey900"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -75,7 +75,7 @@ Confiez la livraison de vos courses aux employés de votre magasin Intermarché.
                 android:layout_marginTop="@dimen/value_8dp"
                 android:maxLines="2"
                 android:text="@{model.getSpecialMentionText(context)}"
-                android:textColor="@color/grey_text"
+                android:textColor="@color/grey500"
                 android:textSize="12sp"
                 app:layout_constraintTop_toBottomOf="@id/description"
                 tools:text="*dont 1€ de frais d’étage et 2€ de frais de liquides lourds" />

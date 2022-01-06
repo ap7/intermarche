@@ -35,7 +35,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -79,10 +78,12 @@ import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.DP_24
 import com.intermarche.moninter.ui.shared.composable.DP_4
 import com.intermarche.moninter.ui.shared.composable.DP_8
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.LoadImage
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.RegularIntermarche
 import com.intermarche.moninter.ui.shared.composable.RegularOpen
+import com.intermarche.moninter.ui.shared.composable.SmartConsoColors
 import com.intermarche.moninter.ui.shared.composable.boldIntermarche
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -135,7 +136,7 @@ fun ListCellProducts(
                 isUserConnected = isUserConnected,
                 listener = listener
             )
-            Divider(color = colorResource(id = R.color.light_grey))
+            Divider(color = ItmColors.grey50)
         }
     }
 }
@@ -252,7 +253,7 @@ fun CellProduct(
 ) {
     Row(
         modifier = Modifier
-            .background(Color.White)
+            .background(ItmColors.white)
             .fillMaxWidth()
             .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
     ) {
@@ -352,7 +353,7 @@ fun CreateVolumeContent(
                     bottom.linkTo(image.bottom, margin = 8.dp)
                 }
                 .width(40.dp)
-                .border(1.dp, color = Color.Black, RoundedCornerShape(4.dp))
+                .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(4.dp))
                 .padding(vertical = 2.dp)
         )
     }
@@ -397,7 +398,7 @@ fun CreateImageProduct(
                         bottom.linkTo(image.bottom)
                     }
                     .background(
-                        color = colorResource(id = R.color.white_unavailable),
+                        color = ItmColors.shadeWhite75,
                         RoundedCornerShape(4.dp)
                     )
                     .padding(4.dp)
@@ -413,7 +414,7 @@ fun CreateInnitContent(
 ) {
     val innitColor = scoreInnit.getScoreColor()?.let {
         Color(it)
-    } ?: Color.Red
+    } ?: SmartConsoColors.redInnitAvoid()
 
     scope.apply {
         val (colorCircle, verticalBar, chip) = createRefs()
@@ -437,10 +438,10 @@ fun CreateInnitContent(
                 .clip(RoundedCornerShape(16.dp))
                 .border(
                     1.dp,
-                    color = colorResource(id = R.color.comment_separator),
+                    color = ItmColors.grey200,
                     RoundedCornerShape(16.dp)
                 )
-                .background(Color.White)
+                .background(ItmColors.white)
                 .padding(end = 8.dp)
                 .constrainAs(chip) {
                     top.linkTo(colorCircle.top)
@@ -461,7 +462,7 @@ fun CreateInnitContent(
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
-                    .background(colorResource(id = R.color.red_innit_avoid))
+                    .background(SmartConsoColors.redInnitAvoid())
                     .constrainAs(colorCircle) {
                         top.linkTo(parent.top, margin = DP_8)
                         start.linkTo(parent.start, margin = DP_8)
@@ -488,7 +489,7 @@ fun CreateInnitContent(
                     text = scoreInnit.formattedScore(),
                     fontFamily = boldOpen,
                     fontSize = 12.sp,
-                    color = Color.White,
+                    color = ItmColors.white,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
@@ -502,8 +503,7 @@ fun CreateBasicProductInfos(
     modifier: Modifier
 ) {
     val colorText =
-        if (cellModel.isAvailable) colorResource(id = R.color.black)
-        else colorResource(id = R.color.text_light_shade)
+        if (cellModel.isAvailable) ItmColors.grey900 else ItmColors.grey400
 
     val brandAndLabel = buildAnnotatedString {
         var regularFontInitialPos = 0
@@ -529,7 +529,7 @@ fun CreateBasicProductInfos(
         cellModel.conditioning?.let {
             Text(
                 text = it,
-                color = colorResource(id = R.color.text_light),
+                color = ItmColors.grey400,
                 fontFamily = RegularOpen,
                 fontSize = 14.sp
             )
@@ -575,15 +575,13 @@ fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
 @Composable
 fun CreateBenefits(benefit: Benefit) {
     Card(
-        backgroundColor = colorResource(
-            when (benefit) {
-                is ImmediateReduction -> R.color.benefit_immediate_reduction
-                is LoyaltyCardBenefit -> R.color.benefit_loyalty_card
-                is BundleDiscount -> R.color.benefit_bundle_discount
-                is CurrentlyBenefit -> R.color.benefit_currently
-                else -> R.color.grey_border
-            }
-        ),
+        backgroundColor = when (benefit) {
+            is ImmediateReduction -> ItmColors.red500
+            is LoyaltyCardBenefit -> ItmColors.conifer500
+            is BundleDiscount -> ItmColors.purple500
+            is CurrentlyBenefit -> ItmColors.shadeWhite75
+            else -> ItmColors.grey200
+        },
         elevation = 0.dp
     ) {
         Row(
@@ -597,32 +595,31 @@ fun CreateBenefits(benefit: Benefit) {
                 is ImmediateReduction -> {
                     AutoSizeText(
                         text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = Color.White, fontFamily = boldIntermarche,
+                        color = ItmColors.white, fontFamily = boldIntermarche,
                         modifier = Modifier.weight(3f)
                     )
                     AutoSizeText(
                         text = stringResource(id = R.string.benefit_immediate_reduction_text),
-                        color = Color.White, fontFamily = boldIntermarche,
+                        color = ItmColors.white, fontFamily = boldIntermarche,
                         modifier = Modifier.weight(3f)
                     )
                 }
                 is LoyaltyCardBenefit -> {
                     AutoSizeText(
                         text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = Color.White, fontFamily = boldIntermarche,
+                        color = ItmColors.white, fontFamily = boldIntermarche,
                         modifier = Modifier.weight(3f)
                     )
                     AutoSizeText(
                         text = "en avantage\ncarte".uppercase(),
-                        color = Color.White, fontFamily = boldIntermarche,
+                        color = ItmColors.white, fontFamily = boldIntermarche,
                         modifier = Modifier.weight(4f)
                     )
                 }
                 is BundleDiscount -> {
-                    val bundleTextColor =
-                        colorResource(id = R.color.benefit_bundle_discount_highlight_text)
+                    val bundleTextColor = ItmColors.yellow500
                     val textamount = buildAnnotatedString {
-                        withStyle(style = SpanStyle(color = Color.White)) {
+                        withStyle(style = SpanStyle(color = ItmColors.white)) {
                             append("SUR LE\n")
                         }
                         withStyle(style = SpanStyle(color = bundleTextColor)) {
@@ -639,7 +636,7 @@ fun CreateBenefits(benefit: Benefit) {
                                     benefit.value ?: benefit.amount,
                                     round = true
                                 ),
-                                color = Color.White, fontFamily = boldIntermarche,
+                                color = ItmColors.white, fontFamily = boldIntermarche,
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
@@ -651,7 +648,7 @@ fun CreateBenefits(benefit: Benefit) {
                         BundleDiscount.Type.PERCENTAGE -> {
                             AutoSizeText(
                                 text = "-${benefit.value ?: benefit.amount}%",
-                                color = Color.White, fontFamily = boldIntermarche,
+                                color = ItmColors.white, fontFamily = boldIntermarche,
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
@@ -662,7 +659,7 @@ fun CreateBenefits(benefit: Benefit) {
                         }
                         BundleDiscount.Type.UNIT -> {
                             val leftText = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White)) {
+                                withStyle(style = SpanStyle(color = ItmColors.white)) {
                                     append("${benefit.paidUnits}+")
                                 }
                                 withStyle(style = SpanStyle(color = bundleTextColor)) {
@@ -678,7 +675,7 @@ fun CreateBenefits(benefit: Benefit) {
                                 text = if (benefit.freeUnits > 1) LocalContext.current.resources.getString(
                                     R.string.benefit_bundle_discount_unit_text
                                 ) else LocalContext.current.resources.getString(R.string.benefit_bundle_discount_unit_plurals_text),
-                                color = Color.White, fontFamily = boldIntermarche,
+                                color = ItmColors.white, fontFamily = boldIntermarche,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -705,7 +702,7 @@ fun CreateCartContent(
     barrier: ConstraintLayoutBaseScope.HorizontalAnchor,
     listener: (CellProductActions, CellProductModelV2) -> Unit
 ) {
-    val redItmCart = colorResource(id = R.color.intermarche_basket_red)
+    val redItmCart = ItmColors.red500
 
     constraintLayoutScope.apply {
         val cartRef = createRef()
@@ -727,10 +724,10 @@ fun CreateCartContent(
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier
                         .size(40.dp)
-                        .background(colorResource(R.color.off_white))
+                        .background(ItmColors.grey50)
                         .border(
                             1.dp,
-                            color = colorResource(R.color.grey_border),
+                            color = ItmColors.grey200,
                             RoundedCornerShape(6.dp)
                         )
                 ) {
@@ -753,7 +750,7 @@ fun CreateCartContent(
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = CenterVertically,
                                 modifier = modifierCart
-                                    .background(Color.White)
+                                    .background(ItmColors.white)
                                     .clickable {
                                         listener.invoke(
                                             CellProductActions.ADD_CART_QUANTITY,
@@ -854,7 +851,7 @@ fun CreateQuantityOrderedContent(
                     top.linkTo(cart.top)
                 }
                 .size(44.dp)
-                .border(1.dp, color = Color.Black, RoundedCornerShape(6.dp))
+                .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(6.dp))
                 .padding(2.dp)
         ) {
             Text(
@@ -874,7 +871,7 @@ fun CreatePriceContent(
     priceModel: ProductPriceModel,
     barrier: ConstraintLayoutBaseScope.HorizontalAnchor
 ) {
-    val redItmCart = colorResource(id = R.color.intermarche_basket_red)
+    val redItmCart = ItmColors.red500
 
     constraintLayoutScope.apply {
         val columnRef = createRef()
@@ -897,7 +894,7 @@ fun CreatePriceContent(
                         modifier = Modifier.constrainAs(oldPrice) { }
                     )
                     Divider(
-                        color = Color.Black,
+                        color = ItmColors.grey900,
                         modifier = Modifier.constrainAs(strike) {
                             start.linkTo(oldPrice.start)
                             end.linkTo(oldPrice.end)
@@ -909,7 +906,7 @@ fun CreatePriceContent(
                 }
             }
 
-            val colorPrice = if (priceModel.hasBenefit) redItmCart else Color.Black
+            val colorPrice = if (priceModel.hasBenefit) redItmCart else ItmColors.grey900
             Text(
                 text = priceModel.price,
                 fontSize = 18.sp,

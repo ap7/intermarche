@@ -4,5 +4,5 @@
     <size
         android:width="@dimen/value_24dp"
         android:height="@dimen/value_24dp" />
-    <solid android:color="@color/intermarche_red" />
+    <solid android:color="@color/red500" />
 </shape>

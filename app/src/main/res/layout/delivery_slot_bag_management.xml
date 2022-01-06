@@ -59,7 +59,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/delivery_slot_moving_for_the_planet_switch"
             android:text="@string/delivery_slot_moving_for_the_planet_remembered"
             android:textStyle="italic"
-            android:textColor="@color/black"
+            android:textColor="@color/grey900"
             android:textSize="@dimen/value_11sp"
             android:fontFamily="@font/opensans" />
 

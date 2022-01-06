@@ -13,7 +13,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,6 +27,7 @@ import com.intermarche.moninter.ui.shared.composable.DP_12
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.ErrorState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -90,7 +90,7 @@ fun ProductsByScoreList(
                             cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY,
                             showPromos = false
                         )
-                        Divider(color = colorResource(id = R.color.light_grey))
+                        Divider(color = ItmColors.grey50)
                     }
                 }
             } else {
@@ -111,17 +111,17 @@ fun CreateProductsByScoreHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colorResource(id = R.color.background_grey))
+            .background(ItmColors.grey100)
             .padding(DP_12)
     ) {
         Text(
             text = stringResource(id = R.string.products_by_score_header_explanation),
-            color = colorResource(id = R.color.intermarche_grey),
+            color = ItmColors.grey700,
             fontSize = 12.sp,
         )
         Text(
             text = stringResource(id = R.string.products_by_score_explanation_validate),
-            color = colorResource(id = R.color.intermarche_basket_red),
+            color = ItmColors.red500,
             textAlign = TextAlign.End,
             fontFamily = boldOpen,
             fontSize = 14.sp,

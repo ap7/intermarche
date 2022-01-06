@@ -56,21 +56,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:text="Charter colors"
-                        style="@style/AppTheme.TextAppearance.Title.H3" />
-
-                    <LinearLayout
-                        android:id="@+id/charter_colors"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        autobind="@{model.charterColorItems}"
-                        android:orientation="vertical" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/value_8dp"
-                        android:layout_marginTop="@dimen/value_16dp"
                         android:text="other colors"
                         style="@style/AppTheme.TextAppearance.Title.H3" />
 

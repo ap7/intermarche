@@ -72,7 +72,7 @@
             android:id="@+id/shelve_alcohol_separator"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/divider_white"
+            android:background="@color/grey100"
             app:layout_constraintBottom_toTopOf="@id/shelve_alcohol"
             android:visibility="@{model.isShelveAlcoholVisible ? View.VISIBLE : View.GONE}" />
 

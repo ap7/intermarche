@@ -74,7 +74,7 @@ fun decoratePrice(
                 if (floatIndex != -1) floatIndex else 0,
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
-            product?.benefit?.let { withColor(resources.getColor(R.color.intermarche_red)) }
+            product?.benefit?.let { withColor(resources.getColor(R.color.red500)) }
         }
     }
 }
@@ -96,7 +96,7 @@ fun decoratePriceMkp(
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
             if (hasDiscount) {
-                withColor(resources.getColor(R.color.intermarche_red))
+                withColor(resources.getColor(R.color.red500))
             }
         }
     }

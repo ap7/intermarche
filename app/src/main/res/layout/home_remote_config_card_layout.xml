@@ -75,7 +75,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/value_16dp"
-                    android:backgroundTint="@{model.buttonColorTint!=null ? model.buttonColorTint:@color/accent}"
+                    android:backgroundTint="@{model.buttonColorTint!=null ? model.buttonColorTint:@color/red500}"
                     android:onClick="@{()->model.onClick()}"
                     android:text="@{model.remoteRowModel.cta}"
                     android:textColor="@{model.buttonTextColor}"

@@ -51,7 +51,7 @@
                 style="@style/butterfly_button_style"
                 android:layout_marginEnd="@dimen/value_4dp"
                 android:layout_marginBottom="@dimen/value_4dp"
-                android:textColor="@color/black"
+                android:textColor="@color/grey900"
                 android:visibility="gone"
                 app:autoSizeMaxTextSize="13sp"
                 app:layout_constraintBottom_toTopOf="@+id/guideline_horizontal"

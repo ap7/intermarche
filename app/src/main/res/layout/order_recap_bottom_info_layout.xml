@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:padding="@dimen/value_16dp"
             android:text="@string/order_recap_footer"
-            android:textColor="@color/grey_shade"
+            android:textColor="@color/grey400"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

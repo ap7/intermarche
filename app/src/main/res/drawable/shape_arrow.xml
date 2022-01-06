@@ -10,7 +10,7 @@
                 <stroke
                     android:color="@color/transparent"
                     android:width="10dp" />
-                <solid android:color="@color/red_itm" />
+                <solid android:color="@color/red500" />
             </shape>
         </rotate>
     </item>

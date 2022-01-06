@@ -97,11 +97,11 @@ class RecapDeliveryItemItm(
             val fees = timeSlot?.fees ?: .0
             val partnerFees = getPartnerDeliveryCost() ?: .0
             if (fees == .0 && partnerFees == .0) {
-                R.color.package_price_free
+                R.color.green500
             } else {
                 R.color.red
             }
-        } else R.color.grey_shade
+        } else R.color.grey400
     }
 
     fun onDeliveryPartnerClicked(context: Context) {

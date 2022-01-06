@@ -19,7 +19,7 @@
             android:id="@+id/account_scroll_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             android:scrollbars="vertical">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -479,7 +479,7 @@
                     android:id="@+id/account_signout_textview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/off_white"
+                    android:background="@color/grey50"
                     android:padding="@dimen/value_16dp"
                     android:text="@string/account_signout"
                     android:textAlignment="center"
@@ -493,7 +493,7 @@
             android:id="@+id/progressBar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/semi_transparent_shadow"
+            android:background="@color/shade_black_40"
             android:clickable="false"
             android:focusable="true"
             android:visibility="gone">

@@ -13,7 +13,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/smart_conso_optin"
         android:layout_width="match_parent"
-        android:background="@color/end_color_smart_conso"
+        android:background="@color/smart_conso_accent_color"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true">
 
@@ -125,7 +125,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_width="0dp"
-                    android:textColor="@color/text_light_shade"
+                    android:textColor="@color/grey400"
                     android:textSize="13sp"
                     app:layout_constraintBottom_toTopOf="@+id/buttons_container"
                     app:layout_constraintEnd_toEndOf="@id/title"
@@ -141,7 +141,7 @@
                     android:layout_marginHorizontal="@dimen/value_16dp"
                     android:layout_width="@dimen/value_0dp"
                     android:text="@string/conset_smart_conso_text"
-                    android:textColor="@color/black"
+                    android:textColor="@color/grey900"
                     android:textSize="15sp"
                     android:gravity="center_horizontal"
                     app:layout_constraintBottom_toTopOf="@+id/links"

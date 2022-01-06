@@ -47,7 +47,7 @@
             android:text="@{model.label}"
             android:layout_marginStart="@dimen/value_16dp"
             app:layout_constraintStart_toEndOf="@id/picto"
-            android:textColor="@color/text_color_title_score"
+            android:textColor="@color/grey900"
             app:layout_constraintTop_toTopOf="parent" />
 
 

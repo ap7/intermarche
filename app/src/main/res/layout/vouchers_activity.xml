@@ -84,7 +84,7 @@
                 visible="@{model.isLoading}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/semi_transparent_shadow"
+                android:background="@color/shade_black_40"
                 android:touchscreenBlocksFocus="true" />
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>

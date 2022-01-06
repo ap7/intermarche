@@ -16,7 +16,7 @@
         app:cardCornerRadius="4dp"
         app:cardElevation="@dimen/value_0dp"
         app:cardPreventCornerOverlap="true"
-        app:strokeColor="@color/stroke_score_color"
+        app:strokeColor="@color/grey200"
         app:strokeWidth="@dimen/value_1dp">
 
         <com.intermarche.moninter.ui.widget.GATagConstraintLayout
@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/value_16dp"
                 android:fontFamily="@font/intermarche_bold"
-                android:background="@color/green_opacity_innit"
+                android:background="@color/smart_conso_accent_color"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="@dimen/value_24dp"
                 android:textSize="18sp"

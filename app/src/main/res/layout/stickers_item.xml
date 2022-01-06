@@ -19,7 +19,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/grey_header"
+            android:background="@color/grey50"
             android:orientation="vertical">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -182,7 +182,7 @@ au prix du carton." />
                 android:onClick="@{model::onClickShop}"
                 app:eventName="@string/interaction_stickers_open_shop"
                 app:eventLabel="@{model.shortName}"
-                android:textColor="@{model.isShopActive ? @color/black : @color/text_light_shade}" />
+                android:textColor="@{model.isShopActive ? @color/grey900 : @color/grey400}" />
 
             <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"
@@ -198,7 +198,7 @@ au prix du carton." />
                 android:onClick="@{model::onClickShare}"
                 app:eventName="@string/interaction_stickers_open_share"
                 app:eventLabel="@{model.shortName}"
-                android:textColor="@{model.isShareActive ? @color/black : @color/text_light_shade}" />
+                android:textColor="@{model.isShareActive ? @color/grey900 : @color/grey400}" />
 
             <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"
@@ -211,7 +211,7 @@ au prix du carton." />
                 android:drawableStart="@drawable/ic_external_link"
                 android:drawablePadding="@dimen/value_16dp"
                 android:background="?attr/selectableItemBackground"
-                android:textColor="@{model.isModalityActive ? @color/black : @color/text_light_shade}"
+                android:textColor="@{model.isModalityActive ? @color/grey900 : @color/grey400}"
                 android:onClick="@{model::onClickModalities}"
                 app:eventName="@string/interaction_stickers_open_modalities"
                 app:eventLabel="@{model.shortName}" />

@@ -3,7 +3,7 @@
     android:shape="rectangle">
     <corners android:radius="4dp" />
     <stroke
-        android:color="@color/off_white"
+        android:color="@color/grey50"
         android:dashWidth="@dimen/value_1dp" />
     <solid android:color="@color/white" />
 </shape>

@@ -37,7 +37,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey_border"
+                android:background="@color/grey200"
                 android:layout_marginTop="@dimen/form_horizontal_margin" />
 
             <TextView
@@ -45,7 +45,7 @@
                 style="@style/AppTheme.TextAppearance.Title.H5"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/light_grey"
+                android:background="@color/grey50"
                 android:paddingBottom="@dimen/value_4dp"
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
@@ -55,7 +55,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey_border" />
+                android:background="@color/grey200" />
 
 
             <RelativeLayout
@@ -81,7 +81,7 @@
                     android:layout_alignBottom="@id/store_description"
                     android:layout_alignTop="@id/store_description"
                     android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
-                    android:background="@color/grey_border" />
+                    android:background="@color/grey200" />
 
                 <TextView
                     android:id="@+id/loyalty_store_selectedstore_change"
@@ -101,7 +101,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey_border" />
+                android:background="@color/grey200" />
 
             <Button
                 android:id="@+id/loyalty_store_next_button"

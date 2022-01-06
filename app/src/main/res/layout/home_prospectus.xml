@@ -63,7 +63,7 @@
             visible="@{model.isEmptyState() &amp;&amp; !model.isLoading() &amp;&amp; !model.isErrorState()}"
             android:gravity="center_horizontal"
             android:text="@string/home_prospectus_empty"
-            android:textColor="@color/text_strong_shade"
+            android:textColor="@color/grey900"
             android:visibility="gone" />
 
 
@@ -86,7 +86,7 @@
             visible="@{!model.isEmptyState() &amp;&amp; model.isErrorState() &amp;&amp; !model.isLoading()}"
             android:gravity="center_horizontal"
             android:text="@string/home_prospectus_error"
-            android:textColor="@color/text_strong_shade"
+            android:textColor="@color/grey900"
             android:visibility="gone" />
 
         <TextView

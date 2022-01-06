@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="@dimen/value_40dp"
-    android:background="@color/off_white">
+    android:background="@color/grey50">
 
     <TextView style="@style/AppTheme.TextAppearance.Title.H5"
         xmlns:android="http://schemas.android.com/apk/res/android"

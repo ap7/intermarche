@@ -13,7 +13,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/off_white"
+        android:background="@color/grey50"
         android:padding="@dimen/value_8dp"
         tools:showIn="@layout/payment_activity">
 
@@ -62,7 +62,7 @@
             android:id="@+id/tos_error_separator"
             style="@style/separatorHorizontal"
             android:layout_margin="@dimen/value_16dp"
-            android:background="@color/intermarche_red"
+            android:background="@color/red500"
             app:layout_constraintEnd_toEndOf="@id/payment_tos_text"
             app:layout_constraintStart_toStartOf="@id/payment_tos_text"
             app:layout_constraintTop_toBottomOf="@+id/payment_tos_text" />

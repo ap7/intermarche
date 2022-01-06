@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/value_56dp"
-        android:background="@color/red_itm">
+        android:background="@color/red500">
 
         <ImageView
             android:id="@+id/cart_footer_cart_icon"
@@ -97,8 +97,8 @@
             drawableEnd="@{@drawable/ic_next}"
             android:drawablePadding="@dimen/value_12dp"
             tools:drawableEnd="@drawable/ic_next"
-            drawableTint="@{viewModel.isValid ? @color/cart_footer_enabled : @color/cart_footer_disabled}"
-            android:textColor="@{viewModel.isValid ? @color/cart_footer_enabled : @color/cart_footer_disabled, default = @color/cart_footer_enabled}"
+            drawableTint="@{viewModel.isValid ? @color/white : @color/cart_footer_disabled}"
+            android:textColor="@{viewModel.isValid ? @color/white : @color/cart_footer_disabled, default = @color/white}"
             android:enabled="@{viewModel.isValid}"
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:gravity="center_vertical"

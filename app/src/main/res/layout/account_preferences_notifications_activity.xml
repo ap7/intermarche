@@ -71,7 +71,7 @@
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:background="@color/light_background_grey"
+                        android:background="@color/grey50"
                         android:layout_height="wrap_content"
                         android:layout_width="match_parent"
                         android:orientation="vertical"
@@ -108,7 +108,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="@dimen/value_16dp"
-                            android:background="@color/light_background_grey">
+                            android:background="@color/grey50">
 
                             <!-- Newsletter -->
 
@@ -181,7 +181,7 @@
                             android:layout_height="1dp"
                             android:layout_marginTop="@dimen/value_24dp"
                             android:layout_marginBottom="@dimen/value_24dp"
-                            android:background="@color/light_separtor" />
+                            android:background="@color/grey100" />
 
                         <!-- SMS -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -253,7 +253,7 @@
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:background="@color/light_background_grey"
+                        android:background="@color/grey50"
                         android:layout_height="wrap_content"
                         android:layout_width="match_parent"
                         android:orientation="vertical"
@@ -319,7 +319,7 @@
             visible="@{model.isLoading}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/semi_transparent_shadow"
+            android:background="@color/shade_black_40"
 
             tools:visibility="gone">
 

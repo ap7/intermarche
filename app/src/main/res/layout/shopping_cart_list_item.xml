@@ -82,7 +82,7 @@
     <!-- Product origin -->
     <TextView
         style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
-        android:background="@color/white_eighty"
+        android:background="@color/shade_white_75"
         android:id="@+id/cart_item_product_origin"
         android:layout_height="wrap_content"
         android:layout_width="0dp"
@@ -162,7 +162,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:textColor="@color/text_color_cell_market_place"
+        android:textColor="@color/grey900"
         android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/cart_item_description"
@@ -176,7 +176,7 @@
         android:id="@+id/market_place_delivery"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/text_color_cell_market_place"
+        android:textColor="@color/grey900"
         android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/cart_item_description"

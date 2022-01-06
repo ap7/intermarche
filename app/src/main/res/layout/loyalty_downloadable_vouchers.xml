@@ -104,11 +104,11 @@
                 android:id="@+id/loyalty_voucher_progress"
                 android:layout_width="@dimen/value_104dp"
                 android:layout_height="@dimen/value_104dp"
-                app:bgColor="@color/benefit_voucher_badge"
+                app:bgColor="@color/conifer100"
                 app:lineWidth="4dp"
                 app:bgLineWidth="3dp"
-                app:progressBgColor="@color/grey_separator"
-                app:progressColor="@color/benefit_voucher"
+                app:progressBgColor="@color/grey300"
+                app:progressColor="@color/conifer500"
                 max="@{model.maxOffers}"
                 progress="@{model.countOffers}"
                 android:importantForAccessibility="no" />
@@ -126,7 +126,7 @@
                 android:textSize="12sp"
                 android:fontFamily="@font/opensans"
                 android:textStyle="bold"
-                android:textColor="@color/benefit_voucher"
+                android:textColor="@color/conifer500"
                 android:text="@{model.formatCountOffers(context, model.countOffers, model.maxOffers)}"
                 android:contentDescription="@{model.formatCountOffersContentDesc(context, model.countOffers, model.maxOffers)}" />
 

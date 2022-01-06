@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/optout_checkbox"
-            android:background="@color/light_background_grey"
+            android:background="@color/grey50"
             textRes="@{model.optOutDescriptionText}"
             android:visibility="gone"
             android:layout_marginTop="@dimen/value_16dp"

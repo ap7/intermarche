@@ -223,7 +223,7 @@ fun Activity.makeSnackbar(
 
 enum class SnackbarType(val actionColorResId: Int) {
     NORMAL(R.color.white),
-    ERROR(R.color.intermarche_red)
+    ERROR(R.color.red500)
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) =

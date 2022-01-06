@@ -17,13 +17,13 @@
         visible="@{!loading &amp;&amp; model.visible}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/grey_header">
+        android:background="@color/grey50">
 
         <View
             android:id="@+id/top_border"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
-            android:background="@color/grey_separator"
+            android:background="@color/grey300"
             app:layout_constraintTop_toTopOf="parent" />
 
 
@@ -90,7 +90,7 @@
             android:id="@+id/bottom_border"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
-            android:background="@color/grey_separator"
+            android:background="@color/grey300"
             app:layout_constraintTop_toBottomOf="@+id/notification_optin_header_activate_btn" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -23,7 +23,7 @@
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/intermarche_grey"
+            android:background="@color/grey700"
             android:gravity="center"
             android:padding="@dimen/value_16dp"
             android:text="@{model.getAdvantagesTitle(context)}"

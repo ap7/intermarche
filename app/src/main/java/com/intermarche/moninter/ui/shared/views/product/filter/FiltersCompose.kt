@@ -17,8 +17,6 @@ import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -30,6 +28,7 @@ import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.DP_8
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.FlowLayout
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
@@ -63,7 +62,7 @@ fun FiltersView(
             bottomBar = {
                 BottomAppBar(
                     elevation = 4.dp,
-                    backgroundColor = Color.White,
+                    backgroundColor = ItmColors.white,
                     modifier = Modifier.height(72.dp)
                 ) {
                     Row(
@@ -102,7 +101,7 @@ fun FiltersView(
                 LazyColumn {
                     items(state.filters) { filterGroup ->
                         FilterGroup(filterGroup, actions)
-                        Divider(color = colorResource(id = R.color.grey_separator))
+                        Divider(color = ItmColors.grey300)
                     }
                 }
                 when (state) {

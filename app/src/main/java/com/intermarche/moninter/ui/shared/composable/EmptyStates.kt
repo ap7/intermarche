@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -142,7 +141,7 @@ fun HorizontalLoadingBar() {
             .height(DP_2)
     ) {
         LinearProgressIndicator(
-            color = colorResource(id = R.color.accent),
+            color = ItmColors.red500,
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -152,7 +151,7 @@ fun HorizontalLoadingBar() {
 @Composable
 fun Loader(
     modifier: Modifier = Modifier,
-    colorBackground: Color = colorResource(R.color.white_eighty)
+    colorBackground: Color = ItmColors.shadeWhite75
 ) {
     Box(
         contentAlignment = Alignment.Center,

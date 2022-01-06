@@ -85,7 +85,7 @@
                     android:id="@+id/favourite_activity_top_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/off_white"
+                    android:background="@color/grey50"
                     android:padding="@dimen/value_24dp">
 
                     <ImageView

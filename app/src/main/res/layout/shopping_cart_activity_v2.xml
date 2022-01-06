@@ -27,7 +27,7 @@
             android:layout_height="0dp"
             android:nestedScrollingEnabled="false"
             android:visibility="invisible"
-            android:background="@color/gray_animation" />
+            android:background="@color/grey50" />
 
     </com.intermarche.moninter.ui.CustomSwipeToRefresh>
 

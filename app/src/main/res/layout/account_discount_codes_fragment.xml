@@ -24,7 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/value_16dp"
-                android:background="@color/background_grey_darker"
+                android:background="@color/grey50"
                 android:drawableStart="@drawable/ic_store"
                 android:drawablePadding="@dimen/value_16dp"
                 tools:text="Express Intermarché Paris"
@@ -44,7 +44,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/semi_transparent_shadow"
+            android:background="@color/shade_black_40"
             visible="@{model.loading}"
             blockTouchEvents="@{true}">
 

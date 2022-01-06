@@ -47,7 +47,7 @@
             android:layout_marginTop="@dimen/value_4dp"
             android:fontFamily="@font/opensans_regular"
             android:text="@{@string/score_additives_source_publisher(model.additiveSource.publisher)}"
-            android:textColor="@color/text_normal_shade"
+            android:textColor="@color/grey700"
             android:textSize="14sp"
             tools:text="Autorité européenne de sécurité des aliments" />
 
@@ -59,7 +59,7 @@
             android:layout_marginTop="@dimen/value_4dp"
             android:fontFamily="@font/opensans_regular"
             android:text="@{@string/score_additives_source_year(model.additiveSource.year)}"
-            android:textColor="@color/text_normal_shade"
+            android:textColor="@color/grey700"
             android:textSize="14sp"
             tools:text="2019" />
 

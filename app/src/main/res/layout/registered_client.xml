@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1"
-    android:background="@color/off_white"
+    android:background="@color/grey50"
     android:gravity="center_vertical"
     android:orientation="vertical"
     android:paddingLeft="@dimen/form_horizontal_margin"

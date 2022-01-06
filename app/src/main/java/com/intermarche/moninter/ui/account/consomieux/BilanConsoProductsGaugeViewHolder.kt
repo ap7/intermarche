@@ -25,7 +25,7 @@ class BilanConsoProductsGaugeViewHolder(
         if (entry.id == MATCH_KEY) tabSelected.readableListNameID else R.string.conso_mieux_reports_tab_other_desc
 
     fun getColor(context: Context): Int {
-        val color = if (entry.id == MATCH_KEY) R.color.green_dark_innit else R.color.background_grey
+        val color = if (entry.id == MATCH_KEY) R.color.green_dark_innit else R.color.grey100
         return ContextCompat.getColor(context, color)
     }
 }

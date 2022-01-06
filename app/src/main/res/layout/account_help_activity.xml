@@ -16,7 +16,7 @@
             android:id="@+id/base_help_message_layout"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_344dp"
-            android:background="@color/background_grey_darker"
+            android:background="@color/grey50"
             android:orientation="vertical"
             android:paddingStart="@dimen/value_32dp"
             android:paddingEnd="@dimen/value_32dp"
@@ -206,7 +206,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
-                android:background="@color/grey_shade"
+                android:background="@color/grey400"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView

@@ -298,7 +298,7 @@ fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
 fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit?) {
     val background = view.background
     val color = productScoreInit?.getScoreColor()
-        ?: ContextCompat.getColor(view.context, R.color.grey_text)
+        ?: ContextCompat.getColor(view.context, R.color.grey500)
     if (background is GradientDrawable) {
         background.setColor(color)
     }
@@ -307,7 +307,7 @@ fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit
 @BindingAdapter("resolveScoreTextColor")
 fun setScoreTextViewColor(textView: TextView, productScoreInnit: ProductScoreInnit?) {
     val scoreColor = productScoreInnit?.getScoreColor()
-        ?: ContextCompat.getColor(textView.context, R.color.black)
+        ?: ContextCompat.getColor(textView.context, R.color.grey900)
     textView.setTextColor(scoreColor)
 }
 

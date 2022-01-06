@@ -99,7 +99,7 @@
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingBottom="@dimen/value_16dp"
                 android:text="@string/leave"
-                android:textColor="@color/text_normal_shade"
+                android:textColor="@color/grey700"
                 android:textSize="@dimen/value_12sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"

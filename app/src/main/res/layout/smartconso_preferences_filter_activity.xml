@@ -112,7 +112,7 @@
                         android:layout_marginLeft="@dimen/value_64dp"
                         android:layout_marginTop="@dimen/value_8dp"
                         android:layout_marginRight="@dimen/value_64dp"
-                        android:background="@color/grey_border" />
+                        android:background="@color/grey200" />
                 </com.intermarche.moninter.ui.widget.SmartConsoRadioGroup>
 
                 <TextView

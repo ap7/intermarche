@@ -20,7 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,6 +46,7 @@ import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.shared.composable.DesignSystem
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PresentEmptyStates
 import com.intermarche.moninter.ui.shared.composable.PreviewNewFeatureCompose
@@ -321,7 +321,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         MonInterTheme {
             Column(
                 modifier = Modifier
-                    .background(Color.White)
+                    .background(ItmColors.white)
                     .verticalScroll(rememberScrollState())
             ) {
                 TopAppBarBack(
@@ -364,7 +364,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     MonInterTheme {
                         Column(
                             modifier = Modifier
-                                .background(Color.White)
+                                .background(ItmColors.white)
                                 .verticalScroll(rememberScrollState())
                         ) {
                             TopAppBarBack(

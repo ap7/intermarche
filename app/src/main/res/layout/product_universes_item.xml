@@ -26,7 +26,7 @@
             placeholderRes="@{model.imagePlaceHolder}"
             android:contentDescription="@null"
             android:scaleType="centerCrop"
-            tools:background="@color/intermarche_grey" />
+            tools:background="@color/grey700" />
 
         <!-- Text -->
         <TextView
@@ -39,7 +39,7 @@
             textSize="@{model.textSize}"
             defaultTextSize="@{16}"
             textAlignment="@{model.textAlignment}"
-            android:textColor="@{model.textColor??@color/intermarche_black}"
+            android:textColor="@{model.textColor??@color/grey900}"
             android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_16dp"
             android:ellipsize="end"

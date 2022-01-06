@@ -37,7 +37,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/off_white"
+                    android:background="@color/grey50"
                     android:orientation="vertical"
                     android:paddingStart="@dimen/value_40dp"
                     android:paddingTop="@dimen/value_24dp"

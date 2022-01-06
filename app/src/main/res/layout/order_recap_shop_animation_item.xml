@@ -11,7 +11,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/off_white">
+        android:background="@color/grey50">
 
         <ImageView
             android:id="@+id/shop_animation_img"
@@ -87,7 +87,7 @@
             android:paddingBottom="@dimen/value_8dp"
             android:paddingTop="@dimen/value_8dp"
             android:text="@{model.footer}"
-            android:textColor="@color/intermarche_grey"
+            android:textColor="@color/grey700"
             android:textSize="12sp"
             app:layout_constraintBottom_toTopOf="@+id/shop_animations_bottom_separator"
             app:layout_constraintEnd_toStartOf="@id/guideline_right"

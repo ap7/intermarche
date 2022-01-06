@@ -61,7 +61,7 @@
                 layout="@layout/bilan_gauge_view"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@color/red_init_explanation"
+                android:background="@color/red500"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/spinner"
@@ -129,7 +129,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/text_type_selected"
                 app:layout_constraintStart_toEndOf="@id/text_type_selected"
                 app:layout_constraintTop_toTopOf="@id/text_type_selected"
-                app:tint="@color/black" />
+                app:tint="@color/grey900" />
 
             <View
                 android:id="@+id/clickable_pie_view"
@@ -219,7 +219,7 @@
                 android:layout_marginTop="@dimen/value_24dp"
                 android:fontFamily="@font/opensans_regular"
                 android:text="@string/conso_mieux_reports_date_explanation"
-                android:textColor="@color/grey_shade"
+                android:textColor="@color/grey400"
                 android:textSize="@dimen/value_13sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

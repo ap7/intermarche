@@ -67,8 +67,8 @@ class SmartConsoQuestionsFilterViewModel(
 
     private fun setHorizontalBackground(context: Context) {
         val defaultUnselectedColorTint =
-            ContextCompat.getColor(context, R.color.score_innit_text_background)
-        val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.filter_group)
+            ContextCompat.getColor(context, R.color.grey50)
+        val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.grey700)
         val idColor =
             if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL) defaultSelectedColorTint else defaultUnselectedColorTint
         val gradientDrawable = ContextCompat.getDrawable(context, R.drawable.smartconso_filter_tile)
@@ -91,8 +91,8 @@ class SmartConsoQuestionsFilterViewModel(
 
     private fun setVerticalBackground(context: Context) {
         val defaultUnselectedColorTint =
-            ContextCompat.getColor(context, R.color.score_innit_text_background)
-        val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.filter_group)
+            ContextCompat.getColor(context, R.color.grey50)
+        val defaultSelectedColorTint = ContextCompat.getColor(context, R.color.grey700)
         val idColor =
             if (actualFilters.orientation == SmartConsoPreferencesFilterOrientation.VERTICAL) defaultSelectedColorTint else defaultUnselectedColorTint
         val gradientDrawable = ContextCompat.getDrawable(context, R.drawable.smartconso_filter_tile)

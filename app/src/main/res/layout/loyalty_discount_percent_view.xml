@@ -19,7 +19,7 @@
         android:textStyle="bold"
         android:gravity="end"
         android:importantForAccessibility="no"
-        android:textColor="@color/black"
+        android:textColor="@color/grey900"
         android:textSize="66sp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

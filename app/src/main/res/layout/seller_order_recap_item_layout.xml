@@ -68,14 +68,14 @@
             <TextView
                 android:id="@+id/order_status"
                 style="@style/AppTheme.TextAppearance.Title.H4.Bold"
-                android:textColor="@{model.orderSuccessful ? @color/package_price_free : @color/intermarche_red}"
+                android:textColor="@{model.orderSuccessful ? @color/green500 : @color/red500}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="@+id/order_number"
                 textRes="@{model.orderStatusTextRes}"
                 tools:text="validée"
-                tools:textColor="@color/green_preorder" />
+                tools:textColor="@color/green500" />
 
             <ImageView
                 android:id="@+id/ic_products_count"
@@ -96,7 +96,7 @@
                 app:layout_constraintStart_toEndOf="@+id/ic_products_count"
                 app:layout_constraintTop_toTopOf="@+id/ic_products_count"
                 app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
-                android:textColor="@{model.isOrderSuccessful ? @color/black : @color/grey_shade}"
+                android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}"
                 isPlural="@{true}"
                 textArgs="@{model.productCountArgs}"
                 textRes="@{model.productCountTextRes}"
@@ -110,7 +110,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/ic_products_count"
                 app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
-                android:textColor="@{model.isOrderSuccessful ? @color/black : @color/grey_shade}"
+                android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}"
                 android:text="@{model.price}"
                 tools:text="56,45 €" />
 
@@ -135,12 +135,12 @@
 
                     <TextView
                         android:text="@string/payment_reduction_discount_code"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
+                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
+                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
                         android:text="@{model.paymentDetailsViewModel.discount}"
                         tools:text="-5 €" />
                 </TableRow>
@@ -151,12 +151,12 @@
 
                     <TextView
                         android:text="@string/payment_reduction_coupon"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
+                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
+                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
                         android:text="@{model.paymentDetailsViewModel.couponDiscount}"
                         tools:text="-7 €" />
                 </TableRow>
@@ -168,12 +168,12 @@
 
                     <TextView
                         android:text="@string/payment_fidelity_cashback"
-                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}" />
+                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
 
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/package_price_free : @color/grey_shade}"
+                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
                         android:text="@{model.paymentDetailsViewModel.loyaltyCashback}"
                         tools:text="-8 €" />
                 </TableRow>

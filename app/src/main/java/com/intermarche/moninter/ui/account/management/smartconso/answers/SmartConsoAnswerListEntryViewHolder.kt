@@ -40,7 +40,7 @@ class SmartConsoAnswerListEntryViewHolder(
             } else {
                 gradientDrawable.setStroke(
                     context.convertDpToPixel(1),
-                    ContextCompat.getColor(context, R.color.filter_item_divider)
+                    ContextCompat.getColor(context, R.color.grey200)
                 )
             }
         }

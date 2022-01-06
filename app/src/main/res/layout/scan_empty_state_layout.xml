@@ -62,7 +62,7 @@
 
         <LinearLayout
             android:id="@+id/empty_search_top_section"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             android:gravity="center"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"

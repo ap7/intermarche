@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
@@ -34,7 +33,7 @@ fun LoadImage(
     if (LocalInspectionMode.current) {
         // Glide breaks Compose Preview mode, use this snippet while debugging the view.
         modifier.apply {
-            background(color = colorResource(id = R.color.order_status_pending))
+            background(color = ItmColors.orange500)
         }
         Image(
             painter = painterResource(id = R.drawable.ic_objet_question),

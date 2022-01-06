@@ -24,7 +24,7 @@
             drawableStart="@{@drawable/ic_settings}"
             android:text="@string/store_detail_services_title"
             app:toggleView="@{storeServices}"
-            android:textColor="@color/black" />
+            android:textColor="@color/grey900" />
 
         <LinearLayout
             android:id="@+id/store_services"

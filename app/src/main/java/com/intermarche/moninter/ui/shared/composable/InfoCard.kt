@@ -11,7 +11,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -26,8 +25,8 @@ fun InfoCard(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = colorResource(id = R.color.orange50_bg_warning),
-        border = BorderStroke(1.dp, colorResource(id = R.color.golden))
+        color = ItmColors.orange50,
+        border = BorderStroke(1.dp, ItmColors.orange500)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -39,7 +38,7 @@ fun InfoCard(
                     id = R.drawable.ic_warning_closed_rayon
                 ),
                 contentDescription = null,
-                tint = colorResource(R.color.golden),
+                tint = ItmColors.orange500,
                 modifier = Modifier.padding(end = 16.dp)
             )
             Text(

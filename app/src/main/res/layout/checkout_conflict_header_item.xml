@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="@dimen/value_8dp"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             app:layout_constraintTop_toBottomOf="@+id/horizantalSeparator">
 
             <TextView
@@ -44,7 +44,7 @@
             android:id="@+id/nbrUnavailableContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             tools:ignore="MissingConstraints">
 
 
@@ -78,7 +78,7 @@
             android:id="@+id/horizantalSeparator"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
-            android:background="@color/grey_border"
+            android:background="@color/grey200"
             app:layout_constraintBottom_toBottomOf="@+id/nbrUnavailableContainer"
 
             />

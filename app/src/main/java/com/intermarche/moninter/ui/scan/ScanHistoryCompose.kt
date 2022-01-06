@@ -14,7 +14,6 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -28,6 +27,7 @@ import com.intermarche.moninter.ui.compose.listenerCell
 import com.intermarche.moninter.ui.shared.composable.DP_12
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -84,7 +84,7 @@ fun ScanHistoryList(
                             listener = listener,
                             listActionsOverflow = listItemsMenu
                         )
-                        Divider(color = colorResource(id = R.color.light_grey))
+                        Divider(color = ItmColors.grey50)
                     }
                 }
             } else {
@@ -115,7 +115,7 @@ fun CreateScanHistoryHeader(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colorResource(id = R.color.background_grey))
+            .background(ItmColors.grey100)
             .padding(DP_12)
     ) {
         val resources = LocalContext.current.resources
@@ -124,13 +124,13 @@ fun CreateScanHistoryHeader(
         )
         Text(
             text = text,
-            color = colorResource(id = R.color.intermarche_grey),
+            color = ItmColors.grey700,
             fontSize = 14.sp,
             modifier = Modifier.align(Alignment.CenterStart)
         )
         Text(
             text = stringResource(id = R.string.scan_history_empty),
-            color = colorResource(id = R.color.intermarche_basket_red),
+            color = ItmColors.red500,
             fontFamily = boldOpen,
             fontSize = 14.sp,
             modifier = Modifier

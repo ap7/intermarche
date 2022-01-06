@@ -144,7 +144,7 @@ class ProductExtensionsTest {
         val styleSpan =
             decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan[0].foregroundColor))
-            .isEqualTo(resources.getColor(R.color.intermarche_red))
+            .isEqualTo(resources.getColor(R.color.red500))
     }
 
     @Test

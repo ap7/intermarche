@@ -85,7 +85,7 @@
             android:id="@+id/progress_deleting"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/semi_transparent_shadow"
+            android:background="@color/shade_black_40"
             android:clickable="false"
             android:focusable="true"
             android:visibility="gone"

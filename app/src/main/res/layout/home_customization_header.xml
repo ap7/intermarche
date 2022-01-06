@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:minHeight="@dimen/value_40dp"
     android:maxHeight="@dimen/value_48dp"
-    android:background="@color/light_grey">
+    android:background="@color/grey50">
 
     <TextView
         style="@style/AppTheme.TextAppearance.Title.H4.Regular"

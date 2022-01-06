@@ -167,7 +167,7 @@ class CartItemView(
                     wording = totalPrice
                     setTextColor(ContextCompat.getColor(context, android.R.color.black))
                     if (benefit != null) {
-                        setTextColor(ContextCompat.getColor(context, R.color.intermarche_red))
+                        setTextColor(ContextCompat.getColor(context, R.color.red500))
                     }
                 }
                 quantityView.apply {

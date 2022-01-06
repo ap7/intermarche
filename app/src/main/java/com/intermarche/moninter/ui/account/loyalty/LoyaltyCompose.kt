@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.RegularOpen
 import com.intermarche.moninter.ui.shared.composable.boldIntermarche
 import com.intermarche.moninter.ui.shared.composable.boldOpen
@@ -49,7 +49,7 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
     if (selected) {
         Surface(
             shape = RoundedCornerShape(50),
-            color = colorResource(id = R.color.benefit_loyalty_card),
+            color = ItmColors.conifer500,
             modifier = Modifier
                 .width(43.dp)
                 .height(43.dp)
@@ -60,14 +60,14 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
             ) {
                 Text(
                     text = "$index.",
-                    color = Color.White,
+                    color = ItmColors.white,
                     fontFamily = boldIntermarche
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_cadis),
                     contentDescription = "",
                     colorFilter = ColorFilter.tint(
-                        colorResource(id = R.color.white),
+                        ItmColors.white,
                         BlendMode.SrcAtop
                     ),
                     modifier = Modifier
@@ -83,14 +83,14 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
         ) {
             Text(
                 text = "$index.",
-                color = Color.Black,
+                color = ItmColors.grey900,
                 fontFamily = boldIntermarche
             )
             Image(
                 painter = painterResource(id = R.drawable.ic_cadis),
                 contentDescription = "",
                 colorFilter = ColorFilter.tint(
-                    Color.Black,
+                    ItmColors.grey900,
                     BlendMode.SrcAtop
                 ),
                 modifier = Modifier
@@ -153,14 +153,14 @@ fun LoyaltyInfo(
             Text(
                 text = getLoyaltyMessageByVisitRemaining(
                     if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else numberVisitToBonusValue - visitInProgressValue,
-                    color = colorResource(id = R.color.benefit_loyalty_card)
+                    color = ItmColors.conifer500
                 )
             )
         }
         if (discountValue != null) {
             DiscountLoyalty(discount = discountValue, onClick = onClickDiscount)
         }
-        Divider(color = colorResource(id = R.color.loyalty_divider))
+        Divider(color = ItmColors.grey100)
         Text(
             text = MonInterApplication.getStringI18N(R.string.loylty_low_budget_title_optim_fid),
             fontFamily = boldIntermarche
@@ -213,14 +213,14 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         text = "$discount%",
                         fontFamily = boldIntermarche,
                         fontSize = 55.sp,
-                        color = Color.Black
+                        color = ItmColors.grey900
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_description),
                         fontFamily = boldIntermarche,
                         fontSize = 13.sp,
-                        color = Color.Black,
+                        color = ItmColors.grey900,
                         modifier = Modifier.align(Alignment.CenterVertically)
                     )
                 }
@@ -228,20 +228,20 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                 Column {
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid),
-                        color = Color.Black,
+                        color = ItmColors.grey900,
                         fontSize = 13.sp
                     )
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid_desc),
                         fontFamily = RegularOpen,
-                        color = Color.Black,
+                        color = ItmColors.grey900,
                         fontSize = 10.sp,
                         fontStyle = FontStyle.Italic
                     )
                     Text(
                         text = stringResource(id = R.string.loyalty_visits_show_more),
                         fontFamily = boldOpen,
-                        color = Color.Black,
+                        color = ItmColors.grey900,
                         fontSize = 12.sp,
                         modifier = Modifier
                             .align(Alignment.End)

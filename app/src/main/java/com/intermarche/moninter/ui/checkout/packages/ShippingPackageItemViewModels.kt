@@ -33,8 +33,8 @@ open class ShippingPackageItemViewModel(
 
     fun getTextColorRes(): Int {
         return if (isEnabled) {
-            if (isFree) R.color.package_price_free else R.color.intermarche_red
-        } else R.color.grey_shade
+            if (isFree) R.color.green500 else R.color.red500
+        } else R.color.grey400
     }
 
     fun getFeeTitle(context: Context): String {

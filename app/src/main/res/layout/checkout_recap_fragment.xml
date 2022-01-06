@@ -61,7 +61,7 @@
                 android:layout_marginEnd="@dimen/value_24dp"
                 android:layout_marginStart="@dimen/value_24dp"
                 android:contentDescription="@null"
-                android:tint="@color/intermarche_black"
+                android:tint="@color/grey900"
                 app:layout_constraintBottom_toBottomOf="@id/checkout_recap_store_description"
                 app:layout_constraintEnd_toStartOf="@id/checkout_recap_store_description"
                 app:layout_constraintStart_toStartOf="parent"

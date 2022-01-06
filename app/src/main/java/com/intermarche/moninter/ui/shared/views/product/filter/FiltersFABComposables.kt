@@ -27,9 +27,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.semiboldOpen
 
@@ -86,8 +85,8 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
                         interactionSource = remember { MutableInteractionSource() }
                     ),
                 shape = MaterialTheme.shapes.small.copy(CornerSize(percent = 50)),
-                color = colorResource(id = R.color.black_eighty),
-                contentColor = Color.White,
+                color = ItmColors.shadeBlack80,
+                contentColor = ItmColors.white,
                 elevation = 0.dp
             ) {
                 Row(

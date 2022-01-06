@@ -54,7 +54,7 @@ class QuantityRecyclerViewAdapter(
                             ?: typeface
                     } else {
                         itemView.isSelected = true
-                        setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
+                        setTextColor(context.getColorCompat(R.color.red500))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
                             ?: typeface
                     }

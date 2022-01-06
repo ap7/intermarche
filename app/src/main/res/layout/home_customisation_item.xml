@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_1dp"
                 android:layout_alignParentBottom="true"
-                android:background="@color/grey_separator"></View>
+                android:background="@color/grey300"></View>
         </RelativeLayout>
 
     </androidx.cardview.widget.CardView>

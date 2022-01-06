@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/value_64dp"
         android:layout_marginTop="@dimen/value_32dp"
-        android:background="@color/accent"
+        android:background="@color/red500"
         android:onClick="@{() -> model.onClick.invoke()}"
         android:paddingHorizontal="@dimen/value_24dp"
         tools:text="Action primaire" />

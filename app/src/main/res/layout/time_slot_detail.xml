@@ -16,7 +16,7 @@
         android:contentDescription="@null"
         android:paddingEnd="@dimen/value_24dp"
         android:paddingStart="@dimen/value_24dp"
-        android:tint="@color/intermarche_black"
+        android:tint="@color/grey900"
         app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"

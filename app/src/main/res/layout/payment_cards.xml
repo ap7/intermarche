@@ -54,7 +54,7 @@
             android:id="@+id/payment_card_security_group"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:background="@color/off_white"
+            android:background="@color/grey50"
             visible="@{viewModel.cardSecurityVisible}"
             app:constraint_referenced_ids="payment_card_security_title,payment_card_security_separator,payment_verified_by,payment_security_3d_secure_description,payment_security_3d_secure_see_more,payment_card_security_know_more_top_separator"
             app:layout_constraintBottom_toBottomOf="parent"

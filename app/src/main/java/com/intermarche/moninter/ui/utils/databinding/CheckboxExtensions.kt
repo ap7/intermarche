@@ -25,7 +25,7 @@ fun setCheckboxTint(checkBox: CheckBox, checkboxTint: Int, checkboxCustomDrawabl
         iconEmpty = ContextCompat.getDrawable(checkBox.context, R.drawable.ic_checkbox_empty)
     }
 
-    iconEmpty?.setTint(ContextCompat.getColor(checkBox.context, R.color.grey_border))
+    iconEmpty?.setTint(ContextCompat.getColor(checkBox.context, R.color.grey200))
     iconFull?.setTint(checkboxTint)
 
     val stateListDrawable = StateListDrawable()

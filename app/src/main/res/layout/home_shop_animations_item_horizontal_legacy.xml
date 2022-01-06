@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:contentDescription="@{model.text}"
         android:onClick="@{() -> model.onLaunchAction()}"
-        app:cardBackgroundColor="@color/background_grey_darker"
+        app:cardBackgroundColor="@color/grey50"
         android:foreground="?attr/selectableItemBackground"
         android:layout_margin="@dimen/value_8dp">
 

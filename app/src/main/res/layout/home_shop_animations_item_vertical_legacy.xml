@@ -19,7 +19,7 @@
         android:contentDescription="@{model.text}"
         android:foreground="?attr/selectableItemBackground"
         android:onClick="@{() -> model.onLaunchAction() }"
-        app:cardBackgroundColor="@color/background_grey_darker"
+        app:cardBackgroundColor="@color/grey50"
         tools:layout_width="match_parent">
 
         <!-- Background image -->

@@ -103,7 +103,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/grey_border" />
+                    android:background="@color/grey200" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

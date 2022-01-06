@@ -3,7 +3,7 @@
     <shape android:shape="rectangle">
         <stroke
             android:width="2dp"
-            android:color="@color/intermarche_basket_red" />
+            android:color="@color/red500" />
         <corners
             android:bottomLeftRadius="4dp"
             android:bottomRightRadius="4dp"

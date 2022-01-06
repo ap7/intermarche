@@ -1,43 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colors -->
+    <color name="red500">#E2001A</color>
+    <color name="grey900">#1D1D1D</color>
+    <color name="conifer500">#1F9849</color>
+    <color name="purple500">#7A0D9B</color>
+    <color name="yellow500">#FFEB0A</color>
+    <color name="green500">#26845F</color>
+    <color name="orange500">#F48A3A</color>
+    <color name="red600">#B50015</color>
 
-    <color name="intermarche_red">#EF1033</color>
-    <color name="intermarche_red_picto_push">#E1251B</color>
-    <color name="intermarche_black">#1D1D1B</color>
+    <!-- Grey -->
+    <color name="grey100">#EBEBEB</color>
+    <color name="grey200">#D8D8D8</color>
+    <color name="grey300">#BDBDBD</color>
+    <color name="grey400">#999999</color>
+    <color name="grey500">#737373</color>
+    <color name="grey600">#616161</color>
+    <color name="grey700">#4B4B4B</color>
+    <color name="grey800">#343434</color>
 
-    <color name="grey_border">#D8D8D8</color>
-    <color name="grey_separator">#b3b3b3</color>
-    <color name="grey_header">#FFF7F7F7</color>
-    <color name="grey_text">#7f7f7f</color>
-    <color name="black_header_title">#FF4B4B4B</color>
-    <color name="light_grey">#F0EFEF</color>
-    <color name="very_light_grey">#979797</color>
-    <color name="light_separtor">#FFE2E2E2</color>
-    <color name="off_white">#F7F7F7</color>
-    <color name="white">#ffffff</color>
-    <color name="white_eighty">#ccffffff</color>
-    <color name="black">#000000</color>
-    <color name="black_score">#1d1d1d</color>
 
-    <color name="red_promo">#D0021B</color>
-    <color name="yellow_promo">#fff371</color>
-    <color name="orange_flash_sell">#f48a3a</color>
-    <color name="green_preorder">#81b606</color>
-    <color name="green_customisation_home">#8CBD32</color>
-    <color name="purple_promo">#7a0d9b</color>
-    <color name="blue_new_top">#473ce7</color>
-    <color name="soft_red">#FFEF1033</color>
-    <color name="golden">#F48A3A</color>
+    <!-- Background -->
+    <color name="white">#FFFFFF</color>
+    <color name="bluegrey">#F0F2F6</color>
+    <color name="grey50">#F7F7F7</color>
+    <color name="conifer100">#D2EADB</color>
+    <color name="green50">#E9F3EF</color>
+    <color name="orange50">#FEF3EB</color>
+    <color name="red50">#FCE5E8</color>
 
-    <color name="text_strong_shade">@color/black</color>
-    <color name="text_normal_shade">#4B4B4B</color>
-    <color name="text_light_shade">#9f9f9f</color>
-    <color name="text_grey_shade">#7E8390</color>
-
-    <color name="text_disabled">#999999</color>
-
-    <color name="background_Image_tint">#70ac4501</color>
-    <color name="green_open">#1f9849</color>
-    <color name="orange_closed">#f48a3a</color>
-
+    <!-- Shades -->
+    <color name="shade_white_75">#BFFFFFFF</color>
+    <color name="shade_black_04">#0A000000</color>
+    <color name="shade_black_08">#14000000</color>
+    <color name="shade_black_14">#24000000</color>
+    <color name="shade_black_26">#42000000</color>
+    <color name="shade_black_40">#66000000</color>
+    <color name="shade_black_55">#8C000000</color>
+    <color name="shade_black_62">#9E000000</color>
+    <color name="shade_black_70">#B3000000</color>
+    <color name="shade_black_80">#CC000000</color>
+    <color name="shade_black_90">#E6000000</color>
 </resources>

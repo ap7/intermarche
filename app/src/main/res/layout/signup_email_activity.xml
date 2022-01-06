@@ -37,7 +37,7 @@
                     style="@style/AppTheme.TextAppearance.Title.H5"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/light_grey"
+                    android:background="@color/grey50"
                     android:paddingBottom="@dimen/value_4dp"
                     android:paddingLeft="@dimen/form_horizontal_margin"
                     android:paddingRight="@dimen/form_horizontal_margin"
@@ -73,7 +73,7 @@
                         android:layout_marginStart="@dimen/value_8dp"
                         android:layout_marginTop="4dp"
                         android:layout_toStartOf="@+id/signup_email_selectedstore_change"
-                        android:background="@color/grey_border" />
+                        android:background="@color/grey200" />
 
                     <TextView
                         android:id="@+id/signup_email_selectedstore_change"
@@ -92,7 +92,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/grey_border" />
+                    android:background="@color/grey200" />
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.Title.H4"
@@ -148,7 +148,7 @@
                         android:hint="@string/signup_prompt_password"
                         app:endIconMode="password_toggle"
                         app:endIconDrawable="@drawable/password_toggle"
-                        app:endIconTint="@color/black"
+                        app:endIconTint="@color/grey900"
                         app:errorIconDrawable="@null">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -220,7 +220,7 @@
                         android:layout_height="1dp"
                         android:layout_marginEnd="@dimen/value_40dp"
                         android:layout_marginStart="@dimen/value_40dp"
-                        android:background="@color/see_more_separator" />
+                        android:background="@color/grey200" />
                 </LinearLayout>
 
                 <com.intermarche.moninter.ui.widget.LoadingButton

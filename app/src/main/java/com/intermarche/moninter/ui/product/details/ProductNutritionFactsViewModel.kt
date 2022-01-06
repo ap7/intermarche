@@ -133,7 +133,7 @@ class ProductNutritionFactsViewModel(
         }?.color?.run { Color.parseColor(this) }
     }
 
-    private fun Int.toColor(): Int = if (this % 2 == 0) R.color.transparent else R.color.off_white
+    private fun Int.toColor(): Int = if (this % 2 == 0) R.color.transparent else R.color.grey50
 }
 
 class NutritionFact(

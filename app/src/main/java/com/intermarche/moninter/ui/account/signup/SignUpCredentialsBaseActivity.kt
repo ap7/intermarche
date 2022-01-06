@@ -200,7 +200,7 @@ abstract class SignUpCredentialsBaseActivity :
         }
 
         storeChange.apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.accent))
+            compoundDrawables[1].tint(getColorCompat(R.color.red500))
             setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@SignUpCredentialsBaseActivity)) }
         }
     }

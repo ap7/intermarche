@@ -13,7 +13,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg_memo"
+        android:background="@color/grey50"
         android:id="@+id/mainOCRLayout"
         tools:context=".ui.favourite.ocr.OCRActivity">
 

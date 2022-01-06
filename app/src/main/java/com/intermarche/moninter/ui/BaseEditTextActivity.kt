@@ -71,13 +71,13 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
 
     private fun dismissError() {
         error_length.hide(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.black))
+        length_message.setTextColor(ContextCompat.getColor(this, R.color.grey900))
         isErrorShowing = false
     }
 
     private fun showError() {
         error_length.show(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.text_warning))
+        length_message.setTextColor(ContextCompat.getColor(this, R.color.orange500))
         isErrorShowing = true
     }
 

@@ -85,7 +85,7 @@ open class ProductItemViewModel(
     val priceOrigin: CharSequence? = cellModel.priceOrigin
     val pricePerUnit: CharSequence? = cellModel.pricePerUnit
     val priceColor =
-        if (cellModel.benefit == null) R.color.black else R.color.intermarche_basket_red
+        if (cellModel.benefit == null) R.color.grey900 else R.color.red500
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     var isBenefitDescriptionVisible = ObservableBoolean(
@@ -121,7 +121,7 @@ open class ProductItemViewModel(
 
     val addToCartIconRes =
         if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
-    val textColorRes = R.color.black
+    val textColorRes = R.color.grey900
     var isAddToShoppingListVisible =
         ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
 

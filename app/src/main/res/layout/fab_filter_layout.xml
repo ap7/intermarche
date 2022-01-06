@@ -3,7 +3,7 @@
     android:layout_width="wrap_content"
     app:icon="@drawable/ic_filter_products"
     app:iconTint="@color/white"
-    app:backgroundTint="@color/black"
+    app:backgroundTint="@color/grey900"
     tools:text="@string/filter_fab_button_text"
     android:visibility="gone"
     tools:visibility="visible"

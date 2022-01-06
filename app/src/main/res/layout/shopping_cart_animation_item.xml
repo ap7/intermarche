@@ -5,7 +5,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         backgroundUrl="@{model.backgroundUrl}"
-        android:background="@color/gray_animation"
+        android:background="@color/grey50"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:foreground="@drawable/bg_animation_placeholder"

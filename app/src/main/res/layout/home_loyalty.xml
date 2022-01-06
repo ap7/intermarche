@@ -29,7 +29,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_cadis"
-            app:tint="@color/black" />
+            app:tint="@color/grey900" />
 
         <!-- Title -->
         <TextView
@@ -67,7 +67,7 @@
             android:id="@+id/home_loyalty_status"
             android:layout_width="@dimen/value_96dp"
             android:layout_height="0dp"
-            android:background="@color/home_loyalty"
+            android:background="@color/conifer500"
             android:gravity="center"
             android:textColor="@color/white"
             android:textSize="32sp"

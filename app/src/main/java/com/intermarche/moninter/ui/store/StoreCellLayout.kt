@@ -74,7 +74,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {
-            storeChoose.setTextColor(context.getColorCompat(R.color.accent))
+            storeChoose.setTextColor(context.getColorCompat(R.color.red500))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
             storeChoose.setDrawableTop(null)
             storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
@@ -108,7 +108,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
     }
 
     private fun storeSelected() {
-        storeChoose.setTextColor(context.getColorCompat(R.color.grey_border))
+        storeChoose.setTextColor(context.getColorCompat(R.color.grey200))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setDrawableTop(R.drawable.ic_check_checked)
         storeChoose.drawableBottom = null

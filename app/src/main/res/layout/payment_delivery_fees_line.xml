@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
             android:text="@{model.isFree ? context.getString(model.freeRes) : model.priceFormatted}"
-            android:textColor="@{model.isFree ? @color/package_price_free : @color/intermarche_red}"
+            android:textColor="@{model.isFree ? @color/green500 : @color/red500}"
             android:textSize="13sp"
             tools:text="OFFERT" />
     </FrameLayout>

@@ -15,7 +15,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -28,6 +27,7 @@ import com.intermarche.moninter.ui.compose.listenerCell
 import com.intermarche.moninter.ui.compose.previewCell1
 import com.intermarche.moninter.ui.shared.composable.ErrorState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -92,7 +92,7 @@ fun AlternativesCellProductList(
                             isUserConnected = isUserConnected,
                             listener = listener
                         )
-                        Divider(color = colorResource(id = R.color.light_grey))
+                        Divider(color = ItmColors.grey50)
                     }
                 }
             }
@@ -112,8 +112,8 @@ private fun HeaderAlternatives() {
         modifier = Modifier
             .fillMaxWidth()
             .height(40.dp)
-            .border(1.dp, color = colorResource(id = R.color.very_light_grey))
-            .background(color = colorResource(id = R.color.light_grey))
+            .border(1.dp, color = ItmColors.grey400)
+            .background(color = ItmColors.grey50)
     ) {
         Text(
             text = stringResource(id = R.string.alternatives_product_subtitle),

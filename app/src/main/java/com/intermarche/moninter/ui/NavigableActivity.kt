@@ -157,7 +157,7 @@ abstract class NavigableActivity(
         tab.decorateWithSelectedDrawable()
     }
 
-    private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.accent)
+    private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.red500)
 
     private fun TabLayout.selectTabView(type: Type) {
         getTabAt(type.index)?.apply {
@@ -168,7 +168,7 @@ abstract class NavigableActivity(
             .forEach { if (it != type) getTabAt(it.index)?.decorateWithUnselectedDrawable() }
     }
 
-    private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.text_light)
+    private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.grey400)
 
     private fun Tab.updateView(colorResId: Int) {
         val color = getColorCompat(colorResId)

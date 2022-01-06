@@ -3,6 +3,6 @@
     <gradient
         android:angle="90"
         android:endColor="#fcfcfc"
-        android:startColor="@color/grey_border"
+        android:startColor="@color/grey200"
         android:type="linear" />
 </shape>

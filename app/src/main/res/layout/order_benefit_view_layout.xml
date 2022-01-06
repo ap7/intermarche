@@ -11,7 +11,7 @@
         android:id="@+id/benefit_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@{viewModel.isGrayBackground ? @color/off_white : @color/white}"
+        android:background="@{viewModel.isGrayBackground ? @color/grey50 : @color/white}"
         visible="@{viewModel.uiVisibility}"
         android:paddingTop="@dimen/value_16dp"
         android:paddingBottom="@dimen/value_16dp"

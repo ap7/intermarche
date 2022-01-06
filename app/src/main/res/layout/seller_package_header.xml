@@ -12,7 +12,7 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/package_header_background"
+        android:background="@color/grey400"
         android:fontFamily="@font/intermarche_bold"
         android:paddingStart="@dimen/value_16dp"
         android:paddingTop="@dimen/value_4dp"

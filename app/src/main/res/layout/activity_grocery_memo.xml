@@ -18,7 +18,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg_memo"
+        android:background="@color/grey50"
         android:id="@+id/grocery_memo_root"
         tools:context=".ui.favourite.memo.GroceryMemoActivity">
 
@@ -85,7 +85,7 @@
                     android:layout_height="@dimen/value_0dp"
                     android:layout_marginTop="@dimen/value_4dp"
                     android:layout_marginBottom="@dimen/value_4dp"
-                    android:background="@color/grey_border"
+                    android:background="@color/grey200"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.825"
@@ -124,7 +124,7 @@
                     android:gravity="center_vertical"
                     android:onClick="@{()->model.onEditedClicked()}"
                     android:text="@string/memo_query_hint"
-                    android:textColor="@color/grey_shade"
+                    android:textColor="@color/grey400"
                     app:iconifiedByDefault="false"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/separator_scan"

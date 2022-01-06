@@ -49,7 +49,7 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:gravity="center_horizontal"
             android:text="@string/loyalty_tos_error"
-            android:textColor="@color/text_strong_shade" />
+            android:textColor="@color/grey900" />
 
         <TextView
             android:id="@+id/loyalty_tos_webview_error_retry"

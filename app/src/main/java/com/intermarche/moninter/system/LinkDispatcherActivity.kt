@@ -2,19 +2,19 @@ package com.intermarche.moninter.system
 
 import android.os.Bundle
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.colorResource
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.feedback.FeedbackActivity.Companion.FEEDBACK_SEGMENT_KEY
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.splash_screen_layout.*
+import kotlinx.android.synthetic.main.splash_screen_layout.splash_app_version_text
 import timber.log.Timber
 
 class LinkDispatcherActivity :
@@ -48,7 +48,7 @@ class LinkDispatcherActivity :
                         show()
                         setContent {
                             MonInterTheme {
-                                Loader(colorBackground = colorResource(R.color.white))
+                                Loader(colorBackground = ItmColors.white)
                             }
                         }
                     }

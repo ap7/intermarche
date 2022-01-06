@@ -14,7 +14,7 @@
         style="@style/AppTheme.Liftable"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@{model.isSelected?@color/grey_border:@color/white}"
+        android:background="@{model.isSelected?@color/grey200:@color/white}"
         android:onClick="@{model::onClicked}"
         android:padding="@dimen/value_16dp">
 

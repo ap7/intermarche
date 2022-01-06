@@ -20,19 +20,43 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.core.*
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.decoratePriceMkp
+import com.intermarche.moninter.core.formatQuantity
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.toPricePerUnitLabel
+import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.product.*
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.Mode
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
-import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.QualityLabel
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.benefitList
+import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.details.hasNoAlimentaryLegalMention
+import com.intermarche.moninter.domain.product.getBenefitList
+import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.hasUnitDiscount
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -59,8 +83,13 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
-import com.intermarche.moninter.ui.shared.views.product.*
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
+import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.getLabel
+import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
+import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
@@ -72,8 +101,11 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.*
-import java.util.concurrent.TimeUnit.*
+import java.util.Locale
+import java.util.concurrent.TimeUnit.DAYS
+import java.util.concurrent.TimeUnit.HOURS
+import java.util.concurrent.TimeUnit.MINUTES
+import java.util.concurrent.TimeUnit.SECONDS
 import kotlin.collections.ArrayList
 import timber.log.Timber
 
@@ -891,7 +923,14 @@ open class ProductDetailsViewModel(
         } else {
             productDetails.ecoparticipationDeee
         }?.let {
-            ecoTaxPrice.set(decoratePrice(it, resources = resources, locale = Locale.getDefault(), product = null))
+            ecoTaxPrice.set(
+                decoratePrice(
+                    it,
+                    resources = resources,
+                    locale = Locale.getDefault(),
+                    product = null
+                )
+            )
         }
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(
@@ -924,7 +963,16 @@ open class ProductDetailsViewModel(
 
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
-        privateCopyTax.set(productDetails.privateCopyTax?.let { decoratePrice(it, locale = Locale.getDefault(), resources = resources, product = null) })
+        privateCopyTax.set(
+            productDetails.privateCopyTax?.let {
+                decoratePrice(
+                    it,
+                    locale = Locale.getDefault(),
+                    resources = resources,
+                    product = null
+                )
+            }
+        )
     }
 
     // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean
@@ -1053,7 +1101,7 @@ open class ProductDetailsViewModel(
             } ?: false
         )
         deliveryModesMarketPlaceViewModel.clear()
-        deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.light_separtor))
+        deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.grey100))
         delivery?.modes?.filter {
             it.code == delivery.shippingMode
         }?.map {
@@ -1106,7 +1154,16 @@ open class ProductDetailsViewModel(
         )
         val similarOfferToAdd =
             product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
-        ecoTaxPrice.set(similarOffer.ecoparticipationDeee?.let { decoratePrice(price = it, locale = Locale.getDefault(), resources = resources, product = null) })
+        ecoTaxPrice.set(
+            similarOffer.ecoparticipationDeee?.let {
+                decoratePrice(
+                    price = it,
+                    locale = Locale.getDefault(),
+                    resources = resources,
+                    product = null
+                )
+            }
+        )
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         bindBenefits(getBenefitList(similarOffer.offerId, product) ?: emptyList())
@@ -1323,7 +1380,12 @@ enum class TaxType(
     val action: ((Activity) -> Unit)?,
     val actionText: Int?
 ) {
-    DEEE(R.string.product_details_eco_participaiton_title, message = R.string.product_details_eco_participaiton_message, action = null, actionText = null),
+    DEEE(
+        R.string.product_details_eco_participaiton_title,
+        message = R.string.product_details_eco_participaiton_message,
+        action = null,
+        actionText = null
+    ),
     PRIVATE_COPY(
         title = R.string.product_details_private_copy_tax_title,
         message = R.string.product_details_private_copy_tax_message,

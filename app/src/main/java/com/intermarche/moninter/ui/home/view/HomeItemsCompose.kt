@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,8 +32,8 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.NewFeatureCompose
 import com.intermarche.moninter.ui.shared.composable.boldOpen
@@ -45,7 +44,7 @@ fun StoreMessageCompose(message: String) {
     MonInterTheme {
         Card(
             elevation = 2.dp,
-            backgroundColor = colorResource(id = R.color.white),
+            backgroundColor = ItmColors.white,
             modifier = Modifier
                 .padding(horizontal = 8.dp, vertical = 4.dp)
                 .fillMaxWidth()
@@ -98,7 +97,7 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
         Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             Card(
                 elevation = 2.dp,
-                backgroundColor = colorResource(id = color.bluegrey),
+                backgroundColor = ItmColors.blueGrey,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onRedoOrderClick.invoke() },
@@ -134,7 +133,7 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
                         )
                         Text(
                             text = stringResource(id = string.home_redo_order_action),
-                            color = colorResource(id = R.color.red_itm),
+                            color = ItmColors.red500,
                             fontFamily = boldOpen,
                             fontSize = 14.sp,
                             modifier = Modifier.padding(top = 4.dp)

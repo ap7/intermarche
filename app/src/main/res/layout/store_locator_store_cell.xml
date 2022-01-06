@@ -123,7 +123,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
-            android:background="@color/online_course_background"
+            android:background="@color/grey50"
             android:drawablePadding="@dimen/value_4dp"
             android:gravity="center_vertical"
             android:minHeight="@dimen/value_32dp"
@@ -153,7 +153,7 @@
             android:layout_height="0dp"
             android:layout_marginBottom="@dimen/value_4dp"
             android:layout_marginTop="@dimen/value_4dp"
-            android:background="@color/grey_border"
+            android:background="@color/grey200"
             app:layout_constraintBottom_toTopOf="@+id/online_course"
             app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
             app:layout_constraintTop_toTopOf="parent" />

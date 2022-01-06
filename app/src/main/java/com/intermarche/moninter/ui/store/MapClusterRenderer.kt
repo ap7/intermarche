@@ -18,7 +18,7 @@ class MapClusterRenderer(
     clusterManager: ClusterManager<StoreClusterItem>
 ) : DefaultClusterRenderer<StoreClusterItem>(context, map, clusterManager) {
 
-    private val clusterColor = context.getColorCompat(R.color.map_pin_store)
+    private val clusterColor = context.getColorCompat(R.color.grey700)
 
     override fun onBeforeClusterItemRendered(item: StoreClusterItem, markerOptions: MarkerOptions) {
         markerOptions.icon(item, context = context)

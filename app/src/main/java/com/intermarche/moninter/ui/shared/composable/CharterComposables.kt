@@ -21,8 +21,6 @@ import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -39,7 +37,7 @@ import com.intermarche.moninter.domain.product.search.Query
 fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colors = lightColors(
-            primary = colorResource(R.color.intermarche_red)
+            primary = ItmColors.red500
         ),
         typography = Typography(
             body1 = TextStyle(
@@ -50,7 +48,7 @@ fun MonInterTheme(content: @Composable () -> Unit) {
             h2 = TextStyle(
                 fontFamily = boldIntermarche,
                 fontSize = 20.sp,
-                color = Color.Black
+                color = ItmColors.grey900
             ),
 
             h4 = TextStyle(
@@ -98,7 +96,7 @@ fun Legend(
         toAnnotatedString(label),
         style = MaterialTheme.typography.body1,
         fontSize = 11.sp,
-        color = colorResource(id = R.color.text_light),
+        color = ItmColors.grey400,
         modifier = modifier
     )
 }
@@ -187,7 +185,7 @@ fun TopAppBarBack(
                     .padding(16.dp)
             )
         },
-        backgroundColor = Color.White
+        backgroundColor = ItmColors.white
     )
 }
 
@@ -198,14 +196,11 @@ fun Chips(
     onClick: (Boolean) -> Unit,
     state: Query.FilterState
 ) {
-    val color = colorResource(
-        id =
-        when (state) {
-            Query.FilterState.SELECTED -> R.color.red_itm
-            Query.FilterState.ENABLED -> R.color.black
-            Query.FilterState.DISABLED -> R.color.light_border
-        }
-    )
+    val color = when (state) {
+        Query.FilterState.SELECTED -> ItmColors.red500
+        Query.FilterState.ENABLED -> ItmColors.grey900
+        Query.FilterState.DISABLED -> ItmColors.grey100
+    }
 
     Surface(
         shape = RoundedCornerShape(8.dp),
@@ -240,6 +235,7 @@ fun DesignSystem() {
                 .padding(16.dp)
         ) {
             Text("Couleurs", style = MaterialTheme.typography.h2)
+            PresentColors()
             Spacer(Modifier.height(16.dp))
 
             Spacer(Modifier.height(16.dp))

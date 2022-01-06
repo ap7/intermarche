@@ -5,7 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 data class DividerViewHolder(
-    val colorBackground: Int = R.color.suggestions_divider,
+    val colorBackground: Int = R.color.grey200,
     override val layout: Int = R.layout.divider_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel

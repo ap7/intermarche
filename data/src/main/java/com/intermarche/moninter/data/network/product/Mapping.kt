@@ -32,6 +32,7 @@ import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import java.lang.Exception
 
 internal fun ProductJson.toProduct(
     scoreLevel: List<ScoreLevel> = emptyList(),
@@ -41,7 +42,7 @@ internal fun ProductJson.toProduct(
     // Clean Data : in json, product price is strikethroughPrice when discount is applied
     val benefits = try {
         benefits?.map { it.toBenefit() }
-    } catch (e: IllegalArgumentException) {
+    } catch (e: Exception) {
         Timber.w(e)
         null
     } ?: emptyList()

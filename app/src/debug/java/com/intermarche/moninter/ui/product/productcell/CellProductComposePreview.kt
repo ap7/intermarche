@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product.productcell
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.R
@@ -15,10 +14,7 @@ import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
-import com.intermarche.moninter.ui.compose.CellProduct
-import com.intermarche.moninter.ui.compose.CellProductCartRendering
-import com.intermarche.moninter.ui.compose.CellProductModelV2
-import com.intermarche.moninter.ui.compose.ProductPriceModel
+import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 
 val cellProductFixtureEmpty = CellProductModelV2(
@@ -387,7 +383,7 @@ private fun CellProductList(
                     listener = { _, _ -> },
                     listActionsOverflow = arrayListOf(Pair(stringResource(id = R.string.delete), {}))
                 )
-                Divider(color = colorResource(id = R.color.light_grey))
+                Divider(color = ItmColors.shadeBlack14)
             }
         }
     }

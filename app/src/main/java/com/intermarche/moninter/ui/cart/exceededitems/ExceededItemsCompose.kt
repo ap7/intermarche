@@ -76,7 +76,7 @@ fun ExceededItemsScreen(
                 Scaffold(
                     topBar = {
                         TopAppBarBack(
-                            title = stringResource(R.string.productsfilters_title),
+                            title = stringResource(R.string.exceededitems_title),
                             onBack = dismiss
                         )
                     },

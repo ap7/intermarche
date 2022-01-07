@@ -257,6 +257,10 @@
             android:windowSoftInputMode="adjustPan"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.checkout.orderrecap.OrderRecapActivity"
+            android:theme="@style/AppTheme.Modal"
+            android:screenOrientation="sensorPortrait" />
+        <activity
             android:name=".ui.favourite.FavouriteProductsActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />

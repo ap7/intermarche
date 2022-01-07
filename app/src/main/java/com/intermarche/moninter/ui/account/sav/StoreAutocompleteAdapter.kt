@@ -26,16 +26,8 @@ class StoreAutocompleteAdapter(
             val results = FilterResults()
 
             if (constraint != null) {
-                val suggestions: ArrayList<String> = ArrayList()
-                for (store in stores) {
-                    val normalizedConstraint = Normalizer.normalize(constraint, Normalizer.Form.NFD)
-                    val normalizedStore = Normalizer.normalize(store, Normalizer.Form.NFD)
-                    if (normalizedStore.contains(normalizedConstraint, true)) {
-                        suggestions.add(store)
-                    }
-                }
-                results.values = suggestions
-                results.count = suggestions.size
+                results.values = stores
+                results.count = stores.size
             }
             return results
         }

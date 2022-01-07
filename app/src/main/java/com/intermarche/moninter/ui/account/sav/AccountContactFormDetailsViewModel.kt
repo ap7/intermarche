@@ -223,7 +223,7 @@ class AccountContactFormDetailsViewModel(
 
     private fun getStoreInformation(store: Store?): String {
         store?.let {
-            return it.modelLabel + " " + it.address.townLabel + " " + it.address.postCode + " - " + it.address.address
+            return it.address.townLabel + " " + it.address.postCode
         }
         return ""
     }

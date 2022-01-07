@@ -342,8 +342,10 @@ class AccountContactFormDetailsActivity :
                 placesQueryList[cityName]?.let {
                     autoCompleteCityAdapter.clear()
                     placesQueryList.clear()
-                    viewModel.setSelectedStore(it, getReadableNameFromAutocomplete(it))
+                    viewModel.setSelectedStore(it, getShortReadableNameFromAutocomplete(it))
+                    hideKeyBoard()
                     address_billing_auto_complete?.dismissDropDown()
+                    binding.accountContactFormDetailCityStoreAutoComplete.clearFocus()
                 }
             }
         }
@@ -367,6 +369,9 @@ class AccountContactFormDetailsActivity :
 
     private fun getReadableNameFromAutocomplete(store: StoreAutocomplete) =
         store.modelLabel + " " + store.address.townLabel + " " + store.address.postCode + " - " + store.address.address
+
+    private fun getShortReadableNameFromAutocomplete(store: StoreAutocomplete) =
+        store.address.townLabel + " " + store.address.postCode
 
     private fun sendForm() {
         if (formValidator.validateForm()) {

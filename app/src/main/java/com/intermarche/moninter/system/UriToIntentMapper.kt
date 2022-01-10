@@ -9,7 +9,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -546,7 +545,7 @@ class UriToIntentMapper(
 
     @SuppressLint("CheckResult")
     private fun manageRemainingItmCart(emitter: SingleEmitter<Intent>) {
-        syncer.clearData(MKP)
+        syncer.clearData()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doFinally {

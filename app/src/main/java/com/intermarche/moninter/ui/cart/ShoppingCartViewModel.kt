@@ -107,29 +107,11 @@ class ShoppingCartViewModel(
                         exceededItems = shoppingCart.popExceededQuantities(),
                         totalProductsCount = shoppingCart.getTotalItemsCount(),
                         totalPrice = shoppingCart.getTotalCartsPrice(),
-                        savings = shoppingCart.lastGlobalCartValorisationV2?.totalDiscount
+                        savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount
                     )
                 }
         } else {
             Completable.error(NotECommerceStoreException)
-        }
-    }
-
-    fun observeShoppingCart(carType: CartType = ITM): Observable<SixUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?, Boolean>> {
-        return Observables.combineLatest(
-            shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
-            productCategoryRepository.observeUniverses(),
-            observeStoreEcommerceStatus(),
-            shoppingCart.alcoholPresentObservable().distinctUntilChanged()
-        ) { items, universes, eCommerceStatus, isAlcoholPresent ->
-            mapToCartUi(
-                items,
-                universes,
-                eCommerceStatus,
-                if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP,
-                carType,
-                isAlcoholPresent
-            )
         }
     }
 
@@ -207,7 +189,7 @@ class ShoppingCartViewModel(
         )
     }
 
-    fun observeShoppingCartV2(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
+    fun observeShoppingCart(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
         return Observables.combineLatest(
             shoppingCart.observeItemsCarts().distinctUntilChanged(),
             productCategoryRepository.observeUniverses(),
@@ -285,7 +267,7 @@ class ShoppingCartViewModel(
             HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
         // Manage general Cart valorisation
-        totalCartValorization = shoppingCart.lastGlobalCartValorisationV2
+        totalCartValorization = shoppingCart.lastGlobalCartValorisation
 
         // Manage every seller cart
         sellerToItems.forEach { entry ->
@@ -429,20 +411,6 @@ class ShoppingCartViewModel(
             return preOrderStatus.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard())
         }
         return null
-    }
-
-    fun clearJackpot() {
-        onlinePreferences.removeConsentAnimation()
-    }
-
-    fun clearShoppingCart(carType: CartType) {
-        clearLiveData.postValue(shoppingCart.getItems(carType).toList())
-        if (carType == ITM) {
-            shoppingCart.clearItm()
-        } else {
-            shoppingCart.reinitDetailsPaniers()
-            deleteListItems(items = shoppingCart.getItems(MKP).toList())
-        }
     }
 
     fun clearShoppingCart(sellerId: String): Completable {

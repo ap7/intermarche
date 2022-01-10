@@ -1,8 +1,8 @@
-package com.intermarche.moninter.data.network.checkout.newcheckout
+package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
+import com.intermarche.moninter.domain.checkout.OrderData
+import com.intermarche.moninter.domain.checkout.OrderValidationRepository
 import io.reactivex.Single
 
 class OrderValidationRepositoryImpl(

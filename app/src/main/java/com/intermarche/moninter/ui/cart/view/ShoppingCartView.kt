@@ -1,23 +1,20 @@
-package com.intermarche.moninter.ui.cart.view.v2
+package com.intermarche.moninter.ui.cart.view
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartV2
-import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.EMPTY
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.NO_ECOMMERCE
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.UNDEFINED
-import com.intermarche.moninter.ui.cart.view.EmptyCartView
-import com.intermarche.moninter.ui.cart.view.NoEcommerceCartView
 import com.intermarche.moninter.ui.widget.CartFooterView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
-class ShoppingCartViewV2(
-    private val filledView: FilledCartViewV2,
+class ShoppingCartView(
+    private val filledView: FilledCartView,
     private val emptyView: EmptyCartView,
     private val noEcommerceView: NoEcommerceCartView,
     private val footerView: CartFooterView,

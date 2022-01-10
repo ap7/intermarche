@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.cart.newcart
+package com.intermarche.moninter.data.network.cart
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
@@ -13,7 +13,7 @@ import org.threeten.bp.ZonedDateTime
 
 class SynchronizeCartResponseJson {
 
-    data class ShoppingCartJsonV2(
+    data class ShoppingCartJson(
         @SerializedName("id") val globalCartId: String? = null,
         @SerializedName("synchronizeDateTime") val lastSynchronizedDate: ZonedDateTime,
         @SerializedName("amount") val amount: Double,
@@ -170,4 +170,8 @@ class SynchronizeCartResponseJson {
             }
         }
     }
+}
+
+enum class Catalogue(val value: String, val typeEvent: String = "", val cart: String = "") {
+    MKP("MKP", cart = "MKP", typeEvent = "QUANTITY_MKP"), PDV("PDV")
 }

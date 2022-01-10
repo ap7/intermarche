@@ -21,10 +21,8 @@ import com.intermarche.moninter.data.network.account.score.SmartConsoPreferences
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.newcart.CartApi
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.cart.CartApi
+import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.dmp.DmpApi
@@ -306,20 +304,6 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
-    ): ShoppingCartApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.shoppingCartApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(ShoppingCartApi::class.java)
-    }
-
-    @Provides
-    @Singleton
     fun provideCartApi(
         okHttpClient: OkHttpClient,
         gsonConverterFactory: GsonConverterFactory,
@@ -330,20 +314,6 @@ class NetworkModule {
             baseUrl = urlEnvConfig.cartApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(CartApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideCheckoutApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
-    ): CheckoutApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.checkoutApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CheckoutApi::class.java)
     }
 
     @Provides

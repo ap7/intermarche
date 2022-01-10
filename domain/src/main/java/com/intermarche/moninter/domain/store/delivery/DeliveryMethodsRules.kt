@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -90,10 +89,8 @@ fun DeliveryMethod.getFees(
 ): List<Fee> {
     var feesList = mutableListOf<Fee>()
     feesList = serviceProvider?.let {
-        // With FF mpkV2 we want to display FREE delivery costs.
-        if (it.deliveryCost.cost > 0 || FeatureFlippingConfig.isMkpV2Enabled()) {
-            feesList.add(Fee(accessMode.toFeeType(), Amount(it.deliveryCost.cost)))
-        }
+        feesList.add(Fee(accessMode.toFeeType(), Amount(it.deliveryCost.cost)))
+
         if (it.deliveryCost.volumeFees > 0) {
             feesList.add(Fee(VOLUME, Amount(it.deliveryCost.volumeFees)))
         }
@@ -106,11 +103,7 @@ fun DeliveryMethod.getFees(
 }
 
 private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().apply {
-    // With FF mpkV2 we want to display FREE delivery costs.
-    if (timeSlot.fees > 0.0 || timeSlot.freeShipping || FeatureFlippingConfig.isMkpV2Enabled()) this += Fee(
-        accessMode.toFeeType(),
-        Amount(timeSlot.fees, timeSlot.freeShipping)
-    )
+    this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
     volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
     locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
 }

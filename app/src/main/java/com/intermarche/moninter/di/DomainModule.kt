@@ -49,10 +49,9 @@ import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
-import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -455,11 +454,10 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideGetDeliveriesUseCase(
-        deliveryMethodsRepository: DeliveryMethodsRepository,
         deliveriesRepository: DeliveriesRepository,
         shoppingCart: ShoppingCart
     ): GetDeliveriesUseCase =
-        GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
+        GetDeliveriesUseCase(deliveriesRepository, shoppingCart)
 
     @Provides
     @Singleton

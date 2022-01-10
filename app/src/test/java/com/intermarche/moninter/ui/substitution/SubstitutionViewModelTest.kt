@@ -797,10 +797,10 @@ class SubstitutionViewModelTest {
     @Test
     fun should_saving_substitution_update_all_substitutable_states() {
         // given
-        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
-        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
-        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
-        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
+        val product1 = product.copy(itemId = "1", isSubstitutable = true)
+        val product2 = product.copy(itemId = "2", isSubstitutable = true)
+        val product3 = product.copy(itemId = "3", isSubstitutable = true)
+        val product4 = product.copy(itemId = "4", isSubstitutable = true)
 
         val item1 = Item(
             product = product1,
@@ -841,12 +841,7 @@ class SubstitutionViewModelTest {
         (viewModel.viewModels[4] as SubstitutableProductViewModel).onProductClick()
         (viewModel.viewModels[3] as SubstitutableProductViewModel).onProductClick()
 
-        val expected = listOf(
-            product1.idProduit to true,
-            product2.idProduit to false,
-            product3.idProduit to false,
-            product4.idProduit to true
-        )
+        val expected = listOf(product1.itemId!! to true, product2.itemId!! to false, product3.itemId!! to false, product4.itemId!! to true)
 
         // when
         viewModel.saveSubstitutionStatus {}

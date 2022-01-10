@@ -29,18 +29,17 @@ import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
-import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
+import com.intermarche.moninter.domain.checkout.OnlineOrderResponse
+import com.intermarche.moninter.domain.checkout.OrderData
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
+import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.incidents.StatusIncidents.LIVE
@@ -291,12 +290,11 @@ class PaymentViewModel(
             return
         }
         singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
-        val serviceProvider = chooseDeliveryUseCase.getSelectedDeliveryServiceProvider()
 
         val observable = if (isOnlinePayment()) {
-            paymentUseCase.placeOrderOnline(serviceProvider)
+            paymentUseCase.placeOrderOnline()
         } else {
-            paymentUseCase.placeOrderOffline(serviceProvider, isFallback = isFallback)
+            paymentUseCase.placeOrderOffline(isFallback = isFallback)
         }
 
         compositeDisposable += observable
@@ -307,7 +305,6 @@ class PaymentViewModel(
                 if (isOnlinePayment()) {
                     val url = when (it) {
                         is OnlineOrderResponse -> it.url
-                        is OrderPaymentRedirection -> it.url
                         else -> throw(InvalidParameterException("No redirection url"))
                     }
                     paymentRedirectionUrl = url

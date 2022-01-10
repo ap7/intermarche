@@ -1,7 +1,7 @@
-package com.intermarche.moninter.data.network.checkout.newcheckout
+package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import retrofit2.http.Body
@@ -13,9 +13,9 @@ interface CheckoutTunnelApi {
     @POST("tunnelachat/v1/tunnels/{customerId}/deliveries")
     fun getDeliveries(
         @Path("customerId") customerId: String,
-        @Body request: CheckoutRequestV2Json,
+        @Body request: CheckoutRequestJson,
         @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null
-    ): Single<SynchronizeCartResponseJson.ShoppingCartJsonV2>
+    ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/validate")
     fun validateOrder(
@@ -26,7 +26,7 @@ interface CheckoutTunnelApi {
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
     fun placeOrder(
         @Path("customerId") customerId: String,
-        @Body request: CheckoutRequestV2Json,
+        @Body request: CheckoutRequestJson,
         @Query("fallback") isFallback: Boolean
     ): Single<OrderResponseJson>
 }

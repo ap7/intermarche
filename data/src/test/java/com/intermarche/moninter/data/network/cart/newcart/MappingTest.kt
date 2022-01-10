@@ -1,15 +1,16 @@
 package com.intermarche.moninter.data.network.cart.newcart
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ItemJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.toDate
-import com.intermarche.moninter.data.network.cart.toJson
+import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
+import com.intermarche.moninter.data.network.store.delivery.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
@@ -40,7 +41,7 @@ class MappingTest {
 
     private val expectedDateTimeStr = "2017-03-17T08:42:23+01:00"
 
-    private val valorization = ShoppingCartJsonV2.ValorizationJson(
+    private val valorization = ShoppingCartJson.ValorizationJson(
         totalDiscount = 2.02,
         totalLoyaltyCardBenefit = 1.01,
         loyaltyStatus = "SUCCESS",
@@ -49,7 +50,7 @@ class MappingTest {
     )
 
     val responseCart by lazy {
-        ShoppingCartJsonV2(
+        ShoppingCartJson(
             lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
             valorization = valorization,
             amount = 349.55,

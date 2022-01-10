@@ -25,7 +25,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
+import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity

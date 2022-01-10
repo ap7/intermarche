@@ -1,13 +1,13 @@
-package com.intermarche.moninter.data.network.checkout.newcheckout
+package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
+import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartNotSynced
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
+import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import io.reactivex.Single
 
 class DeliveriesRepositoryImpl(

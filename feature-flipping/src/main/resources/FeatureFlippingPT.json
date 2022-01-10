@@ -157,20 +157,8 @@
       "isEnabled": true
     },
     {
-      "id": "marketplace",
-      "name": "Marketplace",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "mise_a_jour_des_donnees_consomieux",
       "name": "Mise à jour des données ConsoMieux",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "MKP_V2",
-      "name": "MarketPlace V2",
       "description": "",
       "isEnabled": true
     },

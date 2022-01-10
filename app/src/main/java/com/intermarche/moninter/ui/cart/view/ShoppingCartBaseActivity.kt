@@ -15,7 +15,6 @@ import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
-import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -303,22 +302,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             supportFragmentManager,
             this::class.java.simpleName
         )
-    }
-
-    internal fun showClearCartConfirmDialog(cartType: CartType) {
-        tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
-        dialog?.dismiss()
-        dialog = showAlertDialog {
-            setIcon(R.drawable.img_delete)
-            setTitle(R.string.shopping_cart_dialog_empty_title)
-            setMessage(R.string.shopping_cart_dialog_empty_message)
-            setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
-                viewModel.clearJackpot()
-                viewModel.clearShoppingCart(cartType)
-                dialog.dismiss()
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-        }
     }
 
     internal fun showClearCartConfirmDialog(sellerId: String, sellerName: String) {

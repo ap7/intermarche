@@ -1,12 +1,16 @@
 package com.intermarche.moninter.data.network.store.delivery
 
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson
-import com.intermarche.moninter.data.network.cart.toCheckoutConflicts
-import com.intermarche.moninter.data.network.cart.toSynchronizedItems
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.order.toAccessMode
+import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.DeliveryCostJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.RayonJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.StatusRayonJson
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -25,7 +29,7 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 fun StoreDeliveryJson.toCheckoutMethods(
-    metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson? = null
+    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? = null
 ): DeliveryMethods {
     return DeliveryMethods(
         isLoyaltyActive = isLoyaltyActive ?: false,
@@ -43,7 +47,7 @@ fun StoreDeliveryJson.toCheckoutMethods(
 
 internal fun DeliveryMethodJson.toDeliveryMethod(
     accessMode: AccessMode,
-    metadata: SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?
+    metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?
 ): DeliveryMethod {
     val locationExtraCostAmount = locationExtraCostAmount ?: 0.0
     val hasPositiveLocationExtraCost =
@@ -95,7 +99,7 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
     )
 }
 
-internal fun SynchronizeCartResponseJson.ShoppingCartJsonV2.MetaDataJson?.toDeliveryMethodError(
+internal fun SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?.toDeliveryMethodError(
     accessMode: AccessMode
 ): Set<DeliveryMethod.Error> {
     val errors = mutableSetOf<DeliveryMethod.Error>()
@@ -238,3 +242,88 @@ internal fun String?.toPaymentCard(): DeliveryMethod.PaymentOption.PaymentCard? 
     "AMEX" -> DeliveryMethod.PaymentOption.PaymentCard.AMEX
     else -> null
 }
+
+internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+
+// TODO test substitution
+// SynchronizedItems
+internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
+    SynchronizedItems.FilledSynchronizedItems(
+        lastSynchronizedDateTime = lastSynchronizedDate,
+        items = products.map { it.toItem() },
+        totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
+        totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
+        acceptsSubstitution = acceptsSubstitution ?: true,
+        amount = detailPaniers?.pdvCartJson?.montantTotalPanier ?: totalPrice ?: 0.0,
+        conflict = metaData?.invalid?.toCheckoutConflicts(),
+        animations = animations?.map { it.toShopAnimation() },
+        collectors = valorization?.collectors?.map {
+            it.toCollector()
+        } ?: emptyList(),
+        cartId = this.cartId,
+        detailPaniers = detailPaniers?.toDomain(),
+        lotProductsList = lotProductsList?.map {
+            it.toDomain()
+        } ?: emptyList(),
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
+    )
+
+private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain(): SynchronizedItems.LotProductItem =
+    SynchronizedItems.LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
+
+private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain(): SynchronizedItems.DetailsPaniers =
+    SynchronizedItems.DetailsPaniers(
+        markertPlaceCart = markertPlaceCart?.toDomain(),
+        pdvCar = pdvCartJson?.toDomain()
+    )
+
+private fun StoreDeliveryJson.ShoppingCartJson.CartInfoJson.toDomain(): SynchronizedItems.CartInfo =
+    SynchronizedItems.CartInfo(
+        montantTotalPanier,
+        nombreArticles,
+        valorisation = valorisation?.toDomain()
+    )
+
+private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain(): SynchronizedItems.CartValorization =
+    SynchronizedItems.CartValorization(
+        collectors = collectors?.map {
+            it.toCollector()
+        },
+        montantTotalBRI = montantTotalBRI,
+        montantTotalFID = montantTotalFID,
+        statutCalculBRI = statutCalculBRI,
+        statutCalculCollectors = statutCalculCollectors,
+        statutCalculFID = statutCalculFID
+    )
+
+private fun StoreDeliveryJson.ShoppingCartJson.ItemJson.toItem(): ShoppingCart.Item {
+    return product.toProduct().let { domainProduct ->
+        ShoppingCart.Item(
+            product = domainProduct,
+            quantityIncrementCount = quantity,
+            acceptsSubstitution = acceptsSubstitution,
+            isSynced = true,
+            price = this.price ?: domainProduct.computePrice(quantity),
+            comment = comment
+        )
+    }
+}
+
+private fun StoreDeliveryJson.ShoppingCartJson.CollectorJson.toCollector(): ShoppingCart.Collector {
+    return ShoppingCart.Collector(
+        collectorId = collectorId,
+        collectorLibelle = libelleCollector,
+        collectorNumber = vignetteNumber,
+        collectorPictoUrl = vignettePicto
+    )
+}
+
+internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts =
+    CheckoutConflicts(
+        invalidAdvantagesProducts = invalidAdvantagesProducts,
+        unavailableProducts = unavailableProducts,
+        noStockProducts = noStockProducts,
+        stockChanged = stockChanged
+    )
+
+const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

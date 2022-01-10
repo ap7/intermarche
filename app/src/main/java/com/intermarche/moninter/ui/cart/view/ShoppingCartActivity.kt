@@ -14,9 +14,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.SNACK_BAR_INFO_CART
 import com.intermarche.moninter.ui.cart.exceededitems.ShoppingCartScreen
-import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2
-import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2
-import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.SellerCartViewData
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -86,8 +84,8 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {
         return rootView.let { rootView ->
-            ShoppingCartViewV2(
-                FilledCartViewV2(
+            ShoppingCartView(
+                FilledCartView(
                     rootView.findViewById(R.id.filled_view),
                     { showQuantityPicker(it) },
                     ::onDeleteProduct,
@@ -171,7 +169,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         tagContext.updateCheckoutStep(CART)
         super.onResume()
 
-        disposables += viewModel.observeShoppingCartV2()
+        disposables += viewModel.observeShoppingCart()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
@@ -209,7 +207,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                     }
 
                     isEcommerceAvailable = it.first
-                    (shoppingCartView as ShoppingCartViewV2).setData(
+                    (shoppingCartView as ShoppingCartView).setData(
                         isEcommerceAvailable,
                         it.second,
                         sellerCartViewData

@@ -1,13 +1,12 @@
-package com.intermarche.moninter.domain.checkout.newcheckout
+package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
-import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
+import com.intermarche.moninter.domain.checkout.OrderResponse.Order
+import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import kotlinx.parcelize.Parcelize
@@ -22,7 +21,7 @@ data class OrderData(
     val smsInfos: SmsInfos?,
     val valuations: Valorization?,
     val paymentType: String
-) : OrderContractOffline, Parcelable
+) : Parcelable
 
 fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 

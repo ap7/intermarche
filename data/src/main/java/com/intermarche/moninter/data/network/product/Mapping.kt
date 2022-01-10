@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.product
 
-import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson.ItemInfoJson
+import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.CartJson.ItemJson.ItemInfoJson
 import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.AdditiveDetailLevel
@@ -30,9 +30,9 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
+import java.lang.Exception
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
-import java.lang.Exception
 
 internal fun ProductJson.toProduct(
     scoreLevel: List<ScoreLevel> = emptyList(),

@@ -63,14 +63,11 @@ import com.intermarche.moninter.data.network.account.score.SmartConsoPreferences
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.newcart.CartApi
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
+import com.intermarche.moninter.data.network.cart.CartApi
+import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.checkout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.OrderErrorMapper
 import com.intermarche.moninter.data.network.checkout.ValidationErrorMapper
-import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
-import com.intermarche.moninter.data.network.checkout.newcheckout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -124,7 +121,6 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
-import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
@@ -154,9 +150,8 @@ import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
-import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
@@ -414,15 +409,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDeliveryMethodsRepository(
-        checkoutApi: CheckoutApi,
-        shoppingCartRepository: ShoppingCartRepository
-    ): DeliveryMethodsRepository {
-        return NetworkDeliveryMethodsRepository(checkoutApi, shoppingCartRepository)
-    }
-
-    @Provides
-    @Singleton
     fun provideDeliveriesTimeSlotsRepository(
         checkoutTunnelApi: CheckoutTunnelApi,
         shoppingCartRepository: ShoppingCartRepository,
@@ -456,26 +442,14 @@ class DataModule {
     @Singleton
     fun provideShoppingCartSyncer(
         cartRepository: ShoppingCartRepository,
-        checkoutApi: CheckoutApi,
         checkoutTunnelApi: CheckoutTunnelApi,
         storesManager: UserStoresManager,
-        shoppingCartApi: ShoppingCartApi,
         cartApi: CartApi,
         networkInfoStream: NetworkInfoStream,
         onlinePreferences: OnlinePreferences,
         gson: Gson
     ): ShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(
-            cartRepository,
-            storesManager,
-            shoppingCartApi,
-            cartApi,
-            networkInfoStream,
-            onlinePreferences,
-            checkoutApi,
-            checkoutTunnelApi,
-            gson = gson
-        )
+        return NetworkShoppingCartSyncer(cartRepository, storesManager, cartApi, networkInfoStream, onlinePreferences, checkoutTunnelApi, gson = gson)
     }
 
     @Provides
@@ -1050,15 +1024,6 @@ class DataModule {
             retailMediaUseCase = retailMediaUseCase
         )
     }
-
-    @Provides
-    @Singleton
-    fun providePlaceOrderService(
-        shoppingCartRepository: ShoppingCartRepository,
-        checkoutApi: CheckoutApi,
-        cartSyncer: ShoppingCartSyncer,
-        onlinePreferences: OnlinePreferences
-    ) = PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer, onlinePreferences)
 
     @Provides
     @Singleton

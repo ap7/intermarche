@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.checkout.newcheckout
+package com.intermarche.moninter.domain.checkout
 
 import io.reactivex.Single
 

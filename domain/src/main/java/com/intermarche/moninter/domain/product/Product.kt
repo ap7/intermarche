@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.parcelize.Parcelize
 
 // TODO : Normaliser l'appellation "Quantity"
@@ -205,11 +204,9 @@ fun Product.getChosenOffer(offerId: String?) = marketPlace?.offers?.firstOrNull 
 }
 
 fun Product.getIdProduct(offerId: String? = null): String =
-    if (FeatureFlippingConfig.isMkpV2Enabled()) {
-        offerId?.let {
-            getChosenOffer(it)?.itemId ?: ""
-        } ?: itemId ?: ""
-    } else idProduit
+    offerId?.let {
+        getChosenOffer(it)?.itemId ?: ""
+    } ?: itemId ?: ""
 
 const val ITM_SELLER_ID = "ITM"
 const val ITM_SELLER_NAME = "Intermarché"

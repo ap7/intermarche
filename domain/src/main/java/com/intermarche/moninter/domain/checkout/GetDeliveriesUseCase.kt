@@ -8,33 +8,24 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
 
 class GetDeliveriesUseCase(
-    private val deliveryMethodsRepository: DeliveryMethodsRepository,
     private val deliveriesRepository: DeliveriesRepository,
     private val shoppingCart: ShoppingCart
 ) {
     fun getDeliveries(storeId: String): Single<Deliveries> {
-        val observable = if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
-                Deliveries(
-                    itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
-                    mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
-                    defaultPaymentTypes = filledSynchronizedItems.defaultPayments
-                )
-            }
-        } else {
-            deliveryMethodsRepository.getDeliveryMethods(storeId)
-                .map { itmDeliveryMethods -> Deliveries(itmDeliveryMethods = itmDeliveryMethods) }
-        }
-        return observable.map { validateCart(it, null) }
+        return deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
+            Deliveries(
+                itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
+                mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
+                defaultPaymentTypes = filledSynchronizedItems.defaultPayments
+            )
+        }.map { validateCart(it, null) }
     }
 
     fun retryStepOne(

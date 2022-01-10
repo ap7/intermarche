@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -45,8 +44,6 @@ data class CheckoutData(
     // TODO: looks unused ?
     var pickedShippingAddress: UserAddress? = null,
     var orderRecap: OrderData? = null,
-    @Deprecated("Only for pre-MKPV2, user orderRecap instead")
-    var orderId: String? = null,
     var cartItems: List<Item>? = emptyList(),
     val isItmOnly: Boolean = deliveries.mkpDeliveryMethods?.keys?.isEmpty() ?: false
 ) : Parcelable {

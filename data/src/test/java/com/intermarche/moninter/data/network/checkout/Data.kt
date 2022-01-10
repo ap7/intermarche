@@ -3,8 +3,7 @@ package com.intermarche.moninter.data.network.checkout
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
-import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -318,21 +317,7 @@ class Data {
             isMovingForThePlanet = false
         )
 
-        val smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212")
-
-        val orderPlacement = OrderPlacement(
-            storeId = "storeId",
-            useCoupons = false,
-            acceptsSubstitution = false,
-            slotId = 1234,
-            smsInfos = smsInfos,
-            usingLoyalty = 0.0,
-            discountCode = null,
-            nif = null,
-            deliveryMethod = DRIVE.value,
-            orderTypeId = "COMMANDE",
-            paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL
-        )
+        val smsInfos = SmsInfos(optin = true, phoneNumber = "0712985212")
     }
 
     class Json {

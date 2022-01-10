@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import io.reactivex.Observable
 
 interface CheckoutInfosRepository {

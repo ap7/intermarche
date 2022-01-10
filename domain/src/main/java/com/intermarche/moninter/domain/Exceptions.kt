@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 
 open class NetworkBaseException : Exception {
     constructor()
@@ -55,13 +54,6 @@ class UnauthorizedException(errorBody: String?, throwable: Throwable, message: S
 
 class ShoppingCartConflictFoundException(
     val synchronizedItems: FilledSynchronizedItems,
-    errorBody: String?,
-    throwable: Throwable,
-    message: String = ""
-) : CommonConflictFoundException(errorBody, throwable, message)
-
-class ValidationShoppingCartConflictFoundException(
-    val deliveryMethods: DeliveryMethods?,
     errorBody: String?,
     throwable: Throwable,
     message: String = ""

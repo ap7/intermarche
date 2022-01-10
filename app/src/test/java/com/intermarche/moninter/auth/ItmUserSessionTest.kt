@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.auth.AuthStateManager
@@ -57,7 +56,7 @@ class ItmUserSessionTest {
             shoppingCartSyncer = cartSyncer
         )
 
-        given(cartSyncer.clearData(ALL)).willReturn(Completable.complete())
+        given(cartSyncer.clearData()).willReturn(Completable.complete())
     }
 
     @Test

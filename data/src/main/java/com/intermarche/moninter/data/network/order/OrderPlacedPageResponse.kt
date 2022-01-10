@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.order
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 

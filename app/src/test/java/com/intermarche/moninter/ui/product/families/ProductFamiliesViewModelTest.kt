@@ -74,15 +74,8 @@ class ProductFamiliesViewModelTest {
     @Test
     fun should_get_shopping_cart_item() {
         // Given
-        val product = productData.domain.product
-        given(shoppingCart[eq(product.getIdProduct()), isNull()]).willReturn(
-            Item(
-                product,
-                2,
-                true,
-                true
-            )
-        )
+        val product = productData.domain.product.copy(itemId = "3571492480009")
+        given(shoppingCart[eq(product.getIdProduct()), isNull()]).willReturn(Item(product, 2, true, true))
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009", null)
@@ -95,16 +88,8 @@ class ProductFamiliesViewModelTest {
     @Test
     fun should_get_shopping_cart_item_mkp() {
         // Given
-        val product = productData.domain.product
-        given(shoppingCart[eq(product.getIdProduct()), eq("091313")]).willReturn(
-            Item(
-                product,
-                2,
-                true,
-                true,
-                offerId = "091313"
-            )
-        )
+        val product = productData.domain.product.copy(itemId = "3571492480009")
+        given(shoppingCart[eq(product.getIdProduct()), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313")

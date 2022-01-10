@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.checkout.newcheckout
+package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -7,9 +7,11 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
-import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.parcelize.Parcelize
+
+@Parcelize
+data class SmsInfos(val optin: Boolean, val phoneNumber: String?) : Parcelable
 
 data class OrderResponse(
     // --------> payment offline

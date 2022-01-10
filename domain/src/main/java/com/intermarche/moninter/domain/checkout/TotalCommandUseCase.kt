@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.getFees
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 
 class TotalCommandUseCase(
@@ -21,39 +20,24 @@ class TotalCommandUseCase(
     val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
 
     val savings: Double
-        get() = if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            shoppingCart.lastValorisationForCartsV2.value?.values?.sumOf {
-                it.totalDiscount ?: 0.0
-            } ?: 0.0
-        } else {
-            // Unused if MKP V2 disabed
-            0.0
-        }
+        get() = shoppingCart.lastValorisationForCarts.value?.values?.sumOf {
+            it.totalDiscount ?: 0.0
+        } ?: 0.0
 
     val count get() = shoppingCart.getTotalItemsCount()
 
     val sellerCount get() = shoppingCart.getSellerCount()
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
-        return if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-            shoppingCart.totalPriceItm
-        } else {
-            shoppingCart.getCartPrice(sellerId)
-        }
+        return shoppingCart.getCartPrice(sellerId)
     }
 
     fun getProductCount(sellerId: String): Int {
-        return if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-            shoppingCart.countUniqueItm
-        } else {
-            shoppingCart.getItems(sellerId = sellerId).size
-        }
+        return shoppingCart.getItems(sellerId = sellerId).size
     }
 
     private fun computeTotalPayable(data: CheckoutData): Double {
-        var total = if (FeatureFlippingConfig.isMkpV2Enabled())
-            shoppingCart.getTotalCartsPrice()
-        else shoppingCart.totalPriceItm
+        var total = shoppingCart.getTotalCartsPrice()
 
         // MKP packages
         total += data.pickedPackages.values.flatten().sumOf { it.pickedShippingType?.price ?: 0.0 }

@@ -4,7 +4,6 @@ import android.content.SharedPreferences
 import android.os.Build
 import android.text.SpannableString
 import com.google.common.truth.Truth
-import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
@@ -24,7 +23,6 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -34,16 +32,12 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.check
-import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -52,7 +46,6 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -193,12 +186,6 @@ class ShoppingCartViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(sharedPreferences)
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getMkpV2Id()),
-                any()
-            )
-        ).willReturn(true)
         shoppingCart = mock()
         userProfile = IntermarcheUserProfile(
             IntermarcheLocalPreferences(sharedPreferencesStorage),
@@ -221,15 +208,6 @@ class ShoppingCartViewModelTest {
             recommendationUseCase = mock(),
             localPreferences = localPreferences
         )
-    }
-
-    @Test
-    fun should_clear_cart() {
-        // when
-        viewModel.clearShoppingCart(ITM)
-
-        // then
-        verify(shoppingCart).clearItm()
     }
 
     @Test
@@ -334,209 +312,6 @@ class ShoppingCartViewModelTest {
             .assertNotComplete()
             .assertValueCount(1)
             .assertValueAt(0) { it == account }
-    }
-
-    @Test
-    fun should_observe_shopping_cart() {
-        // Given
-        given(storesManager.observeStoreStatus())
-            .willReturn(
-                BehaviorSubject.createDefault(
-                    StorePresent(store.copy(eCommerceServices = mock()))
-                )
-            )
-        given(universeRepository.observeUniverses())
-            .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
-
-        val product1 = productData.product.copy(idProduit = "product1")
-        val product2 = productData.product.copy(idProduit = "product2")
-        val product3 = productData.product.copy(idProduit = "product3")
-
-        val uiCart1 = uiCartItem.copy(
-            id = "product1",
-            cartItem = Item(
-                product1,
-                1,
-                true,
-                true
-            )
-        )
-        val uiCart2 = uiCartItem.copy(
-            id = "product2",
-            cartItem = Item(
-                product2,
-                1,
-                true,
-                true
-            )
-        )
-        val uiCart3 = uiCartItem.copy(
-            id = "product3",
-            cartItem = Item(
-                product3,
-                1,
-                true,
-                true
-            )
-        )
-        shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.totalPriceItm).willReturn(22.29)
-        given(shoppingCart.countUniqueItm).willReturn(3)
-        given(shoppingCart.lastValorisationITM).willReturn(empty())
-        given(shoppingCart.detailsPaniers).willReturn(null)
-        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
-
-        val expectedUiCart = UiCart(
-            price = "22,29 €",
-            itemCount = "3 produits",
-            items = listOf(uiCart1, uiCart2, uiCart3),
-            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(hasASubstitutableItem = true, 2)
-        )
-
-        // When
-        viewModel.observeShoppingCart().test()
-            // Then
-            .check(0) { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, isAlcoholPresent) ->
-                assertThat(uiCart.price).isEqualTo(expectedUiCart.price)
-                assertThat(uiCart.itemCount).isEqualTo(expectedUiCart.itemCount)
-                assertThat(universes).isEqualTo(emptyList<ProductCategory>())
-                assertThat(acceptsSubstitution).isEqualTo(true)
-                assertThat(isAlcoholPresent).isEqualTo(true)
-            }
-    }
-
-    @Test
-    fun should_ui_substitution_be_null_when_user_not_signed_in() {
-        // Given
-        given(storesManager.observeStoreStatus())
-            .willReturn(BehaviorSubject.createDefault(StorePresent(store.copy(eCommerceServices = mock()))))
-        given(universeRepository.observeUniverses())
-            .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
-        given(userSession.isSignedIn()).willReturn(false)
-
-        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = true)
-        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
-
-        shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisationITM).willReturn(empty())
-        given(shoppingCart.detailsPaniers).willReturn(null)
-        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
-
-        // When
-        viewModel.observeShoppingCart().test()
-            // Then
-            .assertValue { (uiCart, universes, _, benefits, detailsPaniers, _) ->
-                uiCart.uiSubstitution == null
-            }
-    }
-
-    @Test
-    fun should_ui_substitution_not_be_null_when_user_signed_in() {
-        // Given
-        given(storesManager.observeStoreStatus())
-            .willReturn(BehaviorSubject.createDefault(StorePresent(store.copy(eCommerceServices = mock()))))
-        given(universeRepository.observeUniverses())
-            .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
-        given(userSession.isSignedIn()).willReturn(true)
-
-        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = true)
-        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = true)
-
-        shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisationITM).willReturn(empty())
-        given(shoppingCart.detailsPaniers).willReturn(null)
-        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
-
-        // When
-        viewModel.observeShoppingCart().test()
-            // Then
-            .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
-                uiCart.uiSubstitution != null
-            }
-    }
-
-    @Test
-    fun should_accepts_substitution_be_true_if_one_item_already_accepts_it() {
-        // Given
-        given(storesManager.observeStoreStatus())
-            .willReturn(BehaviorSubject.createDefault(StorePresent(store.copy(eCommerceServices = mock()))))
-        given(universeRepository.observeUniverses())
-            .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
-        given(userSession.isSignedIn()).willReturn(true)
-
-        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = true)
-        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = false)
-        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
-
-        shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisationITM).willReturn(empty())
-        given(shoppingCart.detailsPaniers).willReturn(null)
-        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
-
-        val uiCart = UiCart(
-            price = "22,29 €",
-            itemCount = "3 produits",
-            items = listOf(),
-            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(
-                hasASubstitutableItem = true,
-                numberOfChosenItems = 1,
-                containsAvailableItems = true
-            )
-        )
-
-        val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
-
-        // When
-        viewModel.observeShoppingCart().test()
-            // Then
-            .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
-                uiCart.uiSubstitution == expected.first.uiSubstitution
-            }
-    }
-
-    @Test
-    fun should_accepts_substitution_be_false_if_no_item_accepts_it() {
-        // Given
-        given(storesManager.observeStoreStatus())
-            .willReturn(
-                BehaviorSubject.createDefault(
-                    StorePresent(store.copy(eCommerceServices = mock()))
-                )
-            )
-        given(universeRepository.observeUniverses())
-            .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
-        given(userSession.isSignedIn()).willReturn(true)
-
-        val product1 = productData.product.copy(idProduit = "product1", isSubstitutable = false)
-        val product2 = productData.product.copy(idProduit = "product2", isSubstitutable = false)
-        val product3 = productData.product.copy(idProduit = "product3", isSubstitutable = false)
-
-        shoppingCart.setupWith(product1, product2, product3)
-        given(shoppingCart.lastValorisationITM).willReturn(empty())
-        given(shoppingCart.detailsPaniers).willReturn(null)
-        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
-
-        val uiCart = UiCart(
-            price = "22,29 €",
-            itemCount = "3 produits",
-            items = listOf(),
-            uiSubstitution = UiSubstitution.UiSubstitutionLegacy(
-                hasASubstitutableItem = false,
-                numberOfChosenItems = 0,
-                containsAvailableItems = true
-            )
-        )
-
-        val expected = Triple<UiCart, List<ProductCategory>, Boolean>(uiCart, listOf(), true)
-
-        // When
-        viewModel.observeShoppingCart().test()
-            // Then
-            .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
-                uiCart.uiSubstitution == expected.first.uiSubstitution
-            }
     }
 
     @Test

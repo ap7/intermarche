@@ -8,7 +8,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -45,7 +44,6 @@ import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -215,17 +213,6 @@ internal class UriToIntentMapperTest {
     fun should_dispatch_link_to_cart() {
         // given
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == ShoppingCartActivity::class.java.canonicalName })
-    }
-
-    @Test
-    fun should_dispatch_link_to_double_cart() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(recapCartLink))
-        given(syncer.clearData(MKP)).willReturn(Completable.complete())
         // when
         intentMapper.dispatchIntent(intent)
         // then

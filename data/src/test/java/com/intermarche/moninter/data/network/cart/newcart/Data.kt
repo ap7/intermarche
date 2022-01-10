@@ -1,7 +1,8 @@
 package com.intermarche.moninter.data.network.cart.newcart
 
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
@@ -16,9 +17,9 @@ class Data {
     class Json {
 
         val responseCart1 by lazy {
-            SynchronizeCartResponseJson.ShoppingCartJsonV2(
+            SynchronizeCartResponseJson.ShoppingCartJson(
                 lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
-                valorization = SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson(
+                valorization = SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson(
                     totalDiscount = 2.02,
                     totalLoyaltyCardBenefit = 1.01,
                     loyaltyStatus = "SUCCESS",
@@ -34,7 +35,7 @@ class Data {
                         cartId = "cartId",
                         lotProductsList = emptyList(),
                         animations = emptyList(),
-                        valorization = SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson(
+                        valorization = SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson(
                             totalDiscount = 2.02,
                             totalLoyaltyCardBenefit = 1.01,
                             loyaltyStatus = "SUCCESS",
@@ -55,7 +56,7 @@ class Data {
         }
 
         val responseCartItem1 by lazy {
-            SynchronizeCartResponseJson.ShoppingCartJsonV2.ItemJson(
+            SynchronizeCartResponseJson.ShoppingCartJson.ItemJson(
                 product = ProductJson(
                     productId = "3410280026190",
                     privateData = "{\"nfProductId\": 2302}",
@@ -107,7 +108,7 @@ class Data {
         }
 
         val responseCartItem2 by lazy {
-            SynchronizeCartResponseJson.ShoppingCartJsonV2.ItemJson(
+            SynchronizeCartResponseJson.ShoppingCartJson.ItemJson(
                 product = ProductJson(
                     productId = "3410280026190",
                     privateData = "{\"nfProductId\": 3462}",

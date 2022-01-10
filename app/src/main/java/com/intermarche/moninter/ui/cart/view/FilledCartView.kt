@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.cart.view.v2
+package com.intermarche.moninter.ui.cart.view
 
 import android.content.Context
 import android.view.View
@@ -17,12 +17,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.UiSubstitution
-import com.intermarche.moninter.ui.cart.view.BaseFilledCartView
-import com.intermarche.moninter.ui.cart.view.CartItemView
-import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
-import com.intermarche.moninter.ui.cart.view.computeUnavailableHeaderLabel
-import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
-import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.SellerCartViewData
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
@@ -36,7 +31,7 @@ import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
-class FilledCartViewV2(
+class FilledCartView(
     private val view: RecyclerView,
     modifyItemQuantity: (ShoppingCart.Item) -> Unit,
     deleteItem: (ShoppingCart.Item) -> Unit,

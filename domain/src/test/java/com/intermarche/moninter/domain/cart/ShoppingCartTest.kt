@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -24,17 +23,13 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.toJavaArrayList
-import io.reactivex.CompletableObserver
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
@@ -74,239 +69,7 @@ class ShoppingCartTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
-    }
-
-    @Test
-    fun should_send_negative_quantity_event_when_delete_item() {
-        // Given
-        val product = defaultProduct
-        val item = Item(
-            product = product,
-            offerId = null,
-            comment = "",
-            isSynced = true,
-            acceptsSubstitution = true,
-            price = product.price,
-            quantityIncrementCount = 2
-        )
-
-        // When
-        localShoppingCart.delete(product, true, null, null)
-
-        // Then
-        verify(cartRepository).delete(
-            eq(product.idProduit),
-            ArgumentMatchers.isNull(),
-            ArgumentMatchers.isNull()
-        )
-        verify(syncer).notifyChange()
-    }
-
-    @Test
-    fun should_send_multiple_event_negative_quantity_event_when_delete_list() {
-        // Given
-        val product1 = defaultProduct.copy(idProduit = "ean1")
-        val product2 = defaultProduct.copy(idProduit = "ean2")
-        val item1 = Item(
-            product1,
-            price = product1.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = null,
-            quantityIncrementCount = 2
-        )
-        val item2 = Item(
-            product2,
-            price = product2.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = null,
-            quantityIncrementCount = 2
-        )
-        val item3 = Item(
-            product2,
-            price = product2.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = "09193",
-            quantityIncrementCount = 2
-        )
-
-        // When
-        localShoppingCart.delete(listOf(item1, item2, item3))
-
-        // Then
-        verify(cartRepository).delete(
-            productId = eq(product1.idProduit),
-            offerId = ArgumentMatchers.isNull(),
-            onSuccess = ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(cartRepository).delete(
-            eq(product2.idProduit),
-            ArgumentMatchers.isNull(),
-            ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(cartRepository).delete(
-            eq(product2.idProduit),
-            eq("09193"),
-            ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(syncer, once()).notifyChange()
-    }
-
-    @Test
-    fun should_send_multiple_event_negative_quantity_event_when_delete_list_and_notify_view() {
-        // Given
-        val product1 = defaultProduct.copy(idProduit = "ean1")
-        val product2 = defaultProduct.copy(idProduit = "ean2")
-        val item1 = Item(
-            product1,
-            price = product1.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = null,
-            quantityIncrementCount = 2
-        )
-        val item2 = Item(
-            product2,
-            price = product2.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = null,
-            quantityIncrementCount = 2
-        )
-        val item3 = Item(
-            product2,
-            price = product2.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = "09193",
-            quantityIncrementCount = 2
-        )
-        val observer = mock<CompletableObserver>()
-        given(syncer.forceSyncNow(eq(true))).willAnswer { Single.just((com.intermarche.moninter.domain.checkout.Data.filledSynchronizedItems)) }
-
-        // When
-        localShoppingCart.delete(listOf(item1, item2, item3), observer)
-
-        // Then
-        verify(cartRepository).delete(
-            productId = eq(product1.idProduit),
-            offerId = ArgumentMatchers.isNull(),
-            onSuccess = ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(cartRepository).delete(
-            eq(product2.idProduit),
-            ArgumentMatchers.isNull(),
-            ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(cartRepository).delete(
-            eq(product2.idProduit),
-            eq("09193"),
-            ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-        verify(syncer, once()).forceSyncNow(eq(true))
-        verify(observer, once()).onComplete()
-    }
-
-    @Test
-    fun should_send_one_event_negative_quantity_event_when_delete_list_and_notify_view() {
-        // Given
-        val product1 = defaultProduct.copy(idProduit = "ean1")
-        val observer = mock<CompletableObserver>()
-        val item1 = Item(
-            product1,
-            price = product1.price,
-            acceptsSubstitution = true,
-            isSynced = true,
-            comment = "",
-            offerId = null,
-            quantityIncrementCount = 2
-        )
-        // When
-        localShoppingCart.delete(listOf(item1), observer = observer)
-        given(syncer.forceSyncNow(eq(true))).willAnswer { Single.just(com.intermarche.moninter.domain.checkout.Data.filledSynchronizedItems) }
-
-        // Then
-        verify(cartRepository).delete(
-            productId = eq(product1.idProduit),
-            offerId = ArgumentMatchers.isNull(),
-            onSuccess = ArgumentMatchers.argThat {
-                it?.invoke()
-                true
-            }
-        )
-
-        verify(syncer, once()).forceSyncNow(eq(true))
-        verify(observer, once()).onComplete()
-    }
-
-    @Test
-    fun should_send_update_status_event_when_update_substitution_status() {
-        // Given
-        val product1 = defaultProduct
-        val product2 = defaultProduct.copy(idProduit = "product2")
-
-        given(cartRepository.get(product1.getIdProduct(), null)).willReturn(
-            Item(
-                product = product1,
-                quantityIncrementCount = 3,
-                acceptsSubstitution = true,
-                isSynced = false
-            )
-        )
-        given(cartRepository.get(product2.getIdProduct(), null)).willReturn(
-            Item(
-                product = product2,
-                quantityIncrementCount = 3,
-                acceptsSubstitution = true,
-                isSynced = false
-            )
-        )
-        val onSuccess: () -> Unit = {
-        }
-
-        // When
-        localShoppingCart.updateSubstitutionStatus(
-            listOf(
-                product1.idProduit to false,
-                product2.idProduit to true
-            ),
-            onSuccess
-        )
-
-        // Then
-
-        verify(cartRepository).updateSubstitution(
-            eq(product2),
-            eq(true),
-            ArgumentMatchers.isNotNull()
-        )
+        // given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
 
     @Test
@@ -396,45 +159,6 @@ class ShoppingCartTest {
 
         // Then
         assertThat(item).isEqualTo(expectedItem)
-    }
-
-    @Test
-    fun should_return_all_cart_info_and_all_info_when_get_valorisation() {
-        // Given
-        val totalDiscount = 3.50
-        val totalLoyaltyBenefit = 4.08
-        val item1 = defaultProduct.copy(idProduit = "product1").toItem()
-        val newListItems = listOf(item1)
-        given(syncer.forceSyncNow(eq(true)))
-            .willReturn(
-                Single.just(
-                    FilledSynchronizedItems(
-                        lastSynchronizedDateTime = now(),
-                        items = newListItems.toJavaArrayList(),
-                        totalLoyaltyCardBenefit = totalLoyaltyBenefit,
-                        totalDiscount = totalDiscount,
-                        acceptsSubstitution = true,
-                        amount = 10.2,
-                        animations = emptyList(),
-                        collectors = emptyList(),
-                        conflict = mock()
-                    )
-                )
-            )
-
-        // When
-        val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisationITM
-
-        // Then
-        verify(syncer).forceSyncNow(eq(true))
-        test.assertNoErrors()
-            .assertComplete()
-        Truth.assertThat(localShoppingCart.lastValorisationITM.isPresent).isTrue()
-        Truth.assertThat(localShoppingCart.lastValorisationITM.get().totalDiscount)
-            .isEqualTo(totalDiscount)
-        Truth.assertThat(localShoppingCart.lastValorisationITM.get().totalLoyaltyBenefit)
-            .isEqualTo(totalLoyaltyBenefit)
     }
 
     @Test
@@ -537,136 +261,8 @@ class ShoppingCartTest {
     }
 
     @Test
-    fun should_insert_a_clear_event_when_clear_when_user_is_connected() {
-        // Given
-        given(userSession.isSignedIn()).willReturn(true)
-        // When
-        localShoppingCart.clearItm()
-
-        // Then
-        verify(cartRepository).clearBasketItm(userSession.isSignedIn())
-        verify(syncer).notifyChange()
-    }
-
-    @Test
-    fun should_insert_a_clear_event_when_clear_when_user_not_connected() {
-        // Given
-        given(userSession.isSignedIn()).willReturn(false)
-
-        // When
-        localShoppingCart.clearItm()
-
-        // Then
-        verify(cartRepository).clearBasketItm(userSession.isSignedIn())
-    }
-
-    @Test
-    fun should_get_snapshot_price_when_all_products_are_synced() {
-        // Given
-        given(cartRepository.snapshot).willReturn(
-            CartSnapshot(
-                lastSyncDate = now(),
-                syncedItems = listOf(
-                    SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
-                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
-                ),
-                price = 175.0,
-                detailsPaniers = null,
-                acceptSubstitution = true
-            )
-        )
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
-                    .toItem(quantity = 2, price = 20.0),
-                defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1, price = 5.0)
-            )
-        )
-        given(userSession.isSignedIn()).willReturn(true)
-
-        // When
-        val totalPrice = localShoppingCart.totalPriceItm
-
-        // Then
-        assertThat(totalPrice).isEqualTo(175.0)
-    }
-
-    @Test
-    fun should_append_local_product_prices_to_snapshot_when_a_product_was_added() {
-        // Given
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
-                    .toItem(quantity = 2),
-                defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1),
-                defaultProduct.copy(idProduit = "ean3", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1, price = 84.0) // New item
-            )
-        )
-        given(cartRepository.snapshot).willReturn(
-            CartSnapshot(
-                lastSyncDate = now(),
-                syncedItems = listOf(
-                    SnapshotItem("ean1", "privateData", true, 2, 2.0, comment = ""),
-                    SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = "")
-                ),
-                price = 175.0,
-                detailsPaniers = null,
-                acceptSubstitution = true
-            )
-        )
-        given(userSession.isSignedIn()).willReturn(true)
-
-        // When
-        val totalPrice = localShoppingCart.totalPriceItm
-
-        // Then
-        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ + 84.0 /* Item3's price */)
-    }
-
-    @Test
-    fun should_substract_snapshot_price_then_add_local_computed_item_price_when_a_quantity_was_added() {
-        // Given
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
-                    .toItem(quantity = 2), // 1 item more than in basket
-                defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1)
-            )
-        )
-        given(cartRepository.snapshot).willReturn(
-            CartSnapshot(
-                lastSyncDate = now(),
-                syncedItems = listOf(
-                    SnapshotItem(
-                        "ean1",
-                        "privateData",
-                        true,
-                        1,
-                        100.0,
-                        comment = ""
-                    ), // This price is important
-                    SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
-                ),
-                price = 175.0, detailsPaniers = null, acceptSubstitution = true
-            )
-        )
-        given(userSession.isSignedIn()).willReturn(true)
-
-        // When
-        val totalPrice = localShoppingCart.totalPriceItm
-
-        // Then
-        assertThat(totalPrice).isEqualTo(175.0 /* Cart price */ - 100.0 /* Item1's snapshot price */ + 2 * 10.0 /* Item 1 recomputed price */)
-    }
-
-    @Test
     fun should_get_0_when_the_product_from_snapshot_was_removed() {
         // Given
-        given(cartRepository.getAll(ITM)).willReturn(emptyList())
         given(cartRepository.snapshot).willReturn(
             CartSnapshot(
                 lastSyncDate = now(),
@@ -726,69 +322,6 @@ class ShoppingCartTest {
             emptyList()
         )
         Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted().safeGet()).isNull()
-    }
-
-    @Test
-    fun should_recompute_total_price_when_at_least_1_item_from_snapshot_is_not_present_in_cart() {
-        // Given
-        given(cartRepository.snapshot).willReturn(
-            CartSnapshot(
-                lastSyncDate = now(),
-                syncedItems = listOf(
-                    SnapshotItem("ean1", "privateData", true, 2, 1.0, comment = ""),
-                    SnapshotItem("ean2", "privateData", true, 1, 1.0, comment = ""),
-                    SnapshotItem("ean3", "privateData", true, 1, 1.0, comment = "")
-                ),
-                price = 175.0, detailsPaniers = null, acceptSubstitution = true
-            )
-        )
-
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                defaultProduct.copy(idProduit = "ean1", initialPrice = 10.0, benefits = emptyList())
-                    .toItem(quantity = 1, price = 13.0), // 1 item less than in shapshot
-                defaultProduct.copy(idProduit = "ean2", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1, price = 11.0),
-                defaultProduct.copy(idProduit = "ean3", initialPrice = 5.0, benefits = emptyList())
-                    .toItem(quantity = 1, price = 14.0)
-            )
-        )
-
-        // When
-        val totalPrice = localShoppingCart.totalPriceItm
-
-        // Then
-        assertThat(totalPrice).isEqualTo(
-            13.0 + // Item1's price
-                11.0 + // Item2's price
-                14.0 // Item3's price
-        )
-    }
-
-    @Test
-    fun should_ignore_products_without_stock_when_counting_products_but_still_show_them_in_cart() {
-        // Given
-        given(cartRepository.snapshot).willReturn(null)
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                defaultProduct.copy(idProduit = "ean1", stock = 0)
-                    .toItem(quantity = 1, price = 13.0), // No stock
-                defaultProduct.copy(idProduit = "ean2", stock = 1)
-                    .toItem(quantity = 2, price = 11.0),
-                defaultProduct.copy(idProduit = "ean3", stock = 9)
-                    .toItem(quantity = 3, price = 14.0)
-            )
-        )
-
-        // When
-        val unique = localShoppingCart.countUniqueItm
-        val totalPrice = localShoppingCart.totalPriceItm
-        val items = localShoppingCart.getItems()
-
-        // Then
-        assertThat(unique).isEqualTo(2)
-        assertThat(totalPrice).isEqualTo(25.0)
-        assertThat(items).hasSize(3) // All items are present here !
     }
 
     @Test

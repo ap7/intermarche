@@ -4,11 +4,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
-import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
+import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.checkout.OrderRepositoryImpl
+import com.intermarche.moninter.data.network.checkout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -20,7 +18,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
-import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
@@ -29,6 +26,8 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
+import com.intermarche.moninter.domain.checkout.OrderRepository
+import com.intermarche.moninter.domain.checkout.OrderValidationRepository
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
@@ -36,13 +35,10 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -159,8 +155,7 @@ class CheckoutModule {
         orderRepository: OrderRepository,
         shoppingCartRepository: ShoppingCartRepository,
         @OrderErrorQualifier orderErrorMapper: ErrorMapper,
-        onlinePreferences: OnlinePreferences,
-        checkoutLegacyRepo: CheckoutLegacyRepo
+        onlinePreferences: OnlinePreferences
     ): PaymentUseCase {
         return PaymentUseCase(
             userStoresManager,
@@ -168,15 +163,8 @@ class CheckoutModule {
             orderRepository,
             orderErrorMapper,
             shoppingCartRepository,
-            onlinePreferences,
-            checkoutLegacyRepo
+            onlinePreferences
         )
-    }
-
-    @Provides
-    @CheckoutScope
-    fun provideCheckoutLegacyRepository(checkoutApi: CheckoutApi): CheckoutLegacyRepo {
-        return CheckoutLegacyRepoImpl(checkoutApi)
     }
 
     @Provides
@@ -361,14 +349,12 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideGetOrderValidationUseCase(
-        paymentRepository: PaymentRepository,
         orderValidationRepository: OrderValidationRepository,
         onlinePreferences: OnlinePreferences,
         shoppingCartRepository: ShoppingCartRepository,
         checkoutInfosRepository: CheckoutInfosRepository,
         @ValidationErrorQualifier errorMapper: ErrorMapper
     ): GetOrderValidationUseCase = GetOrderValidationUseCase(
-        paymentRepository,
         orderValidationRepository,
         onlinePreferences,
         shoppingCartRepository,

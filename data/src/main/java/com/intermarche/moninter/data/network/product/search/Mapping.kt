@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.UNIVERSE
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     keyword = if (isList) null else text,
@@ -21,7 +20,7 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     page = pageIndex,
     pageSize = pageSize,
     category = if (isList) null else categoryId,
-    catalog = if (isList) null else if (FeatureFlippingConfig.isMkpV2Enabled()) listOf(PDV.value, MKP.value) else listOf(PDV.value)
+    catalog = if (isList) null else listOf(PDV.value, MKP.value)
 )
 
 internal fun Query.SortOrder.toJson(): String = when (this) {

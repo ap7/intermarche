@@ -8,9 +8,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -91,42 +89,9 @@ class LocalShoppingCartDaoTest {
     }
 
     @Test
-    fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB() {
-        // Given
-        given(wrappedDao.getAllEvents()).willReturn(
-            listOf(
-                cartEvent(5L, QUANTITY),
-                cartEvent(6L, QUANTITY),
-                cartEvent(7L, SNAPSHOT),
-                cartEvent(8L, SNAPSHOT),
-                cartEvent(9L, SNAPSHOT),
-                cartEvent(10L, CLEAR),
-                cartEvent(11L, QUANTITY),
-                cartEvent(12L, QUANTITY)
-            )
-        )
-
-        // When
-        val allEvents = dao.getAllEvents().test()
-
-        // Then
-        val result = allEvents.values()[0]
-        assertThat(result.map { it.id }).containsExactly(
-            7L, 8L, 9L, // SNAPSHOT
-            5L, 6L, 10L, 11L, 12L // Other events in order
-        ).inOrder()
-    }
-
-    @Test
     fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB_when_MKP_is_ON() {
         // Given
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getMkpV2Id()),
-                any()
-            )
-        ).willReturn(true)
-        given(wrappedDao.getAllEventsV2()).willReturn(
+        given(wrappedDao.getAllEvents()).willReturn(
             listOf(
                 cartEvent(5L, QUANTITY, "1"),
                 cartEvent(6L, QUANTITY, "1"),

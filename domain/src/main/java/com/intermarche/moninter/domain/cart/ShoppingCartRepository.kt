@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.product.Product
@@ -56,7 +55,7 @@ interface UserShoppingCartRepository {
      * Get all items in the new basket V2.
      * @return map of <Seller, List<products>>
      */
-    fun getAllCartItemsV2(): MutableMap<CartSeller, List<Item>>
+    fun getAllCartItems(): MutableMap<CartSeller, List<Item>>
 
     /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
@@ -87,17 +86,10 @@ interface UserShoppingCartRepository {
 
     fun addOrUpdateComment(product: Product, comment: String): Item
 
-    /**
-     * Clear the basket.
-     */
-    fun clearBasketItm(isUserConnected: Boolean)
-
     fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable
 
-    fun getTotalItems(): Int
-
     // Get new cart total items count
-    fun getTotalItemsV2(): Int
+    fun getTotalItems(): Int
 
     fun isStillEventsToProcess(): Single<Boolean>
 
@@ -137,7 +129,7 @@ interface SyncingCartRepository {
     /**
      * Drop the contents of the basket (because account requested a disconnect).
      */
-    fun drop(cartType: CartType = ALL): Completable
+    fun drop(): Completable
 
     fun clearSellersCarts(sellersIds: List<String> = emptyList()): Completable
 }

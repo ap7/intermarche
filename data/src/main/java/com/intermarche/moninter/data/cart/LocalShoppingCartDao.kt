@@ -16,14 +16,12 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
-import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.round
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isMkpV2Enabled
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -111,26 +109,21 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     }
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->
-        val sortedEvents =
-            (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents())
-                .sortedWith(
-                    Comparator { event1, event2 ->
-                        when {
-                            event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(
-                                event2.id
-                            )
-                            event1.type == SNAPSHOT -> -1
-                            event2.type == SNAPSHOT -> 1
-                            else -> event1.id.compareTo(event2.id)
-                        }
-                    }
-                )
+        val sortedEvents = wrappedDao.getAllEvents().sortedWith(
+            Comparator { event1, event2 ->
+                when {
+                    event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(event2.id)
+                    event1.type == SNAPSHOT -> -1
+                    event2.type == SNAPSHOT -> 1
+                    else -> event1.id.compareTo(event2.id)
+                }
+            }
+        )
         emitter.onSuccess(sortedEvents)
     }
 
     fun isStillEventsToProcess(): Single<Boolean> = Single.create {
-        val events =
-            (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
+        val events = wrappedDao.getAllEvents().filter { it.type != SNAPSHOT }
         it.onSuccess(!events.isNullOrEmpty())
     }
 
@@ -210,11 +203,8 @@ abstract class ShoppingCartItemsDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     abstract fun insertAll(event: DaoCartEvent)
 
-    @Query("SELECT * FROM dao_cart_event WHERE item_id IS NULL ORDER BY id ASC")
-    abstract fun getAllEvents(): List<DaoCartEvent>
-
     @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL ORDER BY id ASC")
-    abstract fun getAllEventsV2(): List<DaoCartEvent>
+    abstract fun getAllEvents(): List<DaoCartEvent>
 
     @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL AND seller_id = :sellerId AND type = :type")
     abstract fun getSellerEvents(sellerId: String, type: DaoCartEventType): List<DaoCartEvent>
@@ -469,7 +459,7 @@ fun substitutionCartEvent(date: Long, acceptsSubstitution: Boolean) = DaoCartEve
     type = CART_SUBSTITUTION,
     comment = "",
     date = date,
-    itemId = if (isMkpV2Enabled()) "" else null,
+    itemId = "",
     itemParentId = null,
     catalog = CatalogType.PDV,
     sellerId = ITM_SELLER_ID
@@ -488,33 +478,10 @@ fun clearEvent(date: Long, sellerId: String? = null) = DaoCartEvent(
     type = CLEAR,
     comment = "",
     date = date,
-    itemId = if (isMkpV2Enabled()) "" else null,
+    itemId = "",
     itemParentId = null,
     catalog = null,
     sellerId = sellerId
-)
-
-fun quantityMkpEvent(
-    date: Long,
-    offerId: String,
-    quantityDiff: Int,
-    quantityGlobal: Int,
-    productId: String
-) = DaoCartEvent(
-    productId = productId,
-    offerId = offerId,
-    quantityDiff = quantityDiff,
-    quantityGlobal = quantityGlobal,
-    privateData = "",
-    productJson = "",
-    acceptsSubstitution = true,
-    amount = null,
-    type = QUANTITY_MKP,
-    comment = "",
-    date = date,
-    itemId = null,
-    itemParentId = null,
-    catalog = null
 )
 
 enum class DaoCartEventType {

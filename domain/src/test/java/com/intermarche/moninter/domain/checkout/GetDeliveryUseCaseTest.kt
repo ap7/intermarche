@@ -3,13 +3,11 @@ package com.intermarche.moninter.domain.checkout
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import io.reactivex.Observable
@@ -18,7 +16,6 @@ import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.BDDMockito.eq
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
@@ -27,17 +24,9 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class GetDeliveryUseCaseTest {
 
-    @Mock
-    lateinit var shoppingCart: ShoppingCart
-
-    @Mock
-    lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
-
-    @Mock
-    lateinit var deliveriesRepository: DeliveriesRepository
-
-    @Mock
-    lateinit var sharedPreferences: SharedPreferences
+    @Mock lateinit var shoppingCart: ShoppingCart
+    @Mock lateinit var deliveriesRepository: DeliveriesRepository
+    @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GetDeliveriesUseCase
 
@@ -148,79 +137,18 @@ class GetDeliveryUseCaseTest {
         isMovingForThePlanet = false
     )
 
-    private fun givenFFMarketplacev2(enabled: Boolean) {
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getMkpV2Id()),
-                any()
-            )
-        ).willReturn(enabled)
-    }
-
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        useCase =
-            GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
+        useCase = GetDeliveriesUseCase(deliveriesRepository, shoppingCart)
     }
 
-    @Test
-    fun should_use_deliverymethod_when_ff_mkpV2_is_off() {
-        // Given
-        givenFFMarketplacev2(false)
+    private fun testMinDeliveryValidation(minDeliveryAmount: Double, productPrice: Double): TestObserver<GetDeliveriesUseCase.Deliveries> {
 
         val storeId = "a"
-        given(deliveryMethodsRepository.getDeliveryMethods(storeId)).willReturn(
-            Single.just(
-                buildDeliveryMethodsResponse()
-            )
-        )
-
-        // When
-        val res = useCase.getDeliveries(storeId).test()
-
-        // Then
-        res.assertComplete()
-    }
-
-    @Test
-    fun should_use_deliveries_when_ff_mkpV2_is_on() {
-        // Given
-        givenFFMarketplacev2(true)
-
-        val storeId = "a"
-        given(deliveriesRepository.getDeliveries(storeId)).willReturn(
-            Single.just(
-                buildDeliveriesResponse()
-            )
-        )
-
-        // When
-        val res = useCase.getDeliveries(storeId).test()
-
-        // Then
-        res.assertComplete()
-    }
-
-    private fun testMinDeliveryValidation(
-        ffMkpv2Enabled: Boolean,
-        minDeliveryAmount: Double,
-        productPrice: Double
-    ): TestObserver<GetDeliveriesUseCase.Deliveries> {
-        givenFFMarketplacev2(ffMkpv2Enabled)
-
-        val storeId = "a"
-        if (ffMkpv2Enabled) {
-            given(deliveriesRepository.getDeliveries(storeId))
-                .willReturn(Single.just(buildDeliveriesResponse(minDeliveryAmount)))
-        } else {
-            given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(
-                Single.just(
-                    buildDeliveryMethodsResponse(minDeliveryAmount)
-                )
-            )
-        }
+        given(deliveriesRepository.getDeliveries(storeId))
+            .willReturn(Single.just(buildDeliveriesResponse(minDeliveryAmount)))
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
         // when
@@ -228,14 +156,13 @@ class GetDeliveryUseCaseTest {
     }
 
     @Test
-    fun should_succeed_in_cart_validation_mkpv2on() {
+    fun should_succeed_in_cart_validation() {
         // Given
         val minDeliveryAmount = 40.0
         val productPrice = 41.0
-        val ffMkpv2Enabled = true
 
         // when
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
+        val observer = testMinDeliveryValidation(minDeliveryAmount, productPrice)
 
         // then
         observer.assertValue {
@@ -248,34 +175,13 @@ class GetDeliveryUseCaseTest {
     }
 
     @Test
-    fun should_succeed_in_cart_validation_mkpv2off() {
-        // Given
-        val minDeliveryAmount = 40.0
-        val productPrice = 41.0
-        val ffMkpv2Enabled = false
-
-        // when
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
-
-        // then
-        observer.assertValue {
-            // Check we get the expected object.
-            it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                ?.minAmount == minDeliveryAmount
-        }
-        observer.assertNoErrors()
-        observer.assertComplete()
-    }
-
-    @Test
-    fun should_succeed_in_cart_validation_when_min_delivery_is_0_mkpv2on() {
+    fun should_succeed_in_cart_validation_when_min_delivery_is_0() {
         // given
         val minDeliveryAmount = 0.0
         val productPrice = 25.0
-        val ffMkpv2Enabled = true
 
         // When
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
+        val observer = testMinDeliveryValidation(minDeliveryAmount, productPrice)
 
         // Then
         observer.assertValue {
@@ -288,34 +194,13 @@ class GetDeliveryUseCaseTest {
     }
 
     @Test
-    fun should_succeed_in_cart_validation_when_min_delivery_is_0_mkpv2off() {
-        // given
-        val minDeliveryAmount = 0.0
-        val productPrice = 25.0
-        val ffMkpv2Enabled = false
-
-        // When
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
-
-        // Then
-        observer.assertValue {
-            // Check we get the expected object.
-            it.itmDeliveryMethods?.deliveryMethods?.values?.firstOrNull()
-                ?.minAmount == minDeliveryAmount
-        }
-        observer.assertNoErrors()
-        observer.assertComplete()
-    }
-
-    @Test
-    fun should_throw_minimum_order_amount_not_reached_mkpv2on() {
+    fun should_throw_minimum_order_amount_not_reached() {
         // Given
         val minDeliveryAmount = 40.0
         val productPrice = 39.9
-        val ffMkpv2Enabled = true
 
         // When
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
+        val observer = testMinDeliveryValidation(minDeliveryAmount, productPrice)
 
         // then
         observer.assertError(GetDeliveriesUseCase.MinimumOrderAmountNotReachedException::class.java)
@@ -326,49 +211,9 @@ class GetDeliveryUseCaseTest {
     }
 
     @Test
-    fun should_throw_minimum_order_amount_not_reached_mkpv2off() {
+    fun should_throw_no_delivery_options() {
         // Given
-        val minDeliveryAmount = 40.0
-        val productPrice = 39.9
-        val ffMkpv2Enabled = false
-
-        // When
-        val observer = testMinDeliveryValidation(ffMkpv2Enabled, minDeliveryAmount, productPrice)
-
-        // then
-        observer.assertError(GetDeliveriesUseCase.MinimumOrderAmountNotReachedException::class.java)
-        observer.assertError {
-            it is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException &&
-                it.minDeliveryAmount == minDeliveryAmount
-        }
-    }
-
-    @Test
-    fun should_throw_no_delivery_options_mkpv2on() {
-        // Given
-        givenFFMarketplacev2(true)
-        given(deliveriesRepository.getDeliveries(any())).willReturn(
-            Single.just(
-                buildDeliveriesResponse(deliveryMethods = emptyList())
-            )
-        )
-
-        // When
-        val observer = useCase.getDeliveries("a").test()
-
-        // Then
-        observer.assertError(GetDeliveriesUseCase.NoDeliveryOptionsException::class.java)
-    }
-
-    @Test
-    fun should_throw_no_delivery_options_mkpv2off() {
-        // Given
-        givenFFMarketplacev2(false)
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(
-            Single.just(
-                buildDeliveryMethodsResponse(deliveryMethods = emptyList())
-            )
-        )
+        given(deliveriesRepository.getDeliveries(any())).willReturn(Single.just(buildDeliveriesResponse(deliveryMethods = emptyList())))
 
         // When
         val observer = useCase.getDeliveries("a").test()

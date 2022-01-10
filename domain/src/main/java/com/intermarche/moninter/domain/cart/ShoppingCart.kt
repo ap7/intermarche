@@ -21,10 +21,8 @@ import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
@@ -56,46 +54,10 @@ class ShoppingCart(
     }
 
     val totalPriceItm: Double
-        get() {
-            if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                return getCartPrice(ITM_SELLER_ID)
-            } else {
-                val allItems = filterItems(includeNoStock = false, cartType = ITM)
-                val snapshot = shoppingCartRepository.snapshot
-
-                val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
-                if (!userSession.isSignedIn() || snapshot == null || (
-                    !allItems.isEmpty() && !allItems.containsSnapshot(
-                            snapshotItemsPerEans!!.mapValues { it.value.quantity }
-                        )
-                    )
-                ) {
-                    // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
-                    return allItems.sumOf { it.price }
-                }
-
-                // Complex case : combine server global price with individual items in basket
-
-                val snapshotPrice = snapshot.price
-                val additionalPrice = allItems.sumOf { item: Item ->
-                    val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
-                    when {
-                        snapshotItem == null || snapshotItem.quantity == 0 -> item.price
-                        snapshotItem.quantity == item.quantityIncrementCount -> 0.0
-                        snapshotItem.quantity < item.quantityIncrementCount -> item.price - snapshotItem.price
-                        else -> throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")
-                    }
-                }
-
-                return snapshotPrice + additionalPrice
-            }
-        }
+        get() = getCartPrice(ITM_SELLER_ID)
 
     val totalPriceMkp: Double
         get() {
-            if (!FeatureFlippingConfig.isMkpV2Enabled()) {
-                return 0.0
-            }
             val localItem = filterItems(includeNoStock = false, cartType = MKP)
             val localPrice = localItem.sumOf { it.price }
 
@@ -158,7 +120,7 @@ class ShoppingCart(
         currentItems: List<Item>,
         syncedItems: List<SnapshotItem>?
     ): Double {
-        return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshotV2(
+        return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshot(
                 syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity }
             )
         ) {
@@ -197,8 +159,8 @@ class ShoppingCart(
     var lastValorisationITM: Optional<PreOrderStatus> = empty()
     var lastValorisationMKP: Optional<PreOrderStatus> = empty()
 
-    var lastGlobalCartValorisationV2: PreOrderStatus? = null
-    var lastValorisationForCartsV2 = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
+    var lastGlobalCartValorisation: PreOrderStatus? = null
+    var lastValorisationForCarts = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
 
     var detailsPaniers: DetailsPaniers? = null
     var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
@@ -218,12 +180,12 @@ class ShoppingCart(
         }.startWith(isCartSubtitutionAccepted())
 
     fun getSellerCount(): Int {
-        return shoppingCartRepository.getAllCartItemsV2()
+        return shoppingCartRepository.getAllCartItems()
             .filter { it.value.isNotEmpty() }.keys.count()
     }
 
     fun isItmSellerPresent(): Boolean {
-        return shoppingCartRepository.getAllCartItemsV2()
+        return shoppingCartRepository.getAllCartItems()
             .filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
     }
 
@@ -231,18 +193,6 @@ class ShoppingCart(
         return lotListProducts?.firstOrNull { productId == it.productId }?.quantity
             ?: offerId?.let { this[productId, it]?.quantityIncrementCount }
             ?: this[productId]?.quantityIncrementCount
-    }
-
-    fun reinitDetailsPaniers() {
-        detailsPaniers = null
-    }
-
-    fun clearItm() {
-        lotListProducts?.clear()
-        shoppingCartRepository.clearBasketItm(isUserConnected = userSession.isSignedIn())
-        if (userSession.isSignedIn()) {
-            syncCart()
-        }
     }
 
     fun clearSellerCart(cartSellerId: String): Completable {
@@ -282,9 +232,9 @@ class ShoppingCart(
         shoppingCartRepository.changes
             .map {
                 storeLotList(it)
-                shoppingCartRepository.getAllCartItemsV2()
+                shoppingCartRepository.getAllCartItems()
             }
-            .startWith(shoppingCartRepository.getAllCartItemsV2())
+            .startWith(shoppingCartRepository.getAllCartItems())
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.computation())
 
@@ -345,9 +295,7 @@ class ShoppingCart(
         .startWith(getTotalItemsCount())
 
     fun getTotalItemsCount(): Int {
-        return if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            shoppingCartRepository.getTotalItemsV2()
-        } else shoppingCartRepository.getTotalItems()
+        return shoppingCartRepository.getTotalItems()
     }
 
     fun addProductIntoCart(
@@ -507,59 +455,15 @@ class ShoppingCart(
                         lotListProducts?.clear()
                         lotListProducts?.addAll(it)
                     }
-                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                        updateValorisationValuesV2(syncedItems)
-                    } else updateValorisationValue(syncedItems)
+                    updateValorisationValues(syncedItems)
                 } else {
                     throw EmptyShoppingCartException()
                 }
             }.toCompletable()
     }
 
-    fun updateValorisationValue(syncedItems: FilledSynchronizedItems) {
-        detailsPaniers?.let {
-            val valorisationItm = it.pdvCar?.valorisation
-            valorisationItm?.let {
-                lastValorisationITM = some(
-                    PreOrderStatus(
-                        totalLoyaltyBenefit = it.montantTotalFID,
-                        totalDiscount = it.montantTotalBRI,
-                        animations = syncedItems.animations,
-                        collectors = syncedItems.collectors
-                    )
-                )
-            } ?: kotlin.run {
-                lastValorisationITM =
-                    some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors))
-            }
-            val valorisationMkp = it.markertPlaceCart?.valorisation
-            valorisationMkp?.let {
-                lastValorisationMKP = some(
-                    PreOrderStatus(
-                        totalLoyaltyBenefit = it.montantTotalFID,
-                        totalDiscount = it.montantTotalBRI,
-                        animations = null,
-                        collectors = emptyList()
-                    )
-                )
-            } ?: kotlin.run {
-                lastValorisationMKP = empty()
-            }
-        } ?: kotlin.run {
-            lastValorisationITM = some(
-                PreOrderStatus(
-                    syncedItems.totalLoyaltyCardBenefit,
-                    syncedItems.totalDiscount,
-                    syncedItems.animations,
-                    syncedItems.collectors
-                )
-            )
-            lastValorisationMKP = empty()
-        }
-    }
-
-    private fun updateValorisationValuesV2(syncedItems: FilledSynchronizedItems) {
-        lastGlobalCartValorisationV2 = PreOrderStatus(
+    private fun updateValorisationValues(syncedItems: FilledSynchronizedItems) {
+        lastGlobalCartValorisation = PreOrderStatus(
             syncedItems.totalLoyaltyCardBenefit,
             syncedItems.totalDiscount,
             syncedItems.animations,
@@ -583,7 +487,7 @@ class ShoppingCart(
                 }
             }
         }
-        lastValorisationForCartsV2.onNext(cartsValorizations)
+        lastValorisationForCarts.onNext(cartsValorizations)
     }
 
     fun syncBlocking(): Completable {
@@ -595,9 +499,7 @@ class ShoppingCart(
                         lotListProducts?.clear()
                         lotListProducts?.addAll(it)
                     }
-                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                        updateValorisationValuesV2(syncedItems)
-                    } else updateValorisationValue(syncedItems)
+                    updateValorisationValues(syncedItems)
                 } else {
                     throw EmptyShoppingCartException()
                 }
@@ -609,18 +511,10 @@ class ShoppingCart(
         return shoppingCartRepository.deleteListOfProductsToCart(products)
             .toSingleDefault(true)
             .flatMapObservable {
-                if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    if (products.size == getItems(ALL).size) {
-                        Observable.error(EmptyShoppingCartException())
-                    } else {
-                        syncer.retryStepOneWithBlockingCallV2()
-                    }
+                if (products.size == getItems(ALL).size) {
+                    Observable.error(EmptyShoppingCartException())
                 } else {
-                    if (products.size == getItems(ITM).size) {
-                        Observable.error(EmptyShoppingCartException())
-                    } else {
-                        syncer.retryStep1withBlockingCall()
-                    }
+                    syncer.retryStepOneWithBlockingCall()
                 }
             }
     }
@@ -663,16 +557,6 @@ private fun Collection<Item>.keepRelevant(includeNoStock: Boolean, sellerId: Str
  * Tells if the collection of items contains all items in the snapshot (provided as argument)
  */
 private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
-    val itemsInBasket = this.associate { it.product.idProduit to it.quantityIncrementCount }
-    return snapshotQuantitiesPerEans.all { (key, value) ->
-        itemsInBasket[key]?.let { it >= value } ?: false
-    }
-}
-
-/**
- * Tells if the collection of items contains all items in the snapshot (provided as argument)
- */
-private fun Collection<Item>.containsSnapshotV2(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
     val itemsInBasket = this.filter { it.product.itemId != null }
         .associate { it.product.itemId to it.quantityIncrementCount }
     return snapshotQuantitiesPerEans.all { (key, value) ->

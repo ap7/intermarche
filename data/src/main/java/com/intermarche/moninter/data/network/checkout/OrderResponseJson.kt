@@ -1,10 +1,9 @@
-package com.intermarche.moninter.data.network.checkout.newcheckout
+package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
-import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson
-import com.intermarche.moninter.data.network.checkout.OrderRequestJson.SmsInfosJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
+import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson
 import com.intermarche.moninter.domain.cart.CatalogType
 
 data class OrderResponseJson(

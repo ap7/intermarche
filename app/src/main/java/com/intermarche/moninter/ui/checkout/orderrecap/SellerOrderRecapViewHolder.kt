@@ -7,9 +7,9 @@ import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
+import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus
+import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
+import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData

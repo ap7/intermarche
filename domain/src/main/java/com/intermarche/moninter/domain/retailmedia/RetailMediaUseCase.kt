@@ -18,6 +18,9 @@ class RetailMediaUseCase(
     private val shopRepository: ShopRepository,
     private val uniqueIdGenerator: UniqueIdGenerator
 ) {
+    companion object {
+        const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
+    }
 
     fun fetchDyptique(retailMediaRequest: RetailMediaRequest): Single<Dyptique> {
         return repository.fetchAds(retailMediaRequest)
@@ -53,7 +56,7 @@ class RetailMediaUseCase(
                 forceLoad = false
             )
                 .map { shop ->
-                    shop.defaultCategoryProducts.filter { it.isAvailable }.count() >= 5
+                    shop.defaultCategoryProducts.filter { it.isAvailable }.count() >= MIN_PRODUCT_AVAILABLE_IN_SHOP
                 }
                 .onErrorReturn {
                     false

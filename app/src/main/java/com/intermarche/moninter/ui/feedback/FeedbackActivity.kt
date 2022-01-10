@@ -41,6 +41,7 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
                     finish()
                 }
             }
+
         }
         countDownTimerUsabilaLoader?.start()
         forceLoadUsabilla(

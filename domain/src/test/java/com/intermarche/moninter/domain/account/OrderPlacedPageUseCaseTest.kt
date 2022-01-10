@@ -56,7 +56,8 @@ class OrderPlacedPageUseCaseTest {
         given(
             pagedOrderPlacedRepository.getOrderInfos(
                 customerID = "accountId",
-                subOrderId = "subOrderId"
+                subOrderId = "subOrderId",
+                days = "days"
             )
         ).willReturn(Single.just(orderPlacedV2CreatedFixture))
     }
@@ -124,7 +125,7 @@ class OrderPlacedPageUseCaseTest {
     fun testGetOrderMkpDetailsWhenLoggedOutShouldReturnNoAccountFound() {
         given(userProfile.getAuthProfile()?.accountId).willReturn(null)
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId").test()
+        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
         verifyNoInteractions(pagedOrderPlacedRepository)
         verify(userProfile).getAuthProfile()
         testObserver.assertSubscribed().assertError(NoAccountFound::class.java)
@@ -132,14 +133,15 @@ class OrderPlacedPageUseCaseTest {
 
     @Test
     fun testGetOrderMkpDetailsWhenRepositoryErrorShouldReturnError() {
-        given(pagedOrderPlacedRepository.getOrderInfos(any(), any())).willReturn(
+        given(pagedOrderPlacedRepository.getOrderInfos(any(), any(), any())).willReturn(
             Single.error(IllegalStateException())
         )
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId").test()
+        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
         verify(pagedOrderPlacedRepository).getOrderInfos(
             customerID = "accountId",
-            subOrderId = "subOrderId"
+            subOrderId = "subOrderId",
+            days = "days"
         )
 
         verify(userProfile).getAuthProfile()
@@ -149,10 +151,11 @@ class OrderPlacedPageUseCaseTest {
     @Test
     fun testGetOrderMkpDetailsWhenRepositorySuccessShouldReturnData() {
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId").test()
+        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
         verify(pagedOrderPlacedRepository).getOrderInfos(
             customerID = "accountId",
-            subOrderId = "subOrderId"
+            subOrderId = "subOrderId",
+            days = "days"
         )
 
         verify(userProfile).getAuthProfile()

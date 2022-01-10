@@ -4,7 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,7 +44,7 @@ class VoucherDetailsViewModelTest {
         // Then
         assertThat(viewModel.amount).isEqualTo(
             PriceFormatter.format(
-                Locale.getDefault(),
+                countryLocale,
                 currency,
                 amount
             )

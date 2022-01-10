@@ -30,7 +30,7 @@ class UiOrderDetailsRecapTest {
         val expected = "Lundi 06/03 à 10:00"
 
         // then
-        Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE, "à")).isEqualTo(expected)
     }
 
     @Test

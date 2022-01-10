@@ -392,7 +392,7 @@ class ProductDetailsViewModelTest {
         )
         viewModelTest.initViewModel()
         // then
-        Truth.assertThat(viewModelTest.price.get().toString()).contains("7.43")
+        Truth.assertThat(viewModelTest.price.get().toString()).contains("7,43")
     }
 
     @Test

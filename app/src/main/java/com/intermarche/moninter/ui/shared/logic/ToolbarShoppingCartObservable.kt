@@ -10,13 +10,14 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Observable
 import java.util.Locale
 
 fun observeShoppingCartForToolbar(
     storesManager: UserStoresManager,
     shoppingCart: ShoppingCart,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): Observable<ToolbarShoppingCartSummary.Model> =
     storesManager
         .observeStoreStatus()

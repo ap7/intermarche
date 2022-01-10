@@ -22,9 +22,9 @@ import com.intermarche.moninter.ui.utils.Color
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class DyptiqueViewModel(
@@ -66,7 +66,7 @@ class DyptiqueViewModel(
                 ProductItemViewModel(
                     dyptique.product.toCellModel(
                         item = shoppingCart[dyptique.product.getIdProduct()],
-                        locale = Locale.getDefault(),
+                        locale = countryLocale,
                         resources = androidResources
                     ),
                     resources = androidResources,

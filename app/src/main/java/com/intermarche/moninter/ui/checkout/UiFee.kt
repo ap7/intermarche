@@ -7,13 +7,14 @@ import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Locale
 
 data class UiFee(val label: String, val value: String, val legend: String? = null)
 
 fun UiFee.hasLegend() = legend != null
 
-fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): UiFee =
+fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = countryLocale): UiFee =
     when (type) {
         Fee.Type.PREPARATION -> UiFee(
             androidResources.getString(R.string.delivery_methods_fee_preparation_label),
@@ -38,7 +39,7 @@ fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = Locale.getD
 fun Amount.toLabel(
     androidResources: AndroidResources,
     hasPlusPrefix: Boolean = true,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): String {
     return if (isFree) {
         androidResources.getString(R.string.free)
@@ -52,7 +53,7 @@ data class UiPaymentFee(val type: Fee.Type, val value: String)
 
 fun Fee.toUiPaymentFee(
     androidResources: AndroidResources,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): UiPaymentFee = when (type) {
     Fee.Type.PREPARATION -> UiPaymentFee(
         type,

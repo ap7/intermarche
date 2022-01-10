@@ -7,7 +7,7 @@ import androidx.lifecycle.Transformations
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class CartFooterViewModel(
     price: LiveData<Double>,
@@ -19,12 +19,12 @@ class CartFooterViewModel(
     var clickAction: (() -> Unit)?
 ) {
     val price: LiveData<String> = Transformations.map(price) {
-        PriceFormatter.format(Locale.getDefault(), currency, it)
+        PriceFormatter.format(countryLocale, currency, it)
     }
     val isSavingsVisible: LiveData<Boolean> =
         savings.let { Transformations.map(savings) { it > 0.0 } }
     val savings = Transformations.map(savings) {
-        PriceFormatter.format(Locale.getDefault(), currency, it)
+        PriceFormatter.format(countryLocale, currency, it)
     }
 
     fun onClickNext(view: View?) {

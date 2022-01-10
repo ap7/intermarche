@@ -18,6 +18,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
 import com.intermarche.moninter.utils.android.withStrikethrough
+import com.intermarche.moninter.utils.countryLocale
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
@@ -147,7 +148,7 @@ fun Product.toPricePerUnitLabel(locale: Locale): String? {
     }
 }
 
-fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
+fun Product.toVolumeLabel(locale: Locale = countryLocale): String? {
     return if (type != Product.ProductType.PU && volume != 0) {
         CapacityFormatter.formatCapacity(
             locale,

@@ -4,7 +4,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
-import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.uitests.utils.BaseTest
 import com.intermarche.moninter.uitests.utils.waitForRecyclerViewNotEmpty

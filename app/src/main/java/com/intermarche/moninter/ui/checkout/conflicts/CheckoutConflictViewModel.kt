@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.widget.CartFooterView
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
@@ -34,7 +35,7 @@ import timber.log.Timber
 class CheckoutConflictViewModel(
     shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
-    private val locale: Locale = Locale.getDefault(),
+    private val locale: Locale = countryLocale,
     private val deliveries: Deliveries?,
     private val footerCartView: CartFooterView,
     userSession: UserSession,
@@ -165,7 +166,7 @@ class CheckoutConflictViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
     private val userSession: UserSession,
-    private val locale: Locale = Locale.getDefault()
+    private val locale: Locale = countryLocale
 ) {
 
     fun supply(

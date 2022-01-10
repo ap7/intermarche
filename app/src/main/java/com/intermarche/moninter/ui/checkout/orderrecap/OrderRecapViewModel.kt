@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
@@ -104,7 +105,7 @@ class OrderRecapViewModel(
 
         orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
             uiCartBenefits = orderRecap?.valuations?.toPreOrderStatus()
-                ?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()),
+                ?.toUiCartBenefits(countryLocale, currency, userProfile.hasLoyaltyCard()),
             isGrayBackground = true
         )
         addressesViewHolder = OrderRecapAddressesViewHolder(

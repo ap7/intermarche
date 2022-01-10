@@ -15,8 +15,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.toJavaArrayList
-import java.util.Locale
 
 class ShoppingCartStockChangedDialogFragment : DialogFragment() {
 
@@ -32,7 +32,7 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
                     ProductItemViewModel(
                         cellModel = it.product.toCellModel(
                             it,
-                            locale = Locale.FRANCE,
+                            locale = countryLocale,
                             resources = AndroidResources(context)
                         ),
                         expandedViews = mutableSetOf(),

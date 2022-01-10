@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.countNumberOfPages
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -82,7 +83,7 @@ class FavouriteProductsViewModel(
     private val storesManager: UserStoresManager,
     private val usualProductsRepository: ProductSearchRepository,
     private val productCategoryRepository: ProductCategoryRepository,
-    private val locale: Locale = Locale.getDefault(),
+    private val locale: Locale = countryLocale,
     private val favouriteListsRepository: FavouriteListsRepository,
     tagContext: TagContext
 ) : QuantityUpdateViewModel(

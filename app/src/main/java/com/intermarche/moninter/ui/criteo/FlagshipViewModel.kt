@@ -29,10 +29,10 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
-import java.util.Locale
 import timber.log.Timber
 
 open class FlagshipViewModel(
@@ -61,7 +61,7 @@ open class FlagshipViewModel(
                 ProductItemViewModel(
                     cellModel = it.toCellModel(
                         item = items.firstOrNull { item -> it.idProduit == item.product.idProduit },
-                        locale = Locale.FRANCE,
+                        locale = countryLocale,
                         resources = resources,
                         lotListProducts = shoppingCart.lotListProducts
                     ),
@@ -156,7 +156,7 @@ open class FlagshipViewModel(
                                     ProductItemViewModel(
                                         cellModel = it.product!!.toCellModel(
                                             it.itemShoppingCart,
-                                            locale = Locale.FRANCE,
+                                            locale = countryLocale,
                                             resources = resources,
                                             lotListProducts = shoppingCart.lotListProducts
                                         ),

@@ -29,7 +29,14 @@
     <string name="app_version">Version %s</string>
     <string name="app_version_debug">%s_Version %s</string>
     <string name="percent">%s%%</string>
+    <string name="at">à</string>
+    <string name="days">jour(s)</string>
     <string name="empty"> </string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="tomorrow">Demain</string>
+    <string name="from">Du</string>
+    <string name="to">à</string>
+    <string name="to2">au</string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -280,8 +287,6 @@
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
     <string name="delivery_shipping_slots_from_price">À partir de +%1$s</string>
     <string name="delivery_shipping_slots_left">Créneaux restants : %1$d</string>
-    <string name="today">Aujourd\'hui</string>
-    <string name="tomorrow">Demain</string>
 
     <string name="delivery_method_error_authorized_payment">Le mode de livraison choisi ne permet pas de vous livrer l\'intégralité de votre panier. Les produits de nos partenaires bénéficient d\'un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string>
 
@@ -977,6 +982,8 @@
     <string name="store_detail_exceptional_date_text">*Horaires susceptibles de changer</string>
     <string name="store_detail_exceptional_opening"><![CDATA[<font color="#56A559">Ouvert <b>%s</b> %s</font>]]></string>
     <string name="store_detail_exceptional_closing"><![CDATA[<font color="#f48a3a">Fermé <b>%s</b> %s</font>]]></string>
+    <string name="store_detail_exceptional_opening_title">Ouvert exceptionnellement</string>
+    <string name="store_detail_exceptional_closing_title">Fermé exceptionnellement</string>
     <string name="store_detail_gas_station">Station service</string>
     <string name="store_detail_gas_title">Carburants</string>
     <string name="store_detail_gas_update_date">Mis à jour le %s</string>
@@ -1206,7 +1213,7 @@
     <string name="checkout_conflict_dialog_tunel2_title">Petit changement dans votre panier</string>
     <string name="checkout_conflict_dialog_tunel2_msg">Certains produits de votre panier ne sont plus disponibles ou leur prix a changé. Veuillez vérifier votre panier pour passer commande.</string>
     <string name="checkout_conflict_dialog_tunel2_cta">Vérifier mon panier</string>
-    <string name="checkout_commun_error_action_cta">Voir mon panie</string>
+    <string name="checkout_commun_error_action_cta">Voir mon panier</string>
 
 
     <!-- Account -->
@@ -1481,7 +1488,7 @@
     <string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
-    <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
+    <string name="account_address_only_default_country">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
     <string name="store_private_password_title">Petite vérification</string>
     <string name="store_private_password_body">L\'accès à ce magasin est restreint.\nPour le sélectionner, veuillez renseigner le code d\'accès.</string>
     <string name="store_private_password_password">Code d\'accès</string>
@@ -2066,7 +2073,7 @@
     <string name="score_additives_source_year">Année : %1$s</string>
     <string name="innit_bio">Ce produit est <b>bio</b></string>
     <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
-    <string name="to">à</string>
+
     <!--smart_conso-->
     <string name="smart_conso_validate">Valider</string>
     <string name="smart_conso_modify">Modifier</string>

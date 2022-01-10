@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class OrderRecapAddressesViewHolder(
     firstName: String?,
@@ -25,7 +25,7 @@ class OrderRecapAddressesViewHolder(
 
 fun UserAddress.toFormattedAddress() =
     "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}".uppercase(
-        Locale.getDefault()
+        countryLocale
     )
 
 fun Store.toFormattedAddress(): String {
@@ -35,7 +35,7 @@ fun Store.toFormattedAddress(): String {
             (additionalAddress?.let { it + "\n" } ?: "") +
             "${postCode ?: ""} ${townLabel ?: ""}"
     }
-    return "$title\n$addressString".uppercase(Locale.getDefault())
+    return "$title\n$addressString".uppercase(countryLocale)
 }
 
 fun BillingAddress.toFormattedAddress(firstName: String?, lastName: String?): String {
@@ -44,5 +44,5 @@ fun BillingAddress.toFormattedAddress(firstName: String?, lastName: String?): St
     } else {
         "$address\n$zipCode $city"
     }
-    return address.uppercase(Locale.getDefault())
+    return address.uppercase(countryLocale)
 }

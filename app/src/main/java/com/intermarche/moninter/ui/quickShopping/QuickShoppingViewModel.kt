@@ -23,9 +23,9 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class QuickShoppingViewModelFactory(
@@ -179,7 +179,7 @@ class QuickShoppingViewModel(
             listCellProducts = lastOrderProducts.map { product ->
                 product.toCellModel(
                     shoppingCart[product.getIdProduct()],
-                    Locale.getDefault(),
+                    countryLocale,
                     resources
                 )
             }
@@ -189,7 +189,7 @@ class QuickShoppingViewModel(
             listCellProducts = favoriteProducts.map { product ->
                 product.toCellModel(
                     shoppingCart[product.getIdProduct()],
-                    Locale.getDefault(),
+                    countryLocale,
                     resources
                 )
             }

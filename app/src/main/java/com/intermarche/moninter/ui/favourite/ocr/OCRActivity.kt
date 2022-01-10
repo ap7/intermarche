@@ -17,9 +17,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityOcrBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import java.util.Locale
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -144,4 +144,4 @@ class OCRActivity : BaseActivity(layoutId = R.layout.activity_ocr) {
         }
 }
 
-fun Text.recognitionProcess() = textBlocks.map { it.text.uppercase(Locale.getDefault()) }
+fun Text.recognitionProcess() = textBlocks.map { it.text.uppercase(countryLocale) }

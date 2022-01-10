@@ -25,7 +25,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withAppearance
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class AccountStoreCouponsViewModel(
     private val storeCoupons: StoreCoupons,
@@ -44,7 +44,7 @@ class AccountStoreCouponsViewModel(
     val expirationDate = DateFormatter.format(storeCoupons.expiration.toLocalDate())
 
     val totalAmount: CharSequence = PriceFormatter.format(
-        locale = Locale.getDefault(),
+        locale = countryLocale,
         currency = currency,
         price = storeCoupons.coupons.sumOf { it.amount },
         round = true
@@ -81,7 +81,7 @@ class CouponViewModel(
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
 
-    val amount = PriceFormatter.format(Locale.getDefault(), currency, coupon.amount, true)
+    val amount = PriceFormatter.format(countryLocale, currency, coupon.amount, true)
 
     fun getDescription(context: Context): CharSequence = SpannableStringBuilder().apply {
         val expiration = DateFormatter.format(coupon.endDate.toLocalDate())

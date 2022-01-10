@@ -30,7 +30,7 @@ interface PagedOrderPlacedRepository {
         orderStatus: List<String>?
     ): Single<OrderPlacedPageResult>
 
-    fun getOrderInfos(customerID: String, subOrderId: String): Single<OrderPlacedV2Created>
+    fun getOrderInfos(customerID: String, subOrderId: String, days: String): Single<OrderPlacedV2Created>
 
     fun cancelMkpOrder(customerId: String, subOrderId: String, items: List<Item>): Completable
 }

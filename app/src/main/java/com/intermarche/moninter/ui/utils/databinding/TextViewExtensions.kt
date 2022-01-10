@@ -41,9 +41,9 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.getStringResourceId
-import java.util.Locale
 import timber.log.Timber
 
 @BindingAdapter("bold")
@@ -275,7 +275,7 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
     if (price != null) {
         priceText =
             if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
-                Locale.FRANCE,
+                countryLocale,
                 currency = currency,
                 price = price
             )
@@ -292,7 +292,7 @@ fun setPriceWithFormat(view: TextView, price: Double?) {
     if (price != null) {
         priceText =
             if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(
-                Locale.FRANCE,
+                countryLocale,
                 currency = currency,
                 price = price
             )

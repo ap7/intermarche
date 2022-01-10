@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.TextStyle.FULL
 
@@ -33,9 +33,9 @@ class VoucherLoadedHeaderViewModel(
 
     val displayedAmount: String
         @Bindable
-        get() = PriceFormatter.format(Locale.getDefault(), currency, totalAmount, true)
+        get() = PriceFormatter.format(countryLocale, currency, totalAmount, true)
 
     val ongoingMonth: String
         @Bindable
-        get() = ZonedDateTime.now(ZONE_ID_PARIS).month.getDisplayName(FULL, Locale.getDefault())
+        get() = ZonedDateTime.now(ZONE_ID_PARIS).month.getDisplayName(FULL, countryLocale)
 }

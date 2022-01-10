@@ -9,7 +9,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class VoucherAvailableItemViewModel(
     val item: DownloadableVoucher,
@@ -21,7 +21,7 @@ class VoucherAvailableItemViewModel(
 ) : AutobindedViewModel, BaseObservable() {
     val imageUrl = item.thumbnailUrl
     val name = item.label
-    val price = PriceFormatter.format(Locale.getDefault(), currency, item.amount, true)
+    val price = PriceFormatter.format(countryLocale, currency, item.amount, true)
 
     var selected: Boolean = false
         @Bindable get

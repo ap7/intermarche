@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.toEpochMilli
@@ -50,7 +51,6 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 import org.threeten.bp.ZonedDateTime
@@ -99,7 +99,7 @@ class LocalShoppingCartRepository(
 
     private fun getAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
-        val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", Locale.FRANCE)
+        val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", countryLocale)
         return "Anonymous -${simpleDateFormat.format(currentDate)}"
     }
 

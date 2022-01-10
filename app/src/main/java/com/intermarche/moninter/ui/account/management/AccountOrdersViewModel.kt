@@ -33,10 +33,10 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Currency
-import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
@@ -249,8 +249,8 @@ class AccountOrderViewModel(
 
     val orderSlotDate = order.pickupTimeSlot.start.format(
         DateTimeFormatter.ofPattern(
-            "EEEE dd/MM à HH:mm",
-            Locale.FRANCE
+            "EEEE dd/MM '${resources.getString(R.string.at)}' HH:mm",
+            countryLocale
         )
     ).capitalize()
     val orderDetails = resources.getString(
@@ -261,7 +261,7 @@ class AccountOrderViewModel(
             order.itemCount,
             order.itemCount
         ),
-        PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable)
+        PriceFormatter.format(countryLocale, Currency.getInstance("EUR"), order.totalPayable)
     )
     val orderStoreName = order.getStoreLabel(resources)
     val orderStatus = order.toStatusLabel(remoteOrderStatusConfig)

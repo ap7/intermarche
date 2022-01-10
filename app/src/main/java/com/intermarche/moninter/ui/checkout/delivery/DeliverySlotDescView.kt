@@ -12,9 +12,9 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.collapse
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
-import java.util.Locale
 import kotlinx.android.synthetic.main.delivery_slot_desc.view.*
 
 class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliverySlotDesc> {
@@ -28,7 +28,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
                 view.delivery_slot_desc_content.wording = view.context.getString(
                     item.getShippingNewDescRes(true),
                     PriceFormatter.format(
-                        locale = Locale.getDefault(),
+                        locale = countryLocale,
                         currency = currency,
                         price = item.price ?: 0.0
                     )

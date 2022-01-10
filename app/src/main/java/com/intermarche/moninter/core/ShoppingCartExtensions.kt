@@ -9,10 +9,11 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.utils.QuantityFormatter
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Locale
 import kotlin.math.roundToInt
 
-fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): String =
+fun ShoppingCart.Item.getQuantityLabel(locale: Locale = countryLocale): String =
     quantityLabel(product, quantityIncrementCount, locale)
 
 internal fun quantityLabel(product: Product, quantityIncrementCount: Int, locale: Locale): String {
@@ -21,12 +22,12 @@ internal fun quantityLabel(product: Product, quantityIncrementCount: Int, locale
     }
 }
 
-fun Product.formatQuantity(quantity: Int, locale: Locale = Locale.getDefault()): String =
+fun Product.formatQuantity(quantity: Int, locale: Locale = countryLocale): String =
     formatQuantity(quantity, type, locale)
 
 fun Product.formatQuantityWithUnitWeight(
     quantity: Int,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): String {
     val formattedQuantity = formatQuantity(quantity, type, locale)
     val unitsPerWeight = this.getUnitsPerWeight(quantity)
@@ -48,7 +49,7 @@ fun Product.getUnitsPerWeight(quantity: Int): String? {
 fun formatQuantity(
     quantity: Int,
     type: Product.ProductType?,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): String = when (type) {
     PVI -> QuantityFormatter.format(locale, quantity, 1000, type.toMeasureUnit())
     PPV, PUV, PUP, PU, null -> quantity.toString()

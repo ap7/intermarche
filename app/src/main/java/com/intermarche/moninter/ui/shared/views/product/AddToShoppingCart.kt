@@ -19,7 +19,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toText
 import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 fun Fragment.addToShoppingCart(
     product: Product,
@@ -88,11 +88,11 @@ private fun Context.showBundleDiscountDialog(
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null
 ) = showAlertDialog {
-    setTitle(discount.toText(resources, Locale.getDefault(), currency))
+    setTitle(discount.toText(resources, countryLocale, currency))
     setMessage(
         getString(
             R.string.shopping_cart_add_bundle_dialog_message,
-            PriceFormatter.format(Locale.getDefault(), currency, discount.amount, round = true),
+            PriceFormatter.format(countryLocale, currency, discount.amount, round = true),
             discount.bundleSize
         )
     )

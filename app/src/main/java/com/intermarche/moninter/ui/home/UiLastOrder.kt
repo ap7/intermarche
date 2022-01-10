@@ -15,10 +15,11 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrde
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
 
-private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
+private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern("dd/MM '$at' HH:mm")
 
 data class UiLastOrder(
     val order: OrderPlaced,
@@ -32,42 +33,42 @@ data class UiLastOrder(
 fun OrderPlaced.toUiLastOrder(
     androidResources: AndroidResources,
     firstName: String?,
-    locale: Locale = Locale.getDefault(),
+    locale: Locale = countryLocale,
     remoteOrderStatusConfig: RemoteOrderStatusConfig?
 ) = UiLastOrder(
     order = this,
     title = getStringI18N(R.string.home_hello_title, firstName ?: ""),
-    pickUpDateTime = toPickUpDateTimeLabel(locale),
+    pickUpDateTime = toPickUpDateTimeLabel(locale, androidResources.getString(R.string.at)),
     accessModeImageRes = deliveryMethod.toImageRes(),
     status = toStatusLabel(remoteOrderStatusConfig),
     statusColorRes = toStatusColorRes(androidResources, remoteOrderStatusConfig)
 )
 
-private fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = Locale.getDefault()): String {
+private fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at: String): String {
     return when (this.status) {
         DELIVERED -> getStringI18N(
             R.string.home_delivered_order_info,
-            deliveryDateTime?.format(dateTimeFormatter.withLocale(locale))?.capitalize() ?: ""
+            deliveryDateTime?.format(dateTimeFormatter(at).withLocale(locale))?.capitalize() ?: ""
         )
         CANCELED -> getStringI18N(
             R.string.home_canceled_order_info,
-            cancellationDateTime?.format(dateTimeFormatter.withLocale(locale))?.capitalize() ?: ""
+            cancellationDateTime?.format(dateTimeFormatter(at).withLocale(locale))?.capitalize() ?: ""
         )
         DENIED, CONTACT_STORE -> getStringI18N(
             R.string.home_created_order_info,
-            creationDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
+            creationDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
         )
         else -> return when (this.deliveryMethod) {
             SHIPPING -> {
                 getStringI18N(
                     R.string.home_pending_order_info_livraison,
-                    pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
+                    pickupDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
                 )
             }
             else -> {
                 getStringI18N(
                     R.string.home_pending_order_info_drive,
-                    pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
+                    pickupDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
                 )
             }
         }

@@ -5,7 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
 
@@ -16,7 +16,7 @@ class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
             res += resources.getString(
                 R.string.delivery_services_provider_fees_location,
                 PriceFormatter.format(
-                    Locale.FRANCE,
+                    countryLocale,
                     currency,
                     deliveryMethod.locationExtraCostAmount
                 ),
@@ -28,7 +28,7 @@ class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
             res += resources.getString(
                 R.string.delivery_services_provider_fees_volume,
                 PriceFormatter.format(
-                    Locale.FRANCE,
+                    countryLocale,
                     currency,
                     deliveryMethod.volumeExtraCostAmount
                 ),

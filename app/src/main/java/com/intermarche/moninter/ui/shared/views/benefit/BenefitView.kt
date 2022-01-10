@@ -15,9 +15,9 @@ import com.intermarche.moninter.ui.utils.toColorStateList
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
-import java.util.Locale
 
 open class BenefitView : LinearLayout {
 
@@ -103,7 +103,7 @@ class BindableBenefitView @JvmOverloads constructor(
     var benefit: Benefit? = null
         set(value) {
             field = value
-            benefit?.toUiBenefit(AndroidResources(context), Locale.getDefault(), currency)?.let {
+            benefit?.toUiBenefit(AndroidResources(context), countryLocale, currency)?.let {
                 bindBenefit(it)
             }
         }

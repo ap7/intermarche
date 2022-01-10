@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.store.details.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
 import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.text.SimpleDateFormat
@@ -135,7 +136,7 @@ class HomeGasPricesViewModel(
                 gasPrices.clear()
                 // All items have the same updateDate, so just take the first.
                 prices.firstOrNull()?.updateDate?.let {
-                    val formatter = SimpleDateFormat("d MMMM yyyy")
+                    val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
                     updateDate.set(formatter.format(it))
                 }
                 gasPrices.addAll(

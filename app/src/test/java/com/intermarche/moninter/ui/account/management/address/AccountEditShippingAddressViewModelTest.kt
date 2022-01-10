@@ -255,7 +255,7 @@ class AccountEditShippingAddressViewModelTest {
 
         // Then
         assertThat(validate.value).isFalse()
-        assertThat(validate.message).isEqualTo(R.string.account_address_only_france)
+        assertThat(validate.message).isEqualTo(R.string.account_address_only_default_country)
     }
 
     @Test

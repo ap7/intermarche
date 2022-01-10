@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="address_floors">
+        <item>@string/ground_floor</item>
+        <item>@string/floor_1</item>
+        <item>@string/floor_2</item>
+        <item>@string/floor_3</item>
+        <item>@string/floor_4</item>
+        <item>@string/floor_5</item>
+        <item>@string/floor_6</item>
+        <item>@string/floor_7</item>
+        <item>@string/floor_8</item>
+        <item>@string/floor_9</item>
+        <item>@string/floor_10</item>
+    </string-array>
+
+    <string name="ground_floor">Térreo</string>
+    <string name="floor_1">1o andar</string>
+    <string name="floor_2">2o andar</string>
+    <string name="floor_3">3o andar</string>
+    <string name="floor_4">4o andar</string>
+    <string name="floor_5">5o andar</string>
+    <string name="floor_6">6o andar</string>
+    <string name="floor_7">7o andar</string>
+    <string name="floor_8">8o andar</string>
+    <string name="floor_9">9o andar</string>
+    <string name="floor_10">10o andar e mais</string>
+</resources>

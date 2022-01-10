@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.capitalized
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class ProductInfoViewModel(
     private val productInfo: ProductInformations?,
@@ -52,7 +52,7 @@ class ProductInfoViewModel(
         productInfo?.sections?.forEach {
             var value = it.value
             if (it.id == ALLERGENE_ID) {
-                value = it.value.replace(";", ", ").uppercase(Locale.FRANCE)
+                value = it.value.replace(";", ", ").uppercase(countryLocale)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))
         }

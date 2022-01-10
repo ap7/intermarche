@@ -44,6 +44,7 @@ import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toCategoryFormat
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -56,7 +57,7 @@ class SubstitutionViewModel(
     private val resources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val productCategoryRepository: ProductCategoryRepository,
-    private val locale: Locale = Locale.getDefault()
+    private val locale: Locale = countryLocale
 ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()

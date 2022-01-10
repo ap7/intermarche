@@ -10,7 +10,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 data class CartHeaderViewModel(
     val sellerId: String,
@@ -24,7 +24,7 @@ data class CartHeaderViewModel(
     override val layout = R.layout.cart_header
     override val variable = BR.viewModel
 
-    val priceFormatted = PriceFormatter.format(Locale.getDefault(), currency, price)
+    val priceFormatted = PriceFormatter.format(countryLocale, currency, price)
     val cartNumberVisible = cartsCount > 1
 
     val productCountTextRes: Int = R.plurals.op_cart_header_product_number

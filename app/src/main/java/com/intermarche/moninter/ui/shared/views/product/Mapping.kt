@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.capitalized
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
@@ -244,7 +245,7 @@ fun Delivery.getLabel(resources: AndroidResources): String? {
         } else {
             resources.getString(
                 R.string.market_place_delivery,
-                PriceFormatter.format(Locale.FRANCE, currency, it)
+                PriceFormatter.format(countryLocale, currency, it)
             )
         }
     }

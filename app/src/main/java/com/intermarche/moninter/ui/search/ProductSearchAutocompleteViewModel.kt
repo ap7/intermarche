@@ -49,11 +49,11 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import timber.log.Timber
 
@@ -156,7 +156,7 @@ class ProductSearchAutocompleteViewModel(
                         quantityLabel(
                             holder.cellModel.product,
                             it.quantityIncrementCount,
-                            Locale.FRANCE
+                            countryLocale
                         )
                     )
                 } ?: kotlin.run {
@@ -365,7 +365,7 @@ class ProductSearchAutocompleteViewModel(
 
             ProductItemViewModel(
                 cellModel = product.toCellModel(
-                    locale = Locale.FRANCE,
+                    locale = countryLocale,
                     resources = androidResources
                 ),
                 expandedViews = mutableSetOf(),

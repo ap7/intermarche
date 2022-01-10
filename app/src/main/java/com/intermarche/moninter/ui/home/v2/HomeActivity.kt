@@ -75,6 +75,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
@@ -87,7 +88,6 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
@@ -547,7 +547,7 @@ class HomeActivity :
                             getString(
                                 R.string.title_change_pdv_force,
                                 storeName.uppercase(
-                                    Locale.getDefault()
+                                    countryLocale
                                 )
                             )
                         )

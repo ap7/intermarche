@@ -15,10 +15,10 @@ import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toHistoryCellModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
-import java.util.Locale
 
 class BilanConsoProductByScoreViewModelFactory(
     private val useCase: ProductsByScoreUseCase,
@@ -82,7 +82,7 @@ class BilanConsoProductByScoreViewModel(
                 listCellProductsByScore.value = listProducts.map { detail ->
                     detail.toHistoryCellModel(
                         findQuantityFromReport(reportEntry, detail.idProduit),
-                        Locale.getDefault(),
+                        countryLocale,
                         resources
                     )
                 }

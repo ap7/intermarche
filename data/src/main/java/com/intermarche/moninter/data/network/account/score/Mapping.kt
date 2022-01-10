@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesResponseType
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesThemes
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 fun SmartConsoPreferencesQuestionnaireJson.toQuestionnaire(): SmartConsoPreferencesQuestionnaire {
     return SmartConsoPreferencesQuestionnaire(
@@ -20,7 +20,7 @@ fun SmartConsoPreferencesQuestionnaireJson.toQuestionnaire(): SmartConsoPreferen
         responseType = referentialQuestionnaire.responseTypes.map { it.toQuestionnaireResponseType() },
         smartConsoPreferencesQuestions = questions.filter { question ->
             SmartConsoPreferencesQuestionStyleType.values()
-                .any { it.name == question.style.uppercase(Locale.getDefault()) }
+                .any { it.name == question.style.uppercase(countryLocale) }
         }.map { it.toQuestion() }
     )
 }
@@ -39,7 +39,7 @@ fun SmartConsoPreferencesResponseTypeJson.toQuestionnaireResponseType(): SmartCo
         responseTypeId = responseTypeId,
         typeSmartConsoPreferencesAnswer = SmartConsoPreferencesAnswerResponseType.valueOf(
             label.uppercase(
-                Locale.getDefault()
+                countryLocale
             )
         )
     )
@@ -62,7 +62,7 @@ fun SmartConsoPreferencesQuestionJson.toQuestion(): SmartConsoPreferencesQuestio
         responseTypeId = responseTypeId,
         themeId = themeId,
         answers = answers?.map { it.toQuestionAnswers() },
-        style = SmartConsoPreferencesQuestionStyleType.valueOf(style.uppercase(Locale.getDefault())),
+        style = SmartConsoPreferencesQuestionStyleType.valueOf(style.uppercase(countryLocale)),
         mandatory = mandatory ?: false
     )
 }

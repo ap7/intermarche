@@ -19,13 +19,14 @@ open class ShippingPackageItemViewModel(
     override val layout: Int = R.layout.seller_picked_deliviery_item,
     override val variable: Int = BR.model,
     val fullDate: Boolean = true,
-    val isOrderRecapView: Boolean = false
+    val isOrderRecapView: Boolean = false,
+    val days: String
 ) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
     val priceFormatted = PriceFormatter.format(price = shippingType.price ?: 0.0)
     val name: String? = shippingType.name
     val minDateDelivery: String? =
-        formatDeliveryDatePackages(shippingType.totalDeliveryTime ?: timeToShip, fullDate)
+        formatDeliveryDatePackages(shippingType.totalDeliveryTime ?: timeToShip, fullDate, days = days)
     val minDateDeliveryVisibility: ObservableBoolean =
         ObservableBoolean(shippingType.totalDeliveryTime != null || timeToShip != null)
 
@@ -50,13 +51,15 @@ class ShippingPackageChoosePackageItemViewModel(
     shippingType: ShippingType,
     override val layout: Int = R.layout.seller_package_delivery_item,
     private val onPackageChosen: ((Int, ShippingType) -> Unit)?,
-    fullDate: Boolean = false
+    fullDate: Boolean = false,
+    days: String
 ) : ShippingPackageItemViewModel(
     packId = packId,
     shippingType = shippingType,
     timeToShip = timeToShip,
     layout = R.layout.seller_package_delivery_item,
-    fullDate = fullDate
+    fullDate = fullDate,
+    days = days
 ) {
     val checked: ObservableBoolean = ObservableBoolean(false)
     fun onClick() {

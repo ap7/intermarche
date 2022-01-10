@@ -5,7 +5,7 @@ import java.text.NumberFormat
 import java.util.Locale
 
 object CapacityFormatter {
-    private var currentLocale: Locale = Locale.getDefault()
+    private var currentLocale: Locale = countryLocale
     private var numberFormat: NumberFormat = DecimalFormat.getInstance(currentLocale)
 
     private fun format(locale: Locale, quantity: Double): String {

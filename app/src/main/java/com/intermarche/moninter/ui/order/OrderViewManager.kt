@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -111,7 +112,7 @@ class OrderViewManager(
 
 fun OrderPlaced.toUiOrderDetailsRecap(
     resources: AndroidResources,
-    locale: Locale = Locale.getDefault(),
+    locale: Locale = countryLocale,
     remoteOrderStatusConfig: RemoteOrderStatusConfig? = null
 ) =
     UiOrderDetailsRecap(
@@ -119,7 +120,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(
         orderNumber = orderNumber,
         statusLabel = toStatusLabel(remoteOrderStatusConfig),
         statusColorRes = toStatusColorRes(resources, remoteOrderStatusConfig),
-        pickUpDateTime = toPickUpDateTimeLabel(locale),
+        pickUpDateTime = toPickUpDateTimeLabel(locale, resources.getString(R.string.at)),
         accessModeLabel = deliveryMethod.toLabel(resources),
         accessModeImageRes = deliveryMethod.toImageRes(),
         storeLabel = this.getStoreLabel(resources),
@@ -136,7 +137,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(
     )
 
 fun OrderPlaced.toProductList(
-    locale: Locale = Locale.getDefault(),
+    locale: Locale = countryLocale,
     resources: AndroidResources
 ): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
@@ -175,9 +176,9 @@ internal val OrderPlaced.canDisplayInvoice: Boolean
 internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
     get() = status in listOf(Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE)
 
-private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
-internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefault()): String {
-    return creationDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
+private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern("dd/MM '$at' HH:mm")
+internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = countryLocale, at: String): String {
+    return creationDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
 }
 
 fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {

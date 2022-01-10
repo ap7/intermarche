@@ -18,11 +18,11 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
-import java.util.Locale
 import javax.inject.Inject
 
 /**
@@ -69,7 +69,7 @@ class AccountEditShippingAddressActivity :
         val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
 
         val placeSearch = GooglePlaceSearch(
-            geocoder = Geocoder(this, Locale.getDefault()),
+            geocoder = Geocoder(this, countryLocale),
             client = monInterApplication.placesClient
         )
         val locationSource = AndroidLocationSource(

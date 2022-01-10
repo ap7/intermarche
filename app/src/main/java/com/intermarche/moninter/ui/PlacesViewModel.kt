@@ -4,6 +4,7 @@ import android.location.Address
 import androidx.lifecycle.ViewModel
 import com.google.android.libraries.places.api.model.TypeFilter
 import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -26,13 +27,19 @@ open class PlacesViewModel(
 ) : ViewModel() {
 
     val DEFAULT_BOUNDARIES = LatLonBounds(
-        northEast = LatLon(49.668785, 5.217207),
-        southWest = LatLon(43.322318, -1.588831)
+        northEast = LatLon(
+            BuildConfig.DEFAULT_BOUNDARIES_NE_LATITUDE.toDouble(),
+            BuildConfig.DEFAULT_BOUNDARIES_NE_LONGITUDE.toDouble()
+        ),
+        southWest = LatLon(
+            BuildConfig.DEFAULT_BOUNDARIES_SW_LATITUDE.toDouble(),
+            BuildConfig.DEFAULT_BOUNDARIES_SW_LONGITUDE.toDouble()
+        )
     )
 
     val autocompleteQueryRelay = PublishRelay.create<String>()
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
-    var countryAutoCompleteFilter: String? = "FR"
+    var countryAutoCompleteFilter: String? = BuildConfig.AUTO_COMPLETE_FILTER
 
     var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
         Locale.getISOCountries()

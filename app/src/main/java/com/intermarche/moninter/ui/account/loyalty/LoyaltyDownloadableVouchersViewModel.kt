@@ -19,9 +19,9 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.withAppearance
 import com.intermarche.moninter.utils.android.withSpan
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class LoyaltyDownloadableVouchersViewModel(
@@ -160,7 +160,7 @@ class LoyaltyDownloadableVouchersViewModel(
     private fun onSuccess(downloadableVouchers: DownloadableVouchers) {
         error.set(0)
         val amount = downloadableVouchers.loaded.sumOf { it.amount }
-        loadedAmount.set(PriceFormatter.format(Locale.getDefault(), currency, amount, true))
+        loadedAmount.set(PriceFormatter.format(countryLocale, currency, amount, true))
         countOffers.set(downloadableVouchers.loaded.size)
         isFirstUseMode.set(downloadableVouchers.loaded.isEmpty())
         hasData.set(true)

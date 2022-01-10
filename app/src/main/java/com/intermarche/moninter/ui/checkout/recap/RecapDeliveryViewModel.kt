@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.databinding.ObservableArrayList
+import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemViewHolder
@@ -43,7 +45,8 @@ class RecapDeliveryViewModel(
                     ShippingPackageItemViewModel(
                         packId = index + 1,
                         timeToShip = packages.leadTimeToShip,
-                        shippingType = packages.pickedShippingType!!
+                        shippingType = packages.pickedShippingType!!,
+                        days = resources.getString(R.string.days)
                     )
                 )
             }

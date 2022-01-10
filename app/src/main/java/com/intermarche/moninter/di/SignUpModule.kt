@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -36,7 +36,7 @@ class SignUpModule {
         countries: List<Country>,
         genders: List<Gender>
     ): SignUpViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
+        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return SignUpViewModel(accountService, storesManager, form, true)
     }
 
@@ -55,7 +55,7 @@ class SignUpModule {
         loyaltyRepository: LoyaltyRepository,
         localPreferences: LocalPreferences
     ): LoyaltyFlowViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
+        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return LoyaltyFlowViewModel(
             accountService,
             verifyLoyaltyCardUseCase,
@@ -103,7 +103,7 @@ class SignUpModule {
         countries: List<Country>,
         genders: List<Gender>
     ): AccountCompletionViewModel {
-        val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
+        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return AccountCompletionViewModel(accountService, userProfile, form)
     }
 }

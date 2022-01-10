@@ -7,6 +7,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.ETG
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
@@ -20,11 +21,11 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.uiFormat
-import java.util.Locale
 import kotlin.math.abs
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -156,7 +157,7 @@ fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
 
     if (currentDate.dayOfWeek.plus(1) == nextOpeningDay?.dayOfWeek) {
         // CASE 2 -> next opening is tomorrow
-        wordingResult = "demain"
+        wordingResult = resources.getString(R.string.tomorrow).lowercase()
         nextSlotDate = currentDate.plusDays(1)
     } else {
         // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
@@ -229,7 +230,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
                     Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
                 wordingResult = if (currentTime.plusDays(1)
                     .toLocalDate() == opening
-                ) "demain" else nextOpeningDay.dayOfWeek.getLabel()
+                ) resources.getString(R.string.tomorrow).lowercase() else nextOpeningDay.dayOfWeek.getLabel()
                 nextOpeningDay.slots.minByOrNull { it.from.toSecondOfDay() }
                     ?.let { nextTimeSlotResult = it }
             }
@@ -349,7 +350,7 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
 }
 
 fun Store.OpeningDay.getLabel() =
-    this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize()
+    this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale)?.capitalize()
         ?: ""
 
 fun Store.DateSlot.getLabelFrom(
@@ -359,14 +360,14 @@ fun Store.DateSlot.getLabelFrom(
 ): String {
     var monthLabel = ""
     if (showMonth) monthLabel =
-        this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
+        this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, countryLocale)
 
     var yearLabel = ""
     if ((canShowYear && this.from.year > ZonedDateTime.now().year) || forceShowYear) yearLabel =
         this.from.year.toString()
 
     return "${
-    this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
+    this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
     } ${this.from.dayOfMonth} $monthLabel $yearLabel"
 }
 
@@ -375,11 +376,11 @@ fun Store.DateSlot.getLabelTo(canShowYear: Boolean, forceShowYear: Boolean = fal
     if ((canShowYear && this.to.year > ZonedDateTime.now().year) || forceShowYear) yearLabel =
         this.to.year.toString()
     return "${
-    this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
+    this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale).capitalize()
     } ${this.to.dayOfMonth} ${
     this.to.month.getDisplayName(
         TextStyle.SHORT_STANDALONE,
-        Locale.FRANCE
+        countryLocale
     )
     } $yearLabel"
 }
@@ -388,12 +389,13 @@ fun Store.DateSlot.getLabel(forceShowYear: Boolean = false): String {
     var showMonthForFromDate = true
     if (this.from.month == this.to.month) showMonthForFromDate = false
 
-    var fromLabel = "Du"
-    if (forceShowYear) fromLabel = "du"
+    var fromLabel = resources.getString(R.string.from)
+    if (forceShowYear) fromLabel = fromLabel.lowercase()
 
     return "$fromLabel ${
     this.getLabelFrom(showMonthForFromDate, false).lowercase()
-    } au ${this.getLabelTo(true, forceShowYear).lowercase()}".replace("\\s+".toRegex(), " ")
+    } ${resources.getString(R.string.to2)} ${
+    this.getLabelTo(true, forceShowYear).lowercase()}".replace("\\s+".toRegex(), " ")
 }
 
 fun Store.getExceptionalOpenings() = this.nextExceptionalDates()
@@ -430,7 +432,7 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
         var d = it.date?.from
         while (d != it.date?.to?.plusDays(1)) {
             d?.let { localDate ->
-                val weekFields = WeekFields.of(Locale.FRANCE)
+                val weekFields = WeekFields.of(countryLocale)
                 val localDateWeek = localDate.get(weekFields.weekOfWeekBasedYear())
                 val currentWeek = LocalDate.now().get(weekFields.weekOfWeekBasedYear())
                 if (localDateWeek == currentWeek) exceptionalDayOfWeekList.add(localDate.dayOfWeek)

@@ -19,10 +19,10 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import kotlin.properties.Delegates
 
 class AlternativeViewModel(
@@ -114,7 +114,7 @@ class AlternativeViewModel(
         newItems.addAll(
             alternativeProductsList.map {
                 AlternativeProductItemViewHolder(
-                    it.toCellModel(shoppingCart[it.getIdProduct()], Locale.getDefault(), resources),
+                    it.toCellModel(shoppingCart[it.getIdProduct()], countryLocale, resources),
                     resources = resources,
                     listener = productListener,
                     isUserConnected = isUserConnected

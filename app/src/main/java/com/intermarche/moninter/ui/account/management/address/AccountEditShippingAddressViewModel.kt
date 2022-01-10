@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -93,7 +93,7 @@ class AccountEditShippingAddressViewModel(
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)
     val country = NonNullObservableField<Country>(
         initialAddress?.addressInfo?.country
-            ?: france
+            ?: defaultCountry
     )
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
     val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
@@ -177,8 +177,8 @@ class AccountEditShippingAddressViewModel(
     val countryValidator = DelegatedField<Country> {
         when (it?.code) {
             null -> Either(false, R.string.signup_error_field_required)
-            Country.FRANCE_CODE -> Either.OK
-            else -> Either(false, R.string.account_address_only_france)
+            defaultCountry.code -> Either.OK
+            else -> Either(false, R.string.account_address_only_default_country)
         }
     }
     val commentValidator = ControlledLengthField(

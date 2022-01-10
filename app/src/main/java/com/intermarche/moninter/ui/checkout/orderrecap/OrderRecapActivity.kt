@@ -24,11 +24,11 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import java.util.Locale
 import javax.inject.Inject
 
 class OrderRecapActivity :
@@ -166,7 +166,7 @@ class OrderRecapActivity :
                 orderShipping = recapViewModel.paymentDetailsViewModel?.getItmShippingFees()
                     ?: 0.0,
                 orderCoupon = PriceFormatter.format(
-                    Locale.getDefault(),
+                    countryLocale,
                     currency,
                     recapViewModel.itmReductionsUseCase.vouchersAmount
                 ),
@@ -224,7 +224,7 @@ class OrderRecapActivity :
                         order.selectedPackage?.totalDeliveryTime
                             ?: order.selectedPackage?.leadTimeToShip
                         )?.let {
-                        formatDeliveryDatePackages(it, true)
+                        formatDeliveryDatePackages(it, true, days = resources.getString(R.string.days))
                     },
                     orderServiceType = order.selectedPackage?.pickedShippingType?.name,
                     orderProductQuantity = order.itemsNumber

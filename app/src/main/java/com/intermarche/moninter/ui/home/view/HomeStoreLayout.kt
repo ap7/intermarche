@@ -20,11 +20,11 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 import java.lang.System.currentTimeMillis
-import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
 
 class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) :
@@ -84,7 +84,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) :
 
     fun updateNextDriveTimeSlot(nextTimeSlot: NextTimeSlot?) {
         nextTimeSlot?.let {
-            nextTimeSlotView.wording = it.timeSlot.formatSlotDate()
+            nextTimeSlotView.wording = it.timeSlot.formatSlotDate(resources.getString(R.string.at))
             nextTimeSlotImageView.setImageResource(it.accessMode.toImageRes())
             nextTimeSlotGroup.show(true)
         } ?: hideNextDriveTimeSlot()
@@ -92,7 +92,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) :
 
     fun updateNextLadTimeSlot(nextTimeSlot: NextTimeSlot?) {
         nextTimeSlot?.let {
-            nextLadTimeSlotText.wording = nextTimeSlot.timeSlot.formatSlotDate()
+            nextLadTimeSlotText.wording = nextTimeSlot.timeSlot.formatSlotDate(resources.getString(R.string.at))
             nextLadTimeSlotGroup.show(true)
         } ?: nextLadTimeSlotGroup.go()
     }
@@ -119,5 +119,5 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) :
     }
 }
 
-private fun TimeSlot.formatSlotDate() =
-    start.format(DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm", Locale.FRANCE)).capitalize()
+private fun TimeSlot.formatSlotDate(at: String) =
+    start.format(DateTimeFormatter.ofPattern("EEEE dd/MM '$at' HH:mm", countryLocale)).capitalize()

@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 data class UiTimeSlotItem(
     val slot: TimeSlot,
@@ -17,5 +17,5 @@ data class UiTimeSlotItem(
     override val viewType = R.id.type_delivery_slot_item
 
     val label = slot.formattedSlot
-    val fees = "+${PriceFormatter.format(Locale.FRANCE, currency, slot.fees)}"
+    val fees = "+${PriceFormatter.format(countryLocale, currency, slot.fees)}"
 }

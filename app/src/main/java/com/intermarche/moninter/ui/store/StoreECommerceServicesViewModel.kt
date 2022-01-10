@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.St
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.capitalize
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -79,4 +79,4 @@ private fun NextTimeSlot.generateTimeSlotValue(context: Context): String {
 }
 
 private fun ZonedDateTime.toDateFormat(format: String): String =
-    this.format(DateTimeFormatter.ofPattern(format, Locale.FRANCE)).capitalize()
+    this.format(DateTimeFormatter.ofPattern(format, countryLocale)).capitalize()

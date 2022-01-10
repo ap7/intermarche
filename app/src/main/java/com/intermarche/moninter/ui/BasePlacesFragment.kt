@@ -17,10 +17,10 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
@@ -37,7 +37,7 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
         super.onCreate(savedInstanceState)
 
         val placeSearch = GooglePlaceSearch(
-            geocoder = Geocoder(requireContext(), Locale.getDefault()),
+            geocoder = Geocoder(requireContext(), countryLocale),
             client = monInterApplication.placesClient
         )
 

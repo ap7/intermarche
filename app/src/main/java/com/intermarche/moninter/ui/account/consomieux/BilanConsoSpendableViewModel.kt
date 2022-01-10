@@ -17,9 +17,9 @@ import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
-import java.util.Locale
 import timber.log.Timber
 
 class BilanConsoSpendableViewModelFactory(
@@ -169,7 +169,7 @@ class BilanConsoSpendableViewModel(
     }
 
     fun getReadableDateFromTimestamp(timestamp: Long): String {
-        val cal = Calendar.getInstance(Locale.getDefault())
+        val cal = Calendar.getInstance(countryLocale)
         cal.timeInMillis = timestamp * 1000
         val month = String.format("%02d", cal.get(Calendar.MONTH) + 1)
         return "${cal.get(Calendar.DAY_OF_MONTH)}/$month/${cal.get(Calendar.YEAR)}"

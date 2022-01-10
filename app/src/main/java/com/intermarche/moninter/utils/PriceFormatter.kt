@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap
 object PriceFormatter {
 
     fun format(
-        locale: Locale = Locale.getDefault(),
+        locale: Locale = countryLocale,
         currency: Currency? = com.intermarche.moninter.core.currency,
         price: Double,
         round: Boolean = false
@@ -25,7 +25,7 @@ object PriceFormatter {
     var nbsp = "\u00a0"
 
     fun itmPriceFormat(
-        locale: Locale = Locale.getDefault(),
+        locale: Locale = countryLocale,
         currency: Currency? = com.intermarche.moninter.core.currency,
         price: Double,
         fractionDigits: Int = 2

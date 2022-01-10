@@ -238,6 +238,7 @@ import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
 import com.intermarche.moninter.ui.tos.TosViewModelFactory
 import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.connectivityManager
+import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
@@ -258,7 +259,7 @@ class AppModule(private val application: Application) {
     fun provideApplication(): Application = application
 
     @Provides
-    fun provideLocale(): Locale = Locale.getDefault()
+    fun provideLocale(): Locale = countryLocale
 
     @Provides
     @Singleton
@@ -335,7 +336,7 @@ class AppModule(private val application: Application) {
         context: Context,
         locationProvider: LocationProvider
     ): GooglePlaceSearch = GooglePlaceSearch(
-        geocoder = Geocoder(context, Locale.getDefault()),
+        geocoder = Geocoder(context, countryLocale),
         client = (application as MonInterApplication).placesClient
     )
 
@@ -1388,7 +1389,7 @@ class AppModule(private val application: Application) {
         galleriesInteractor: GetGalleryInteractor,
         shoppingCart: ShoppingCart,
         storesManager: UserStoresManager,
-        locale: Locale = Locale.getDefault()
+        locale: Locale = countryLocale
     ): GalleriesViewModelFactory {
         return GalleriesViewModelFactory(
             interactor = galleriesInteractor,

@@ -38,7 +38,7 @@ class TimeSlotInfoTest {
         val timeSlotInfo = TimeSlotInfo(Store.AccessMode.PICKUP, timeSlot, mock())
         val expected = "Jeudi 18/01 à 11:00"
         // Then
-        Truth.assertThat(timeSlotInfo.toLabel(locale)).isEqualTo(expected)
+        Truth.assertThat(timeSlotInfo.toLabel(locale, "à")).isEqualTo(expected)
     }
 
     @Test

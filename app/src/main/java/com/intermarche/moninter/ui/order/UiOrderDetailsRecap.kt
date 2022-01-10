@@ -10,6 +10,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Locale
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -36,9 +37,9 @@ data class UiOrderDetailsRecap(
     override val viewType = R.id.type_order_details_recap_item
 }
 
-private val dateTimeFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM 'à' HH:mm")
-internal fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = Locale.getDefault()): String {
-    return pickupTimeSlot.start.format(dateTimeFormatter.withLocale(locale)).capitalize()
+private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern("EEEE dd/MM '$at' HH:mm")
+internal fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at: String): String {
+    return pickupTimeSlot.start.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
 }
 
 internal fun OrderPlaced.toPaymentLabel(androidResources: AndroidResources): String =
@@ -51,7 +52,7 @@ internal fun OrderPlaced.toPaymentLabel(androidResources: AndroidResources): Str
 
 internal fun OrderPlaced.toCartDetails(
     androidResources: AndroidResources,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ): String {
     return androidResources.getPluralString(
         R.plurals.shopping_cart_item_count,

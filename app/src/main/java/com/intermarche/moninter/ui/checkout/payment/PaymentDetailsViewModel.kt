@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class PaymentDetailsViewModel(
     cartPrice: Double,
@@ -58,7 +58,7 @@ class PaymentDetailsViewModel(
                 context.getString(R.string.given_fee)
             }
             else -> {
-                PriceFormatter.format(Locale.getDefault(), currency, this.value)
+                PriceFormatter.format(countryLocale, currency, this.value)
             }
         }
     }
@@ -112,13 +112,13 @@ class PaymentDetailsViewModel(
 }
 
 private fun Double.toPriceLabel(trim0s: Boolean = false): String =
-    PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)
+    PriceFormatter.format(countryLocale, currency, this, round = trim0s)
 
 private fun Amount.toLabel(context: Context): String =
     when {
         isFree -> context.getString(R.string.free)
         value == 0.0 -> context.getString(R.string.free_fee)
-        else -> PriceFormatter.format(Locale.getDefault(), currency, this.value)
+        else -> PriceFormatter.format(countryLocale, currency, this.value)
     }
 
 private fun Amount.toTextColor(context: Context, isEnabled: Boolean = true): Int {

@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.account
 
+import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.domain.account.Account.Country.Companion.FRANCE_CODE
+import com.intermarche.moninter.domain.account.Account.Country.Companion.PORTUGAL_CODE
 import java.util.regex.Pattern
 
 // Account
@@ -19,7 +22,10 @@ private val franceMobilePhonePattern = Pattern.compile("^0[67][0-9]{8}\$")
 private val generalMobilePhonePatter = Pattern.compile("^[+]?[0-9]{4,15}\$")
 
 // Country
-val france = Account.Country("FRA", "France")
+val france = Account.Country(FRANCE_CODE, "France")
+val portugal = Account.Country(PORTUGAL_CODE, "Portugal")
+
+val defaultCountry: Account.Country = if (BuildConfig.FLAVOR == "pt") portugal else france
 
 val Account.isMinimal: Boolean
     get() = address == null

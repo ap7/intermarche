@@ -10,11 +10,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import java.io.BufferedWriter
 import java.io.File
-import java.util.Locale
 import timber.log.Timber
 
 class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), LifecycleObserver {
@@ -76,8 +76,8 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                     }
                     else -> {
                         eventAttributeslist.add(
-                            event.second.second.get(id.lowercase(Locale.getDefault()))?.toString()
-                                ?: event.second.second.get(id.lowercase(Locale.getDefault()))
+                            event.second.second.get(id.lowercase(countryLocale))?.toString()
+                                ?: event.second.second.get(id.lowercase(countryLocale))
                                     ?.toString()
                                 ?: getInsideBundleValue(id, event.second.second)
                                 ?: "No Value"
@@ -229,7 +229,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("promotions") as? ArrayList<Bundle>)?.forEach {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(countryLocale))?.let {
                 resultStringList.add(it.toString())
             }
         }
@@ -237,7 +237,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("items") as? Bundle)?.let {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(countryLocale))?.let {
                 resultStringList.add(it.toString())
             }
         }
@@ -245,7 +245,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         (bundle.get("items") as? ArrayList<Bundle>)?.forEach {
             it.get(id)?.let {
                 resultStringList.add(it.toString())
-            } ?: it.get(id.lowercase(Locale.getDefault()))?.let {
+            } ?: it.get(id.lowercase(countryLocale))?.let {
                 resultStringList.add(it.toString())
             }
         }

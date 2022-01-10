@@ -65,7 +65,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             setDisplayShowTitleEnabled(true)
             setDisplayHomeAsUpEnabled(true)
             title =
-                getString(R.string.order_details_activity_title, order.toCreationDateTimeLabel())
+                getString(R.string.order_details_activity_title, order.toCreationDateTimeLabel(at = resources.getString(R.string.at)))
         }
         toolbar?.setNavigationOnClickListener { finish() }
 

@@ -426,7 +426,18 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+
     variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION","\"https://www.culture.gouv.fr/Thematiques/Propriete-litteraire-et-artistique/Commission-pour-la-remuneration-de-la-copie-privee/Notice-explicative-relative-a-la-remuneration-pour-copie-privee-a-destination-des-acquereurs-de-supports-d-enregistrement-article-L.-311-4-1-du-co\""
+
+
+    // store locator
+    variant.buildConfigField "String", "DEFAULT_LATITUDE", "\"46.5\""
+    variant.buildConfigField "String", "DEFAULT_LONGITUDE", "\"2.0\""
+    variant.buildConfigField "String", "AUTO_COMPLETE_FILTER", "\"FR\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_NE_LATITUDE", "\"49.668785\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_NE_LONGITUDE", "\"5.217207\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_SW_LATITUDE", "\"43.322318\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_SW_LONGITUDE", "\"-1.588831\""
 }
 
 private setupDefaultPTBuildConfig(variant) {
@@ -470,8 +481,17 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
-    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION",""
 
+    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION", "\"blank\""
+
+    // store locator
+    variant.buildConfigField "String", "DEFAULT_LATITUDE", "\"40.0\""
+    variant.buildConfigField "String", "DEFAULT_LONGITUDE", "\"-8.0\""
+    variant.buildConfigField "String", "AUTO_COMPLETE_FILTER", "\"PT\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_NE_LATITUDE", "\"42.037284\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_NE_LONGITUDE", "\"-6.12613\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_SW_LATITUDE", "\"37.074939\""
+    variant.buildConfigField "String", "DEFAULT_BOUNDARIES_SW_LONGITUDE", "\"-9.485276\""
 }
 
 private setupDebugFRBuildConfig(variant) {
@@ -559,7 +579,7 @@ private setupReleaseFRBuildConfig(variant) {
 }
 
 private setupReleasePTBuildConfig(variant) {
-    variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtRelease\""
+    variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
 
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"

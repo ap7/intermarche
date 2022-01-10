@@ -32,7 +32,7 @@ object DateFormatter {
     }
 
     fun format(calendar: Calendar, format: String): String? {
-        val dateFormatter = SimpleDateFormat(format, Locale.getDefault())
+        val dateFormatter = SimpleDateFormat(format, countryLocale)
         return dateFormatter.format(calendar.time)
     }
 

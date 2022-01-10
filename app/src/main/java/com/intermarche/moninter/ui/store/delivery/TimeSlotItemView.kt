@@ -11,9 +11,9 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagLinearLayout
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
-import java.util.Locale
 
 class TimeSlotItemView(
     override val view: View,
@@ -44,7 +44,7 @@ class TimeSlotItemView(
                     timeSlotFeesView.show()
                     timeSlotFeesView.wording = view.context.getString(
                         R.string.delivery_shipping_slots_from_price,
-                        PriceFormatter.format(Locale.FRANCE, currency, it)
+                        PriceFormatter.format(countryLocale, currency, it)
                     )
                 } ?: run {
                     if (item.slot.fees > 0) {

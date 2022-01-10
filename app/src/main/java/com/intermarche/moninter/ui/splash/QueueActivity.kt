@@ -2,13 +2,13 @@ package com.intermarche.moninter.ui.splash
 
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.injector
 import com.queue_it.androidsdk.Error
 import com.queue_it.androidsdk.QueueITEngine
 import com.queue_it.androidsdk.QueueITException
 import com.queue_it.androidsdk.QueueListener
 import com.queue_it.androidsdk.QueuePassedInfo
-import java.util.Locale
 import timber.log.Timber
 
 class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
@@ -45,7 +45,7 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
             BuildConfig.QUEUE_CUSTOMER_ID,
             BuildConfig.QUEUE_EVENT_ALIAS,
             "",
-            Locale.FRANCE.language,
+            countryLocale.language,
             this
         )
         try {

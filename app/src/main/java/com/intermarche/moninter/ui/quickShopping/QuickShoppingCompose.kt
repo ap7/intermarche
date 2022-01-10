@@ -46,8 +46,8 @@ import com.intermarche.moninter.ui.shared.composable.RegularOpen
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Currency
-import java.util.Locale
 import kotlinx.coroutines.launch
 
 @Composable
@@ -339,7 +339,7 @@ fun QuickShoppingAddAll(
         )
         Text(
             PriceFormatter.format(
-                locale = Locale.getDefault(), currency = Currency.getInstance("EUR"),
+                locale = countryLocale, currency = Currency.getInstance("EUR"),
                 price = price
                     ?: 0.0
             ),

@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class RecommendationMainViewModelFactoryBuilder(
     private val shoppingCart: ShoppingCart,
@@ -59,7 +59,7 @@ open class RecommendationMainViewModel(
         ProductItemViewModel(
             it.toCellModel(
                 item = shoppingCart.get(it.getIdProduct()),
-                locale = Locale.getDefault(),
+                locale = countryLocale,
                 resources = androidResources
             ),
             expandedViews = mutableSetOf(),

@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
@@ -92,38 +93,39 @@ class SellerPackagesViewModel(
                             }
 
                             mainViewModel.updateRecapItems()
-                        }
+                        }, days = resources.getString(R.string.days)
+                        )
                     )
-                )
-                autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
-            }
-        }
-    }
-
-    fun onExpanded() {
-        isMessageExpanded.set(true)
-    }
-
-    fun onClose() {
-        isMessageVisible.set(false)
-    }
-
-    fun onAccept() {
-        isMessageVisible.set(false)
-        chooseDeliveryUseCase.setDeliveryMessageAccepted()
-    }
-
-    @OnLifecycleEvent(ON_RESUME)
-    fun updatePickedPackages() {
-        autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
-            .filter { it.checked.get() }
-            .forEach {
-                packageChosenMap[it.packId] =
-                    packages[it.packId].copy(pickedShippingType = it.shippingType)
-                packageChosenMap.values.toList().let { chosenPacks ->
-                    chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
-                    onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
+                    autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
                 }
             }
+        }
+
+        fun onExpanded() {
+            isMessageExpanded.set(true)
+        }
+
+        fun onClose() {
+            isMessageVisible.set(false)
+        }
+
+        fun onAccept() {
+            isMessageVisible.set(false)
+            chooseDeliveryUseCase.setDeliveryMessageAccepted()
+        }
+
+        @OnLifecycleEvent(ON_RESUME)
+        fun updatePickedPackages() {
+            autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
+                .filter { it.checked.get() }
+                .forEach {
+                    packageChosenMap[it.packId] =
+                        packages[it.packId].copy(pickedShippingType = it.shippingType)
+                    packageChosenMap.values.toList().let { chosenPacks ->
+                        chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
+                        onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
+                    }
+                }
+        }
     }
-}
+    

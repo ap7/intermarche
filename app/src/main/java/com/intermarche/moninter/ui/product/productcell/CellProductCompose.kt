@@ -89,7 +89,7 @@ import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 import kotlin.collections.ArrayList
 
 @Preview
@@ -172,9 +172,9 @@ fun CellProductReadOnly(
     CellProduct(
         cellModel = item.product.toCellProductModelV2(
             cartRendering = cartRendering,
-            quantityLabel = item.getQuantityLabel(Locale.getDefault()),
+            quantityLabel = item.getQuantityLabel(countryLocale),
             quantity = item.quantityIncrementCount,
-            strikeThroughPrice = item.decoratePriceBeforeDiscount(Locale.getDefault(), currency)
+            strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
                 ?.toString()
         ),
         listener = { _, _ -> }
@@ -211,7 +211,7 @@ fun Product.toCellProductModelV2(
             hasBenefit = hasBenefit,
             price = PriceFormatter.format(price = price),
             strikeThroughPrice = strikeThroughPrice,
-            pricePerUnit = toPricePerUnitLabel(Locale.getDefault())
+            pricePerUnit = toPricePerUnitLabel(countryLocale)
         )
     )
 }
@@ -670,7 +670,7 @@ fun CreateBenefits(benefit: Benefit) {
                         BundleDiscount.Type.AMOUNT -> {
                             AutoSizeText(
                                 text = PriceFormatter.format(
-                                    Locale.getDefault(),
+                                    countryLocale,
                                     currency,
                                     benefit.value ?: benefit.amount,
                                     round = true
@@ -731,7 +731,7 @@ private fun FormatBenefitLefText(type: BenefitType, value: Double): String = whe
         id = R.string.benefit_percentage_format,
         "${value.toInt()}"
     )
-    BenefitType.AMOUNT -> PriceFormatter.format(Locale.getDefault(), currency, value, round = true)
+    BenefitType.AMOUNT -> PriceFormatter.format(countryLocale, currency, value, round = true)
 }
 
 @Composable

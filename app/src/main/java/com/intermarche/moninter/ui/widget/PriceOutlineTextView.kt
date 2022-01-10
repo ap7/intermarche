@@ -9,8 +9,8 @@ import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.res.ResourcesCompat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.countryLocale
 import java.text.DecimalFormatSymbols
-import java.util.Locale
 
 class PriceOutlineTextView @JvmOverloads constructor(
     context: Context,
@@ -27,7 +27,7 @@ class PriceOutlineTextView @JvmOverloads constructor(
     val strokeWidth = context.resources.getDimensionPixelSize(R.dimen.cart_price_stroke).toFloat()
     var realLineHeight = 0f
     var split = listOf<String>()
-    val separator = DecimalFormatSymbols(Locale.getDefault()).decimalSeparator
+    val separator = DecimalFormatSymbols(countryLocale).decimalSeparator
 
     override fun onDraw(canvas: Canvas?) {
         text = getText().toString()

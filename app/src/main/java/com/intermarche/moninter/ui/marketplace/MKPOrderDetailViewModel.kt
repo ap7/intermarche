@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.shouldShowDateIndicative
 import com.intermarche.moninter.domain.UserSession
@@ -32,11 +33,11 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import java.util.Currency
-import java.util.Locale
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -88,7 +89,7 @@ class MKPOrderDetailViewModel(
             )
         }
 
-        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(order.id)
+        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(order.id, resources.getString(R.string.days))
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
@@ -203,7 +204,7 @@ fun getCartDetails(txtView: TextView, order: OrderPlacedV2Created) {
                 order.itemCount,
                 order.itemCount
             ),
-            PriceFormatter.format(Locale.getDefault(), currency, order.amount)
+            PriceFormatter.format(countryLocale, currency, order.amount)
         )
     }
 }
@@ -218,7 +219,7 @@ fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
         } else {
             txtView.text = txtView.resources.getString(
                 R.string.mkp_detail_delivery_fees,
-                PriceFormatter.format(Locale.getDefault(), currency, order.shippingDetails?.price!!)
+                PriceFormatter.format(countryLocale, currency, order.shippingDetails?.price!!)
             )
         }
     }

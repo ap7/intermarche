@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import io.reactivex.Completable
 import io.reactivex.Single
 
-class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedApi) :
+class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedApi, val days: String) :
     PagedOrderPlacedRepository {
     override fun getNextPage(
         accountId: String,
@@ -28,16 +28,17 @@ class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedAp
                 orderStatus = orderStatus
             )
         ).map {
-            it.toDomain()
+            it.toDomain(days)
         }
     }
 
     override fun getOrderInfos(
         customerID: String,
-        subOrderId: String
+        subOrderId: String,
+        days: String
     ): Single<OrderPlacedV2Created> {
         return ordersPlacedApi.fetchMkpOrderDetailsOrderPage(customerID, subOrderId).map {
-            (it.toDomain() as OrderPlacedV2Created?).let { it -> it }
+            (it.toDomain(days) as OrderPlacedV2Created?).let { it -> it }
         }
     }
 

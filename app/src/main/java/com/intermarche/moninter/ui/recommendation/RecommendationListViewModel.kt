@@ -32,9 +32,9 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class RecommendationListViewModelFactoryBuilder(
@@ -116,7 +116,7 @@ class RecommendationListViewModel(
                     ProductItemViewModel(
                         it.toCellModel(
                             item = cartItems.firstOrNull { item -> item.product.idProduit == it.idProduit },
-                            locale = Locale.getDefault(),
+                            locale = countryLocale,
                             resources = androidResources
                         ),
                         expandedViews = mutableSetOf(),

@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -41,7 +42,6 @@ import com.intermarche.moninter.utils.intentFor
 import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
-import java.util.Locale
 import javax.inject.Inject
 
 class FlutterProspectusActivity :
@@ -105,7 +105,7 @@ class FlutterProspectusActivity :
                             advantage = null,
                             benefitUi = advantage?.toFlutter(
                                 AndroidResources(this),
-                                Locale.getDefault(),
+                                countryLocale,
                                 currency
                             )
                         )
@@ -146,7 +146,7 @@ class FlutterProspectusActivity :
                         advantage = null,
                         benefitUi = advantage?.toFlutter(
                             AndroidResources(this),
-                            Locale.getDefault(),
+                            countryLocale,
                             currency
                         )
                     )

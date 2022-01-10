@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.utils.countryLocale
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -24,10 +25,10 @@ private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
 private var simpleDateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy")
 
 @SuppressLint("ConstantLocale")
-val fullDatePackgesFormatter = SimpleDateFormat("EEEE dd MMMM", Locale.getDefault())
+val fullDatePackgesFormatter = SimpleDateFormat("EEEE dd MMMM", countryLocale)
 
 @SuppressLint("ConstantLocale")
-val datePackgesFormatter = SimpleDateFormat("dd MMMM", Locale.getDefault())
+val datePackgesFormatter = SimpleDateFormat("dd MMMM", countryLocale)
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 val DeliveryMethod.firstAvailableSlot: TimeSlot?
@@ -66,21 +67,21 @@ val Day.availableSlots: List<TimeSlot>
 val Day.unavailableSlots: List<TimeSlot>
     get() = timeSlots.filter { slot -> slot.status in listOf(UNAVAILABLE, HOLIDAY) }
 
-fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = Locale.getDefault()): String? {
+fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = countryLocale): String? {
     return firstAvailableSlot?.start?.formatDay(locale)
 }
 
-fun Day.format(locale: Locale = Locale.getDefault()): String {
+fun Day.format(locale: Locale = countryLocale): String {
     return date.formatDay(locale)
 }
 
-fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String =
+fun ZonedDateTime.formatDay(locale: Locale = countryLocale): String =
     toLocalDate().formatDay(locale)
 
-fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String =
+fun LocalDate.formatDay(locale: Locale = countryLocale): String =
     format(fullDateFormatter.withLocale(locale))
 
-fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String =
+fun LocalDate.formatToSimpleDate(locale: Locale = countryLocale): String =
     format(simpleDateFormatter.withLocale(locale))
 
 fun DeliveryMethod.getFees(
@@ -113,7 +114,8 @@ fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVE
 fun formatDeliveryDatePackages(
     leadTimeToShip: Int?,
     fullDate: Boolean,
-    date: Calendar? = null
+    date: Calendar? = null,
+    days: String
 ): String? {
     return leadTimeToShip?.let {
         val baseDate: Calendar = date ?: Calendar.getInstance()

@@ -50,10 +50,10 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -338,7 +338,7 @@ class LoyaltyViewModel(
         _loyaltyDiscountPercent.value = info.currentAdvantagePercent
         balance.set(
             PriceFormatter.format(
-                Locale.getDefault(),
+                countryLocale,
                 currency,
                 info.balance / 100.0,
                 true
@@ -363,7 +363,7 @@ class LoyaltyViewModel(
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(
         balance = PriceFormatter.format(
-            locale = Locale.getDefault(),
+            locale = countryLocale,
             currency = currency,
             price = amount / 100.0,
             round = true

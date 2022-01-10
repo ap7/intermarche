@@ -17,6 +17,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -97,11 +98,11 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
@@ -254,7 +255,7 @@ open class ProductDetailsViewModel(
             ProductItemViewModel(
                 cellModel = lotProductToCellModel(
                     it,
-                    locale = Locale.getDefault(),
+                    locale = countryLocale,
                     resources = resources
                 ),
                 resources = resources,
@@ -329,7 +330,7 @@ open class ProductDetailsViewModel(
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
-    val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
+    val pricePerUnit = product.toPricePerUnitLabel(countryLocale)
 
     private var benefits = emptyList<Benefit>()
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
@@ -372,7 +373,7 @@ open class ProductDetailsViewModel(
         } else {
             with(product) {
                 if (hasUnitDiscount)
-                    decoratePriceBeforeDiscount(Locale.getDefault(), currency, 1)
+                    decoratePriceBeforeDiscount(countryLocale, currency, 1)
                 else
                     null
             }
@@ -380,17 +381,17 @@ open class ProductDetailsViewModel(
     }
 
     private fun getBenefitUiList() =
-        benefits.map { it.toUiBenefit(resources, Locale.getDefault(), currency) }
+        benefits.map { it.toUiBenefit(resources, countryLocale, currency) }
 
     private fun getBenefitConditionsList() =
-        benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
+        benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(countryLocale)) }
 
     /* ****************************************
      * Exposed events (user interactions)
      * ****************************************/
     fun initViewModel() {
         bindBenefits(product.benefitList)
-        price.set(product.decoratePrice(resources, Locale.getDefault()))
+        price.set(product.decoratePrice(resources, countryLocale))
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
         countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }
             .getCountDownTimerFlashSale(
@@ -858,7 +859,7 @@ open class ProductDetailsViewModel(
         }
         product.privateData = productDetails.product.privateData
         if (openedFrom != FROM_PROSPECTUS) {
-            price.set(productDetails.product.decoratePrice(resources, Locale.getDefault()))
+            price.set(productDetails.product.decoratePrice(resources, countryLocale))
             bindBenefits(productDetails.product.benefitList)
         }
 
@@ -921,7 +922,7 @@ open class ProductDetailsViewModel(
                 decoratePrice(
                     it,
                     resources = resources,
-                    locale = Locale.getDefault(),
+                    locale = countryLocale,
                     product = null
                 )
             )
@@ -961,7 +962,7 @@ open class ProductDetailsViewModel(
             productDetails.privateCopyTax?.let {
                 decoratePrice(
                     it,
-                    locale = Locale.getDefault(),
+                    locale = countryLocale,
                     resources = resources,
                     product = null
                 )
@@ -1141,7 +1142,7 @@ open class ProductDetailsViewModel(
             decoratePriceMkp(
                 price = similarOffer.amount
                     ?: 0.0,
-                locale = Locale.getDefault(),
+                locale = countryLocale,
                 resources = resources,
                 hasDiscount = similarOffer.prixBarre != null
             )
@@ -1152,7 +1153,7 @@ open class ProductDetailsViewModel(
             similarOffer.ecoparticipationDeee?.let {
                 decoratePrice(
                     price = it,
-                    locale = Locale.getDefault(),
+                    locale = countryLocale,
                     resources = resources,
                     product = null
                 )
@@ -1255,7 +1256,7 @@ class DeliveryModeItemViewModel(
                     androidResources.getString(
                         R.string.market_place_from_price_mode,
                         PriceFormatter.format(
-                            locale = Locale.FRANCE,
+                            locale = countryLocale,
                             price = shippingPrice
                         )
                     ).toHtmlSpanned()
@@ -1288,7 +1289,7 @@ class SimilarOffersItemViewModel(
     val price = similarOffer.amount?.let {
         decoratePrice(
             price = it,
-            locale = Locale.getDefault(),
+            locale = countryLocale,
             resources = androidResources,
             product = null
         )
@@ -1384,7 +1385,7 @@ enum class TaxType(
         title = R.string.product_details_private_copy_tax_title,
         message = R.string.product_details_private_copy_tax_message,
         action = {
-            it.openCustomTab(com.intermarche.moninter.BuildConfig.PRIVATE_TAX_REDIRECTION)
+            it.openCustomTab(BuildConfig.PRIVATE_TAX_REDIRECTION)
         }, actionText = R.string.private_copy_tax_redirection
     )
 }

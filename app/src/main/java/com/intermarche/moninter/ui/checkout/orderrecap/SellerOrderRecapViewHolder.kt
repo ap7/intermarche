@@ -5,6 +5,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus
@@ -78,7 +79,8 @@ class SellerOrderRecapViewHolder(
                             ?: sellerPickedPackage.leadTimeToShip,
                         shippingType = it,
                         isEnabled = isOrderSuccessful.get(),
-                        isOrderRecapView = true
+                        isOrderRecapView = true,
+                        days = resources.getString(R.string.days)
                     )
                 )
             }

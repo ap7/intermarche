@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.milliSecondsToTime
@@ -48,7 +49,6 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Calendar
-import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
@@ -354,7 +354,7 @@ class ProductListAdapter(
                 }
                 value?.product?.toCellModel(
                     value.itemShoppingCart,
-                    Locale.FRANCE,
+                    countryLocale,
                     AndroidResources(view.context)
                 )?.let { cellModel ->
                     val productItemViewModel = ProductItemViewModel(

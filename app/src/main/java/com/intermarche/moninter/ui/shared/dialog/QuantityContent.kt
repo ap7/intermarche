@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isLessThan
 import java.util.Currency
 import java.util.Locale
@@ -40,7 +41,7 @@ class QuantityContent(context: Context) {
 
     fun getItems(
         product: Product,
-        locale: Locale = Locale.getDefault(),
+        locale: Locale = countryLocale,
         isProductReplace: Boolean = false,
         offerId: String?
     ): List<Item> {

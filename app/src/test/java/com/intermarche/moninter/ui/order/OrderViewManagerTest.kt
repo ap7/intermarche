@@ -61,7 +61,7 @@ class OrderViewManagerTest {
         val order = data.domain.orders[0]
         val expected = "04/03 à 10:30"
 
-        Truth.assertThat(order.toCreationDateTimeLabel(defaultLocale)).isEqualTo(expected)
+        Truth.assertThat(order.toCreationDateTimeLabel(defaultLocale, "à")).isEqualTo(expected)
     }
 
     @Test

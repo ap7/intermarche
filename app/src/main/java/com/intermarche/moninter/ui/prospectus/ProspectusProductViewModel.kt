@@ -7,7 +7,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Locale
+import com.intermarche.moninter.utils.countryLocale
 
 class ProspectusProductViewModel(
     product: ProspectusProduct,
@@ -21,9 +21,9 @@ class ProspectusProductViewModel(
     val description = product.fullDescription
 
     val oldPrice =
-        product.oldPrice?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
+        product.oldPrice?.let { PriceFormatter.format(countryLocale, currency, it, false) }
     val price =
-        product.price?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
+        product.price?.let { PriceFormatter.format(countryLocale, currency, it, false) }
     val conditioning = product.conditioning
 
     val benefit = product.advantage

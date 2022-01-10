@@ -35,13 +35,13 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import java.util.Currency
-import java.util.Locale
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity :
@@ -196,7 +196,7 @@ class FavouriteShoppingListDetailsActivity :
                         } else
                             R.string.add_all_items_popup_value,
                         PriceFormatter.format(
-                            locale = Locale.getDefault(),
+                            locale = countryLocale,
                             currency = Currency.getInstance("EUR"),
                             price = totalAmount
                         )

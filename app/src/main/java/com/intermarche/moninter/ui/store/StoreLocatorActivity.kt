@@ -26,6 +26,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.UserProfile
@@ -59,6 +60,7 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFr
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
@@ -73,7 +75,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 import javax.inject.Inject
 import kotlin.properties.Delegates
 import timber.log.Timber
@@ -89,7 +90,7 @@ class StoreLocatorActivity :
         private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
-        private val DEFAULT_CENTER = LatLon(46.5, 2.0)
+        private val DEFAULT_CENTER = LatLon(BuildConfig.DEFAULT_LATITUDE.toDouble(), BuildConfig.DEFAULT_LONGITUDE.toDouble())
 
         fun createIntent(source: Context, storeType: StoreType = StoreType.DRIVE): Intent {
             return source.intentFor<StoreLocatorActivity>().apply {
@@ -145,13 +146,13 @@ class StoreLocatorActivity :
                 AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
             ),
             placeSearch = GooglePlaceSearch(
-                geocoder = Geocoder(this, Locale.getDefault()),
+                geocoder = Geocoder(this, countryLocale),
                 client = monInterApplication.placesClient
             ),
             storeRepository = networkStoreRepository,
             userProfile = userProfile,
             userStoreType = storeType,
-            locale = Locale.getDefault(),
+            locale = countryLocale,
             syncAccountInteractor = syncAccountInteractor,
             storesFromOrFavoriteInteractor = storesOrFavoriteInteractor,
             saveUserDriveStoreInteractor = saveDriveStore,

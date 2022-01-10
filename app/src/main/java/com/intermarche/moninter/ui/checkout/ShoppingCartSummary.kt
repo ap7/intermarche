@@ -5,6 +5,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import java.util.Locale
 
 fun ShoppingCartSummary.toItemCountLabel(androidResources: AndroidResources): String =
@@ -20,10 +21,10 @@ fun getItemsCountLabel(androidResources: AndroidResources, itemsNumber: Int): St
         )
     }
 
-fun ShoppingCartSummary.toPriceLabel(locale: Locale = Locale.getDefault()): String =
+fun ShoppingCartSummary.toPriceLabel(locale: Locale = countryLocale): String =
     PriceFormatter.format(locale, currency, price)
 
 fun ShoppingCartSummary.toUiShoppingCartSummary(
     androidResources: AndroidResources,
-    locale: Locale = Locale.getDefault()
+    locale: Locale = countryLocale
 ) = UiCartFooter(toPriceLabel(locale), toItemCountLabel(androidResources))

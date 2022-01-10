@@ -72,8 +72,8 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.countryLocale
 import java.security.MessageDigest
-import java.util.Locale
 import kotlin.math.roundToInt
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -403,7 +403,7 @@ class TagContext(
     }
 
     private fun TimeSlot.formatSlotDateTAG() =
-        start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", Locale.FRANCE))
+        start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", countryLocale))
 
     private fun observeCategories() {
         productCategoryRepository.observeCategories()

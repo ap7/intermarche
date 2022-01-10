@@ -13,6 +13,7 @@ import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRe
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsResponse
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.maps.android.SphericalUtil
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -42,7 +43,7 @@ interface PlaceSearch {
     fun autocomplete(
         query: String,
         bounds: LatLonBounds,
-        country: String? = "FR",
+        country: String? = BuildConfig.AUTO_COMPLETE_FILTER,
         filter: TypeFilter? = null
     ): Task<FindAutocompletePredictionsResponse>
 
@@ -53,7 +54,7 @@ interface PlaceSearch {
     fun autocompleteSingle(
         query: String,
         bounds: LatLonBounds,
-        country: String? = "FR",
+        country: String? = BuildConfig.AUTO_COMPLETE_FILTER,
         filter: TypeFilter? = null
     ): Observable<List<AutocompletePrediction>> {
         return Observable.create { emitter ->

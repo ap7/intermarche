@@ -54,6 +54,7 @@ data class Account(
 
         companion object {
             const val FRANCE_CODE = "FRA"
+            const val PORTUGAL_CODE = "PRT"
         }
 
         override fun toString() = label

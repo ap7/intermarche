@@ -29,10 +29,10 @@ import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class ProductQuickViewViewModelFactory(
@@ -137,7 +137,7 @@ open class ProductQuickViewViewModel(
                     val viewHolder = ProductItemViewModel(
                         it.toCellModel(
                             shoppingCart[it.getIdProduct()],
-                            Locale.getDefault(),
+                            countryLocale,
                             resources
                         ),
                         resources = resources,

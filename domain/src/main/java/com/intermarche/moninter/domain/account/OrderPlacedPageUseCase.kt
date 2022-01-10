@@ -26,9 +26,9 @@ class OrderPlacedPageUseCase(
         } ?: Single.error(NoAccountFound())
     }
 
-    fun getOrderMkpDetails(subOrderId: String): Single<OrderPlacedV2Created> {
+    fun getOrderMkpDetails(subOrderId: String, days: String): Single<OrderPlacedV2Created> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            pagedOrderPlacedRepository.getOrderInfos(it, subOrderId)
+            pagedOrderPlacedRepository.getOrderInfos(it, subOrderId, days)
         } ?: Single.error(NoAccountFound())
     }
 

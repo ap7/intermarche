@@ -134,12 +134,13 @@ internal fun String?.toStatus(): Status = when (this) {
     else -> throw IllegalArgumentException("status not known $this")
 }
 
-fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
+fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime, days: String): ShippingDetails? {
     return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && (leadTimeToShip != null || totalDeliveryTime != null) && selectedShippingTypeName != null) {
         formatDeliveryDatePackages(
             if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip,
             true,
-            createdDate.toCalendar()
+            createdDate.toCalendar(),
+            days
         )?.let {
             ShippingDetails(
                 label = selectedShippingTypeName,
@@ -159,15 +160,15 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
     }
 }
 
-fun OrderPlacedPageResponseJson.toDomain() = OrderPlacedPageResult(
+fun OrderPlacedPageResponseJson.toDomain(days: String) = OrderPlacedPageResult(
     total = total,
     customerId = customerId,
     size = size,
     page = page,
-    ordersPlaced = subOrders.mapNotNull { it.toDomain() }
+    ordersPlaced = subOrders.mapNotNull { it.toDomain(days) }
 )
 
-fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
+fun OrderPlacedV2Json.toDomain(days: String): OrderPlacedV2? {
     val statusParsed = try {
         enumValueOf<ORDER_STATUS>(status ?: "")
     } catch (e: IllegalArgumentException) {
@@ -178,7 +179,7 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
     } else {
         if (createdDate != null && seller != null && items != null && status != null && amount != null) {
             val createdDateFormatted = createdDate.toZonedDateTime()
-            val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted)
+            val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted, days)
             val billingAddress = this.billingAddressJson?.toDomain("billing")
             val shippingAddress = this.shippingAddressJson?.toDomain("shipping")
 

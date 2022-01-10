@@ -16,9 +16,9 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Locale
 import timber.log.Timber
 
 class AlternativesProductViewModelFactory(
@@ -109,7 +109,7 @@ class AlternativesProductViewModel(
     private fun createCellModel(product: Product): CellProductModel {
         return product.toCellModel(
             shoppingCart[product.getIdProduct()],
-            Locale.getDefault(),
+            countryLocale,
             resources
         )
     }

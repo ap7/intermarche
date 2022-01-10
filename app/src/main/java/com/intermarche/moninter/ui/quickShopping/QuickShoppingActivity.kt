@@ -20,11 +20,11 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import java.util.Currency
-import java.util.Locale
 import javax.inject.Inject
 
 class QuickShoppingActivity :
@@ -202,7 +202,7 @@ class QuickShoppingActivity :
                 val wording = getString(
                     wordingID,
                     PriceFormatter.format(
-                        locale = Locale.getDefault(),
+                        locale = countryLocale,
                         currency = Currency.getInstance("EUR"),
                         price = viewModel.lastOrderDataHolder.filteredAvailableProductsPrice
                     )

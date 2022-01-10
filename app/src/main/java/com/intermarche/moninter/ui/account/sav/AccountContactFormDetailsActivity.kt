@@ -13,7 +13,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountSavContactFormDetailLayoutBinding
-import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.sav.ContactFormType
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType
 import com.intermarche.moninter.domain.store.StoreAutocomplete
@@ -201,7 +201,7 @@ class AccountContactFormDetailsActivity :
         phoneTextInput.apply {
             wording = viewModel.phone.get()
             validator = { value, required ->
-                Field.PhoneField(Field.PhoneType.ANY) { france }.validate(value, required)
+                Field.PhoneField(Field.PhoneType.ANY) { defaultCountry }.validate(value, required)
             }
             textChangeListener = viewModel.phone::set
         }

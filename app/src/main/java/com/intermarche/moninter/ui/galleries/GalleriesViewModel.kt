@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.ObservableViewModel
 import com.intermarche.moninter.utils.bindable
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
@@ -34,7 +35,7 @@ class GalleriesViewModel(
     private val interactor: GetGalleryInteractor,
     private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
-    private val locale: Locale = Locale.getDefault()
+    private val locale: Locale = countryLocale
 ) : ObservableViewModel(), LifecycleObserver {
 
     // ================================================
@@ -168,7 +169,7 @@ class GalleriesViewModel(
         private val interactor: GetGalleryInteractor,
         private val shoppingCart: ShoppingCart,
         private val storesManager: UserStoresManager,
-        private val locale: Locale = Locale.getDefault()
+        private val locale: Locale = countryLocale
     ) {
         fun supply() = GalleriesViewModel(
             interactor = interactor,

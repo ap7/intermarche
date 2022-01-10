@@ -15,10 +15,10 @@ import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import java.util.Locale
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -50,7 +50,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
             (
                 intent.getStringExtra(LANDING_KEY)
                     ?: ""
-                ).lowercase(Locale.getDefault())
+                ).lowercase(countryLocale)
         )
         viewModel.redirectLivedata.observe(
             this,

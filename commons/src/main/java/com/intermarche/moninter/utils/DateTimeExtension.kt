@@ -20,6 +20,8 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 
+val countryLocale: Locale = if (BuildConfig.FLAVOR == "pt") Locale("pt", "PT") else Locale.FRANCE
+
 fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
@@ -114,4 +116,4 @@ fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
 }
 
 fun DayOfWeek?.getLabel() =
-    this?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.toLowerCase() ?: ""
+    this?.getDisplayName(TextStyle.FULL_STANDALONE, countryLocale)?.lowercase() ?: ""

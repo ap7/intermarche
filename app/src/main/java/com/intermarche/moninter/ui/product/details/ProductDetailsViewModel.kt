@@ -702,6 +702,28 @@ open class ProductDetailsViewModel(
         } else null
     }
 
+    private fun buildLocalProducerSectionInfo(): Boolean {
+        val localProducerImageUrl = product.pictograms.firstOrNull {
+            it.idCategory == QUALITY_LOCAL_PRODUCER.id
+        }?.imageUrl
+        if (!localProducerImageUrl.isNullOrEmpty()) {
+            productQualificationViewModel.set(
+                ProductLocalProducerLabelViewModel(
+                    localProducerImageUrl,
+                    onExpendView = {
+                        onExpendLabels.value = it
+                    },
+                    onLabelClicked = { oldValue: Int, newValue: Int ->
+                        onLabelClicked.value = Pair(newValue, oldValue)
+                    }
+                )
+            )
+            return true
+        } else {
+            return false
+        }
+    }
+
     private fun setDetails(productDetails: ProductDetails) {
         setAlternativeProducts(productDetails)
         if (francoScoreImageUrl.get() == null && productDetails.product.francoScore != null) {
@@ -756,10 +778,12 @@ open class ProductDetailsViewModel(
                             )
                         },
                         localProductImageUrl = product.pictograms.firstOrNull {
-                            it.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+                            it.idCategory == QUALITY_LOCAL_PRODUCER.id
                         }?.imageUrl
                     )
                 )
+            } else {
+                buildLocalProducerSectionInfo()
             }
             scoreInnitViewModel.set(
                 Optional(
@@ -800,25 +824,11 @@ open class ProductDetailsViewModel(
                 }?.flatten()?.any { it.InnitRating != null } ?: false
             )
         } ?: kotlin.run {
-            val localProducerImageUrl = product.pictograms.firstOrNull {
-                it.idCategory == QUALITY_LOCAL_PRODUCER.id
-            }?.imageUrl
+
             hasScoreInnitNutrition.set(false)
             scoreInnitViewModel.set(Optional(null))
 
-            if (!localProducerImageUrl.isNullOrEmpty()) {
-                productQualificationViewModel.set(
-                    ProductLocalProducerLabelViewModel(
-                        localProducerImageUrl,
-                        onExpendView = {
-                            onExpendLabels.value = it
-                        },
-                        onLabelClicked = { oldValue: Int, newValue: Int ->
-                            onLabelClicked.value = Pair(newValue, oldValue)
-                        }
-                    )
-                )
-            } else {
+            if (!buildLocalProducerSectionInfo()) {
                 val noAlimentaryQualityLabel = mutableListOf<QualityLabel>()
                 productDetails.energyClass?.let {
                     noAlimentaryQualityLabel.add(

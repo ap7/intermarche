@@ -64,7 +64,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
@@ -146,7 +145,6 @@ class PaymentViewModel(
 
     val singleEvent = LiveEvent<SingleEvent>()
 
-    val billingAddressViewModel = ObservableField<BillingUserAddressViewModel>()
     val addressesViewModel = ObservableField<OrderRecapAddressesViewHolder>()
 
     val hasItmDeliveries = paymentMethodUseCase.hasItmDeliveries
@@ -167,8 +165,6 @@ class PaymentViewModel(
             SingleEvent.OpenUrl(url)
         )
     }
-
-    val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 
     val coupons = ObservableField<PaymentVouchersViewModel>()
     val isCouponsVisible = ObservableBoolean(false)
@@ -248,7 +244,7 @@ class PaymentViewModel(
 
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
-    // TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
+    // TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false
     fun validate(): Boolean {
         // Call these separately to display error labels.
         val isTosValid = termsOfService.validateTos()
@@ -256,7 +252,6 @@ class PaymentViewModel(
         val isFormValid = formValidator.validateForm()
 
         return isTosValid && isPaymentMethodValid && isFormValid &&
-            paymentDetails.get().let { it == null || it.isValid } &&
             (cashback == null || cashback.isValid())
     }
 

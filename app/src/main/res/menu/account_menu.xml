@@ -2,21 +2,12 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item
-        android:id="@+id/account_menu_gsc"
-        android:icon="@null"
-        android:orderInCategory="10"
-        android:title="@string/account_menu_general_sales_conditions"
-        android:visible="false"
-        app:showAsAction="never" />
-
-    <item
-        android:id="@+id/account_menu_cgv_itm"
-        android:icon="@null"
-        android:orderInCategory="10"
-        android:title="@string/account_menu_general_sales_conditions_itm"
-        android:visible="false"
-        app:showAsAction="never" />
+    <item android:id="@+id/account_menu_cgv_itm"
+          android:icon="@null"
+          android:orderInCategory="10"
+          android:title="@string/account_menu_general_sales_conditions_itm"
+          android:visible="false"
+          app:showAsAction="never"/>
 
     <item
         android:id="@+id/account_menu_cgv_mkp"

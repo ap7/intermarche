@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -34,13 +33,11 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
@@ -415,38 +412,15 @@ class ShoppingCartViewModel(
 
     private fun buildCheckoutConflicts(): CommonConflictFoundException {
         val conflict = CheckoutConflicts(
-            invalidAdvantagesProducts = emptyList(),
-            noStockProducts = emptyList(),
-            unavailableProducts = shoppingCart.getItems(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
-                .filter {
-                    !it.product.isAvailable
-                }.map {
-                    it.product.getIdProduct()
-                }
+            invalidAdvantagesProducts = emptyList(), noStockProducts = emptyList(),
+            unavailableProducts = shoppingCart.getItems(ALL).filter {
+                !it.product.isAvailable
+            }.map {
+                it.product.getIdProduct()
+            }
         )
 
-        return if (FeatureFlippingConfig.isMkpV2Enabled())
-            ShoppingCartConflictFoundException(
-                synchronizedItems = FilledSynchronizedItems(
-                    ZonedDateTime.now(),
-                    emptyList(),
-                    null,
-                    null,
-                    false,
-                    0.0,
-                    null,
-                    conflict = conflict
-                ),
-                errorBody = null,
-                throwable = Throwable("build checkout conflicts"),
-                message = "build checkout conflicts"
-            )
-        else ValidationShoppingCartConflictFoundException(
-            DeliveryMethods(conflict = conflict),
-            throwable = Throwable("build checkout conflicts"),
-            errorBody = null,
-            message = "build checkout conflicts"
-        )
+        return ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), errorBody = null, throwable = Throwable("build checkout conflicts"), message = "build checkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
@@ -580,7 +554,7 @@ abstract class BaseShoppingCartViewModel(
                 ITM -> shoppingCart.countUniqueItm
                 ALL -> shoppingCart.getItems(ALL).count()
             },
-            if (FeatureFlippingConfig.isMkpV2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get()
+            totalCartValorization
         )
     }
 

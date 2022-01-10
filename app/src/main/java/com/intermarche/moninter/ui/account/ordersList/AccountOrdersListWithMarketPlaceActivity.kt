@@ -17,8 +17,9 @@ class AccountOrdersListWithMarketPlaceActivity :
     TagManagerInterfaceOrderList {
 
     companion object {
-        fun createIntent(source: Context) =
-            source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
+        const val DETAIL_REQUEST_CODE = 1001
+
+        fun createIntent(source: Context) = source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

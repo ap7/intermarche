@@ -21,7 +21,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -106,16 +105,10 @@ class PaymentViewModelTest {
         given(itmReductionsUseCase.getVouchersAvailableAmount()).willReturn(Single.just(0.0))
 
         viewModel = PaymentViewModel(
-            userProfile,
-            itmReductionsUseCase,
-            paymentMethodUseCase = paymentMethodUseCase,
-            totalCommandUseCase = totalCommandUseCase,
-            checkoutAddressesUseCase = checkoutAddressesUseCase,
-            paymentUseCase = paymentUseCase,
-            getOrderValidationUseCase = getOrderValidationUseCase,
+            userProfile, itmReductionsUseCase, paymentMethodUseCase = paymentMethodUseCase,
+            totalCommandUseCase = totalCommandUseCase, checkoutAddressesUseCase = checkoutAddressesUseCase, paymentUseCase = paymentUseCase, getOrderValidationUseCase = getOrderValidationUseCase,
             resources = AndroidResources(RuntimeEnvironment.application),
-            getCheckoutStockChangedUseCase = mock(),
-            formValidator = mock(),
+            getCheckoutStockChangedUseCase = mock(), formValidator = mock(),
             chooseDeliveryUseCase = mock(),
             shoppingCartSummary = mock(),
             recapUseCase = mock(),
@@ -172,9 +165,6 @@ class PaymentViewModelTest {
     fun should_not_be_valid_when_validator_says_it_is_valid_but_details_are_not_valid() {
         // Given
         given(validator.validateForm()).willReturn(true)
-        val paymentDetails = mock<PaymentDetailsViewModel>()
-        given(paymentDetails.isValid).willReturn(false)
-        viewModel.paymentDetails.set(paymentDetails)
 
         // When
         val result = viewModel.validate()

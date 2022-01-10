@@ -22,9 +22,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -129,13 +127,6 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(mockPreferences)
-        FeatureFlippingLocal.appFeatures = listOf(
-            Feature(
-                id = FeatureFlippingConfig.getMarketplaceId(),
-                name = "",
-                isEnabled = true
-            )
-        )
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(
             activity,
@@ -223,12 +214,6 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_cart() {
         // given
-        given(
-            mockPreferences.getBoolean(
-                FeatureFlippingConfig.getMarketplaceId(),
-                false
-            )
-        ).willAnswer { false }
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
         // when
         intentMapper.dispatchIntent(intent)

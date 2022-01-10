@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
@@ -36,7 +35,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
@@ -185,19 +183,10 @@ class UriToIntentMapper(
         return Single.create { emitter ->
             uri.encodedPath?.let {
                 when {
-                    it.startsWith(
-                        HOME_PATH,
-                        ignoreCase = true
-                    ) -> emitter.onSuccess(HomeActivity.createIntent(activity))
-                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(
-                        SearchBarCodeScannerActivity.createIntent(activity)
-                    )
-                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(
-                        StoreLocatorActivity.createIntent(activity)
-                    )
-                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(
-                        FeedbackActivity.createIntent(activity, uri.lastPathSegment)
-                    )
+                    it.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(SearchBarCodeScannerActivity.createIntent(activity))
+                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
+                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity, uri.lastPathSegment))
                     it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(
                         ShoppingCartActivity.createIntent(activity)
                     )
@@ -578,11 +567,7 @@ class UriToIntentMapper(
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled()) {
-                emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
-            } else {
-                emitter.onSuccess(AccountOrdersActivity.createIntent(activity))
-            }
+            emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
         } else {
             emitter.onSuccess(AccountActivity.createIntent(activity, true))
         }

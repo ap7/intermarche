@@ -126,12 +126,7 @@ class AccountConnectedFragment : BaseFragment() {
         binding = AccountConnectedFragmentBinding.inflate(inflater, container, false)
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
-            val intent =
-                if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled()) {
-                    AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
-                } else {
-                    AccountOrdersActivity.createIntent(safeActivity)
-                }
+            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
             startActivity(intent)
         }
         return binding.root
@@ -242,12 +237,7 @@ class AccountConnectedFragment : BaseFragment() {
     private fun initViews() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener {
-            val intent =
-                if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled()) {
-                    AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
-                } else {
-                    AccountOrdersActivity.createIntent(it.context)
-                }
+            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
             startActivity(intent)
         }
         meansOfPaymentGroup.apply {

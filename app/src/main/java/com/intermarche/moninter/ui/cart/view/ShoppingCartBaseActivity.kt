@@ -14,7 +14,6 @@ import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -556,24 +555,20 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             invalidateOptionsMenu()
             shoppingCartView.onRecommendationSet()
         } else {
-            val cartSummary =
-                viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
+            val cartSummary = viewModel.getCartSummary(ALL)
             injector.initializeCheckoutComponent(deliveries, cartSummary)
             viewModel.saveStartCheckoutTime()
             val itmDeliveries = deliveries.itmDeliveryMethods
             val mkpDeliveries = deliveries.mkpDeliveryMethods
-            if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
-                    DeliveryMethodsActivity.createIntent(this)
-                } else {
-                    if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 && !mkpDeliveries.values.all { it.isEmpty() }) {
-                        PackagesSellerActivity.createIntent(this)
-                    } else {
-                        null
-                    }
-                }
-            } else {
+
+            if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
                 DeliveryMethodsActivity.createIntent(this)
+            } else {
+                if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 && !mkpDeliveries.values.all { it.isEmpty() }) {
+                    PackagesSellerActivity.createIntent(this)
+                } else {
+                    null
+                }
             }?.let {
                 var nextStepIntent = it
                 if (viewModel.isPresentAlcoholProduct() && FeatureFlippingConfig.isMlAlcoolEnabled()) {
@@ -586,7 +581,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 }
 
                 tagManager.sendEnterCheckout(
-                    if (FeatureFlippingConfig.isMkpV2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
+                    viewModel.shoppingCart.getSnapShotCartTotalPrice(),
                     viewModel.shoppingCart.count(),
                     viewModel.shoppingCart.cartId,
                     viewModel.shoppingCart.getItems().flatMap { it.toList() }
@@ -669,38 +664,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                     iconId = R.drawable.img_warning
                 )
             }
-            is ValidationShoppingCartConflictFoundException -> {
-                val deliveryMethods = throwable.deliveryMethods
-                deliveryMethods?.conflict?.let {
-                    if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
-                        resolveNextStep(
-                            Deliveries(itmDeliveryMethods = deliveryMethods),
-                            emptyList()
-                        )
-                    } else {
-                        goTo(
-                            CheckoutConflictActivity.createIntent(
-                                this,
-                                deliveries = Deliveries(itmDeliveryMethods = deliveryMethods)
-                            ),
-                            COMPLETE_CONFLICT_DELETION_CODE
-                        )
-                    }
-                } ?: kotlin.run {
-                    displayCommonError(throwable)
-                }
-            }
-
-            is ShoppingCartConflictFoundException -> {
-                if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    manageConflicts(throwable)
-                } else goTo(
-                    CheckoutConflictActivity.createIntent(
-                        this,
-                        throwable.synchronizedItems.conflict
-                    )
-                )
-            }
+            is ShoppingCartConflictFoundException -> manageConflicts(throwable)
 
             else -> {
                 displayCommonError(throwable)

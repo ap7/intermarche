@@ -175,7 +175,6 @@ import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewMo
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
@@ -1530,27 +1529,6 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             tagManager = tagManager,
             tagContext = tagContext
-        )
-    }
-
-    @Provides
-    fun provideTwoShoppingCartViewModel(
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
-        userStoresManager: UserStoresManager,
-        locale: Locale,
-        getDeliveriesUseCase: GetDeliveriesUseCase,
-        androidResources: AndroidResources,
-        tagContext: TagContext
-    ): TwoShoppingCartViewModel {
-        return TwoShoppingCartViewModel(
-            shoppingCart,
-            userSession,
-            userStoresManager,
-            locale,
-            getDeliveriesUseCase,
-            androidResources,
-            tagContext
         )
     }
 

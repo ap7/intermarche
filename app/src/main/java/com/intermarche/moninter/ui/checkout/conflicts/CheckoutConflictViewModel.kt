@@ -6,17 +6,14 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.isNull
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
@@ -26,14 +23,12 @@ import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
-import com.intermarche.moninter.ui.checkout.UiCartFooter
-import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.views.FooterCartView
-import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.ui.widget.CartFooterView
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
+import kotlin.collections.ArrayList
 import timber.log.Timber
 
 class CheckoutConflictViewModel(
@@ -41,7 +36,7 @@ class CheckoutConflictViewModel(
     private val androidResources: AndroidResources,
     private val locale: Locale = Locale.getDefault(),
     private val deliveries: Deliveries?,
-    private val footerCartView: FooterCartView,
+    private val footerCartView: CartFooterView,
     userSession: UserSession,
     tagContext: TagContext,
     private val conflict: CheckoutConflicts
@@ -59,7 +54,7 @@ class CheckoutConflictViewModel(
 
     fun updateData() {
         compositeDisposable.clear()
-        compositeDisposable += shoppingCart.observeItems(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
+        compositeDisposable += shoppingCart.observeItems(ALL)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ onSuccess() }, ::handleError)
@@ -86,16 +81,11 @@ class CheckoutConflictViewModel(
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
             unavailableProductsList.value = productsList
-            val totalPrice =
-                if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm
-            val totalItemsCount =
-                if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalItemsCount() else shoppingCart.countUniqueItm
-            val shoppingCartSummary = ShoppingCartSummary(totalPrice, totalItemsCount)
-            val uiCartFooter: UiCartFooter =
-                shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
-            val totalPriceFormatted =
-                PriceFormatter.format(locale, currency, totalPrice, round = true)
-            footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
+            val totalPrice = shoppingCart.getTotalCartsPrice()
+            val totalItemsCount = shoppingCart.getTotalItemsCount()
+
+            footerCartView.setTotalProducts(totalItemsCount)
+            footerCartView.setTotalPrice(totalPrice)
         }
     }
 
@@ -180,7 +170,7 @@ class CheckoutConflictViewModelFactory(
 
     fun supply(
         deliveries: Deliveries?,
-        footerCartView: FooterCartView,
+        footerCartView: CartFooterView,
         tagContext: TagContext,
         conflicts: CheckoutConflicts
     ) = CheckoutConflictViewModel(

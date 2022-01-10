@@ -95,17 +95,12 @@ open class ProductItemViewModel(
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
-    val urlPicto1 =
-        if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
-    val urlPicto2 =
-        if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
-    val urlPicto3 =
-        if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
-    val deliveryVisibility = cellModel.marketPlaceDelivery != null &&
-        (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
+    val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
+    val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
+    val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val mkpDelivery = cellModel.marketPlaceDelivery
-    val mkpSellerVisibility = cellModel.marketPlaceSeller != null &&
-        (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled())
+    val mkpSellerVisibility = cellModel.marketPlaceSeller != null
     val mkpSeller = cellModel.marketPlaceSeller
 
     val origin = cellModel.productOrigin

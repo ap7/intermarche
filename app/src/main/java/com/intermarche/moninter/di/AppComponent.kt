@@ -38,7 +38,6 @@ import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -61,7 +60,6 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneD
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
-import com.intermarche.moninter.ui.account.ordersList.PlaceholderMarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.resetPassword.EmailConfirmationResetPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordConfirmationActivity
@@ -72,11 +70,9 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
-import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivityV2
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -185,7 +181,6 @@ interface AppComponent {
     fun inject(activity: AccountSavThemesActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
-    fun inject(activity: AccountOrdersActivity)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: ScanHistoryActivity)
@@ -265,10 +260,8 @@ interface AppComponent {
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: MarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
-    fun inject(placeholderMarketPlaceOrdersListFragment: PlaceholderMarketPlaceOrdersListFragment)
 
     fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
-    fun inject(activity: TwoShoppingCartActivity)
     fun inject(activity: HomeCustomisationActivity)
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)
@@ -304,7 +297,6 @@ interface AppComponent {
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
     fun inject(tosFragment: TosFragment)
     fun inject(tosActivity: TosActivity)
-    fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
     fun inject(activity: ScanStoreNoEcommerceEmptyStateActivity)
     fun inject(productQuickViewFragment: ProductQuickViewFragment)
     fun inject(productDetailsFragment: ProductDetailsFragment)

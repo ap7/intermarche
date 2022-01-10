@@ -160,17 +160,6 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_query_to_with_mkp_on_mkp_v2_off_json() {
-        // Given
-        val data = Data()
-        given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { false }
-
-        // Then
-        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
-    }
-
-    @Test
     fun should_map_query_to_with_mkp_off_mkp_v2_on_json() {
         // Given
         val data = Data()

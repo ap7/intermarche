@@ -128,12 +128,6 @@ class ProductDetailsViewModelFactory(
         stoFormat: StoFormat?,
         openedFrom: OpenedFrom? = null
     ): ProductDetailsViewModel {
-
-        if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMkpV2Enabled()) {
-            product.marketPlace = null
-            product.isMarketPlace = false
-        }
-
         return ProductDetailsViewModel(
             storesManager,
             shoppingCart,

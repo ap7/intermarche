@@ -14,8 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FragmentInterMarcheOrderListBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity.Companion
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -70,10 +68,7 @@ class InterMarcheOrderListFragment : BaseFragment() {
         binding.model?.listener = object : AccountOrdersViewModel.Listener {
             override fun onClick(order: OrderPlaced) {
                 if (isAdded) {
-                    goTo(
-                        OrderDetailActivity.createIntent(requireActivity(), order),
-                        AccountOrdersActivity.DETAIL_REQUEST_CODE
-                    )
+                    goTo(OrderDetailActivity.createIntent(requireActivity(), order), AccountOrdersListWithMarketPlaceActivity.DETAIL_REQUEST_CODE)
                 }
             }
 
@@ -102,7 +97,9 @@ class InterMarcheOrderListFragment : BaseFragment() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == Companion.DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+        if (requestCode == AccountOrdersListWithMarketPlaceActivity.DETAIL_REQUEST_CODE &&
+            resultCode == Activity.RESULT_OK
+        ) {
             accountOrderViewModel.refreshData()
             if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
                 activity?.displaySnackbar(

@@ -93,7 +93,7 @@ class ShoppingCart(
 
     val totalPriceMkp: Double
         get() {
-            if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMkpV2Enabled()) {
+            if (!FeatureFlippingConfig.isMkpV2Enabled()) {
                 return 0.0
             }
             val localItem = filterItems(includeNoStock = false, cartType = MKP)

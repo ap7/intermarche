@@ -157,12 +157,6 @@
       "isEnabled": true
     },
     {
-      "id": "marketplace",
-      "name": "Marketplace",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "mise_a_jour_des_donnees_consomieux",
       "name": "Mise à jour des données ConsoMieux",
       "description": "",

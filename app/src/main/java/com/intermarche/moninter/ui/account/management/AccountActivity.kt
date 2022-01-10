@@ -149,12 +149,8 @@ class AccountActivity :
         menuInflater.inflate(R.menu.account_menu, menu)
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
-                if (FeatureFlippingConfig.isMkpV2Enabled()) {
-                    menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
-                    menu.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
-                } else {
-                    menu.findItem(R.id.account_menu_gsc)?.isVisible = true
-                }
+                menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
+                menu.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
             }
         }
         return super.onCreateOptionsMenu(menu)
@@ -164,7 +160,6 @@ class AccountActivity :
         when (item.itemId) {
             R.id.account_menu_legal_notice -> goToCGU()
             R.id.account_menu_personal_data -> goToCookies()
-            R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
             R.id.account_menu_cgv_mkp -> openCustomTab(BuildConfig.TOS_MKP_URL)
             R.id.account_menu_cgv_itm -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
             R.id.account_menu_user_consent_data -> consentManager.showConsentManagementCenter()

@@ -9,20 +9,17 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -30,7 +27,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.shopping_cart_activity.*
 
 class CheckoutConflictActivity :
     BaseActivity(R.layout.checkout_conflict_activity),
@@ -87,7 +83,7 @@ class CheckoutConflictActivity :
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(
-            view = shopping_cart_snackbar_container,
+            view = bindings.shoppingCartSnackbarContainer,
             messageResId = R.string.shopping_cart_cancel_deletion_message,
             actionResId = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
@@ -101,12 +97,7 @@ class CheckoutConflictActivity :
 
         val deliveries = intent?.getParcelableExtra<Deliveries>(DELIVERIES_PARAM)
 
-        val checkoutConflicts: CheckoutConflicts? = if (FeatureFlippingConfig.isMkpV2Enabled()) {
-            intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
-        } else {
-            intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
-                ?: deliveries?.itmDeliveryMethods?.conflict
-        }
+        val checkoutConflicts: CheckoutConflicts? = intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
 
         if (checkoutConflicts != null) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -115,11 +106,10 @@ class CheckoutConflictActivity :
             viewModel = getViewModel {
                 vmFactory.supply(
                     deliveries = deliveries,
-                    footerCartView = FooterCartView(
-                        findViewById(id.shopping_cart_footer),
-                        actionNameResource = R.string.checkout_conflict_validation,
-                        actionCart = ::onNextButtonClick
-                    ),
+                    footerCartView = bindings.shoppingCartV2Footer.apply {
+                        setLifecycleOwner(this@CheckoutConflictActivity)
+                        setNextText(R.string.checkout_conflict_validation, ::onNextButtonClick)
+                    },
                     tagContext = tagContext,
                     conflicts = checkoutConflicts
                 )
@@ -189,7 +179,7 @@ class CheckoutConflictActivity :
     private fun onDeleteUnavailableItems() {
         val undoRemove = viewModel.deleteUnavailableItems()
         displaySnackbar(
-            view = shopping_cart_snackbar_container,
+            view = bindings.shoppingCartSnackbarContainer,
             messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
             actionResId = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
@@ -263,7 +253,7 @@ class CheckoutConflictActivity :
                 displaySnackbar(
                     messageResId = R.string.product_replace_success,
                     duration = Snackbar.LENGTH_LONG,
-                    view = shopping_cart_snackbar_container
+                    view = bindings.shoppingCartSnackbarContainer
                 )
             }
         }

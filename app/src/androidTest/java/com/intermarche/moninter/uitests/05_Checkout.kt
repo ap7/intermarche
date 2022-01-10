@@ -1,7 +1,6 @@
 package com.intermarche.moninter.uitests
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity

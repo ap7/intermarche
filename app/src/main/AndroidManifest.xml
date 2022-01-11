@@ -422,10 +422,6 @@
             android:name=".ui.account.management.discount.AccountDiscountsActivity"
             android:label="@string/account_discounts_title"
             android:screenOrientation="sensorPortrait" />
-        <activity
-            android:name=".ui.galleries.GalleriesActivity"
-            android:label="@string/home_shop_promotions"
-            android:screenOrientation="sensorPortrait" />
 
         <activity
             android:name=".ui.cart.view.CartItemCommentActivity"
@@ -649,6 +645,11 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.resetPassword.NewPasswordConfirmationActivity"
+            android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.galleries.GalleriesActivity"
+            android:label="@string/home_shop_promotions"
             android:screenOrientation="sensorPortrait" />
 
 

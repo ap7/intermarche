@@ -20,7 +20,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class ScanHistoryActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.scan_history_activity, Type.FAVOURITES),
+    NavigableShoppingCartToolbarActivity(R.layout.generic_activity_compose, Type.FAVOURITES),
     QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
@@ -31,7 +31,7 @@ class ScanHistoryActivity :
     lateinit var factory: ScanHistoryViewModelFactory
     private val viewModel by viewModels<ScanHistoryViewModel> { factory }
 
-    override val bindings by bind<ScanHistoryActivityBinding>(R.id.scan_history_layout)
+    override val bindings by bind<ScanHistoryActivityBinding>(R.id.generic_layout_compose)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)

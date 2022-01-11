@@ -90,10 +90,10 @@ import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
+import javax.inject.Inject
 
 class SearchActivity :
     NavigableActivity(
@@ -440,65 +440,65 @@ class SearchActivity :
         disposables += viewModel.observeNetworkInfo()
             .filter { !it.isConnected }
             .subscribe({
-                snackbars += displaySnackbar(
-                    view = contentView,
-                    messageResId = R.string.search_snackbar_no_network,
-                    actionResId = R.string.search_snackbar_cta_ok,
-                    duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                        snackbar.dismiss()
-                    }
-                )
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeNetworkInfo()"
-                )
-            })
+                           snackbars += displaySnackbar(
+                               view = contentView,
+                               messageResId = R.string.search_snackbar_no_network,
+                               actionResId = R.string.search_snackbar_cta_ok,
+                               duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                                   snackbar.dismiss()
+                               }
+                           )
+                       }, {
+                           Timber.e(it)
+                           CrashlyticsExceptionReporter.reportNotFatalException(
+                               it,
+                               "${this::class.java.simpleName}.observeNetworkInfo()"
+                           )
+                       })
         if (!blockReload) {
             disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                    snackbars.forEach { it.dismiss() }
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            tagContext.updateSearchResult(
-                                totalPageNumber = productList.totPageCount,
-                                totalResult = productList.totalProductCount
-                            )
-                            tagManager.trackScreenCriteo(StoSearchPage)
-                            val selectedFilters =
-                                viewModel.filters.filter { it.state == Query.FilterState.SELECTED }
-                                    ?: emptyList()
-                            tagFilters(selectedFilters)
-                            searchViewManager.setData(
-                                totalItemCount = productList.totalProductCount,
-                                selectedFilters = selectedFilters,
-                                items = productList.products,
-                                recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
+                               snackbars.forEach { it.dismiss() }
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       tagContext.updateSearchResult(
+                                           totalPageNumber = productList.totPageCount,
+                                           totalResult = productList.totalProductCount
+                                       )
+                                       tagManager.trackScreenCriteo(StoSearchPage)
+                                       val selectedFilters =
+                                           viewModel.filters.filter { it.state == Query.FilterState.SELECTED }
+                                               ?: emptyList()
+                                       tagFilters(selectedFilters)
+                                       searchViewManager.setData(
+                                           totalItemCount = productList.totalProductCount,
+                                           selectedFilters = selectedFilters,
+                                           items = productList.products,
+                                           recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
 //                                                                     When we add it to search, uncomment this line
 //                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
-                                containsAlcoholBanner = false
-                            )
-                            tagManager.sendFinishDisplayProductsBySearch()
-                            tagManager.tagScreenView(this, screenName)
-                            manageButterFly(selectedFilters)
-                        }
-                        state.error -> {
-                            tagContext.updateSearchResult(0, 0)
-                            tagManager.trackScreenCriteo(StoSearchPage)
-                            tagManager.tagScreenView(this, screenName)
-                            handleError(state.asError())
-                        }
-                        state.loading -> searchViewManager.onLoading()
-                    }
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(
-                        it,
-                        "${this::class.java.simpleName}.viewModel.searchResults()"
-                    )
-                })
+                                           containsAlcoholBanner = false
+                                       )
+                                       tagManager.sendFinishDisplayProductsBySearch()
+                                       tagManager.tagScreenView(this, screenName)
+                                       manageButterFly(selectedFilters)
+                                   }
+                                   state.error -> {
+                                       tagContext.updateSearchResult(0, 0)
+                                       tagManager.trackScreenCriteo(StoSearchPage)
+                                       tagManager.tagScreenView(this, screenName)
+                                       handleError(state.asError())
+                                   }
+                                   state.loading -> searchViewManager.onLoading()
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(
+                                   it,
+                                   "${this::class.java.simpleName}.viewModel.searchResults()"
+                               )
+                           })
         } else {
             blockReload = false
         }
@@ -531,62 +531,62 @@ class SearchActivity :
         val userAgent = this.getXanderUserAgent()
         disposables += viewModel.fetchDyptique(selectedFilters, userAgent)
             .subscribe({ dyptique ->
-                dyptiqueViewModel?.dispose()
-                dyptiqueViewModel = DyptiqueViewModel(
-                    dyptique = dyptique,
-                    shoppingCart = viewModel.shoppingCart,
-                    androidResources = AndroidResources(this),
-                    isUserConnected = viewModel.userSession.isSignedIn(),
-                    dyptiqueListener = object : DyptiqueListener {
-                        override fun onRedirectionClicked(shopId: String) {
-                            handleShopRedirection(shopId)
-                        }
+                           dyptiqueViewModel?.dispose()
+                           dyptiqueViewModel = DyptiqueViewModel(
+                               dyptique = dyptique,
+                               shoppingCart = viewModel.shoppingCart,
+                               androidResources = AndroidResources(this),
+                               isUserConnected = viewModel.userSession.isSignedIn(),
+                               dyptiqueListener = object : DyptiqueListener {
+                                   override fun onRedirectionClicked(shopId: String) {
+                                       handleShopRedirection(shopId)
+                                   }
 
-                        override fun onShoppingCartClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            (this@SearchActivity).onShoppingCartClick(model)
-                        }
+                                   override fun onShoppingCartClick(
+                                       model: CellProductModel,
+                                       stoFormat: StoFormat?
+                                   ) {
+                                       (this@SearchActivity).onShoppingCartClick(model)
+                                   }
 
-                        override fun onShoppingCartQuantityClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onShoppingCartQuantityClick(model)
-                        }
+                                   override fun onShoppingCartQuantityClick(
+                                       model: CellProductModel,
+                                       stoFormat: StoFormat?
+                                   ) {
+                                       this@SearchActivity.onShoppingCartQuantityClick(model)
+                                   }
 
-                        override fun onAddToFavouriteListClick(
-                            product: Product,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onAddToFavouriteListClick(product)
-                        }
+                                   override fun onAddToFavouriteListClick(
+                                       product: Product,
+                                       stoFormat: StoFormat?
+                                   ) {
+                                       this@SearchActivity.onAddToFavouriteListClick(product)
+                                   }
 
-                        override fun onRecommendationClick(product: Product) {
-                        }
+                                   override fun onRecommendationClick(product: Product) {
+                                   }
 
-                        override fun onShowDetails(
-                            productItemViewModel: ProductItemViewModel,
-                            productCellLayout: ViewGroup,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onShowDetails(
-                                productItemViewModel,
-                                productCellLayout,
-                                null
-                            )
-                        }
-                    }
-                ).also {
-                    searchViewManager.productListViewManager.setDyptique(it)
-                    tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
-                }
-            }, {
-                if (it !is DyptiqueNoNeedForUpdate) {
-                    searchViewManager.productListViewManager.setDyptique(null)
-                }
-            })
+                                   override fun onShowDetails(
+                                       productItemViewModel: ProductItemViewModel,
+                                       productCellLayout: ViewGroup,
+                                       stoFormat: StoFormat?
+                                   ) {
+                                       this@SearchActivity.onShowDetails(
+                                           productItemViewModel,
+                                           productCellLayout,
+                                           null
+                                       )
+                                   }
+                               }
+                           ).also {
+                               searchViewManager.productListViewManager.setDyptique(it)
+                               tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                           }
+                       }, {
+                           if (it !is DyptiqueNoNeedForUpdate) {
+                               searchViewManager.productListViewManager.setDyptique(null)
+                           }
+                       })
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

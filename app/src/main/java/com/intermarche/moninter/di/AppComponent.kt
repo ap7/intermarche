@@ -247,7 +247,6 @@ interface AppComponent {
     fun inject(fragment: ProspectusSubFiltersFragment)
     fun inject(fragment: QuantityPickerDialog)
     fun inject(activity: CheckoutConflictActivity)
-    fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
     fun inject(activity: EmailActivationActivity)
     fun inject(fragment: TimeSlotsFragment)
@@ -325,4 +324,5 @@ interface AppComponent {
     fun inject(activity: NewPasswordActivity)
     fun inject(activity: NewPasswordConfirmationActivity)
     fun inject(activity: OCRActivity)
+    fun inject(activity: GalleriesActivity)
 }

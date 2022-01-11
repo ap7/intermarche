@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.ContentScale.Companion
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
@@ -27,7 +29,8 @@ fun LoadImage(
     url: String?,
     placeholderRes: Int? = null,
     errorRes: Int? = null,
-    grayScale: Boolean = false
+    grayScale: Boolean = false,
+    contentScale: ContentScale = ContentScale.Fit
 ) {
     val colorFilter = if (grayScale) ColorFilter.colorMatrix(grayScaleMatrix) else null
     if (LocalInspectionMode.current) {
@@ -40,6 +43,7 @@ fun LoadImage(
             contentDescription = "",
             modifier = modifier,
             colorFilter = colorFilter,
+            contentScale = contentScale
         )
     } else {
         LoadImageWithGlide(
@@ -52,7 +56,8 @@ fun LoadImage(
                 bitmap = imageRes,
                 contentDescription = "",
                 modifier = modifier,
-                colorFilter = colorFilter
+                colorFilter = colorFilter,
+                contentScale = contentScale
             )
         }
     }

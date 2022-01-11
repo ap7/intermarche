@@ -1393,9 +1393,6 @@ class AppModule(private val application: Application) {
     ): GalleriesViewModelFactory {
         return GalleriesViewModelFactory(
             interactor = galleriesInteractor,
-            shoppingCart = shoppingCart,
-            storesManager = storesManager,
-            locale = locale
         )
     }
 

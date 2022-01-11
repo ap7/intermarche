@@ -51,6 +51,11 @@ fun MonInterTheme(content: @Composable () -> Unit) {
                 color = ItmColors.grey900
             ),
 
+            h3 = TextStyle(
+                fontFamily = boldIntermarche,
+                fontSize = 16.sp
+            ),
+
             h4 = TextStyle(
                 fontFamily = boldOpen,
                 fontSize = 13.sp

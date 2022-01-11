@@ -1,0 +1,57 @@
+package com.intermarche.moninter.ui.galleries
+
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.ui.shared.composable.EmptyState
+import com.intermarche.moninter.ui.shared.composable.Loader
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+
+@Composable
+fun ShopListScreen(
+    viewModel: GalleriesViewModel,
+    onRetry: () -> Unit,
+) {
+    Surface {
+        val shopList = viewModel.shopList.observeAsState(emptyList())
+        val loading = viewModel.loadingShoplist.observeAsState(true)
+        val error = viewModel.error.observeAsState(null)
+        error.value?.let {
+            EmptyState(
+                title = it.toCommonErrorStringRes(),
+                desc = null,
+                primaryActionLabel = string.retry,
+                primaryAction = { onRetry() }
+            )
+        } ?: run {
+            when {
+                loading.value -> {
+                    Loader()
+                }
+                shopList.value.isEmpty() -> {
+                    EmptyState(
+                        desc = string.shop_no_product,
+                        primaryActionLabel = string.usual_products_empty_state_action,
+                        primaryAction = { onRetry() }
+                    )
+                }
+                else -> {
+                    LazyColumn {
+                        itemsIndexed(
+                            items = shopList.value ?: emptyList()
+                        ) { _, shop ->
+                            ShopListItem(shop = shop,
+                                         onItemClick = {
+                                             viewModel.listener?.openNewShop(shop)
+                                         })
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}

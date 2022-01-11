@@ -5,14 +5,14 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
-import com.intermarche.moninter.databinding.GalleriesActivityBinding
+import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableActivity.Type.SHELVES
+import com.intermarche.moninter.ui.NavigableActivity.Type.STORE
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
-import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -21,15 +21,16 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : NavigableShoppingCartToolbarActivity(
-    layoutId = R.layout.galleries_activity,
-    type = NavigableActivity.Type.STORE,
+    layoutId = R.layout.generic_activity_compose,
+    type = STORE,
     isRootActivity = false
 ) {
 
     @Inject
     lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
-    override val bindings by bind<GalleriesActivityBinding>(R.id.galleries_activity)
+
+    override val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
 
     companion object {
         const val EXTRAS_IS_FROM_UNIVERSES = "extra_is_from_universes"
@@ -40,11 +41,12 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
 
-        injector.appComponent().inject(this)
         viewModel = getViewModel { viewModelFactory.supply() }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         intent?.extras?.let {
             val isFromUniverses = it.getBoolean(EXTRAS_IS_FROM_UNIVERSES, false)
             if (isFromUniverses) {
@@ -52,7 +54,13 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
                 initBottomBar()
             }
         }
-        bindings.model = viewModel
+
+        bindings.composeGallerie.setContent {
+            MonInterTheme {
+                ShopListScreen(viewModel) { viewModel.refreshData() }
+            }
+        }
+
     }
 
     override fun onResume() {
@@ -81,9 +89,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
             )
         }
 
-        override fun onSearch() {
-            goTo(SearchActivity.createIntent(this@GalleriesActivity))
-        }
+
     }
 
     override fun onSupportNavigateUp() = handleBack().let { true }

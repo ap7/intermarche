@@ -352,6 +352,12 @@
       "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
       "isEnabled": true
+    },
+    {
+      "id": "tech_rubricage_compte",
+      "name": "rubricage compte",
+      "description": "refonte rubricage compte",
+      "isEnabled": false
     }
   ]
 }

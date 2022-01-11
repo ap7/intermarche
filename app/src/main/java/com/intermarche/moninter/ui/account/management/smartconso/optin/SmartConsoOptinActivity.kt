@@ -42,7 +42,7 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                     when (it) {
                         is OPTIN -> Timber.e("redirection unknown")
                         is ONBORDING -> {
-                            goTo(SmartConsoOnBoardingActivity.createIntent(this@SmartConsoOptinActivity))
+                            goTo(SmartConsoOnBoardingActivity.createIntent(this@SmartConsoOptinActivity, null))
                             finish()
                         }
                         is QUESTIONNAIRE -> {

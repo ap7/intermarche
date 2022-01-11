@@ -70,6 +70,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     val forceRefreshPosition = MutableLiveData<Int>()
 
     private var lastPositionViewed = 0
+    private var answersUpdated = false
 
     val refreshFilters = MutableLiveData<SmartConsoPreferencesQuestionnaireFilters>().apply {
         value = SmartConsoPreferencesQuestionnaireFilters()
@@ -221,6 +222,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
 
     @SuppressLint("CheckResult")
     private fun storeAnswer(answer: SmartConsoPreferencesAnsweredValue) {
+        answersUpdated = true
         if (!answersFilled.containsKey(answer.questionId)) {
             answersFilled[answer.questionId] = answer
         }
@@ -232,14 +234,16 @@ class SmartConsoPreferencesQuestionnaireViewModel(
     }
 
     fun sendAnswers() {
-        compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
-            questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
-                ?: 0
-        ).subscribe({
-            Timber.d("All prefs answers sent with success")
-        }, {
-            Timber.e("Error while sending current answers")
-        })
+        if (answersUpdated) {
+            compositeDisposable += smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
+                questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
+                    ?: 0
+            ).subscribe({
+                Timber.d("All prefs answers sent with success")
+            }, {
+                Timber.e("Error while sending current answers")
+            })
+        }
     }
 
     //endregion

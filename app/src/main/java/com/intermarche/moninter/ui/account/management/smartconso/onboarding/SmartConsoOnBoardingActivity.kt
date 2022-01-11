@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SM
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
@@ -72,28 +73,26 @@ class SmartConsoOnBoardingActivity :
                 if (nextPosition < (pager?.adapter?.itemCount ?: 0)) {
                     pager.currentItem = nextPosition
                 } else {
-                    goTo(
-                        SmartConsoPreferencesQuestionnaireActivity.createIntent(
-                            this,
-                            smartConsoPreferences = null
-                        )
-                    )
-                    finish()
+                    goToQuestionnaire()
                 }
             }
         )
         viewModel.skipClicked.observe(
             this,
             Observer {
-                goTo(
-                    SmartConsoPreferencesQuestionnaireActivity.createIntent(
-                        this,
-                        smartConsoPreferences = null
-                    )
-                )
-                finish()
+               goToQuestionnaire()
             }
         )
+    }
+
+    private fun goToQuestionnaire() {
+        goTo(
+            SmartConsoPreferencesQuestionnaireActivity.createIntent(
+                this,
+                smartConsoPreferences = (intent.getParcelableExtra(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences)
+            )
+        )
+        finish()
     }
 
     override fun sendScreenTag() {
@@ -120,7 +119,9 @@ class SmartConsoOnBoardingActivity :
 /* ***************** */
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<SmartConsoOnBoardingActivity>()
+        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) = source.intentFor<SmartConsoOnBoardingActivity>().apply {
+            putExtra(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+        }
     }
 }
 

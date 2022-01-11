@@ -19,9 +19,9 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
         private const val TIME_OUT_USABILA = 5000L
 
         fun createIntent(context: Context, formID: String?) =
-                context.intentFor<FeedbackActivity>().apply {
-                    putExtra(ARG_FORM_ID, formID)
-                }
+            context.intentFor<FeedbackActivity>().apply {
+                putExtra(ARG_FORM_ID, formID)
+            }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,12 +45,12 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
         }
         countDownTimerUsabilaLoader?.start()
         forceLoadUsabilla(
-                intent.getStringExtra(ARG_FORM_ID) ?: "",
-                onLoadFail = { finish() },
-                onLoaded = {
-                    isUsabilaFeedBackFragmentLoaded = true
-                },
-                onFragmentDismissed = { finish() }
+            intent.getStringExtra(ARG_FORM_ID) ?: "",
+            onLoadFail = { finish() },
+            onLoaded = {
+                isUsabilaFeedBackFragmentLoaded = true
+            },
+            onFragmentDismissed = { finish() }
         )
     }
 

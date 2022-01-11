@@ -696,11 +696,11 @@ abstract class BaseActivity(
     }
 
     fun forceLoadUsabilla(
-            formId: String,
-            onLoadFail: () -> Unit = {},
-            screenShot: Bitmap? = null,
-            onLoaded: () -> Unit = {},
-            onFragmentDismissed: () -> Unit = {}
+        formId: String,
+        onLoadFail: () -> Unit = {},
+        screenShot: Bitmap? = null,
+        onLoaded: () -> Unit = {},
+        onFragmentDismissed: () -> Unit = {}
     ) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()

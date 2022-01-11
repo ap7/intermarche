@@ -43,7 +43,9 @@
             visible="@{!model.hasLoyalty}"
             tools:visibility="gone">
 
-            <include layout="@layout/home_no_loyalty" />
+            <include
+                layout="@layout/home_no_loyalty"
+                bind:model="@{model}" />
         </androidx.cardview.widget.CardView>
     </FrameLayout>
 </layout>

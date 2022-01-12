@@ -57,7 +57,18 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
 
         bindings.composeGallerie.setContent {
             MonInterTheme {
-                ShopListScreen(viewModel) { viewModel.refreshData() }
+                ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
+                    tagManager.sendGallerieClickECom(this@GalleriesActivity, shopItemClicked, RAYON)
+                    goTo(
+                        ShopActivity.createIntent(
+                            this@GalleriesActivity,
+                            shopItemClicked.shopId,
+                            shopItemClicked.images.headerImageUrl
+                        )
+                    )
+                }, onRetry = {
+                    viewModel.refreshData()
+                })
             }
         }
 
@@ -77,19 +88,6 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
         override fun onLoadFinished(shops: List<HomeShop>) {
             tagManager.sendGalleriesECom(this@GalleriesActivity, shops, RAYON)
         }
-
-        override fun openNewShop(shop: HomeShop) {
-            tagManager.sendGallerieClickECom(this@GalleriesActivity, shop, RAYON)
-            goTo(
-                ShopActivity.createIntent(
-                    this@GalleriesActivity,
-                    shop.shopId,
-                    shop.images.headerImageUrl
-                )
-            )
-        }
-
-
     }
 
     override fun onSupportNavigateUp() = handleBack().let { true }

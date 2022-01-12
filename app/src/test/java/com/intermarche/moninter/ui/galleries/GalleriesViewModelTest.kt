@@ -1,19 +1,18 @@
 package com.intermarche.moninter.ui.galleries
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
-import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
-import java.util.Locale
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -21,20 +20,16 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class GalleriesViewModelTest {
+
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
+
     @Mock
     private lateinit var interactor: GetGalleryInteractor
 
-    @Mock
-    private lateinit var shoppingCart: ShoppingCart
-
-    @Mock
-    private lateinit var storesManager: UserStoresManager
-
-    @Mock
-    private var locale: Locale = Locale.getDefault()
-
     private val viewModel by lazy {
-        GalleriesViewModel(interactor, shoppingCart, storesManager, locale)
+        GalleriesViewModel(interactor)
     }
 
     @Before
@@ -51,11 +46,11 @@ class GalleriesViewModelTest {
         viewModel.refreshData()
 
         // Then
-        assertThat(viewModel.galleriesItems).isNotNull()
-        assertThat(viewModel.galleriesItems).isNotEmpty()
-        assertThat(viewModel.galleriesItems).hasSize(2)
-        assertThat(viewModel.emptyState).isNull()
-        assertThat(viewModel.loading).isFalse()
+        assertThat(viewModel.shopList.value).isNotNull()
+        assertThat(viewModel.shopList.value).isNotEmpty()
+        assertThat(viewModel.shopList.value).hasSize(2)
+        assertThat(viewModel.loadingShoplist.value).isNull()
+        assertThat(viewModel.loadingShoplist.value).isFalse()
     }
 
     @Test
@@ -72,9 +67,9 @@ class GalleriesViewModelTest {
         viewModel.refreshData()
 
         // Then
-        assertThat(viewModel.emptyState).isNotNull()
-        assertThat(viewModel.galleriesItems).isEmpty()
-        assertThat(viewModel.loading).isFalse()
+        assertThat(viewModel.error.value).isNotNull()
+        assertThat(viewModel.shopList.value).isEmpty()
+        assertThat(viewModel.loadingShoplist.value).isFalse()
     }
 
     @Test
@@ -86,9 +81,9 @@ class GalleriesViewModelTest {
         viewModel.refreshData()
 
         // Then
-        assertThat(viewModel.emptyState).isNotNull()
-        assertThat(viewModel.galleriesItems).isEmpty()
-        assertThat(viewModel.loading).isFalse()
+        assertThat(viewModel.error.value).isNotNull()
+        assertThat(viewModel.shopList.value).isEmpty()
+        assertThat(viewModel.loadingShoplist.value).isFalse()
     }
 
     val benefits = HomeShop(

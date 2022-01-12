@@ -6,6 +6,7 @@ import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -14,6 +15,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 fun ShopListScreen(
     viewModel: GalleriesViewModel,
     onRetry: () -> Unit,
+    onItemShopClicked: (HomeShop) -> Unit,
 ) {
     Surface {
         val shopList = viewModel.shopList.observeAsState(emptyList())
@@ -44,8 +46,10 @@ fun ShopListScreen(
                             items = shopList.value ?: emptyList()
                         ) { _, shop ->
                             ShopListItem(shop = shop,
-                                         onItemClick = {
-                                             viewModel.listener?.openNewShop(shop)
+                                         onItemClick = { shopClicked: HomeShop ->
+                                             onItemShopClicked(
+                                                 shopClicked
+                                             )
                                          })
                         }
                     }

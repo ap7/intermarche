@@ -22,7 +22,6 @@ class GalleriesViewModel(
     val error: MutableLiveData<Throwable?> = MutableLiveData()
 
     interface Listener {
-        fun openNewShop(shop: HomeShop)
         fun onLoadFinished(shops: List<HomeShop>)
     }
 

@@ -222,9 +222,12 @@ class SmartConsoPrefencesRecapActivity :
                 when (it) {
                     is OPTIN -> goTo(SmartConsoOptinActivity.createIntent(this))
                     is ONBORDING -> {
-                        goTo(SmartConsoOnBoardingActivity.createIntent(
-                            this,
-                            viewModel.smartConsoPreferences))
+                        goTo(
+                            SmartConsoOnBoardingActivity.createIntent(
+                                this,
+                                viewModel.smartConsoPreferences
+                            )
+                        )
                     }
                     is QUESTIONNAIRE -> {
                         viewModel.questionnaireState.get()?.let { questionnaire ->

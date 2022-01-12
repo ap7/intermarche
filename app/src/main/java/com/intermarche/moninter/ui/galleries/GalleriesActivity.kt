@@ -71,7 +71,6 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
                 })
             }
         }
-
     }
 
     override fun onResume() {

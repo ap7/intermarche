@@ -45,17 +45,18 @@ fun ShopListScreen(
                         itemsIndexed(
                             items = shopList.value ?: emptyList()
                         ) { _, shop ->
-                            ShopListItem(shop = shop,
-                                         onItemClick = { shopClicked: HomeShop ->
-                                             onItemShopClicked(
-                                                 shopClicked
-                                             )
-                                         })
+                            ShopListItem(
+                                shop = shop,
+                                onItemClick = { shopClicked: HomeShop ->
+                                    onItemShopClicked(
+                                        shopClicked
+                                    )
+                                }
+                            )
                         }
                     }
                 }
             }
         }
-
     }
 }

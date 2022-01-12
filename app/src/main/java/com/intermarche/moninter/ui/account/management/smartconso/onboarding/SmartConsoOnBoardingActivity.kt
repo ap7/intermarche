@@ -80,7 +80,7 @@ class SmartConsoOnBoardingActivity :
         viewModel.skipClicked.observe(
             this,
             Observer {
-               goToQuestionnaire()
+                goToQuestionnaire()
             }
         )
     }

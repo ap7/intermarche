@@ -1,0 +1,237 @@
+package com.intermarche.moninter.ui.shared.views.product.filter
+
+import android.os.Build
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
+import com.intermarche.moninter.domain.product.ProductsFilters
+import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.utils.RequestState
+import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import io.reactivex.Completable
+import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.BDDMockito.given
+import org.mockito.Mock
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+class FiltersViewModelTest {
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
+
+    @Mock
+    lateinit var filtrableProductListUseCase: FiltrableProductListUseCase
+    @Mock lateinit var wordingRepository: WordingRepository
+
+    private lateinit var viewModel: FiltersViewModel
+
+    @Before
+    fun setup() {
+        ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
+        WordingServiceImp.wordingRepository = wordingRepository
+        viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.CATEGORY)
+        given(filtrableProductListUseCase.currentSort).willReturn(Sort.DEFAULT)
+    }
+
+    @Test
+    fun should_action_init_reflect_changes() {
+        // Given
+        val filterStateObservable = BehaviorSubject.create<RequestState<ProductsFilters>>()
+        given(filtrableProductListUseCase.filtersState).willReturn(filterStateObservable)
+
+        val requestState1 = RequestState.Success(data = ProductsFiltersFixtures.productsFilter1)
+
+        val loadingState = RequestState.Loading<ProductsFilters>()
+
+        val requestState2 = RequestState.Success(data = ProductsFiltersFixtures.productsFilters2)
+
+        // When
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+        val state1 = viewModel.state.value
+
+        filterStateObservable.onNext(requestState1)
+        val state2 = viewModel.state.value
+
+        filterStateObservable.onNext(loadingState)
+        val state3 = viewModel.state.value
+
+        filterStateObservable.onNext(requestState2)
+        val state4 = viewModel.state.value
+
+        // Then
+        assertEquals(FiltersViewModel.State.Init, state1)
+
+        state2!!.filters.forEach {
+            it.filters.forEach {
+                println("${it.label} ${it.state.name}")
+            }
+        }
+        assertEquals(
+            FixturesFiltersModel.stateReady1.copy(
+                filters = listOf(
+                    FixturesFiltersModel.sortGroup,
+                    FixturesFiltersModel.chipsGroup1.copy(expanded = false),
+                    FixturesFiltersModel.chipsGroup2
+                )
+            ),
+            state2
+        )
+
+        assertEquals(
+            FixturesFiltersModel.stateLoading.copy(
+                filters = listOf(
+                    FixturesFiltersModel.sortGroup,
+                    FixturesFiltersModel.chipsGroup1.copy(expanded = false),
+                    FixturesFiltersModel.chipsGroup2
+                )
+            ),
+            state3
+        )
+
+        assertEquals(
+            FixturesFiltersModel.stateReady2.copy(
+                filters = listOf(
+                    FixturesFiltersModel.sortGroup,
+                    FixturesFiltersModel.chipsGroup1.copy(expanded = false)
+                )
+            ),
+            state4
+        )
+    }
+
+    @Test
+    fun should_action_clear_filter_reset_user_selections() {
+        // Given
+        given(filtrableProductListUseCase.filtersState).willReturn(
+            Observable.just(
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
+            )
+        )
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+
+        given(filtrableProductListUseCase.resetFilterAndSort()).willReturn(Completable.complete())
+
+        // When
+        viewModel.submitAction(FiltersViewModel.Action.ClearFilters)
+
+        // Then
+        // Here means clearFilters stub were used.
+    }
+
+    @Test
+    fun should_action_show_product_navigate() {
+        // Given
+        given(filtrableProductListUseCase.filtersState).willReturn(
+            Observable.just(
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
+            )
+        )
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+
+        var eventsCount = 0
+        viewModel.singleEvent.observeForever {
+            eventsCount++
+            when (eventsCount) {
+                1 -> assertEquals(FiltersViewModel.SingleEvent.TagSendFilterButtonPressed, it.getValue())
+                2 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
+            }
+        }
+
+        viewModel.submitAction(FiltersViewModel.Action.ShowProducts)
+
+        // Then
+        assertEquals(2, eventsCount)
+    }
+
+    @Test
+    fun should_action_back_navigate() {
+        var eventsCount = 0
+        viewModel.singleEvent.observeForever {
+            eventsCount++
+            when (eventsCount) {
+                1 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
+            }
+        }
+
+        viewModel.submitAction(FiltersViewModel.Action.Back)
+
+        assertEquals(1, eventsCount)
+    }
+
+    @Test
+    fun should_action_toggle_filter_refresh_data() {
+        // Given
+        given(filtrableProductListUseCase.filtersState).willReturn(
+            Observable.just(
+                RequestState.Success(ProductsFiltersFixtures.productsFilters2)
+            )
+        )
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+
+        given(filtrableProductListUseCase.toggleFilter(QueryFixtures.filter11)).willReturn(Completable.complete())
+        viewModel.submitAction(FiltersViewModel.Action.ToggleFilter(FixturesFiltersModel.filterChips11))
+    }
+
+    @Test
+    fun should_action_expand_group_toggle_expanded() {
+        // Given
+        given(filtrableProductListUseCase.filtersState).willReturn(
+            Observable.just(
+                RequestState.Success(
+                    ProductsFiltersFixtures.productsFilter1
+                )
+            )
+        )
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+        given(filtrableProductListUseCase.filters).willReturn(ProductsFiltersFixtures.productsFilter1.filters)
+
+        // When
+        val state1 = viewModel.state.value
+        viewModel.submitAction(
+            FiltersViewModel.Action.ExpandGroup(
+                state1!!.filters[1]
+            )
+        )
+
+        val state2 = viewModel.state.value
+
+        // Then
+        assertFalse(state1.filters[0].expanded)
+        assertFalse(state1.filters[1].expanded)
+        assertFalse(state1.filters[2].expanded)
+
+        assertFalse(state2!!.filters[0].expanded)
+        assertTrue(state2.filters[1].expanded)
+        assertFalse(state2.filters[2].expanded)
+    }
+
+    @Test
+    fun should_action_retry_refresh_data() {
+        // Given
+        given(filtrableProductListUseCase.filtersState).willReturn(
+            Observable.just(
+                RequestState.Error(Exception())
+            )
+        )
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+
+        given(filtrableProductListUseCase.retry()).willReturn(Completable.complete())
+        viewModel.submitAction(FiltersViewModel.Action.Retry)
+    }
+}

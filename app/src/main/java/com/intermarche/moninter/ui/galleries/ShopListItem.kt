@@ -37,7 +37,8 @@ fun ShopListItem(
             .clickable { onItemClick(shop) }
             .fillMaxWidth()
             .padding(5.dp)
-            .height(110.dp), shape = RoundedCornerShape(8.dp),
+            .height(110.dp),
+        shape = RoundedCornerShape(8.dp),
         elevation = 4.dp
     ) {
         Row(
@@ -66,7 +67,6 @@ fun ShopListItem(
                 text = shop.title,
                 style = MaterialTheme.typography.h3,
             )
-
         }
     }
 }

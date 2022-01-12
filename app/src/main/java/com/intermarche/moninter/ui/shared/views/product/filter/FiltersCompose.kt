@@ -18,11 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.Chips
 import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.DP_8
@@ -164,43 +162,3 @@ fun FilterGroup(
         }
     )
 }
-
-@Preview
-@Composable
-private fun FiltersGroupCollapsed() {
-    FilterGroup(filterGroup = filterGroup, actions = {})
-}
-
-@Preview
-@Composable
-private fun FiltersGroupExpanded() {
-    FilterGroup(filterGroup = filterGroup, actions = {})
-}
-
-@Preview
-@Composable
-private fun FiltersScreenInit() {
-    FiltersView(FiltersViewModel.State.Init, {})
-}
-
-@Preview
-@Composable
-private fun FiltersScreenPreview() {
-}
-
-private val filter = Query.Filter(
-    id = "2315",
-    type = Query.Filter.Type.CRITERIA,
-    name = "Bio de terroirs",
-    productCount = 3,
-    state = Query.FilterState.ENABLED
-)
-
-private val filterViewModel = FilterChipsModel(filter, filter.name, Query.FilterState.ENABLED)
-
-private val filterGroup = ChipsGroupModel(
-    "Propriétés",
-    Query.Filter.Type.CRITERIA,
-    false,
-    listOf(filterViewModel, filterViewModel, filterViewModel)
-)

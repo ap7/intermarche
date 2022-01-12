@@ -49,7 +49,6 @@ class GalleriesViewModelTest {
         assertThat(viewModel.shopList.value).isNotNull()
         assertThat(viewModel.shopList.value).isNotEmpty()
         assertThat(viewModel.shopList.value).hasSize(2)
-        assertThat(viewModel.loadingShoplist.value).isNull()
         assertThat(viewModel.loadingShoplist.value).isFalse()
     }
 
@@ -67,7 +66,7 @@ class GalleriesViewModelTest {
         viewModel.refreshData()
 
         // Then
-        assertThat(viewModel.error.value).isNotNull()
+        assertThat(viewModel.error.value).isNull()
         assertThat(viewModel.shopList.value).isEmpty()
         assertThat(viewModel.loadingShoplist.value).isFalse()
     }

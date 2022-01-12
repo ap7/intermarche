@@ -237,18 +237,18 @@ data class ChipsGroupModel(
     val filters: List<ChipsModel>
 )
 
-abstract class ChipsModel(val label: String, val state: Query.FilterState)
+abstract class ChipsModel(open val label: String, open val state: Query.FilterState)
 
-class FilterChipsModel(
+data class FilterChipsModel(
     val filter: Query.Filter,
-    label: String,
-    state: Query.FilterState = filter.state
+    override val label: String,
+    override val state: Query.FilterState = filter.state
 ) : ChipsModel(label, state)
 
-class SortChipsModel(
+data class SortChipsModel(
     val sort: Sort,
-    label: String,
-    state: Query.FilterState
+    override val label: String,
+    override val state: Query.FilterState
 ) : ChipsModel(label, state)
 
 fun Sort.toLabel() = getStringI18N(

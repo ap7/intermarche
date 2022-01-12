@@ -30,8 +30,8 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.product.Data as ProductData
-import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.shared.views.product.filter.QueryFixtures
 import com.intermarche.moninter.ui.store.Data as StoreData
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -89,7 +89,6 @@ class SearchViewModelTest {
     private lateinit var retailMediaUseCase: RetailMediaUseCase
     private val productData = ProductData()
     private val storeData = StoreData()
-    private val filterData = FilterData()
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var resources: AndroidResources
@@ -549,7 +548,7 @@ class SearchViewModelTest {
     @Test
     fun should_searchWithFilter_when_searchQuery_has_filter() {
         // Given
-        val query: Query = Query(text = "query", filters = listOf(filterData.domain.filter11))
+        val query: Query = Query(text = "query", filters = listOf(QueryFixtures.filter11))
         given(productSearchRepository.getProductByQuery(any(), eq(query), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(
@@ -558,7 +557,7 @@ class SearchViewModelTest {
                         lastPageIndex = 1,
                         totalPageCount = 1,
                         products = listOf(),
-                        filters = listOf(filterData.domain.filter11),
+                        filters = listOf(QueryFixtures.filter11),
                         containsAlcohol = false
                     )
                 )
@@ -566,7 +565,7 @@ class SearchViewModelTest {
         }
         // When
         val observer = searchViewModel.productListSubject.test()
-        searchViewModel.setSearchQuery("query", listOf(filterData.domain.filter11))
+        searchViewModel.setSearchQuery("query", listOf(QueryFixtures.filter11))
         // Then
         observer.assertNotComplete()
             .assertNoErrors()
@@ -574,7 +573,7 @@ class SearchViewModelTest {
 
         verify(productSearchRepository).getProductByQuery(
             any(),
-            argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) },
+            argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(QueryFixtures.filter11) },
             any()
         )
     }

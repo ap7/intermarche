@@ -1,0 +1,144 @@
+package com.intermarche.moninter.ui.shared.views.product.filter
+
+import com.intermarche.moninter.domain.product.ProductsFilters
+import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.search.Query
+
+object QueryFixtures {
+    val filter by lazy {
+        Query.Filter(
+            id = "100",
+            type = Query.Filter.Type.UNIVERSE,
+            name = "nom100",
+            productCount = 100,
+            state = Query.FilterState.ENABLED
+        )
+    }
+
+    val filter11 by lazy {
+        Query.Filter("11", Query.Filter.Type.CATEGORY, "nom11", 110, Query.FilterState.ENABLED)
+    }
+    val filter21 by lazy { Query.Filter("21", Query.Filter.Type.PROMO, "nom21", 210) }
+    val filter31 by lazy { Query.Filter("31", Query.Filter.Type.CRITERIA, "nom31", 310) }
+    val filter41 by lazy { Query.Filter("41", Query.Filter.Type.BRAND, "nom41", 410) }
+    val filter12 by lazy { Query.Filter("12", Query.Filter.Type.CRITERIA, "nom12", 120, Query.FilterState.SELECTED) }
+    val filter22 by lazy { Query.Filter("22", Query.Filter.Type.BRAND, "nom22", 220) }
+    val filter32 by lazy { Query.Filter("32", Query.Filter.Type.CATEGORY, "nom32", 320, Query.FilterState.DISABLED) }
+    val filter42 by lazy { Query.Filter("42", Query.Filter.Type.PROMO, "nom42", 420) }
+
+    val all by lazy {
+        listOf(
+            filter11,
+            filter21,
+            filter31,
+            filter41,
+            filter12,
+            filter22,
+            filter32,
+            filter42
+        )
+    }
+}
+
+object ProductsFiltersFixtures {
+    val productsFilter1 = ProductsFilters(
+        filters = listOf(
+            QueryFixtures.filter11,
+            QueryFixtures.filter12,
+            QueryFixtures.filter32
+        ),
+        totalProductCount = 12
+    )
+
+    val productsFilters2 = ProductsFilters(
+        filters = listOf(
+            QueryFixtures.filter11,
+            QueryFixtures.filter32
+        ),
+        totalProductCount = 10
+    )
+}
+
+object FixturesFiltersModel {
+
+    val sortGroup by lazy {
+        ChipsGroupModel(
+            label = "Trier par",
+            type = null,
+            expanded = false,
+            filters = listOf(
+                SortChipsModel(sort = Sort.DEFAULT, label = "Pertinence", state = Query.FilterState.SELECTED),
+                SortChipsModel(sort = Sort.PRICE_ASCENDING, label = "Prix croissant", state = Query.FilterState.ENABLED),
+                SortChipsModel(sort = Sort.PRICE_DESCENDING, label = "Prix décroissant", state = Query.FilterState.ENABLED),
+                SortChipsModel(sort = Sort.PRICE_PER_KILO_ASCENDING, label = "Prix KG/L croissant", state = Query.FilterState.ENABLED),
+                SortChipsModel(sort = Sort.PRICE_PER_KILO_DESCENDING, label = "Prix KG/L décroissant", state = Query.FilterState.ENABLED)
+            )
+        )
+    }
+
+    val filterChips11 by lazy {
+        FilterChipsModel(
+            filter = QueryFixtures.filter11,
+            label = "nom11 (110)",
+            state = Query.FilterState.ENABLED
+        )
+    }
+
+    val filterChips12 by lazy {
+        FilterChipsModel(
+            filter = QueryFixtures.filter12,
+            label = "nom12 (120)",
+            state = Query.FilterState.SELECTED
+        )
+    }
+
+    val filterChips32 by lazy {
+        FilterChipsModel(
+            filter = QueryFixtures.filter32,
+            label = "nom32",
+            state = Query.FilterState.DISABLED
+        )
+    }
+
+    val chipsGroup1 by lazy {
+        ChipsGroupModel(
+            label = "Catégories",
+            Query.Filter.Type.CATEGORY,
+            expanded = true,
+            filters = listOf(filterChips11, filterChips32)
+        )
+    }
+
+    val chipsGroup2 by lazy {
+        ChipsGroupModel(
+            label = "Préférences",
+            Query.Filter.Type.CRITERIA,
+            expanded = false,
+            filters = listOf(filterChips12)
+        )
+    }
+
+    val stateReady1 by lazy {
+        FiltersViewModel.State.Ready(
+            filters = listOf(sortGroup, chipsGroup1, chipsGroup2),
+            hasSelectedFilter = true,
+            productCount = 12
+        )
+    }
+
+    val stateReady2 by lazy {
+        FiltersViewModel.State.Ready(
+            filters = listOf(sortGroup, chipsGroup1),
+            hasSelectedFilter = false,
+            productCount = 10
+        )
+    }
+
+    val stateLoading by lazy {
+        FiltersViewModel.State.Loading(
+            filters = listOf(sortGroup, chipsGroup1, chipsGroup2)
+        )
+    }
+
+    val stateError by lazy { FiltersViewModel.State.Error("error message") }
+}

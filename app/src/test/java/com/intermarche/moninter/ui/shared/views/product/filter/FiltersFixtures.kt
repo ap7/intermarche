@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product.filter
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.shared.views.product.filter.QueryFixtures.filterOriginFrance
 
 object QueryFixtures {
     val filter by lazy {
@@ -25,6 +26,7 @@ object QueryFixtures {
     val filter22 by lazy { Query.Filter("22", Query.Filter.Type.BRAND, "nom22", 220) }
     val filter32 by lazy { Query.Filter("32", Query.Filter.Type.CATEGORY, "nom32", 320, Query.FilterState.DISABLED) }
     val filter42 by lazy { Query.Filter("42", Query.Filter.Type.PROMO, "nom42", 420) }
+    val filterOriginFrance by lazy { Query.Filter("513", Query.Filter.Type.CRITERIA, "origine France", 420) }
 
     val all by lazy {
         listOf(
@@ -56,6 +58,15 @@ object ProductsFiltersFixtures {
             QueryFixtures.filter32
         ),
         totalProductCount = 10
+    )
+    val productsFilterWithOriginFrance = ProductsFilters(
+        filters = listOf(
+            QueryFixtures.filterOriginFrance,
+            QueryFixtures.filter11,
+            QueryFixtures.filter12,
+            QueryFixtures.filter32
+        ),
+        totalProductCount = 12
     )
 }
 
@@ -118,9 +129,25 @@ object FixturesFiltersModel {
         )
     }
 
+    val originFranceFilterViewModel by lazy {
+        FilterSwitchViewModel(
+            label = "Afficher seulement les produits de pays\n" +
+                "d’origine France",
+            filter = filterOriginFrance,
+            state = Query.FilterState.ENABLED
+        )
+    }
+
     val stateReady1 by lazy {
         FiltersViewModel.State.Ready(
             filters = listOf(sortGroup, chipsGroup1, chipsGroup2),
+            hasSelectedFilter = true,
+            productCount = 12
+        )
+    }
+    val stateReadyOriginFrance by lazy {
+        FiltersViewModel.State.Ready(
+            filters = listOf(sortGroup, chipsGroup1, chipsGroup2, originFranceFilterViewModel),
             hasSelectedFilter = true,
             productCount = 12
         )

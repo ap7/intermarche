@@ -7,9 +7,9 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.produc.filter.QueryStubs.filter
 import com.intermarche.moninter.ui.shared.views.product.filter.ChipsGroupModel
-import com.intermarche.moninter.ui.shared.views.product.filter.FilterBaseModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterChipsModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterGroup
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterSwitchViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersView
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.SortChipsModel
@@ -182,6 +182,6 @@ private fun FiltersScreenInit() {
 @Composable
 private fun FilterSwitchPreview() {
     MonInterTheme {
-        SwitchFilter(filterBaseModel = FilterBaseModel(filter, label = "Afficher seulement les produits de pays\nd’origine France", state = Query.FilterState.SELECTED), actions = {})
+        SwitchFilter(filterBaseModel = FilterSwitchViewModel(filter, label = "Afficher seulement les produits de pays\nd’origine France", state = Query.FilterState.SELECTED), actions = {})
     }
 }

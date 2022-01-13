@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product.filter
 
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -36,7 +38,9 @@ class FiltersViewModelTest {
 
     @Mock
     lateinit var filtrableProductListUseCase: FiltrableProductListUseCase
-    @Mock lateinit var wordingRepository: WordingRepository
+
+    @Mock
+    lateinit var wordingRepository: WordingRepository
 
     private lateinit var viewModel: FiltersViewModel
 
@@ -77,11 +81,6 @@ class FiltersViewModelTest {
         // Then
         assertEquals(FiltersViewModel.State.Init, state1)
 
-        state2!!.filters.forEach {
-            it.filters.forEach {
-                println("${it.label} ${it.state.name}")
-            }
-        }
         assertEquals(
             FixturesFiltersModel.stateReady1.copy(
                 filters = listOf(
@@ -205,20 +204,21 @@ class FiltersViewModelTest {
         val state1 = viewModel.state.value
         viewModel.submitAction(
             FiltersViewModel.Action.ExpandGroup(
-                state1!!.filters[1]
+                state1!!.filters[1] as ChipsGroupModel
             )
         )
 
         val state2 = viewModel.state.value
-
+        val chipsGroups = state1.filters as List<ChipsGroupModel>
+        val chipsGroups2 = state2!!.filters as List<ChipsGroupModel>
         // Then
-        assertFalse(state1.filters[0].expanded)
-        assertFalse(state1.filters[1].expanded)
-        assertFalse(state1.filters[2].expanded)
+        assertFalse(chipsGroups[0].expanded)
+        assertFalse(chipsGroups[1].expanded)
+        assertFalse(chipsGroups[2].expanded)
 
-        assertFalse(state2!!.filters[0].expanded)
-        assertTrue(state2.filters[1].expanded)
-        assertFalse(state2.filters[2].expanded)
+        assertFalse(chipsGroups2[0].expanded)
+        assertTrue(chipsGroups2[1].expanded)
+        assertFalse(chipsGroups2[2].expanded)
     }
 
     @Test
@@ -233,5 +233,17 @@ class FiltersViewModelTest {
 
         given(filtrableProductListUseCase.retry()).willReturn(Completable.complete())
         viewModel.submitAction(FiltersViewModel.Action.Retry)
+    }
+
+    @Test
+    fun should_have_origin_frane_filter() {
+        val filterStateObservable = BehaviorSubject.create<RequestState<ProductsFilters>>()
+        given(filtrableProductListUseCase.filtersState).willReturn(filterStateObservable)
+
+        val requestState1 = RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+        filterStateObservable.onNext(requestState1)
+        val state = viewModel.state.value
+        Truth.assertThat(state!!.filters[3]).isEqualTo(originFranceFilterViewModel)
     }
 }

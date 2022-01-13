@@ -112,7 +112,7 @@ fun FiltersView(
                             is ChipsGroupModel -> {
                                 FilterGroup(item, actions)
                             }
-                            is FilterBaseModel -> {
+                            is FilterSwitchViewModel -> {
                                 SwitchFilter(filterBaseModel = item, actions = actions)
                             }
                         }
@@ -136,7 +136,7 @@ fun FiltersView(
 }
 
 @Composable
-fun SwitchFilter(filterBaseModel: FilterBaseModel, actions: (FiltersViewModel.Action) -> Unit) {
+fun SwitchFilter(filterBaseModel: FilterSwitchViewModel, actions: (FiltersViewModel.Action) -> Unit) {
     Row(Modifier
         .fillMaxWidth()
         .clickable(onClick = {

@@ -1,0 +1,285 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>ClassNaming:DynamicUiRepository.kt$DYNAMIC_UI_TYPE</ID>
+    <ID>ClassNaming:HomeRemoteRowModel.kt$FROM_GRAVITY_REMOTE</ID>
+    <ID>ClassNaming:HomeRemoteRowModel.kt$TEMPLATE_HOME_ROW</ID>
+    <ID>ClassNaming:LuckyCartUseCase.kt$LUCKY_CART_PAGE_TYPE</ID>
+    <ID>ClassNaming:ORDER_STATUS.kt$ORDER_STATUS</ID>
+    <ID>ClassNaming:ProductDetails.kt$INNIT_ADDITIVE_RATING</ID>
+    <ID>ClassNaming:ProductDetails.kt$INNIT_NUTRITION_RATING</ID>
+    <ID>ClassNaming:ProductDetails.kt$ORIGIN_INFO_KEY</ID>
+    <ID>ClassNaming:ProductDetails.kt$SCORE_INNIT_TYPE</ID>
+    <ID>ClassNaming:ProductDetails.kt$TYPE_FLASH_SALE</ID>
+    <ID>ClassNaming:RetailMediaPlacement.kt$TEMPLATE_RETAIL_MEDIA</ID>
+    <ID>ClassNaming:ScoreLevelsRepository.kt$SORT_TYPE_LABELS</ID>
+    <ID>ComplexCondition:StickersUseCase.kt$StickersUseCase$(banner.startDate == null || banner.startDate &lt;= today) &amp;&amp; (banner.endDate == null || banner.endDate &gt;= today)</ID>
+    <ID>ConstructorParameterNaming:ProductDetails.kt$ProductNutritionSectionValue$val InnitRating: INNIT_NUTRITION_RATING? = null</ID>
+    <ID>EmptyDefaultConstructor:DeliveryMethods.kt$DeliveryMethod.Error$()</ID>
+    <ID>EmptyDefaultConstructor:Exceptions.kt$ConsentDeniedException$()</ID>
+    <ID>EmptyDefaultConstructor:Exceptions.kt$NoDataAvailableException$()</ID>
+    <ID>EmptyDefaultConstructor:NoAccountFound.kt$NoAccountFound$()</ID>
+    <ID>EmptyDefaultConstructor:RequestState.kt$RequestState.Loading$()</ID>
+    <ID>EmptyDefaultConstructor:ResetPasswordRepository.kt$TokenNewPasswordNotValidError$()</ID>
+    <ID>EmptyDefaultConstructor:StartAppWorker.kt$StartAppWorker$()</ID>
+    <ID>EmptyDefaultConstructor:StickersUseCase.kt$StickersUseCase.RecipientCardIsSenderException$()</ID>
+    <ID>EmptyDefaultConstructor:UniqueIdGenerator.kt$UniqueIdGenerator$()</ID>
+    <ID>EmptyDefaultConstructor:UseItmReductionsUseCase.kt$UseItmReductionsUseCase.PaymentTotalMustBePositiveException$()</ID>
+    <ID>EmptyFunctionBlock:FiltrableProductListUseCaseTest.kt$FiltrableProductListUseCaseTest.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:OrderPlacedPageUseCaseTest.kt$OrderPlacedPageUseCaseTest${ }</ID>
+    <ID>EmptyFunctionBlock:ProspectusProductsUseCase.kt$ProspectusProductsUseCase${}</ID>
+    <ID>EmptyFunctionBlock:ShoppingCart.kt$ShoppingCart.&lt;no name provided&gt;${ }</ID>
+    <ID>EqualsNullCall:OrderPlacedTest.kt$OrderPlacedTest$equals(null)</ID>
+    <ID>ForbiddenComment:CheckoutData.kt$CheckoutData$// TODO: looks unused ?</ID>
+    <ID>FunctionOnlyReturningConstant:StoreRules.kt$fun Store.isPhysical(): Boolean</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.account.AccountInteractors.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.cart.SynchronizedItems.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.gasstation.GasPrice.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.gasstation.GasStationUseCaseTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.order.OrderPlaced.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.order.OrderPlacedTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.product.Benefit.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.product.category.GetUniversesUseCaseTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.recommendation.RecommendationUseCaseTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.store.LatLon.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.store.delivery.DeliveryMethodRulesTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.store.delivery.DeliveryMethodsRules.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.utils.JsonFormatter.kt:3</ID>
+    <ID>LongMethod:GetUniversesUseCase.kt$GetUniversesUseCase$fun execute( forceLoad: Boolean = false, onSuccessHomeGalleries: ((HomeGalleries) -&gt; Unit)? = null, onFailureHomeGalleries: ((Throwable) -&gt; Unit)? = null ): Observable&lt;GetUniversesUseCaseResult&gt;</ID>
+    <ID>LongMethod:StickersUseCaseTest.kt$StickersUseCaseTest$@Test fun should_not_get_banner_when_dates_mismatch()</ID>
+    <ID>LongMethod:StickersUseCaseTest.kt$StickersUseCaseTest$@Test fun should_parse_share_stickers_errors()</ID>
+    <ID>LongMethod:TotalCommandUseCaseTest.kt$TotalCommandUseCaseTest$@Test fun should_add_delivery_fees()</ID>
+    <ID>LongParameterList:LoyaltyRepository.kt$LoyaltyRepository$( accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData&gt;? )</ID>
+    <ID>LongParameterList:StickersUseCase.kt$StickersUseCase$( private val pdvPilotRepo: RemotePilotPdvRepo, private val onlinePreferences: OnlinePreferences, private val mobileLandingRepository: MobileLandingRepository, private val stickersOperationsRepository: StickersOperationsRepository, private val loyaltyRepository: LoyaltyRepository, private val remoteBannersRepository: RemoteBannersRepository, private val userLocalStoreRepository: UserLocalStoreRepository )</ID>
+    <ID>MagicNumber:AccountInteractors.kt$SyncAccountInteractor$30</ID>
+    <ID>MagicNumber:AdditiveDetail.kt$3</ID>
+    <ID>MagicNumber:AdditiveDetail.kt$4</ID>
+    <ID>MagicNumber:FiltrableProductList.kt$Sort.PRICE_PER_KILO_ASCENDING$3</ID>
+    <ID>MagicNumber:FiltrableProductList.kt$Sort.PRICE_PER_KILO_DESCENDING$4</ID>
+    <ID>MagicNumber:GetProductDetailsInteractor.kt$8</ID>
+    <ID>MagicNumber:Product.kt$Product.Pictogram.CategoryType.FIFTY_YEARS$29</ID>
+    <ID>MagicNumber:Product.kt$Product.Pictogram.CategoryType.QUALITY$6</ID>
+    <ID>MagicNumber:Product.kt$Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER$34</ID>
+    <ID>MagicNumber:ProductRules.kt$100.0</ID>
+    <ID>MagicNumber:ProductRules.kt$1000.0</ID>
+    <ID>MagicNumber:RemoteParamsUseCase.kt$RemoteParamsUseCase$3</ID>
+    <ID>MagicNumber:ReportsUseCase.kt$ReportsUseCase$3</ID>
+    <ID>MagicNumber:SavingsUseCase.kt$SavingsUseCase$3</ID>
+    <ID>MagicNumber:TotalCommandUseCase.kt$100</ID>
+    <ID>MagicNumber:UseItmReductionsUseCase.kt$UseItmReductionsUseCase$100</ID>
+    <ID>MagicNumber:UseItmReductionsUseCase.kt$UseItmReductionsUseCase$100.0</ID>
+    <ID>MaxLineLength:AccountInteractors.kt$UpdateProfileInteractor.WarningOnLostLoyaltyException$Exception("Loyalty will be lost because a loyalty-bound data has changed ! Use force=true to bypass (and lose the loyalty card).")</ID>
+    <ID>MaxLineLength:AlternativesProductUseCase.kt$AlternativesProductUseCase$if (productDetails.isPresent) productDetails.get().alternativesProducts else arrayListOf()</ID>
+    <ID>MaxLineLength:ChooseDeliveryUseCase.kt$ChooseDeliveryUseCase$fun</ID>
+    <ID>MaxLineLength:Data.kt$Data$description = "Courses en magasin, Drive, Livraison à domicile... Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses."</ID>
+    <ID>MaxLineLength:Data.kt$Data$logoUrl = "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png"</ID>
+    <ID>MaxLineLength:Data.kt$Data$mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."</ID>
+    <ID>MaxLineLength:GetDeliveryUseCaseTest.kt$GetDeliveryUseCaseTest$given(deliveriesRepository.getDeliveries(any())).willReturn(Single.just(buildDeliveriesResponse(deliveryMethods = emptyList())))</ID>
+    <ID>MaxLineLength:GetDeliveryUseCaseTest.kt$GetDeliveryUseCaseTest$private</ID>
+    <ID>MaxLineLength:GetProductDetailsInteractor.kt$GetProductDetailsInteractor$considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false</ID>
+    <ID>MaxLineLength:GetRemoteOnboardingTemplatesUseCaseTest.kt$GetRemoteOnboardingTemplatesUseCaseTest$given(remotePilotPdvRepo.getPilotPdvList(RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key))</ID>
+    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == account.optins?.sms -&gt; false</ID>
+    <ID>MaxLineLength:OptInsUseCases.kt$UpdateOptInsUseCase$status.accountOptins.sms == true &amp;&amp; !account.hasMobilePhone() -&gt; true</ID>
+    <ID>MaxLineLength:OrderData.kt$it.deliveryType != null &amp;&amp; it.deliveryType != SHIPPING || it.selectedPackage?.pickedShippingType?.type == ShippingTypeEnum.RETPDV</ID>
+    <ID>MaxLineLength:OrderData.kt$it.deliveryType == SHIPPING || it.selectedPackage?.pickedShippingType?.type != null &amp;&amp; it.selectedPackage.pickedShippingType.type != ShippingTypeEnum.RETPDV</ID>
+    <ID>MaxLineLength:PaymentMethodUseCase.kt$PaymentMethodUseCase$checkoutInfosRepository.checkoutData.getMethod()?.paymentsList?.firstOrNull { it.type == checkoutInfosRepository.checkoutData.paymentType }</ID>
+    <ID>MaxLineLength:ProductRules.kt$)</ID>
+    <ID>MaxLineLength:ProductRulesTest.kt$ProductRulesTest$imageUrl = "https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg"</ID>
+    <ID>MaxLineLength:RecommendationUseCase.kt$RecommendationUseCase$if</ID>
+    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$currentReports.getReportType(BilanConsoReports.ReportType.SCORE).reports.first { it.id == score.key }</ID>
+    <ID>MaxLineLength:ReportsUseCase.kt$ReportsUseCase$fun</ID>
+    <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$else -&gt; throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")</ID>
+    <ID>MaxLineLength:ShoppingCart.kt$ShoppingCart$snapshotItem.quantity &lt; item.quantityIncrementCount -&gt; snapshotItem.price * (item.quantityIncrementCount - snapshotItem.quantity)</ID>
+    <ID>MaxLineLength:SmartConsoPreferencesQuestionnaire.kt$return (answeredValue.isNotEmpty() || temporaryAnsweredValue != null) || (answers?.any { it.selected } == true || answers?.any { it.temporarySelected != null } == true)</ID>
+    <ID>MaxLineLength:UpsertShippingAddressInteractor.kt$UpsertShippingAddressInteractor$?:</ID>
+    <ID>MaxLineLength:UserStoresManager.kt$UserStoresManager$else -&gt; Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))</ID>
+    <ID>MaxLineLength:UserStoresManagerTest.kt$UserStoresManagerTest$fun</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.AccountInteractors.kt:122</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.AccountInteractors.kt:59</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.AccountInteractors.kt:89</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:134</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:135</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:25</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:87</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:94</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.OptInsUseCases.kt:96</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.SyncAccountInteractorTest.kt:96</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateOptInsUseCaseTest.kt:141</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:135</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:164</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:61</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:99</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor.kt:26</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor.kt:24</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractorTest.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.advertisement.LuckyCartUseCase.kt:32</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase.kt:49</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:53</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:71</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:79</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:84</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:123</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:145</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:175</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:559</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:66</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:85</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCart.kt:89</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.cart.ShoppingCartTest.kt:239</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase.kt:33</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase.kt:39</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase.kt:53</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase.kt:103</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase.kt:124</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase.kt:93</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCaseTest.kt:66</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCaseTest.kt:73</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.GetDeliveryUseCaseTest.kt:147</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.GetDeliveryUseCaseTest.kt:216</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.OrderData.kt:30</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.OrderData.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.OrderRecapUseCase.kt:9</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.PaymentMethodUseCase.kt:14</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.PaymentMethodUseCase.kt:57</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.PaymentUseCase.kt:27</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.PaymentUseCase.kt:58</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.PaymentUseCase.kt:86</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase.kt:27</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.TotalCommandUseCaseTest.kt:38</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.TotalCommandUseCaseTest.kt:71</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.TotalCommandUseCaseTest.kt:78</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase.kt:170</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase.kt:95</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.coupon.CouponInteractors.kt:24</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.coupon.CouponInteractors.kt:42</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRulesTest.kt:184</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:14</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:16</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:29</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:31</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:33</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.loyalty.voucher.VoucherInteractors.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.luckycart.LuckyCartUseCaseTest.kt:55</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.order.OrdersPlacedRepository.kt:33</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.BenefitRules.kt:11</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.BenefitRules.kt:5</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.BenefitTest.kt:279</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.Data.kt:58</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.Data.kt:87</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.ProductRules.kt:28</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.ProductRules.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.ProductRules.kt:99</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.ProductRulesTest.kt:117</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.ProductRulesTest.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor.kt:48</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.details.GetProductDetailsInteractorTest.kt:102</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.details.GetProductDetailsInteractorTest.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.product.details.ProductDetails.kt:241</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.recommendation.RecommendationUseCase.kt:17</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase.kt:29</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo.kt:6</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.Data.kt:11</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.Data.kt:28</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.kt:103</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.kt:115</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.kt:33</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:187</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:231</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:266</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:281</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:309</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:323</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:351</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCaseTest.kt:377</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository.kt:45</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase.kt:32</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase.kt:59</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:105</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:53</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire.kt:97</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters.kt:10</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters.kt:8</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.Data.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCase.kt:113</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:114</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:131</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:155</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:188</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:349</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:371</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.stickers.StickersUseCaseTest.kt:94</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractorTest.kt:81</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractorTest.kt:61</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.StoreInteractors.kt:105</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractorTest.kt:46</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractorTest.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.prospectus.Data.kt:43</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase.kt:19</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManager.kt:227</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManager.kt:238</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:240</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:412</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:436</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:460</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.store.user.UserStoresManagerTest.kt:482</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.versioning.AppVersionInfosRules.kt:4</ID>
+    <ID>NestedBlockDepth:GetDeliveriesUseCase.kt$GetDeliveriesUseCase$private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries</ID>
+    <ID>NestedBlockDepth:ProductRules.kt$private fun Product.computeRawPrice(quantityIncrementCount: Int, inCart: Boolean = false): Double</ID>
+    <ID>ReturnCount:AccountInteractors.kt$UpdateProfileInteractor$fun doUpdate( gender: Gender, phone: String?, cellPhone: String?, birthDate: LocalDate?, companyName: String?, siren: String?, removeLoyaltyOnConflict: Boolean = false ): Completable</ID>
+    <ID>ReturnCount:OptInsUseCases.kt$UpdateOptInsUseCase$fun set(status: OptinStatus): Completable</ID>
+    <ID>ReturnCount:ProductDetails.kt$FlashSale$fun isValid(expirationDate: ZonedDateTime?): Boolean</ID>
+    <ID>ReturnCount:ShoppingCart.kt$// FIXME fun Collection&lt;Item&gt;.isEqualTo(other: Collection&lt;Item&gt;): Boolean</ID>
+    <ID>ReturnCount:ShoppingCart.kt$// FIXME fun Item.isEqualTo(other: Item): Boolean</ID>
+    <ID>ReturnCount:UpsertShippingAddressInteractor.kt$private fun Account.toUserInfo(): UserInfo?</ID>
+    <ID>ReturnCount:UseItmReductionsUseCase.kt$UseItmReductionsUseCase$ fun getVouchersAvailableAmount(): Single&lt;Double&gt;</ID>
+    <ID>ReturnCount:VoucherInteractors.kt$GetUserVouchersInteractor$fun getUserVouchers(force: Boolean = false): Single&lt;DownloadableVouchers&gt;</ID>
+    <ID>ReturnCount:VoucherInteractors.kt$SubmitUserVouchersInteractor$fun loadVouchers(vouchers: Collection&lt;DownloadableVoucher&gt;): Completable</ID>
+    <ID>SwallowedException:LoyaltyIdentifiers.kt$e: Exception</ID>
+    <ID>SwallowedException:ShoppingCartTest.kt$ShoppingCartTest$e: Exception</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:InvalidateCacheAfterOrderUseCase.kt$InvalidateCacheAfterOrderUseCase$Throwable()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:LuckyCartUseCase.kt$LuckyCartUseCase$Exception()</ID>
+    <ID>ThrowsCount:GetDeliveriesUseCase.kt$GetDeliveriesUseCase$private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries</ID>
+    <ID>TooGenericExceptionCaught:LoyaltyIdentifiers.kt$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:IncidentsUseCase.kt$IncidentsUseCase$throw Throwable("Incident already handled ")</ID>
+    <ID>TooGenericExceptionThrown:LuckyCartUseCase.kt$LuckyCartUseCase$throw Exception()</ID>
+    <ID>TooGenericExceptionThrown:StickersUseCase.kt$StickersUseCase$throw Exception("No content")</ID>
+    <ID>TooManyFunctions:ChooseDeliveryUseCase.kt$ChooseDeliveryUseCase</ID>
+    <ID>TooManyFunctions:DeliveryMethodsRules.kt$com.intermarche.moninter.domain.store.delivery.DeliveryMethodsRules.kt</ID>
+    <ID>TooManyFunctions:LocalPreferences.kt$LocalPreferences</ID>
+    <ID>TooManyFunctions:OnlinePreferences.kt$OnlinePreferences</ID>
+    <ID>TooManyFunctions:PreferencesStorage.kt$PreferencesStorage</ID>
+    <ID>TooManyFunctions:ShoppingCart.kt$ShoppingCart : Iterable</ID>
+    <ID>TooManyFunctions:ShoppingCartRepository.kt$UserShoppingCartRepository</ID>
+    <ID>TooManyFunctions:UseItmReductionsUseCase.kt$UseItmReductionsUseCase</ID>
+    <ID>TooManyFunctions:UserStoresManager.kt$UserStoresManager</ID>
+    <ID>TopLevelPropertyNaming:AdsEmplacements.kt$const val TYPE_ACTION_BOUTIQUES = "boutique"</ID>
+    <ID>TopLevelPropertyNaming:DynamicUiRepository.kt$const val DYNAMIC_UI_GAS_PRICES_ID = "GAS_PRICES"</ID>
+    <ID>TopLevelPropertyNaming:DynamicUiRepository.kt$const val DYNAMIC_UI_PROMO_ID = "PROMO"</ID>
+    <ID>TopLevelPropertyNaming:GasStationUseCase.kt$private const val SERVICE_CODE_ESSENCE = "ess"</ID>
+    <ID>TopLevelPropertyNaming:GasStationUseCase.kt$private const val SERVICE_CODE_ESSENCE_24_7 = "ess24"</ID>
+    <ID>TopLevelPropertyNaming:Product.kt$const val ITM_SELLER_ID = "ITM"</ID>
+    <ID>TopLevelPropertyNaming:Product.kt$const val ITM_SELLER_NAME = "Intermarché"</ID>
+    <ID>TopLevelPropertyNaming:ProductDetails.kt$const val BIO_KEY_JSON = 69</ID>
+    <ID>TopLevelPropertyNaming:ProductDetails.kt$const val INNIT_BIO_KEY = "BIO"</ID>
+    <ID>TopLevelPropertyNaming:ProductDetails.kt$const val PRIVATE_COPY_TAX_ID = "taxe_copie_privee"</ID>
+    <ID>TopLevelPropertyNaming:Query.kt$const val DEFAULT_PAGE_SIZE = 20</ID>
+    <ID>TopLevelPropertyNaming:ScoreLevel.kt$const val AVOIDABLE_KEY = "avoid"</ID>
+    <ID>TopLevelPropertyNaming:Shop.kt$const val PROMOTION_SHOP_ID = "PROMOTIONS"</ID>
+    <ID>TopLevelPropertyNaming:StickersUseCase.kt$private const val MOBILE_LANDING_KEY_MANUAL_PDV_NON_PILOTE = "fullinvesti_instructions_nopilote"</ID>
+    <ID>TopLevelPropertyNaming:StickersUseCase.kt$private const val MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE = "fullinvesti_instructions_pilote"</ID>
+    <ID>UnusedPrivateMember:ChoosePackagesUseCase.kt$ChoosePackagesUseCase$private val shoppingCart: ShoppingCart</ID>
+    <ID>UnusedPrivateMember:DeliveryMethodsRules.kt$days: String</ID>
+    <ID>UnusedPrivateMember:GetDeliveriesUseCase.kt$GetDeliveriesUseCase.MinModeOrderAmountException$minDeliveryAmount: Double</ID>
+    <ID>UnusedPrivateMember:GetHomeShopsUseCaseTest.kt$GetHomeShopsUseCaseTest$private val noECommerceStore = eCommerceStore.copy(eCommerceServices = emptyList())</ID>
+    <ID>UnusedPrivateMember:OrderErrors.kt$UnavailableTimeSlotException.Companion$private val POSSIBLE_VALUES = listOf("UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND")</ID>
+    <ID>UnusedPrivateMember:SynchronizedItems.kt$ShippingTypeEnum$type: String</ID>
+    <ID>UnusedPrivateMember:UseItmReductionsUseCase.kt$UseItmReductionsUseCase$loyaltyCard: Account.LoyaltyCard</ID>
+    <ID>UtilityClassWithPublicConstructor:GetRemotePilotPdvUseCase.kt$GetRemotePilotPdvUseCase</ID>
+  </CurrentIssues>
+</SmellBaseline>

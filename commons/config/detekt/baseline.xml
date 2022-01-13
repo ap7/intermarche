@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>EmptyDefaultConstructor:PairWithPreviousExtension.kt$StreamPair.Initial$()</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.utils.DateFormatter.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.utils.DateTimeExtension.kt:3</ID>
+    <ID>MagicNumber:DateTimeExtension.kt$1000</ID>
+    <ID>MaxLineLength:ExceptionReporter.kt$ExceptionReporter$* An interface to provide error reports in production, to declare grave unexpected errors happening when we cannot have logs for this.</ID>
+    <ID>MaxLineLength:RxExtension.kt$*</ID>
+    <ID>SwallowedException:DateTimeExtension.kt$e: Exception</ID>
+    <ID>SwallowedException:DateTimeExtension.kt$exception: Exception</ID>
+    <ID>SwallowedException:Optional.kt$e: NoSuchElementException</ID>
+    <ID>SwallowedException:SafeExtensions.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DateTimeExtension.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DateTimeExtension.kt$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:SafeExtensions.kt$e: Exception</ID>
+    <ID>TooManyFunctions:DateTimeExtension.kt$com.intermarche.moninter.utils.DateTimeExtension.kt</ID>
+    <ID>UnusedPrivateMember:DateFormatter.kt$DateFormatter$locale: Locale</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -1,3 +1,4 @@
+@file:Suppress("MaximumLineLength")
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.cache.Cache
@@ -49,6 +50,7 @@ class NetworkStickersOperationsRepositoryTest {
     }
 
     @Test
+    @Suppress("MaxLineLength")
     fun should_parse_operations() {
         // Given
         mockServer.setDispatcher {
@@ -93,6 +95,7 @@ class NetworkStickersOperationsRepositoryTest {
     }
 
     @Test
+    @Suppress("MaxLineLength")
     fun should_reject_incomplete_operations() {
         // Given
         mockServer.setDispatcher {
@@ -147,6 +150,7 @@ class NetworkStickersOperationsRepositoryTest {
     }
 
     @Test
+    @Suppress("MaxLineLength")
     fun should_send_valid_share_request() {
         // Given
         val code = "OP1"
@@ -178,6 +182,7 @@ class NetworkStickersOperationsRepositoryTest {
     }
 
     @Test
+    @Suppress("MaxLineLength")
     fun should_parse_share_errors() {
         // Given
         val code = "OP1"
@@ -214,6 +219,7 @@ class NetworkStickersOperationsRepositoryTest {
         res.assertError { (it as BadRequestException).code == "RECIPIENT_CARD_INVALID" }
     }
 
+    @Suppress("MaxLineLength")
     private val stickersOperations = listOf(
         StickersOperation(
             code = "PYR",

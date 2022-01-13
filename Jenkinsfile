@@ -51,7 +51,7 @@ pipeline {
                 }
             }
         }
-        stage('Unit Tests, Lint') {
+        stage('Unit Tests, Lint, Detekt') {
             when {
                 anyOf {
                     expression { JOB_TYPE == JobTypes.FR_AUTO }
@@ -64,6 +64,7 @@ pipeline {
             }
             steps {
                 sh './gradlew clean testFrDebugUnitTest --stacktrace --info'
+                sh './gradlew detekt --stacktrace'
             }
         }
         stage('Build') {

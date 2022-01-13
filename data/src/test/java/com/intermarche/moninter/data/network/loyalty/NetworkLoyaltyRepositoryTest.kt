@@ -181,6 +181,7 @@ class NetworkLoyaltyRepositoryTest {
     }
 
     @Test
+    @SuppressWarnings("MaxLineLength")
     fun should_parse_get_loyalty_infos_bad_matching_error_body() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(

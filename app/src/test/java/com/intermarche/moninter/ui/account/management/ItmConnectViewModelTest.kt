@@ -186,6 +186,7 @@ class ItmConnectViewModelTest {
         }
 
      */
+    @SuppressWarnings("MaxLineLength")
     private val authServiceConfigJSONString = """{
     "authorizationEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/auth",
     "discoveryDoc": {

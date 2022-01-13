@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>EmptyDefaultConstructor:CurrentThreadExecutor.kt$CurrentThreadExecutor$()</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.utils.MockitoExtension.kt:3</ID>
+    <ID>MaxLineLength:RxTestExtensions.kt$*</ID>
+    <ID>TooManyFunctions:MockitoExtension.kt$com.intermarche.moninter.utils.MockitoExtension.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -1,3 +1,4 @@
+@file:Suppress("MaximumLineLength")
 package com.intermarche.moninter.data.network.remoteconfig
 
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
@@ -30,6 +31,7 @@ class RemoteOnboardingTemplatesImplTest {
     }
 
     @Test
+    @Suppress("MaxLineLength", "LongMethod")
     fun should_parse_install_templates() {
         BDDMockito.given(remoteConfigContract.getRemoteConfigString(REMOTE_ONBOARDING_TEMPLATES_KEY))
             .willReturn(
@@ -107,6 +109,7 @@ class RemoteOnboardingTemplatesImplTest {
     }
 
     @Test
+    @Suppress("MaxLineLength", "LongMethod")
     fun should_parse_update_templates() {
         BDDMockito.given(remoteConfigContract.getRemoteConfigString(REMOTE_ONBOARDING_TEMPLATES_KEY))
             .willReturn(
@@ -181,7 +184,9 @@ class RemoteOnboardingTemplatesImplTest {
                         basePage.copy(
                             id = "page 3", rank = 3,
                             isDelayedDisplay = true,
-                            displayRules = OnboardingTemplates.DisplayRuleDate(LocalDateTime.parse("2021-08-11T10:00:00"))
+                            displayRules = OnboardingTemplates.DisplayRuleDate(
+                                LocalDateTime.parse("2021-08-11T10:00:00")
+                            )
                         ),
                         basePage.copy(
                             id = "page 4", rank = 4,
@@ -194,6 +199,7 @@ class RemoteOnboardingTemplatesImplTest {
         )
     }
 
+    @Suppress("MaxLineLength", "MaximumLineLength")
     val basePage = OnboardingTemplates.PageTemplate(
         id = "page 1",
         title = "Bienvenue chez Intermarché",

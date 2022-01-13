@@ -123,3 +123,18 @@ dependencies {
      */
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
 }
+
+task detektProjectBaseline(type: io.gitlab.arturbosch.detekt.DetektCreateBaselineTask) {
+    description = "Overrides current baseline."
+    ignoreFailures.set(true)
+    buildUponDefaultConfig.set(true)
+    setSource(files(projectDir))
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+    baseline.set(file("$projectDir/config/detekt/baseline.xml"))
+    include("**/*.kt")
+    include("**/*.kts")
+    include("**/src/test/java/*")
+    exclude("**/resources/**")
+    exclude("**/build/**")
+}
+

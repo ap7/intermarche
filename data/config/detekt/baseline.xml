@@ -1,0 +1,741 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>ClassNaming:ITmMigration_13_14.kt$ITmMigration_13_14 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_10_11.kt$ItmMigration_10_11 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_11_12.kt$ItmMigration_11_12 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_12_13.kt$ItmMigration_12_13 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_14_15.kt$ItmMigration_14_15 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_15_16.kt$ItmMigration_15_16 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_16_17.kt$ItmMigration_16_17 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_17_18.kt$ItmMigration_17_18 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_18_19.kt$ItmMigration_18_19 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_19_20.kt$ItmMigration_19_20 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_1_2.kt$ItmMigration_1_2 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_2_3.kt$ItmMigration_2_3 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_3_4.kt$ItmMigration_3_4 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_4_5.kt$ItmMigration_4_5 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_5_6.kt$ItmMigration_5_6 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_6_7.kt$ItmMigration_6_7 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_7_8.kt$ItmMigration_7_8 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_8_9.kt$ItmMigration_8_9 : SQLiteMigration</ID>
+    <ID>ClassNaming:ItmMigration_9_10.kt$ItmMigration_9_10 : SQLiteMigration</ID>
+    <ID>ComplexCondition:AddToCartRulesJson.kt$addToCart != null &amp;&amp; isApplicable != null &amp;&amp; hasSamePrice != null &amp;&amp; isInStock != null &amp;&amp; isAvailableInStore != null</ID>
+    <ID>ComplexCondition:Mapping.kt$!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null</ID>
+    <ID>ComplexCondition:Mapping.kt$!parsedDates.contains(exDate) &amp;&amp; dateSlot != null &amp;&amp; (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now()))</ID>
+    <ID>ComplexCondition:Mapping.kt$address != null &amp;&amp; postCode != null &amp;&amp; city != null &amp;&amp; countries.find { it.code == country } != null</ID>
+    <ID>ComplexCondition:Mapping.kt$createdDate != null &amp;&amp; seller != null &amp;&amp; items != null &amp;&amp; status != null &amp;&amp; amount != null</ID>
+    <ID>ComplexCondition:Mapping.kt$selectedShippingTypeId != null &amp;&amp; selectedShippingTypePrice != null &amp;&amp; (leadTimeToShip != null || totalDeliveryTime != null) &amp;&amp; selectedShippingTypeName != null</ID>
+    <ID>ComplexCondition:OnboardingTemplatesJson.kt$OnboardingTemplatesJson.PageTemplateJson$id != null &amp;&amp; title != null &amp;&amp; image != null &amp;&amp; description != null &amp;&amp; rank != null</ID>
+    <ID>ComplexMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean ): Item</ID>
+    <ID>ComplexMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$private fun reloadDataCompletable( isUserConnected: Boolean = isUserConnectedInit, synchronizedItems: SynchronizedItems? = null ): Completable</ID>
+    <ID>ComplexMethod:Mapping.kt$internal fun AccountRequest.toJson()</ID>
+    <ID>ComplexMethod:Mapping.kt$internal fun DeliveryMethodJson.toDeliveryMethod( accessMode: AccessMode, metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? ): DeliveryMethod</ID>
+    <ID>ComplexMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel&gt; = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
+    <ID>ComplexMethod:Mapping.kt$private fun ProspectusProductJson.toProspectusProduct(): ProspectusProduct</ID>
+    <ID>ComplexMethod:OrderErrorMapper.kt$OrderErrorMapper$fun getBadRequestException( errorCode: String?, errorMessage: String?, throwable: Throwable ): Throwable</ID>
+    <ID>ComplexMethod:OrderErrorMapperTest.kt$OrderErrorMapperTest$private fun testBadRequest(errorCode: String?, errorMessage: String? = null)</ID>
+    <ID>ComplexMethod:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$private fun handleError(t: Throwable): Throwable</ID>
+    <ID>ConstructorParameterNaming:ProductDetailsJson.kt$ProductDetailsJson$@SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null</ID>
+    <ID>EmptyDefaultConstructor:CheckoutRequestJson.kt$CheckoutRequestJson.CartJson.RequestDeliveryJson$()</ID>
+    <ID>EmptyDefaultConstructor:ItmInterceptor.kt$ItmInterceptor.TokenProvider$()</ID>
+    <ID>EmptyDefaultConstructor:LocalUserQueryRepository.kt$ThrowableEmptyList$()</ID>
+    <ID>EmptyDefaultConstructor:LoyaltyResponseExtendedJson.kt$LoyaltyResponse$()</ID>
+    <ID>EmptyFunctionBlock:NoCache.kt$NoCache${ }</ID>
+    <ID>EmptyFunctionBlock:NoCache.kt$NoCache${}</ID>
+    <ID>EmptyKtFile:NotificationRepository.kt$.NotificationRepository.kt</ID>
+    <ID>ForbiddenComment:Mapping.kt$// TODO: To delete - Default value due to uncertainty of service interface contract</ID>
+    <ID>FunctionOnlyReturningConstant:OrderErrorMapperTest.kt$OrderErrorMapperTest$private fun getMaxAmountErrorMsg()</ID>
+    <ID>FunctionOnlyReturningConstant:OrderErrorMapperTest.kt$OrderErrorMapperTest$private fun getMaxVolumeErrorMsg()</ID>
+    <ID>FunctionOnlyReturningConstant:OrderErrorMapperTest.kt$OrderErrorMapperTest$private fun getMinAmountErrorMsg()</ID>
+    <ID>FunctionParameterNaming:LoyaltyApi.kt$LoyaltyApi$@Path("infoEndpoint", encoded = true) info_endpoint: String</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.UniqueIdGeneratorImp.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.local.MigrationTestHelper.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.HttpApiFactory.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.account.Jwt.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.account.sav.NetworkSavRepository.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.gasstation.GasStationRepositoryImpTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.loyalty.LoyaltyApi.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypterTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.order.Data.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.order.Mapping.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.product.Mapping.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.product.search.Data.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.network.store.MappingTest.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.tag.BatchTagSender.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.data.util.FileUtils.kt:3</ID>
+    <ID>LargeClass:LocalShoppingCartRepository.kt$LocalShoppingCartRepository : ShoppingCartRepository</ID>
+    <ID>LargeClass:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest</ID>
+    <ID>LargeClass:NetworkProspectusRepositoryTest.kt$NetworkProspectusRepositoryTest</ID>
+    <ID>LargeClass:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest</ID>
+    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean ): Item</ID>
+    <ID>LongMethod:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$private fun reloadDataCompletable( isUserConnected: Boolean = isUserConnectedInit, synchronizedItems: SynchronizedItems? = null ): Completable</ID>
+    <ID>LongMethod:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$@Test fun should_squash_dao_contents_when_set_snapshot_after_sync()</ID>
+    <ID>LongMethod:Mapping.kt$internal fun ProductJson.toProduct( scoreLevel: List&lt;ScoreLevel&gt; = emptyList(), provider: String? = null, isRecommended: Boolean = false ): Product</ID>
+    <ID>LongMethod:MappingTest.kt$MappingTest$ @Test fun should_parse_product_correctly_when_it_is_PUP_with_discount_PER()</ID>
+    <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_delivery_method_with_null_values()</ID>
+    <ID>LongMethod:MappingTest.kt$MappingTest$@Test fun should_map_valorization_success()</ID>
+    <ID>LongMethod:NetworkProspectusRepositoryTest.kt$NetworkProspectusRepositoryTest$@Test fun should_use_different_keys_for_cache_when_queries_change()</ID>
+    <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_abort_previous_sync_when_starting_new_one_is_connected()</ID>
+    <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_abort_previous_sync_when_starting_new_one_is_not_connected()</ID>
+    <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_call_force_synch_and_save_and_return_valorisation_when_force_sync()</ID>
+    <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_filter_CLEAR_EVENTS_then_call_other_events()</ID>
+    <ID>LongMethod:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$@Test fun should_group_and_limit_API_calls_when_multiple_calls_happen_at_the_same_time()</ID>
+    <ID>LongMethod:NetworkVoucherRepository.kt$NetworkVoucherRepository$override fun getAvailableVouchers( storeId: String, loyaltyCardId: String, force: Boolean ): Single&lt;DownloadableVouchers&gt;</ID>
+    <ID>LongMethod:NetworkVoucherRepositoryTest.kt$NetworkVoucherRepositoryTest$@Test fun should_consider_loaded_vouchers_when_some_exist()</ID>
+    <ID>LongMethod:ProductSearchApiTest.kt$ProductSearchApiTest$@Test fun should_parse_usual_products_response()</ID>
+    <ID>LongMethod:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$private fun handleError(t: Throwable): Throwable</ID>
+    <ID>LongMethod:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$@SuppressLint("CheckResult") override fun sendSmartConsoPreferencesResponse( accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List&lt;SmartConsoPreferencesAnsweredValue&gt; ): Single&lt;SmartConsoPreferences&gt;</ID>
+    <ID>LongParameterList:AccountJson.kt$AccountJson$( @SerializedName("email") val email: String?, @SerializedName("mdp") val password: String?, @SerializedName("ancienMdp") val oldPassword: String?, @SerializedName("civilite") val gender: Int?, @SerializedName("prenom") val firstName: String?, @SerializedName("nom") val lastName: String?, @SerializedName("dateN") val birthDate: String?, @SerializedName("tel") val phone: String?, @SerializedName("mob") val cellPhone: String?, @SerializedName("adresse1") val floor: String?, @SerializedName("adresse3") val address: String?, @SerializedName("adresse2") val building: String?, @SerializedName("adresse4") val sublocality: String?, @SerializedName("codePostal") val postCode: String?, @SerializedName("ville") val city: String?, @SerializedName("pays") val country: String?, @SerializedName("optins") val optins: List&lt;OptinJson&gt;?, @SerializedName("optouts") val optOuts: List&lt;OptoutJson&gt;? = null, @SerializedName("personneMorale") val corporation: CorporationJson?, @SerializedName("pdv") val storeId: String?, @SerializedName("pdvFid") val loyaltyStoreId: String?, @SerializedName("numfid") val loyaltyCardNumber: String?, @SerializedName("veutCarteDemat") val isCreatingLoyaltyCard: Boolean?, @SerializedName("statutCarteFidDemat") val loyaltyCardStatus: Int?, @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?, @SerializedName("dateAdrOrda") private val addressValidationDate: String?, @SerializedName("dateEmailOrda") private val emailValidationDate: String?, @SerializedName("fidOK") val fidOK: String? = null, @SerializedName("pdvFidOK") val pdvFidOK: String? = null, @SerializedName("attachCard") val attachCard: Boolean? = null, @SerializedName("activateCard") val activateCard: Boolean? = null, @SerializedName("cgus") val cgus: List&lt;TosDataJson&gt; = emptyList() )</ID>
+    <ID>LongParameterList:Mapping.kt$( attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List&lt;LoyaltyTosData&gt;? )</ID>
+    <ID>LongParameterList:NetworkAccountService.kt$NetworkAccountService$( private val accountApi: AccountApi, private val authStateRepository: AuthStateRepository, private val onlinePreferences: OnlinePreferences, private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor, private val genders: List&lt;Gender&gt;, private val countries: List&lt;Country&gt;, private val gson: Gson )</ID>
+    <ID>LongParameterList:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer$( private val cartRepository: SyncingCartRepository, private val storeManager: UserStoresManager, private val cartApi: CartApi, private val networkInfoStream: NetworkInfoStream, private val onlinePreferences: OnlinePreferences, private val checkoutTunnelApi: CheckoutTunnelApi, private val gson: Gson )</ID>
+    <ID>LongParameterList:UserAddressesJson.kt$UserAddressesJson.UserAddressJson$( @SerializedName("adresse1", alternate = ["address1"]) val address1: String?, @SerializedName("adresse2", alternate = ["address2"]) val address2: String?, @SerializedName("adresse3", alternate = ["address3"]) val address3: String?, @SerializedName("adresse4", alternate = ["address4"]) val address4: String?, @SerializedName("adresseRc", alternate = ["rcAddress"]) val isGroundFloor: Boolean?, @SerializedName("appartement", alternate = ["apartment"]) val isFlat: Boolean?, @SerializedName("ascenseur", alternate = ["elevator"]) val hasElevator: Boolean?, @SerializedName("civilite", alternate = ["civility"]) val civility: String? = null, @SerializedName("codePostal", alternate = ["zipCode"]) val zipCode: String, @SerializedName("consigneLivreur") val adviceForDeliveryMan: String?, @SerializedName("digicode") val digiCode: String?, @SerializedName("id", alternate = ["addressId"]) val id: Int?, @SerializedName("libelle", alternate = ["addressLabel"]) val label: String? = "", @SerializedName("mob") val mobilePhoneNumber: String?, @SerializedName("nom", alternate = ["lastName"]) val lastName: String? = "", @SerializedName("pays", alternate = ["country"]) val countryCode: String = "", @SerializedName("prenom", alternate = ["firstName"]) val firstName: String? = "", @SerializedName( "principale", alternate = ["isMainAddress"] ) val isMainAddress: Boolean? = false, @SerializedName("tel") val homePhoneNumber: String?, @SerializedName("ville", alternate = ["city"]) val cityName: String )</ID>
+    <ID>MagicNumber:FlashSaleJson.kt$200</ID>
+    <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$3</ID>
+    <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$4</ID>
+    <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$5</ID>
+    <ID>MagicNumber:GasStationPricesJson.kt$GasStationPricesJson$6</ID>
+    <ID>MagicNumber:ITmMigration_13_14.kt$ITmMigration_13_14$13</ID>
+    <ID>MagicNumber:ITmMigration_13_14.kt$ITmMigration_13_14$14</ID>
+    <ID>MagicNumber:ItmInterceptor.kt$ItmInterceptor$500</ID>
+    <ID>MagicNumber:ItmMigration_10_11.kt$ItmMigration_10_11$10</ID>
+    <ID>MagicNumber:ItmMigration_10_11.kt$ItmMigration_10_11$11</ID>
+    <ID>MagicNumber:ItmMigration_11_12.kt$ItmMigration_11_12$11</ID>
+    <ID>MagicNumber:ItmMigration_11_12.kt$ItmMigration_11_12$12</ID>
+    <ID>MagicNumber:ItmMigration_12_13.kt$ItmMigration_12_13$12</ID>
+    <ID>MagicNumber:ItmMigration_12_13.kt$ItmMigration_12_13$13</ID>
+    <ID>MagicNumber:ItmMigration_14_15.kt$ItmMigration_14_15$14</ID>
+    <ID>MagicNumber:ItmMigration_14_15.kt$ItmMigration_14_15$15</ID>
+    <ID>MagicNumber:ItmMigration_15_16.kt$ItmMigration_15_16$15</ID>
+    <ID>MagicNumber:ItmMigration_15_16.kt$ItmMigration_15_16$16</ID>
+    <ID>MagicNumber:ItmMigration_16_17.kt$ItmMigration_16_17$16</ID>
+    <ID>MagicNumber:ItmMigration_16_17.kt$ItmMigration_16_17$17</ID>
+    <ID>MagicNumber:ItmMigration_17_18.kt$ItmMigration_17_18$17</ID>
+    <ID>MagicNumber:ItmMigration_17_18.kt$ItmMigration_17_18$18</ID>
+    <ID>MagicNumber:ItmMigration_18_19.kt$ItmMigration_18_19$18</ID>
+    <ID>MagicNumber:ItmMigration_18_19.kt$ItmMigration_18_19$19</ID>
+    <ID>MagicNumber:ItmMigration_19_20.kt$ItmMigration_19_20$19</ID>
+    <ID>MagicNumber:ItmMigration_19_20.kt$ItmMigration_19_20$20</ID>
+    <ID>MagicNumber:ItmMigration_2_3.kt$ItmMigration_2_3$3</ID>
+    <ID>MagicNumber:ItmMigration_3_4.kt$ItmMigration_3_4$3</ID>
+    <ID>MagicNumber:ItmMigration_3_4.kt$ItmMigration_3_4$4</ID>
+    <ID>MagicNumber:ItmMigration_4_5.kt$ItmMigration_4_5$4</ID>
+    <ID>MagicNumber:ItmMigration_4_5.kt$ItmMigration_4_5$5</ID>
+    <ID>MagicNumber:ItmMigration_5_6.kt$ItmMigration_5_6$5</ID>
+    <ID>MagicNumber:ItmMigration_5_6.kt$ItmMigration_5_6$6</ID>
+    <ID>MagicNumber:ItmMigration_6_7.kt$ItmMigration_6_7$6</ID>
+    <ID>MagicNumber:ItmMigration_6_7.kt$ItmMigration_6_7$7</ID>
+    <ID>MagicNumber:ItmMigration_7_8.kt$ItmMigration_7_8$7</ID>
+    <ID>MagicNumber:ItmMigration_7_8.kt$ItmMigration_7_8$8</ID>
+    <ID>MagicNumber:ItmMigration_8_9.kt$ItmMigration_8_9$8</ID>
+    <ID>MagicNumber:ItmMigration_8_9.kt$ItmMigration_8_9$9</ID>
+    <ID>MagicNumber:ItmMigration_9_10.kt$ItmMigration_9_10$10</ID>
+    <ID>MagicNumber:ItmMigration_9_10.kt$ItmMigration_9_10$9</ID>
+    <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$16</ID>
+    <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$63</ID>
+    <ID>MagicNumber:LRUPersistentCache.kt$LRUPersistentCache$64</ID>
+    <ID>MagicNumber:LocalUserQueryRepository.kt$LocalUserQueryRepository$4</ID>
+    <ID>MagicNumber:LocalUserQueryRepository.kt$LocalUserQueryRepository$5</ID>
+    <ID>MagicNumber:Mapping.kt$10</ID>
+    <ID>MagicNumber:Mapping.kt$100</ID>
+    <ID>MagicNumber:Mapping.kt$3</ID>
+    <ID>MagicNumber:Mapping.kt$4</ID>
+    <ID>MagicNumber:Mapping.kt$5</ID>
+    <ID>MagicNumber:NetworkProspectusRepository.kt$NetworkProspectusRepository$204</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$400</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$401</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$403</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$404</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$409</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$500</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$503</ID>
+    <ID>MagicNumber:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$504</ID>
+    <ID>MatchingDeclarationName:ShareStickersResquestJson.kt$ShareStickersRequestJson</ID>
+    <ID>MaxLineLength:AddToCartRulesJson.kt$if</ID>
+    <ID>MaxLineLength:Data.kt$Data$advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en format individuel.&lt;br&gt;Une petite spécialité gourmande à déguster en solo.&lt;br&gt;De la morue finement cuisinée avec de l'huile d'olive et de l'ail.&lt;br&gt;Une purée de pommes de terre fondante assaisonnée aux fines herbes."</ID>
+    <ID>MaxLineLength:Data.kt$Data$imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg")</ID>
+    <ID>MaxLineLength:Data.kt$Data$notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique avec, parce que c'est pas bon le plastique."</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff278672db4a63cbd21/d3da70c959c14688860ad604b6451343"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2a2b251799bb92279/1c1ec46a4dd4467bb97b530e4bd96f46"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2b13dbc40b6ea0122/4d7194bb9db244849e5652eafee539db"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2ea9388aa9c34142f/cd060bff1fa4438c8e5ce635056684d2"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2ea9388bb9134142e/a3931c4bcfdf4dfd8e9e81082b4131fc"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff3b13dbc1934ea0123/4ad032fcc3d64034937c37fd02df2dee"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$"https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff4a2b251170eb9227a/04c582f1c64b4a89bcc90e52da7cd41f"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"DEVISE\",\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"DEVISE\",\"remise\":1.1,\"dateFin\":\"1577919599\",\"maxDeclenchement\":3,\"dateDebut\":\"1451602800\"}]}"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$imageUrl = "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d10fff2b13dbc40b6ea0122/4d7194bb9db244849e5652eafee539db"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Domain$mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12477.png"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header12552.png"</ID>
+    <ID>MaxLineLength:Data.kt$Data.Json$shopHeader = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/header9725.png"</ID>
+    <ID>MaxLineLength:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$filterValues?.joinToString(separator = ANIMATION_CONSENT_KEY_DELIMITER) + "$ANIMATION_CONSENT_KEY_DELIMITER$newValue"</ID>
+    <ID>MaxLineLength:ItmInterceptor.kt$ItmInterceptor$reporter.reportException(ITMConnectAccessTokenIsNull("rcId:${onlinePreferences.getAuthProfile()?.accountId} api:${chain.request().url}"))</ID>
+    <ID>MaxLineLength:ItmMigration_10_11.kt$ItmMigration_10_11$"CREATE TABLE IF NOT EXISTS 'dao_cart_event' ('product_id' TEXT NOT NULL, 'private_data' TEXT NOT NULL, 'product_json' TEXT NOT NULL, 'quantity' INTEGER NOT NULL, 'accept_substitution' INTEGER NOT NULL, 'type' TEXT NOT NULL, 'date' INTEGER NOT NULL, 'id' INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)"</ID>
+    <ID>MaxLineLength:ItmMigration_1_2.kt$ItmMigration_1_2$add("CREATE INDEX `index_product_category_parent_category_id` ON `product_category` (`parent_category_id`)")</ID>
+    <ID>MaxLineLength:ItmMigration_1_2.kt$ItmMigration_1_2$add("CREATE TABLE IF NOT EXISTS `product_category` (`category_id` INTEGER NOT NULL, `name` TEXT NOT NULL, `image_url` TEXT, `product_count` INTEGER NOT NULL, `has_children` INTEGER NOT NULL, `parent_category_id` INTEGER, `sequence` INTEGER NOT NULL, PRIMARY KEY(`category_id`), FOREIGN KEY(`parent_category_id`) REFERENCES `product_category`(`category_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )")</ID>
+    <ID>MaxLineLength:ItmMigration_8_9.kt$ItmMigration_8_9$" acceptsSubstitution INTEGER NOT NULL,"</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$"LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted"</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$?:</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired (${expiration.toZonedDateTime()})")</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$Timber.i("Key was deleted from LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$Timber.i("LRU cache was found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")</ID>
+    <ID>MaxLineLength:LRUPersistentCache.kt$LRUPersistentCache$Timber.i("No key was found in LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$(synchronizedItems as? FilledSynchronizedItems)?.carts?.firstOrNull { it.cartType == SynchronizedItems.CartType.PDV }?.acceptsSubstitution</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$.</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = price)</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$addMkpProductToCart(item.product, quantityDiff = -item.quantityIncrementCount, offerId = offerId, onSuccess = onSuccess, isUserConnected = isUserConnectedInit)</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$val</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$assertThat(firstItem.price).isEqualTo(defaultProduct.price)</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultMkpProduct.idProduit &amp;&amp; it.itemId == defaultMkpProduct.itemId &amp;&amp; it.quantityDiff == 1 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == "2000"</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultMkpProduct.idProduit &amp;&amp; it.itemId == defaultMkpProduct.itemId &amp;&amp; it.quantityDiff == 1 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == "2000" &amp;&amp; it.lastQuantity == 0</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultMkpProduct.idProduit &amp;&amp; it.itemId == defaultMkpProduct.itemId &amp;&amp; it.quantityDiff == 2 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == "2000"</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultMkpProduct.idProduit &amp;&amp; it.itemId == defaultMkpProduct.itemId &amp;&amp; it.quantityDiff == 3 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == "2000" &amp;&amp; it.lastQuantity == 0</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 1 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 1 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID &amp;&amp; it.lastQuantity == 0</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 2 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID</ID>
+    <ID>MaxLineLength:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$it.productId == defaultProduct.idProduit &amp;&amp; it.itemId == defaultProduct.itemId &amp;&amp; it.quantityDiff == 3 &amp;&amp; it.type == QUANTITY &amp;&amp; it.sellerId == ITM_SELLER_ID &amp;&amp; it.lastQuantity == 0</ID>
+    <ID>MaxLineLength:LocalUserQueryRepository.kt$LocalUserQueryRepository$return</ID>
+    <ID>MaxLineLength:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$PAGE_CATEGORIES</ID>
+    <ID>MaxLineLength:Mapping.kt$?:</ID>
+    <ID>MaxLineLength:Mapping.kt$STATUS_BLOCKED -&gt; if (installedVersion == lastAvailableVersion) AppVersionInfos.Status.BLOCKED else AppVersionInfos.Status.MANDATORY_UPDATE</ID>
+    <ID>MaxLineLength:Mapping.kt$fun</ID>
+    <ID>MaxLineLength:Mapping.kt$maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume</ID>
+    <ID>MaxLineLength:Mapping.kt$privateCopyTax = extension?.features?.sections?.firstOrNull { it.id == PRIVATE_COPY_TAX_ID }?.value?.toDoubleOrNull()</ID>
+    <ID>MaxLineLength:Mapping.kt$return</ID>
+    <ID>MaxLineLength:Mapping.kt$totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null</ID>
+    <ID>MaxLineLength:Mapping.kt$totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null</ID>
+    <ID>MaxLineLength:Mapping.kt$totalLoyaltyCardBenefit = if (valorization?.loyaltyStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null</ID>
+    <ID>MaxLineLength:Mapping.kt$totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$" \"https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n"</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$" \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png\",\n"</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\",\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}"</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg"</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg")</ID>
+    <ID>MaxLineLength:NetworkAccountServiceTest.kt$NetworkAccountServiceTest$.</ID>
+    <ID>MaxLineLength:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$* Intercept 400, 404 service errors and map them to [com.intermarche.moninter.domain.discount.InvalidBenefitCodeException]</ID>
+    <ID>MaxLineLength:NetworkProductDetailsRepositoryTest.kt$NetworkProductDetailsRepositoryTest$it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage</ID>
+    <ID>MaxLineLength:NetworkProductDetailsRepositoryTest.kt$NetworkProductDetailsRepositoryTest$it.get().nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit</ID>
+    <ID>MaxLineLength:NetworkProspectusRepository.kt$NetworkProspectusRepository$"$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}:$storeId:${if (FeatureFlippingConfig.isProspectusItmEnabled()) 2 else 1}"</ID>
+    <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$// Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)</ID>
+    <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$// Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s</ID>
+    <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$if</ID>
+    <ID>MaxLineLength:NetworkShopRepository.kt$NetworkShopRepository$newTotalCountProduct</ID>
+    <ID>MaxLineLength:NetworkShopRepositoryTest.kt$NetworkShopRepositoryTest$fun</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$(it.events[0] as QuantityEventJson).modificationDate &gt; lastSyncDate</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, cartApi, networkInfoStream, onlinePreferences, checkoutTunnelApi = mock(), gson = mock())</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$argThat&lt;FilledSynchronizedItems&gt; { it.carts?.get(0)?.numberItems == shoppingCartData.responseCart1.numberItems }</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$it is FilledSynchronizedItems</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$request.events.size == 1 &amp;&amp; request.events[0].let { it is QuantityEventJson &amp;&amp; it.itemId == "itemId1" }</ID>
+    <ID>MaxLineLength:NetworkShoppingCartSyncerTest.kt$NetworkShoppingCartSyncerTest$request.events.size == 1 &amp;&amp; request.events[0].let { it is QuantityEventJson &amp;&amp; it.itemId == "itemId2" }</ID>
+    <ID>MaxLineLength:NetworkStoreRepository.kt$NetworkStoreRepository$?:</ID>
+    <ID>MaxLineLength:NetworkUserAddressesRepository.kt$NetworkUserAddressesRepository$private</ID>
+    <ID>MaxLineLength:NetworkVoucherRepository.kt$NetworkVoucherRepository$Function4</ID>
+    <ID>MaxLineLength:NetworkVoucherRepositoryTest.kt$NetworkVoucherRepositoryTest$it.available.size == 1 &amp;&amp; it.loaded.isEmpty() &amp;&amp; it.available[0].headline == "headline" &amp;&amp; it.available[0].description == "description"</ID>
+    <ID>MaxLineLength:NotificationRepositoryImpl.kt$NotificationRepositoryImpl$private</ID>
+    <ID>MaxLineLength:OrderErrorMapperTest.kt$OrderErrorMapperTest$"MAX_AMOUNT_EXCEEDED" -&gt; Assert.assertTrue(throwable is MaxAmountExceededException &amp;&amp; throwable.maxAmount == 100.0)</ID>
+    <ID>MaxLineLength:OrderErrorMapperTest.kt$OrderErrorMapperTest$"MIN_AMOUNT_NOT_REACHED" -&gt; Assert.assertTrue(throwable is MinAmountNotReachedException &amp;&amp; throwable.minAmount == 30.0)</ID>
+    <ID>MaxLineLength:OrderErrorMapperTest.kt$OrderErrorMapperTest$Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException &amp;&amp; maxVolumeExceededException.formatMaxVolume() == "60 L")</ID>
+    <ID>MaxLineLength:PaymentApi.kt$PaymentApi$fun</ID>
+    <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"</ID>
+    <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"</ID>
+    <ID>MaxLineLength:ProductSearchApiTest.kt$ProductSearchApiTest$"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg"</ID>
+    <ID>MaxLineLength:ProductToDatabaseEntityConverter.kt$BenefitTypeEntity.UNIT -&gt; throw IllegalStateException("Mapping error : this type is not possible for the given Benefit kind")</ID>
+    <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$)</ID>
+    <ID>MaxLineLength:RemoteHomeRowRepoImpl.kt$RemoteHomeRowRepoImpl$override</ID>
+    <ID>MaxLineLength:ResetPasswordRepositoryImp.kt$ResetPasswordRepositoryImp$if (throwable.getErrorCode(gson) == TOKEN_NOT_VALID_CODE) TokenNewPasswordNotValidError() else throwable</ID>
+    <ID>MaxLineLength:RetailMediaRepositoryImp.kt$RetailMediaRepositoryImp$"</ID>
+    <ID>MaxLineLength:RetailMediaRepositoryImp.kt$RetailMediaRepositoryImp$}</ID>
+    <ID>MaxLineLength:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$// Empty list from server means our local saved answers are not up to date, and we need to delete them</ID>
+    <ID>MaxLineLength:SynchronizeCartResponseJson.kt$SynchronizeCartResponseJson.ShoppingCartJson.VolumeConflict$@SerializedName("deliveryTypeAuthorizedVolume") val deliveryTypeAuthorizedVolume: List&lt;DeliveryTypeAuthorizedVolume&gt; = emptyList()</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl.kt:52</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl.kt:54</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl.kt:86</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:43</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:56</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:74</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:80</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cache.LRUPersistentCache.kt:82</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartDao.kt:115</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartDao.kt:209</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartDaoTest.kt:46</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartDaoTest.kt:92</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:145</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:161</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:189</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:219</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:244</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:334</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:443</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:519</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:633</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:650</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:663</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:666</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:704</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:751</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepository.kt:798</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:1010</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:1086</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:1111</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:1116</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:188</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:189</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:214</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:215</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:222</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:243</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:244</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:262</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:263</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:283</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:288</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:325</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:330</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:376</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:381</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:386</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:415</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:420</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:425</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:654</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:807</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:829</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.LocalShoppingCartRepositoryTest.kt:981</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer.kt:337</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer.kt:345</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:159</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:349</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:359</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:435</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:443</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:529</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:531</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:542</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.NetworkShoppingCartSyncerTest.kt:92</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter.kt:333</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.product.category.ProductCategoryDao.kt:15</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_10_11.kt:6</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_1_2.kt:10</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_1_2.kt:6</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_1_2.kt:7</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_1_2.kt:8</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.local.sqlite.ItmMigration_8_9.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.AddToCartRulesJson.kt:19</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.IntermarcheOnlinePreferences.kt:185</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.ItmInterceptor.kt:55</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.ItmInterceptor.kt:66</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.ItmInterceptorTest.kt:41</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory.kt:115</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory.kt:120</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory.kt:71</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory.kt:77</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.AccountApi.kt:85</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.NetworkAccountServiceTest.kt:248</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.NetworkAccountServiceTest.kt:256</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.NetworkAccountServiceTest.kt:265</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.NetworkAccountServiceTest.kt:273</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.RestPasswordRepositoryImpTest.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.RestPasswordRepositoryImpTest.kt:55</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.RestPasswordRepositoryImpTest.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.AccountMappingTest.kt:54</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.AccountMappingTest.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.AccountMappingTest.kt:63</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.AccountMappingTest.kt:81</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.AccountMappingTest.kt:82</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.Mapping.kt:41</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkAccountService.kt:59</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:121</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:37</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:57</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:70</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepositoryTest.kt:254</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService.kt:23</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.newsletter.NetworkNewsletterService.kt:37</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp.kt:43</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:120</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:132</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:20</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:37</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:78</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.Mapping.kt:86</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson.kt:18</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:16</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:20</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:22</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:29</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao.kt:45</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireJson.kt:9</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:129</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:141</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:78</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Data.kt:90</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:110</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:150</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:179</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:198</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:51</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:52</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.Mapping.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:106</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:107</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:109</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:110</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:112</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:113</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:123</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.kt:153</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:127</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:139</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:38</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:75</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:87</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:108</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:185</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:186</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:198</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:96</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:111</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:278</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:300</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:61</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:89</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi.kt:17</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:105</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:108</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:110</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:113</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:116</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:117</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:118</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:119</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:120</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:79</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderErrorMapperTest.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.OrderResponseMapper.kt:80</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository.kt:40</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.discount.Mapping.kt:34</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl.kt:16</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl.kt:21</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.Mapping.kt:115</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.Mapping.kt:97</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:204</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:227</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:231</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository.kt:104</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepositoryTest.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepositoryTest.kt:90</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi.kt:19</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl.kt:16</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl.kt:33</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.order.Mapping.kt:138</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.order.Mapping.kt:140</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.order.Mapping.kt:180</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImpl.kt:13</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:159</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:161</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:162</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:163</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:164</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:165</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:166</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:167</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:260</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:318</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:333</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:365</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:369</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:379</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:397</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.Data.kt:88</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:121</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:168</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:284</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:393</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:404</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.MappingTest.kt:42</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:109</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:13</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:31</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:32</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:61</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:79</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Data.kt:80</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:107</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:212</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:234</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:237</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:59</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.Mapping.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:101</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:102</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:77</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:82</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepositoryTest.kt:84</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.ProductDetailsJson.kt:198</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.details.ProductDetailsJson.kt:48</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepositoryTest.kt:41</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.ProductSearchApiTest.kt:131</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.ProductSearchApiTest.kt:154</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.ProductSearchApiTest.kt:176</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.ProductSearchApiTest.kt:207</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.search.ProductSearchApiTest.kt:84</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:105</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:106</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:114</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:115</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:207</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:219</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:229</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:238</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:239</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:247</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:248</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:256</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:257</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:281</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:68</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:76</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:96</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.Data.kt:97</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepository.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepository.kt:86</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepository.kt:95</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:145</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:181</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:232</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:281</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:326</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.NetworkShopRepositoryTest.kt:375</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.product.shops.ShopsRequestJson.kt:42</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.Mapping.kt:58</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository.kt:24</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepositoryTest.kt:104</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepositoryTest.kt:127</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp.kt:133</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.Mapping.kt:113</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.Mapping.kt:70</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.NetworkStoreRepository.kt:109</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.StoreApi.kt:34</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:254</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:255</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:271</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:274</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:287</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.Mapping.kt:321</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.MappingTest.kt:474</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.MappingTest.kt:616</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.MappingTest.kt:630</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.delivery.MappingTest.kt:656</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:103</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:136</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:139</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:150</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:153</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:164</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:167</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:224</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:26</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:270</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:286</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:289</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:297</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:300</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:308</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:31</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:311</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:336</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:348</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:40</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:45</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:55</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:60</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:69</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:74</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:84</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:89</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.Data.kt:98</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository.kt:45</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository.kt:84</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepositoryTest.kt:131</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepositoryTest.kt:332</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepositoryTest.kt:723</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepositoryTest.kt:922</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepositoryTest.kt:987</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.store.prospectus.ProspectusApi.kt:12</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.termsofservice.TermsOfServiceResponseJson.kt:5</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.versioning.Mapping.kt:14</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.payment.PaymentApi.kt:12</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp.kt:55</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp.kt:69</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.search.LocalUserQueryRepository.kt:28</ID>
+    <ID>MayBeConst:LoyaltyResponseExtendedJson.kt$LoyaltyResponseExtendedJson.Companion$// case fid card or already activated ls card val STATUS_CARD_OPERATIONAL = "OPE"</ID>
+    <ID>MayBeConst:LoyaltyResponseExtendedJson.kt$LoyaltyResponseExtendedJson.Companion$// status enumeration // case ls card val STATUS_CARD_LS = "ENC"</ID>
+    <ID>MayBeConst:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository.Companion$private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"</ID>
+    <ID>MemberNameEqualsClassName:MemoDatabase.kt$MemoDatabase$abstract fun memoDatabase(): MemoDao</ID>
+    <ID>NestedBlockDepth:LocalShoppingCartRepository.kt$LocalShoppingCartRepository$override fun addMkpProductToCart( product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -&gt; Unit)?, isUserConnected: Boolean ): Item</ID>
+    <ID>NestedBlockDepth:MigrationTestHelper.kt$MigrationHelper$private fun validateMigration( expectedDatabase: DatabaseBundle, validateDroppedTables: Boolean )</ID>
+    <ID>NestedBlockDepth:NetworkAccountService.kt$NetworkAccountService$private fun wrapUpdateError(throwable: Throwable): Completable</ID>
+    <ID>NestedBlockDepth:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
+    <ID>NestedBlockDepth:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$private fun getErrorCode(errorBody: String?): String?</ID>
+    <ID>NestedBlockDepth:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$private fun handleError(t: Throwable): Throwable</ID>
+    <ID>RethrowCaughtException:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$throw e</ID>
+    <ID>ReturnCount:EmailActivationService.kt$private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean</ID>
+    <ID>ReturnCount:InMemoryCache.kt$InMemoryCache$override fun get(key: String): T?</ID>
+    <ID>ReturnCount:ItmInterceptor.kt$ItmInterceptor$override fun intercept(chain: Chain): Response</ID>
+    <ID>ReturnCount:LRUPersistentCache.kt$LRUPersistentCache$override fun get(key: String): T?</ID>
+    <ID>ReturnCount:Models.kt$fun RetailMediaPlacementJson.toDomain(): RetailMediaPlacement?</ID>
+    <ID>ReturnCount:NetworkAccountService.kt$NetworkAccountService$private fun wrapUpdateError(throwable: Throwable): Completable</ID>
+    <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun getNewsletterOptions(force: Boolean): Single&lt;NewsletterOptions&gt;</ID>
+    <ID>ReturnCount:NetworkNewsletterService.kt$NetworkNewsletterService$override fun updateNewsletterIfNecessary(options: NewsletterOptions): Completable</ID>
+    <ID>ReturnCount:OrderErrorMapper.kt$OrderErrorMapper$override fun getErrorFromException(throwable: Throwable): Throwable</ID>
+    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$FieldJson : Serializable</ID>
+    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ParamJson : Serializable</ID>
+    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ScreenTAG : Serializable</ID>
+    <ID>SerialVersionUIDInSerializableClass:PDMJsonParser.kt$TagAnalyticsResponseJson$ValueJson : Serializable</ID>
+    <ID>SpreadOperator:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer$( *cartSellers.map { cartApi.clearSellerCart(authProfile.accountId, it) .subscribeOn(ItmSchedulers.io()) }.toTypedArray() )</ID>
+    <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*arrayItem)</ID>
+    <ID>SpreadOperator:SmartConsoPresencesRepositoryImp.kt$SmartConsoPresencesRepositoryImp$(*it.toTypedArray())</ID>
+    <ID>SpreadOperator:UserMemoRepositoryImp.kt$UserMemoRepositoryImp$(*memoItems.map { it.toEntity() }.toTypedArray())</ID>
+    <ID>SwallowedException:CheckoutRequestJson.kt$e: Exception</ID>
+    <ID>SwallowedException:ErrorJson.kt$e: Exception</ID>
+    <ID>SwallowedException:FlashSaleJson.kt$e: Throwable</ID>
+    <ID>SwallowedException:IntermarcheLocalPreferences.kt$IntermarcheLocalPreferences$e: Exception</ID>
+    <ID>SwallowedException:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$e: Exception</ID>
+    <ID>SwallowedException:LocalNewsletterOptionsStorage.kt$LocalNewsletterOptionsStorage$e: Exception</ID>
+    <ID>SwallowedException:Mapping.kt$e: Exception</ID>
+    <ID>SwallowedException:Mapping.kt$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:OrderErrorMapper.kt$OrderErrorMapper$e: Exception</ID>
+    <ID>SwallowedException:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$e2: Exception</ID>
+    <ID>SwallowedException:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$e: Exception</ID>
+    <ID>SwallowedException:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$e: JSONException</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:Mapping.kt$Exception()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:NetworkProductCategoryRepository.kt$NetworkProductCategoryRepository$Exception()</ID>
+    <ID>ThrowsCount:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$ private fun handleInvalidDiscount(exception: Throwable): SingleSource&lt;out BenefitCode&gt;</ID>
+    <ID>ThrowsCount:NetworkLoyaltyRepository.kt$NetworkLoyaltyRepository$private fun handleLoyaltyStateResponse(response: Response&lt;out LoyaltyResponse&gt;): LoyaltyState</ID>
+    <ID>TooGenericExceptionCaught:BatchTagSender.kt$BatchTagSender.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CheckoutRequestJson.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DataProductCategoryRepository.kt$DataProductCategoryRepository$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:ErrorJson.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FlashSaleJson.kt$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:IntermarcheLocalPreferences.kt$IntermarcheLocalPreferences$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LRUPersistentCache.kt$LRUPersistentCache$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocalNewsletterOptionsStorage.kt$LocalNewsletterOptionsStorage$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Mapping.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NetworkAccountService.kt$NetworkAccountService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NetworkDiscountCodeRepository.kt$NetworkDiscountCodeRepository$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:OrderErrorMapper.kt$OrderErrorMapper$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$e2: Exception</ID>
+    <ID>TooGenericExceptionCaught:RxJava2ErrorHandlingCallAdapterFactory.kt$RxJava2ErrorHandlingCallAdapterFactory.RxCallAdapterWrapper$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SharedPrefUserLocalStoreRepository.kt$SharedPrefUserLocalStoreRepository$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UniqueIdGeneratorImp.kt$UniqueIdGeneratorImp$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:XanderCookieJar.kt$XanderCookieJar$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$throw Throwable("NO LuckyCart for ${pageType.pageName} $categoryId")</ID>
+    <ID>TooGenericExceptionThrown:LuckyCartRepositoryImpl.kt$LuckyCartRepositoryImpl$throw Throwable("NO LuckyCart for ${pageType.pageName}")</ID>
+    <ID>TooGenericExceptionThrown:NetworkProductCategoryRepository.kt$NetworkProductCategoryRepository$throw Exception()</ID>
+    <ID>TooGenericExceptionThrown:NetworkProspectusRepository.kt$NetworkProspectusRepository$throw Throwable(it.message())</ID>
+    <ID>TooManyFunctions:AccountApi.kt$AccountApi</ID>
+    <ID>TooManyFunctions:AndroidSharedPreferencesStorage.kt$AndroidSharedPreferencesStorage : PreferencesStorage</ID>
+    <ID>TooManyFunctions:CheckoutRequestJson.kt$com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt</ID>
+    <ID>TooManyFunctions:IntermarcheLocalPreferences.kt$IntermarcheLocalPreferences : LocalPreferences</ID>
+    <ID>TooManyFunctions:IntermarcheOnlinePreferences.kt$IntermarcheOnlinePreferences : OnlinePreferences</ID>
+    <ID>TooManyFunctions:LocalShoppingCartDao.kt$LocalShoppingCartDao</ID>
+    <ID>TooManyFunctions:LocalShoppingCartDao.kt$ShoppingCartItemsDao</ID>
+    <ID>TooManyFunctions:LocalShoppingCartRepository.kt$LocalShoppingCartRepository : ShoppingCartRepository</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.account.management.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.account.score.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.cart.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.order.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.product.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.product.details.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.store.Mapping.kt</ID>
+    <ID>TooManyFunctions:Mapping.kt$com.intermarche.moninter.data.network.store.delivery.Mapping.kt</ID>
+    <ID>TooManyFunctions:NetworkShoppingCartSyncer.kt$NetworkShoppingCartSyncer : ShoppingCartSyncer</ID>
+    <ID>TooManyFunctions:ProductSearchApi.kt$ProductSearchApi</ID>
+    <ID>TooManyFunctions:ProductToDatabaseEntityConverter.kt$com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter.kt</ID>
+    <ID>TopLevelPropertyNaming:AccountApi.kt$const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"</ID>
+    <ID>TopLevelPropertyNaming:GasStationRepositoryImp.kt$private const val CACHE_KEY_PREFIX = "GAS_PRICES_"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val BENEFIT_TYPE_PERCENTAGE = "PCT"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_EMAIL = "optIn1"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_EMAIL_ITM = "emailITM"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_EMAIL_PARTNER = "emailGrptPrn"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_GROUPEMENT = "optIn2"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_MAIL = "courrier"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_PHONE = "fixe"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_SHARE = "partenaires"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_SMART_CONSO = "prefSES"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_SMS = "mobile"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_SMS_ITM = "smsITM"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTIN_SMS_PARTNER = "smsGrptPrn"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTOUT_CIBLING = "crmDig"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTOUT_COMMUNICATIONS = "solCom"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val OPTOUT_NAVIGATION = "navWeb"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_BLOCKED = "blocked"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_CARD_ASKED = 3</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_CARD_FAILED = 10</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_CARD_OK = 2</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_CARD_ON_GOING = 1</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_DEPRECATED = "deprecated"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_NOT_FOUND = "not_found"</ID>
+    <ID>TopLevelPropertyNaming:Mapping.kt$private const val STATUS_UP_TO_DATE = "validated"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val CAT_1_KEY = "ID_CAT_LEVEL1"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val CAT_2_KEY = "ID_CAT_LEVEL2"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val CAT_3_KEY = "ID_CAT_LEVEL3"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val CAT_4_KEY = "ID_CAT_LEVEL4"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val FAMILY_PLACEMENT_ID = 23369163</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val SEARCH_KEY = "SEARCH"</ID>
+    <ID>TopLevelPropertyNaming:Models.kt$const val SEARCH_PLACEMENT_ID = 23369224</ID>
+    <ID>TopLevelPropertyNaming:NetworkShopRepository.kt$const val FILTER_TYPE_BRAND = 1</ID>
+    <ID>TopLevelPropertyNaming:NewsletterMappings.kt$private const val DRIVE_INFO = "3"</ID>
+    <ID>TopLevelPropertyNaming:NewsletterMappings.kt$private const val FID_INFO = "2"</ID>
+    <ID>TopLevelPropertyNaming:NewsletterMappings.kt$private const val PROMO_INFO = "1"</ID>
+    <ID>TopLevelPropertyNaming:NewsletterMappings.kt$private const val STORE_NEWS = "9"</ID>
+    <ID>UnnecessaryAbstractClass:CommonCacheTests.kt$CommonCacheTests</ID>
+    <ID>UnusedPrivateMember:AccountJson.kt$AccountJson$@SerializedName("dateAdrOrda") private val addressValidationDate: String?</ID>
+    <ID>UnusedPrivateMember:AccountJson.kt$AccountJson$@SerializedName("dateEmailOrda") private val emailValidationDate: String?</ID>
+    <ID>UnusedPrivateMember:AccountJson.kt$AccountJson$@SerializedName("statutAdrOrda") private val addressValidationStatus: Int?</ID>
+    <ID>UnusedPrivateMember:IntermarcheOnlinePreferencesTest.kt$IntermarcheOnlinePreferencesTest$private val authProfile = AuthProfile( accessToken = "fakeAccessToken", accountId = "fakeAccountId" )</ID>
+    <ID>UnusedPrivateMember:IntermarcheOnlinePreferencesTest.kt$IntermarcheOnlinePreferencesTest$private val loyaltyStore = mockedStore("fakeId")</ID>
+    <ID>UnusedPrivateMember:LocalShoppingCartRepositoryTest.kt$LocalShoppingCartRepositoryTest$@Mock private lateinit var uuid: UniqueIdGenerator</ID>
+    <ID>UnusedPrivateMember:Mapping.kt$private const val STATUS_CARD_FAILED = 10</ID>
+    <ID>UnusedPrivateMember:Mapping.kt$private const val STATUS_CARD_OK = 2</ID>
+    <ID>UnusedPrivateMember:Mapping.kt$private const val STATUS_UP_TO_DATE = "validated"</ID>
+    <ID>UnusedPrivateMember:Mapping.kt$private fun String.checkOriginEmptyVal()</ID>
+    <ID>UnusedPrivateMember:MappingTest.kt$MappingTest$private val cartItem = ShoppingCart.Item( product, 12, product.isSubstitutable, true )</ID>
+    <ID>UnusedPrivateMember:NetworkUserAddressesRepository.kt$NetworkUserAddressesRepository$private var storeShippableAddresses: Pair&lt;String, List&lt;ShippedCityJson&gt;&gt;? = null</ID>
+    <ID>UnusedPrivateMember:SharedPrefUserLocalStoreRepositoryTest.kt$SharedPrefUserLocalStoreRepositoryTest$i</ID>
+    <ID>UnusedPrivateMember:ShoppingCartApiTest.kt$ShoppingCartApiTest$private fun dispatchSynchronize(request: RecordedRequest, fileName: String, storeId: String)</ID>
+    <ID>VariableNaming:SharedPreferenceOnboardingRepository.kt$SharedPreferenceOnboardingRepository$private val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"</ID>
+  </CurrentIssues>
+</SmellBaseline>

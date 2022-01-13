@@ -4,7 +4,7 @@
 buildscript {
     ext.kotlin_version = '1.5.21'
     ext.dynatrace_version = "7.2.4.1262"
-    ext.detekt_version = "1.0.1"
+    ext.detekt_version = "1.19.0"
     ext.ktlint_version = "10.2.0"
     ext.groovy_version = "2.4.15"
     ext.gradle_version = '7.0.1'
@@ -25,7 +25,6 @@ buildscript {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath "com.google.gms:google-services:$google_services_version"
         classpath "com.dynatrace.tools:android:$dynatrace_version"
-        classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
         classpath "org.codehaus.groovy:groovy-all:$groovy_version"
         classpath 'com.google.firebase:firebase-crashlytics-gradle:2.7.1'
         classpath 'com.google.firebase:firebase-appdistribution-gradle:2.1.3'
@@ -35,26 +34,41 @@ buildscript {
 }
 
 plugins {
-    id "io.gitlab.arturbosch.detekt" version "$detekt_version" apply true
+    id "io.gitlab.arturbosch.detekt" version "$detekt_version"
     id "org.jlleitschuh.gradle.ktlint" version "$ktlint_version" apply true
 }
 
 subprojects {
     apply plugin: 'org.jlleitschuh.gradle.ktlint'
+    apply plugin: 'io.gitlab.arturbosch.detekt'
 
     ktlint {
         android.set(true)
         outputColorName.set("RED")
         disabledRules = ["max-line-length"]
     }
+
+    detekt {
+        parallel = true
+        buildUponDefaultConfig = true // preconfigure defaults
+        allRules = false // activate all available (even unstable) rules.
+        //autoCorrect = true we could enable autoCorrect to let detekt fix common issue
+        config = files("$rootDir/config/detekt/detekt.yml") // point to your custom config defining rules to run, overwriting default behavior
+        baseline = file("$projectDir/config/detekt/baseline.xml") // a way of suppressing issues before introducing detekt
+    }
+
+    dependencies {
+        detektPlugins "io.gitlab.arturbosch.detekt:detekt-formatting:$detekt_version"
+    }
+
+    tasks.named("detekt").configure {
+        reports {
+            html.required.set(true)
+            html.outputLocation.set(file("build/reports/detekt.html"))
+        }
+    }
 }
 
-detekt {
-    toolVersion = "$detekt_version"
-    input = files("app/src/main/java", "domain/src/main/java", "data/src/main/java", "common/src/main/java")
-    filters = ".*/resources/.*,.*/build/.*"
-    config = files("detekt.yml")
-}
 
 ext {
     min_sdk_version = 21
@@ -83,7 +97,6 @@ ext {
     dagger_version = "2.37"
     data_dome_version = '1.5.2'
     databinding_version = "3.0.1"
-    detekt_version = "1.0.1"
     didomi_version = '1.39.0'
     disklrucache = "2.0.2"
     firebase_analytics = "19.0.0"
@@ -179,6 +192,7 @@ allprojects {
             }
         } else {
             google()
+            mavenCentral()
             jcenter()
             maven { url 'https://jitpack.io' }
         }

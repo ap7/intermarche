@@ -1,6 +1,7 @@
 package com.intermarche.moninter.tools.auth
 
 import android.net.Uri
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import io.reactivex.Completable
@@ -16,7 +17,7 @@ class ManageAuthUseCase(
 ) {
 
     companion object {
-        const val AUTH_CLIENT_ID = "red-mobile"
+        val AUTH_CLIENT_ID = if (BuildConfig.FLAVOR == "pt") "mobile-android" else "red-mobile"
         const val AUTH_REDIRECT_URI = "com.intermarche.moninter://oauth2callback"
     }
 

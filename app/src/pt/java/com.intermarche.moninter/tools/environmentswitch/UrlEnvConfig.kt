@@ -65,10 +65,10 @@ class UrlEnvConfig private constructor(
         )
 
         val INTEG = wsConfig(
-            baseUrl = "https://int-api.intermarche.com",
+            baseUrl = "https://int-api.dev.intermarche.pt",
             appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://int-itmconnect.intermarche.com/auth/" +
+            itmConnectDiscoveryUrl = "https://int-itmconnect.dev.intermarche.pt/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT/.well-known/openid-configuration",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
@@ -231,6 +231,6 @@ class UrlEnvConfig private constructor(
     }
 }
 
-const val REALM_ITM_CONNECT_DEFAULT = "red-mobile"
+const val REALM_ITM_CONNECT_DEFAULT = "customers"
 const val REALM_ITM_CONNECT_HOMOLOGATION = "red-mobile-homologation"
 const val REALM_ITM_CONNECT_POST_PROD = "red-mobile-postprod"

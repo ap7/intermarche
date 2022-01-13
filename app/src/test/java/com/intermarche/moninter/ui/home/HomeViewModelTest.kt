@@ -49,7 +49,6 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -317,14 +316,8 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun should_observe_TEXT_SCAN_when_store_is_ecommerce_ff_scan_extend_on() {
+    fun should_observe_TEXT_SCAN_when_store_is_ecommerce() {
         // Given
-        given(
-            mockPrefs.getBoolean(
-                FeatureFlippingConfig.getScanExtendedId(),
-                false
-            )
-        ).willAnswer { true }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -343,40 +336,8 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun should_observe_TEXT_SCAN_when_store_is_ecommerce_ff_scan_extend_off() {
+    fun should_observe_SCAN_ONLY_when_store_is_non_ecommerce() {
         // Given
-        given(
-            mockPrefs.getBoolean(
-                FeatureFlippingConfig.getScanExtendedId(),
-                false
-            )
-        ).willAnswer { false }
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
-        )
-        // Then
-        viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(TEXT_AND_SCAN)
-    }
-
-    @Test
-    fun should_observe_SCAN_ONLY_when_store_is_non_ecommerce_ff_scan_extend_on() {
-        // Given
-        given(
-            mockPrefs.getBoolean(
-                eq(FeatureFlippingConfig.getScanExtendedId()),
-                any()
-            )
-        ).willAnswer { true }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -392,32 +353,6 @@ class HomeViewModelTest {
             .test()
             .assertValueCount(1)
             .assertValue(SCAN_ONLY)
-    }
-
-    @Test
-    fun should_observe_NOT_AVAILBLE_when_store_is_non_ecommerce_ff_scan_extend_off() {
-        // Given
-        given(
-            mockPrefs.getBoolean(
-                FeatureFlippingConfig.getScanExtendedId(),
-                false
-            )
-        ).willAnswer { false }
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
-        )
-        // Then
-        viewModel.observeSearchType()
-            .test()
-            .assertValueCount(1)
-            .assertValue(NOT_AVAILABLE)
     }
 
     @Test

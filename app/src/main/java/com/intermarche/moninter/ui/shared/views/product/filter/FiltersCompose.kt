@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,19 +9,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.BottomAppBar
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
+import androidx.compose.material.Switch
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.Chips
 import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.DP_8
@@ -33,7 +41,9 @@ import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
+import com.intermarche.moninter.ui.shared.composable.boldIntermarche
 import com.intermarche.moninter.ui.shared.composable.quantityStringResource
+import com.intermarche.moninter.ui.shared.composable.toColor
 
 @Composable
 fun FiltersScreen(viewModel: FiltersViewModel) {
@@ -97,8 +107,15 @@ fun FiltersView(
                     .padding(paddingValues)
             ) {
                 LazyColumn {
-                    items(state.filters) { filterGroup ->
-                        FilterGroup(filterGroup, actions)
+                    items(state.filters) { item ->
+                        when (item) {
+                            is ChipsGroupModel -> {
+                                FilterGroup(item, actions)
+                            }
+                            is FilterBaseModel -> {
+                                SwitchFilter(filterBaseModel = item, actions = actions)
+                            }
+                        }
                         Divider(color = ItmColors.grey300)
                     }
                 }
@@ -115,6 +132,27 @@ fun FiltersView(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun SwitchFilter(filterBaseModel: FilterBaseModel, actions: (FiltersViewModel.Action) -> Unit) {
+    Row(Modifier
+        .fillMaxWidth()
+        .clickable(onClick = {
+            actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
+        }, enabled = filterBaseModel.filter.state != Query.FilterState.DISABLED)
+        .padding(
+            all = 24.dp
+        ),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(text = filterBaseModel.label, color = filterBaseModel.filter.state.toColor(true), fontFamily = boldIntermarche, fontSize = 13.sp, modifier = Modifier
+            .wrapContentWidth()
+            .wrapContentHeight())
+        Switch(checked = filterBaseModel.state == Query.FilterState.SELECTED, enabled = filterBaseModel.state != Query.FilterState.DISABLED, onCheckedChange = {
+            actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
+        })
     }
 }
 

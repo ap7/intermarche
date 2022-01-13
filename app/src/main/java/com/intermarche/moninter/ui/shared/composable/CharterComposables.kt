@@ -37,7 +37,8 @@ import com.intermarche.moninter.domain.product.search.Query
 fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colors = lightColors(
-            primary = ItmColors.red500
+            primary = ItmColors.red500,
+            secondaryVariant = ItmColors.red500
         ),
         typography = Typography(
             body1 = TextStyle(
@@ -194,6 +195,13 @@ fun TopAppBarBack(
     )
 }
 
+fun Query.FilterState.toColor(switchMode: Boolean = false) =
+    when (this) {
+        Query.FilterState.SELECTED -> if (switchMode) ItmColors.grey900 else ItmColors.red500
+        Query.FilterState.ENABLED -> ItmColors.grey900
+        Query.FilterState.DISABLED -> ItmColors.grey100
+    }
+
 @Composable
 fun Chips(
     label: String,
@@ -201,11 +209,7 @@ fun Chips(
     onClick: (Boolean) -> Unit,
     state: Query.FilterState
 ) {
-    val color = when (state) {
-        Query.FilterState.SELECTED -> ItmColors.red500
-        Query.FilterState.ENABLED -> ItmColors.grey900
-        Query.FilterState.DISABLED -> ItmColors.grey100
-    }
+    val color = state.toColor()
 
     Surface(
         shape = RoundedCornerShape(8.dp),

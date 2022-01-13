@@ -22,6 +22,10 @@ class FiltersViewModel(
 ) : ViewModel() {
     private var expandedGroups = mutableMapOf<Query.Filter.Type?, Boolean>()
 
+    companion object {
+        const val FRANCE_ORIGIN_FILTER_ID = "513"
+    }
+
     sealed class Action {
         object Init : Action()
         object ClearFilters : Action()
@@ -33,16 +37,16 @@ class FiltersViewModel(
     }
 
     sealed class State(
-        open val filters: List<ChipsGroupModel>,
+        open val filters: List<BaseFilterSortListItem>,
         open val hasSelectedFilter: Boolean
     ) {
         object Init : State(emptyList(), hasSelectedFilter = false)
         data class Loading(
-            override val filters: List<ChipsGroupModel>
+            override val filters: List<BaseFilterSortListItem>
         ) : State(filters = filters, hasSelectedFilter = false)
 
         data class Ready(
-            override val filters: List<ChipsGroupModel>,
+            override val filters: List<BaseFilterSortListItem>,
             override val hasSelectedFilter: Boolean,
             val productCount: Int
         ) : State(filters = filters, hasSelectedFilter = hasSelectedFilter)
@@ -94,7 +98,7 @@ class FiltersViewModel(
                                     parentViewModel.setSort(item.sort)
                                 }
                             }
-                            is FilterChipsModel -> toggleFilter(item)
+                            is FilterBaseModel -> toggleFilter(item)
                         }
                     }
                     is Action.ExpandGroup -> {
@@ -161,8 +165,8 @@ class FiltersViewModel(
         super.onCleared()
     }
 
-    private fun buildFilters(filters: List<Query.Filter>): List<ChipsGroupModel> {
-        val mutableListFilterGroupViewModel = mutableListOf<ChipsGroupModel>()
+    private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
+        val mutableListFilterGroupViewModel = mutableListOf<BaseFilterSortListItem>()
         if (modeFilter != Mode.PROSPECTUS) {
             val sortGroup = ChipsGroupModel(
                 getStringI18N(R.string.productsfilters_sort_title),
@@ -181,7 +185,14 @@ class FiltersViewModel(
             )
             mutableListFilterGroupViewModel.add(sortGroup)
         }
-        val filtersGroup = filters.groupBy { it.type }.map { entry ->
+        val originFranceFilter = filters.firstOrNull { it.id == FRANCE_ORIGIN_FILTER_ID }?.let {
+            FilterBaseModel(
+                filter = it,
+                state = it.state,
+                label = getStringI18N(R.string.productsfilters_france_origin),
+            )
+        }
+        val filtersGroup = filters.filterNot { it.id == FRANCE_ORIGIN_FILTER_ID }.groupBy { it.type }.map { entry ->
             val filtersModels = entry.value.map { filter ->
                 FilterChipsModel(
                     filter,
@@ -206,10 +217,13 @@ class FiltersViewModel(
             )
         }
         mutableListFilterGroupViewModel.addAll(filtersGroup ?: emptyList())
+        if (originFranceFilter != null) {
+            mutableListFilterGroupViewModel.add(originFranceFilter)
+        }
         return mutableListFilterGroupViewModel.toList()
     }
 
-    private fun toggleFilter(item: FilterChipsModel) {
+    private fun toggleFilter(item: FilterBaseModel) {
         compositeDisposable += parentViewModel.toggleFilter(item.filter)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -230,20 +244,26 @@ class FiltersViewModelFactory(
     }
 }
 
+interface BaseFilterSortListItem
+
 data class ChipsGroupModel(
     val label: String,
     val type: Query.Filter.Type?,
     val expanded: Boolean,
     val filters: List<ChipsModel>
-)
+) : BaseFilterSortListItem
+
+open class FilterBaseModel(open val filter: Query.Filter,
+                           label: String,
+                           state: Query.FilterState = filter.state) : BaseFilterSortListItem, ChipsModel(label = label, state = state)
 
 abstract class ChipsModel(open val label: String, open val state: Query.FilterState)
 
 data class FilterChipsModel(
-    val filter: Query.Filter,
+    override val filter: Query.Filter,
     override val label: String,
     override val state: Query.FilterState = filter.state
-) : ChipsModel(label, state)
+) : FilterBaseModel(filter = filter, label, state)
 
 data class SortChipsModel(
     val sort: Sort,

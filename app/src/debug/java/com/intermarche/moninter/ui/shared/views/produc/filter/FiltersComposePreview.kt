@@ -4,12 +4,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.views.produc.filter.QueryStubs.filter
 import com.intermarche.moninter.ui.shared.views.product.filter.ChipsGroupModel
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterBaseModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterChipsModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersView
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.SortChipsModel
+import com.intermarche.moninter.ui.shared.views.product.filter.SwitchFilter
 
 object QueryStubs {
 
@@ -172,4 +176,12 @@ private fun FiltersScreenError() {
 @Composable
 private fun FiltersScreenInit() {
     FiltersView(FiltersViewModel.State.Init, {})
+}
+
+@Preview
+@Composable
+private fun FilterSwitchPreview() {
+    MonInterTheme {
+        SwitchFilter(filterBaseModel = FilterBaseModel(filter, label = "Afficher seulement les produits de pays\nd’origine France", state = Query.FilterState.SELECTED), actions = {})
+    }
 }

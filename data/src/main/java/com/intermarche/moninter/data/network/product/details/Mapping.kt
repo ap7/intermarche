@@ -57,8 +57,7 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
             ?: emptyList(),
         standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels),
         customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels),
-        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false &&
-            FeatureFlippingConfig.isMlAlcoolEnabled(),
+        isPresentAlcoholProduct = (isPresentAlcoholProduct ?: false),
         energyClass = energyClass,
         repairIndex = repairIndex.toDomain(),
         privateCopyTax = product.marketPlace?.offers?.firstOrNull {

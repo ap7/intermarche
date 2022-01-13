@@ -230,7 +230,7 @@ class FilledCartView(
                 }
         }
 
-        if (isAlcoholPresent && FeatureFlippingConfig.isMlAlcoolEnabled()) {
+        if (isAlcoholPresent) {
             result.add(DatabindingMixedDelegateItem(AlcoholBannerViewModel(R.layout.alcohol_banner_layout)))
         }
         return result

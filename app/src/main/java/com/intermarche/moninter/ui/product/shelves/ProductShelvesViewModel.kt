@@ -30,7 +30,7 @@ class ProductShelvesViewModel(
 
     fun observeCategories(parent: ProductCategory): Observable<List<UiCategory>> {
         parent.isPresentAlcoholProduct?.let {
-            if (FeatureFlippingConfig.isMlAlcoolEnabled() && it) {
+            if (it) {
                 isShelveAlcoholVisible.set(true)
             }
         }

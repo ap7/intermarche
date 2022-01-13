@@ -547,14 +547,16 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
                 DeliveryMethodsActivity.createIntent(this)
             } else {
-                if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 && !mkpDeliveries.values.all { it.isEmpty() }) {
+                if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 &&
+                    !mkpDeliveries.values.all { it.isEmpty() }
+                ) {
                     PackagesSellerActivity.createIntent(this)
                 } else {
                     null
                 }
             }?.let {
                 var nextStepIntent = it
-                if (viewModel.isPresentAlcoholProduct() && FeatureFlippingConfig.isMlAlcoolEnabled()) {
+                if (viewModel.isPresentAlcoholProduct()) {
                     nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
                         source = this,
                         nextStep = it,

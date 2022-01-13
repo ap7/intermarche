@@ -272,7 +272,7 @@ class ProductListAdapter(
             setupLuckyCartBanners()
         }
 
-        if (containsAlcohol && FeatureFlippingConfig.isMlAlcoolEnabled()) {
+        if (containsAlcohol) {
             addBannersToModules(
                 getAlcoholBannerPositions(this.models.size),
                 this.models

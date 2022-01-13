@@ -145,12 +145,6 @@
       "isEnabled": true
     },
     {
-      "id": "ML_alcool",
-      "name": "ML Alcool",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "ocr",
       "name": "Intégration OCR",
       "description": "Ajout de mémos à partir d'une liste de course papier scanner",

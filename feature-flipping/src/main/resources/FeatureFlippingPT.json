@@ -235,12 +235,6 @@
       "isEnabled": false
     },
     {
-      "id": "tech_cacom_pilot_is_enabled",
-      "name": "Cacom (Prospectus pdv pilot)",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "tech_substitution_v2",
       "name": "Substitution v2",
       "description": "",

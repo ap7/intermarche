@@ -5,7 +5,10 @@ import androidx.databinding.ObservableFloat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.faq.FAQAction
+import com.intermarche.moninter.domain.faq.FAQAnswerValues
 import com.intermarche.moninter.domain.faq.FAQQuestion
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerFeedbackViewModel
 import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerImageViewModel
 import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerTextViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -19,16 +22,24 @@ class AccountFAQEntryDetailViewModel(
 ) : AutobindedViewModel {
 
     val labelQuestion = faqQuestion.label
-    val answers = faqQuestion.values.map {
-        when (it.type) {
-            "image" -> {
-                FAQAnswerImageViewModel(it, onFAQRedirectionClicked)
-            }
-            else -> {
-                FAQAnswerTextViewModel(it, onFAQRedirectionClicked)
-            }
+
+    val answers = arrayListOf<AutobindedViewModel>().apply {
+        addAll(
+            faqQuestion.values.map {
+                when (it.type) {
+                    "image" -> {
+                        FAQAnswerImageViewModel(it, onFAQRedirectionClicked)
+                    }
+                    else -> {
+                        FAQAnswerTextViewModel(it, onFAQRedirectionClicked)
+                    }
+                }
+            })
+        if (FeatureFlippingConfig.isNpsFaqEnabled()) {
+            add(FAQAnswerFeedbackViewModel(onFAQRedirectionClicked))
         }
-    }
+    }.toList()
+
     var isTileExpanded = ObservableBoolean(false)
     var arrowRotation = ObservableFloat(0f)
 

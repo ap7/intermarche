@@ -2161,6 +2161,7 @@
     <string name="faq_choose_title">Choisissez une thématique</string>
     <string name="faq_placeholder_title">Bienvenue dans notre FAQ</string>
     <string name="faq_placeholder_message">Retrouvez ici les futurs thèmes qui pourront répondre à toutes vos questions sur l\'application Intermarché.</string>
+    <string name="faq_feedback">Vous n’êtes pas satisfait de la question ?</string>
 
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>

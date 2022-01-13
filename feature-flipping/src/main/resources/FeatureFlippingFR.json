@@ -13,6 +13,12 @@
       "isEnabled": true
     },
     {
+      "id": "nps_faq",
+      "name": "NPS FAQ",
+      "description": "",
+      "isEnabled": true
+    },
+    {
       "id": "bag_management",
       "name": "Consigne Sac",
       "description": "",

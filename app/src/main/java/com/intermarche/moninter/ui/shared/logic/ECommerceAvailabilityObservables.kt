@@ -4,7 +4,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
@@ -18,7 +17,7 @@ private fun observeECommerceAvailability(storesManager: UserStoresManager): Obse
                     if (status.store.eCommerceIsAvailable()) {
                         TEXT_AND_SCAN
                     } else {
-                        if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) SCAN_ONLY else NOT_AVAILABLE
+                        SCAN_ONLY
                     }
                 }
 

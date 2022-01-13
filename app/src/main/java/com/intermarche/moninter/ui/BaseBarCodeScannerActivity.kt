@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
@@ -129,11 +128,7 @@ abstract class BaseBarCodeScannerActivity(
 
     private fun initButtons() {
         val params: FrameLayout.LayoutParams = lampButton.layoutParams as LayoutParams
-        params.gravity = if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-            Gravity.TOP.or(Gravity.END)
-        } else {
-            Gravity.BOTTOM.or(Gravity.END)
-        }
+        params.gravity = Gravity.TOP.or(Gravity.END)
         lampButton.layoutParams = params
         lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
         lampButton.setOnClickListener {

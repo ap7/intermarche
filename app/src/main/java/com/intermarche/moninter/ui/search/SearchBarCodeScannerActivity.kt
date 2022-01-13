@@ -21,13 +21,11 @@ import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -78,13 +76,9 @@ class SearchBarCodeScannerActivity :
         showTitle(true)
         this.lifecycle.addObserver(shoppingCartToolbarViewModel)
         bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
-        if (FeatureFlippingConfig.isHistoriqueDeScanEnabled()) {
-            bindings.historyScan.show()
-            bindings.historyScan.setOnClickListener {
-                goTo(ScanHistoryActivity.createIntent(this))
-            }
-        } else {
-            bindings.historyScan.go()
+        bindings.historyScan.show()
+        bindings.historyScan.setOnClickListener {
+            goTo(ScanHistoryActivity.createIntent(this))
         }
     }
 
@@ -157,24 +151,13 @@ class SearchBarCodeScannerActivity :
             val productDetails = it.second.value
             if (productDetails != null) {
                 lastEanScanned = ""
-                if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                    barCodeviewModel.storeEan(it.first)
-                    showScanResult(ProductQuickViewFragment.newInstance(productDetails, true))
-                } else {
-                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
-                    if (!FeatureFlippingConfig.isScanExtendedEnabled()) {
-                        finish()
-                    }
-                }
+                barCodeviewModel.storeEan(it.first)
+                showScanResult(ProductQuickViewFragment.newInstance(productDetails, true))
             } else {
                 val throwable = it.third
                 if (throwable != null) {
                     if (throwable is BadRequestException || throwable is ServiceNotFoundException) {
-                        if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                            showScanResult(ScanEmptyFragment.newInstance(barcode = it.first))
-                        } else {
-                            gotoEmptyState(it.first)
-                        }
+                        showScanResult(ScanEmptyFragment.newInstance(barcode = it.first))
                     } else {
                         displayFragmentError()
                     }

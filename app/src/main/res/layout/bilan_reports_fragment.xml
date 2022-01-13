@@ -37,8 +37,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/value_48dp"
                 android:layout_marginTop="@dimen/value_8dp"
-                android:clickable="@{modelActivity.histoEnabled}"
-                android:enabled="@{modelActivity.histoEnabled}"
                 android:entries="@{modelActivity.getDateSpinnerEntries(context, true)}"
                 android:gravity="end"
                 android:spinnerMode="dropdown"

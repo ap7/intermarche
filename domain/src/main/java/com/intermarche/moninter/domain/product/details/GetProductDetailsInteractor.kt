@@ -45,7 +45,7 @@ class GetProductDetailsInteractor(
                             productId = handleEan8IfNeeded(productId),
                             isMarketPlace = isMarketPlace,
                             scoreLevels = scoreLevels,
-                            considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled() || FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false,
+                            considerStock = fromScan,
                             tracking = tracking
                         )
                     }

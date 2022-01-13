@@ -33,7 +33,6 @@ abstract class BilanConsoBaseViewModel(
     var disposable = CompositeDisposable()
 
     val detailsLoaded = ObservableBoolean(false)
-    val histoEnabled = ObservableBoolean(FeatureFlippingConfig.isConsomieuxTemporalityEnabled())
     val isEcommerce = ObservableBoolean(false)
 
     val emptyState = ObservableField<EmptyStateViewModel>()

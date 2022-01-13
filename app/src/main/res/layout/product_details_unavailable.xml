@@ -12,10 +12,6 @@
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
 
         <variable
-            name="featureFlippingScan"
-            type="Boolean" />
-
-        <variable
             name="productUnavailable"
             type="Boolean" />
     </data>
@@ -23,7 +19,7 @@
     <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
-        visible="@{typeInfo!=null&amp;&amp;featureFlippingScan}"
+        visible="@{typeInfo!=null}"
         android:transitionName="@string/shared_elt_unavailable"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -25,7 +25,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -240,7 +239,7 @@ open class ProductDetailsFragment : BaseFragment() {
             it.adapter = ProductDetailsFragmentPagerAdapter(
                 viewModel.imageUrls,
                 childFragmentManager,
-                gray = if (FeatureFlippingConfig.isScanExtendedEnabled()) viewModel.productInfoUnavailableType != null else false
+                gray = viewModel.productInfoUnavailableType != null
             )
             binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator)
                 .setViewPager(it)

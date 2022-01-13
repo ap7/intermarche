@@ -148,52 +148,6 @@
                     app:layout_constraintTop_toBottomOf="@id/account_item_orders_title" />
 
                 <androidx.constraintlayout.widget.Group
-                    android:id="@+id/questionnaire_group"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:constraint_referenced_ids="account_item_score_ses, account_item_score_icon, account_item_score_title, account_item_score_subtitle" />
-
-                <View
-                    android:id="@+id/account_item_score_ses"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_72dp"
-                    android:background="@drawable/clickable_button_background"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/account_item_orders" />
-
-                <ImageView
-                    android:id="@+id/account_item_score_icon"
-                    android:layout_width="@dimen/value_56dp"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@null"
-                    app:layout_constraintBottom_toBottomOf="@id/account_item_score_ses"
-                    app:layout_constraintStart_toStartOf="@id/account_item_score_ses"
-                    app:layout_constraintTop_toTopOf="@id/account_item_score_ses"
-                    app:srcCompat="@drawable/ic_smart_conso_account" />
-
-                <TextView
-                    android:id="@+id/account_item_score_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:text="@string/account_item_score_title"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-                    app:layout_constraintBottom_toTopOf="@id/account_item_score_subtitle"
-                    app:layout_constraintStart_toEndOf="@id/account_item_score_icon"
-                    app:layout_constraintTop_toTopOf="@id/account_item_score_ses"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/account_item_score_subtitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/account_item_score_subtitle"
-                    app:layout_constraintBottom_toBottomOf="@id/account_item_score_ses"
-                    app:layout_constraintRight_toRightOf="@id/account_item_score_ses"
-                    app:layout_constraintStart_toStartOf="@id/account_item_score_title"
-                    app:layout_constraintTop_toBottomOf="@id/account_item_score_title" />
-
-                <androidx.constraintlayout.widget.Group
                     android:id="@+id/consomieux_group"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -205,7 +159,7 @@
                     android:layout_height="@dimen/value_72dp"
                     android:background="@drawable/clickable_button_background"
                     app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/account_item_score_ses" />
+                    app:layout_constraintTop_toBottomOf="@id/account_item_orders" />
 
                 <ImageView
                     android:id="@+id/account_item_conso_mieux_icon"

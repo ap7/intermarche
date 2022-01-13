@@ -283,7 +283,6 @@
                         android:layout_height="@dimen/value_72dp"
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
-                        visible="@{model.scanHistoryVisibility}"
                         android:focusable="true"
                         android:onClick="@{() -> model.onScanHistoryProductsClick()}"
                         app:layout_constraintEnd_toEndOf="parent"

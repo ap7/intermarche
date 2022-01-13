@@ -352,15 +352,9 @@ class HomeActivity :
             .subscribe(
                 {
                     bindings.stuffContainer.searchType = it
-                    if (FeatureFlippingConfig.isScanExtendedEnabled()) {
-                        viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
-                        viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
-                        viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
-                    } else {
-                        viewModel.scanOnly.set(false)
-                        viewModel.searchTextMode.set(it.isTextAvailable)
-                        viewModel.searchAvailable.set(it.isTextAvailable)
-                    }
+                    viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
+                    viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
+                    viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
                 },
                 { error -> Timber.w(error) }
             )

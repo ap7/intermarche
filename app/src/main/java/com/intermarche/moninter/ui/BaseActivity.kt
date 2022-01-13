@@ -1144,13 +1144,5 @@ class MandatoryUpdateDialog : DialogFragment() {
 }
 
 fun Activity.goToScanActivity(ecommerce: Boolean = true) {
-    if (FeatureFlippingConfig.isScanExtendedEnabled()) {
-        goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
-    } else {
-        goTo(
-            Intent(this, SearchActivity::class.java).apply {
-                putExtra(SearchActivity.ARG_START_SCAN, true)
-            }
-        )
-    }
+    goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
 }

@@ -37,12 +37,6 @@
       "isEnabled": true
     },
     {
-      "id": "consomieux_account",
-      "name": "Conso Mieux v2",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "consomieux_products_details",
       "name": "Consommation détaillée",
       "description": "",
@@ -57,12 +51,6 @@
     {
       "id": "consomieux_spendable_money",
       "name": "Euros à dépenser",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_temporality",
-      "name": "Mes économies historique",
       "description": "",
       "isEnabled": true
     },
@@ -127,12 +115,6 @@
       "isEnabled": true
     },
     {
-      "id": "historique_de_scan",
-      "name": "Historique de scan",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "intercalaire_consomieux",
       "name": "Intercalaire ConsoMieux",
       "description": "",
@@ -153,12 +135,6 @@
     {
       "id": "Luckycart_banner",
       "name": "lucky cart banner",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "mise_a_jour_des_donnees_consomieux",
-      "name": "Mise à jour des données ConsoMieux",
       "description": "",
       "isEnabled": true
     },
@@ -189,12 +165,6 @@
     {
       "id": "poc_emerch",
       "name": "POC E-merch",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "popup_pdv_sans_tickets",
-      "name": "Popup pdv sans tickets",
       "description": "",
       "isEnabled": true
     },
@@ -233,24 +203,6 @@
       "name": "Economies Année - 1",
       "description": "",
       "isEnabled": false
-    },
-    {
-      "id": "scan_extended",
-      "name": "scan étendu",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "scan_extended_unavailable_cta",
-      "name": "scan étendu CTA",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "scan_extended_v_2",
-      "name": "scan étendu v2",
-      "description": "",
-      "isEnabled": true
     },
     {
       "id": "show_recap_packages",

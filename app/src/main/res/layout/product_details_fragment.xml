@@ -61,7 +61,6 @@
                         layout="@layout/product_details_unavailable"
                         bind:productUnavailable="@{model.productUnavailable}"
                         bind:model="@{model}"
-                        bind:featureFlippingScan="@{model.isScanExtendedEnabled}"
                         bind:typeInfo="@{model.productInfoUnavailableType}" />
 
                     <View style="@style/separatorHorizontal" />

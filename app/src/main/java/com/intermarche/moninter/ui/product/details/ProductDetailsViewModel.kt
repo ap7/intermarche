@@ -187,7 +187,6 @@ open class ProductDetailsViewModel(
         (productDetails?.product)
             ?: product
         ).productInfoUnavailableType
-    val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
     val onLabelClicked: MutableLiveData<Pair<Int, Int>> = MutableLiveData()
     val onSimilarOfferUpdated: MutableLiveData<String> = MutableLiveData()
     val onExpendLabels: MutableLiveData<Boolean> = MutableLiveData()

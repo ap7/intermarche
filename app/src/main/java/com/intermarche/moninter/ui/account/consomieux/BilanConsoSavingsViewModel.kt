@@ -100,13 +100,11 @@ class BilanConsoSavingsViewModel(
                     })
             }
 
-            if (FeatureFlippingConfig.isPopupPdvSansTicketsEnabled()) {
-                disposable += savingsUseCase.isUserInPdvWithoutUpdatedSavings().subscribe({
-                    shouldAlertUserAboutSavings.value = it
-                }, {
-                    Timber.e(it)
-                })
-            }
+            disposable += savingsUseCase.isUserInPdvWithoutUpdatedSavings().subscribe({
+                shouldAlertUserAboutSavings.value = it
+            }, {
+                Timber.e(it)
+            })
         }
     }
 

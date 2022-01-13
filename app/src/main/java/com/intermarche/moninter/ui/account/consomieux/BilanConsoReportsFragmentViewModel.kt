@@ -64,10 +64,8 @@ class BilanConsoReportsFragmentViewModel(
             scorePerso.set(safeReport.customScore)
             pieChartVisible.set(currentTab == ReportsNavigationTabs.SCORE)
             if (currentTab == ReportsNavigationTabs.SCORE) {
-                if (FeatureFlippingConfig.isMiseAJourDesDonneesConsomieuxEnabled()) {
-                    safeReport.updatedDate?.let {
-                        updatedTextVisible.set(!safeReport.isUpToDate)
-                    }
+                safeReport.updatedDate?.let {
+                    updatedTextVisible.set(!safeReport.isUpToDate)
                 }
                 disposable.add(
                     reportsUseCase.getMapByScoreAndProducts(safeReport)

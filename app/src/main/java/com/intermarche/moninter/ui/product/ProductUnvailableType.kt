@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 
@@ -15,11 +14,11 @@ enum class ProductInfoUnavailableType(
     PRODUCT_NOT_SOLD_IN_PDV(
         specialLabel = R.string.product_not_availble,
         alpha = 0.5F,
-        picto = if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailble_catalogue else null
+        picto = R.drawable.ic_unavailble_catalogue
     ),
     PRODUCT_STOCK_ZERO(
         specialLabel = R.string.product_not_availble,
-        picto = if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailable_zero_stock else null
+        picto = R.drawable.ic_unavailable_zero_stock
     )
 }
 

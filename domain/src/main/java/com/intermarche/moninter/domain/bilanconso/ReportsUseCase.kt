@@ -37,6 +37,13 @@ class ReportsUseCase(
         ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
+    fun getReportsForLastYear(): Single<BilanConsoReports> {
+        return repository.getReportsByYear(
+            getAccountId(),
+            Calendar.getInstance().get(Calendar.YEAR) - 1
+        ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+    }
+
     fun getScoreStatus(): Single<Boolean> {
         var numberOfMandatoryQuestion = 0
         return userProfile.getAuthProfile()?.accountId?.let { accountId ->

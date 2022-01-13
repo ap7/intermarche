@@ -75,6 +75,7 @@ abstract class BilanConsoBaseViewModel(
                 BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
                 BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
                 BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
+                BilanConsoDateSelected.LAST_YEAR -> reportsUseCase?.getReportsForLastYear()
                 else -> null
             }
         }

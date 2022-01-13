@@ -109,7 +109,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     tagManager.sendMinimumOrderDeliveryMethodMessageView(
                         it,
                         requireContext().getString(
-                            R.string.delivery_empty_state_title,
+                            R.string.delivery_error_min_command_title,
                             it.minAmountLabel()
                         )
                     )

@@ -241,14 +241,19 @@ class DeliveryMethodsMainViewModel(
         }
 
         return chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
-            if (deliveryMethod.minAmount > getCartPrice()) {
+            if (deliveryMethod.daysList.isEmpty()) {
+                return EmptyStateModel(
+                    title = R.string.delivery_error_empty_title,
+                    imageRef = imageRef
+                )
+            } else if (deliveryMethod.minAmount > getCartPrice()) {
                 return EmptyStateModel(
                     title = getStringI18N(
-                        R.string.delivery_empty_state_title,
+                        R.string.delivery_error_min_command_title,
                         PriceFormatter.format(price = deliveryMethod.minAmount)
                     ),
                     imageRef = imageRef,
-                    desc = R.string.delivery_empty_state_msg
+                    desc = R.string.delivery_error_min_command_msg
                 )
             } else deliveryMethod.errors.firstOrNull()?.let {
                 EmptyStateModel(

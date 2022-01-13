@@ -226,8 +226,8 @@
     <string name="delivery_address_message_hint">A minha mensagem</string>
 
     <string name="delivery_cart_footer_next_action">@string/next</string>
-    <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
-    <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>
+    <string name="delivery_drive_empty_state_msg">@string/delivery_error_min_command_msg</string>
+    <string name="delivery_drive_empty_state_title">@string/delivery_error_min_command_title</string>
     <string name="delivery_drive_fragment_desc">As suas compras colocadas na mala do seu veículo em menos de 5 minutos.</string>
     <string name="delivery_drive_fragment_subtitle">Rápido\u00a0!</string>
     <string name="delivery_drive_fragment_title">@string/delivery_access_mode_drive</string>
@@ -237,13 +237,13 @@
     <string name="delivery_drive24_cumbersome_recap_delete_dialog_title">Tem a certeza de que pretende eliminar estes produtos\u00a0?</string>
     <string name="delivery_drive24_cumbersome_list_header">Produtos em questão</string>
     <string name="delivery_drive24_cumbersome_list_header_count">%1$d de %2$d</string>
-    <string name="delivery_drive24_empty_state_msg">@string/delivery_empty_state_msg</string>
-    <string name="delivery_drive24_empty_state_title">@string/delivery_empty_state_title</string>
+    <string name="delivery_drive24_empty_state_msg">@string/delivery_error_min_command_msg</string>
+    <string name="delivery_drive24_empty_state_title">@string/delivery_error_min_command_title</string>
     <string name="delivery_drive24_fragment_title">@string/delivery_access_mode_drive24</string>
     <string name="delivery_drive24_fragment_subtitle">A qualquer hora</string>
     <string name="delivery_drive24_fragment_desc">Acesso seguro aos nossos cacifos, sempre com a temperatura certa.</string>
-    <string name="delivery_empty_state_title">O mínimo de encomenda para esta modalidade de recolha é de %s euros.</string>
-    <string name="delivery_empty_state_msg">Complete o seu carrinho ou escolha outra modalidade de recolha.</string>
+    <string name="delivery_error_min_command_title">O mínimo de encomenda para esta modalidade de recolha é de %s euros.</string>
+    <string name="delivery_error_min_command_msg">Complete o seu carrinho ou escolha outra modalidade de recolha.</string>
     <string name="delivery_fragment_address_title">Morada de entrega</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
     <string name="delivery_warning_ac_day">À partir desta data, algumas das suas vantagens em cartão deixarão de estar disponíveis</string>
@@ -261,15 +261,11 @@
     <string name="delivery_methods_fee_title">Custos associados</string>
     <string name="delivery_methods_fee_volume_label">Líquidos pesados</string>
     <string name="delivery_methods_fee_volume_legend">Porque quanto mais pesada é uma encomenda, mais tempo levamos a entregá-la.</string>
-    <string name="delivery_pickup_empty_state_msg">@string/delivery_empty_state_msg</string>
-    <string name="delivery_pickup_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_pickup_fragment_desc">As suas compras na receção da loja. E a possibilidade de dar uma volta.</string>
     <string name="delivery_pickup_fragment_subtitle">A combinação certa</string>
     <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
     <string name="delivery_shipping_address_not_available">Esta morada não é abrangida pela loja</string>
     <string name="delivery_shipping_address_selected">Selecionada</string>
-    <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
-    <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_shipping_fragment_desc_legacy">As suas compras quando quiser, onde quiser. Incluindo no 5.º andar.</string>
     <string name="delivery_shipping_fragment_desc">Aproveitar a entrega ao domicílio com o seu carrinho de %1$s.</string>
     <string name="delivery_shipping_fragment_subtitle_legacy">Confortável\u00a0!</string>

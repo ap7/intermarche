@@ -30,7 +30,6 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
-import java.lang.Exception
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
@@ -178,7 +177,8 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
         seller = seller,
         state = state,
         stock = stock,
-        ecoparticipationDeee = ecoparticipationDeee
+        ecoparticipationDeee = ecoparticipationDeee,
+        privateCopyTax = privateCopyTax
     )
 }
 

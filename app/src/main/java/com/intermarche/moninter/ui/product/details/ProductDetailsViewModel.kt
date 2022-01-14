@@ -103,12 +103,11 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
-import kotlin.collections.ArrayList
-import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
@@ -209,7 +208,12 @@ open class ProductDetailsViewModel(
         }
     )
     val priceVisibility: ObservableBoolean =
-        ObservableBoolean(!(product.idProduit.isBlank() && product.addToCartRules?.addToCart == false))
+        ObservableBoolean(
+            !(
+                product.idProduit.isBlank() &&
+                    product.addToCartRules?.addToCart == false
+                )
+        )
     val isNoAlimentaryLegalMentionVisible = ObservableBoolean(false)
 
     val imageUrlEnergyClass = ObservableField<String?>()
@@ -232,25 +236,31 @@ open class ProductDetailsViewModel(
     }
 
     override fun onTransitionResume(transition: android.transition.Transition?) {
+        // Nothing to do
     }
 
     override fun onTransitionPause(transition: android.transition.Transition?) {
+        // Nothing to do
     }
 
     override fun onTransitionCancel(transition: android.transition.Transition?) {
+        // Nothing to do
     }
 
     override fun onTransitionStart(transition: android.transition.Transition?) {
+        // Nothing to do
     }
 
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList =
-            if (productDetails.product.productsLotList.isNullOrEmpty()) productDetails.productHeterogeneous else productDetails.product.productsLotList
+            if (productDetails.product.productsLotList.isNullOrEmpty())
+                productDetails.productHeterogeneous
+            else productDetails.product.productsLotList
         if (lotProductsList.isNullOrEmpty()) {
             hasLotProduct.set(false)
             return
         }
-        lotProductsList?.map {
+        lotProductsList.map {
             ProductItemViewModel(
                 cellModel = lotProductToCellModel(
                     it,
@@ -273,10 +283,10 @@ open class ProductDetailsViewModel(
                     }
                 }
             )
-        }?.map {
+        }.map {
             it.isAddToListVisible = false
             lotProductsViewModelList.add(it)
-        } ?: hasLotProduct.set(false)
+        }
         hasLotProduct.set(lotProductsViewModelList.isNotEmpty())
     }
 
@@ -337,9 +347,11 @@ open class ProductDetailsViewModel(
     val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> =
         ObservableArrayList()
     val hasScoreInnitNutrition: ObservableBoolean = ObservableBoolean(false)
-
-    var isAddToListVisible =
-        ObservableBoolean(!product.isMarketPlace && userSession.isSignedIn() && product.idProduit.isNotBlank())
+    var isAddToListVisible = ObservableBoolean(
+        !product.isMarketPlace &&
+            userSession.isSignedIn() &&
+            product.idProduit.isNotBlank()
+    )
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -406,7 +418,9 @@ open class ProductDetailsViewModel(
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({ cart ->
                     handler.post {
-                        shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }
+                        shoppingCart.lotListProducts?.firstOrNull {
+                            it.productId == product.idProduit
+                        }
                             ?.let { lotProductItem ->
                                 val quantity = lotProductItem.quantity
                                 if (quantity == 0) {
@@ -419,7 +433,8 @@ open class ProductDetailsViewModel(
                             } ?: kotlin.run {
                             val myProductInCart = cart.firstOrNull {
                                 return@firstOrNull if (isMarketPlace) {
-                                    it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                    it.product.idProduit == this.product.idProduit &&
+                                        it.offerId == this.currentOfferId
                                 } else {
                                     it.product.idProduit == this.product.idProduit
                                 }
@@ -563,7 +578,8 @@ open class ProductDetailsViewModel(
             loadDetails()
             needRefresh = false
         }
-        // We need to refresh the tabs when the activity resumes, otherwise we will have invalid views refs stored in the enum class
+        // We need to refresh the tabs when the activity resumes,
+        // otherwise we will have invalid views refs stored in the enum class
         prepareTabsForNavigation()
     }
 
@@ -605,9 +621,10 @@ open class ProductDetailsViewModel(
     }
 
     private fun setAlternativeProducts(productDetails: ProductDetails) {
-        Timber.e(productDetails.alternativesProducts.joinToString("::") { "${it.idProduit},${it.getScoreInnit()?.scoreLevel?.labelHeader ?: "pas de score"}" })
         if (productDetails.getScoreInnit() != null) {
-            if (productDetails.getScoreInnitType() == STANDARD || productDetails.alternativesProducts.isNotEmpty()) {
+            if (productDetails.getScoreInnitType() == STANDARD ||
+                productDetails.alternativesProducts.isNotEmpty()
+            ) {
                 productAlternativesSectionVisibility.set(true)
                 productAlternativesContentVisibility.set(true)
                 productAlternatives.set(
@@ -619,7 +636,8 @@ open class ProductDetailsViewModel(
                         onIncentiveBlockSmartConsoClicked = {
                             sendAlternativeProductInteraction()
                             goMobileLandingInnit.value =
-                                R.string.interaction_score_innit_perso_score_product_detail_suggestion
+                                R.string
+                                    .interaction_score_innit_perso_score_product_detail_suggestion
                         },
                         productListener = object : ProductRegularListener {
                             override fun onAddToFavouriteListClick(
@@ -631,6 +649,7 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onRecommendationClick(product: Product) {
+                                // Nothing to do
                             }
 
                             override fun onShoppingCartClick(
@@ -647,12 +666,14 @@ open class ProductDetailsViewModel(
                                 stoFormat: StoFormat?
                             ) {
                                 sendAlternativeProductInteraction()
-                                onOpenQuantityPicker.value = QuantityUpdateParams(
-                                    model.product,
-                                    shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
-                                        ?: 0,
-                                    null
-                                )
+                                onOpenQuantityPicker.value =
+                                    QuantityUpdateParams(
+                                        model.product,
+                                        shoppingCart[model.product.getIdProduct()]
+                                            ?.quantityIncrementCount
+                                            ?: 0,
+                                        null
+                                    )
                             }
 
                             override fun onShowDetails(
@@ -684,7 +705,8 @@ open class ProductDetailsViewModel(
     }
 
     fun sendAlternativeProductInteraction() {
-        if (productAlternatives.get()?.showIncentiveBlock == true) tagManager.sendAlternativeProductsInteraction()
+        if (productAlternatives.get()?.showIncentiveBlock == true)
+            tagManager.sendAlternativeProductsInteraction()
     }
 
     private fun onFinishedFlashSaleCountDown() {
@@ -872,7 +894,14 @@ open class ProductDetailsViewModel(
             bindBenefits(productDetails.product.benefitList)
         }
 
-        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null || !product.description.isNullOrBlank() || productDetails.getScoreInnit() != null || productDetails.informations != null)
+        productDetailsInfoVisibility.set(
+            productInfoSectionVisibility.get() ||
+                productNutritionSectionVisibility.get() ||
+                productDetails.nutriscore != null ||
+                !product.description.isNullOrBlank() ||
+                productDetails.getScoreInnit() != null ||
+                productDetails.informations != null
+        )
 
         if (countDownTimerFlashSale == null) {
             countDownTimerFlashSale =
@@ -919,7 +948,11 @@ open class ProductDetailsViewModel(
         }
         updateSimilarOfferViewModels()
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
-        productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false || productDetails.origin?.infos?.isEmpty() == false)
+        productInfoSectionVisibility.set(
+            productDetails.informations
+                ?.sections?.isNullOrEmpty() == false ||
+                productDetails.origin?.infos?.isEmpty() == false
+        )
         if (isMarketPlace) {
             productDetails.product.marketPlace?.offers?.firstOrNull() {
                 it.bestOffer
@@ -961,28 +994,25 @@ open class ProductDetailsViewModel(
                 }
             }
         )
-        infoNutritionVisibility.set(productDetails.informations != null || productDetails.origin != null || productDetails.nutrition != null)
+        infoNutritionVisibility.set(
+            productDetails.informations != null ||
+                productDetails.origin != null ||
+                productDetails.nutrition != null
+        )
 
         showPictograms(productDetails.product.pictograms)
 
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
-        privateCopyTax.set(
-            productDetails.privateCopyTax?.let {
-                decoratePrice(
-                    it,
-                    locale = countryLocale,
-                    resources = resources,
-                    product = null
-                )
-            }
-        )
+        updatePrivateCopyTax(productDetails.privateCopyTax)
     }
 
-    // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean
+    // Once every component is loaded,
+    // we construct our Navigation
+    // Tabs based on the visibility of each ObservableBoolean
     private fun prepareTabsForNavigation() {
         ProductDetailsActivity.NavigationTabs.values()
-            .map { getDisplayConditionForTab(it) }
+            .map { getTabDisplayCondition(it) }
             .filter { it.shouldBeDisplayed }
             .apply { liveDataNavigationTabs.value = this }
     }
@@ -992,7 +1022,10 @@ open class ProductDetailsViewModel(
      * We check here with the viewmodel attributes to make sure the Tab will have content to show
      * @see ProductDetailsActivity.NavigationTabs for creating new entries
      */
-    private fun getDisplayConditionForTab(tab: ProductDetailsActivity.NavigationTabs): ProductDetailsActivity.NavigationTabs {
+    @Suppress("ComplexMethod")
+    private fun getTabDisplayCondition(
+        tab: ProductDetailsActivity.NavigationTabs
+    ): ProductDetailsActivity.NavigationTabs {
         when (tab) {
             ProductDetailsActivity.NavigationTabs.INFOS ->
                 tab.shouldBeDisplayed =
@@ -1005,13 +1038,17 @@ open class ProductDetailsViewModel(
                     productAlternativesSectionVisibility.get()
             ProductDetailsActivity.NavigationTabs.LABELS ->
                 tab.shouldBeDisplayed =
-                    productQualificationViewModel.get() != null && scoreInnitViewModel.get()?.isPresent ?: false || !isLocalProducerProduct()
+                    productQualificationViewModel.get() != null &&
+                    scoreInnitViewModel.get()?.isPresent ?: false ||
+                    isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.INDEXES ->
                 tab.shouldBeDisplayed =
-                    productQualificationViewModel.get() != null && productQualificationViewModel.get()?.qualityLabelViewModels?.isNullOrEmpty() == false && !(
-                    scoreInnitViewModel.get()?.isPresent
-                        ?: true
-                    ) && isLocalProducerProduct()
+                    productQualificationViewModel.get()
+                    ?.qualityLabelViewModels?.isNullOrEmpty() == false &&
+                    !(
+                        scoreInnitViewModel.get()?.isPresent
+                            ?: true
+                        ) && !isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.SELLER ->
                 tab.shouldBeDisplayed =
                     hasMarketPlaceSeller
@@ -1145,6 +1182,19 @@ open class ProductDetailsViewModel(
         }
     }
 
+    fun updatePrivateCopyTax(tax: Double?) {
+        privateCopyTax.set(
+            tax?.let {
+                decoratePrice(
+                    price = it,
+                    locale = countryLocale,
+                    resources = resources,
+                    product = null
+                )
+            }
+        )
+    }
+
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
         product.pricePerUnit = similarOffer.price
         price.set(
@@ -1168,6 +1218,7 @@ open class ProductDetailsViewModel(
                 )
             }
         )
+        updatePrivateCopyTax(similarOffer.privateCopyTax)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
         bindBenefits(getBenefitList(similarOffer.offerId, product) ?: emptyList())
@@ -1254,7 +1305,9 @@ class DeliveryModeItemViewModel(
 ) : AutobindedViewModel {
     val freeText = getFreeTextLabel()
     val picto =
-        if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.drawable.ic_retait_pdv else R.drawable.ic_delivery_house
+        if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE)
+            R.drawable.ic_retait_pdv else
+            R.drawable.ic_delivery_house
 
     private fun getFreeTextLabel(): Spanned? {
         return if (shippingPrice != null && shippingMode != null) {
@@ -1286,9 +1339,7 @@ class SimilarOffersItemViewModel(
     override val variable: Int = BR.model,
     val onSimilarOfferClicked: (similarOffer: SimilarOffer) -> Unit
 ) : AutobindedViewModel {
-    val nameSeller = similarOffer.seller?.name?.let {
-        it
-    } ?: ""
+    val nameSeller = similarOffer.seller?.name ?: ""
     val ratingSeller = similarOffer.seller?.ratings?.rate?.let {
         it
     } ?: 0.0F

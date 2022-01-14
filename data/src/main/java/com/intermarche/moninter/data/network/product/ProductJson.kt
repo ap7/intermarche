@@ -124,6 +124,7 @@ data class SimilarOfferJson(
     val quantity: Int = 0,
     val stock: Int?,
     @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null,
+    @SerializedName("taxeCopiePrivee") val privateCopyTax: Double? = null,
     @SerializedName("avantages") val benefits: List<BenefitJson>?
 ) : Parcelable
 

@@ -29,8 +29,9 @@ import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
-fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
-    ProductDetails(
+fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
+    val product = toProductJson().toProduct(scoreLevels)
+    return ProductDetails(
         informations = extension?.informations?.toDomain(extension.features),
         nutrition = extension?.nutrition?.toDomain(),
         nutriscore = extension?.nutriscore?.toDomain(),
@@ -56,11 +57,18 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
             ?: emptyList(),
         standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels),
         customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels),
-        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled(),
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false &&
+            FeatureFlippingConfig.isMlAlcoolEnabled(),
         energyClass = energyClass,
         repairIndex = repairIndex.toDomain(),
-        privateCopyTax = extension?.features?.sections?.firstOrNull { it.id == PRIVATE_COPY_TAX_ID }?.value?.toDoubleOrNull()
+        privateCopyTax = product.marketPlace?.offers?.firstOrNull {
+            it.bestOffer
+        }?.privateCopyTax
+            ?: extension?.features?.sections?.firstOrNull {
+                it.id == PRIVATE_COPY_TAX_ID
+            }?.value?.toDoubleOrNull()
     )
+}
 
 private fun RepairIndexJson?.toDomain(): String? {
     return this?.value?.toString()?.replace(".", "_")
@@ -104,7 +112,8 @@ private fun ProductInformationsJson?.toDomain(features: ProductFeaturesJson?) = 
 )
 
 // Merge informations with features
-private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?): List<ProductInfoSection> {
+private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson?):
+    List<ProductInfoSection> {
     val listOfInformations = mutableListOf<ProductInfoSection>()
     listOfInformations.addAll(this.map { it.toDomain() })
     features?.sections?.filter { it.id != PRIVATE_COPY_TAX_ID }.let { list ->
@@ -163,10 +172,6 @@ private fun ProductOriginJson.toDomain(): OriginInfosProductType? {
     }
 }
 
-private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
-    null
-} else this
-
 fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(
     referenceUnit = referenceUnit,
     label = label,
@@ -209,7 +214,8 @@ private fun String.checkVal(): String {
     } else this
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()): ProductScoreInnit? {
+fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()):
+    ProductScoreInnit? {
 
     return this?.default?.let { score ->
         val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
@@ -231,10 +237,13 @@ fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()
                 additives = this.additiveJson?.mapNotNull {
                     it.toDomain()
                 } ?: emptyList(),
-                avoidables = labelsJson?.avoidables?.mapNotNull { it.toProductInnitQualification() },
+                avoidables = labelsJson?.avoidables
+                    ?.mapNotNull { it.toProductInnitQualification() },
                 isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                     ?: false,
-                productInnitQualifications = if (qualificationList.isNotEmpty()) qualificationList else null,
+                productInnitQualifications = if (qualificationList.isNotEmpty())
+                    qualificationList else
+                    null,
                 ecoScore = ecoScore
             )
         }

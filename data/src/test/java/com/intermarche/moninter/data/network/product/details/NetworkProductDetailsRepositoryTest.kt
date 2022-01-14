@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import android.content.SharedPreferences
+import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
@@ -9,6 +10,7 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
 import com.intermarche.moninter.domain.product.details.OriginInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -74,14 +76,18 @@ class NetworkProductDetailsRepositoryTest {
             .assertComplete()
             .assertValueCount(1)
             .assertValueAt(0) {
-                it.get().ecoparticipationDeee == detailsJson.categories!!.global!!.ecoparticipationDeee &&
+                it.get().ecoparticipationDeee == detailsJson.categories!!.global!!
+                    .ecoparticipationDeee &&
                     it.get().productBrandImage == detailsJson.categories!!.global!!.imageMarque &&
                     // Nutriscore values assert
                     it.get().nutriscore!!.id == detailsJson.extension!!.nutriscore!!.id &&
                     it.get().nutriscore!!.label == detailsJson.extension!!.nutriscore!!.label &&
-                    it.get().nutriscore!!.details!!.referenceUnit == detailsJson.extension!!.nutriscore!!.details!!.referenceUnit &&
-                    it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
-                    it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
+                    it.get().nutriscore!!.details!!.referenceUnit == detailsJson.extension!!
+                    .nutriscore!!.details!!.referenceUnit &&
+                    it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!
+                    .details!!.label &&
+                    it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!
+                    .nutriscore!!.details!!.percentage &&
                     // origin values assert
                     it.get().origin!!.infos == listOf(
                     OriginInfo(
@@ -97,9 +103,12 @@ class NetworkProductDetailsRepositoryTest {
                     it.get().nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
                     it.get().nutrition!!.sections == detailsJson.extension!!.nutrition!!.sections &&
                     // informations values assert
-                    it.get().informations!!.label == detailsJson.extension!!.informations!!.label &&
-                    it.get().informations!!.pictoUrl == detailsJson.extension!!.informations!!.pictoUrl &&
-                    it.get().informations!!.sections == detailsJson.extension!!.informations!!.sections
+                    it.get().informations!!.label ==
+                    detailsJson.extension!!.informations!!.label &&
+                    it.get().informations!!.pictoUrl ==
+                    detailsJson.extension!!.informations!!.pictoUrl &&
+                    it.get().informations!!.sections ==
+                    detailsJson.extension!!.informations!!.sections
             }
     }
 
@@ -249,6 +258,106 @@ class NetworkProductDetailsRepositoryTest {
                         "Mer"
                     )
                 )
+            }
+    }
+
+    @Test
+    fun should_map_private_tax_itm() {
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(
+            features = ProductFeaturesJson(
+                sections = listOf(
+                    ProductInfoSectionsJson(
+                        id = "taxe_copie_privee",
+                        type = "double",
+                        label = "copie privé",
+                        value = "1"
+                    )
+                )
+            )
+        )
+        val detailsJson = Data.productDetailsJson.copy(
+            extension = productExtensionJsonCopy
+        )
+        given(
+            api.productDetails(
+                eq("storeId"), eq("productId"),
+                eq(
+                    listOf(
+                        CATEGORISATION.toString(),
+                        INFORMATIONS.toString(),
+                        NUTRISCORE.toString(),
+                        NUTRITION.toString(),
+                        PRIX.toString(),
+                        ORIGINE.toString(),
+                        FEATURES.toString()
+                    )
+                ),
+                ArgumentMatchers.isNull()
+            )
+        )
+            .willReturn(Single.just(detailsJson))
+
+        val test = repository.getProductDetails("storeId", "productId").test()
+        test.assertNoErrors()
+            .assertComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it.get().privateCopyTax == 1.0
+            }
+    }
+
+    @Test
+    fun should_map_private_tax_MKP() {
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(
+            features = ProductFeaturesJson(
+                sections = listOf(
+                    ProductInfoSectionsJson(
+                        id = "taxe_copie_privee",
+                        type = "double",
+                        label = "copie privé",
+                        value = "1"
+                    )
+                )
+            )
+        )
+        val detailsJson = Data.productDetailsJson.copy(
+            extension = productExtensionJsonCopy,
+            marketPlace = ProductMarketPlaceJson(
+                offers = listOf(
+                    Data.offerWithPrivateCopyTax
+                ),
+                delivery = null,
+                offerId = "1",
+                benefits = emptyList(),
+                seller = Vendeur(id = "1", name = "test", ratings = null, detailSeller = null),
+                state = "Neuf"
+            )
+        )
+        given(
+            api.productDetails(
+                eq("storeId"), eq("productId"),
+                eq(
+                    listOf(
+                        CATEGORISATION.toString(),
+                        INFORMATIONS.toString(),
+                        NUTRISCORE.toString(),
+                        NUTRITION.toString(),
+                        PRIX.toString(),
+                        ORIGINE.toString(),
+                        FEATURES.toString()
+                    )
+                ),
+                ArgumentMatchers.isNull()
+            )
+        )
+            .willReturn(Single.just(detailsJson))
+
+        val test = repository.getProductDetails("storeId", "productId").test()
+        test.assertNoErrors()
+            .assertComplete()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it.get().privateCopyTax == 3.0
             }
     }
 

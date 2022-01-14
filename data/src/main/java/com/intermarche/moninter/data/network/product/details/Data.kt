@@ -1,16 +1,20 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.SimilarOfferJson
 
 object Data {
     val unitSalesPriceType2 by lazy { ProductJson.UnitSalesPriceTypeJson(value = "€/Kg") }
     val productType2 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }
-
     val productCategoriesJson = ProductCategoriesJson(
         ProductGlobalJson(ecoparticipationDeee = 3.9, imageMarque = "imageMarqueUrl"),
         usefulInfo = ProductUsefulInfoJson(
             packaging = "En bouteille",
-            advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en format individuel.<br>Une petite spécialité gourmande à déguster en solo.<br>De la morue finement cuisinée avec de l'huile d'olive et de l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
+            advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette " +
+                "Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en " +
+                "format individuel.<br>Une petite spécialité gourmande à déguster en solo." +
+                "<br>De la morue finement cuisinée avec de l'huile d'olive et de l'ail." +
+                "<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
         ),
         nutritionFacts = ProductNutritionFactsJson(
             energyKCal = 27.0,
@@ -28,8 +32,10 @@ object Data {
             producer = "Tipiak",
             ingredients = "Y'en a beaucoup <br> et c'est du texte en <b>HTML</b> en plus.",
             allergens = "poisson;lait;œuf",
-            legal = "Ce produit est élaboré à base de poisson, il pourrait donc contenir des arêtes.",
-            notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique avec, parce que c'est pas bon le plastique."
+            legal = "Ce produit est élaboré à base de poisson, il pourrait donc contenir des " +
+                "arêtes.",
+            notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique " +
+                "avec, parce que c'est pas bon le plastique."
         ),
         origin = ProductOriginJson(
             raisedAt = "Melun",
@@ -51,14 +57,44 @@ object Data {
         origin = listOf(ProductOriginJson(" - ", "-", "specie", "espagne")),
         nutrition = ProductNutritionJson("label", "url", emptyList()),
 
-        informations = ProductInformationsJson("label", "pictoUrl", emptyList()), features = null
+        informations = ProductInformationsJson("label", "pictoUrl", emptyList()),
+        features = ProductFeaturesJson(
+            sections = listOf(
+                ProductInfoSectionsJson(
+                    id = "taxe_copie_privee",
+                    value = "1",
+                    label = "taxe copie prive",
+                    type = ""
+                )
+            )
+        )
     )
+    val offerWithPrivateCopyTax = SimilarOfferJson(
+        offerId = "1",
+        seller = null,
+        amount = 1.0,
+        privateCopyTax = 3.0,
+        price = 1.3,
+        state = "Neuf",
+        stock = 0,
+        itemParentId = "2",
+        benefits = emptyList(),
+        bestOffer = true,
+        delivery = null,
+        prixBarre = 0.0
+    )
+
+    @Suppress("MaximumLineLength")
     val productDetailsJson = ProductDetailsJson(
         categories = ProductCategoriesJson(
             ProductGlobalJson(ecoparticipationDeee = 3.9, imageMarque = "imageMarqueUrl"),
             usefulInfo = ProductUsefulInfoJson(
                 packaging = "En bouteille",
-                advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes en format individuel.<br>Une petite spécialité gourmande à déguster en solo.<br>De la morue finement cuisinée avec de l'huile d'olive et de l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
+                advantages = "Tipiak revisite pour vous la cuisine authentique avec sa recette" +
+                    " Brandade de Morue Parmentier à l'huile d'olive (5%) et aux fines herbes " +
+                    "en format individuel.<br>Une petite spécialité gourmande à déguster en " +
+                    "solo.<br>De la morue finement cuisinée avec de l'huile d'olive et de" +
+                    " l'ail.<br>Une purée de pommes de terre fondante assaisonnée aux fines herbes."
             ),
             nutritionFacts = ProductNutritionFactsJson(
                 energyKCal = 27.0,
@@ -76,8 +112,10 @@ object Data {
                 producer = "Tipiak",
                 ingredients = "Y'en a beaucoup <br> et c'est du texte en <b>HTML</b> en plus.",
                 allergens = "poisson;lait;œuf",
-                legal = "Ce produit est élaboré à base de poisson, il pourrait donc contenir des arêtes.",
-                notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique avec, parce que c'est pas bon le plastique."
+                legal = "Ce produit est élaboré à base de poisson, il pourrait donc" +
+                    " contenir des arêtes.",
+                notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger " +
+                    "le plastique avec, parce que c'est pas bon le plastique."
             ),
             origin = ProductOriginJson(
                 raisedAt = "Melun",
@@ -106,7 +144,10 @@ object Data {
         price = 2.0,
         pricePerUnit = 2.0,
         strikethroughPrice = 0.0,
-        imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"),
+        imageUrls = listOf(
+            "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/" +
+                "produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
+        ),
         minWeight = null,
         stock = 344,
         isSubstitutable = true,

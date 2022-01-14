@@ -68,7 +68,8 @@ abstract class BaseBarCodeScannerActivity(
 
     @Inject
     lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
-    val barCodeviewModel: BarCodeViewModeSearch by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
+    val barCodeviewModel: BarCodeViewModeSearch
+        by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
 
     @Inject
     lateinit var cameraSource: CameraSource

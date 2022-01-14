@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 import timber.log.Timber

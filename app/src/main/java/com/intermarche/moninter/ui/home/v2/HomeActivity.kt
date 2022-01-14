@@ -505,7 +505,10 @@ class HomeActivity :
                     numberOfDays
                 )
             ) {
-                RedoOrderCompose(isNewFeatureSectionVisible = viewModel.isRedoOrderNewFeatureVisible()) {
+                RedoOrderCompose(
+                    isNewFeatureSectionVisible =
+                    viewModel.isRedoOrderNewFeatureVisible()
+                ) {
                     goTo(QuickShoppingActivity.createIntent(this))
                 }
             } else {
@@ -547,7 +550,7 @@ class HomeActivity :
                         )
                         setMessage(getString(R.string.message_change_pdv_force))
                         setCancelable(false)
-                        setPositiveButton(getString(R.string.cta_change_pdv_force)) { dialogInterface, _ ->
+                        setPositiveButton(getString(R.string.cta_change_pdv_force)) { _, _ ->
                             if (isUserLogin) {
                                 if (remoteAction.restData && remoteAction.logout) {
                                     logoutSessionEnded(true)
@@ -603,13 +606,11 @@ class HomeActivity :
                         )
                     },
                     onStoreDetailsClickListener = {
+                        val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                        val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
                         tagManager.tagEvent(
                             context = this,
-                            eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${
-                            tagContext.screensVariables.get(
-                                TagContext.STORE_CITY_KEY
-                            )
-                            }",
+                            eventLabel = "$storeItm::$storeCity",
                             appellant = getString(R.string.interaction_home_show_shop_details)
                         )
                         goTo(
@@ -664,8 +665,12 @@ class HomeActivity :
                 { nextTimeSlot ->
                     if (nextTimeSlot.isNotEmpty()) {
                         tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
-                        homeStoreLayout.updateNextDriveTimeSlot(nextTimeSlot.firstOrNull { it.accessMode != SHIPPING })
-                        homeStoreLayout.updateNextLadTimeSlot(nextTimeSlot.firstOrNull { it.accessMode == SHIPPING })
+                        homeStoreLayout.updateNextDriveTimeSlot(
+                            nextTimeSlot.firstOrNull { it.accessMode != SHIPPING }
+                        )
+                        homeStoreLayout.updateNextLadTimeSlot(
+                            nextTimeSlot.firstOrNull { it.accessMode == SHIPPING }
+                        )
                     } else {
                         homeStoreLayout.displayTimeSlotErrorValues()
                         tagContext.updateNextSlot(null)

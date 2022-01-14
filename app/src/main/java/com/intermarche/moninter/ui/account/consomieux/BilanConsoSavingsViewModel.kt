@@ -11,7 +11,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_C
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -74,7 +73,10 @@ class BilanConsoSavingsViewModel(
                         if (userProfile.getAccount()?.isPro == true) {
                             isPro.set(true)
                         }
-                        immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
+                        immediateDiscountSaved.set(
+                            PriceFormatter
+                                .format(price = savings.immediateDiscountAmount)
+                        )
                         totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                         checkTrackingsInfos()
                         getEcommerceStatus()
@@ -92,7 +94,8 @@ class BilanConsoSavingsViewModel(
                                             loadInfos()
                                         },
                                         isPrimary = true,
-                                        overrideLayout = R.layout.bilan_conso_empty_state_primary_action
+                                        overrideLayout =
+                                        R.layout.bilan_conso_empty_state_primary_action
                                     )
                                 )
                             )

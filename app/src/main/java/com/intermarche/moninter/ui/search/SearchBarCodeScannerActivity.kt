@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
@@ -45,7 +44,9 @@ class SearchBarCodeScannerActivity :
 
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
-    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }
+    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
+        shoppingCartToolbarViewModelFactory
+    }
     val bindings by bind<ScanBarcodeActivityBinding>(R.id.scan_product_layout)
 
     val disposables: CompositeDisposable = CompositeDisposable()
@@ -94,7 +95,8 @@ class SearchBarCodeScannerActivity :
         return true
     }
 
-    private fun getProductDetailsFromEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
+    private fun getProductDetailsFromEan():
+        Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.observeBarcode()
             .retry()
             .distinctUntilChanged()
@@ -134,7 +136,8 @@ class SearchBarCodeScannerActivity :
             .observeOn(AndroidSchedulers.mainThread())
     }
 
-    private fun getProductDetailsFromLastEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
+    private fun getProductDetailsFromLastEan():
+        Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.getProductByEan(lastEanScanned)
             .map {
                 Triple<String, Optional<ProductDetails?>, Throwable?>(lastEanScanned, it, null)
@@ -211,17 +214,6 @@ class SearchBarCodeScannerActivity :
         compositeDisposable.clear()
     }
 
-    private fun gotoEmptyState(barCodeText: String) {
-        if (storeEcommerce) {
-            goTo(ScanStoreNoEcommerceEmptyStateActivity.createIntent(this, barCodeText))
-        } else {
-            val dataIntent = Intent()
-            dataIntent.putExtra(EXTRA_BARCODE, barCodeText)
-            setResult(RESULT_PRODUCT_NOT_FOUND, dataIntent)
-            finish()
-        }
-    }
-
     override fun onQuantityItemPicked(
         product: Product,
         newQuantity: Int,
@@ -236,8 +228,8 @@ class SearchBarCodeScannerActivity :
             initToolbar()
             displayUpAsBack(true)
         }
-        allowScanning =
-            (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
+        allowScanning = state != BottomSheetBehavior.STATE_EXPANDED &&
+            state != BottomSheetBehavior.STATE_DRAGGING
         lastBottomshetState = state
     }
 

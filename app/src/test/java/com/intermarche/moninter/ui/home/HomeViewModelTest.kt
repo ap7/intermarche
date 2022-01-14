@@ -56,7 +56,6 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.order.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.ui.store.Data as storeData

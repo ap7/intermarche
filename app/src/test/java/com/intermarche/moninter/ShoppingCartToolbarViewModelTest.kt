@@ -169,7 +169,9 @@ class ShoppingCartToolbarViewModelTest {
         // when
         viewModel.updateToolbar()
         // then
-        Truth.assertThat(viewModel.shoppingCartToolbarModel.get() is ToolbarShoppingCartSummary.Model.FilledCart)
+        Truth.assertThat(
+            viewModel.shoppingCartToolbarModel.get() is ToolbarShoppingCartSummary.Model.FilledCart
+        )
             .isTrue()
     }
 }

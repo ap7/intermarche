@@ -79,7 +79,6 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companio
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
@@ -108,11 +107,11 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
+import net.openid.appauth.browser.BrowserSelector
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
-import net.openid.appauth.browser.BrowserSelector
-import timber.log.Timber
 
 abstract class BaseActivity(
     private val layoutId: Int = 0,
@@ -229,7 +228,8 @@ abstract class BaseActivity(
     }
 
     open fun onUserShakePhone() {
-        if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized) return
+        if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized)
+            return
         rootView.post {
             val screenShot = getScreenshotBitmapFromView(rootView)
             dialog = showAlertDialog {
@@ -295,7 +295,10 @@ abstract class BaseActivity(
     }
 
     override fun onNetworkResumed() {
-        if (!wasBlockedStatusDialogDisplayed && FeatureFlippingConfig.isAppVersionStatusCheckEnabled()) {
+        if (
+            !wasBlockedStatusDialogDisplayed &&
+            FeatureFlippingConfig.isAppVersionStatusCheckEnabled()
+        ) {
             baseCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -360,26 +363,29 @@ abstract class BaseActivity(
         dialog = showAlertDialog {
             setTitle(getString(R.string.rating_dialog_title))
             setMessage(getString(R.string.rating_dialog_message))
-            setPositiveButton(getString(R.string.rating_dialog_to_store_button)) { dialogInterface, Int ->
-                dialogInterface.dismiss()
+            setPositiveButton(getString(R.string.rating_dialog_to_store_button)) { dialog, _ ->
+                dialog.dismiss()
 
                 var appPackageName = packageName
                 if (BuildConfig.DEBUG) {
                     appPackageName = appPackageName.replace(".debug", "")
                 }
 
+                val marketLink = "market://details?id=$appPackageName"
+                val marketFallbackLink =
+                    "https://play.google.com/store/apps/details?id=$appPackageName"
                 try {
                     startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("market://details?id=$appPackageName")
+                            Uri.parse(marketLink)
                         )
                     )
                 } catch (e: Exception) {
                     startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://play.google.com/store/apps/details?id=$appPackageName")
+                            Uri.parse(marketFallbackLink)
                         )
                     )
                 }
@@ -404,15 +410,15 @@ abstract class BaseActivity(
         dialog = showAlertDialog {
             setTitle(getString(R.string.rating_sav_dialog_title))
             setMessage(getString(R.string.rating_sav_dialog_message))
-            setPositiveButton(getString(R.string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
-                dialogInterface.dismiss()
+            setPositiveButton(getString(R.string.rating_sav_dialog_positive_button)) { dialog, _ ->
+                dialog.dismiss()
                 goTo(
                     AccountSavThemesActivity.createIntent(this@BaseActivity, true),
                     REQUEST_SHOW_SAV
                 )
             }
-            setNegativeButton(getString(R.string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
-                dialogInterface.dismiss()
+            setNegativeButton(getString(R.string.rating_sav_dialog_negative_button)) { dialog, _ ->
+                dialog.dismiss()
             }
         }
     }
@@ -439,11 +445,13 @@ abstract class BaseActivity(
         return createAlertDialog {
             setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
             setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
-            setPositiveButton(getString(R.string.card_loyalty_canceled_button_positive_dialog)) { _, _ ->
+            setPositiveButton(
+                getString(R.string.card_loyalty_canceled_button_positive_dialog)
+            ) { _, _ ->
                 startActivity(LoyaltyActivity.createIntent(this@BaseActivity))
             }
-            setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { dialog, _ ->
-                dialog.dismiss()
+            setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { d, _ ->
+                d.dismiss()
             }
             setOnDismissListener(
                 DialogInterface.OnDismissListener {
@@ -589,14 +597,6 @@ abstract class BaseActivity(
 
         super.setContentView(rootView)
         initToolbar()
-
-        /**
-         *  feedback fab removed because it blocks the automation test
-
-         if (USE_APPTENTIVE && !mustHideFeedbackButton) {
-         ApptentiveViewDecorator.injectApptentiveButton(rootView)
-         }
-         */
     }
 
     private fun prepareView(layoutResID: Int) {

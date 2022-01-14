@@ -11,6 +11,8 @@ import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.NavigableActivity.Type
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
@@ -33,10 +35,16 @@ abstract class NavigableActivity(
 ) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
     OnTabSelectedListener {
 
+    companion object {
+        private const val LOYALTY_POSITION = 3
+    }
+
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
-    protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
+    protected val navigationDrawerContentView by unsafeLazy {
+        drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content)
+    }
 
     @Inject
     lateinit var notificationRepository: NotificationRepository
@@ -104,8 +112,8 @@ abstract class NavigableActivity(
 
     override fun onTabSelected(tab: Tab) {
         sendNavigationTag(tab.position)
-        if (type.index != tab.position) {
-            if (type.index == Type.SHELVES.index) tagManager.sendCancelDisplayProductsByCategory()
+        if (BottomNavBarHelper.resolveIndexForType(type) != tab.position) {
+            if (Type.SHELVES == type) tagManager.sendCancelDisplayProductsByCategory()
             goToTab(tab)
         }
     }
@@ -129,11 +137,16 @@ abstract class NavigableActivity(
     }
 
     fun initBottomBar() {
+        if (BottomNavBarHelper.isRubricageCompteEnabled) {
+            bottomNavigationTab.removeTabAt(LOYALTY_POSITION)
+        }
         handleCustomContext(intent)
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
         }
-        bottomNavigationTab.getTabAt(type.index)?.decorateWithSelectedDrawable()
+        BottomNavBarHelper.resolveIndexForType(type).takeUnless { it < 0 }?.let {
+            bottomNavigationTab.getTabAt(it)?.decorateWithSelectedDrawable()
+        }
     }
 
     fun handleCustomContext(intent: Intent) {
@@ -159,13 +172,17 @@ abstract class NavigableActivity(
 
     private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.red500)
 
-    private fun TabLayout.selectTabView(type: Type) {
-        getTabAt(type.index)?.apply {
-            select()
-            decorateWithSelectedDrawable()
+    private fun TabLayout.selectTabView(currentType: Type) {
+        BottomNavBarHelper.tabList.forEachIndexed { index, type ->
+            getTabAt(index)?.apply {
+                if (currentType == type) {
+                    select()
+                    decorateWithSelectedDrawable()
+                } else {
+                    decorateWithUnselectedDrawable()
+                }
+            }
         }
-        Type.values()
-            .forEach { if (it != type) getTabAt(it.index)?.decorateWithUnselectedDrawable() }
     }
 
     private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.grey400)
@@ -179,16 +196,31 @@ abstract class NavigableActivity(
         type = newType
     }
 
-    private fun sendNavigationTag(position: Int) = when (position) {
-        Type.STORE.index -> tagManager.sendStoreBottomBarNavigationTag()
-        Type.SHELVES.index -> tagManager.sendShelvesBottomBarNavigationTag()
-        Type.FAVOURITES.index -> tagManager.sendFavouritesBottomBarNavigationTag()
-        Type.LOYALTY.index -> tagManager.sendLoyaltyBottomBarNavigationTag()
-        Type.ACCOUNT.index -> tagManager.sendAccountBottomBarNavigationTag()
-        else -> Unit
+    private fun sendNavigationTag(position: Int) =
+        BottomNavBarHelper.resolveTypeForPosition(position)?.let {
+            when (it) {
+                Type.STORE -> tagManager.sendStoreBottomBarNavigationTag()
+                Type.SHELVES -> tagManager.sendShelvesBottomBarNavigationTag()
+                Type.FAVOURITES -> tagManager.sendFavouritesBottomBarNavigationTag()
+                Type.LOYALTY -> tagManager.sendLoyaltyBottomBarNavigationTag()
+                Type.ACCOUNT -> tagManager.sendAccountBottomBarNavigationTag()
+            }
+        }
+
+    enum class Type { STORE, SHELVES, FAVOURITES, LOYALTY, ACCOUNT }
+}
+
+object BottomNavBarHelper {
+
+    val isRubricageCompteEnabled by lazy { FeatureFlippingConfig.isRubricageCompteEnabled() }
+    val tabList: List<Type> by lazy {
+        if (isRubricageCompteEnabled) {
+            listOf(Type.STORE, Type.SHELVES, Type.FAVOURITES, Type.ACCOUNT)
+        } else {
+            listOf(Type.STORE, Type.SHELVES, Type.FAVOURITES, Type.LOYALTY, Type.ACCOUNT)
+        }
     }
 
-    enum class Type(val index: Int) {
-        STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
-    }
+    fun resolveTypeForPosition(position: Int): Type? = tabList.getOrNull(position)
+    fun resolveIndexForType(type: Type): Int = tabList.indexOf(type)
 }

@@ -94,10 +94,10 @@ open class ProductDetailsFragment : BaseFragment() {
     fun scrollToTopOfView(view: View?) {
         if (view == null) return
         val offset =
-            if (binding.navBarSectionsProduct.height != 0) binding.navBarSectionsProduct.height else context?.convertDpToPixel(
-                48
-            )
-                ?: 0
+            if (binding.navBarSectionsProduct.height != 0)
+                binding.navBarSectionsProduct.height
+            else
+                context?.convertDpToPixel(48) ?: 0
         binding.scrollView.smoothScrollBy(
             0,
             binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset
@@ -105,7 +105,10 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     private fun updateScrollTabValue(scrollY: Int) {
-        if (scrollY > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
+        if (scrollY > 0 &&
+            viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true &&
+            !blockTabBarDisplay
+        ) {
             binding.navBarSectionsProduct.show(true)
         } else {
             binding.navBarSectionsProduct.go(true)
@@ -113,7 +116,7 @@ open class ProductDetailsFragment : BaseFragment() {
         var indexTab = -1
         viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
             navigationTabs.viewAnchor?.let {
-                if (scrollY > (binding.scrollView.getTopCoordinateOfChild(it) - (binding.scrollView.height / 4))) {
+                if (scrollY > getCorrectChildPosition(it)) {
                     indexTab = index
                 }
             }
@@ -123,6 +126,10 @@ open class ProductDetailsFragment : BaseFragment() {
             binding.navBarSectionsProduct.getTabAt(indexTab)?.select()
             binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
         }
+    }
+
+    private fun getCorrectChildPosition(view: View): Int {
+        return (binding.scrollView.getTopCoordinateOfChild(view) - (binding.scrollView.height / 4))
     }
 
     private fun scrollToView(view: View?, smoothScroll: Boolean) {
@@ -311,7 +318,9 @@ open class ProductDetailsFragment : BaseFragment() {
                         QuantityPickerDialog.show(
                             context,
                             paramas.product,
-                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
+                            viewModel.shoppingCart.lotListProducts?.firstOrNull {
+                                paramas.product.idProduit == it.productId
+                            }?.quantity
                                 ?: paramas.quantityIncrementCount,
                             offerId = paramas.offerId,
                             stoFormat = viewModel.stoFormat
@@ -354,7 +363,9 @@ open class ProductDetailsFragment : BaseFragment() {
                                     taxType.action?.invoke(it)
                                 }
                             }
-                            setNegativeButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+                            setNegativeButton(R.string.close_dialog) { dialog, _ ->
+                                dialog.dismiss()
+                            }
                         }
                     }
                 }
@@ -369,7 +380,11 @@ open class ProductDetailsFragment : BaseFragment() {
                     val dialogView =
                         this.layoutInflater.inflate(R.layout.state_marketplace_dialog, null, false)
                     alertDialogBuilder.setView(dialogView)
-                    alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
+                    alertDialogBuilder.setNegativeButton(
+                        getString(
+                            R.string.close_dialog
+                        )
+                    ) { dialog, which ->
                         dialog.dismiss()
                     }
                     alertDialogBuilder.setCancelable(true)
@@ -460,17 +475,23 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.goMobileLandingInnit.observe(
             viewLifecycleOwner,
             Observer { eventLabel ->
-                (activity as? BaseActivity)?.let {
-                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
-                }
+                (activity as? BaseActivity)?.redirect(
+                    Uri.parse(
+                        "${BuildConfig.APP_SCHEME}://" +
+                            "${BuildConfig.APP_HOST}/landing/smartconso"
+                    )
+                )
             }
         )
         viewModel.goToSmartConsoPreferencesObservable.observe(
             viewLifecycleOwner,
             Observer { eventLabel ->
-                (activity as? BaseActivity)?.let {
-                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH"))
-                }
+                (activity as? BaseActivity)?.redirect(
+                    Uri.parse(
+                        "${BuildConfig.APP_SCHEME}://" +
+                            "${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH"
+                    )
+                )
             }
         )
 
@@ -535,7 +556,8 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
 
                 binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
-                binding.scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
+                binding.scrollView.setOnScrollChangeListener {
+                    _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
                     updateScrollTabValue(scrollY)
                 }
                 lastTabList = list

@@ -58,11 +58,6 @@ fun setSpinnerListener(spinner: Spinner, listener: InverseBindingListener) {
 }
 
 fun setCurrentSelection(spinner: Spinner, selectedItem: BilanConsoDateSelected): Boolean {
-    for (index in 0 until spinner.adapter.count) {
-        if (spinner.getItemAtPosition(index) == spinner.context.getString(selectedItem.wording)) {
-            spinner.setSelection(index)
-            return true
-        }
-    }
-    return false
+    spinner.setSelection(selectedItem.ordinal)
+    return true
 }

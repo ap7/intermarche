@@ -32,7 +32,7 @@
             <androidx.appcompat.widget.AppCompatSpinner
                 android:id="@+id/spinner"
                 style="@style/bilanConsoSpinner"
-                reportDate="@{modelActivity.getDateSpinnerEntries(context, false)}"
+                reportDate="@{modelActivity.getDateSpinnerEntries(context, true)}"
                 selectedReportDate="@={modelActivity.dateSelected}"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/value_48dp"

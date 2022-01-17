@@ -82,11 +82,11 @@ class ProspectusProductsUseCase(
             return Completable.complete()
         }
 
-        val brands = selectedFilters
+        val brands = getCurrentSelectedFilters()
             .filter { it.type == Query.Filter.Type.BRAND }
             .map { it.name }.toList()
 
-        val universes = selectedFilters
+        val universes = getCurrentSelectedFilters()
             .filter { it.type == Query.Filter.Type.UNIVERSE }
             .map { it.id.toInt() }.toList()
 

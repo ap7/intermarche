@@ -184,6 +184,7 @@ class FiltersViewModel(
         }
     }
 
+    @Suppress("LongMethod")
     private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
         val mutableListFilterGroupViewModel = mutableListOf<BaseFilterSortListItem>()
         if (modeFilter != Mode.PROSPECTUS) {
@@ -223,11 +224,15 @@ class FiltersViewModel(
                                 filterProductCount
                             ) else filter.name
                         },
-                        state = if (filter.state == Query.FilterState.ENABLED ||
-                            filter.state == Query.FilterState.SELECTED
-                        ) if (filter in parentViewModel.selectedFilters)
-                            Query.FilterState.SELECTED else
-                            Query.FilterState.ENABLED else Query.FilterState.DISABLED
+                        // override state of filter in case of enabled only
+                        state = when (filter.state) {
+                            Query.FilterState.ENABLED -> {
+                                if (filter in parentViewModel.selectedFilters)
+                                    Query.FilterState.SELECTED
+                                else filter.state
+                            }
+                            else -> filter.state
+                        }
                     )
                 }.sortedBy { filterViewModel -> filterViewModel.state.order }
 

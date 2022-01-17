@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -468,8 +467,7 @@ class SearchActivity :
                             )
                             tagManager.trackScreenCriteo(StoSearchPage)
                             val selectedFilters =
-                                viewModel.filters.filter { it.state == Query.FilterState.SELECTED }
-                                    ?: emptyList()
+                                viewModel.getCurrentSelectedFilters()
                             tagFilters(selectedFilters)
                             searchViewManager.setData(
                                 totalItemCount = productList.totalProductCount,
@@ -510,7 +508,7 @@ class SearchActivity :
         autocompleteViewModel.listener = this
 
         tagContext.updatePageSort(viewModel.currentSort)
-        tagContext.updatePageFilter(viewModel.getSelectedFilters())
+        tagContext.updatePageFilter(viewModel.getCurrentSelectedFilters())
         tagManager.tagScreenView(this, screenName)
     }
 
@@ -845,7 +843,9 @@ class SearchActivity :
                     offerId = model.product.marketPlace?.offerId
                 )
             },
-            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
+            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                listOf(model.product)
+            ),
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(model.product)
@@ -885,9 +885,13 @@ class SearchActivity :
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
         val quantity =
-            viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())?.quantityIncrementCount
-                ?: 0
-        tagManager.sendProductClickECom(this, productItemViewModel.cellModel.product, quantity)
+            viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())
+                ?.quantityIncrementCount ?: 0
+        tagManager.sendProductClickECom(
+            this,
+            productItemViewModel.cellModel.product,
+            quantity
+        )
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
@@ -920,6 +924,10 @@ class SearchActivity :
     }
 
     override fun onShopSelected(homeShop: HomeShop) {
-        goTo(ShopActivity.createIntent(this, homeShop.shopId, homeShop.images.headerImageUrl))
+        goTo(
+            ShopActivity.createIntent(
+                this, homeShop.shopId, homeShop.images.headerImageUrl
+            )
+        )
     }
 }

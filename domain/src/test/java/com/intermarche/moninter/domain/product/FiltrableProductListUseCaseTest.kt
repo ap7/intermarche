@@ -21,7 +21,7 @@ class FiltrableProductListUseCaseTest {
     fun setup() {
         updateFiltersCallCount = 0
         useCase = object : FiltrableProductListUseCase {
-
+            override val selectedFilters: MutableList<Query.Filter> = mutableListOf()
             override val filtersState: Observable<RequestState<ProductsFilters>>
                 get() = TODO("Not yet implemented")
             override var filters: List<Query.Filter> = emptyList()
@@ -39,43 +39,6 @@ class FiltrableProductListUseCaseTest {
                 return Completable.complete()
             }
         }
-    }
-
-    @Test
-    fun should_return_selected_filters() {
-        // Given
-        val data = com.intermarche.moninter.domain.product.search.Data()
-
-        val filters = listOf(
-            data.filter11.copy(
-                type = Query.Filter.Type.CATEGORY, id = "1",
-                state = Query.FilterState.ENABLED
-            ),
-            data.filter11.copy(
-                type = Query.Filter.Type.CATEGORY, id = "2",
-                state = Query.FilterState.SELECTED
-            ),
-            data.filter11.copy(
-                type = Query.Filter.Type.CATEGORY, id = "3",
-                state = Query.FilterState.DISABLED
-            ),
-            data.filter11.copy(
-                type = Query.Filter.Type.CATEGORY, id = "4",
-                state = Query.FilterState.SELECTED
-            ),
-            data.filter11.copy(
-                type = Query.Filter.Type.BRAND, id = "2",
-                state = Query.FilterState.SELECTED
-            )
-        )
-
-        useCase.filters = filters
-
-        // When
-        val res = useCase.getSelectedFilters()
-
-        // Then
-        assertEquals(res.toSet(), setOf(filters[1], filters[3], filters[4]))
     }
 
     @Test
@@ -144,6 +107,116 @@ class FiltrableProductListUseCaseTest {
     }
 
     @Test
+    fun should_update_filters_state_with_selected() {
+        // Given
+        val data = com.intermarche.moninter.domain.product.search.Data()
+
+        useCase.filters = listOf(
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "1",
+                state = Query.FilterState.ENABLED, productCount = 1
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "2",
+                state = Query.FilterState.SELECTED, productCount = 2
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "3",
+                state = Query.FilterState.DISABLED, productCount = null
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.BRAND, id = "2",
+                state = Query.FilterState.SELECTED, productCount = 2
+            )
+        )
+
+        val availableFilters = listOf(
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "1",
+                state = Query.FilterState.ENABLED, productCount = 11
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "3",
+                state = Query.FilterState.ENABLED, productCount = 13
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.BRAND, id = "2",
+                state = Query.FilterState.ENABLED, productCount = 12
+            )
+        )
+
+        // When
+        useCase.toggleFilter(filter = useCase.filters[0])
+        useCase.toggleFilter(filter = useCase.filters[1])
+        val res = useCase.updateFiltersWithResponse(availableFilters)
+
+        // Then
+        assertEquals(
+            res,
+            listOf(
+                data.filter11.copy(
+                    type = Query.Filter.Type.CATEGORY, id = "1",
+                    state = Query.FilterState.SELECTED, productCount = 11
+                ),
+                data.filter11.copy(
+                    type = Query.Filter.Type.CATEGORY, id = "2",
+                    state = Query.FilterState.DISABLED, productCount = null
+                ),
+                data.filter11.copy(
+                    type = Query.Filter.Type.CATEGORY, id = "3",
+                    state = Query.FilterState.ENABLED, productCount = 13
+                ),
+                data.filter11.copy(
+                    type = Query.Filter.Type.BRAND, id = "2",
+                    state = Query.FilterState.SELECTED, productCount = 12
+                )
+            )
+        )
+    }
+
+    @Test
+    fun should_upaDate_selected_filter_when_user_toggle_it() {
+// Given
+        val data = com.intermarche.moninter.domain.product.search.Data()
+
+        val filters = listOf(
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "1",
+                state = Query.FilterState.ENABLED
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "2",
+                state = Query.FilterState.SELECTED
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "3",
+                state = Query.FilterState.DISABLED
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.CATEGORY, id = "4",
+                state = Query.FilterState.SELECTED
+            ),
+            data.filter11.copy(
+                type = Query.Filter.Type.BRAND, id = "2",
+                state = Query.FilterState.SELECTED
+            )
+        )
+
+        useCase.filters = filters
+        useCase.toggleFilter(filter = filters[0])
+        Truth.assertThat(useCase.selectedFilters.toList()).isEqualTo(
+            listOf(
+                data.filter11.copy(
+                    type = Query.Filter.Type.CATEGORY, id = "1",
+                    state = Query.FilterState.SELECTED
+                )
+            )
+        )
+        useCase.toggleFilter(filter = filters[0].copy(state = Query.FilterState.SELECTED))
+        Truth.assertThat(useCase.selectedFilters).isEmpty()
+    }
+
+    @Test
     fun should_toggle_filter_state_and_call_updateFilters() {
         // Given
         val data = com.intermarche.moninter.domain.product.search.Data()
@@ -206,5 +279,30 @@ class FiltrableProductListUseCaseTest {
             ),
             useCase.filters
         )
+    }
+
+    @Test
+    fun should_clear_selected_filter_when_clear_is_called() {
+        // Given
+        val data = com.intermarche.moninter.domain.product.search.Data()
+        val filter1 = data.filter11.copy(
+            type = Query.Filter.Type.CATEGORY, id = "1",
+            state = Query.FilterState.ENABLED
+        )
+        val filter2 = data.filter11.copy(
+            type = Query.Filter.Type.CATEGORY, id = "2",
+            state = Query.FilterState.ENABLED
+        )
+        val filter3 = data.filter11.copy(
+            type = Query.Filter.Type.CATEGORY, id = "3",
+            state = Query.FilterState.ENABLED
+        )
+
+        useCase.filters = listOf(filter1, filter2, filter3)
+        useCase.toggleFilter(filter1)
+        useCase.toggleFilter(filter2)
+        useCase.toggleFilter(filter3)
+        useCase.resetFilterAndSort()
+        Truth.assertThat(useCase.selectedFilters).isEmpty()
     }
 }

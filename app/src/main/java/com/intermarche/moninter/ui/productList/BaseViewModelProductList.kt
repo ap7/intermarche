@@ -41,8 +41,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 import timber.log.Timber
+import java.util.Locale
 
 open class BaseViewModelProductList<T>(
     productListRepository: BaseProductListRepository,
@@ -86,6 +86,8 @@ open class BaseViewModelProductList<T>(
     }
 
     override val isSortable: Boolean = true
+    override val selectedFilters: MutableList<Query.Filter> = mutableListOf()
+
     override var filters: List<Query.Filter> = emptyList()
     override var currentSort = Sort.DEFAULT
     override val filtersState = productListSubject.map {
@@ -187,7 +189,9 @@ open class BaseViewModelProductList<T>(
             currentQueryParams = QueryParamsShop(shopId = shopId, categoryId = categoryId)
         } else {
             if (currentQueryParams is QueryParamsShop) {
-                if (shopId == currentQueryParams.shopId && categoryId == currentQueryParams.categoryId) return
+                if (shopId == currentQueryParams.shopId &&
+                    categoryId == currentQueryParams.categoryId
+                ) return
                 currentQueryParams.shopId = shopId
                 currentQueryParams.categoryId = categoryId
             }
@@ -202,7 +206,9 @@ open class BaseViewModelProductList<T>(
             currentQueryParams = QueryParamsProducts(categoryId = categoryId)
             queryParams.accept(currentQueryParams)
         } else {
-            if (currentQueryParams is QueryParamsProducts && categoryId != currentQueryParams.categoryId) {
+            if (currentQueryParams is QueryParamsProducts &&
+                categoryId != currentQueryParams.categoryId
+            ) {
                 currentQueryParams.categoryId = categoryId
                 queryParams.accept(currentQueryParams)
             } else {
@@ -242,7 +248,7 @@ open class BaseViewModelProductList<T>(
 
         val currentQueryParams = queryParams.value
         currentQueryParams.page = 1
-        currentQueryParams.filters = getSelectedFilters()
+        currentQueryParams.filters = getCurrentSelectedFilters()
 
         queryParams.accept(currentQueryParams)
         return Completable.complete()

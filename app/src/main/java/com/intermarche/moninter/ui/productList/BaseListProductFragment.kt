@@ -93,15 +93,12 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         val headerView = view.findViewById<View>(R.id.product_list_header)
 
-        val fabFilter = view.findViewById<ComposeView>(R.id.fab_filter)
-        if (fabFilter != null) {
-            fabFilter.setContent {
-                FABFiltersComponent(state = viewModel.filtersFabState) {
-                    FiltersFragment.show(
-                        viewModel.getFiltersViewModelFactory(),
-                        parentFragmentManager
-                    )
-                }
+        view.findViewById<ComposeView>(R.id.fab_filter)?.setContent {
+            FABFiltersComponent(state = viewModel.filtersFabState) {
+                FiltersFragment.show(
+                    viewModel.getFiltersViewModelFactory(),
+                    parentFragmentManager
+                )
             }
         }
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -190,7 +187,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     /* ***************** */
 
     private fun onSuccess(productListResult: ProductListResult) {
-        val selectedFilters = viewModel.getSelectedFilters()
+        val selectedFilters = viewModel.getCurrentSelectedFilters()
         tagManager.sendFilterTypesUsage(selectedFilters.toSet())
         productListViewManager.setData(
             totalItemCount = productListResult.totalProductCount,
@@ -224,7 +221,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                     offerId = model.product.marketPlace?.offerId
                 )
             },
-            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product))
+            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                listOf(model.product)
+            )
         )
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         sendAddToCart(model.product)
@@ -237,6 +236,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     override fun onQuickViewOpened(product: Product) {
+        // Nothing to show
     }
 
     override fun onFlashSaleFinished(productId: String) {

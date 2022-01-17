@@ -149,11 +149,17 @@ class FiltersViewModel(
                         val filtersResult = it.data
                         State.Ready(
                             filters = buildFilters(filtersResult.filters),
-                            hasSelectedFilter = filtersResult.filters.any { it.state == Query.FilterState.SELECTED } || parentViewModel.currentSort != Sort.DEFAULT,
+                            hasSelectedFilter = filtersResult.filters.any {
+                                it.state == Query.FilterState.SELECTED
+                            } ||
+                                parentViewModel.currentSort != Sort.DEFAULT,
                             productCount = filtersResult.totalProductCount
                         )
                     }
-                    is RequestState.Loading -> State.Loading(_state.value?.filters ?: emptyList())
+                    is RequestState.Loading -> State.Loading(
+                        _state.value?.filters
+                            ?: emptyList()
+                    )
                     is RequestState.Error -> State.Error(it.throwable.message ?: "")
                     else -> State.Error("")
                 }
@@ -163,6 +169,19 @@ class FiltersViewModel(
     override fun onCleared() {
         compositeDisposable.dispose()
         super.onCleared()
+    }
+
+    private fun buildOriginFranceFilter(filters: List<Query.Filter>): FilterSwitchViewModel? {
+        return filters.firstOrNull {
+            it.id == FRANCE_ORIGIN_FILTER_ID &&
+                it.type == Query.Filter.Type.CRITERIA
+        }?.let {
+            FilterSwitchViewModel(
+                filter = it,
+                state = it.state,
+                label = getStringI18N(R.string.productsfilters_france_origin),
+            )
+        }
     }
 
     private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
@@ -179,43 +198,46 @@ class FiltersViewModel(
                 ).map {
                     SortChipsModel(
                         it, it.toLabel(),
-                        if (it == parentViewModel.currentSort) Query.FilterState.SELECTED else Query.FilterState.ENABLED
+                        if (it == parentViewModel.currentSort)
+                            Query.FilterState.SELECTED else
+                            Query.FilterState.ENABLED
                     )
                 }.sortedBy { filterViewModel -> filterViewModel.state.order }
             )
             mutableListFilterGroupViewModel.add(sortGroup)
         }
-        val originFranceFilter = filters.firstOrNull { it.id == FRANCE_ORIGIN_FILTER_ID && it.type == Query.Filter.Type.CRITERIA }?.let {
-            FilterSwitchViewModel(
-                filter = it,
-                state = it.state,
-                label = getStringI18N(R.string.productsfilters_france_origin),
-            )
-        }
-        val filtersGroup = filters.filterNot { it.id == FRANCE_ORIGIN_FILTER_ID }.groupBy { it.type }.map { entry ->
-            val filtersModels = entry.value.map { filter ->
-                FilterChipsModel(
-                    filter,
-                    if (filter.state == Query.FilterState.DISABLED) filter.name
-                    else {
-                        val filterProductCount = filter.productCount
-                        if (filterProductCount != null) getStringI18N(
-                            R.string.productsfilters_filter_label,
-                            filter.name,
-                            filterProductCount
-                        ) else filter.name
-                    },
-                    state = filter.state
-                )
-            }.sortedBy { filterViewModel -> filterViewModel.state.order }
+        val originFranceFilter = buildOriginFranceFilter(filters)
+        val filtersGroup = filters.filterNot {
+            it.id == FRANCE_ORIGIN_FILTER_ID
+        }.groupBy { it.type }
+            .map { entry ->
+                val filtersModels = entry.value.map { filter ->
+                    FilterChipsModel(
+                        filter,
+                        if (filter.state == Query.FilterState.DISABLED) filter.name
+                        else {
+                            val filterProductCount = filter.productCount
+                            if (filterProductCount != null) getStringI18N(
+                                R.string.productsfilters_filter_label,
+                                filter.name,
+                                filterProductCount
+                            ) else filter.name
+                        },
+                        state = if (filter.state == Query.FilterState.ENABLED ||
+                            filter.state == Query.FilterState.SELECTED
+                        ) if (filter in parentViewModel.selectedFilters)
+                            Query.FilterState.SELECTED else
+                            Query.FilterState.ENABLED else Query.FilterState.DISABLED
+                    )
+                }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
-            ChipsGroupModel(
-                label = getStringI18N(entry.key.toName(modeFilter)),
-                expanded = expandedGroups[entry.key] ?: false,
-                filters = filtersModels,
-                type = entry.key
-            )
-        }
+                ChipsGroupModel(
+                    label = getStringI18N(entry.key.toName(modeFilter)),
+                    expanded = expandedGroups[entry.key] ?: false,
+                    filters = filtersModels,
+                    type = entry.key
+                )
+            }
         mutableListFilterGroupViewModel.addAll(filtersGroup ?: emptyList())
         if (originFranceFilter != null) {
             mutableListFilterGroupViewModel.add(originFranceFilter)
@@ -253,15 +275,19 @@ data class ChipsGroupModel(
     val filters: List<ChipsModel>
 ) : BaseFilterSortListItem
 
-sealed class FilterType(open val filter: Query.Filter,
-                        label: String,
-                        state: Query.FilterState = filter.state) : ChipsModel(label = label, state = state)
+sealed class FilterType(
+    open val filter: Query.Filter,
+    label: String,
+    state: Query.FilterState = filter.state
+) : ChipsModel(label = label, state = state)
 
-data class FilterSwitchViewModel(override val filter: Query.Filter,
-                                 override val label: String,
-                                 override val state: Query.FilterState = filter.state) : BaseFilterSortListItem, FilterType(label = label, state = state, filter = filter)
+data class FilterSwitchViewModel(
+    override val filter: Query.Filter,
+    override val label: String,
+    override val state: Query.FilterState = filter.state
+) : BaseFilterSortListItem, FilterType(label = label, state = state, filter = filter)
 
-abstract class ChipsModel(open val label: String, open val state: Query.FilterState)
+open class ChipsModel(open val label: String, open val state: Query.FilterState)
 
 data class FilterChipsModel(
     override val filter: Query.Filter,

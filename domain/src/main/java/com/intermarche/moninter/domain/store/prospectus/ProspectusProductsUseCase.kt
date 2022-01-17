@@ -19,6 +19,7 @@ class ProspectusProductsUseCase(
 ) : FiltrableProductListUseCase {
 
     override var currentSort: Sort = Sort.DEFAULT
+    override val selectedFilters: MutableList<Query.Filter> = mutableListOf()
 
     override var filters: List<Query.Filter> = emptyList()
     private val stateSubject =
@@ -81,11 +82,11 @@ class ProspectusProductsUseCase(
             return Completable.complete()
         }
 
-        val brands = getSelectedFilters()
+        val brands = selectedFilters
             .filter { it.type == Query.Filter.Type.BRAND }
             .map { it.name }.toList()
 
-        val universes = getSelectedFilters()
+        val universes = selectedFilters
             .filter { it.type == Query.Filter.Type.UNIVERSE }
             .map { it.id.toInt() }.toList()
 

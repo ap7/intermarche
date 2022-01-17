@@ -42,6 +42,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstrainedLayoutReference
@@ -199,8 +200,9 @@ fun Product.toCellProductModelV2(
         label = label,
         conditioning = conditioning,
         productOrigin = productOrigin.formatOrigin(),
-
-        pictogramUrl = pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl,
+        pictogramUrl = pictograms.firstOrNull {
+            it.idCategory == Product.Pictogram.CategoryType.QUALITY.id
+        }?.imageUrl,
         benefit = benefit,
         isUserConnected = isUserConnected,
         isMarketPlace = isMarketPlace,
@@ -373,6 +375,7 @@ fun CreateVolumeContent(
 fun ProductImage(
     imageUrl: String?,
     isAvailable: Boolean = true,
+    size: Dp = 100.dp,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -383,9 +386,7 @@ fun ProductImage(
             url = imageUrl,
             placeholderRes = R.drawable.bg_product_placeholder,
             errorRes = R.drawable.ic_product_error,
-            modifier = Modifier
-                .width(100.dp)
-                .height(100.dp)
+            modifier = Modifier.size(size)
         )
 
         if (!isAvailable) {
@@ -711,9 +712,13 @@ fun CreateBenefits(benefit: Benefit) {
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
-                                text = if (benefit.freeUnits > 1) LocalContext.current.resources.getString(
-                                    R.string.benefit_bundle_discount_unit_text
-                                ) else LocalContext.current.resources.getString(R.string.benefit_bundle_discount_unit_plurals_text),
+                                text = if (benefit.freeUnits > 1)
+                                    LocalContext.current.resources.getString(
+                                        R.string.benefit_bundle_discount_unit_text
+                                    ) else
+                                    LocalContext.current.resources.getString(
+                                        R.string.benefit_bundle_discount_unit_plurals_text
+                                    ),
                                 color = ItmColors.white, fontFamily = boldIntermarche,
                                 modifier = Modifier.weight(1f)
                             )

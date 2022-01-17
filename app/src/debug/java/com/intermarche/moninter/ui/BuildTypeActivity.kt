@@ -51,6 +51,7 @@ import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProd
 import com.intermarche.moninter.ui.shared.composable.DesignSystem
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.PresentDialogs
 import com.intermarche.moninter.ui.shared.composable.PresentEmptyStates
 import com.intermarche.moninter.ui.shared.composable.PreviewNewFeatureCompose
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
@@ -345,6 +346,11 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     title = "Empty states",
                     view = view
                 ) { PresentEmptyStates() }
+                SecondaryDesignSystemView(
+                    title = "Dialogs",
+                    view = view
+                ) { PresentDialogs() }
+
                 SecondaryDesignSystemView(
                     title = "New feature",
                     view = view

@@ -389,7 +389,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/AppTheme.Button"
-                    android:text="Porposer 1 choix"
+                    android:text="Proposer 1 choix"
                     android:layout_marginBottom="@dimen/value_16dp"
                     android:onClick="@{model::showTwoButtonsDialog}" />
 

@@ -423,3 +423,20 @@ fun PresentCumbersomeCellProduct() {
         typicalProducts.map { it.fixtureQuantityPU() }
     )
 }
+
+@Composable
+@Preview
+fun CellProductExceededQuantity() {
+    val cellProductFixtureExceededItem = cellProductFixtureEmpty.copy(
+        imageUrl = cellProductFixtureMin.imageUrl,
+        label = cellProductFixtureMin.label,
+        brand = cellProductFixtureMin.brand,
+        conditioning = cellProductFixtureMin.conditioning,
+        quantityLabel = "0",
+        quantity = 0,
+        isAvailable = false
+    )
+    MonInterTheme {
+        CellProductExceededQuantities(cellProductFixtureExceededItem)
+    }
+}

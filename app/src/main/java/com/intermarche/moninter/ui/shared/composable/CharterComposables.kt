@@ -51,7 +51,6 @@ fun MonInterTheme(content: @Composable () -> Unit) {
                 fontSize = 20.sp,
                 color = ItmColors.grey900
             ),
-
             h3 = TextStyle(
                 fontFamily = boldIntermarche,
                 fontSize = 16.sp
@@ -103,6 +102,20 @@ fun Legend(
         style = MaterialTheme.typography.body1,
         fontSize = 11.sp,
         color = ItmColors.grey400,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun H3(
+    label: Any,
+    textAlign: TextAlign? = null,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        toAnnotatedString(label),
+        style = MaterialTheme.typography.h3,
+        textAlign = textAlign,
         modifier = modifier
     )
 }

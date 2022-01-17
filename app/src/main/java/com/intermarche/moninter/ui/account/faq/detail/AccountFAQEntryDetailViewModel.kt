@@ -5,7 +5,6 @@ import androidx.databinding.ObservableFloat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.faq.FAQAction
-import com.intermarche.moninter.domain.faq.FAQAnswerValues
 import com.intermarche.moninter.domain.faq.FAQQuestion
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerFeedbackViewModel
@@ -34,7 +33,8 @@ class AccountFAQEntryDetailViewModel(
                         FAQAnswerTextViewModel(it, onFAQRedirectionClicked)
                     }
                 }
-            })
+            }
+        )
         if (FeatureFlippingConfig.isNpsFaqEnabled()) {
             add(FAQAnswerFeedbackViewModel(onFAQRedirectionClicked))
         }

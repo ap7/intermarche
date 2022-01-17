@@ -193,9 +193,11 @@ fun ShoppingCartJson.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = Che
         ?: emptyList(),
     stockChanged = invalid?.stockChanged?.mapNotNull { it.itemId }
         ?: emptyList(),
+    maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()
+        ?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume,
+    exceededQuantities = invalid?.exceededQuantities?.map { it.toDomain() } ?: emptyList(),
     unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId }
         ?: emptyList(),
-    maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume
 )
 
 private fun ShoppingCartJson.CollectorJson.toCollector(): Collector {

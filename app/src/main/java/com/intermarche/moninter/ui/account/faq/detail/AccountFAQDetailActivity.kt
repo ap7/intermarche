@@ -67,12 +67,7 @@ class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activi
                 startActivity(Intent.createChooser(emailIntent, "Email"))
             }
         )
-        viewModel.usabillaRedirection.observe(
-            this,
-            Observer {
-                    forceLoadUsabilla(it)
-            }
-        )
+        viewModel.usabillaRedirection.observe(this, { forceLoadUsabilla(it) })
     }
 
     override fun onBackPressed() {

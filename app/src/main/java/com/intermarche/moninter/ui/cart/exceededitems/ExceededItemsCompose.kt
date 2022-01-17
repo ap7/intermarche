@@ -6,31 +6,26 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Divider
-import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -39,9 +34,9 @@ import com.intermarche.moninter.ui.product.productcell.previewProduct1
 import com.intermarche.moninter.ui.product.productcell.previewProduct2
 import com.intermarche.moninter.ui.shared.composable.InfoHeader
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmDialogCustomContent
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
 import com.intermarche.moninter.ui.shared.composable.boldIntermarche
 import com.intermarche.moninter.ui.shared.composable.boldOpen
 import com.intermarche.moninter.ui.shared.composable.quantityStringResource
@@ -56,7 +51,6 @@ fun ShoppingCartScreen(
     ExceededItemsScreen(state.value, viewModel::onExceededItemsViewed)
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ExceededItemsScreen(
     state: ShoppingCartViewModel.State,
@@ -64,68 +58,46 @@ fun ExceededItemsScreen(
 ) {
     if (state.exceededItems.isNotEmpty()) {
         MonInterTheme {
-            Dialog(
+            ItmDialogCustomContent(
                 onDismissRequest = dismiss,
-                properties = DialogProperties(
-                    dismissOnBackPress = true,
-                    dismissOnClickOutside = true,
-                    securePolicy = SecureFlagPolicy.Inherit,
-                    usePlatformDefaultWidth = false
-                )
+                title = quantityStringResource(
+                    R.plurals.exceededitems_products_count,
+                    state.exceededItems.size,
+                    state.exceededItems.size
+                ),
+                primaryActionLabel = R.string.understood,
+                primaryAction = dismiss
             ) {
-                Scaffold(
-                    topBar = {
-                        TopAppBarBack(
-                            title = stringResource(R.string.exceededitems_title),
-                            onBack = dismiss
-                        )
-                    },
-                    bottomBar = {
-                        CartFooter(
-                            state.totalPrice,
-                            state.totalProductsCount,
-                            state.savings,
-                            dismiss
-                        )
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight()
-                ) { ExceededItemsView(exceededItems = state.exceededItems) }
+                ExceededItemsView(exceededItems = state.exceededItems)
             }
         }
     }
 }
 
+// 164 =
+// other dialog element height : 104dp
+// + dialog top and bottom margin : ~60dp
+private const val OtherComponentsHeightDp = 164
+
 @Composable
 private fun ExceededItemsView(
     exceededItems: List<Product>
 ) {
-    Column {
-        Text(
-            quantityStringResource(
-                R.plurals.exceededitems_products_count, exceededItems.size, exceededItems.size
-            ),
-            fontSize = 12.sp,
-            fontFamily = boldOpen,
-            color = ItmColors.shadeBlack55,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(ItmColors.grey50)
-                .padding(16.dp)
+    Column(
+        modifier = Modifier.heightIn(
+            0.dp,
+            // Limit height of this view, to give space for Dialog's buttons en margins.
+            // available height (no status or navigation bar)
+            LocalConfiguration.current.screenHeightDp.minus(OtherComponentsHeightDp).dp
         )
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(ItmColors.shadeBlack14)
-        )
+    ) {
         InfoHeader(quantityStringResource(R.plurals.exceededitems_message, exceededItems.size))
-
         LazyColumn {
-            items(exceededItems) { product ->
+            itemsIndexed(exceededItems) { index, product ->
                 CellProductExceededQuantities(product = product)
-                Divider(color = ItmColors.shadeBlack14)
+                if (index < exceededItems.lastIndex) {
+                    Divider(color = ItmColors.shadeBlack14)
+                }
             }
         }
     }

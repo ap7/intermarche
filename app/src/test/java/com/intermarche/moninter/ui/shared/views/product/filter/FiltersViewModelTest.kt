@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
@@ -11,8 +12,11 @@ import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModelFFOff
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -44,6 +48,9 @@ class FiltersViewModelTest {
 
     private lateinit var viewModel: FiltersViewModel
 
+    @Mock
+    lateinit var mockPref: SharedPreferences
+
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
@@ -51,6 +58,7 @@ class FiltersViewModelTest {
         WordingServiceImp.wordingRepository = wordingRepository
         viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.CATEGORY)
         given(filtrableProductListUseCase.currentSort).willReturn(Sort.DEFAULT)
+        FeatureFlippingLocal.init(mockPref)
     }
 
     @Test
@@ -147,7 +155,10 @@ class FiltersViewModelTest {
         viewModel.singleEvent.observeForever {
             eventsCount++
             when (eventsCount) {
-                1 -> assertEquals(FiltersViewModel.SingleEvent.TagSendFilterButtonPressed, it.getValue())
+                1 -> assertEquals(
+                    FiltersViewModel.SingleEvent.TagSendFilterButtonPressed,
+                    it.getValue()
+                )
                 2 -> assertEquals(FiltersViewModel.SingleEvent.Close, it.getValue())
             }
         }
@@ -183,8 +194,13 @@ class FiltersViewModelTest {
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
 
-        given(filtrableProductListUseCase.toggleFilter(QueryFixtures.filter11)).willReturn(Completable.complete())
-        viewModel.submitAction(FiltersViewModel.Action.ToggleFilter(FixturesFiltersModel.filterChips11))
+        given(filtrableProductListUseCase.toggleFilter(QueryFixtures.filter11)).willReturn(
+            Completable.complete()
+        )
+        viewModel.submitAction(
+            FiltersViewModel.Action
+                .ToggleFilter(FixturesFiltersModel.filterChips11)
+        )
     }
 
     @Test
@@ -198,7 +214,8 @@ class FiltersViewModelTest {
             )
         )
         viewModel.submitAction(FiltersViewModel.Action.Init)
-        given(filtrableProductListUseCase.filters).willReturn(ProductsFiltersFixtures.productsFilter1.filters)
+        given(filtrableProductListUseCase.filters)
+            .willReturn(ProductsFiltersFixtures.productsFilter1.filters)
 
         // When
         val state1 = viewModel.state.value
@@ -236,14 +253,48 @@ class FiltersViewModelTest {
     }
 
     @Test
-    fun should_have_origin_frane_filter() {
+    fun should_have_origin_France_filter_FF_on() {
         val filterStateObservable = BehaviorSubject.create<RequestState<ProductsFilters>>()
         given(filtrableProductListUseCase.filtersState).willReturn(filterStateObservable)
+        given(
+            mockPref.getBoolean(
+                FeatureFlippingConfig.getOriginFranceId(),
+                false
+            )
+        ).willReturn(true)
 
-        val requestState1 = RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
+        FeatureFlippingConfig
+        val requestState1 =
+            RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
         viewModel.submitAction(FiltersViewModel.Action.Init)
         filterStateObservable.onNext(requestState1)
         val state = viewModel.state.value
         Truth.assertThat(state!!.filters[3]).isEqualTo(originFranceFilterViewModel)
+    }
+
+    @Test
+    fun should_have_origin_France_filter_FF_off() {
+        val filterStateObservable = BehaviorSubject.create<RequestState<ProductsFilters>>()
+        given(filtrableProductListUseCase.filtersState).willReturn(filterStateObservable)
+        given(
+            mockPref.getBoolean(
+                FeatureFlippingConfig.getOriginFranceId(),
+                false
+            )
+        ).willReturn(false)
+
+        FeatureFlippingConfig
+        val requestState1 =
+            RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+        filterStateObservable.onNext(requestState1)
+        val state = viewModel.state.value
+        Truth.assertThat(state!!.filters.contains(originFranceFilterViewModel))
+            .isFalse()
+        Truth.assertThat(
+            (state.filters as List<ChipsGroupModel>)
+                .flatMap { it.filters }.contains(originFranceFilterViewModelFFOff)
+        )
+            .isTrue()
     }
 }

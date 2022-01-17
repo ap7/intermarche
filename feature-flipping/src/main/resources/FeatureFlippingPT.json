@@ -316,6 +316,11 @@
       "name": "rubricage compte",
       "description": "refonte rubricage compte",
       "isEnabled": false
+    },
+    {
+      "id": "tech_origin_france",
+      "name": "filtre origine France",
+      "isEnabled": false
     }
   ]
 }

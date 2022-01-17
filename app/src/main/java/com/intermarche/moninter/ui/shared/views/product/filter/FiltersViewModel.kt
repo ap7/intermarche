@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -172,7 +173,7 @@ class FiltersViewModel(
     }
 
     private fun buildOriginFranceFilter(filters: List<Query.Filter>): FilterSwitchViewModel? {
-        return filters.firstOrNull {
+        return if (FeatureFlippingConfig.isOriginFranceEnabled()) filters.firstOrNull {
             it.id == FRANCE_ORIGIN_FILTER_ID &&
                 it.type == Query.Filter.Type.CRITERIA
         }?.let {
@@ -181,7 +182,7 @@ class FiltersViewModel(
                 state = it.state,
                 label = getStringI18N(R.string.productsfilters_france_origin),
             )
-        }
+        } else null
     }
 
     @Suppress("LongMethod")
@@ -208,9 +209,11 @@ class FiltersViewModel(
             mutableListFilterGroupViewModel.add(sortGroup)
         }
         val originFranceFilter = buildOriginFranceFilter(filters)
-        val filtersGroup = filters.filterNot {
-            it.id == FRANCE_ORIGIN_FILTER_ID
-        }.groupBy { it.type }
+        val filtersWithoutOriginFrance = if (FeatureFlippingConfig.isOriginFranceEnabled())
+            filters.filterNot {
+                it.id == FRANCE_ORIGIN_FILTER_ID
+            } else filters
+        val filtersGroup = filtersWithoutOriginFrance.groupBy { it.type }
             .map { entry ->
                 val filtersModels = entry.value.map { filter ->
                     FilterChipsModel(
@@ -243,7 +246,7 @@ class FiltersViewModel(
                     type = entry.key
                 )
             }
-        mutableListFilterGroupViewModel.addAll(filtersGroup ?: emptyList())
+        mutableListFilterGroupViewModel.addAll(filtersGroup)
         if (originFranceFilter != null) {
             mutableListFilterGroupViewModel.add(originFranceFilter)
         }

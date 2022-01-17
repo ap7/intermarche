@@ -137,6 +137,13 @@ object FixturesFiltersModel {
             state = Query.FilterState.ENABLED
         )
     }
+    val originFranceFilterViewModelFFOff by lazy {
+        FilterChipsModel(
+            label = "${filterOriginFrance.name} (420)",
+            filter = filterOriginFrance,
+            state = Query.FilterState.ENABLED
+        )
+    }
 
     val stateReady1 by lazy {
         FiltersViewModel.State.Ready(

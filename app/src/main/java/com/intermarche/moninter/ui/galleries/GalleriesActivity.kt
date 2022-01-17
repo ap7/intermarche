@@ -55,7 +55,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
             }
         }
 
-        bindings.composeGallerie.setContent {
+        bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
                     tagManager.sendGallerieClickECom(this@GalleriesActivity, shopItemClicked, RAYON)

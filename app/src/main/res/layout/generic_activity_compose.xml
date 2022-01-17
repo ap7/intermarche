@@ -51,7 +51,7 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.compose.ui.platform.ComposeView
-        android:id="@+id/compose_gallerie"
+        android:id="@+id/generic_compose_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"

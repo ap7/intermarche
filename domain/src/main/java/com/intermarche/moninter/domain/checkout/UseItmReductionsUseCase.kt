@@ -109,6 +109,8 @@ class UseItmReductionsUseCase(
         }
     }
 
+    val isVouchersUsed: Boolean get() =
+        checkoutInfosRepository.checkoutData.useVouchers ?: false
     @Throws(PaymentTotalMustBePositiveException::class)
     fun setUseVouchers(value: Double, useVouchers: Boolean) {
         if (useVouchers) {
@@ -166,9 +168,9 @@ class UseItmReductionsUseCase(
                 forceLoad = true,
                 withCacheFallBack = false
             )
-        } else {
-            Single.error(IllegalStateException("Loyalty identifiers should be valid at this point !"))
-        }
+        } else Single.error(
+            IllegalStateException("Loyalty identifiers should be valid at this point !")
+        )
     }
 
     private fun requireAccount(): Account {

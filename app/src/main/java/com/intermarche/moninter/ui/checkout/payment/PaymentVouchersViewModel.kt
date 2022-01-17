@@ -38,7 +38,7 @@ class PaymentVouchersViewModel(
     val isMinimumWarningShown = ObservableBoolean(false)
     val isSwitchEnabled = ObservableBoolean(false)
 
-    val isChecked = ObservableBoolean(false)
+    val isChecked = ObservableBoolean(reductionsUseCase.isVouchersUsed)
 
     fun onChecked(isChecked: Boolean) {
         try {
@@ -57,8 +57,12 @@ class PaymentVouchersViewModel(
     private fun refreshUI() {
         val shownAmount = this.availableAmount
         when {
+            // No voucher available, nothing to show.
             shownAmount <= 0.0 -> hideView()
-            shownAmount < maxValue - 1.0 -> showUsableCoupon()
+            // Allow user to toggle the switch, when switch is already on,
+            // or global cart amount is big enough to use the voucher.
+            reductionsUseCase.isVouchersUsed || shownAmount <= maxValue -> showUsableCoupon()
+            // Global amount to low to use voucher, display message to user.
             else -> showMaxAmountReached()
         }
     }

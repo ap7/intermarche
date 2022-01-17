@@ -209,14 +209,13 @@ class NetworkShoppingCartSyncer(
                     isUserConnected = isUserConnected
                 )
                     .map { it.toSynchronizedItems() }
-                    .map {
+                    .flatMap {
                         cartRepository.setSnapshotAfterSyncBlock(
                             validatedItems = events,
                             synchronizedItems = it,
                             isUserConnected = isUserConnected,
                             cartId = it.cartId
                         )
-                        it
                     }
             }
     }
@@ -334,7 +333,9 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
         )
 
         // Should not happen we do not have this events with V2
-        QUANTITY_MKP -> throw IllegalStateException("QUANTITY_MKP events should not exist with cart V2 !")
+        QUANTITY_MKP -> throw IllegalStateException(
+            "QUANTITY_MKP events should not exist with cart V2 !"
+        )
 
         CART_SUBSTITUTION -> CartSubstitutionEventJson(
             catalog = catalog,
@@ -342,6 +343,8 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             acceptsSubstitution = acceptsSubstitution
         )
 
-        CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
+        CLEAR -> throw IllegalStateException(
+            "CLEAR events should not be sent as events inside sync !"
+        )
     }
 }

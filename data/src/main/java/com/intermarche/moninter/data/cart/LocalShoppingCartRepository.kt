@@ -782,20 +782,17 @@ class LocalShoppingCartRepository(
             detailsPaniers = detailsPanier,
             cartId = cartId,
             isPresentAlcoholProduct = isPresentAlcoholProduct
-        )
-            .toSingleDefault(synchronizedItems)
-            .flatMap {
-                reloadDataCompletable(isUserConnected, it)
-                    .toSingleDefault(it)
-                    .map {
-                        onChange.onNext(some(it))
-                        it
-                    }
+        ).andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
+            .toSingle {
+                onChange.onNext(some(synchronizedItems))
+                synchronizedItems
             }
             .subscribeOn(ItmSchedulers.computation())
     }
 
-    private fun getNewSnapshotEvents(synchronizedItems: FilledSynchronizedItems): List<DaoCartEvent> {
+    private fun getNewSnapshotEvents(
+        synchronizedItems: FilledSynchronizedItems
+    ): List<DaoCartEvent> {
         val events = mutableListOf<DaoCartEvent>()
         synchronizedItems.carts?.map {
             it.items.map { item ->

@@ -5,7 +5,7 @@ buildscript {
     ext.kotlin_version = '1.5.21'
     ext.dynatrace_version = "7.2.4.1262"
     ext.detekt_version = "1.19.0"
-    ext.ktlint_plugin_version = "10.2.0"
+    ext.ktlint_plugin_version = "10.2.1"
     ext.ktlint_version = "0.43.2"
     ext.groovy_version = "2.4.15"
     ext.gradle_version = '7.0.1'
@@ -59,10 +59,6 @@ subprojects {
         // point to your custom config defining rules to run, overwriting default behavior
         baseline = file("$projectDir/config/detekt/baseline.xml")
         // a way of suppressing issues before introducing detekt
-    }
-
-    dependencies {
-        detektPlugins "io.gitlab.arturbosch.detekt:detekt-formatting:$detekt_version"
     }
 
     tasks.named("detekt").configure {

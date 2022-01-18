@@ -259,11 +259,11 @@ class ProductListViewModelTest {
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(
             Single.just(
                 ProductList(
-                    21,
-                    2,
-                    3,
-                    listOf(product2),
-                    emptyList(),
+                    totalCount = 21,
+                    lastPageIndex = 2,
+                    totalPageCount = 3,
+                    products = listOf(product2),
+                    filters = emptyList(),
                     containsAlcohol = false
                 )
             )
@@ -493,7 +493,6 @@ private val store = Store(
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
-
 private val monoProductList: ProductList =
     ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
 

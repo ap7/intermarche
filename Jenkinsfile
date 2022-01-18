@@ -65,6 +65,7 @@ pipeline {
             steps {
                 sh './gradlew clean testFrDebugUnitTest --stacktrace --info'
                 sh './gradlew detekt --stacktrace'
+                sh './gradlew ktlintCheck'
             }
         }
         stage('Build') {

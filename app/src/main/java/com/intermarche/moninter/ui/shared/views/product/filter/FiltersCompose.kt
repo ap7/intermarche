@@ -27,7 +27,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.shared.composable.Chips
 import com.intermarche.moninter.ui.shared.composable.DP_16
@@ -95,7 +94,7 @@ fun FiltersView(
                             modifier = Modifier
                                 .padding(start = 16.dp)
                                 .weight(1f),
-                            contentDesc = stringResource(id = string.product_Filter_show_results_button_content_desc)
+                            contentDesc = stringResource(id = R.string.product_Filter_show_results_button_content_desc)
                         )
                     }
                 }
@@ -136,7 +135,10 @@ fun FiltersView(
 }
 
 @Composable
-fun SwitchFilter(filterBaseModel: FilterSwitchViewModel, actions: (FiltersViewModel.Action) -> Unit) {
+fun SwitchFilter(
+    filterBaseModel: FilterSwitchViewModel,
+    actions: (FiltersViewModel.Action) -> Unit
+) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -150,14 +152,21 @@ fun SwitchFilter(filterBaseModel: FilterSwitchViewModel, actions: (FiltersViewMo
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = filterBaseModel.label, color = filterBaseModel.filter.state.toColor(true), fontFamily = boldIntermarche, fontSize = 13.sp,
+            text = filterBaseModel.label,
+            color = filterBaseModel.filter.state.toColor(true),
+            fontFamily = boldIntermarche,
+            fontSize = 13.sp,
             modifier = Modifier
                 .wrapContentWidth()
                 .wrapContentHeight()
         )
-        Switch(checked = filterBaseModel.state == Query.FilterState.SELECTED, enabled = filterBaseModel.state != Query.FilterState.DISABLED, onCheckedChange = {
-            actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
-        })
+        Switch(
+            checked = filterBaseModel.state == Query.FilterState.SELECTED,
+            enabled = filterBaseModel.state != Query.FilterState.DISABLED,
+            onCheckedChange = {
+                actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
+            }
+        )
     }
 }
 
@@ -194,10 +203,14 @@ fun FilterGroup(
                 ) {
                     items(filterGroup.filters) { filterViewModel ->
                         Chips(
-                            filterViewModel.label,
+                            label = filterViewModel.label,
                             contentDesc = "${filterGroup.label} ${filterViewModel.label}",
-                            { actions(FiltersViewModel.Action.ToggleFilter(item = filterViewModel)) },
-                            filterViewModel.state
+                            onClick = {
+                                actions(
+                                    FiltersViewModel.Action.ToggleFilter(item = filterViewModel)
+                                )
+                            },
+                            state = filterViewModel.state
                         )
                     }
                 }

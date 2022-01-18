@@ -94,38 +94,37 @@ class SellerPackagesViewModel(
 
                             mainViewModel.updateRecapItems()
                         }, days = resources.getString(R.string.days)
-                        )
                     )
-                    autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
-                }
+                )
+                autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }
         }
-
-        fun onExpanded() {
-            isMessageExpanded.set(true)
-        }
-
-        fun onClose() {
-            isMessageVisible.set(false)
-        }
-
-        fun onAccept() {
-            isMessageVisible.set(false)
-            chooseDeliveryUseCase.setDeliveryMessageAccepted()
-        }
-
-        @OnLifecycleEvent(ON_RESUME)
-        fun updatePickedPackages() {
-            autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
-                .filter { it.checked.get() }
-                .forEach {
-                    packageChosenMap[it.packId] =
-                        packages[it.packId].copy(pickedShippingType = it.shippingType)
-                    packageChosenMap.values.toList().let { chosenPacks ->
-                        chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
-                        onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
-                    }
-                }
-        }
     }
-    
+
+    fun onExpanded() {
+        isMessageExpanded.set(true)
+    }
+
+    fun onClose() {
+        isMessageVisible.set(false)
+    }
+
+    fun onAccept() {
+        isMessageVisible.set(false)
+        chooseDeliveryUseCase.setDeliveryMessageAccepted()
+    }
+
+    @OnLifecycleEvent(ON_RESUME)
+    fun updatePickedPackages() {
+        autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
+            .filter { it.checked.get() }
+            .forEach {
+                packageChosenMap[it.packId] =
+                    packages[it.packId].copy(pickedShippingType = it.shippingType)
+                packageChosenMap.values.toList().let { chosenPacks ->
+                    chooseDeliveryUseCase.selectPackageShippingType(seller.id, chosenPacks)
+                    onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
+                }
+            }
+    }
+}

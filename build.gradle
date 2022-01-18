@@ -5,7 +5,8 @@ buildscript {
     ext.kotlin_version = '1.5.21'
     ext.dynatrace_version = "7.2.4.1262"
     ext.detekt_version = "1.19.0"
-    ext.ktlint_version = "10.2.0"
+    ext.ktlint_plugin_version = "10.2.0"
+    ext.ktlint_version = "0.43.2"
     ext.groovy_version = "2.4.15"
     ext.gradle_version = '7.0.1'
     ext.google_services_version = "4.3.2"
@@ -35,7 +36,7 @@ buildscript {
 
 plugins {
     id "io.gitlab.arturbosch.detekt" version "$detekt_version"
-    id "org.jlleitschuh.gradle.ktlint" version "$ktlint_version" apply true
+    id "org.jlleitschuh.gradle.ktlint" version "$ktlint_plugin_version" apply true
 }
 
 subprojects {
@@ -43,6 +44,7 @@ subprojects {
     apply plugin: 'io.gitlab.arturbosch.detekt'
 
     ktlint {
+        version = "$ktlint_version"
         android.set(true)
         outputColorName.set("RED")
         disabledRules = ["max-line-length"]
@@ -53,8 +55,10 @@ subprojects {
         buildUponDefaultConfig = true // preconfigure defaults
         allRules = false // activate all available (even unstable) rules.
         //autoCorrect = true we could enable autoCorrect to let detekt fix common issue
-        config = files("$rootDir/config/detekt/detekt.yml") // point to your custom config defining rules to run, overwriting default behavior
-        baseline = file("$projectDir/config/detekt/baseline.xml") // a way of suppressing issues before introducing detekt
+        config = files("$rootDir/config/detekt/detekt.yml")
+        // point to your custom config defining rules to run, overwriting default behavior
+        baseline = file("$projectDir/config/detekt/baseline.xml")
+        // a way of suppressing issues before introducing detekt
     }
 
     dependencies {

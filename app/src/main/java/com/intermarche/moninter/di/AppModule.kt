@@ -244,10 +244,10 @@ import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
-import net.openid.appauth.AppAuthConfiguration
-import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import javax.inject.Singleton
+import net.openid.appauth.AppAuthConfiguration
+import net.openid.appauth.AuthorizationService
 
 @Module
 class AppModule(private val application: Application) {

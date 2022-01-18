@@ -155,20 +155,19 @@ class RecommendationListViewModel(
                     ErrorStateProductListViewModel(onErrorAction = {
                         setRecommendationByProductId(productId, recommendationScope)
                     }, errorMessage = it.toCommonErrorString(androidResources.resources))
-                    )
-                    Timber.e(it.toString())
-                    loading.set(false)
-                })
-        }
-
-        override fun onCleared() {
-            super.onCleared()
-            disposable.clear()
-        }
+                )
+                Timber.e(it.toString())
+                loading.set(false)
+            })
     }
 
-    data class CartRecommendationHelpViewModel(
-        override val layout: Int = R.layout.cart_recommendation_help_layout,
-        override val variable: Int = BR.model
-    ) : AutobindedViewModel
-    
+    override fun onCleared() {
+        super.onCleared()
+        disposable.clear()
+    }
+}
+
+data class CartRecommendationHelpViewModel(
+    override val layout: Int = R.layout.cart_recommendation_help_layout,
+    override val variable: Int = BR.model
+) : AutobindedViewModel

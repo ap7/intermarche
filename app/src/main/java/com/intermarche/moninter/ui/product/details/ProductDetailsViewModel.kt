@@ -102,11 +102,11 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,

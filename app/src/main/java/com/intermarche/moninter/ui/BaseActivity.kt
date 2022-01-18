@@ -107,11 +107,11 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
-import net.openid.appauth.browser.BrowserSelector
-import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
+import net.openid.appauth.browser.BrowserSelector
+import timber.log.Timber
 
 abstract class BaseActivity(
     private val layoutId: Int = 0,

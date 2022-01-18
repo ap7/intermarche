@@ -41,8 +41,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.Locale
+import timber.log.Timber
 
 open class BaseViewModelProductList<T>(
     productListRepository: BaseProductListRepository,

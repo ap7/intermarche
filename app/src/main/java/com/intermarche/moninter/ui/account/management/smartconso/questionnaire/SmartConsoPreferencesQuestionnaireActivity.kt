@@ -120,107 +120,106 @@ class SmartConsoPreferencesQuestionnaireActivity :
                 Handler(mainLooper).postDelayed({
                     recyclerViewQuestions.smoothScrollToPosition(position)
                 }, delay.toLong())
-                }
-            )
-            viewModel.refreshFilters.observe(
-                this,
-                Observer {
-                    viewModel.switchScrollMode()
-                    refreshAfterFiltersChange()
-                }
-            )
-            viewModel.forceRefreshPosition.observe(
-                this,
-                Observer {
-                    recyclerViewQuestions.adapter?.notifyItemChanged(it)
-                }
-            )
-            viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
+            }
+        )
+        viewModel.refreshFilters.observe(
+            this,
+            Observer {
+                viewModel.switchScrollMode()
+                refreshAfterFiltersChange()
+            }
+        )
+        viewModel.forceRefreshPosition.observe(
+            this,
+            Observer {
+                recyclerViewQuestions.adapter?.notifyItemChanged(it)
+            }
+        )
+        viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
 
-            /**
-             * Milestones
-             */
-            viewModel.milestoneLiveData.observe(
-                this,
-                Observer {
-                    it?.let { pair ->
-                        if (pair.second != null) {
-                            val intent =
-                                SmartConsoMilestoneActivity.createIntent(this, pair.first, pair.second)
-                            startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
-                        }
+        /**
+         * Milestones
+         */
+        viewModel.milestoneLiveData.observe(
+            this,
+            Observer {
+                it?.let { pair ->
+                    if (pair.second != null) {
+                        val intent =
+                            SmartConsoMilestoneActivity.createIntent(this, pair.first, pair.second)
+                        startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
                     }
                 }
-            )
-            viewModel.finishedAllQuestionsLiveData.observe(
-                this,
-                Observer {
-                    tagManager.sendQuestionnaireFinished()
-                    viewModel.sendAnswers()
-                    viewModel.openFinishedDialog()
-                }
-            )
-        }
-
-        override fun onOptionsItemSelected(item: MenuItem): Boolean {
-            return when (item.itemId) {
-                R.id.filter -> {
-                    startActivityForResult(
-                        SmartConsoQuestionsFilterActivity.createIntent(
-                            this,
-                            viewModel.refreshFilters.value,
-                            viewModel.smartConsoPreferencesQuestionnaire
-                        ),
-                        FILTERS_ACTIVITY_RESULT_KEY
-                    )
-                    true
-                }
-                android.R.id.home -> {
-                    onBackPressed()
-                    true
-                }
-                else -> super.onOptionsItemSelected(item)
             }
-        }
-
-        override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-            super.onActivityResult(requestCode, resultCode, data)
-
-            when (resultCode) {
-                FILTERS_ACTIVITY_RESULT_KEY -> {
-                    if (data != null && data.hasExtra(FILTERS_KEY)) {
-                        overridePendingTransition(0, R.anim.bottom_down)
-                        viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
-                    }
-                }
-                SMART_CONSO_MILESTONE_REQUEST_CODE -> {
-                    goBackToRecap()
-                }
+        )
+        viewModel.finishedAllQuestionsLiveData.observe(
+            this,
+            Observer {
+                tagManager.sendQuestionnaireFinished()
+                viewModel.sendAnswers()
+                viewModel.openFinishedDialog()
             }
-        }
+        )
+    }
 
-        override fun onStop() {
-            tagContext.onQuestionnaireSESUpdated(!viewModel.shouldDisplayAlertExit())
-            super.onStop()
-        }
-
-        private fun refreshAfterFiltersChange() {
-            recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
-            recyclerViewQuestions.adapter?.notifyDataSetChanged()
-            recyclerViewQuestions.recycledViewPool.clear()
-        }
-
-        private fun goBackToRecap() {
-            finish()
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.filter -> {
+                startActivityForResult(
+                    SmartConsoQuestionsFilterActivity.createIntent(
+                        this,
+                        viewModel.refreshFilters.value,
+                        viewModel.smartConsoPreferencesQuestionnaire
+                    ),
+                    FILTERS_ACTIVITY_RESULT_KEY
+                )
+                true
+            }
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 
-    enum class SmartConsoQuestionnaireMilestone(
-        val textTitle: Int,
-        val textMessage: Int,
-        var seen: Boolean = false
-    ) {
-        FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
-        FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        when (resultCode) {
+            FILTERS_ACTIVITY_RESULT_KEY -> {
+                if (data != null && data.hasExtra(FILTERS_KEY)) {
+                    overridePendingTransition(0, R.anim.bottom_down)
+                    viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
+                }
+            }
+            SMART_CONSO_MILESTONE_REQUEST_CODE -> {
+                goBackToRecap()
+            }
+        }
     }
-    
+
+    override fun onStop() {
+        tagContext.onQuestionnaireSESUpdated(!viewModel.shouldDisplayAlertExit())
+        super.onStop()
+    }
+
+    private fun refreshAfterFiltersChange() {
+        recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
+        recyclerViewQuestions.adapter?.notifyDataSetChanged()
+        recyclerViewQuestions.recycledViewPool.clear()
+    }
+
+    private fun goBackToRecap() {
+        finish()
+    }
+}
+
+enum class SmartConsoQuestionnaireMilestone(
+    val textTitle: Int,
+    val textMessage: Int,
+    var seen: Boolean = false
+) {
+    FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
+    FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),
+}

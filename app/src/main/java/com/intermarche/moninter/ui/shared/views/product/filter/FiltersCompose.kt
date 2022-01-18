@@ -137,19 +137,24 @@ fun FiltersView(
 
 @Composable
 fun SwitchFilter(filterBaseModel: FilterSwitchViewModel, actions: (FiltersViewModel.Action) -> Unit) {
-    Row(Modifier
-        .fillMaxWidth()
-        .clickable(onClick = {
-            actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
-        }, enabled = filterBaseModel.filter.state != Query.FilterState.DISABLED)
-        .padding(
-            all = 24.dp
-        ),
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = {
+                actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
+            }, enabled = filterBaseModel.filter.state != Query.FilterState.DISABLED)
+            .padding(
+                all = 24.dp
+            ),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically) {
-        Text(text = filterBaseModel.label, color = filterBaseModel.filter.state.toColor(true), fontFamily = boldIntermarche, fontSize = 13.sp, modifier = Modifier
-            .wrapContentWidth()
-            .wrapContentHeight())
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = filterBaseModel.label, color = filterBaseModel.filter.state.toColor(true), fontFamily = boldIntermarche, fontSize = 13.sp,
+            modifier = Modifier
+                .wrapContentWidth()
+                .wrapContentHeight()
+        )
         Switch(checked = filterBaseModel.state == Query.FilterState.SELECTED, enabled = filterBaseModel.state != Query.FilterState.DISABLED, onCheckedChange = {
             actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
         })

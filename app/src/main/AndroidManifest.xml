@@ -40,15 +40,22 @@
         <activity
             android:name=".ui.account.management.preferences.NotificationsActivity"
             android:label="@string/preferences_notifications_title"
-            android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.management.AccountInfoActivity"
+            android:name=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
             android:label="@string/account_info_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.account.management.accountinfo.AccountInfoActivity"
+            android:label="@string/account_info_screen_title"
+            android:parentActivityName=".ui.account.management.AccountActivity"
+            android:theme="@style/AppTheme.NavigableActivity"
+            android:screenOrientation="sensorPortrait" />
+
         <activity
             android:name=".ui.account.management.AccountDeletionActivity"
             android:label="@string/account_deletion_title"
@@ -56,14 +63,14 @@
         <activity
             android:name=".ui.account.management.profile.AccountProfileActivity"
             android:label="@string/account_profile_title"
-            android:parentActivityName=".ui.account.management.AccountInfoActivity"
+            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
             android:theme="@style/AppTheme.NavigableActivity"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.management.address.AccountAddressesActivity"
             android:label="@string/account_info_addresses_title"
-            android:parentActivityName=".ui.account.management.AccountInfoActivity"
+            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
@@ -119,7 +126,7 @@
         <activity
             android:name=".ui.account.management.AccountCredentialsActivity"
             android:label="@string/account_credentials_title"
-            android:parentActivityName=".ui.account.management.AccountInfoActivity"
+            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
             android:theme="@style/AppTheme.NavigableActivity"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="sensorPortrait" />

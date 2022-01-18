@@ -42,6 +42,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
@@ -159,6 +160,7 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFact
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModelFactory
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -242,10 +244,10 @@ import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
-import java.util.Locale
-import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
+import java.util.Locale
+import javax.inject.Singleton
 
 @Module
 class AppModule(private val application: Application) {
@@ -313,7 +315,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider =
+    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient):
+        LocationProvider =
         AndroidLocationProvider(fusedLocationProviderClient)
 
     @Provides
@@ -510,6 +513,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    @Suppress("LongParameterList")
     fun provideAccountViewModel(
         userSession: UserSession,
         userProfile: UserProfile,
@@ -517,8 +521,7 @@ class AppModule(private val application: Application) {
         syncAccountInteractor: SyncAccountInteractor,
         appAuthConfiguration: AppAuthConfiguration,
         luckyCartUseCase: LuckyCartUseCase,
-        onlinePreferences: OnlinePreferences,
-        accountService: AccountService,
+        accountWalletUseCase: AccountWalletUseCase,
         signOutUseCase: SignOutUseCase,
         checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
         tagManager: TagManager,
@@ -531,8 +534,7 @@ class AppModule(private val application: Application) {
             syncAccountInteractor = syncAccountInteractor,
             appAuthConfiguration = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,
-            onlinePreferences = onlinePreferences,
-            accountService = accountService,
+            accountWalletUseCase = accountWalletUseCase,
             signOutUseCase = signOutUseCase,
             checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase,
             tagManager = tagManager,
@@ -547,7 +549,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository): AccountSavThemesViewModelFactory =
+    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository):
+        AccountSavThemesViewModelFactory =
         AccountSavThemesViewModelFactory(savRepository)
 
     @Provides
@@ -919,7 +922,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFavouriteListsViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListsViewModelFactory {
+    fun provideFavouriteListsViewModelFactory(favouriteListsRepository: FavouriteListsRepository):
+        FavouriteListsViewModelFactory {
         return FavouriteListsViewModelFactory(favouriteListsRepository)
     }
 
@@ -1255,7 +1259,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideMobileLandingViewModelFactory(mobileLandingUsecase: MobileLandingUseCase): MobileLandingViewModelFactory {
+    fun provideMobileLandingViewModelFactory(mobileLandingUsecase: MobileLandingUseCase):
+        MobileLandingViewModelFactory {
         return MobileLandingViewModelFactory(mobileLandingUsecase)
     }
 
@@ -1397,7 +1402,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
+    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService):
+        EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationService)
     }
 
@@ -1509,7 +1515,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
+    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences):
+        HomeCustomisationViewModelFactory {
         return HomeCustomisationViewModelFactory(localPreferences)
     }
 
@@ -1583,7 +1590,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory =
+    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository):
+        AccountSavContactFormThemesViewModelFactory =
         AccountSavContactFormThemesViewModelFactory(savRepository)
 
     @Provides
@@ -1602,7 +1610,8 @@ class AppModule(private val application: Application) {
     )
 
     @Provides
-    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory =
+    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository):
+        InnitExplanationViewModelFactory =
         InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
@@ -1610,7 +1619,8 @@ class AppModule(private val application: Application) {
         GaugeExplanationViewModelFactory()
 
     @Provides
-    fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
+    fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo):
+        AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
     }
 
@@ -1663,7 +1673,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideConsoMieuxAccountFactory(userProfile: UserProfile): AccountConsoMieuxViewModelFactory {
+    fun provideConsoMieuxAccountFactory(userProfile: UserProfile):
+        AccountConsoMieuxViewModelFactory {
         return AccountConsoMieuxViewModelFactory(userProfile)
     }
 
@@ -1805,4 +1816,8 @@ class AppModule(private val application: Application) {
         orderPlacedPageUseCase: OrderPlacedPageUseCase
     ): MKPOrderDetailViewModelFactoryBuilder =
         MKPOrderDetailViewModelFactoryBuilder(shoppingCart, userSession, orderPlacedPageUseCase)
+
+    @Provides
+    fun provideAccountInfoViewModelFactory(accountWalletUseCase: AccountWalletUseCase) =
+        AccountInfoViewModelFactory(accountWalletUseCase)
 }

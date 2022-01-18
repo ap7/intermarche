@@ -2,7 +2,7 @@ package com.intermarche.moninter.uitests
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
@@ -35,7 +35,7 @@ class `11_AccountUpdate` : BaseTest() {
 
         clickOn(R.id.account_profil_save)
 
-        waitUntilActivityVisible<AccountInfoActivity>()
+        waitUntilActivityVisible<AccountInfoActivityLegacy>()
 
         // Check saved !
         clickOn(R.id.account_info_item_profile)
@@ -90,7 +90,7 @@ class `11_AccountUpdate` : BaseTest() {
         takeScreenshot("AccountActivity")
 
         clickOn(R.id.account_item_info)
-        waitUntilActivityVisible<AccountInfoActivity>()
+        waitUntilActivityVisible<AccountInfoActivityLegacy>()
         takeScreenshot("AccountInfoActivity")
     }
 }

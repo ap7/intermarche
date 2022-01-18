@@ -6,7 +6,10 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -32,6 +35,10 @@ class AccountCredentialsSuccessActivity :
             getString(R.string.account_credentials_success_body, intent.getStringExtra(EMAIL_EXTRA))
 
         val button = findViewById<Button>(R.id.account_credentials_success_button)
-        button.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
+        button.setOnClickListener {
+            if (FeatureFlippingConfig.isRubricageCompteEnabled()) {
+                goTo(AccountInfoActivity.createIntent(this))
+            } else goTo(AccountInfoActivityLegacy.createIntent(this))
+        }
     }
 }

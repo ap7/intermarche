@@ -1,0 +1,94 @@
+package com.intermarche.moninter.ui.account.management.accountinfo
+
+import android.content.Context
+import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.compose.ui.platform.ComposeView
+import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.PaylineNotConfiguredException
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
+
+class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<AccountInfoActivity>()
+    }
+
+    @Inject
+    lateinit var viewModelFactory: AccountInfoViewModelFactory
+    private val viewModel by viewModels<AccountInfoViewModel> { viewModelFactory }
+
+    private val disposable = CompositeDisposable()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        findViewById<ComposeView>(R.id.account_info_layout).setContent {
+            AccountInfoCompose(actionListener = actionListener, viewModel.isLoading)
+        }
+    }
+
+    override fun onDestroy() {
+        disposable.clear()
+        super.onDestroy()
+    }
+
+    private val actionListener: (AccountInfoEntries) -> Unit = { entry ->
+        when (entry) {
+            AccountInfoEntries.PROFILE -> accountProfileActivityLauncher.launch(
+                AccountProfileActivity.createIntent(this)
+            )
+            AccountInfoEntries.ADDRESS -> goTo(
+                AccountAddressesActivity.createIntent(this)
+            )
+            AccountInfoEntries.CREDENTIALS -> goTo(
+                AccountCredentialsActivity.createIntent(this)
+            )
+            AccountInfoEntries.CONSENT -> goTo(
+                NotificationsActivity.createIntent(this)
+            )
+            AccountInfoEntries.PAYMENT -> openWallet()
+        }
+    }
+
+    private fun openWallet() {
+        disposable += viewModel.observeAccountMeansOfPayment()
+            .subscribe({
+                openCustomTab(it.redirectURL)
+            }, {
+                val message = if (it is PaylineNotConfiguredException) {
+                    resources.getString(R.string.error_pel_not_configured)
+                } else {
+                    it.toCommonErrorString(resources)
+                }
+                displaySnackbar(message, Snackbar.LENGTH_LONG, view = contentView)
+            })
+    }
+
+    private val accountProfileActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            when (result.resultCode) {
+                RESULT_OK -> displaySnackbar(
+                    R.string.account_profile_update_success,
+                    Snackbar.LENGTH_LONG,
+                    contentView
+                )
+            }
+        }
+}

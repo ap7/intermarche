@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.ui.account.management.accountinfo
 
 import android.app.Activity
 import android.content.Context
@@ -8,6 +8,7 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.utils.displaySnackbar
@@ -15,10 +16,11 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
+class AccountInfoActivityLegacy :
+    NavigableActivity(R.layout.account_info_activity_legacy, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<AccountInfoActivity>()
+        fun createIntent(source: Context) = source.intentFor<AccountInfoActivityLegacy>()
     }
 
     // ================================================
@@ -54,14 +56,11 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        tagManager.sendAccountInfoViewTag()
-    }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (AccountProfileActivity.PROFILE_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
+        if (AccountProfileActivity.PROFILE_REQUEST_CODE == requestCode &&
+            Activity.RESULT_OK == resultCode
+        ) {
             displaySnackbar(
                 R.string.account_profile_update_success,
                 Snackbar.LENGTH_LONG,

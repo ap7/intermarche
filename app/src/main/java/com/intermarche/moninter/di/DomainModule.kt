@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
@@ -202,7 +203,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideStoreSearchOfFavoriteStoreInteractor(storeRepository: StoreRepository): StoresFromSearchOrFavoritesInteractor {
+    fun provideStoreSearchOfFavoriteStoreInteractor(storeRepository: StoreRepository):
+        StoresFromSearchOrFavoritesInteractor {
         return StoresFromSearchOrFavoritesInteractor(storeRepository)
     }
 
@@ -225,7 +227,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSyncAccountInteractor(syncAccountService: SyncAccountService): SyncAccountInteractor {
+    fun provideSyncAccountInteractor(syncAccountService: SyncAccountService):
+        SyncAccountInteractor {
         return SyncAccountInteractor(syncAccountService)
     }
 
@@ -311,7 +314,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideComputeAvailableCouponsAmountInteractor(userProfile: UserProfile): ComputeAvailableCouponsAmountInteractor {
+    fun provideComputeAvailableCouponsAmountInteractor(userProfile: UserProfile):
+        ComputeAvailableCouponsAmountInteractor {
         return ComputeAvailableCouponsAmountInteractor(userProfile)
     }
 
@@ -373,7 +377,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideOrderRecapAnimationsInteractor(shopAnimationsRepository: ShopAnimationsRepository): GetOrderRecapAnimationsInteractor {
+    fun provideOrderRecapAnimationsInteractor(shopAnimationsRepository: ShopAnimationsRepository):
+        GetOrderRecapAnimationsInteractor {
         return GetOrderRecapAnimationsInteractor(shopAnimationsRepository)
     }
 
@@ -414,13 +419,15 @@ class DomainModule {
     }
 
     @Provides
-    fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): EmailActivationService {
+    fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository):
+        EmailActivationService {
         return NetworkEmailActivationService(emailActivationRepository)
     }
 
     @Provides
     @Singleton
-    fun provideScoreLevelsRepository(remoteConfigContract: RemoteConfigContract): ScoreLevelsRepository {
+    fun provideScoreLevelsRepository(remoteConfigContract: RemoteConfigContract):
+        ScoreLevelsRepository {
         return ScoreLevelsRepositoryImp(remoteConfigContract = remoteConfigContract)
     }
 
@@ -432,13 +439,15 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideMobileLandingRepository(remoteConfigContract: RemoteConfigContract): MobileLandingRepository {
+    fun provideMobileLandingRepository(remoteConfigContract: RemoteConfigContract):
+        MobileLandingRepository {
         return MobileLandingImp(remoteConfigContract = remoteConfigContract)
     }
 
     @Provides
     @Singleton
-    fun provideMobileLandingUseCase(mobileLandingRepo: MobileLandingRepository): MobileLandingUseCase {
+    fun provideMobileLandingUseCase(mobileLandingRepo: MobileLandingRepository):
+        MobileLandingUseCase {
         return MobileLandingUseCase(mobileLandingRepo)
     }
 
@@ -638,7 +647,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRemoteActionUseCase(remoteActionsRepository: RemoteActionsRepository): RemoteActionUseCase {
+    fun provideRemoteActionUseCase(remoteActionsRepository: RemoteActionsRepository):
+        RemoteActionUseCase {
         return RemoteActionUseCase(remoteActionsRepository)
     }
 
@@ -707,7 +717,7 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRemotePilotPdvUseCase(remotePilotPdvRepo: RemotePilotPdvRepo): GetRemotePilotPdvUseCase {
+    fun provideRemotePilotPdvUseCase(): GetRemotePilotPdvUseCase {
         return GetRemotePilotPdvUseCase()
     }
 
@@ -744,7 +754,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRemoteParamsUseCase(remoteParamsRepository: RemoteParamsRepository): RemoteParamsUseCase {
+    fun provideRemoteParamsUseCase(remoteParamsRepository: RemoteParamsRepository):
+        RemoteParamsUseCase {
         return RemoteParamsUseCase(remoteParamsRepository)
     }
 
@@ -770,8 +781,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository): ResetPasswordUseCase =
-        ResetPasswordUseCase(resetPasswordRepository)
+    fun provideRestPasswordUseCase(resetPasswordRepository: ResetPasswordRepository):
+        ResetPasswordUseCase = ResetPasswordUseCase(resetPasswordRepository)
 
     @Provides // No singleton, as this usecase store a local state of the current prospectus.
     fun provideProspectusProductsUseCase(
@@ -798,4 +809,10 @@ class DomainModule {
             uniqueIdGenerator
         )
     }
+
+    @Provides
+    fun provideAccountWalletUseCase(
+        onlinePreferences: OnlinePreferences,
+        accountService: AccountService
+    ) = AccountWalletUseCase(onlinePreferences, accountService)
 }

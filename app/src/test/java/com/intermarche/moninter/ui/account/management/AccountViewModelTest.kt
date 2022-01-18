@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -31,9 +30,6 @@ class AccountViewModelTest {
     private lateinit var syncAccountInteractor: SyncAccountInteractor
 
     @Mock
-    private lateinit var manageAuthUseCase: ManageAuthUseCase
-
-    @Mock
     private lateinit var storesManager: UserStoresManager
 
     lateinit var viewModel: AccountViewModel
@@ -48,7 +44,7 @@ class AccountViewModelTest {
         viewModel = AccountViewModel(
             userSession, userProfile, storesManager,
             syncAccountInteractor, mock(), adsFactory, mock(), mock(),
-            mock(), mock(), mock(), mock()
+            mock(), mock(), mock()
         )
     }
 

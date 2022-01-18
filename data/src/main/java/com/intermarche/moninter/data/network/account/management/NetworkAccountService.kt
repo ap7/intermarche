@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
@@ -32,6 +33,10 @@ class NetworkAccountService(
     private val gson: Gson
 ) : AccountService {
 
+    companion object {
+        private const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
+    }
+
     override fun fetchAccount(accountId: String): Single<Account> {
         return accountApi.getAccount(accountId)
             .map { it.toAccount(genders, countries) }
@@ -56,7 +61,9 @@ class NetworkAccountService(
             .andThen(
                 accountApi.getAccount(accountId)
                     .doOnSuccess { accountJson ->
-                        if (accountRequest.willInvalidateToken()) authStateRepository.askForAFreshToken()
+                        if (accountRequest.willInvalidateToken()) {
+                            authStateRepository.askForAFreshToken()
+                        }
                         onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
                     }
                     .ignoreElement()
@@ -121,6 +128,19 @@ class NetworkAccountService(
 
     override fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse> {
         return accountApi.getPELWalletUrl(accountId)
+            .onErrorResumeNext { throwable ->
+                val exception = if (throwable is BadRequestException) {
+                    Gson().fromJson(
+                        throwable.errorBody,
+                        ErrorJson::class.java
+                    )?.errors?.firstOrNull()?.code?.let {
+                        if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
+                            PaylineNotConfiguredException(null, throwable)
+                        } else throwable
+                    } ?: throwable
+                } else throwable
+                Single.error(exception)
+            }
     }
 }
 

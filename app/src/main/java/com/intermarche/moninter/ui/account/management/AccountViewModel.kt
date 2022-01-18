@@ -1,16 +1,11 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.google.gson.Gson
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.domain.BadRequestException
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -26,6 +21,7 @@ import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class AccountViewModel(
     val userSession: UserSession,
     private val userProfile: UserProfile,
@@ -33,8 +29,7 @@ class AccountViewModel(
     private val syncAccountInteractor: SyncAccountInteractor,
     appAuthConfiguration: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
-    private val onlinePreferences: OnlinePreferences,
-    private val accountService: AccountService,
+    private val accountWalletUseCase: AccountWalletUseCase,
     val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
     signOutUseCase: SignOutUseCase,
     tagManager: TagManager,
@@ -46,10 +41,6 @@ class AccountViewModel(
     tagManager = tagManager,
     tagContext = tagContext
 ) {
-
-    companion object {
-        const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
-    }
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()
@@ -64,23 +55,6 @@ class AccountViewModel(
 
     fun observeStoreStatus(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeMeansOfPayments(): Single<MeansOfPaymentResponse> {
-        val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return if (rcId.isBlank()) {
-            Single.error(Throwable())
-        } else accountService.getPELWalletUrl(rcId)
-            .onErrorResumeNext { throwable ->
-                val exception = if (throwable is BadRequestException) {
-                    Gson().fromJson(
-                        throwable.errorBody,
-                        ErrorJson::class.java
-                    )?.errors?.firstOrNull()?.code?.let {
-                        if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
-                            PaylineNotConfiguredException(null, throwable)
-                        } else throwable
-                    } ?: throwable
-                } else throwable
-                Single.error(exception)
-            }
-    }
+    fun observeMeansOfPayments(): Single<MeansOfPaymentResponse> =
+        accountWalletUseCase.observeMeansOfPayments()
 }

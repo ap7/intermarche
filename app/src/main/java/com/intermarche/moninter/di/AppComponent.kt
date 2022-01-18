@@ -36,9 +36,10 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
-import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
@@ -158,7 +159,12 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class, DomainModule::class])
+@Component(
+    modules = [
+        AppModule::class, DataModule::class, NetworkModule::class,
+        BarcodeScannerModule::class, DomainModule::class
+    ]
+)
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder
@@ -181,6 +187,7 @@ interface AppComponent {
     fun inject(activity: AccountSavThemesActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
+    fun inject(activity: AccountInfoActivityLegacy)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: ScanHistoryActivity)

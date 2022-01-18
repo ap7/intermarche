@@ -37,6 +37,8 @@ import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
@@ -48,14 +50,15 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
+import javax.inject.Inject
 
 class AccountConnectedFragment : BaseFragment() {
 
@@ -232,7 +235,9 @@ class AccountConnectedFragment : BaseFragment() {
 
     private fun initViews() {
         profileView.setOnClickListener {
-            startActivity(AccountInfoActivity.createIntent(it.context))
+            if (FeatureFlippingConfig.isRubricageCompteEnabled()) {
+                goTo(AccountInfoActivity.createIntent(requireActivity()))
+            } else startActivity(AccountInfoActivityLegacy.createIntent(requireActivity()))
         }
         ordersView.setOnClickListener {
             val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)

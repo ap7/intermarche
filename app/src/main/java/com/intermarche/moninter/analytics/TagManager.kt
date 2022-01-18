@@ -221,8 +221,6 @@ class TagManager(
     fun sendAccountAuthenticationTouchTag() = {}
     fun sendAccountLogOutTouchTag() = {}
 
-    fun sendAccountInfoViewTag() = {}
-
     fun sendAccountAddressesViewTag() = {}
     fun sendAccountCredentialsViewTag() = {}
     fun sendAccountOrdersViewTag() = {}
@@ -834,7 +832,9 @@ class TagManager(
         // if they are null, don't send the tag -> they should never be null
         // reproductible in edge cases such as doing a search, doing something else and doing another search
         tagContext.nonNullKeys.map {
-            if (tagContext.screensVariables.containsKey(it) && tagContext.screensVariables[it] == null) return
+            if (tagContext.screensVariables.containsKey(it) &&
+                tagContext.screensVariables[it] == null
+            ) return
         }
         val screenTAG = getScreenTAG(appellant)
         tagContext.updatePageName(pageName = getPageNameValue(screenTAG, appellant))
@@ -1303,8 +1303,11 @@ class TagManager(
 
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
-        val purchaseTag =
-            eComTagList.firstOrNull { it.technicalName == if (isMkpOrder) "ecommerce_mkp_confirmation_commande" else "purchase" }
+        val purchaseTagName = "purchase"
+        val mkpPurchaseTagName = "ecommerce_mkp_confirmation_commande"
+        val purchaseTag = eComTagList.firstOrNull {
+            it.technicalName == if (isMkpOrder) mkpPurchaseTagName else purchaseTagName
+        }
         val bundleToSend = Bundle()
         if (purchaseTag != null) {
             purchaseTag.value.params.forEach {

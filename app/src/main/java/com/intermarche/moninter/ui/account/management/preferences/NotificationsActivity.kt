@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.preferences
 import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
+import android.view.MenuItem
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
@@ -17,8 +18,8 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
+import javax.inject.Inject
 
 class NotificationsActivity :
     NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
@@ -67,10 +68,11 @@ class NotificationsActivity :
         viewModel.onNotificationPrefsChanged.observe(
             this,
             Observer { isChecked ->
-                val wording =
-                    if (isChecked) getString(R.string.account_notification_dialog_enable) else getString(
-                        R.string.account_notification_dialog_disable
-                    )
+                val wording = if (isChecked) {
+                    getString(R.string.account_notification_dialog_enable)
+                } else {
+                    getString(R.string.account_notification_dialog_disable)
+                }
                 showAlertDialog {
                     setTitle(R.string.notification_center)
                     setMessage(getString(R.string.account_notification_dialog, wording))
@@ -90,6 +92,11 @@ class NotificationsActivity :
     override fun onStart() {
         super.onStart()
         viewModel.listener = this
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
     }
 
     /* ***************** */

@@ -90,7 +90,7 @@ enum class AccountInfoEntries(val imageRes: Int, val textRes: Int, val isVisible
         FeatureFlippingConfig.isPelWalletEnabled()
     ),
     CREDENTIALS(R.drawable.ic_lock_black, R.string.account_info_item_credentials),
-    CONSENT(R.drawable.ic_ref_consentements, R.string.account_info_item_consents)
+    CONSENT(R.drawable.ic_user_prefs, R.string.account_info_item_preferences)
 }
 
 @Composable

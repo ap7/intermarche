@@ -1256,7 +1256,7 @@
     <string name="account_info_item_change_credentials">Changer mes identifiants</string>
     <string name="account_info_item_means_of_payment">Mes moyens de paiement</string>
     <string name="account_info_item_credentials">Mes identifiants</string>
-    <string name="account_info_item_consents">Mes consentements</string>
+    <string name="account_info_item_preferences">Mes préférences</string>
     <string name="account_info_screen_title">Mes informations</string>
 
     <string name="account_info_addresses_title">Mes adresses</string>

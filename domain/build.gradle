@@ -23,6 +23,9 @@ android {
     }
 
     buildTypes {
+        auto { initWith(buildTypes.debug) }
+        rc { initWith(buildTypes.debug) }
+        ct { initWith(buildTypes.debug) }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

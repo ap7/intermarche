@@ -158,7 +158,7 @@ class PaymentActivity :
                     paylineWebViewActivityLauncher.launch(
                         PELWebViewActivity.createIntent(
                             this,
-                            it.url, it.isCashbackUsed
+                            it.url, it.isCashbackUsed, it.isRetry
                         )
                     )
                 is SingleEvent.GotoPayboxWebview ->

@@ -39,6 +39,8 @@ class PaymentWebViewActivity :
 
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
         const val PAYMENT_ORDER_ID_PARAMETER = "PAYMENT_ORDER_ID_PARAMETER"
+        private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
+        private const val URL_PARAM = "URL"
     }
 
     private val webView by bindView<WebView>(R.id.payment_webview)
@@ -67,7 +69,7 @@ class PaymentWebViewActivity :
             ): Boolean {
                 return shouldOverrideUrl(request.url)
             }
-
+            @Suppress("LongMethod")
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
@@ -163,7 +165,3 @@ class PaymentWebViewActivity :
     private fun Uri.isPaymentErrorUrl() =
         this.toString().contains(BuildConfig.PAYMENT_ERROR_PATH, true)
 }
-
-private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
-
-private const val URL_PARAM = "URL"

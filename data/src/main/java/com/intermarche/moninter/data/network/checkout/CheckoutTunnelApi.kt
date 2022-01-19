@@ -14,20 +14,23 @@ interface CheckoutTunnelApi {
     fun getDeliveries(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
-        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null
+        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled())
+            true else null
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/validate")
     fun validateOrder(
         @Path("customerId") customerId: String,
-        @Body orderValidationRequestBody: OrderValidationRequestBody
+        @Body orderValidationRequestBody: OrderValidationRequestBody,
+        @Query("retry") isRetry: Boolean
     ): Single<OrderValidationJson>
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
     fun placeOrder(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
-        @Query("fallback") isFallback: Boolean
+        @Query("fallback") isFallback: Boolean,
+        @Query("retry") isRetry: Boolean
     ): Single<OrderResponseJson>
 }
 

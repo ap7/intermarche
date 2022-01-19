@@ -47,6 +47,8 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
 
             "INVALID_PAYMENT_CARD" -> InvalidPaymentCardException(throwable)
 
+            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OnlinePaymentNotRecommendedException(throwable)
+
             else -> throwable
         }
     }
@@ -59,3 +61,4 @@ class OnlinePaymentNotSupportedException(throwable: Throwable) : Exception(throw
 class SessionExpiredException(throwable: Throwable) : Exception(throwable)
 class RefusedPaymentCardException(throwable: Throwable) : Exception(throwable)
 class InvalidPaymentCardException(throwable: Throwable) : Exception(throwable)
+class OnlinePaymentNotRecommendedException(throwable: Throwable) : Exception(throwable)

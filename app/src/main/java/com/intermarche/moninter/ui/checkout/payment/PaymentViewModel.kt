@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
 import com.intermarche.moninter.data.network.checkout.InvalidPaymentCardException
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
 import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
@@ -56,7 +57,6 @@ import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -78,6 +78,7 @@ import io.reactivex.rxkotlin.plusAssign
 import java.security.InvalidParameterException
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class PaymentViewModel(
     private val userProfile: UserProfile,
     private val itmReductionsUseCase: UseItmReductionsUseCase,
@@ -103,7 +104,12 @@ class PaymentViewModel(
         data class OpenUrl(val url: String) : SingleEvent()
         data class GotoEditBillingAddress(val address: BillingAddress) : SingleEvent()
         object GotoOrderRecap : SingleEvent()
-        data class GotoPaylineWebview(val url: String, val isCashbackUsed: Boolean) : SingleEvent()
+        data class GotoPaylineWebview(
+            val url: String,
+            val isCashbackUsed: Boolean,
+            val isRetry: Boolean
+        ) : SingleEvent()
+
         data class GotoPayboxWebview(val url: String, val isCashbackUsed: Boolean) : SingleEvent()
         data class GotoHome(val action: String? = null) : SingleEvent()
         data class ShowPelIncident(@StringRes val title: Int, @StringRes val message: Int) :
@@ -237,13 +243,17 @@ class PaymentViewModel(
             }
         }
 
+    // True when payment has been tried at least once. Next orders or validates will be retries.
+    private var paymentAttemptDone: Boolean = false
+
     fun isOnlinePayment(): Boolean {
         return paymentMethodViewModel.selectedPaymentType == ONLINE
     }
 
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
-    // TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false
+    // TODO : Check if we have proper feedback to user on why validation failed for the cases
+    //  cashback.isValid() == false
     fun validate(): Boolean {
         // Call these separately to display error labels.
         val isTosValid = termsOfService.validateTos()
@@ -266,14 +276,8 @@ class PaymentViewModel(
         scrollToChild.set(R.id.payment_cashback)
     }
 
-    fun scrollToBottom() {
-        // Alcohol is the element at the bottom of the view.
-        scrollToChild.set(R.id.payment_alcohol_banner)
-    }
-
     fun retryPaymentDriveOrder(isOnlinePayment: Boolean) {
-        paymentMethodViewModel.selectedPaymentType = if (isOnlinePayment)
-            DeliveryMethod.PaymentOption.Type.ONLINE
+        paymentMethodViewModel.selectedPaymentType = if (isOnlinePayment) ONLINE
         else paymentMethodUseCase.paymentFallbackType
 
         order(isFallback = true)
@@ -292,7 +296,7 @@ class PaymentViewModel(
         singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
 
         val observable = if (isOnlinePayment()) {
-            paymentUseCase.placeOrderOnline()
+            paymentUseCase.placeOrderOnline(isRetry = paymentAttemptDone)
         } else {
             paymentUseCase.placeOrderOffline(isFallback = isFallback)
         }
@@ -310,7 +314,11 @@ class PaymentViewModel(
                     paymentRedirectionUrl = url
                     singleEvent.pushEvent(
                         if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
-                            SingleEvent.GotoPaylineWebview(url, isCashbackUsed())
+                            SingleEvent.GotoPaylineWebview(
+                                url,
+                                isCashbackUsed(),
+                                paymentAttemptDone
+                            )
                         else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
                     )
                 } else {
@@ -329,103 +337,84 @@ class PaymentViewModel(
     }
 
     private fun handleOrderError(throwable: Throwable) {
-        if (paymentMethodUseCase.isPaymentFallbackAvailable &&
-            (
-                throwable is OnlinePaymentNotSupportedException ||
-                    throwable is OnlinePaymentUnavailableException ||
-                    throwable is RefusedPaymentException
+        paymentAttemptDone = true
+        singleEvent.pushEvent(
+            when (throwable) {
+                is UnavailableProductException -> SingleEvent.ShowUnsynchronizedCartDialog
+                is StockChangedProductsCheckout -> SingleEvent.ShowShoppingCartStockChangedDialog(
+                    getCheckoutStockChangedUseCase.execute(throwable.productsId)
                 )
-        ) {
-            showRetryPaymentElements()
-        } else when (throwable) {
-            is UnavailableProductException -> singleEvent.pushEvent(SingleEvent.ShowUnsynchronizedCartDialog)
-            is StockChangedProductsCheckout -> singleEvent.pushEvent(
-                SingleEvent.ShowShoppingCartStockChangedDialog(
-                    getCheckoutStockChangedUseCase.execute(
-                        throwable.productsId
-                    )
-                )
-            )
-            is UnavailableTimeSlotException -> singleEvent.pushEvent(SingleEvent.ShowUnavailableTimeSlotDialog)
-            is LoyaltyBalanceExceededException -> singleEvent.pushEvent(SingleEvent.ShowLoyaltyExceededDialog)
+                is UnavailableTimeSlotException -> SingleEvent.ShowUnavailableTimeSlotDialog
+                is LoyaltyBalanceExceededException -> SingleEvent.ShowLoyaltyExceededDialog
 
-            is MaxVolumeExceededException -> singleEvent.pushEvent(
-                SingleEvent.ShowBackToCartErrorDialog(
-                    titleRes = R.string.information,
-                    message = getStringI18N(
-                        R.string.payment_max_volume_dialog_error_msg,
-                        throwable.formatMaxVolume()
+                is MaxVolumeExceededException ->
+                    SingleEvent.ShowBackToCartErrorDialog(
+                        titleRes = R.string.information,
+                        message = getStringI18N(
+                            R.string.payment_max_volume_dialog_error_msg,
+                            throwable.formatMaxVolume()
+                        )
                     )
-                )
-            )
-            is MaxAmountExceededException -> singleEvent.pushEvent(
-                SingleEvent.ShowBackToCartErrorDialog(
-                    titleRes = R.string.information,
-                    message = getStringI18N(
-                        R.string.payment_max_amount_dialog_error_msg,
-                        PriceFormatter.format(price = throwable.maxAmount)
+                is MaxAmountExceededException ->
+                    SingleEvent.ShowBackToCartErrorDialog(
+                        titleRes = R.string.information,
+                        message = getStringI18N(
+                            R.string.payment_max_amount_dialog_error_msg,
+                            PriceFormatter.format(price = throwable.maxAmount)
+                        )
                     )
-                )
-            )
 
-            is MinAmountNotReachedException -> singleEvent.pushEvent(
-                SingleEvent.ShowBackToCartErrorDialog(
-                    titleRes = R.string.information,
-                    message = getStringI18N(
-                        R.string.payment_min_amount_dialog_error_msg,
-                        PriceFormatter.format(price = throwable.minAmount)
+                is MinAmountNotReachedException ->
+                    SingleEvent.ShowBackToCartErrorDialog(
+                        titleRes = R.string.information,
+                        message = getStringI18N(
+                            R.string.payment_min_amount_dialog_error_msg,
+                            PriceFormatter.format(price = throwable.minAmount)
+                        )
                     )
-                )
-            )
 
-            is OnlinePaymentNotSupportedException -> singleEvent.pushEvent(
-                SingleEvent.ShowErrorDialog(
-                    titleRes = R.string.payment_validation_error_mean_of_payment_title,
-                    messageRes = R.string.payment_validation_error_mean_of_payment_desc
-                )
-            )
-
-            // TODO 20211130 - RefusedPayment is on Validate, not Order request.
-            is RefusedPaymentException,
-            is OnlinePaymentUnavailableException ->
-                singleEvent.pushEvent(
+                is OnlinePaymentNotSupportedException ->
                     SingleEvent.ShowErrorDialog(
-                        titleRes = R.string.payment_validation_error_invalid_snapshot_title,
-                        messageRes = R.string.payment_validation_error_invalid_snapshot_desc
+                        titleRes = R.string.payment_validation_error_mean_of_payment_title,
+                        messageRes = R.string.payment_validation_error_mean_of_payment_desc
                     )
+
+                is RefusedPaymentException,
+                is OnlinePaymentUnavailableException -> SingleEvent.ShowErrorDialog(
+                    titleRes = R.string.payment_validation_error_invalid_snapshot_title,
+                    messageRes = R.string.payment_validation_error_invalid_snapshot_desc
                 )
 
-            is UnavailableServiceException -> singleEvent.pushEvent(
-                SingleEvent.GotoHome(action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP)
-            )
+                is UnavailableServiceException ->
+                    SingleEvent.GotoHome(action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP)
 
-            is OrderErrorNeedReturnToCart -> {
-                if (throwable.needToBeTracked) {
-                    CrashlyticsExceptionReporter.reportNotFatalException(
-                        throwable.throwable,
-                        PaymentActivity::class.simpleName.toString()
-                    )
+                is OrderErrorNeedReturnToCart -> {
+                    if (throwable.needToBeTracked) {
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            throwable.throwable,
+                            PaymentActivity::class.simpleName.toString()
+                        )
+                    }
+                    SingleEvent.ShowBackToCartError(throwable)
                 }
-                singleEvent.pushEvent(SingleEvent.ShowBackToCartError(throwable))
-            }
 
-            else -> {
-                singleEvent.pushEvent(SingleEvent.ShowError(throwable.cause ?: throwable))
+                is OnlinePaymentNotRecommendedException ->
+                    if (paymentMethodUseCase.isPaymentFallbackAvailable) {
+                        onlineErrorWarning.value = true
+                        SingleEvent.ShowRetryPaymentDialog
+                    } else SingleEvent.ShowErrorDialog(
+                        R.string.payment_validation_error_invalid_card_title,
+                        R.string.payment_validation_error_invalid_card_desc
+                    )
+
+                else -> SingleEvent.ShowError(throwable.cause ?: throwable)
             }
-        }
+        )
     }
 
     fun handlePaymentError(throwable: Throwable?) {
-        if (paymentMethodUseCase.isPaymentFallbackAvailable &&
-            (
-                throwable is RefusedPaymentException ||
-                    throwable is OnlinePaymentNotSupportedException ||
-                    throwable is RefusedPaymentCardException ||
-                    throwable is MissingTokenException
-                )
-        ) {
-            showRetryPaymentElements()
-        } else singleEvent.pushEvent(
+        paymentAttemptDone = true
+        singleEvent.pushEvent(
             when (throwable) {
                 is InvalidOrderSnapshotException,
                 is RefusedPaymentException,
@@ -450,6 +439,14 @@ class PaymentViewModel(
                     R.string.payment_validation_error_invalid_card_title,
                     R.string.payment_validation_error_invalid_card_desc
                 )
+                is OnlinePaymentNotRecommendedException ->
+                    if (paymentMethodUseCase.isPaymentFallbackAvailable) {
+                        onlineErrorWarning.value = true
+                        SingleEvent.ShowRetryPaymentDialog
+                    } else SingleEvent.ShowErrorDialog(
+                        R.string.payment_validation_error_invalid_card_title,
+                        R.string.payment_validation_error_invalid_card_desc
+                    )
 
                 else -> SingleEvent.ShowErrorMessage(R.string.payment_validation_error_drop)
             }

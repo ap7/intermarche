@@ -30,21 +30,31 @@ class PELWebViewActivity :
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) =
+        fun createIntent(
+            source: Activity,
+            url: String,
+            useCashback: Boolean = false,
+            isRetry: Boolean = false
+        ) =
             source.intentFor<PELWebViewActivity>().apply {
                 putExtra(URL_PARAM, url)
                 putExtra(USE_CASHBACK_PARAM, useCashback)
+                putExtra(IS_RETRY_PARAM, isRetry)
             }
 
         const val RESULT_ERROR = RESULT_FIRST_USER
         const val KEY_ERROR = "error"
+        private const val URL_PARAM = "URL"
+        private const val IS_RETRY_PARAM = "IS_RETRY"
     }
 
     private val bindings by bind<PelWebviewActivityBinding>(R.id.pel_webview_activity)
 
     @Inject
     lateinit var paymentValidationViewModelFactory: PaymentValidationViewModelFactory
-    val paymentValidationViewModel: PaymentValidationViewModel by viewModels { paymentValidationViewModelFactory }
+    val paymentValidationViewModel: PaymentValidationViewModel by viewModels {
+        paymentValidationViewModelFactory
+    }
 
     @Inject
     lateinit var crashlyticsExceptionReporter: ExceptionReporter
@@ -53,6 +63,8 @@ class PELWebViewActivity :
         injector.checkoutComponent().inject(this)
 
         val url = intent.getStringExtra(URL_PARAM) ?: return finish()
+
+        paymentValidationViewModel.isRetry = intent.getBooleanExtra(IS_RETRY_PARAM, false)
 
         paymentValidationViewModel.singleEvent.observe(this) {
             when (it) {
@@ -134,5 +146,3 @@ class PELWebViewActivity :
         return super.onOptionsItemSelected(item)
     }
 }
-
-private const val URL_PARAM = "URL"

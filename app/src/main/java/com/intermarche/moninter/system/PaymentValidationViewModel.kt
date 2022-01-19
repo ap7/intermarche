@@ -41,6 +41,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
     val resultObserver: MutableLiveData<String> = MutableLiveData()
 
     val isLoading = ObservableBoolean(false)
+    var isRetry: Boolean = false
 
     fun handleRedirectUrl(url: Uri) {
         when {
@@ -59,7 +60,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
 
     private fun validatePayment(token: String) {
         isLoading.set(true)
-        disposable += getOrderValidationUseCase.validateOrder(token)
+        disposable += getOrderValidationUseCase.validateOrder(token, isRetry)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({

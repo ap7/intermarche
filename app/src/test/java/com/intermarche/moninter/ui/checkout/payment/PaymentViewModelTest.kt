@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.SharedPreferences
 import android.os.Build
@@ -7,6 +7,7 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.apptentive.android.sdk.debug.Assert.assertFalse
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
@@ -17,17 +18,19 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -108,7 +111,7 @@ class PaymentViewModelTest {
             userProfile, itmReductionsUseCase, paymentMethodUseCase = paymentMethodUseCase,
             totalCommandUseCase = totalCommandUseCase, checkoutAddressesUseCase = checkoutAddressesUseCase, paymentUseCase = paymentUseCase, getOrderValidationUseCase = getOrderValidationUseCase,
             resources = AndroidResources(RuntimeEnvironment.application),
-            getCheckoutStockChangedUseCase = mock(), formValidator = mock(),
+            getCheckoutStockChangedUseCase = mock(), formValidator = validator,
             chooseDeliveryUseCase = mock(),
             shoppingCartSummary = mock(),
             recapUseCase = mock(),
@@ -143,15 +146,12 @@ class PaymentViewModelTest {
         // payment is handled by
     }
 
-    /*
     @Test
     fun should_be_valid_when_validator_says_it_is_valid_and_details_are_valid_too() {
         // Given
         given(validator.validateForm()).willReturn(true)
-        val paymentDetails = mock<PaymentDetailsViewModel>()
-        given(paymentDetails.isValid).willReturn(true)
-        viewModel.paymentDetails.set(paymentDetails)
         viewModel.termsOfService.isTosChecked.value = true
+        viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
 
         // When
         val result = viewModel.validate()
@@ -159,7 +159,6 @@ class PaymentViewModelTest {
         // Then
         assertThat(result).isTrue()
     }
-    */
 
     @Test
     fun should_not_be_valid_when_validator_says_it_is_valid_but_details_are_not_valid() {
@@ -203,5 +202,86 @@ class PaymentViewModelTest {
         assertTrue(viewModel.termsOfService.isTosChecked.value == true)
         assertTrue(paymentMethodViewModel.isValid.value == true)
         assertTrue(viewModel.footerViewModel.isValid.value == true)
+    }
+
+    @Test
+    fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() {
+        // Given
+        given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
+        given(paymentUseCase.placeOrderOnline(any())).willReturn(
+            Single.error(
+                OnlinePaymentNotRecommendedException(Exception())
+            )
+        )
+        // given a valid online payment page.
+        given(validator.validateForm()).willReturn(true)
+        viewModel.termsOfService.isTosChecked.value = true
+        viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
+
+        // When
+        viewModel.order()
+
+        // Then
+        assertTrue(viewModel.onlineErrorWarning.value == true)
+        assertEquals(
+            PaymentViewModel.SingleEvent.ShowRetryPaymentDialog,
+            viewModel.singleEvent.getEventValue()
+        )
+    }
+
+    @Test
+    fun should_not_propose_par_when_not_drive_and_error_online_not_recommended_on_order() {
+        // Given
+        given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(false)
+        given(paymentUseCase.placeOrderOnline(any())).willReturn(
+            Single.error(
+                OnlinePaymentNotRecommendedException(Exception())
+            )
+        )
+
+        // given a valid online payment page.
+        given(validator.validateForm()).willReturn(true)
+        viewModel.termsOfService.isTosChecked.value = true
+        viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
+
+        // When
+        viewModel.order()
+
+        // Then
+        assertTrue(viewModel.onlineErrorWarning.value == false)
+        assertTrue(
+            viewModel.singleEvent.getEventValue() is PaymentViewModel.SingleEvent.ShowErrorDialog
+        )
+    }
+
+    @Test
+    fun should_propose_par_when_drive_and_error_online_not_recommended_on_validate() {
+        // Given
+        given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
+
+        // When
+        viewModel.handlePaymentError(OnlinePaymentNotRecommendedException(Exception()))
+
+        // Then
+        assertTrue(viewModel.onlineErrorWarning.value == true)
+        assertEquals(
+            PaymentViewModel.SingleEvent.ShowRetryPaymentDialog,
+            viewModel.singleEvent.getEventValue()
+        )
+    }
+
+    @Test
+    fun should_not_propose_paiement_a_reception_when_not_drive_on_validate() {
+        // Given
+        given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(false)
+
+        // When
+        viewModel.handlePaymentError(OnlinePaymentNotRecommendedException(Exception()))
+
+        // Then
+        assertTrue(viewModel.onlineErrorWarning.value == false)
+        assertTrue(
+            viewModel.singleEvent.getEventValue() is PaymentViewModel.SingleEvent.ShowErrorDialog
+        )
     }
 }

@@ -10,8 +10,8 @@ class OrderValidationRepositoryImpl(
     private val countries: List<Account.Country>
 ) : OrderValidationRepository {
 
-    override fun validateOrder(token: String, rcId: String): Single<OrderData> {
-        return checkoutTunnelApi.validateOrder(rcId, OrderValidationRequestBody(token))
+    override fun validateOrder(token: String, rcId: String, isRetry: Boolean): Single<OrderData> {
+        return checkoutTunnelApi.validateOrder(rcId, OrderValidationRequestBody(token), isRetry)
             .map { it.toOrderRecap(countries) }
     }
 }

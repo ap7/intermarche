@@ -19,12 +19,14 @@ class OrderRepositoryImpl(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
-        isFallback: Boolean
+        isFallback: Boolean,
+        isRetry: Boolean
     ): Single<OrderResponse> {
         return checkoutTunnelApi.placeOrder(
             customerInfo.customerId,
             cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
-            isFallback
+            isFallback,
+            isRetry
         ).map { orderJson ->
             orderJson.toOrderResponse(countries)
         }

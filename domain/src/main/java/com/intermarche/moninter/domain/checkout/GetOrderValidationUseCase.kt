@@ -18,15 +18,14 @@ class GetOrderValidationUseCase(
         private const val VALIDATION_DEBOUNCE_TIME: Long = 1000
     }
 
-    fun validateOrder(token: String): Completable {
+    fun validateOrder(token: String, isRetry: Boolean = false): Completable {
         // If we already call validateOrder and received the validation, continue.
         if (checkoutInfosRepository.hasOrderRecap()) {
             return Completable.complete()
         }
 
-        val rcId = onlinePreferences.getAuthProfile()?.accountId
-        return rcId?.let {
-            orderValidationRepository.validateOrder(token, it)
+        return onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
+            orderValidationRepository.validateOrder(token, rcId, isRetry)
                 .onErrorResumeNext {
                     Single.error(errorMapper.getErrorFromException(it))
                 }
@@ -48,8 +47,11 @@ class GetOrderValidationUseCase(
     }
 
     private fun orderWasPaid(): Completable {
-        val sellerIds = checkoutInfosRepository.checkoutData.orderRecap?.getSuccessfulOrdersSellerIds()
-        return shoppingCartRepository.clearSellersCarts(sellerIds ?: emptyList())
+        return shoppingCartRepository.clearSellersCarts(
+            checkoutInfosRepository.checkoutData.orderRecap
+                ?.getSuccessfulOrdersSellerIds()
+                ?: emptyList()
+        )
     }
 
     fun getAccountId(): String? {

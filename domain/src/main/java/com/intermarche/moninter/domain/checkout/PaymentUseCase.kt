@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.DataFormatException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -17,16 +18,19 @@ class PaymentUseCase(
 ) {
 
     // Paiement en ligne
-    fun placeOrderOnline(): Single<OnlineOrderResponse> {
+    fun placeOrderOnline(isRetry: Boolean = false): Single<OnlineOrderResponse> {
         return getElementToInfoRequest().flatMap {
-            orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first)
-                .flatMap { response ->
-                    if (response.isValidOnline()) {
-                        Single.just(OnlineOrderResponse(response.paymentType!!, response.url!!))
-                    } else {
-                        Single.error(Exception("Parsing error: response does not match online payment expectations"))
-                    }
-                }
+            orderRepository.placeOrder(
+                it.second,
+                checkoutInfosRepository.checkoutData,
+                it.first,
+                false,
+                isRetry
+            ).map { response ->
+                if (response.url != null)
+                    OnlineOrderResponse(response.paymentType, response.url)
+                else throw DataFormatException("Missing payment url.")
+            }
         }.onErrorResumeNext {
             Single.error(orderErrorMapper.getErrorFromException(it))
         }
@@ -40,7 +44,7 @@ class PaymentUseCase(
                 checkoutInfosRepository.checkoutData,
                 it.first,
                 isFallback
-            ).flatMap { response ->
+            ).map { response ->
                 if (response.isValidOffline()) {
                     val orderRecap = OrderData(
                         response.amount,
@@ -53,10 +57,8 @@ class PaymentUseCase(
                         response.paymentType
                     )
                     checkoutInfosRepository.setOrderRecap(orderRecap)
-                    Single.just(orderRecap)
-                } else {
-                    Single.error(Exception("Parsing error: response does not match offline payment expectations"))
-                }
+                    orderRecap
+                } else throw DataFormatException()
             }
         }.onErrorResumeNext {
             Single.error(orderErrorMapper.getErrorFromException(it))
@@ -83,7 +85,7 @@ class PaymentUseCase(
                 .flatMap { element ->
                     userStoresManager.getStoreOrError().flatMap { store ->
                         if (element.snapshot == null) {
-                            Single.error<Pair<CartSnapshot, CustomerInfo>>(Exception("Snapshot not found"))
+                            Single.error(Exception("Snapshot not found"))
                         } else {
                             Single.just(element.snapshot to getCustomerInfo(customerId, store.id))
                         }

@@ -114,6 +114,9 @@ class OrderErrorMapper : ErrorMapper {
             "ONLINE_PAYMENT_NOT_SUPPORTED" -> OnlinePaymentNotSupportedException(throwable)
             "REFUSED_PAYMENT" -> RefusedPaymentException(throwable)
             "ONLINE_PAYMENT_UNAVAILABLE" -> OnlinePaymentUnavailableException(throwable)
+
+            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OnlinePaymentNotRecommendedException(throwable)
+
             else -> {
                 OrderErrorNeedReturnToCart(throwable)
             }

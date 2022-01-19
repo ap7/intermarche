@@ -87,4 +87,10 @@ class PaylineNotConfiguredException(
 
 class NoDataAvailableException() : Exception()
 
+class DataFormatException : Exception {
+    constructor()
+    constructor(throwable: Throwable) : super(throwable)
+    constructor(message: String) : super(message)
+}
+
 class ConsentDeniedException() : Exception()

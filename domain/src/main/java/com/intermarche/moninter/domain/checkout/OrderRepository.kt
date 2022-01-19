@@ -8,6 +8,7 @@ interface OrderRepository {
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
-        isFallback: Boolean = false
+        isFallback: Boolean = false,
+        isRetry: Boolean = false
     ): Single<OrderResponse>
 }

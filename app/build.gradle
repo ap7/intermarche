@@ -305,7 +305,6 @@ dependencies {
     implementation "com.airbnb.android:lottie:$lottie_version"
     // Unused ?implementation "com.android.installreferrer:installreferrer:$installreferer_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
-    implementation "com.facebook.fresco:fresco:$fresco_version"
     // Only used in old prospectus UI (pre-flutter)
     implementation "com.getkeepsafe.taptargetview:taptargetview:$taptargetview_version"
     implementation "com.github.bumptech.glide:glide:$glide_version"
@@ -335,7 +334,6 @@ dependencies {
     implementation "io.github.inflationx:viewpump:$viewpump_version"
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-    implementation "me.relex:photodraweeview:$photodraweeview_version"
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
     implementation "net.openid:appauth:$appauth_version"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"

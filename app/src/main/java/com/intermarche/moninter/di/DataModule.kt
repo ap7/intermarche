@@ -116,7 +116,6 @@ import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetwor
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusITMApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
@@ -317,15 +316,18 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase): SmartConsoPreferencesQuestionnaireDao {
+    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase):
+        SmartConsoPreferencesQuestionnaireDao {
         return questionnaireDataBase.questionnaireDab()
     }
 
     @Provides
     @Singleton
     fun provideDiskLruCache(application: Application): DiskLruCache {
+        val pathName = application.cacheDir.path +
+            "/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}"
         return DiskLruCache.open(
-            File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}"),
+            File(pathName),
             BuildConfig.VERSION_CODE,
             3,
             1 * 1024 * 1024 // 1Mo maximum (for all persisted data)
@@ -451,7 +453,15 @@ class DataModule {
         onlinePreferences: OnlinePreferences,
         gson: Gson
     ): ShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(cartRepository, storesManager, cartApi, networkInfoStream, onlinePreferences, checkoutTunnelApi, gson = gson)
+        return NetworkShoppingCartSyncer(
+            cartRepository,
+            storesManager,
+            cartApi,
+            networkInfoStream,
+            onlinePreferences,
+            checkoutTunnelApi,
+            gson = gson
+        )
     }
 
     @Provides
@@ -527,14 +537,12 @@ class DataModule {
     @Provides
     @Singleton
     fun provideNetworkProspectusRepository(
-        api: ProspectusApi,
         apiWs: ProspectusITMApi,
         cacheHomeProspectus: Cache<Array<HomeProspectus>>,
         cacheProspectus: Cache<Prospectus>,
         cacheProducts: Cache<ProspectusProductListResponseJson>
     ): ProspectusRepository {
         return NetworkProspectusRepository(
-            api,
             apiWs,
             cacheHomeProspectus,
             cacheProspectus,
@@ -691,11 +699,13 @@ class DataModule {
     @Singleton
     fun provideUsualProductCache(gson: Gson, application: Application): Cache<Array<ProductJson>> {
 
+        val pathName = "${application.cacheDir.path}/" +
+            "repositories/${LocalEnvironmentSwitch.selectedEnvironment()}/usual_products"
         return LRUPersistentCache(
             gson = gson,
             type = Array<ProductJson>::class.java,
             diskLruCache = DiskLruCache.open(
-                File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}/usual_products"),
+                File(pathName),
                 BuildConfig.VERSION_CODE,
                 3,
                 8 * 1024 * 1024 // 1Mo maximum (for all persisted data)
@@ -951,7 +961,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+    fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager):
+        BatchTagSender {
         return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
     }
 
@@ -1035,7 +1046,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao): UserLastSearchQueriesRepository {
+    fun provideUserLastSearchQueriesRepository(userQueryDao: UserQueryDao):
+        UserLastSearchQueriesRepository {
         return LocalUserQueryRepository(userQueryDao)
     }
 
@@ -1055,9 +1067,8 @@ class DataModule {
         assetsManager: AssetManager,
         remoteConfigApi: RemoteConfigContract
     ): TGTGRepository =
-        if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(
-            assetsManager
-        )
+        if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi)
+        else TGTGRepositoryImplLegacy(assetsManager)
 
     @Provides
     @Singleton
@@ -1119,7 +1130,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract): FeatureFlippingRepository =
+    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract):
+        FeatureFlippingRepository =
         FeatureFlippingRepositoryImp(remoteConfigContract)
 
     @Provides
@@ -1155,7 +1167,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract): SuggestionsConfigRepository {
+    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract):
+        SuggestionsConfigRepository {
         return SuggestionsConfigRepositoryImpl(remoteConfigContract)
     }
 
@@ -1189,7 +1202,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract): DynamicUiRepository {
+    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract):
+        DynamicUiRepository {
         return DynamicUiRepositoryImp(remoteConfigContract)
     }
 
@@ -1224,7 +1238,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract): RemoteActionsRepository {
+    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract):
+        RemoteActionsRepository {
         return RemoteActionsRepositoryImp(remoteConfigContract)
     }
 
@@ -1261,7 +1276,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract): RemoteOrderStatusRepository {
+    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract):
+        RemoteOrderStatusRepository {
         return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
     }
 
@@ -1282,13 +1298,15 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract): RemoteOnboardingTemplatesRepo {
+    fun provideOnboardingTemplatesRepo(remoteConfigContract: RemoteConfigContract):
+        RemoteOnboardingTemplatesRepo {
         return RemoteOnboardingTemplatesImpl(remoteConfigContract)
     }
 
     @Provides
     @Singleton
-    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract): RemoteParamsRepository {
+    fun provideRemoteParamsRepository(remoteConfigContract: RemoteConfigContract):
+        RemoteParamsRepository {
         return RemoteParamsRepositoryImp(remoteConfigContract)
     }
 

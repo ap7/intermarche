@@ -29,16 +29,11 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.prospectus.toProduct
 import com.intermarche.moninter.domain.store.prospectus.toProductDetails
-import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
-import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -52,11 +47,11 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class ProspectusViewModel(
     val title: String,
     val id: Int,
     val getProductDetailsInteractor: GetProductDetailsInteractor,
-    val productsViewModel: ProspectusProductListViewModel,
     shoppingCart: ShoppingCart,
     userSession: UserSession,
     tagContext: TagContext,
@@ -102,8 +97,8 @@ class ProspectusViewModel(
     val onProspectus: LiveData<Prospectus> = _onProspectus
     var prospectusProducts: List<ProspectusProduct> = emptyList()
     private val _onCartChanged: MutableLiveData<String> = MutableLiveData()
-    private val _onProspectusProductsListUpdate: MutableLiveData<FlutterProspectusProductUpdateData> =
-        MutableLiveData()
+    private val _onProspectusProductsListUpdate:
+            MutableLiveData<FlutterProspectusProductUpdateData> = MutableLiveData()
     val prospectusProductsListUpdate: LiveData<FlutterProspectusProductUpdateData> =
         _onProspectusProductsListUpdate
     val onCartChanged: LiveData<String> = _onCartChanged
@@ -118,10 +113,6 @@ class ProspectusViewModel(
         fun onSinglePageChosen()
         fun onGridPageChosen()
         fun onSortedListChosen()
-        fun onShowBrandFilters()
-        fun onShowUniverseFilters()
-        fun onFiltersBack(): Boolean
-        fun onFiltersApply(brands: Set<String>, universes: Set<ProspectusUniverse>)
     }
 
     var listener: Listener? = null
@@ -131,19 +122,6 @@ class ProspectusViewModel(
     // ================================================
     private val disposables = CompositeDisposable()
     private var prospectusRequest: Disposable? = null
-
-    init {
-        productsViewModel.filtersViewModel.listener =
-            object : ProspectusProductFiltersViewModel.Listener {
-                override fun onShowBrandFilters() {
-                    listener?.onShowBrandFilters()
-                }
-
-                override fun onShowUniverseFilters() {
-                    listener?.onShowUniverseFilters()
-                }
-            }
-    }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun refreshData() {
@@ -161,49 +139,49 @@ class ProspectusViewModel(
             }
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                _onCartChanged.value = Gson().toJson(it)
-            }, {
-            })
+                           _onCartChanged.value = Gson().toJson(it)
+                       }, {
+                       })
         prospectusRequest = prospectusProductsUseCase.getProspectusAndInitFilters(id)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                it.prospectusProducts?.let {
-                    productListSubject.onNext(State.Success(it))
-                }
-                showProspectus(it)
-            }, {
-                productListSubject.onNext(State.Error(it))
-                onError(it)
-            })
+                           it.prospectusProducts?.let {
+                               productListSubject.onNext(State.Success(it))
+                           }
+                           showProspectus(it)
+                       }, {
+                           productListSubject.onNext(State.Error(it))
+                           onError(it)
+                       })
 
         disposables += prospectusProductsUseCase.state
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                when (it) {
-                    is RequestState.Success -> {
-                        isLoading.set(false)
-                        _onProspectusProductsListUpdate.value = FlutterProspectusProductUpdateData(
-                            products = it.data.products,
-                            filterSelected = it.data.filters
-                                .filter { it.state == Query.FilterState.SELECTED }
-                                .map { it.name }
-                        )
-                    }
-                    is RequestState.Loading -> {
-                        isLoading.set(true)
-                    }
-                    is RequestState.Error -> onError(it.throwable)
-                }
-            }, {
-                onError(it)
-            })
+                           when (it) {
+                               is RequestState.Success -> {
+                                   isLoading.set(false)
+                                   _onProspectusProductsListUpdate.value =
+                                       FlutterProspectusProductUpdateData(
+                                           products = it.data.products,
+                                           filterSelected = it.data.filters
+                                               .filter { it.state == Query.FilterState.SELECTED }
+                                               .map { it.name }
+                                       )
+                               }
+                               is RequestState.Loading -> {
+                                   isLoading.set(true)
+                               }
+                               is RequestState.Error -> onError(it.throwable)
+                           }
+                       }, {
+                           onError(it)
+                       })
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     fun onDestroy() {
         disposables.clear()
-        productsViewModel.tearDown()
     }
 
     fun getProductByItemId(itemId: String): Product? {
@@ -253,7 +231,6 @@ class ProspectusViewModel(
         Timber.d("FLUTTER showProspectus")
         prospectusProducts = prospectus.prospectusProducts?.products ?: emptyList()
         _onProspectus.value = prospectus
-        productsViewModel.manageProductsList(prospectus.prospectusProducts)
 
         isLoading.set(false)
         emptyState.set(null)
@@ -308,7 +285,8 @@ class ProspectusViewModel(
     val pagePositionDisplay = ObservableField("1/$count")
 
     private fun updatePagePositionDisplay() {
-        if (firstPageShown != lastPageShown) pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/$count")
+        if (firstPageShown != lastPageShown)
+            pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/$count")
         else pagePositionDisplay.set("${firstPageShown + 1}/$count")
     }
 
@@ -328,20 +306,6 @@ class ProspectusViewModel(
         mode.set(SINGLE)
     }
 
-    @JvmOverloads
-    fun onGridPageChosen(position: Int = firstPageShown) {
-        firstPageShown = position
-        listener?.onGridPageChosen()
-        mode.set(GRID)
-    }
-
-    @JvmOverloads
-    fun onSortedListChosen(position: Int = firstPageShown) {
-        firstPageShown = position
-        listener?.onSortedListChosen()
-        mode.set(LIST)
-    }
-
     /* *********************************************
      * Single
      * *********************************************/
@@ -358,25 +322,6 @@ class ProspectusViewModel(
      * Filters
      * *********************************************/
     val isFiltersOpened = ObservableBoolean(false)
-
-    fun openFilters() {
-        isFiltersOpened.set(true)
-    }
-
-    fun onApplyFilters() {
-        listener?.onFiltersBack()
-        listener?.onFiltersApply(
-            productsViewModel.filtersViewModel.checkedBrands,
-            productsViewModel.filtersViewModel.checkedUniverses
-        )
-        isFiltersOpened.set(false)
-    }
-
-    fun onUpPressed() {
-        if (listener?.onFiltersBack() == false) {
-            isFiltersOpened.set(false)
-        }
-    }
 
     val productListSubject = BehaviorSubject.create<State<ProspectusProducts>>()
 
@@ -407,8 +352,6 @@ class ProspectusThumbnailViewModel(
  * *********************************************/
 
 class ProspectusViewModelFactory(
-    private val prospectusProviderUseCase: ProspectusProviderUseCase,
-    private val userStoresManager: UserStoresManager,
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
@@ -420,12 +363,6 @@ class ProspectusViewModelFactory(
         id = prospectusId,
         title = prospectusTitle,
         getProductDetailsInteractor = getProductDetailsInteractor,
-        productsViewModel = ProspectusProductListViewModel(
-            prospectusId,
-            prospectusProviderUseCase,
-            ProspectusProductFiltersViewModel(),
-            userStoresManager
-        ),
         shoppingCart = shoppingCart,
         userSession = userSession,
         tagContext = tagContext,

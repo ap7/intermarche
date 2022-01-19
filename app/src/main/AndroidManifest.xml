@@ -375,10 +375,6 @@
             android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.prospectus.view.ProspectusActivity"
-            android:parentActivityName=".ui.home.v2.HomeActivity"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
             android:label="@string/checkout_conflict_activity"
             android:parentActivityName=".ui.cart.view.ShoppingCartActivity"

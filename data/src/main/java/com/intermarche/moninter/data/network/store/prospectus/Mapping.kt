@@ -14,27 +14,19 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage.Zoom
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus(
-    isNewApiEnabled: Boolean
-) =
+internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() =
     HomeProspectus(
         name = name,
         thumbnailUrl = thumbnailUrl,
-        validityStartDate = validityStartDate.toDate(isNewApiEnabled),
-        validityEndDate = validityEndDate.toDate(isNewApiEnabled),
+        validityStartDate = validityStartDate.toZonedDateTime(),
+        validityEndDate = validityEndDate.toZonedDateTime(),
         catalogUrl = catalogUrl,
         catalogId = catalogId
     )
-
-private fun String.toDate(isNewApiEnabled: Boolean) =
-    if (isNewApiEnabled) toZonedDateTime() else toZonedDateTime(DATE_FORMATTER)
-
-private val DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
 
 internal fun ProspectusJson.toProspectus() = Prospectus(
     pages.flatMap { it.doublepage }
@@ -111,13 +103,7 @@ private fun ProspectusProductJson.toProspectusProduct(): ProspectusProduct {
         price = price ?: priceLegacy?.toDoubleSafe(),
         mentions = mentions.nullIfEmpty(),
         advantage = benefits?.first()?.toBenefit(
-            if (FeatureFlippingConfig.isProspectusItmEnabled()) {
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME
-            } else {
-                DateTimeFormatter.ofPattern(
-                    "yyyyMMdd'T'HHmmssZ"
-                )
-            }
+            DateTimeFormatter.ISO_OFFSET_DATE_TIME
         ),
         conditioning = packaging.nullIfEmpty(),
         origin = origin.nullIfEmpty(),

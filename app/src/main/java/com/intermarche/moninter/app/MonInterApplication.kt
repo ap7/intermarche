@@ -26,7 +26,6 @@ import com.bumptech.glide.request.target.ViewTarget
 import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
 import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
-import com.facebook.drawee.backends.pipeline.Fresco
 import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
@@ -63,12 +62,12 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
-import java.util.Locale
-import javax.inject.Inject
 import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 import timber.log.Timber.DebugTree
+import java.util.Locale
+import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
     companion object {
@@ -143,7 +142,6 @@ class MonInterApplication : BuildTypeApplication() {
 
         try {
             initGlide()
-            Fresco.initialize(this)
         } catch (e: Exception) {
             Timber.e(e.toString())
         }

@@ -60,7 +60,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -74,6 +73,7 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
@@ -170,7 +170,7 @@ class HomeActivity :
     @Inject
     lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
-    override val bindings by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
+    override val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -210,15 +210,8 @@ class HomeActivity :
             Observer {
                 val uiHomeProspectus = it.first
                 val position = it.second
-                if (FeatureFlippingConfig.isProspectusItmEnabled()) goTo(
+                goTo(
                     FlutterProspectusActivity.createIntent(
-                        this,
-                        uiHomeProspectus.name,
-                        uiHomeProspectus.catalogId,
-                        uiHomeProspectus.homeProspectus
-                    )
-                ) else goTo(
-                    ProspectusActivity.createIntent(
                         this,
                         uiHomeProspectus.name,
                         uiHomeProspectus.catalogId,

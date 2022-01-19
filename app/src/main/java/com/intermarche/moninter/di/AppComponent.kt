@@ -114,12 +114,6 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusFiltersFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusGridFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusPagesFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
@@ -161,7 +155,8 @@ import javax.inject.Singleton
 @Singleton
 @Component(
     modules = [
-        AppModule::class, DataModule::class, NetworkModule::class,
+        AppModule::class,
+        DataModule::class, NetworkModule::class,
         BarcodeScannerModule::class, DomainModule::class
     ]
 )
@@ -239,10 +234,6 @@ interface AppComponent {
     fun inject(activity: VoucherDetailsActivity)
     fun inject(substitutionActivity: SubstitutionActivity)
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
-    fun inject(prospectusActivity: ProspectusActivity)
-    fun inject(prospectusGridFragment: ProspectusGridFragment)
-    fun inject(prospectusPagesFragment: ProspectusPagesFragment)
-    fun inject(fragment: ProspectusSortedListFragment)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountConnectedFragment)
     fun inject(activity: AccountDiscountsActivity)
@@ -250,8 +241,6 @@ interface AppComponent {
     fun inject(fragment: AccountCouponsFragment)
     fun inject(fragment: AccountDiscountCodesFragment)
     fun inject(fragment: AccountDiscountCodeDetailsFragment)
-    fun inject(fragment: ProspectusFiltersFragment)
-    fun inject(fragment: ProspectusSubFiltersFragment)
     fun inject(fragment: QuantityPickerDialog)
     fun inject(activity: CheckoutConflictActivity)
     fun inject(activity: CartItemCommentActivity)

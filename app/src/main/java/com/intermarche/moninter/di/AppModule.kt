@@ -244,10 +244,10 @@ import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
-import java.util.Locale
-import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
+import java.util.Locale
+import javax.inject.Singleton
 
 @Module
 class AppModule(private val application: Application) {
@@ -1351,8 +1351,6 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideProspectusViewModelFactory(
-        prospectusProviderUseCase: ProspectusProviderUseCase,
-        userStoresManager: UserStoresManager,
         getProductDetailsInteractor: GetProductDetailsInteractor,
         shoppingCart: ShoppingCart,
         userSession: UserSession,
@@ -1361,8 +1359,6 @@ class AppModule(private val application: Application) {
         prospectusProductsUseCase: ProspectusProductsUseCase
     ): ProspectusViewModelFactory {
         return ProspectusViewModelFactory(
-            prospectusProviderUseCase,
-            userStoresManager,
             getProductDetailsInteractor,
             shoppingCart,
             userSession,
@@ -1403,7 +1399,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideEmailActivationViewModel(emailActivationService: EmailActivationService):
-        EmailActivationViewModel {
+            EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationService)
     }
 
@@ -1516,7 +1512,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences):
-        HomeCustomisationViewModelFactory {
+            HomeCustomisationViewModelFactory {
         return HomeCustomisationViewModelFactory(localPreferences)
     }
 
@@ -1591,7 +1587,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository):
-        AccountSavContactFormThemesViewModelFactory =
+            AccountSavContactFormThemesViewModelFactory =
         AccountSavContactFormThemesViewModelFactory(savRepository)
 
     @Provides
@@ -1611,7 +1607,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository):
-        InnitExplanationViewModelFactory =
+            InnitExplanationViewModelFactory =
         InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
@@ -1674,7 +1670,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideConsoMieuxAccountFactory(userProfile: UserProfile):
-        AccountConsoMieuxViewModelFactory {
+            AccountConsoMieuxViewModelFactory {
         return AccountConsoMieuxViewModelFactory(userProfile)
     }
 

@@ -52,7 +52,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -182,10 +182,19 @@ class UriToIntentMapper(
         return Single.create { emitter ->
             uri.encodedPath?.let {
                 when {
-                    it.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
-                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(SearchBarCodeScannerActivity.createIntent(activity))
-                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
-                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity, uri.lastPathSegment))
+                    it.startsWith(
+                        HOME_PATH,
+                        ignoreCase = true
+                    ) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(
+                        SearchBarCodeScannerActivity.createIntent(activity)
+                    )
+                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(
+                        StoreLocatorActivity.createIntent(activity)
+                    )
+                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(
+                        FeedbackActivity.createIntent(activity, uri.lastPathSegment)
+                    )
                     it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(
                         ShoppingCartActivity.createIntent(activity)
                     )
@@ -207,18 +216,16 @@ class UriToIntentMapper(
                             false
                         )
                     )
-                    it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath(
-                        emitter
-                    )
-                    it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(
-                        emitter
-                    )
-                    it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(
-                        uri,
-                        emitter
-                    )
-                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
-                    it.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                    it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) ->
+                        manageUsualProductsPath(emitter)
+                    it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) ->
+                        manageFavouriteShoppingListPath(emitter)
+                    it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) ->
+                        manageFavouriteShoppingListDetailsPath(uri, emitter)
+                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) ->
+                        productDetailsIntent(uri, emitter)
+                    it.matches(SEARCH_PATH_PATTERN.toRegex()) ->
+                        emitter.onSuccess(searchIntent(uri))
                     it.matches(MOBILE_LANDING_PATH.toRegex()) -> emitter.onSuccess(
                         mobileLandingIntent(uri)
                     )
@@ -339,7 +346,9 @@ class UriToIntentMapper(
                 }
             } ?: emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
         } else {
-            emitter.onError(UserNoAuthenticated(NotificationsActivity.createIntent(source = activity)))
+            emitter.onError(
+                UserNoAuthenticated(NotificationsActivity.createIntent(source = activity))
+            )
         }
     }
 
@@ -401,7 +410,9 @@ class UriToIntentMapper(
     private fun manageUsualProductsPath(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
             emitter.onSuccess(FavouriteProductsActivity.createIntent(activity))
-        } else emitter.onError(UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity)))
+        } else emitter.onError(
+            UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity))
+        )
     }
 
     private fun manageFavouritePath(emitter: SingleEmitter<Intent>) {
@@ -619,7 +630,8 @@ class UriToIntentMapper(
         userStoresManager.observeStoreStatus()
             .flatMapSingle { storeStatus ->
                 when (storeStatus) {
-                    is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(storeStatus.store.id)
+                    is StorePresent ->
+                        prospectusProviderUseCase.getHomeProspectuses(storeStatus.store.id)
                     else -> throw StoreNotSelectedException()
                 }
             }.subscribe(
@@ -637,7 +649,7 @@ class UriToIntentMapper(
             uri.lastPathSegment?.toInt()?.let {
                 list.findProspectus(it)?.let { prospectus ->
                     emitter.onSuccess(
-                        ProspectusActivity.createIntent(
+                        FlutterProspectusActivity.createIntent(
                             activity,
                             prospectus.name,
                             it,

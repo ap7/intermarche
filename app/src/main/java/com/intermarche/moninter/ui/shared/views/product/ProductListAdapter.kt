@@ -47,10 +47,10 @@ import com.intermarche.moninter.utils.milliSecondsToTime
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
-import kotlinx.android.synthetic.main.butterfly_layout.view.*
-import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
+import kotlinx.android.synthetic.main.butterfly_layout.view.*
+import org.threeten.bp.ZonedDateTime
 
 @Suppress("LongParameterList")
 class ProductListAdapter(

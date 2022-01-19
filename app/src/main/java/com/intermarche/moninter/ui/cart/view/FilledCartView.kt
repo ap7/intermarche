@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.UiSubstitution
@@ -31,6 +30,7 @@ import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
+@Suppress("LongParameterList")
 class FilledCartView(
     private val view: RecyclerView,
     modifyItemQuantity: (ShoppingCart.Item) -> Unit,
@@ -173,9 +173,10 @@ class FilledCartView(
 
                     // Substitution
                     if (data.sellerId == ITM_SELLER_ID) {
-                        (data.uiShoppingCart.uiSubstitution as? UiSubstitution.UiSubstitutionV2)?.let {
-                            result.add(it)
-                        }
+                        (data.uiShoppingCart.uiSubstitution as? UiSubstitution.UiSubstitutionV2)
+                            ?.let {
+                                result.add(it)
+                            }
                     }
 
                     // Products per universe

@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 import timber.log.Timber
@@ -31,8 +32,13 @@ internal fun AccountJson.toAccount(
     countries: List<Account.Country>
 ): Account {
     val corporationLocal = corporation?.let {
-        if (it.companyName != null && it.siren != null)
-            Account.Corporation(companyName = it.companyName, siren = it.siren) else null
+        if (BuildConfig.FLAVOR == "pt") {
+            if (it.companyName != null && it.nif != null)
+                Account.Corporation(companyName = it.companyName, companyId = it.nif) else null
+        } else {
+            if (it.companyName != null && it.siren != null)
+                Account.Corporation(companyName = it.companyName, companyId = it.siren) else null
+        }
     }
     val birthDate = birthDate?.let { DateFormatter.parse(it) }
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
@@ -70,7 +76,8 @@ internal fun AccountJson.toAccount(
             storeId = loyaltyStoreId
         ),
         storeLoyaltyStatus = this.pdvFidOK?.toBoolean(),
-        loyaltyStatus = this.fidOK?.toBoolean()
+        loyaltyStatus = this.fidOK?.toBoolean(),
+        nif = nif
     )
 }
 
@@ -122,16 +129,24 @@ internal fun AccountRequest.toJson() = AccountJson(
         )
     },
     corporation = corporation?.let {
-        AccountJson.CorporationJson(
-            companyName = it.companyName,
-            siren = it.siren
-        )
+        if (BuildConfig.FLAVOR == "pt") {
+            AccountJson.CorporationJson(
+                companyName = it.companyName,
+                nif = it.companyId
+            )
+        } else {
+            AccountJson.CorporationJson(
+                companyName = it.companyName,
+                siren = it.companyId
+            )
+        }
     },
     fidOK = null,
     pdvFidOK = null,
     attachCard = attachLSCard,
     activateCard = activeCard,
-    cgus = listOfTos?.map { it.toJson() } ?: emptyList()
+    cgus = listOfTos?.map { it.toJson() } ?: emptyList(),
+    nif = nif
 )
 
 private val Floor.serverValue: String?

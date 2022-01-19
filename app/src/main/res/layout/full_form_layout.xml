@@ -265,6 +265,28 @@
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    android:id="@+id/full_form_textinput_nif"
+                    fieldValidator="@{model.form.nineNumbersValidator}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_48dp"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/full_form_nif"
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/full_form_field_nif"
+                        android:inputType="number"
+                        android:lineSpacingMultiplier="1.31"
+                        android:maxLines="1"
+                        android:text="@={model.form.nif}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
             </LinearLayout>
 
             <LinearLayout

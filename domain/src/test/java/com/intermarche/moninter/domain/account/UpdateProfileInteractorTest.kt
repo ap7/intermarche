@@ -48,7 +48,7 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = "myCompany",
-            siren = "mySiren"
+            companyId = "mySiren"
         ).test()
 
         // Then
@@ -59,7 +59,7 @@ class UpdateProfileInteractorTest {
             eq(Data.authProfile.accountId),
             argThat {
                 it.phone == "PHONE" && it.cellPhone == "CELLPHONE" && it.birthDate == "01/01/2018" &&
-                    it.corporation.let { it != null && it.companyName == "myCompany" && it.siren == "mySiren" }
+                    it.corporation.let { it != null && it.companyName == "myCompany" && it.companyId == "mySiren" }
             }
         )
     }
@@ -86,7 +86,7 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = null,
-            siren = null
+            companyId = null
         ).test()
 
         // Then
@@ -123,7 +123,7 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1), // Different from account data
             companyName = null,
-            siren = null
+            companyId = null
         ).test()
 
         // Then
@@ -153,7 +153,7 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = null,
-            siren = null,
+            companyId = null,
             removeLoyaltyOnConflict = true
         ).test()
 

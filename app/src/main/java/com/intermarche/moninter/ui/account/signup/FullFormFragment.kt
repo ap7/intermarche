@@ -9,12 +9,14 @@ import android.widget.AutoCompleteTextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.internal.OnConnectionFailedListener
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
@@ -51,6 +53,12 @@ abstract class FullFormFragment :
         viewModel.listener = this
         view?.let {
             viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
+        if (BuildConfig.FLAVOR != "pt") {
+            binding.root.findViewById<FormTextInputLayout>(R.id.full_form_textinput_nif).apply {
+                visibility = View.GONE
+                isEnabled = false
+            }
         }
     }
 

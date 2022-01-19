@@ -12,10 +12,10 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.NineNumbersField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
-import com.intermarche.moninter.ui.shared.views.form.Field.SirenField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindable
@@ -44,9 +44,9 @@ class FullFormModel(
     val companyValidator = CompanyNameField
 
     @get:Bindable
-    var siren: String? by bindable(null, BR.siren)
+    var companyId: String? by bindable(null, BR.companyId)
 
-    val sirenValidator = SirenField
+    val nineNumbersValidator = NineNumbersField
 
     @get:Bindable
     var storeId: String? by bindable(null, BR.storeId)
@@ -110,6 +110,9 @@ class FullFormModel(
     var phone: String? by bindable(null, BR.phone)
 
     val phoneValidator = PhoneField(ANY) { country }
+
+    @get:Bindable
+    var nif: String? by bindable(null, BR.nif)
 
     @get:Bindable
     var optinEmail: Boolean? by bindable(null, BR.optinEmail)

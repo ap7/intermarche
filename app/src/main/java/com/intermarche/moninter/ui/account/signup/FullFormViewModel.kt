@@ -81,9 +81,9 @@ abstract class FullFormViewModel(
             email = form.email
             password = form.password
             birthDate = form.birthDate
-            if (form.siren != null && form.companyName != null) {
+            if (form.companyId != null && form.companyName != null) {
                 corporation {
-                    siren = form.siren!!
+                    companyId = form.companyId!!
                     companyName = form.companyName!!
                 }
             }
@@ -101,6 +101,9 @@ abstract class FullFormViewModel(
                     phone = it
                 }
             }
+
+            nif = form.nif
+
             optins {
                 emailPartner = form.optinEmailPartner ?: false
                 smsPartner = form.optinSmsPartner ?: false

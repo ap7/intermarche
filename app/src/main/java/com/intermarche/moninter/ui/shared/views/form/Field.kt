@@ -188,13 +188,13 @@ sealed class Field<T> {
         }
     }
 
-    object SirenField : Field<String>() {
+    object NineNumbersField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (Pattern.matches("\\d{9}", it)) {
                     Either.OK
                 } else {
-                    Either(false, R.string.signup_error_siren)
+                    Either(false, R.string.signup_error_company_id)
                 }
             }
         }

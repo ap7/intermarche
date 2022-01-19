@@ -32,8 +32,9 @@ class AccountProfileViewModel(
             cellPhone = account?.cellPhone,
             birthDate = account?.birthDate,
             companyName = account?.corporation?.companyName,
-            companyId = account?.corporation?.siren,
-            country = account?.address?.country
+            companyId = account?.corporation?.companyId,
+            country = account?.address?.country,
+            nif = account?.nif
         )
     }
 
@@ -45,8 +46,9 @@ class AccountProfileViewModel(
             birthDate = form.birthDate
                 ?: if (!form.isProfessionnal) return missingField("birthDate") else null,
             companyName = form.companyName,
-            siren = form.companyId,
-            removeLoyaltyOnConflict = removeLoyaltyOnConflict
+            companyId = form.companyId,
+            removeLoyaltyOnConflict = removeLoyaltyOnConflict,
+            nif = form.nif
         )
     }
 
@@ -63,6 +65,7 @@ class AccountProfileViewModel(
         var birthDate: LocalDate? = null,
         var companyName: String? = null,
         var companyId: String? = null,
-        var country: Account.Country? = null
+        var country: Account.Country? = null,
+        var nif: String? = null
     )
 }

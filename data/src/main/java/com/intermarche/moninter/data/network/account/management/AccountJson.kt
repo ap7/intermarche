@@ -34,7 +34,8 @@ class AccountJson(
     @SerializedName("pdvFidOK") val pdvFidOK: String? = null,
     @SerializedName("attachCard") val attachCard: Boolean? = null,
     @SerializedName("activateCard") val activateCard: Boolean? = null,
-    @SerializedName("cgus") val cgus: List<TosDataJson> = emptyList()
+    @SerializedName("cgus") val cgus: List<TosDataJson> = emptyList(),
+    @SerializedName("nif") val nif: String? = null
 ) {
 
     class OptinJson(
@@ -49,7 +50,8 @@ class AccountJson(
 
     class CorporationJson(
         @SerializedName("raisonSociale") val companyName: String?,
-        @SerializedName("siren") val siren: String?
+        @SerializedName("siren") val siren: String? = null,
+        @SerializedName("nif") val nif: String? = null
     )
 }
 

@@ -81,8 +81,9 @@ class UpdateProfileInteractor(
         cellPhone: String?,
         birthDate: LocalDate?,
         companyName: String?,
-        siren: String?,
-        removeLoyaltyOnConflict: Boolean = false
+        companyId: String?,
+        removeLoyaltyOnConflict: Boolean = false,
+        nif: String?
     ): Completable {
 
         val account = userProfile.getAccount()
@@ -104,12 +105,14 @@ class UpdateProfileInteractor(
             this.phone = phone
             this.cellPhone = cellPhone
             this.birthDate = birthDate
-            if (companyName != null && siren != null) {
+            this.nif = nif
+            if (companyName != null && companyId != null) {
                 corporation {
                     this.companyName = companyName
-                    this.siren = siren
+                    this.companyId = companyId
                 }
             }
+
             if (conflictOnLoyalty) {
                 this.loyaltyCardNumber = ""
             }

@@ -133,8 +133,8 @@
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                    android:id="@+id/signup_pro_textinput_siren"
-                    fieldValidator="@{model.form.sirenValidator}"
+                    android:id="@+id/signup_pro_textinput_company_id"
+                    fieldValidator="@{model.form.nineNumbersValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/form_field_vertical_margin"
@@ -143,17 +143,17 @@
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/signup_pro_siren"
+                        android:id="@+id/signup_pro_company_id"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="siren"
-                        android:hint="@string/signup_pro_field_siren"
+                        android:hint="@string/signup_pro_field_company_id"
                         android:imeOptions="actionNext"
                         android:inputType="number"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
-                        android:text="@={model.form.siren}" />
+                        android:text="@={model.form.companyId}" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

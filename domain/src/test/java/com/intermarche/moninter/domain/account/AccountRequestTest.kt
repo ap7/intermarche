@@ -50,7 +50,7 @@ class AccountRequestTest {
             }
             corporation {
                 companyName = "RED"
-                siren = "1234567890"
+                companyId = "1234567890"
             }
             storeId = "012345"
             loyaltyStoreId = "012345"

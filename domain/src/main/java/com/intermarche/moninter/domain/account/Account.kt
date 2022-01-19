@@ -22,7 +22,8 @@ data class Account(
     val isLoyaltyPending: Boolean,
     val loyaltyCard: LoyaltyCard?,
     val loyaltyStatus: Boolean? = null,
-    val storeLoyaltyStatus: Boolean? = null
+    val storeLoyaltyStatus: Boolean? = null,
+    val nif: String?
 ) {
 
     data class Optins(
@@ -68,7 +69,7 @@ data class Account(
         }
     }
 
-    data class Corporation(val companyName: String, val siren: String)
+    data class Corporation(val companyName: String, val companyId: String)
 
     data class LoyaltyCard(val cardNumber: String, val storeId: String?)
 }

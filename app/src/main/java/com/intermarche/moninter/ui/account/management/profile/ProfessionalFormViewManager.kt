@@ -35,7 +35,7 @@ class ProfessionalFormViewManager(
         }
 
         companyIdView.applyWithoutHintAnimation {
-            validator = Field.SirenField::validate
+            validator = Field.NineNumbersField::validate
             wording = form.companyId
             textChangeListener = { text ->
                 form.companyId = text

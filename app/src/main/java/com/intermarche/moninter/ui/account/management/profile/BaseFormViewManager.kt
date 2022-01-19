@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.profile
 
 import android.view.View
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -25,6 +26,7 @@ abstract class BaseFormViewManager(
     protected val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
     protected val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
     protected val cellPhoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
+    protected val nifView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_nif)
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
 
     init {
@@ -85,6 +87,23 @@ abstract class BaseFormViewManager(
                 }
                 showSubmitButton()
             }
+        }
+
+        if (BuildConfig.FLAVOR == "pt") {
+            nifView.applyWithoutHintAnimation {
+                validator = { value, required ->
+                    Field.NineNumbersField.validate(value, required)
+                }
+                wording = form.nif
+                textChangeListener = {
+                    form.nif = it
+                    nifView.validate(checkIfEmpty = true)
+                    showSubmitButton()
+                }
+            }
+        } else {
+            nifView.visibility = View.GONE
+            nifView.isEnabled = false
         }
 
         submitButton.setOnClickListener {

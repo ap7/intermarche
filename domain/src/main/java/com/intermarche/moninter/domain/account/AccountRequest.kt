@@ -36,7 +36,8 @@ data class AccountRequest(
     val loyaltyCardStatus: Int?,
     val isCreatingLoyaltyCard: Boolean?,
     val activeCard: Boolean?,
-    val listOfTos: List<TosData>? = emptyList()
+    val listOfTos: List<TosData>? = emptyList(),
+    val nif: String?
 )
 
 class AccountRequestBuilder private constructor() {
@@ -64,7 +65,7 @@ class AccountRequestBuilder private constructor() {
 
     class CorporationBuilder {
         lateinit var companyName: String
-        lateinit var siren: String
+        lateinit var companyId: String
     }
 
     companion object {
@@ -103,7 +104,8 @@ class AccountRequestBuilder private constructor() {
                         listOf(TosData(code = code, version = version))
                     } ?: emptyList()
                 } ?: emptyList(),
-                activeCard = accountCreationBuilder.activeCard
+                activeCard = accountCreationBuilder.activeCard,
+                nif = accountCreationBuilder.nif
             )
         }
     }
@@ -137,6 +139,7 @@ class AccountRequestBuilder private constructor() {
     private var optOuts: OptOuts? = null
     private var corporation: Corporation? = null
     var activeCard: Boolean? = null
+    var nif: String? = null
 
     fun optins(f: OptinBuilder.() -> Unit) {
         val optinsBuilder = OptinBuilder()
@@ -171,7 +174,7 @@ class AccountRequestBuilder private constructor() {
         corporationBuilder.f()
         corporation = Corporation(
             companyName = corporationBuilder.companyName,
-            siren = corporationBuilder.siren
+            companyId = corporationBuilder.companyId
         )
     }
 }

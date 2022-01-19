@@ -136,6 +136,7 @@
     <string name="full_form_field_lastname">Apelido</string>
     <string name="full_form_field_locality">Localidade ou caixa postal</string>
     <string name="full_form_field_phone">Número de telefone</string>
+    <string name="full_form_field_nif">NIF</string>
     <string name="full_form_field_postcode">Código postal</string>
     <string name="full_form_optin_body">Aceita receber descontos do Intermarché?</string>
     <string name="full_form_optin_email">Por e-mail*\u00a0:</string>
@@ -557,14 +558,14 @@
     <string name="mk_order_details_activity_title">Encomenda n.º %s</string>
     <string name="order_details_barcode_caption"><b>Dica</b>: Para ver o código de barras durante a recolha, rode o telemóvel.</string>
     <string name="order_details_cancellation_dialog_title">Cancelar a minha encomenda</string>
-    <string name="order_mkp_details_cancellation_dialog_title">Annuler ma commande</string>
+    <string name="order_mkp_details_cancellation_dialog_title">Cancelar a minha encomenda</string>
     <string name="order_details_cancellation_dialog_msg">Tem a certeza de que pretende cancelar esta encomenda\u00a0?</string>
-    <string name="order_mkp_details_cancellation_dialog_msg">Êtes-vous certain de vouloir annuler votre commande\u00a0?</string> <!-- TODO -->
+    <string name="order_mkp_details_cancellation_dialog_msg">Tem a certeza de que pretende cancelar esta encomenda\u00a0?</string>
     <string name="order_details_cancel_button">Cancelar a minha encomenda</string>
     <string name="order_details_mkp_cancel_button">Cancelar a minha encomenda</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
     <string name="order_mkp_cancellation_success_message">Votre demande d\'annulation a bien été prise en compte. Elle sera mise à jour dès qu\’elle sera effective auprès du vendeur partenaire.</string> <!-- TODO -->
-    <string name="order_mkp_cancellation_success_title">Annulation en cours</string> <!-- TODO -->
+    <string name="order_mkp_cancellation_success_title">Cancelamento em curso</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
     <string name="order_details_see_cart">Ver o carrinho</string>
@@ -782,9 +783,9 @@
     <string name="scan_bar_title">Digitalize um código de barras</string>
     <string name="scan_history_title">O meu histórico de digitalizações</string>
     <string name="scan_history_message">Ver os produtos digitalizados</string>
-    <string name="scan_history_empty_title">Votre historique de scan ne contient actuellement aucun produit.</string> <!-- TODO -->
-    <string name="scan_history_empty_message">Pour savoir ce que vous consommez et vous aider à mieux choisir, scannez tous les produits qui vous intéressent. Et ajoutez-les en un clin d’œil à vos listes ou à votre panier.</string> <!-- TODO -->
-    <string name="scan_history_empty_message_bold">scannez tous les produits qui vous intéressent.</string> <!-- TODO -->
+    <string name="scan_history_empty_title">Neste momento, o seu histórico de digitalizações não contém produtos.</string>
+    <string name="scan_history_empty_message">Para saber o que consome e escolher melhor, digitalize todos os produtos que lhe interessam. E adicione-os num piscar de olhos às suas listas ou ao seu carrinho.</string>
+    <string name="scan_history_empty_message_bold">digitalize todos os produtos que lhe interessam.</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Apagar</string>
     <string name="search_filter_deselect_all">Apagar tudo</string>
@@ -873,7 +874,7 @@
     <string name="signup_error_password_too_short">8 carateres no mínimo</string>
     <string name="signup_error_postcode_french">5 algarismos</string>
     <string name="signup_error_postcode_international">10 algarismos</string>
-    <string name="signup_error_siren">9 algarismos</string>
+    <string name="signup_error_company_id">9 algarismos</string>
     <string name="signup_error_sublocality">38 carateres no máximo</string>
     <string name="signup_identity_form_part_title">PARTICULAR</string>
     <string name="signup_identity_form_pro_title">PROFISSIONAL</string>
@@ -904,7 +905,7 @@
     <string name="signup_pro_field_locality">Cidade</string>
     <string name="signup_pro_field_phone">Número de telefone</string>
     <string name="signup_pro_field_postcode">Código postal</string>
-    <string name="signup_pro_field_siren">SIREN</string>
+    <string name="signup_pro_field_company_id">NIF</string>
     <string name="signup_pro_field_sublocality">Localidade ou caixa postal</string>
     <string name="signup_pro_optin_body">Aceitar receber comunicações do Intermarché e das suas filiais (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Por e-mail*\u00a0:</string>
@@ -1200,7 +1201,7 @@
 
     <string name="account_profile_title">O meu perfil</string>
     <string name="account_profile_company_name">Designação da sociedade</string>
-    <string name="account_profile_company_id">SIREN</string>
+    <string name="account_profile_company_id">NIF</string>
     <string name="account_profile_lastname">Apelido</string>
     <string name="account_profile_firstname">Nome próprio</string>
     <string name="account_profile_phone">Número de telefone</string>
@@ -2004,12 +2005,12 @@
     <string name="eco_score_dialog_text_2">L’Eco-Score se calcule en 2 étapes :</string> <!--TODO-->
     <string name="eco_score_dialog_text_2_red">2 étapes</string> <!--TODO-->
     <string name="eco_score_dialog_text_3">1. Le calcul de l’impact environnemental de chaque étape de la vie d’un produit :</string> <!--TODO-->
-    <string name="eco_score_dialog_text_3_red">1.</string> <!--TODO-->
+    <string name="eco_score_dialog_text_3_red">1.</string>
     <string name="eco_score_dialog_text_4">2. L’attribution de bonus / malus sur base de critères complémentaires :</string> <!--TODO-->
-    <string name="eco_score_dialog_text_4_red">2.</string> <!--TODO-->
+    <string name="eco_score_dialog_text_4_red">2.</string>
     <string name="eco_score_dialog_text_5">En expérimentant l’affichage de l’Eco-Score (mis au point par un collectif d’acteurs indépendants), Intermarché vous guide toujours plus dans le choix de vos produits.</string> <!--TODO-->
     <string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string> <!--TODO-->
-    <string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string> <!--TODO-->
+    <string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
 
     <string name="score_standard_highlight_list_title">Esta é a pontuação calculada pela Innit, especialista independente em nutrição</string>
     <string name="score_standard_highlight_list_desc">Com esta pontuação, numa escala até 100, pode escolher melhor os seus produtos e, assim, comer melhor.\nVeja um produto para saber mais.</string>
@@ -2484,7 +2485,7 @@
     <string name="status_command_refunded">Reembolsada</string>
     <string name="new_password_screen_title">Palavra-passe nova</string>
     <string name="new_password_msg"><b>Escolha a sua nova palavra-passe: </b></string>
-    <string name="new_password_succes"><b>C’est tout bon!</b>\n\nA sua palavra-passe foi alterada. Inicie sessão agora para usufruir das nossas ofertas.</string> <!--TODO-->
+    <string name="new_password_succes"><b>Está tudo em ordem!</b>\n\nA sua palavra-passe foi alterada. Inicie sessão agora para usufruir das nossas ofertas.</string>
     <string name="new_password_token_invalid_title">Ups!</string>
     <string name="new_password_token_invalid_msg">O prazo para repor a palavra-passe expirou; clique abaixo para receber uma nova ligação</string>
     <string name="request_new_token_pwd">Enviar ligação</string>
@@ -2511,16 +2512,16 @@
     <string name="prospectus_filter">Filtrar</string>
 
     <!-- Quick Shopping -->
-    <string name="quick_shopping_title">Courses minute</string> <!--TODO-->
-    <string name="quick_shopping_add_all">Tout ajouter (%1$d)</string>  <!--TODO-->
-    <string name="quick_shopping_total">Total :</string>  <!--TODO-->
-    <string name="quick_shopping_tab_last_order">Ma dernière commande</string>  <!--TODO-->
-    <string name="quick_shopping_tab_fav">Mes produits favoris</string>  <!--TODO-->
-    <string name="quick_shopping_tab_list">Mes listes de courses</string>  <!--TODO-->
-    <string name="quick_shopping_list_products_quantity">%1$s produits</string>  <!--TODO-->
-    <string name="quick_shopping_list_empty_title">Simplifiez-vous la vie</string>  <!--TODO-->
-    <string name="quick_shopping_list_empty_message">Simplifiez l’organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons</string>  <!--TODO-->
-    <string name="quick_shopping_list_empty_create">Créer une liste</string> <!--TODO-->
+    <string name="quick_shopping_title">Compras rápidas</string>
+    <string name="quick_shopping_add_all">Adicionar tudo (%1$d)</string>
+    <string name="quick_shopping_total">Total :</string>
+    <string name="quick_shopping_tab_last_order">Minha última encomenda</string>
+    <string name="quick_shopping_tab_fav">Meus produtos favoritos</string>
+    <string name="quick_shopping_tab_list">Minhas listas de compras</string>
+    <string name="quick_shopping_list_products_quantity">%1$s produtos</string>
+    <string name="quick_shopping_list_empty_title">Simplifique a sua vida</string>
+    <string name="quick_shopping_list_empty_message">Simplifique a organização das compras com listas de compras! Altere, crie ou elimine uma lista num clique e adicione novos produtos a uma lista a partir das nossas secções.</string>
+    <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
 </resources>
 

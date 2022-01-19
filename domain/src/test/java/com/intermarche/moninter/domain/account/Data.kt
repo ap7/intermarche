@@ -64,7 +64,8 @@ object Data {
         loyaltyCard = null,
         optins = null,
         phone = "0100000000",
-        storeId = "StoreId"
+        storeId = "StoreId",
+        nif = null
     )
 
     val partAccount = Account(
@@ -83,7 +84,8 @@ object Data {
         optins = null,
         phone = "0100000000",
         storeId = "StoreId",
-        optOuts = OptOuts()
+        optOuts = OptOuts(),
+        nif = null
     )
 
     val loyaltyCard = LoyaltyCard("123456789", "65787")

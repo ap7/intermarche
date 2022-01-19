@@ -46,7 +46,7 @@ class AccountProfileViewModelTest {
         model.updateAccount(false)
 
         // Then
-        verify(interactor, once()).doUpdate(any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, once()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any())
     }
 
     @Test
@@ -62,7 +62,7 @@ class AccountProfileViewModelTest {
         test.assertError() {
             it is IllegalStateException
         }
-        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any())
     }
 
     fun persoAccount(birthDate: LocalDate? = null) = Account(
@@ -88,7 +88,8 @@ class AccountProfileViewModelTest {
         corporation = null,
         storeId = null,
         isLoyaltyPending = false,
-        loyaltyCard = null
+        loyaltyCard = null,
+        nif = null
     )
 
     fun proAccount(companyId: String = "012345678") = Account(
@@ -114,7 +115,8 @@ class AccountProfileViewModelTest {
         corporation = Corporation("CompanyName", companyId),
         storeId = null,
         isLoyaltyPending = false,
-        loyaltyCard = null
+        loyaltyCard = null,
+        nif = null
     )
 
     fun getFormModelAccount(companyId: String = "012345678") = FormModel(

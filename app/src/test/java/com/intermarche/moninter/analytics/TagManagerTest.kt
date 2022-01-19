@@ -44,7 +44,8 @@ class TagManagerTest {
             optins = null,
             phone = "0100000000",
             storeId = "StoreId",
-            optOuts = OptOuts()
+            optOuts = OptOuts(),
+            nif = null
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
         given(onlinePreferences.observeAccountId()).willReturn(Observable.just(some("test_account_id")))

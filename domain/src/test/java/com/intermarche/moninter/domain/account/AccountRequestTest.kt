@@ -101,5 +101,6 @@ private val expectedAccountRequest = AccountRequest(
     isCreatingLoyaltyCard = false,
     oldPassword = null,
     activeCard = null,
-    attachLSCard = null
+    attachLSCard = null,
+    nif = null
 )

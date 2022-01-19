@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.google.gson.annotations.SerializedName
 
+@Suppress("LongParameterList")
 class AccountJson(
     @SerializedName("email") val email: String?,
     @SerializedName("mdp") val password: String?,

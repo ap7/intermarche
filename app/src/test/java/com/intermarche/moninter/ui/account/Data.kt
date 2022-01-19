@@ -31,7 +31,8 @@ object Data {
         corporation = null,
         storeId = "storeId",
         isLoyaltyPending = false,
-        loyaltyCard = null
+        loyaltyCard = null,
+        nif = null
     )
 
     val store = Store(
@@ -84,7 +85,8 @@ object Data {
         corporation = Account.Corporation("companyName", "siren"),
         storeId = "storeId",
         isLoyaltyPending = false,
-        loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId")
+        loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
+        nif = null
     )
 
     val authProfile = AuthProfile("accessToken", "accountId")

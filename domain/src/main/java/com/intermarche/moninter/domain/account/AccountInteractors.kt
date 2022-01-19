@@ -75,6 +75,7 @@ class UpdateProfileInteractor(
     private val userProfile: UserProfile
 ) {
 
+    @Suppress("ReturnCount")
     fun doUpdate(
         gender: Gender,
         phone: String?,

@@ -48,7 +48,8 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = "myCompany",
-            companyId = "mySiren"
+            companyId = "mySiren",
+            nif = null
         ).test()
 
         // Then
@@ -86,7 +87,8 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = null,
-            companyId = null
+            companyId = null,
+            nif = null
         ).test()
 
         // Then
@@ -123,7 +125,8 @@ class UpdateProfileInteractorTest {
             cellPhone = "CELLPHONE",
             birthDate = LocalDate.of(2018, 1, 1), // Different from account data
             companyName = null,
-            companyId = null
+            companyId = null,
+            nif = null
         ).test()
 
         // Then
@@ -154,7 +157,8 @@ class UpdateProfileInteractorTest {
             birthDate = LocalDate.of(2018, 1, 1),
             companyName = null,
             companyId = null,
-            removeLoyaltyOnConflict = true
+            removeLoyaltyOnConflict = true,
+            nif = null
         ).test()
 
         // Then

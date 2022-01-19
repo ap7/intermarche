@@ -90,7 +90,8 @@ class NetworkSyncAccountServiceTest {
         corporation = null,
         storeId = "01171",
         isLoyaltyPending = false,
-        loyaltyCard = null
+        loyaltyCard = null,
+        nif = null
     )
 
     @Before

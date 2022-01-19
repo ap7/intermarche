@@ -52,7 +52,8 @@ class TagContextTest {
         optins = null,
         phone = "0100000000",
         storeId = "StoreId",
-        optOuts = Account.OptOuts()
+        optOuts = Account.OptOuts(),
+        nif = null
     )
 
     lateinit var tagContext: TagContext

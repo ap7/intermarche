@@ -81,6 +81,7 @@ internal fun AccountJson.toAccount(
     )
 }
 
+@Suppress("LongMethod", "ComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(
     storeId = storeId,
     cellPhone = cellPhone,

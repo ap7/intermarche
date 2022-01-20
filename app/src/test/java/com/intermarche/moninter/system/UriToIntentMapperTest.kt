@@ -32,7 +32,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartCons
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.Data
@@ -386,7 +386,7 @@ internal class UriToIntentMapperTest {
         // then
         verify(activity).startActivity(
             argThat {
-                it.component?.className == ProspectusActivity::class.java.canonicalName &&
+                it.component?.className == FlutterProspectusActivity::class.java.canonicalName &&
                     it.extras?.get("PROSPECTUS_ID") == 3605 &&
                     it.extras?.get("PROSPECTUS_NAME") == "Les 4 semaines les moins chères de France"
             }

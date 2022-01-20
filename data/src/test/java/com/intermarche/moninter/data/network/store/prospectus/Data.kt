@@ -19,21 +19,8 @@ class Data {
     val json by lazy { Json() }
 
     class Json {
+
         val prospectus1 by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
-                name = "Les 4 semaines les moins chères de France",
-                catalogId = 3255,
-                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                startDate = "20180112T000006+0100",
-                endDate = "20180121T235506+0100",
-                validityStartDate = "20180116T000006+0100",
-                validityEndDate = "20180121T235506+0100",
-                thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
-                pageCount = 86,
-                lastModified = "20180115T103603+0100"
-            )
-        }
-        val prospectus1FFOn by lazy {
             HomeProspectusResponseJson.HomeProspectusJson(
                 name = "Les 4 semaines les moins chères de France",
                 catalogId = 3255,
@@ -53,20 +40,6 @@ class Data {
                 name = "En gros, c'est moins cher.",
                 catalogId = 3257,
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
-                startDate = "20180105T000044+0100",
-                endDate = "20180121T235523+0100",
-                validityStartDate = "20180109T000023+0100",
-                validityEndDate = "20180121T235523+0100",
-                thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
-                pageCount = 20,
-                lastModified = "20180104T090645+0100"
-            )
-        }
-        val prospectus2FFOn by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
-                name = "En gros, c'est moins cher.",
-                catalogId = 3257,
-                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
                 startDate = "2018-01-05T00:00:44+01:00",
                 endDate = "2018-01-21T23:55:23+01:00",
                 validityStartDate = "2018-01-09T00:00:23+01:00",
@@ -78,20 +51,6 @@ class Data {
         }
 
         val prospectus3 by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
-                name = "Qui a dit que le petit déj devait être petit ?",
-                catalogId = 3290,
-                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
-                startDate = "20180112T000014+0100",
-                endDate = "20180128T235514+0100",
-                validityStartDate = "20180116T000014+0100",
-                validityEndDate = "20180128T235514+0100",
-                thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
-                pageCount = 24,
-                lastModified = "20180111T165622+0100"
-            )
-        }
-        val prospectus3FFON by lazy {
             HomeProspectusResponseJson.HomeProspectusJson(
                 name = "Qui a dit que le petit déj devait être petit ?",
                 catalogId = 3290,

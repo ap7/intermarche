@@ -99,8 +99,8 @@ fun LoadImageWithGlide(
         Glide.with(LocalContext.current).asBitmap().load(url).into(object : CustomTarget<Bitmap>() {
             override fun onLoadFailed(errorDrawable: Drawable?) {
                 super.onLoadFailed(errorDrawable)
-                errorDrawable?.let {
-                    bitmapState.value = bitmapError
+                bitmapError?.let {
+                    bitmapState.value = it
                 }
             }
 

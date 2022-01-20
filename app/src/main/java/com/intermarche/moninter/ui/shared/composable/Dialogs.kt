@@ -47,7 +47,7 @@ fun ItmDialog(
         secondaryActionLabel = secondaryActionLabel,
         secondaryAction = secondaryAction
     ) {
-        BodyText(label = message)
+        BodyText(label = message, modifier = Modifier.padding(horizontal = 24.dp))
     }
 }
 
@@ -83,24 +83,27 @@ fun ItmDialogCustomContent(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .width(300.dp)
-                    .padding(top = 24.dp, start = 24.dp, end = 24.dp, bottom = 8.dp)
+                    .padding(top = 24.dp, bottom = 8.dp)
             ) {
                 iconRes?.let {
                     Image(
                         painter = painterResource(id = iconRes),
                         contentDescription = null,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(horizontal = 24.dp)
                     )
                 }
                 title?.let {
-                    H3(label = title)
+                    H3(label = title, modifier = Modifier.padding(horizontal = 24.dp))
                 }
 
                 content()
 
                 Row(
                     horizontalArrangement = Arrangement.End,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
+
                 ) {
                     if (secondaryActionLabel != null && secondaryAction != null) {
                         SecondaryButton(label = secondaryActionLabel, onClick = secondaryAction)

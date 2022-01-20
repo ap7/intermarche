@@ -1158,8 +1158,8 @@
     <string name="shopping_cart_number_product">nombre des produits</string>
 
     <plurals name="exceededitems_products_count">
-        <item quantity="one">1 Produit retiré</item>
-        <item quantity="other">%d Produits retirés</item>
+        <item quantity="one">1 produit retiré</item>
+        <item quantity="other">%d produits retirés</item>
     </plurals>
 
     <plurals name="exceededitems_message">

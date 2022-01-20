@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -52,9 +54,9 @@ fun CellProductExceededQuantities(model: CellProductModelV2) {
                 brand = model.brand,
                 label = model.label,
                 conditioning = model.conditioning,
-                isAvailable = true,
-                modifier = Modifier.weight(1f)
+                isAvailable = true
             )
+            Spacer(modifier = Modifier.weight(1f).defaultMinSize(minHeight = 8.dp))
             QuantityOrdered(
                 quantityLabel = model.quantityLabel,
                 modifier = Modifier.align(Alignment.End)

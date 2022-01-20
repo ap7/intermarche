@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
@@ -163,6 +164,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
@@ -1381,6 +1383,16 @@ class AppModule(private val application: Application) {
             userStoresManager = userStoresManager,
             storeInteractor = saveUserStoreInteractor,
             discountCodesInteractor = discountCodesInteractor
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountAdvantagesViewModelFactory(
+        useCase: AccountAdvantagesUseCase
+    ): AccountAdvantagesViewModelFactory {
+        return AccountAdvantagesViewModelFactory(
+            useCase
         )
     }
 

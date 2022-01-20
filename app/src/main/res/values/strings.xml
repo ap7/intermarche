@@ -535,6 +535,11 @@
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
     <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
+    <string name="loyalty_updated_date">Mis à jour le %s</string>
+    <string name="loyalty_date_temp_amount">A utiliser avant le %s</string>
+    <string name="loyalty_voucher_title">Mes bons d\'achat</string>
+    <string name="loyalty_create_card">Créer ma carte de fidélité</string>
+
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
     <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
@@ -986,7 +991,7 @@
     <string name="store_detail_exceptional_closing_title">Fermé exceptionnellement</string>
     <string name="store_detail_gas_station">Station service</string>
     <string name="store_detail_gas_title">Carburants</string>
-    <string name="store_detail_gas_update_date">Mis à jour le %s</string>
+    <string name="store_detail_gas_update_date">Mis à jour le %sle %s</string>
     <string name="store_detail_gas_source">Source www.prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>

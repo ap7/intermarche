@@ -44,10 +44,11 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeDetailsFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesFragment
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
@@ -236,7 +237,7 @@ interface AppComponent {
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountConnectedFragment)
-    fun inject(activity: AccountDiscountsActivity)
+    fun inject(activity: AccountDiscountsActivityLegacy)
     fun inject(fragment: AccountDiscountsMainFragment)
     fun inject(fragment: AccountCouponsFragment)
     fun inject(fragment: AccountDiscountCodesFragment)
@@ -269,6 +270,7 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
+    fun inject(activity: AccountAdvantagesActivity)
     fun inject(navigableActivity: BaseShoppingCartToolbarActivity)
     fun inject(activity: QuickShoppingActivity)
     fun inject(navigableActivity: NavigableShoppingCartToolbarActivity)

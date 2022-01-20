@@ -197,7 +197,7 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountCouponsViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeDetailsFragment.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeViewModelTest.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.AccountStoreCouponsViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.discount.CouponViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity.kt:3</ID>

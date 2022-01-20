@@ -14,11 +14,10 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_discount_activity.*
 
-class AccountDiscountsActivity :
+class AccountDiscountsActivityLegacy :
     NavigableActivity(
-        layoutId = R.layout.account_discount_activity,
+        layoutId = R.layout.account_discount_activity_legacy,
         type = NavigableActivity.Type.ACCOUNT,
         isRootActivity = false
     ),
@@ -29,7 +28,8 @@ class AccountDiscountsActivity :
     lateinit var viewModel: AccountDiscountsViewModel
 
     companion object {
-        fun createIntent(context: Context): Intent = context.intentFor<AccountDiscountsActivity>()
+        fun createIntent(context: Context): Intent =
+            context.intentFor<AccountDiscountsActivityLegacy>()
     }
 
     /* *********************************************
@@ -121,7 +121,7 @@ class AccountDiscountsActivity :
         displaySnackbar(
             message = throwable.toCommonErrorString(resources, true),
             duration = Snackbar.LENGTH_LONG,
-            view = coordinator
+            view = findViewById(R.id.coordinator)
         )
     }
 }

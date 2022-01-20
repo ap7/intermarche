@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
@@ -141,6 +142,7 @@ import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
 
+@Suppress("LargeClass")
 @Module
 class DomainModule {
 
@@ -815,4 +817,17 @@ class DomainModule {
         onlinePreferences: OnlinePreferences,
         accountService: AccountService
     ) = AccountWalletUseCase(onlinePreferences, accountService)
+
+    @Provides
+    fun provideAccountAdvantagesUseCase(
+        loyaltyRepository: LoyaltyRepository,
+        couponsInteractor: GetUserCouponsInteractor,
+        userProfile: UserProfile,
+        accountService: AccountService
+    ) = AccountAdvantagesUseCase(
+        loyaltyRepository,
+        couponsInteractor,
+        userProfile,
+        accountService
+    )
 }

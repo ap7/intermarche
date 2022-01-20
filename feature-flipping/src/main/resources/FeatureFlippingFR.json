@@ -303,6 +303,11 @@
       "id": "tech_origin_france",
       "name": "filtre origine France",
       "isEnabled": false
+    },
+    {
+      "id": "advantages_v2",
+      "name": "Avantages V2",
+      "isEnabled": true
     }
   ]
 }

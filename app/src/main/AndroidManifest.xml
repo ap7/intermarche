@@ -422,7 +422,12 @@
             android:launchMode="singleTask"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.management.discount.AccountDiscountsActivity"
+            android:name=".ui.account.management.discount.AccountDiscountsActivityLegacy"
+            android:label="@string/account_discounts_title"
+            android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.account.management.discount.AccountAdvantagesActivity"
             android:label="@string/account_discounts_title"
             android:screenOrientation="sensorPortrait" />
 

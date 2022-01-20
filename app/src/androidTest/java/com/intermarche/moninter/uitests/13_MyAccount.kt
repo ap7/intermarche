@@ -3,7 +3,7 @@ package com.intermarche.moninter.uitests
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.uitests.utils.BaseTest
@@ -38,7 +38,7 @@ class `13_MyAccount` : BaseTest() {
         goToConnectedAccount()
         clickOn(R.id.account_item_discount_codes)
 
-        waitUntilActivityVisible<AccountDiscountsActivity>()
+        waitUntilActivityVisible<AccountDiscountsActivityLegacy>()
         takeScreenshot("AccountDiscountsActivity")
 
         assertDisplayed(R.string.account_discount_coupons)

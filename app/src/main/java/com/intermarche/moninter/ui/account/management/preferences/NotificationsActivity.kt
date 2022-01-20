@@ -18,8 +18,8 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
+import javax.inject.Inject
 
 class NotificationsActivity :
     NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),

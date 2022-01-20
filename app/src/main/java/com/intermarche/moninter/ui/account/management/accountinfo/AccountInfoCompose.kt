@@ -4,17 +4,20 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.GridCells
 import androidx.compose.foundation.lazy.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
@@ -108,15 +111,21 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(id = imageRes),
-                contentDescription = stringResource(id = textRes),
-                modifier = Modifier.padding(top = 16.dp)
-            )
             Spacer(Modifier.height(16.dp))
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(color = ItmColors.grey50, shape = CircleShape)
+            ) {
+                Image(
+                    painter = painterResource(id = imageRes),
+                    contentDescription = stringResource(id = textRes),
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(id = textRes),
-                modifier = Modifier.padding(horizontal = 8.dp),
                 textAlign = TextAlign.Center,
                 color = ItmColors.grey900,
                 fontFamily = boldIntermarche,

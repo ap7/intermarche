@@ -145,7 +145,8 @@ internal fun AccountRequest.toJson() = AccountJson(
     attachCard = attachLSCard,
     activateCard = activeCard,
     cgus = listOfTos?.map { it.toJson() } ?: emptyList(),
-    nif = nif
+    nif = nif,
+    addressValidationStatus = 4
 )
 
 private val Floor.serverValue: String?

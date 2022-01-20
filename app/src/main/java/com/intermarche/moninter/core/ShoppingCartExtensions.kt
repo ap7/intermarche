@@ -37,13 +37,13 @@ fun Product.formatQuantityWithUnitWeight(
 }
 
 fun Product.getUnitsPerWeight(quantity: Int): String? {
-    return weightUnit?.let { weightUnit ->
+    return if (this.type == PVI) weightUnit?.let { weightUnit ->
         if (weightUnit == 0 || quantity == 0) return null
         val units = (quantity.toDouble() / weightUnit).roundToInt()
         libelleGrammage?.let { libelle ->
             "$units $libelle"
         }
-    }
+    } else null
 }
 
 fun formatQuantity(

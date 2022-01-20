@@ -74,7 +74,6 @@ class UpdateProfileInteractor(
     private val accountService: AccountService,
     private val userProfile: UserProfile
 ) {
-
     @Suppress("ReturnCount")
     fun doUpdate(
         gender: Gender,
@@ -123,5 +122,8 @@ class UpdateProfileInteractor(
     }
 
     class WarningOnLostLoyaltyException :
-        Exception("Loyalty will be lost because a loyalty-bound data has changed ! Use force=true to bypass (and lose the loyalty card).")
+        Exception(
+            "Loyalty will be lost because a loyalty-bound data has changed ! Use force=tru" +
+                "e to bypass (and lose the loyalty card)."
+        )
 }

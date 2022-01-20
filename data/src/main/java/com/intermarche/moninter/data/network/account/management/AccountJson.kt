@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName
 class AccountJson(
     @SerializedName("email") val email: String?,
     @SerializedName("mdp") val password: String?,
-    @SerializedName("ancienMdp") val oldPassword: String?,
     @SerializedName("civilite") val gender: Int?,
     @SerializedName("prenom") val firstName: String?,
     @SerializedName("nom") val lastName: String?,
@@ -28,7 +27,6 @@ class AccountJson(
     @SerializedName("numfid") val loyaltyCardNumber: String?,
     @SerializedName("veutCarteDemat") val isCreatingLoyaltyCard: Boolean?,
     @SerializedName("statutCarteFidDemat") val loyaltyCardStatus: Int?,
-    @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
     @SerializedName("dateAdrOrda") private val addressValidationDate: String?,
     @SerializedName("dateEmailOrda") private val emailValidationDate: String?,
     @SerializedName("fidOK") val fidOK: String? = null,

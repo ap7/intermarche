@@ -219,4 +219,36 @@ class ShoppingCartExtensionsTest {
         // then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
     }
+    @Test
+    fun should_get_weight_equivalent_only_for_pvi() {
+        val productPUP = Data.Domain().product.copy(
+            weightUnit = 150, libelleGrammage = "figues",
+            type = Product.ProductType.PUP
+        )
+        Truth.assertThat(productPUP.getUnitsPerWeight(1)).isNull()
+        val productPPV = Data.Domain().product.copy(
+            weightUnit = 150, libelleGrammage = "figues",
+            type = Product.ProductType.PPV
+        )
+        Truth.assertThat(productPPV.getUnitsPerWeight(1)).isNull()
+        val productPU = Data.Domain().product.copy(
+            weightUnit = 150, libelleGrammage = "figues",
+            type = Product.ProductType.PU
+        )
+        Truth.assertThat(productPU.getUnitsPerWeight(1)).isNull()
+
+        val productPUV = Data.Domain().product.copy(
+            weightUnit = 150,
+            libelleGrammage = "figues",
+            type = Product.ProductType.PUV
+        )
+        Truth.assertThat(productPUV.getUnitsPerWeight(1)).isNull()
+
+        val productPVI = Data.Domain().product.copy(
+            weightUnit = 150,
+            libelleGrammage = "figues",
+            type = Product.ProductType.PVI
+        )
+        Truth.assertThat(productPVI.getUnitsPerWeight(300)).isEqualTo("2 figues")
+    }
 }

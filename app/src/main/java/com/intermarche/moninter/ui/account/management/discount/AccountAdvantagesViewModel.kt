@@ -114,7 +114,7 @@ class AccountAdvantagesViewModel(
     private fun formatVoucherInfo(voucher: StoreCoupons): VoucherInfosUIData {
         return VoucherInfosUIData(
             voucher.coupons.sumOf { it.amount }.formatPrice(),
-            voucher.storeName
+            voucher.vocation + " " + voucher.cityName
         )
     }
 

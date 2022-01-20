@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.product.category
 
-import com.intermarche.moninter.data.network.cart.Catalogue
+import com.intermarche.moninter.data.network.cart.catalog
 import io.reactivex.Single
 import retrofit2.Response
 import retrofit2.http.GET
@@ -14,6 +14,6 @@ interface ProductCategoryApi {
     fun categories(
         @Header("If-None-Match") lastHash: String?,
         @Path("pdvId") storeId: String,
-        @Query("catalog") catalogue: List<String> = listOf(Catalogue.MKP.value, Catalogue.PDV.value)
+        @Query("catalog") catalogue: List<String> = catalog
     ): Single<Response<ProductCategoryResponseJson>>
 }

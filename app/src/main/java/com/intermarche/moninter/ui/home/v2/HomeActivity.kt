@@ -23,6 +23,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
+import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -73,7 +74,6 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar

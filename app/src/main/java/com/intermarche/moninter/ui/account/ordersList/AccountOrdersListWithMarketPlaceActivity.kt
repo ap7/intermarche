@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.account.ordersList
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.core.view.isVisible
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -26,16 +28,22 @@ class AccountOrdersListWithMarketPlaceActivity :
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val sectionsPagerAdapter = SectionsPagerAdapter(
-            arrayOf(
-                getString(R.string.orders_list_intermarcher),
-                getString(R.string.orders_list_marketPlace)
-            ),
+            if (BuildConfig.FLAVOR == "pt")
+                arrayOf(
+                    getString(R.string.orders_list_intermarcher),
+                )
+            else
+                arrayOf(
+                    getString(R.string.orders_list_intermarcher),
+                    getString(R.string.orders_list_marketPlace)
+                ),
             supportFragmentManager
         )
         val viewPager: ViewPager = findViewById(R.id.view_pager)
         viewPager.adapter = sectionsPagerAdapter
         val tabs: TabLayout = findViewById(R.id.tabs)
         tabs.setupWithViewPager(viewPager)
+        tabs.isVisible = sectionsPagerAdapter.count > 1
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

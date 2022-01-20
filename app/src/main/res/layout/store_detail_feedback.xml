@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:background="?selectableItemBackground"
             android:onClick="@{feedback::onFeedbackClick}"
-            android:text="Je donne mon avis" />
+            android:text="@string/store_detail_feedback" />
 
     </LinearLayout>
 </layout>

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.cart.Catalogue.MKP
+import com.intermarche.moninter.data.network.cart.Catalogue.PDV
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.shopAnimations.ActionTypeJson
 import com.intermarche.moninter.data.network.shopAnimations.ActionTypeUrlJson
@@ -9,6 +11,7 @@ import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationImageJs
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.product.Product.LotType
+import com.intermarche.moninter.utils.BuildConfig
 import org.threeten.bp.ZonedDateTime
 
 class SynchronizeCartResponseJson {
@@ -175,3 +178,5 @@ class SynchronizeCartResponseJson {
 enum class Catalogue(val value: String, val typeEvent: String = "", val cart: String = "") {
     MKP("MKP", cart = "MKP", typeEvent = "QUANTITY_MKP"), PDV("PDV")
 }
+
+val catalog = if (BuildConfig.FLAVOR == "pt") listOf(PDV.value) else listOf(PDV.value, MKP.value)

@@ -37,6 +37,7 @@
     <string name="from">De</string>
     <string name="to">à</string>
     <string name="to2">ao</string>
+    <string name="understood">Percebi</string>
 
     <string name="error_ws">Ocorreu um erro</string>
 
@@ -82,7 +83,7 @@
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
     <string name="account_menu_general_sales_conditions_mkp">CG Marketplace</string>
     <string name="account_menu_personal_data">Dados pessoais</string>
-    <string name="account_menu_user_consent">Mes consentements</string> <!-- TODO -->
+    <string name="account_menu_user_consent">Os meus consentimentos</string>
     <string name="account_menu_signout">Terminar sessão</string>
     <string name="account_menu_terms_of_service">Termos e condições gerais de utilização</string>
     <string name="account_signout">Terminar sessão</string>
@@ -91,7 +92,7 @@
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>
 
-    <string name="account_consent_update_infos_message">Vos modifications seront pris en compte au prochain démarrage de l\’application.</string> <!-- TODO -->
+    <string name="account_consent_update_infos_message">As suas alterações serão tidas em conta na próxima vez que iniciar a aplicação.</string>
 
     <string name="account_orders">As minhas encomendas</string>
     <string name="account_orders_item_detail">N.º %1$s - %2$s - %3$s</string>
@@ -275,7 +276,7 @@
     <string name="delivery_shipping_slots_from_price">A partir de +%1$s</string>
     <string name="delivery_shipping_slots_left">Horários disponíveis: %1$d</string>
 
-    <string name="delivery_method_error_authorized_payment">Le mode de livraison choisi ne permet pas de vous livrer l\'intégralité de votre panier. Les produits de nos partenaires bénéficient d\'un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string> <!--TODO-->
+    <string name="delivery_method_error_authorized_payment">O método de entrega escolhido não permite a entrega integral do cesto de compras. Os produtos dos nossos parceiros beneficiam apenas de pagamento online unicamente Convidamo-lo a escolher outro método de recolha.</string>
 
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Cheio</string>
@@ -728,11 +729,11 @@
     <string name="payment_max_volume_cta">Ver o meu carrinho</string>
     <string name="payment_max_amount_dialog_error_msg">O montante do seu carrinho ultrapassa o máximo autorizado de %s. Por favor, remova alguns produtos do seu carrinho para realizar a encomenda.</string>
     <string name="payment_min_amount_dialog_error_msg">O montante do seu carrinho não atinge o mínimo autorizado de %s. Por favor, complete a sua encomenda</string>
-    <string name="payment_online_error_fallback_title">Votre paiement n’a pas pu aboutir</string> <!-- TODO -->
-    <string name="payment_online_error_fallback_msg">En raison d’un problème sur le paiement en ligne votre paiement n’a pas pu aboutir. Nous vous recommandons :</string> <!-- TODO -->
-    <string name="payment_online_error_fallback_cta">Choisir le paiement à la réception</string> <!-- TODO -->
-    <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string> <!-- TODO -->
-    <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string> <!-- TODO -->
+    <string name="payment_online_error_fallback_title">Não foi possível concluir o seu pagamento</string>
+    <string name="payment_online_error_fallback_msg">Devido a um problema no pagamento online, o seu pagamento não pôde ser concluído. Recomendamos:</string>
+    <string name="payment_online_error_fallback_cta">Escolha o pagamento na receção</string>
+    <string name="payment_online_error_fallback_retry_cta">Tente o pagamento Online novamente</string>
+    <string name="payment_online_error_fallback_warning">Devido a um problema no pagamento online, recomendamos o pagamento na receção.</string>
 
     <!-- payment validation error dialogs -->
     <string name="payment_validation_error_invalid_snapshot_title">Ocorreu um erro</string>
@@ -771,6 +772,7 @@
     <string name="productsfilters_title">Refinar</string>
     <string name="productsfilters_filter_label">%1$s (%2$d)</string>
     <string name="productsfilters_footer_clear">Apagar tudo</string>
+    <string name="productsfilters_france_origin">Afficher seulement les produits de pays\nd’origine France</string> <!-- TODO -->
     <plurals name="productsfilters_footer_ok">
         <item quantity="one">Ver o produto</item>
         <item quantity="other">Ver os %s produtos</item>
@@ -973,6 +975,7 @@
     <string name="store_detail_gas_source">Fonte www.prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_prices_error_desc">Não estamos a conseguir ligar-nos ao serviço do governo para mostrar o preço do combustível.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberto</font> 24h por dia e 7 dias por semana</b>]]></string>
+    <string name="store_detail_feedback">Quero dar a minha opinião</string>
 
     <string name="store_locator_access_mode">FORMA(S) DE ACESSO</string>
     <string name="store_locator_cell_choose_label">Escolher</string>
@@ -1220,14 +1223,19 @@
     <string name="account_profile_update_success">A sua alteração foi realizada com sucesso</string>
     <string name="account_profile_store_updated_dialog_msg">A sua loja foi atualizada</string>
     <string name="account_profile_store_updated_dialog_title">@string/information</string>
-    <string name="account_profile_modification_alert_dialog_title">Modification de vos informations personnelles</string> <!--TODO-->
-    <string name="account_profile_modification_alert_dialog_message">Si vous souhaitez modifier vos nom ou prénom, vous devez contacter notre service client au <a href="tel:0805101115">0 805 101 115</a>.</string> <!--TODO-->
+    <string name="account_profile_modification_alert_dialog_title">Altere as suas informações pessoais</string>
+    <string name="account_profile_modification_alert_dialog_message">Se desejar alterar o seu primeiro ou ultimo nome, deve contactar o nosso serviço de apoio ao Cliente pelo telefone <a href="tel:0805101115">NNNNNNNNN</a>.</string> <!--TODO-->
 
     <string name="account_info_title">As minhas informações</string>
     <string name="account_info_description">Mudou de casa ou de e-mail\u00a0? Certifique-se de que está sempre tudo atualizado.</string>
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
     <string name="account_info_item_change_credentials">Alterar as minhas informações de acesso</string>
+    <string name="account_info_item_means_of_payment">Meus métodos de pagamento</string>
+    <string name="account_info_item_credentials">Minhas informações de acesso</string>
+    <string name="account_info_item_consents">Mes consentimentos</string>
+    <string name="account_info_item_preferences">Minhas preferências</string>
+    <string name="account_info_screen_title">Minhas informações</string>
 
     <string name="account_info_addresses_title">As minhas moradas</string>
 
@@ -2000,16 +2008,16 @@
     <string name="score_innit_nutrition_desc">A Innit, especialista independente em nutrição, permite-lhe ver com clareza todos os valores nutricionais de um produto.\n\nCada nutriente apresenta uma barra com um código de cor. A cor indica se o teor desse nutriente é bom ou menos bom em função dos limites recomendados.\n\nDeste modo, pode avaliar, num piscar de olhos, a qualidade nutricional de um produto.</string>
 
     <string name="score_innit_eco_score_explanation">A pontuação ambiental indica o impacto ambiental do produto, desde a sua produção até à reciclagem da embalagem. Os produtos são classificados de A (impacto – elevado) a E (impacto + elevado).\nEsta pontuação é apresentada a título experimental.</string>
-    <string name="eco_score_dialog_title">QU’EST-CE QUE L’ECO-SCORE ?</string> <!--TODO-->
-    <string name="eco_score_dialog_text_1">L’Eco-Score indique l’impact environnemental des produits alimentaires sur la biosphère et sur la pollution de l’air, des sols, des eaux, …</string> <!--TODO-->
-    <string name="eco_score_dialog_text_2">L’Eco-Score se calcule en 2 étapes :</string> <!--TODO-->
-    <string name="eco_score_dialog_text_2_red">2 étapes</string> <!--TODO-->
-    <string name="eco_score_dialog_text_3">1. Le calcul de l’impact environnemental de chaque étape de la vie d’un produit :</string> <!--TODO-->
+    <string name="eco_score_dialog_title">QUAL É A ECO-PONTUAÇÃO?</string>
+    <string name="eco_score_dialog_text_1">O Eco-Score indica o impacto ambiental dos produtos alimentares na biosfera e na poluição do ar, solo, água, …</string>
+    <string name="eco_score_dialog_text_2">O Eco-Score é calculado em 2 etapas:</string>
+    <string name="eco_score_dialog_text_2_red">2 etapas</string>
+    <string name="eco_score_dialog_text_3">1. O cálculo do impacto ambiental de cada fase da vida útil de um produto:</string>
     <string name="eco_score_dialog_text_3_red">1.</string>
-    <string name="eco_score_dialog_text_4">2. L’attribution de bonus / malus sur base de critères complémentaires :</string> <!--TODO-->
+    <string name="eco_score_dialog_text_4">2. A atribuição de bónus/penalidades com base em critérios adicionais</string>
     <string name="eco_score_dialog_text_4_red">2.</string>
-    <string name="eco_score_dialog_text_5">En expérimentant l’affichage de l’Eco-Score (mis au point par un collectif d’acteurs indépendants), Intermarché vous guide toujours plus dans le choix de vos produits.</string> <!--TODO-->
-    <string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string> <!--TODO-->
+    <string name="eco_score_dialog_text_5">Ao experimentar a exibição do Eco-Score (desenvolvido por um coletivo de atores independentes), a Intermarché ajuda-o cada vez mais na escolha dos seus produtos.</string>
+    <string name="eco_score_dialog_know_more">Saiba mais sobre o Eco-Score</string>
     <string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
 
     <string name="score_standard_highlight_list_title">Esta é a pontuação calculada pela Innit, especialista independente em nutrição</string>
@@ -2066,7 +2074,7 @@
     <string name="milestone_finished_title">Parabéns!</string>
     <string name="milestone_finished_message">Obrigado por ter respondido a todas as nossas perguntas. Usufrua agora de uma pontuação perfeitamente adaptada às suas necessidades.\n\nPode alterar as suas respostas a qualquer momento.</string>
 
-    <string name="unavailable_similar_product_list_empty">Aucun produit similaire n’est disponible pour ce produit</string> <!--TODO-->
+    <string name="unavailable_similar_product_list_empty">Não existem produtos semelhantes para este artigo</string>
 
     <string name="smart_conso_beta_title">Uma antevisão só para si.</string>
     <string name="smart_conso_shake_title">A sua opinião conta para nós!</string>
@@ -2128,6 +2136,7 @@
     <string name="faq_choose_title">Escolha um tema</string>
     <string name="faq_placeholder_title">Bem-vindo às nossas FAQ</string>
     <string name="faq_placeholder_message">Veja aqui os futuros temas que poderão dar resposta a todas as suas perguntas sobre a aplicação Intermarché.</string>
+    <string name="faq_feedback">Vous n’êtes pas satisfait de la question ?</string> <!-- TODO -->
 
     <string name="payment_validation_error_retry">Ocorreu um erro, tente novamente</string>
     <string name="payment_validation_error_drop">Ocorreu um erro</string>
@@ -2443,7 +2452,7 @@
     <string name="energy_class_description"><b>O rótulo energético</b> apresenta o desempenho energético dos eletrodomésticos. A eficiência energética vai de <b>A</b> (para os produtos que consomem menos energia) até <b>G</b> (para os produtos que consomem mais energia).</string>
     <string name="repair_index_title">Índice de reparabilidade</string>
     <string name="repair_index_description">Permite saber se um produto pode ser facilmente reparado ou não. O índice de reparabilidade reveste a forma de uma escala que vai de 1 até 10. Quanto mais elevada for a classificação de um produto, mais fácil é repará-lo. Pelo contrário, quanto mais baixa for a classificação de um produto, mais difícil é repará-lo.</string>
-    <string name="local_producer_title">Producteurs d\'Ici</string> <!--TODO-->
+    <string name="local_producer_title">Produtores locais</string>
     <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br/><br/> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string> <!--TODO-->
     <string name="no_alimentary_section_title">Escolher melhor</string>
 

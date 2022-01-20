@@ -258,7 +258,8 @@ private fun CreateCardIncentive(
                         )
                         PrimaryButton(
                             R.string.loyalty_create_card,
-                            { listenerFidelity.invoke(FidelityActions.CardCreate) })
+                            { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                        )
                     }
                     Text(
                         stringResource(id = R.string.loyalty_setup_linking_cta),

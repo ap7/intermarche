@@ -149,7 +149,8 @@ class AccountActivity :
         menuInflater.inflate(R.menu.account_menu, menu)
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
-                menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
+                if (BuildConfig.FLAVOR != "pt")
+                    menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
                 menu.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
             }
         }

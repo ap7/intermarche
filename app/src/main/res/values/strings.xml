@@ -995,7 +995,7 @@
     <string name="store_detail_gas_source">Source www.prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
-
+    <string name="store_detail_feedback">Je donne mon avis</string>
 
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>

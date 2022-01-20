@@ -98,7 +98,7 @@ class ProspectusViewModel(
     var prospectusProducts: List<ProspectusProduct> = emptyList()
     private val _onCartChanged: MutableLiveData<String> = MutableLiveData()
     private val _onProspectusProductsListUpdate:
-            MutableLiveData<FlutterProspectusProductUpdateData> = MutableLiveData()
+        MutableLiveData<FlutterProspectusProductUpdateData> = MutableLiveData()
     val prospectusProductsListUpdate: LiveData<FlutterProspectusProductUpdateData> =
         _onProspectusProductsListUpdate
     val onCartChanged: LiveData<String> = _onCartChanged
@@ -139,44 +139,44 @@ class ProspectusViewModel(
             }
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                           _onCartChanged.value = Gson().toJson(it)
-                       }, {
-                       })
+                _onCartChanged.value = Gson().toJson(it)
+            }, {
+            })
         prospectusRequest = prospectusProductsUseCase.getProspectusAndInitFilters(id)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                           it.prospectusProducts?.let {
-                               productListSubject.onNext(State.Success(it))
-                           }
-                           showProspectus(it)
-                       }, {
-                           productListSubject.onNext(State.Error(it))
-                           onError(it)
-                       })
+                it.prospectusProducts?.let {
+                    productListSubject.onNext(State.Success(it))
+                }
+                showProspectus(it)
+            }, {
+                productListSubject.onNext(State.Error(it))
+                onError(it)
+            })
 
         disposables += prospectusProductsUseCase.state
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                           when (it) {
-                               is RequestState.Success -> {
-                                   isLoading.set(false)
-                                   _onProspectusProductsListUpdate.value =
-                                       FlutterProspectusProductUpdateData(
-                                           products = it.data.products,
-                                           filterSelected = it.data.filters
-                                               .filter { it.state == Query.FilterState.SELECTED }
-                                               .map { it.name }
-                                       )
-                               }
-                               is RequestState.Loading -> {
-                                   isLoading.set(true)
-                               }
-                               is RequestState.Error -> onError(it.throwable)
-                           }
-                       }, {
-                           onError(it)
-                       })
+                when (it) {
+                    is RequestState.Success -> {
+                        isLoading.set(false)
+                        _onProspectusProductsListUpdate.value =
+                            FlutterProspectusProductUpdateData(
+                                products = it.data.products,
+                                filterSelected = it.data.filters
+                                    .filter { it.state == Query.FilterState.SELECTED }
+                                    .map { it.name }
+                            )
+                    }
+                    is RequestState.Loading -> {
+                        isLoading.set(true)
+                    }
+                    is RequestState.Error -> onError(it.throwable)
+                }
+            }, {
+                onError(it)
+            })
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)

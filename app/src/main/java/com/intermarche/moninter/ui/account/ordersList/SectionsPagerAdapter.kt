@@ -12,14 +12,17 @@ class SectionsPagerAdapter(private val listTitles: Array<String>, fm: FragmentMa
     BaseFragmentPagerAdapter(fm) {
 
     override fun getItem(position: Int): Fragment {
-        return if (position == 0) InterMarcheOrderListFragment() else MarketPlaceOrdersListFragment.newInstance()
+        return if (position == 0)
+            InterMarcheOrderListFragment()
+        else
+            MarketPlaceOrdersListFragment.newInstance()
     }
 
-    override fun getPageTitle(position: Int): CharSequence? {
+    override fun getPageTitle(position: Int): CharSequence {
         return listTitles[position]
     }
 
     override fun getCount(): Int {
-        return 2
+        return listTitles.size
     }
 }

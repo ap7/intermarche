@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.cart.Catalogue.MKP
-import com.intermarche.moninter.data.network.cart.Catalogue.PDV
+import com.intermarche.moninter.data.network.cart.catalog
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -20,7 +19,7 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     page = pageIndex,
     pageSize = pageSize,
     category = if (isList) null else categoryId,
-    catalog = if (isList) null else listOf(PDV.value, MKP.value)
+    catalog = if (isList) null else catalog
 )
 
 internal fun Query.SortOrder.toJson(): String = when (this) {

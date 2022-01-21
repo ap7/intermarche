@@ -50,8 +50,8 @@ fun ShopListItem(
                 modifier = Modifier
                     .fillMaxHeight(),
                 url = shop.images.mainImageUrl,
-                placeholderRes = R.drawable.bg_product_placeholder,
-                errorRes = R.drawable.bg_product_placeholder,
+                placeholderRes = R.drawable.ic_product_error,
+                errorRes = R.drawable.ic_product_error,
                 contentScale = ContentScale.FillHeight
             )
 

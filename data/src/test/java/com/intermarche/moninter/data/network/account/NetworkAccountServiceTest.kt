@@ -302,7 +302,8 @@ class NetworkAccountServiceTest {
             isCreatingLoyaltyCard = false,
             loyaltyCardStatus = 0,
             addressValidationDate = null,
-            emailValidationDate = null
+            emailValidationDate = null,
+            addressValidationStatus = 4
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
@@ -356,7 +357,8 @@ class NetworkAccountServiceTest {
             isCreatingLoyaltyCard = false,
             loyaltyCardStatus = 0,
             addressValidationDate = null,
-            emailValidationDate = null
+            emailValidationDate = null,
+            addressValidationStatus = 4
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()

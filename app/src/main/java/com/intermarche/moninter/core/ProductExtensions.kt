@@ -8,7 +8,6 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency as defaultCurrency
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.domain.product.price
@@ -75,7 +74,9 @@ fun decoratePrice(
                 if (floatIndex != -1) floatIndex else 0,
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
-            product?.benefit?.let { withColor(resources.getColor(R.color.red500)) }
+            if (product?.benefits?.isNotEmpty() == true || product?.strikethroughPrice != null) {
+                withColor(resources.getColor(R.color.red500))
+            }
         }
     }
 }
@@ -98,43 +99,6 @@ fun decoratePriceMkp(
             )
             if (hasDiscount) {
                 withColor(resources.getColor(R.color.red500))
-            }
-        }
-    }
-}
-
-fun decorateDiscountTwoShoppingCart(
-    price: Double,
-    locale: Locale,
-    currency: Currency = defaultCurrency,
-    resources: AndroidResources
-): Spannable {
-    return PriceFormatter.format(locale, currency, price).let {
-        val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
-        SpannableStringBuilder(it).apply {
-            setSpan(StyleSpan(Typeface.BOLD), 0, it.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-            append(" ")
-            append(resources.getString(R.string.benifets_two_cart))
-        }
-    }
-}
-
-fun decorateTotalCartPrice(
-    price: Double?,
-    locale: Locale,
-    currency: Currency = com.intermarche.moninter.core.currency,
-    pricePorpotion: Float
-): Spannable? {
-    return price?.let {
-        PriceFormatter.format(locale, currency, it).let {
-            val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
-            SpannableStringBuilder(it).apply {
-                setSpan(
-                    RelativeSizeSpan(pricePorpotion),
-                    0,
-                    if (floatIndex != -1) floatIndex else 0,
-                    Spannable.SPAN_INCLUSIVE_EXCLUSIVE
-                )
             }
         }
     }

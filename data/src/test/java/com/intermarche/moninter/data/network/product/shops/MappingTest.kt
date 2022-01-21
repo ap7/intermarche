@@ -64,12 +64,18 @@ class MappingTest {
         FeatureFlippingLocal.init(mockPreferences)
         val productResponse = data.json.product
         val unavailableProductWithoutPromoResponse =
-            data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
+            data.json.product.copy(
+                stock = 0,
+                benefits = emptyList(),
+                price = 3.0,
+                strikethroughPrice = null
+            )
 
-        val expectedProduct = data.domain.product
+        val expectedProduct = data.domain.product.copy(strikethroughPrice = null)
         val expectedUnavailableProductWithoutPromo = expectedProduct.copy(
             stock = 0,
             benefits = emptyList(),
+            initialPrice = 3.0,
             benefitsJson = "{\"avantages\":[]}"
         )
         val expectedProducts = listOf(expectedProduct, expectedUnavailableProductWithoutPromo)

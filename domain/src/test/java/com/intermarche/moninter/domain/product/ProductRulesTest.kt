@@ -161,4 +161,43 @@ class ProductRulesTest {
         assertThat(price).isEqualTo(0.77)
         assertThat(initialPrice).isEqualTo(1.54)
     }
+
+    @Test
+    fun should_hasUnitDiscount_be_true_when_we_have_strikethroughPrice() {
+        val product =
+            data.puProduct.copy(
+                benefits = emptyList(),
+                initialPrice = 10.0,
+                strikethroughPrice = 11.0
+            )
+        assertThat(product.hasUnitDiscount).isTrue()
+    }
+    @Test
+    fun should_hasUnitDiscount_be_true_when_we_dont_have_strikethroughPrice_and_benefits_zero() {
+        val product3 =
+            data.puProduct.copy(
+                benefits = listOf(
+                    ImmediateReduction(
+                        type = BenefitType.AMOUNT,
+                        value = null,
+                        amount = 0.0,
+                        expirationDate = ZonedDateTime.now().plusDays(1),
+                        maxAllowedCount = 99
+                    )
+                ),
+                initialPrice = 10.0
+            )
+        assertThat(product3.hasUnitDiscount).isFalse()
+    }
+
+    @Test
+    fun should_hasUnitDiscount_be_false_when_we_dont_have_strikethroughPrice_and_no_benefits() {
+        val product2 =
+            data.puProduct.copy(
+                benefits = emptyList(),
+                initialPrice = 10.0,
+                strikethroughPrice = null
+            )
+        assertThat(product2.hasUnitDiscount).isFalse()
+    }
 }

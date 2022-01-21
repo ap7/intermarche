@@ -47,10 +47,16 @@ internal fun ProductJson.toProduct(
     } ?: emptyList()
 
     val benefitsJson = buildGson().toJson(ItemInfoJson(this.benefits ?: emptyList()))
-
+    val hasDiscount = benefits.firstOrNull { it.isDiscount } != null
     val initialPrice = marketPlace?.offers?.firstOrNull {
         marketPlace.offerId == it.offerId
-    }?.prixBarre ?: strikethroughPrice.nullIfZero() ?: price
+    }?.prixBarre ?: kotlin.run {
+        if (hasDiscount) {
+            this.strikethroughPrice.nullIfZero() ?: price
+        } else {
+            price
+        }
+    }
 
     val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 
@@ -112,13 +118,20 @@ internal fun ProductJson.toProduct(
         libelleGrammage = libelleGrammage,
         isRecommended = isRecommended,
         provider = provider,
-        strikethroughPrice = null,
+        strikethroughPrice = mapStrikethroughPrice(hasDiscount),
         category = category,
         francoScore = francoScore,
         tracking = tracking?.toDomain() ?: trackingCode?.let {
             Tracking(type = "PREDIGGO", code = it)
         }
     )
+}
+
+private fun ProductJson.mapStrikethroughPrice(hasDiscount: Boolean): Double? {
+    return if (hasDiscount) null
+    else {
+        strikethroughPrice.nullIfZero()
+    }
 }
 
 fun List<ProductJson>.toProducts(
@@ -135,7 +148,7 @@ fun List<ProductJson>.toProducts(
         .toList()
 }
 
-private fun Double?.nullIfZero(): Double? = when (this) {
+fun Double?.nullIfZero(): Double? = when (this) {
     null, 0.0 -> null
     else -> this
 }

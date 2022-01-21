@@ -372,6 +372,7 @@ class Data {
             shelveId = 15,
             familyId = 18,
             isAvailableInStore = true,
+            strikethroughPrice = null,
             marketPlace = null,
             offers = emptyList(),
             isMarketPlace = false,

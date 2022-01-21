@@ -25,7 +25,7 @@ class MappingTest {
 
     @Test
     fun should_map_productjson_to_product() {
-        Truth.assertThat(data.json.product.toProduct()).isEqualTo(data.domain.puProduct)
+        assertThat(data.json.product.toProduct()).isEqualTo(data.domain.puProduct)
     }
 
     @Test
@@ -146,6 +146,7 @@ class MappingTest {
         )
         val expected = data.domain.puProduct.copy(
             initialPrice = 20.0,
+            strikethroughPrice = null,
             benefits = listOf(data.domain.amountImmediateReduction)
         )
         // When
@@ -163,9 +164,12 @@ class MappingTest {
             benefits = listOf(data.json.unkownTypeBenefit)
         )
         val expected = data.domain.puProduct.copy(
-            initialPrice = 20.0,
+            initialPrice = 10.0,
+            strikethroughPrice = 20.0,
             benefits = emptyList(),
-            benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\",\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}"
+            benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\"," +
+                "\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\"," +
+                "\"maxDeclenchement\":3}]}"
         )
         // When
         val product = json.toProduct()
@@ -184,6 +188,7 @@ class MappingTest {
         val expected = data.domain.puProduct.copy(
             initialPrice = 10.0,
             benefits = emptyList(),
+            strikethroughPrice = null,
             benefitsJson = "{\"avantages\":[]}"
         )
         // When
@@ -367,6 +372,7 @@ class MappingTest {
     /**
      * @since 2018-11-29 : real example in prod, product price is 0€
      */
+    @Suppress("LongMethod")
     @Test
     fun should_parse_product_correctly_when_it_is_PUP_with_discount_PER() {
         // Given
@@ -390,7 +396,8 @@ class MappingTest {
             "      \"conditionnement\": \"la brique de 750 g\",\n" +
             "      \"prix\": 0.7700,\n" +
             "      \"images\": [\n" +
-            "        \"https://driveimg1.intermarche.com/fr/Ressources/images/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n" +
+            "        \"https://driveimg1.intermarche.com/fr/Ressources/images" +
+            "/produit/zoom/FB28FD39570923E3816018881A475DAE.jpg\"\n" +
             "      ],\n" +
             "      \"privateData\": \"{\\\"nfProductId\\\":28703}\",\n" +
             "      \"prixBarre\": 1.5400,\n" +
@@ -401,7 +408,8 @@ class MappingTest {
             "      \"collectorPartenaire\": true,\n" +
             "      \"libelleVignette\": \"NoëXXL\",\n" +
             "      \"vignetteCollector\": 1,\n" +
-            "      \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images/publication/16916.png\",\n" +
+            "      \"pictoCollector\": \"https://driveimg1.intermarche.com/fr/Ressources/images" +
+            "/publication/16916.png\",\n" +
             "      \"pictogrammes\": [],\n" +
             "      \"avantages\": [\n" +
             "        {\n" +
@@ -472,5 +480,23 @@ class MappingTest {
         // Then
         assertEquals(product.tracking?.code, "code_old")
         assertEquals(product.tracking?.type, "PREDIGGO")
+    }
+
+    @Test
+    fun should_drop_strikethroughPrice_when_is_equal_zero() {
+        val productJson = data.json.product.copy(
+            strikethroughPrice = 0.0
+        )
+        val product = productJson.toProduct()
+        Truth.assertThat(product.strikethroughPrice).isNull()
+    }
+
+    @Test
+    fun should_drop_strikethroughPrice_when_we_have_a_benefit() {
+        val productJson = data.json.product.copy(
+            strikethroughPrice = 10.0
+        )
+        val product = productJson.toProduct()
+        Truth.assertThat(product.strikethroughPrice).isNull()
     }
 }

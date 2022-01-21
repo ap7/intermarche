@@ -294,6 +294,22 @@ class ProductExtensionsTest {
     }
 
     @Test
+    fun should_compute_initial_price_if_discount_not_present_but_has_strikethrough_price() {
+        // given
+        val product = defaultProduct.copy(
+            initialPrice = 37.00,
+            benefits = emptyList(),
+            strikethroughPrice = 38.00
+        )
+        val expected = "38,00 €"
+        // when
+        val totalPriceBeforeDiscount =
+            product.decoratePriceBeforeDiscount(Locale.FRANCE, currency, 1)
+        // then
+        Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
+    }
+
+    @Test
     fun should_compute_initial_price_if_discount_present_and_product_pvi() {
         // IF pvi has discount the initial price is regular price without discount.
         // given

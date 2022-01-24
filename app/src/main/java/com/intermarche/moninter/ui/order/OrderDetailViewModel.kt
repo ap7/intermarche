@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.order
 
-import com.intermarche.moninter.analytics.TagContext
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.round
@@ -13,22 +14,17 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class OrderDetailViewModel(
     private val userProfile: UserProfile,
     private val orderPlacedRepository: OrdersPlacedRepository,
     private val userStoresManager: UserStoresManager,
-    override val shoppingCart: ShoppingCart,
-    userSession: UserSession,
-    tagContext: TagContext
-) : QuantityUpdateViewModel(
-    shoppingCart,
-    userSession = userSession,
-    tagContext = tagContext
-) {
+    val quantityUpdateUseCase: QuantityUpdateUseCase
+) : ViewModel() {
 
     private var fullScreenWasShown = false
 
@@ -85,7 +81,17 @@ class OrderDetailViewModel(
             .subscribeOn(ItmSchedulers.io())
     }
 
-    fun syncCart() {
-        return shoppingCart.syncCart()
+    fun reorder(order: OrderPlaced): List<Pair<Product, Int>> {
+        // Insert quantity events into database
+        val ordersToAdd = order.items.mapNotNull { item ->
+            item.product?.let {
+                it to item.quantityIncrementCount
+            }
+        }
+
+        viewModelScope.launch(Dispatchers.IO) {
+            quantityUpdateUseCase.addAllToCart(ordersToAdd)
+        }
+        return ordersToAdd
     }
 }

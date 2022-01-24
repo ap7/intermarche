@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -141,6 +142,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
 
 @Suppress("LargeClass")
 @Module
@@ -218,9 +220,18 @@ class DomainModule {
     fun provideShoppingCart(
         localShoppingCartRepository: ShoppingCartRepository,
         shoppingCartSyncer: ShoppingCartSyncer,
-        userSession: UserSession
+        userSession: UserSession,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        @BackgroundDispatcher
+        backgroundDispatcher: CoroutineDispatcher
     ): ShoppingCart {
-        return ShoppingCart(localShoppingCartRepository, shoppingCartSyncer, userSession)
+        return ShoppingCart(
+            localShoppingCartRepository,
+            shoppingCartSyncer,
+            userSession,
+            quantityUpdateUseCase,
+            backgroundDispatcher
+        )
     }
 
     /* *********************************************
@@ -830,4 +841,12 @@ class DomainModule {
         userProfile,
         accountService
     )
+
+    @Provides
+    @Singleton
+    fun provideQuantityUpdateUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        userSession: UserSession,
+        syncer: ShoppingCartSyncer
+    ) = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
 }

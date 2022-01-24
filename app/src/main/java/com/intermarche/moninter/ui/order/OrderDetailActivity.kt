@@ -213,24 +213,23 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         }
     }
 
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private fun addProductsToCart() {
-        // Insert quantity events into database
-        order.items.map {
-            it.product?.let { prod ->
-                viewModel.updateItemQuantity(prod, it.quantityIncrementCount, withSync = false)
+        try {
+            val addedItems = viewModel.reorder(order)
+            addedItems.forEach { (product, quantity) ->
                 tagManager.sendAddToCartECom(
-                    product = prod,
-                    newQuantity = it.quantityIncrementCount,
+                    product = product,
+                    newQuantity = quantity,
                     oldQuantity = 0,
                     context = this,
                     form = HISTORIC
                 )
             }
+        } catch (e: Exception) {
+            displaySnackbar(R.string.error_operation_failed)
         }
-        synchronizeCart()
-    }
 
-    private fun synchronizeCart() {
         // Inform previous activity to display snackBar for cart redirection
         setResult(
             Activity.RESULT_OK,
@@ -238,8 +237,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 putExtra(EXTRA_SYNC_CART_RESULT, true)
             }
         )
-        // Sync Cart
-        viewModel.syncCart()
         finish()
     }
 

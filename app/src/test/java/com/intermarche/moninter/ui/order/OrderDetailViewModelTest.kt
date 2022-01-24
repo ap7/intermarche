@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
@@ -18,7 +18,7 @@ class OrderDetailViewModelTest {
     private lateinit var viewModel: OrderDetailViewModel
     private lateinit var ordersPlacedRepository: OrdersPlacedRepository
     private lateinit var userStoresManager: UserStoresManager
-    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
     private lateinit var userProfile: UserProfile
     private val orderWithNoAvailableProducts = Data().domain.orders[0]
     private val orderWithAvailableProducts = Data().domain.orders[1]
@@ -28,14 +28,12 @@ class OrderDetailViewModelTest {
         userProfile = fullMock()
         ordersPlacedRepository = mock()
         userStoresManager = mock()
-        shoppingCart = mock()
+        quantityUpdateUseCase = mock()
         viewModel = OrderDetailViewModel(
             userProfile,
             ordersPlacedRepository,
             userStoresManager,
-            shoppingCart,
-            mock(),
-            tagContext = mock()
+            quantityUpdateUseCase
         )
     }
 

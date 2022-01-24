@@ -39,6 +39,11 @@ interface UserShoppingCartRepository {
     val isPresentAlcoholProduct: Boolean
 
     /**
+     * List of the current batch products present in cart.
+     */
+    val lotListProducts: MutableList<SynchronizedItems.LotProductItem>
+
+    /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
      *
      * idProduct(itemId) is the identifier of every product in new cart

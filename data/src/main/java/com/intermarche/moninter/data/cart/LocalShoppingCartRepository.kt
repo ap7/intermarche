@@ -97,6 +97,8 @@ class LocalShoppingCartRepository(
     override val isPresentAlcoholProduct: Boolean
         get() = dao.isAlcoholPresentProduct
 
+    override val lotListProducts: MutableList<SynchronizedItems.LotProductItem> = mutableListOf()
+
     private fun getAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", countryLocale)

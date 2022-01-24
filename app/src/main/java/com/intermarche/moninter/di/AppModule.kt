@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -499,17 +500,13 @@ class AppModule(private val application: Application) {
         userProfile: UserProfile,
         ordersPlacedRepository: OrdersPlacedRepository,
         userStoresManager: UserStoresManager,
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
-        tagContext: TagContext
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): OrderDetailViewModel {
         return OrderDetailViewModel(
             userProfile = userProfile,
             orderPlacedRepository = ordersPlacedRepository,
             userStoresManager = userStoresManager,
-            shoppingCart = shoppingCart,
-            userSession = userSession,
-            tagContext = tagContext
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 

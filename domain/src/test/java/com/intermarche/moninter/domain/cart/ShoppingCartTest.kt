@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import kotlinx.coroutines.test.TestCoroutineDispatcher
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,12 +49,17 @@ class ShoppingCartTest {
     lateinit var userSession: UserSession
 
     @Mock
+    lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
+    @Mock
     lateinit var sharedPreferences: SharedPreferences
     private val localShoppingCart by lazy {
         ShoppingCart(
             shoppingCartRepository = cartRepository,
             syncer = syncer,
-            userSession = userSession
+            userSession = userSession,
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            backgroundDispatcher = TestCoroutineDispatcher()
         )
     }
     val syncCartAction = {

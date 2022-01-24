@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Maybe
 import io.reactivex.Single
+import io.reactivex.SingleSource
 import org.threeten.bp.ZonedDateTime
 
 class AccountAdvantagesUseCase(
@@ -40,9 +41,7 @@ class AccountAdvantagesUseCase(
                 account.loyaltyCard == null -> LoyaltyStatus.None
                 else -> LoyaltyStatus.Card(account)
             }
-        }.switchIfEmpty {
-            LoyaltyStatus.SignedOut
-        }.toSingle()
+        }.switchIfEmpty(SingleSource { LoyaltyStatus.SignedOut })
     }
 
     fun getLoyaltyInfos(account: Account): Single<LoyaltyState> {

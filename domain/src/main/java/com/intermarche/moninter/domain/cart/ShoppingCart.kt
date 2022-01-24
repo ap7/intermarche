@@ -29,6 +29,12 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.rxCompletable
+import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 
@@ -39,7 +45,9 @@ import timber.log.Timber
 class ShoppingCart(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val syncer: ShoppingCartSyncer,
-    private val userSession: UserSession
+    private val userSession: UserSession,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher
 ) : Iterable<Item> {
 
     /**
@@ -163,7 +171,7 @@ class ShoppingCart(
     var lastValorisationForCarts = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
 
     var detailsPaniers: DetailsPaniers? = null
-    var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
+    val lotListProducts: MutableList<LotProductItem> = shoppingCartRepository.lotListProducts
 
     fun isPresentAlcoholProduct(): Boolean = shoppingCartRepository.isPresentAlcoholProduct
 
@@ -305,45 +313,13 @@ class ShoppingCart(
         action: (() -> Unit)? = null,
         offerId: String?
     ) {
-        if (withSync) {
-            if (offerId == null) {
-                shoppingCartRepository.addProductToCart(product, units) { syncCart() }
-            } else {
-                shoppingCartRepository.addMkpProductToCart(
-                    product = product,
-                    offerId = offerId,
-                    quantityDiff = units,
-                    isUserConnected = userSession.isSignedIn(),
-                    onSuccess = { syncCart() }
-                )
-            }
-        } else {
-            action?.let {
-                if (offerId == null) {
-                    shoppingCartRepository.addProductToCart(product, units) {
-                        it.invoke()
-                    }
-                } else {
-                    shoppingCartRepository.addMkpProductToCart(
-                        product = product,
-                        offerId = offerId,
-                        quantityDiff = units,
-                        isUserConnected = userSession.isSignedIn(),
-                        onSuccess = { it.invoke() }
-                    )
-                }
-            } ?: kotlin.run {
-                if (offerId == null) {
-                    shoppingCartRepository.addProductToCart(product, units)
-                } else {
-                    shoppingCartRepository.addMkpProductToCart(
-                        product = product,
-                        offerId = offerId,
-                        quantityDiff = units,
-                        onSuccess = null,
-                        isUserConnected = userSession.isSignedIn()
-                    )
-                }
+        val productToAdd = offerId?.let { product.copy(itemId = offerId) } ?: product
+        GlobalScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.addToCartNoSync(productToAdd, units)
+            if (withSync) {
+                syncCart()
+            } else withContext(Dispatchers.Main) {
+                action?.invoke()
             }
         }
     }
@@ -354,25 +330,13 @@ class ShoppingCart(
         observer: CompletableObserver,
         offerId: String?
     ) {
-        if (offerId != null) {
-            shoppingCartRepository.addMkpProductToCart(
-                product,
-                offerId,
-                units,
-                isUserConnected = userSession.isSignedIn(),
-                onSuccess = {
-                    syncBlocking()
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe(observer)
-                }
-            )
-        } else {
-            shoppingCartRepository.addProductToCart(product, units) {
-                syncBlocking()
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(observer)
-            }
+        val productToAdd = offerId?.let { product.copy(itemId = offerId) } ?: product
+        rxCompletable(backgroundDispatcher) {
+            quantityUpdateUseCase.addToCartNoSync(productToAdd, units)
         }
+            .andThen(syncBlocking())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(observer)
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {
@@ -419,7 +383,7 @@ class ShoppingCart(
 
     @SuppressLint("CheckResult")
     fun syncCart(observer: CompletableObserver? = null) {
-        if (syncer.valorizationNeeded.value || observer != null) {
+        if (syncer.valorizationNeeded.value == true || observer != null) {
             syncForCheckout().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(

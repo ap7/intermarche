@@ -60,7 +60,7 @@ class RetailMediaRepositoryImp(
             items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)
             };u3=${items.joinToString(SEPARATOR_TAG) { it.product.price.toString() }};u4=${
             items.map { it.product.brand }.joinToString(SEPARATOR_TAG)
-            };u5=$${
+            };u5=${
             items.map { it.product.label }.joinToString(SEPARATOR_TAG)
             };u6=${
             items.map { it.price }.joinToString(SEPARATOR_TAG)

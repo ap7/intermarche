@@ -17,6 +17,8 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
@@ -58,10 +60,12 @@ class ProductFamilyFragment :
     private lateinit var universeName: String
     private var universeId by Delegates.notNull<Int>()
 
-    override val luckyCartPosition: Int = 5
-    override val luckyCartRepeatAfter: Int = 30
+    override val luckyCartPosition: Int = LUCKY_CART_BANNER_POSITION
+    override val luckyCartRepeatAfter: Int = LUCKY_CART_REPEAT_AFTER
 
-    private val activityViewModel: ProductFamiliesViewModel? by lazy { (activity as ProductFamiliesActivity?)?.viewModel }
+    private val activityViewModel: ProductFamiliesViewModel? by lazy {
+        (activity as ProductFamiliesActivity?)?.viewModel
+    }
     private var dyptiqueViewModel: DyptiqueViewModel? = null
 
     val compositeDisposable = CompositeDisposable()

@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.ALCOHOL_BANNER
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.BUTTERFLY
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.LUCKY_CART
@@ -125,11 +126,11 @@ class ProductListAdapter(
 
     fun setButterFly(butterFlyModel: ButterFlyModel?) {
         this.butterFlyModel = butterFlyModel
-        if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
-            if (models[CRITEO_BANNER_POSITION] is ButterFlyModel) {
-                if (butterFlyModel == null) models.removeAt(CRITEO_BANNER_POSITION) else models[CRITEO_BANNER_POSITION] =
+        if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
+            if (models[DYPTIQUE_BANNER_POSITION] is ButterFlyModel) {
+                if (butterFlyModel == null) models.removeAt(DYPTIQUE_BANNER_POSITION) else models[DYPTIQUE_BANNER_POSITION] =
                     butterFlyModel
-                notifyItemChanged(CRITEO_BANNER_POSITION)
+                notifyItemChanged(DYPTIQUE_BANNER_POSITION)
             } else {
                 attachButterFly()
             }
@@ -143,8 +144,8 @@ class ProductListAdapter(
 
     private fun attachButterFly() {
         butterFlyModel?.let {
-            if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
-                models.add(CRITEO_BANNER_POSITION, it)
+            if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
+                models.add(DYPTIQUE_BANNER_POSITION, it)
             }
             notifyDataSetChanged()
         }
@@ -263,8 +264,8 @@ class ProductListAdapter(
         }
 
         dyptiqueViewModel?.let {
-            if (models.size >= (CRITEO_BANNER_POSITION + 1)) {
-                this.models.add(CRITEO_BANNER_POSITION, it)
+            if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
+                this.models.add(DYPTIQUE_BANNER_POSITION, it)
             }
         }
 
@@ -535,7 +536,6 @@ class ProductListAdapter(
     }
 
     companion object {
-        const val CRITEO_BANNER_POSITION = 3
         private fun addOnProductClickListener(
             itemClickListener: ItemCallBacks?,
             position: Int,

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.order
 
+import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.order.entity.CancelMkpItemRequest
 import com.intermarche.moninter.data.network.order.entity.CancelMkpOrderRequest
 import com.intermarche.moninter.domain.cart.CatalogType
@@ -7,10 +8,12 @@ import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
-import io.reactivex.Completable
 import io.reactivex.Single
 
-class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedApi, val days: String) :
+class PagedOrderPlacedRepositoryImpl(
+    private val ordersPlacedApi: OrdersPlacedApi,
+    val days: String
+) :
     PagedOrderPlacedRepository {
     override fun getNextPage(
         accountId: String,
@@ -38,26 +41,25 @@ class PagedOrderPlacedRepositoryImpl(private val ordersPlacedApi: OrdersPlacedAp
         days: String
     ): Single<OrderPlacedV2Created> {
         return ordersPlacedApi.fetchMkpOrderDetailsOrderPage(customerID, subOrderId).map {
-            (it.toDomain(days) as OrderPlacedV2Created?).let { it -> it }
+            it.toDomain(days) as OrderPlacedV2Created
         }
     }
 
-    override fun cancelMkpOrder(
+    override suspend fun cancelMkpOrder(
         customerId: String,
         subOrderId: String,
         items: List<Item>
-    ): Completable {
-        return Single.fromCallable {
-            CancelMkpOrderRequest(
-                items = items.map {
-                    CancelMkpItemRequest(id = it.id, price = it.price, quantity = it.quantity)
-                }
-            )
-        }.flatMapCompletable { products ->
+    ): Result<Unit> {
+        val request = CancelMkpOrderRequest(
+            items = items.map {
+                CancelMkpItemRequest(id = it.id, price = it.price, quantity = it.quantity)
+            }
+        )
+        return executeSafeApiResponse {
             ordersPlacedApi.cancelMkpOrder(
                 accountId = customerId,
                 subOrderId = subOrderId,
-                request = products
+                request = request
             )
         }
     }

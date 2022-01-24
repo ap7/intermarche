@@ -1,20 +1,25 @@
 package com.intermarche.moninter.data.network.order
 
+import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.order.entity.CancelMkpItemRequest
 import com.intermarche.moninter.data.network.order.entity.CancelMkpOrderRequest
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.given
-import io.reactivex.Completable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import retrofit2.Response
 
+@ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class PagedOrderPlacedRepositoryImplTest {
 
@@ -43,13 +48,6 @@ class PagedOrderPlacedRepositoryImplTest {
     @Before
     fun setUp() {
         repository = PagedOrderPlacedRepositoryImpl(ordersPlacedApi, "days")
-        given(
-            ordersPlacedApi.cancelMkpOrder(
-                any(),
-                any(),
-                any()
-            )
-        ).willReturn(Completable.complete())
     }
 
     @After
@@ -58,41 +56,44 @@ class PagedOrderPlacedRepositoryImplTest {
     }
 
     @Test
-    fun testCancelMkpOrderShouldComplete() {
+    fun testCancelMkpOrderShouldSuccess() = runBlockingTest {
+        given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willReturn(
+            Response.success(Unit)
+        )
+
         val expectedRequest = CancelMkpOrderRequest(listOf(expectedRequestItem))
-        val testObserver = repository.cancelMkpOrder(
+        val result = repository.cancelMkpOrder(
             customerId = "customerId",
             subOrderId = "OrderId",
             items = listOf(itemFixture)
-        ).test()
-
+        )
         verify(ordersPlacedApi).cancelMkpOrder(
             accountId = "customerId",
             subOrderId = "OrderId",
             request = expectedRequest
         )
-        testObserver.assertSubscribed().assertComplete()
+        Truth.assertThat(result.isSuccess).isTrue()
     }
 
     @Test
-    fun testCancelMkpOrderWhenApiErrorShouldReturnError() {
-
-        given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willReturn(
-            Completable.error(NullPointerException())
+    fun testCancelMkpOrderWhenApiErrorShouldReturnError() = runBlockingTest {
+        given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willThrow(
+            NullPointerException()
         )
 
         val expectedRequest = CancelMkpOrderRequest(listOf(expectedRequestItem))
-        val testObserver = repository.cancelMkpOrder(
+        val result = repository.cancelMkpOrder(
             customerId = "customerId",
             subOrderId = "OrderId",
             items = listOf(itemFixture)
-        ).test()
-
+        )
         verify(ordersPlacedApi).cancelMkpOrder(
             accountId = "customerId",
             subOrderId = "OrderId",
             request = expectedRequest
         )
-        testObserver.assertSubscribed().assertError { it is NullPointerException }
+        Truth.assertThat(result.isFailure).isTrue()
+        Truth.assertThat(result.exceptionOrNull()).isInstanceOf(UnexpectedException::class.java)
+        Truth.assertThat(result.exceptionOrNull()?.cause).isInstanceOf(java.lang.NullPointerException::class.java)
     }
 }

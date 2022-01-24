@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.cart.CatalogType.MKP
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
-import io.reactivex.Completable
 import io.reactivex.Single
 
 class OrderPlacedPageUseCase(
@@ -32,9 +31,9 @@ class OrderPlacedPageUseCase(
         } ?: Single.error(NoAccountFound())
     }
 
-    fun cancelMkpOrder(order: OrderPlacedV2Created): Completable {
+    suspend fun cancelMkpOrder(order: OrderPlacedV2Created): Result<Unit> {
         return userProfile.getAuthProfile()?.accountId?.let {
             pagedOrderPlacedRepository.cancelMkpOrder(it, order.id, order.items)
-        } ?: Completable.error(NoAccountFound())
+        } ?: Result.failure(NoAccountFound())
     }
 }

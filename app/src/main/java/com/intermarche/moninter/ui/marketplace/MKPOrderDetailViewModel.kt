@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +18,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.shouldShowDateIndicative
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -36,8 +38,10 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.rxkotlin.subscribeBy
 import java.util.Currency
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -66,7 +70,9 @@ class MKPOrderDetailViewModel(
     userSession: UserSession,
     override val tagContext: TagContext,
     val order: OrderPlacedV2Created,
-    private val orderPlacedPagUseCase: OrderPlacedPageUseCase
+    private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(shoppingCart, userSession = userSession, tagContext) {
 
     val listItemsBoughtMKP = ObservableArrayList<AutobindedViewModel>()
@@ -89,16 +95,15 @@ class MKPOrderDetailViewModel(
             )
         }
 
-        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(order.id, resources.getString(R.string.days))
+        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(
+            order.id,
+            resources.getString(R.string.days)
+        )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
-                { it ->
-                    it.shippingDetails?.urlTracking?.let { it1 ->
-                        urlTrackingForParcel.set(
-                            it1
-                        )
-                    }
+                {
+                    it.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
                 }, {
                 Timber.e(it)
             }
@@ -161,19 +166,16 @@ class MKPOrderDetailViewModel(
     }
 
     fun cancelMkpOrder() {
-        disposablesMkpOrderDetails += orderPlacedPagUseCase.cancelMkpOrder(order)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe {
-                isCancelOrderInProgress.set(true)
-            }.doAfterTerminate {
+        isCancelOrderInProgress.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            orderPlacedPagUseCase.cancelMkpOrder(order).onSuccess {
+                _onEvent.postValue(CancelMkpOrderSuccess)
+            }.onFailure {
+                _onEvent.postValue(CancelMkpOrderFail)
+            }.also {
                 isCancelOrderInProgress.set(false)
             }
-            .subscribeBy(onError = {
-                _onEvent.value = CancelMkpOrderFail
-            }, onComplete = {
-                _onEvent.value = CancelMkpOrderSuccess
-            })
+        }
     }
 
     fun syncCart() {

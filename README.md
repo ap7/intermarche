@@ -28,13 +28,54 @@
    flutter pub get
    ```
 
-###  Libraries
+### Code Style
+
+For code style we are using [Ktlint](https://ktlint.github.io/) witch enhance code clarity and community conventions.
+The integration of Ktlint is implemented through [gradle plugin](https://github.com/JLLeitschuh/ktlint-gradle)
+
+* To activate Ktlint on your Android Studio execute the task:
+
+```
+./gradlew ktlintApplyToIdeaGlobally
+```
+
+* It is recommanded to add the format task as a git pre-commit hook
+
+```
+./gradlew addKtlintFormatGitPreCommitHook
+```
+
+To check source code format we can execute the task
+
+```
+./gradlew ktlintCheck
+```
+
+To try to format automatically all sources files we could execute the task
+
+```
+./gradlew ktlintFormat
+```
+
+### Static code analysis
+
+We are using [Detekt]("https://detekt.github.io/detekt/") tool for static code analysis. 
+Please install [Detekt Android Studio plugin]("https://plugins.jetbrains.com/plugin/10761-detekt") from plugin market place. 
+From AS preferences, tools, detekt settings enable detekt plugin and make sure to add link to configuration file.(**_replace_with_your_project_path_**/config/detekt/detekt.yml)
+
+> **Note**: To run static code analysis, you have to run the task
+>```
+>./gradlew detekt
+>```
+
+### Libraries
+
 * [Kotlin](https://kotlinlang.org/)
 * [RxJava](https://github.com/ReactiveX/RxJava)
 * [Retrofit](https://square.github.io/retrofit/)
 * [Dagger](https://google.github.io/dagger/)
 * [Databinding](https://developer.android.com/topic/libraries/data-binding/)
-
+* [Coroutines](https://kotlinlang.org/docs/coroutines-guide.html)
 
 ## Running the tests
 In order to run only "latest" flavor test, you can use this command to run tests

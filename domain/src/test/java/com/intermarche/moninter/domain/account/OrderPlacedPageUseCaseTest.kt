@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.account
 
+import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Data.orderPlacedPageResultFixture
@@ -11,6 +13,8 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -23,8 +27,16 @@ import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 
+@ExperimentalCoroutinesApi
 @RunWith(RobolectricTestRunner::class)
 class OrderPlacedPageUseCaseTest {
+
+    companion object {
+        private const val ACCESS_TOKEN = "token"
+        private const val ACCOUNT_ID = "accountId"
+        private const val SUBORDER_ID = "subOrderId"
+        private const val DAYS = "DAYS"
+    }
 
     @Mock
     private lateinit var pagedOrderPlacedRepository: PagedOrderPlacedRepository
@@ -40,7 +52,7 @@ class OrderPlacedPageUseCaseTest {
     fun setUp() {
         closeable = MockitoAnnotations.openMocks(this)
         given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile("token", "accountId")
+            AuthProfile(ACCESS_TOKEN, ACCOUNT_ID)
         )
         given(
             pagedOrderPlacedRepository.getNextPage(
@@ -55,9 +67,9 @@ class OrderPlacedPageUseCaseTest {
         )
         given(
             pagedOrderPlacedRepository.getOrderInfos(
-                customerID = "accountId",
-                subOrderId = "subOrderId",
-                days = "days"
+                customerID = ACCOUNT_ID,
+                subOrderId = SUBORDER_ID,
+                days = DAYS
             )
         ).willReturn(Single.just(orderPlacedV2CreatedFixture))
     }
@@ -93,7 +105,7 @@ class OrderPlacedPageUseCaseTest {
 
         val testObserver = useCase.getNextPage(1, 10, listOf(MKP)).test()
         verify(pagedOrderPlacedRepository).getNextPage(
-            accountId = "accountId",
+            accountId = ACCOUNT_ID,
             nextPage = 1,
             size = 10,
             catalogTypes = listOf(MKP),
@@ -109,7 +121,7 @@ class OrderPlacedPageUseCaseTest {
 
         val testObserver = useCase.getNextPage(1, 10, listOf(MKP)).test()
         verify(pagedOrderPlacedRepository).getNextPage(
-            accountId = "accountId",
+            accountId = ACCOUNT_ID,
             nextPage = 1,
             size = 10,
             catalogTypes = listOf(MKP),
@@ -125,7 +137,7 @@ class OrderPlacedPageUseCaseTest {
     fun testGetOrderMkpDetailsWhenLoggedOutShouldReturnNoAccountFound() {
         given(userProfile.getAuthProfile()?.accountId).willReturn(null)
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
+        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
         verifyNoInteractions(pagedOrderPlacedRepository)
         verify(userProfile).getAuthProfile()
         testObserver.assertSubscribed().assertError(NoAccountFound::class.java)
@@ -137,11 +149,11 @@ class OrderPlacedPageUseCaseTest {
             Single.error(IllegalStateException())
         )
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
+        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
         verify(pagedOrderPlacedRepository).getOrderInfos(
-            customerID = "accountId",
-            subOrderId = "subOrderId",
-            days = "days"
+            customerID = ACCOUNT_ID,
+            subOrderId = SUBORDER_ID,
+            days = DAYS
         )
 
         verify(userProfile).getAuthProfile()
@@ -151,11 +163,11 @@ class OrderPlacedPageUseCaseTest {
     @Test
     fun testGetOrderMkpDetailsWhenRepositorySuccessShouldReturnData() {
 
-        val testObserver = useCase.getOrderMkpDetails("subOrderId", "days").test()
+        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
         verify(pagedOrderPlacedRepository).getOrderInfos(
-            customerID = "accountId",
-            subOrderId = "subOrderId",
-            days = "days"
+            customerID = ACCOUNT_ID,
+            subOrderId = SUBORDER_ID,
+            days = DAYS
         )
 
         verify(userProfile).getAuthProfile()
@@ -164,6 +176,41 @@ class OrderPlacedPageUseCaseTest {
     }
 
     @Test
-    fun testCancelMkpOrder() {
+    fun testCancelMkpOrderSuccess() = runBlockingTest {
+        given(
+            pagedOrderPlacedRepository.cancelMkpOrder(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(Result.success(Unit))
+        Truth.assertThat(useCase.cancelMkpOrder(orderPlacedV2CreatedFixture).isSuccess).isTrue()
+        verify(pagedOrderPlacedRepository).cancelMkpOrder(
+            customerId = ACCOUNT_ID,
+            subOrderId = orderPlacedV2CreatedFixture.id,
+            items = orderPlacedV2CreatedFixture.items
+        )
+        verify(userProfile).getAuthProfile()
+    }
+
+    @Test
+    fun testCancelMkpOrderFail() = runBlockingTest {
+        given(
+            pagedOrderPlacedRepository.cancelMkpOrder(
+                any(),
+                any(),
+                any()
+            )
+        ).willReturn(Result.failure(NetworkUnavailableException("Message")))
+        val result = useCase.cancelMkpOrder(orderPlacedV2CreatedFixture)
+        Truth.assertThat(result.isFailure).isTrue()
+        Truth.assertThat(result.exceptionOrNull())
+            .isInstanceOf(NetworkUnavailableException::class.java)
+        verify(pagedOrderPlacedRepository).cancelMkpOrder(
+            customerId = ACCOUNT_ID,
+            subOrderId = orderPlacedV2CreatedFixture.id,
+            items = orderPlacedV2CreatedFixture.items
+        )
+        verify(userProfile).getAuthProfile()
     }
 }

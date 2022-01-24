@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.order
 import com.intermarche.moninter.data.network.order.entity.CancelMkpOrderRequest
 import io.reactivex.Completable
 import io.reactivex.Single
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -44,9 +45,9 @@ interface OrdersPlacedApi {
     ): Single<OrderPlacedV2Json>
 
     @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/cancel")
-    fun cancelMkpOrder(
+    suspend fun cancelMkpOrder(
         @Path("customerId") accountId: String,
         @Path("subOrderId") subOrderId: String,
         @Body request: CancelMkpOrderRequest
-    ): Completable
+    ): Response<Unit>
 }

@@ -251,7 +251,7 @@ import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 
-@Module
+@Module(includes = [CoroutineDispatcherModule::class])
 class AppModule(private val application: Application) {
 
     @Provides

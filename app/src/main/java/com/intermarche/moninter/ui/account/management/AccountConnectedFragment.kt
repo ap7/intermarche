@@ -92,6 +92,7 @@ class AccountConnectedFragment : BaseFragment() {
     private val meansOfPaymentGroup by bindView<Group>(R.id.account_item_meansOfPayment_group)
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
     private val consoMieuxView by bindView<View>(R.id.account_item_conso_mieux)
+    private val consoMieuxGroup by bindView<Group>(R.id.consomieux_group)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
     private val progressBar by bindView<View>(R.id.progressBar)
 
@@ -279,6 +280,9 @@ class AccountConnectedFragment : BaseFragment() {
             } else startActivity(AccountDiscountsActivityLegacy.createIntent(it.context))
         }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
+        if (!FeatureFlippingConfig.isEntreeConsomieuxEnabled()) {
+            consoMieuxGroup.go()
+        }
         consoMieuxView.setOnClickListener {
             startActivity(AccountConsoMieuxActivity.createIntent(it.context))
         }

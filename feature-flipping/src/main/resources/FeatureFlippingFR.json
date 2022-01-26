@@ -308,6 +308,11 @@
       "id": "advantages_v2",
       "name": "Avantages V2",
       "isEnabled": true
+    },
+    {
+      "id": "entree_consomieux",
+      "name": "Entrée Consomieux",
+      "isEnabled": true
     }
   ]
 }

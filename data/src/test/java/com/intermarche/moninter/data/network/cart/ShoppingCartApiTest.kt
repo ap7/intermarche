@@ -205,7 +205,7 @@ class ShoppingCartApiTest {
             fileName = fileName,
             pathMatcher = "/panier/v3/paniers/$storeId/synchronize"
         )
-
-    private fun readStringContentFile(fileName: String) = ProductSearchApiTest::class.java
-        .classLoader?.getResource(fileName)?.readText() ?: ""
 }
+
+fun readStringContentFile(fileName: String) = ProductSearchApiTest::class.java
+    .classLoader?.getResource(fileName)?.readText() ?: ""

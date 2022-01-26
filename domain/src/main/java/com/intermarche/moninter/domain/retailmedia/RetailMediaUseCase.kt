@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import timber.log.Timber
 
 class RetailMediaUseCase(
     private val repository: RetailMediaRepository,
@@ -56,7 +57,8 @@ class RetailMediaUseCase(
                 forceLoad = false
             )
                 .map { shop ->
-                    shop.defaultCategoryProducts.filter { it.isAvailable }.count() >= MIN_PRODUCT_AVAILABLE_IN_SHOP
+                    shop.defaultCategoryProducts.filter { it.isAvailable }
+                        .count() >= MIN_PRODUCT_AVAILABLE_IN_SHOP
                 }
                 .onErrorReturn {
                     false
@@ -76,10 +78,14 @@ class RetailMediaUseCase(
             }
     }
 
-    fun sendImpressTag(url: List<String?>): Completable {
+    fun sendUrlsTag(url: List<String?>): Completable {
         return Observable.fromIterable(url.filterNot { it.isNullOrBlank() })
             .flatMapCompletable {
                 uniqueIdGenerator.observeAdvertisingInfo()
+                    .onErrorReturn {
+                        Timber.e(it.toString())
+                        ""
+                    }
                     .flatMapCompletable { userId ->
                         repository.sendUrlTag(it, userId)
                     }

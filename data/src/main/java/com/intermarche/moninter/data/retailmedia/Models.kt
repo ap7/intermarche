@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.retailmedia
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
@@ -12,8 +13,10 @@ const val CAT_2_KEY = "ID_CAT_LEVEL2"
 const val CAT_3_KEY = "ID_CAT_LEVEL3"
 const val CAT_4_KEY = "ID_CAT_LEVEL4"
 const val SEARCH_KEY = "SEARCH"
-const val SEARCH_PLACEMENT_ID = 23369224
-const val FAMILY_PLACEMENT_ID = 23369163
+const val SEARCH_PLACEMENT_ID_RELEASE = 23369224
+const val FAMILY_PLACEMENT_ID_RELEASE = 23369163
+const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
+const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
 
 data class XanderAdsRequestJson(@SerializedName("tags") val tags: List<XanderAdsTagJson>)
 
@@ -47,11 +50,19 @@ fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
     return XanderAdsRequestJson(
         tags = listOf(
             XanderAdsTagJson(
-                id = if (searchKeyword != null) SEARCH_PLACEMENT_ID else FAMILY_PLACEMENT_ID,
+                id = getPlacementID(searchKeyword != null),
                 keywords = requests
             )
         )
     )
+}
+
+fun getPlacementID(isSearch: Boolean): Int {
+    return if (isSearch) {
+        if (BuildConfig.DEBUG) SEARCH_PLACEMENT_ID_DEBUG else SEARCH_PLACEMENT_ID_RELEASE
+    } else {
+        if (BuildConfig.DEBUG) FAMILY_PLACEMENT_ID_DEBUG else FAMILY_PLACEMENT_ID_RELEASE
+    }
 }
 
 data class XanderAdsResponse(@SerializedName("tags") val tags: List<XanderTagResponseJson>?)
@@ -67,13 +78,19 @@ data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
             @SerializedName("impression_trackers") val impressionTrackers: List<String>?,
             @SerializedName("sponsored") val nativeAdJson: String?,
             @SerializedName("icon") val brandImage: ImageJson?,
-            @SerializedName("main_img") val mainImage: ImageJson?
+            @SerializedName("main_img") val mainImage: ImageJson?,
+            @SerializedName("link") val clickTrackersLinksJson: ClickTrackersJson?
         ) {
 
             data class ImageJson(@SerializedName("url") val url: String?)
         }
     }
 }
+
+data class ClickTrackersJson(
+    @SerializedName("url") val mainLink: String?,
+    @SerializedName("click_trackers") val clicktrakersLinks: List<String>? = emptyList()
+)
 
 data class RetailMediaPlacementJson(
     @SerializedName("template") val template: TEMPLATE_RETAIL_MEDIA?,

@@ -24,19 +24,28 @@ class RetailMediaRepositoryImp(
 
     override fun fetchAds(request: RetailMediaRequest): Single<RetailMediaAd> {
         return xanderApi.fetchAdds(request.prepareRequest(), request.userAgent ?: "")
-            .map {
-                val ads = it.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
-                ads?.nativeAdJson?.let {
-                    if (it.isBlank()) {
+            .map { xanderAdsResponse ->
+                val ads = xanderAdsResponse.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
+                ads?.nativeAdJson?.let { nativeAdJson ->
+                    if (nativeAdJson.isBlank()) {
                         null
                     } else {
-                        gson.fromJson(it, RetailMediaPlacementJson::class.java).toDomain()
+                        val clickTrackerLinks = mutableListOf<String>()
+                        ads.clickTrackersLinksJson?.mainLink?.let {
+                            if (it.isNotBlank()) clickTrackerLinks.add(it)
+                        }
+                        ads.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
+                            ?.forEach {
+                                clickTrackerLinks.add(it)
+                            }
+                        gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java).toDomain()
                             ?.let { retailMediaPlacement ->
                                 RetailMediaAd(
                                     brandImageUrl = ads.brandImage?.url,
                                     bannerImageUrl = ads.mainImage?.url,
                                     retailMediaPlacement = retailMediaPlacement,
-                                    impressionTrackers = ads.impressionTrackers
+                                    impressionTrackers = ads.impressionTrackers,
+                                    clickTrackers = if (clickTrackerLinks.isEmpty()) null else clickTrackerLinks.toList()
                                 )
                             }
                     }

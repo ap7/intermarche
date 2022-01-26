@@ -157,10 +157,11 @@ class ProductFamilyFragment :
                                     null
                                 )
                             }
-                        }
+                        },
+                        tagManager = tagManager
                     ).also {
                         productListViewManager.setDyptique(it)
-                        tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                        tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.impressionTrackers)
                     }
                 }, {
                 })

@@ -9,6 +9,7 @@ import androidx.databinding.ObservableField
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -32,6 +33,7 @@ class DyptiqueViewModel(
     shoppingCart: ShoppingCart,
     androidResources: AndroidResources,
     isUserConnected: Boolean,
+    val tagManager: TagManager,
     var dyptiqueListener: DyptiqueListener?,
     override val layout: Int = R.layout.dyptique_layout,
     override val variable: Int = BR.model
@@ -55,6 +57,7 @@ class DyptiqueViewModel(
 
     fun onRedirectionClicked() {
         dyptique.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {
+            tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.clickTrackers)
             dyptiqueListener?.onRedirectionClicked(it)
         }
     }

@@ -1,0 +1,123 @@
+package com.intermarche.moninter.data.retailmedia
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
+import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
+import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
+import org.junit.Test
+
+class ModelsRetailMediaKtTest {
+    companion object {
+        val retailMediaPlacementJsonDyp = RetailMediaPlacementJson(
+            template = TEMPLATE_RETAIL_MEDIA.NATIVE_ITM_DIPTYQUE,
+            content = RetailMediaContentPlacementJson(
+                borderColor = "#f1f1f1",
+                CallToActionRetailMediaJson(
+                    backgroundColor = "#f1f2f1",
+                    backgroundHoverColor = "#f2f3f5",
+                    text = "CTA",
+                    textColor = "#f4f3f5",
+                    redirectionUrl = "redirectionUrl",
+                    shopId = "3010",
+                    textHoverColor = "#f6f3f5"
+                ),
+                productsRetailMedia = listOf(
+                    ProductRetailMediaJson(productIds = listOf(1, 2, 3), callToAction = null),
+                    ProductRetailMediaJson(productIds = listOf(5, 6, 7), callToAction = null),
+                )
+            )
+        )
+        val expectedDyptique = RetailMediaPlacement(
+            template = TEMPLATE_RETAIL_MEDIA.NATIVE_ITM_DIPTYQUE,
+            borderColor = "#f1f1f1",
+            CallToActionRetailMedia(
+                backgroundColor = "#f1f2f1",
+                backgroundHoverColor = "#f2f3f5",
+                text = "CTA",
+                textColor = "#f4f3f5",
+                redirectionUrl = "redirectionUrl",
+                shopId = "3010",
+                textHoverColor = "#f6f3f5"
+            ),
+            productsRetailMedia = listOf(
+                ProductRetailMedia(
+                    productIds = listOf(1, 2, 3), callToAction = null
+                ),
+                ProductRetailMedia(
+                    productIds = listOf(5, 6, 7), callToAction = null
+                ),
+            )
+        )
+    }
+
+    @Test
+    fun should_return_null_when_products_is_empty_dyptique() {
+        val testEmpty = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
+        ).toDomain()
+        Truth.assertThat(testEmpty).isNull()
+        val testNull = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
+        ).toDomain()
+        Truth.assertThat(testNull).isNull()
+        val testNull2 = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(
+                productsRetailMedia = listOf(
+                    ProductRetailMediaJson(
+                        productIds = emptyList(),
+                        callToAction = CallToActionRetailMediaJson(
+                            backgroundColor = "#f1f2f1",
+                            backgroundHoverColor = "#f2f3f5",
+                            text = "CTA",
+                            textColor = "#f4f3f5",
+                            redirectionUrl = "redirectionUrl",
+                            shopId = "3010",
+                            textHoverColor = "#f6f3f5"
+                        )
+                    )
+                )
+            )
+        ).toDomain()
+
+        Truth.assertThat(testNull2).isNull()
+    }
+
+    @Test
+    fun should_map_dyptique() {
+        val test = retailMediaPlacementJsonDyp.toDomain()
+        Truth.assertThat(test).isEqualTo(expectedDyptique)
+    }
+
+    @Test
+    fun should_map_search_request() {
+        val test = RetailMediaRequest(searchKeyword = "soda").prepareRequest()
+        Truth.assertThat(test.tags[0].id).isEqualTo(SEARCH_PLACEMENT_ID_DEBUG)
+        Truth.assertThat(test.tags[0].keywords).isEqualTo(
+            listOf(KeywordJson(key = SEARCH_KEY, listOf("soda")))
+        )
+    }
+
+    @Test
+    fun should_map_family_request() {
+        val test = RetailMediaRequest(
+            firstCategoryId = "soda",
+            secondCategoryId = "soda2",
+            thirdCategoryId = "soda3",
+            filterId = "sodaFilter"
+        ).prepareRequest()
+        Truth.assertThat(test.tags[0].id).isEqualTo(FAMILY_PLACEMENT_ID_DEBUG)
+        Truth.assertThat(test.tags[0].keywords)
+            .isEqualTo(
+                listOf(
+                    KeywordJson(key = CAT_1_KEY, value = listOf("soda")),
+                    KeywordJson(key = CAT_2_KEY, value = listOf("soda2")),
+                    KeywordJson(key = CAT_3_KEY, value = listOf("soda3")),
+                    KeywordJson(
+                        key = CAT_4_KEY, value = listOf("sodaFilter")
+                    )
+                )
+            )
+    }
+}

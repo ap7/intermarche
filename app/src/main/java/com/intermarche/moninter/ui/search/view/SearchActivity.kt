@@ -575,10 +575,11 @@ class SearchActivity :
                                 null
                             )
                         }
-                    }
+                    },
+                    tagManager = tagManager
                 ).also {
                     searchViewManager.productListViewManager.setDyptique(it)
-                    tagManager.sendDyptiqueImpressTag(dyptique.retailMediaAd.impressionTrackers)
+                    tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.impressionTrackers)
                 }
             }, {
                 if (it !is DyptiqueNoNeedForUpdate) {

@@ -13,6 +13,7 @@ data class RetailMediaAd(
     val brandImageUrl: String?,
     val bannerImageUrl: String?,
     val impressionTrackers: List<String>?,
+    val clickTrackers: List<String>?,
     val retailMediaPlacement: RetailMediaPlacement
 )
 

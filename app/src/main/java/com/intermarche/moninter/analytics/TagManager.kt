@@ -357,15 +357,15 @@ class TagManager(
     }
 
     @SuppressLint("CheckResult")
-    fun sendDyptiqueImpressTag(urls: List<String>?) {
+    fun sendRetailMediaUrlTags(urls: List<String>?) {
         if (urls.isNullOrEmpty()) return
-        retailMediaUseCase.sendImpressTag(urls)
+        retailMediaUseCase.sendUrlsTag(urls)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.io())
             .subscribe({
-                Timber.d("inpressTags sent")
+                Timber.d("retail media url sent")
             }, {
-                Timber.e("inpressTags error $it")
+                Timber.e("retail media url $it")
             })
     }
 

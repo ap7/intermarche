@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import androidx.activity.viewModels
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -56,7 +57,8 @@ class AccountActivity :
     // ================================================
 
     @Inject
-    lateinit var viewModel: AccountViewModel
+    lateinit var viewModelFactory: AccountViewModelFactory
+    val viewModel by viewModels<AccountViewModel> { viewModelFactory }
 
     private val disposable = CompositeDisposable()
 
@@ -198,7 +200,9 @@ class AccountActivity :
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_placeholder,
-                AccountConnectedFragment.newInstance(),
+                if (FeatureFlippingConfig.isRubricageCompteEnabled())
+                    AccountConnectedFragmentNew.newInstance()
+                else AccountConnectedFragment.newInstance(),
                 TAG_FRAGMENT_CONNECTED
             )
             .commit()

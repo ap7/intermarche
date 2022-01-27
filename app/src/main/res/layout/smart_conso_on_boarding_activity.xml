@@ -91,7 +91,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/pager"
             app:layout_constraintVertical_chainStyle="packed"
-            app:selectedDotColor="@color/smart_conso_accent_color" />
+            app:selectedDotColor="@color/ext_innit" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

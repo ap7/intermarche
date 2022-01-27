@@ -204,7 +204,7 @@
                     android:layout_marginLeft="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:layout_marginRight="@dimen/value_16dp"
-                    android:background="@color/smart_conso_accent_color"
+                    android:background="@color/ext_innit"
                     android:onClick="@{() -> model.goClick()}"
                     android:paddingLeft="@dimen/value_16dp"
                     android:paddingRight="@dimen/value_16dp"

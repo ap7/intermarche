@@ -67,6 +67,10 @@ object SmartConsoColors {
     fun redInnitAvoid() = colorResource(id = R.color.red_innit_avoid)
 }
 
+object InnitColors {
+    val extInnit = Color(22, 100, 29)
+}
+
 @Composable
 private fun ColorLine(color: Color, colorName: String) {
     Row(modifier = Modifier.padding(bottom = 8.dp)) {

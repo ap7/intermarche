@@ -24,7 +24,7 @@ class GraphicCharterViewModel(resources: Resources) {
         R.color.smart_conso_progression_start_color,
         R.color.smart_conso_progression_end_color,
         R.color.orange_dark_innit,
-        R.color.smart_conso_accent_color,
+        R.color.ext_innit,
         R.color.green_dark_innit,
 
         R.color.scan_orange,

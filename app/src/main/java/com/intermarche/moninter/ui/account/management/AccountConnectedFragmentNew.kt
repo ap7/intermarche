@@ -1,0 +1,312 @@
+package com.intermarche.moninter.ui.account.management
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
+import androidx.browser.customtabs.CustomTabsCallback
+import androidx.browser.customtabs.CustomTabsClient
+import androidx.browser.customtabs.CustomTabsIntent
+import androidx.browser.customtabs.CustomTabsServiceConnection
+import androidx.compose.ui.platform.ComposeView
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
+import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
+import net.openid.appauth.AppAuthConfiguration
+import net.openid.appauth.browser.BrowserSelector
+import timber.log.Timber
+
+class AccountConnectedFragmentNew : BaseFragment() {
+
+    companion object {
+        fun newInstance() = AccountConnectedFragmentNew()
+    }
+
+    private var alertDialog: AlertDialog? = null
+
+    private val disposable = CompositeDisposable()
+
+    private val activityViewModel: AccountViewModel by activityViewModels()
+
+    @Inject
+    lateinit var viewModelFactory: AccountConnectedNewViewModelFactory
+    private val viewModel by viewModels<AccountConnectedNewViewModel> { viewModelFactory }
+
+    @Inject
+    lateinit var authConfig: AppAuthConfiguration
+
+    private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
+
+    private val eventActionListener: (AccountDashboardActions) -> Unit = { action ->
+        when (action) {
+            AccountDashboardActions.GoToOrders -> goTo(
+                AccountOrdersListWithMarketPlaceActivity.createIntent(
+                    requireActivity()
+                )
+            )
+            AccountDashboardActions.GoToLoyalty -> goTo(
+                LoyaltyActivity.createIntent(
+                    requireActivity(),
+                    NavigableActivity.Type.ACCOUNT
+                )
+            )
+            AccountDashboardActions.GoToConso -> goTo(
+                AccountConsoMieuxActivity.createIntent(
+                    requireActivity()
+                )
+            )
+            AccountDashboardActions.GoToAccountInformation -> goTo(
+                AccountInfoActivity.createIntent(
+                    requireActivity()
+                )
+            )
+            AccountDashboardActions.GoToSAV -> goTo(
+                AccountHelpActivity.createIntent(
+                    requireActivity()
+                )
+            )
+        }
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        return ComposeView(requireContext()).apply {
+            setContent {
+                AccountDashboardCompose(
+                    ordersState = viewModel.ordersState,
+                    loyaltyState = viewModel.loyaltyState,
+                    consoMieuxState = viewModel.consoMieuxState,
+                    actionListener = eventActionListener
+                )
+            }
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setHasOptionsMenu(true)
+        if (isAdded) {
+            initCustomTabsForLogout()
+        }
+        val safeActivity = activity
+        if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
+            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
+            startActivity(intent)
+        }
+        activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
+            context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
+        }
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        injector.appComponent().inject(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposable += activityViewModel.observeAccount()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .filter { it.isPresent }
+            .map { it.get() }
+            .subscribe({ account -> // nameView.wording = account.fullName
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeAccount()"
+                )
+            })
+
+        activityViewModel.onResume()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.account_connected_menu, menu)
+        return super.onCreateOptionsMenu(menu, inflater)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.account_menu_signout -> showSignOutDialog()
+            R.id.account_menu_delete -> context?.let {
+                goTo(AccountDeletionActivity.createIntent(it))
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onPause() {
+        alertDialog?.dismiss()
+        disposable.clear()
+        super.onPause()
+    }
+
+    private fun initCustomTabsForLogout() {
+        val activity = requireActivity()
+        customTabsLogoutHelper = CustomTabsLogoutHelper(
+            activity,
+            activityViewModel.endSessionUrl,
+            {
+                startActivity(AccountActivity.createIntent(activity))
+            },
+            {
+                startActivity(AccountActivity.createIntent(activity))
+            },
+            BrowserSelector.select(requireContext(), authConfig.browserMatcher)?.packageName
+        )
+    }
+
+    private fun showSignOutDialog() {
+        alertDialog = context?.showAlertDialog {
+            setTitle(R.string.account_signout_title)
+            setMessage(R.string.account_signout_msg)
+            setCancelable(false)
+            setPositiveButton(R.string.confirm) { dialog, _ ->
+                requireActivity().let {
+                    tagManager.tagEvent(
+                        it.applicationContext,
+                        eventLabel = getString(R.string.event_label_succes),
+                        appellant = getString(R.string.interaction_signin_logout)
+                    )
+                }
+                activityViewModel.doSignOut()
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+}
+
+class CustomTabsLogoutHelper(
+    val activity: FragmentActivity,
+    private val endSessionUrl: String?,
+    val onSuccessCallback: () -> Unit,
+    val onErrorCallback: () -> Unit,
+    private val browserPackageName: String?,
+    val showOnInit: Boolean = false
+) : DefaultLifecycleObserver {
+
+    private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
+    private lateinit var customTabsClient: CustomTabsClient
+    private var customTabsOk: Boolean = false
+
+    init {
+        activity.lifecycle.addObserver(this)
+        customTabsOk = connectAndInitializeCustomTabs(activity)
+    }
+
+    private fun connectAndInitializeCustomTabs(context: Context): Boolean {
+        val applicationContext = activity.applicationContext
+        customTabsServiceConnection = object : CustomTabsServiceConnection() {
+            override fun onCustomTabsServiceConnected(
+                name: ComponentName,
+                client: CustomTabsClient
+            ) {
+                client.warmup(0L)
+                customTabsClient = client
+                if (showOnInit) {
+                    startCustomTabsForLogout(context)
+                }
+            }
+
+            override fun onServiceDisconnected(componentName: ComponentName) {
+                applicationContext.unbindService(this)
+            }
+        }
+        return try {
+            CustomTabsClient.bindCustomTabsService(
+                applicationContext,
+                browserPackageName,
+                customTabsServiceConnection
+            )
+        } catch (e: SecurityException) {
+            Timber.e(e.stackTrace.toString())
+            false
+        }
+    }
+
+    @Suppress("TooGenericExceptionCaught")
+    fun startCustomTabsForLogout(context: Context) {
+
+        if (endSessionUrl == null || !customTabsOk) return
+
+        val session = customTabsClient.newSession(object : CustomTabsCallback() {
+            var navigationFailed = false
+            override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
+                when (navigationEvent) {
+                    NAVIGATION_STARTED -> {
+                        Timber.d("Navigation Started")
+                    }
+                    NAVIGATION_FINISHED -> {
+                        Timber.d("Navigation Finished")
+                        try {
+                            if (!navigationFailed) onSuccessCallback()
+                            else onErrorCallback()
+                        } catch (e: Exception) {
+                            CrashlyticsExceptionReporter.reportNotFatalException(
+                                e,
+                                "${this::class.java.simpleName}.startCustomTabsForLogout()"
+                            )
+                        }
+                    }
+                    NAVIGATION_FAILED -> {
+                        Timber.d("Navigation Failed")
+                        navigationFailed = true
+                    }
+                    NAVIGATION_ABORTED -> {
+                        Timber.d("Navigation Aborted")
+                        navigationFailed = true
+                    }
+                }
+            }
+        })
+
+        CustomTabsIntent.Builder(session)
+            .setStartAnimations(context, R.anim.fade_in, 0)
+            .build()
+            .apply { intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY) }
+            .launchUrl(activity, Uri.parse(endSessionUrl))
+    }
+
+    override fun onDestroy(owner: LifecycleOwner) {
+        super.onDestroy(owner)
+        activity.lifecycle.removeObserver(this)
+        runCatching {
+            if (::customTabsServiceConnection.isInitialized) {
+                activity.applicationContext.unbindService(customTabsServiceConnection)
+            }
+        }
+    }
+}

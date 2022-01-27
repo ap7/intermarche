@@ -13,7 +13,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/smart_conso_optin"
         android:layout_width="match_parent"
-        android:background="@color/smart_conso_accent_color"
+        android:background="@color/ext_innit"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true">
 

@@ -43,8 +43,8 @@ class AccountViewModelTest {
     fun before() {
         viewModel = AccountViewModel(
             userSession, userProfile, storesManager,
-            syncAccountInteractor, mock(), adsFactory, mock(), mock(),
-            mock(), mock(), mock()
+            syncAccountInteractor, mock(), mock(), mock(),
+            adsFactory, mock(), mock()
         )
     }
 

@@ -61,7 +61,6 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -85,6 +84,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -157,9 +157,10 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFacto
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountViewModel
+import com.intermarche.moninter.ui.account.management.AccountViewModelFactory
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModelFactory
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoViewModelFactory
@@ -511,9 +512,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
     @Suppress("LongParameterList")
-    fun provideAccountViewModel(
+    fun provideAccountViewModelFactory(
         userSession: UserSession,
         userProfile: UserProfile,
         storesManager: UserStoresManager,
@@ -522,11 +522,10 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         accountWalletUseCase: AccountWalletUseCase,
         signOutUseCase: SignOutUseCase,
-        checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
         tagManager: TagManager,
         tagContext: TagContext
-    ): AccountViewModel {
-        return AccountViewModel(
+    ): AccountViewModelFactory {
+        return AccountViewModelFactory(
             userSession = userSession,
             userProfile = userProfile,
             storesManager = storesManager,
@@ -535,7 +534,6 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             accountWalletUseCase = accountWalletUseCase,
             signOutUseCase = signOutUseCase,
-            checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase,
             tagManager = tagManager,
             tagContext = tagContext
         )
@@ -1825,4 +1823,21 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountInfoViewModelFactory(accountWalletUseCase: AccountWalletUseCase) =
         AccountInfoViewModelFactory(accountWalletUseCase)
+
+    @Provides
+    fun provideAccountConnectedNewViewModelFactory(
+        itmOrdersUseCase: ItmOrdersUseCase,
+        appAuthConfiguration: AppAuthConfiguration,
+        luckyCartUseCase: LuckyCartUseCase,
+        signOutUseCase: SignOutUseCase,
+        tagManager: TagManager,
+        tagContext: TagContext
+    ) = AccountConnectedNewViewModelFactory(
+        itmOrdersUseCase = itmOrdersUseCase,
+        signOutUseCase = signOutUseCase,
+        appAuthConfiguration = appAuthConfiguration,
+        luckyCartUseCase = luckyCartUseCase,
+        tagManager = tagManager,
+        tagContext = tagContext
+    )
 }

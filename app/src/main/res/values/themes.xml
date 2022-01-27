@@ -146,9 +146,9 @@
     </style>
 
     <style name="AppTheme.SmartConso" parent="AppTheme">
-        <item name="colorAccent">@color/smart_conso_accent_color</item>
-        <item name="colorButtonNormal">@color/smart_conso_accent_color</item>
-        <item name="android:colorButtonNormal">@color/smart_conso_accent_color</item>
+        <item name="colorAccent">@color/ext_innit</item>
+        <item name="colorButtonNormal">@color/ext_innit</item>
+        <item name="android:colorButtonNormal">@color/ext_innit</item>
         <item name="android:windowAnimationStyle">@style/AppTheme.Animation.Fade</item>
     </style>
 

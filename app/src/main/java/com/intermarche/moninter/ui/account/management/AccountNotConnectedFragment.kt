@@ -17,7 +17,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
-import javax.inject.Inject
 
 class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
 
@@ -41,9 +40,6 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     // ================================================
     // Fields
     // ================================================
-
-    @Inject
-    lateinit var viewModel: AccountViewModel
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)

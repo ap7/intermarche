@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFr
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
+import com.intermarche.moninter.ui.account.management.AccountConnectedFragmentNew
 import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
@@ -237,6 +238,7 @@ interface AppComponent {
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountConnectedFragment)
+    fun inject(fragment: AccountConnectedFragmentNew)
     fun inject(activity: AccountDiscountsActivityLegacy)
     fun inject(fragment: AccountDiscountsMainFragment)
     fun inject(fragment: AccountCouponsFragment)

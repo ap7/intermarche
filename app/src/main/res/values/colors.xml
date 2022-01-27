@@ -7,7 +7,7 @@
     <color name="smart_conso_progression_start_color">#ffd000</color>
     <color name="smart_conso_progression_end_color">#ffb400</color>
     <color name="orange_dark_innit">#fd6324</color>
-    <color name="smart_conso_accent_color">#16641D</color>
+    <color name="ext_innit">#16641D</color>
     <color name="green_dark_innit">#4DB935</color>
 
     <!-- Scan -->

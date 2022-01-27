@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/value_16dp"
                 android:fontFamily="@font/intermarche_bold"
-                android:background="@color/smart_conso_accent_color"
+                android:background="@color/ext_innit"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="@dimen/value_24dp"
                 android:textSize="18sp"

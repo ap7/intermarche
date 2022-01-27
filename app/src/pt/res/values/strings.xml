@@ -28,8 +28,6 @@
     <string name="yes">Sim</string>
     <string name="app_version">Versão %s</string>
     <string name="app_version_debug">%s_Versão %s</string>
-    <string name="percent">%s%%</string>
-    <string name="empty"> </string>
     <string name="at">às</string>
     <string name="days">dia(s)</string>
     <string name="today">Hoje</string>

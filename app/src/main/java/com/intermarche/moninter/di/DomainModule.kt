@@ -82,6 +82,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -849,4 +850,11 @@ class DomainModule {
         userSession: UserSession,
         syncer: ShoppingCartSyncer
     ) = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
+
+    @Provides
+    fun provideItmOrdersUseCase(
+        userProfile: UserProfile,
+        ordersPlacedRepository: OrdersPlacedRepository,
+        userLocalStoreRepository: UserLocalStoreRepository
+    ) = ItmOrdersUseCase(userProfile, ordersPlacedRepository, userLocalStoreRepository)
 }

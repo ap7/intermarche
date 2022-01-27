@@ -490,7 +490,7 @@
                             android:layout_marginHorizontal="@dimen/value_32dp"
                             android:layout_marginTop="@dimen/value_24dp"
                             android:fontFamily="@font/opensans_regular"
-                            android:background="@color/smart_conso_accent_color"
+                            android:background="@color/ext_innit"
                             android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
                             android:paddingHorizontal="@dimen/value_32dp"
                             android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"

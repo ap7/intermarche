@@ -23,7 +23,7 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:id="@+id/coordinator"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -50,12 +50,6 @@
                         bind:model="@{model}"
                         bind:modelNutriscore="@{model.productNutriscore}"
                         bind:modelInnit="@{model.scoreInnitViewModel.value}" />
-
-                    <View style="@style/separatorHorizontal" />
-
-                    <include
-                        layout="@layout/product_details_price_and_add"
-                        bind:model="@{model}" />
 
                     <include
                         layout="@layout/product_details_unavailable"
@@ -418,6 +412,24 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:elevation="@dimen/value_2dp"
+            android:orientation="vertical">
+
+            <View style="@style/separatorHorizontal" />
+
+            <include
+                layout="@layout/product_details_price_and_add"
+                android:id="@+id/include4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                bind:model="@{model}" />
+        </LinearLayout>
+
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

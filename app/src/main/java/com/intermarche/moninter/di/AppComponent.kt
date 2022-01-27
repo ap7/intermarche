@@ -162,6 +162,7 @@ import javax.inject.Singleton
         BarcodeScannerModule::class, DomainModule::class
     ]
 )
+@Suppress("TooManyFunctions")
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder

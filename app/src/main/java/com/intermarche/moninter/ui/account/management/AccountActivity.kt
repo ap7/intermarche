@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
+import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.consent.ConsentManagementCenter
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
@@ -31,9 +32,9 @@ import javax.inject.Inject
 import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
 
+@Suppress("TooManyFunctions")
 class AccountActivity :
     NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
-    AccountConnectedFragment.Callbacks,
     AccountNotConnectedFragment.Callbacks {
 
     // ================================================
@@ -148,7 +149,12 @@ class AccountActivity :
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.account_menu, menu)
+        val menuResources = if (BottomNavBarHelper.isRubricageCompteEnabled) {
+            R.menu.account_menu_new
+        } else {
+            R.menu.account_menu
+        }
+        menuInflater.inflate(menuResources, menu)
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
                 if (BuildConfig.FLAVOR != "pt")
@@ -170,13 +176,6 @@ class AccountActivity :
         return super.onOptionsItemSelected(item)
     }
 
-    /* *********************************************
-     * Interactions with child fragments
-     * *********************************************/
-    override fun onAccountStatusChanged() {
-        toggleFragment()
-    }
-
     override fun onSigninSuccess() {
         toggleFragment()
     }
@@ -196,29 +195,30 @@ class AccountActivity :
         if (supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_CONNECTED)?.isVisible == true) {
             return
         }
-
+        val fragment = if (BottomNavBarHelper.isRubricageCompteEnabled) {
+            AccountConnectedFragmentNew.newInstance()
+        } else {
+            AccountConnectedFragment.newInstance()
+        }
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_placeholder,
-                if (FeatureFlippingConfig.isRubricageCompteEnabled())
-                    AccountConnectedFragmentNew.newInstance()
-                else AccountConnectedFragment.newInstance(),
+                fragment,
                 TAG_FRAGMENT_CONNECTED
             )
             .commit()
     }
 
     private fun showNotConnectedFragment() {
-        if (supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_NOT_CONNECTED)?.isVisible == true) {
-            return
+        val accountFragment = supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_NOT_CONNECTED)
+        if (accountFragment?.isVisible != true) {
+            supportFragmentManager.beginTransaction()
+                .replace(
+                    R.id.fragment_placeholder,
+                    AccountNotConnectedFragment.newInstance(),
+                    TAG_FRAGMENT_NOT_CONNECTED
+                )
+                .commit()
         }
-
-        supportFragmentManager.beginTransaction()
-            .replace(
-                R.id.fragment_placeholder,
-                AccountNotConnectedFragment.newInstance(),
-                TAG_FRAGMENT_NOT_CONNECTED
-            )
-            .commit()
     }
 }

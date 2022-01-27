@@ -10,13 +10,13 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
 
 class AccountConnectedViewModel(
-    userProfile: UserProfile,
+    private val userProfile: UserProfile,
     private val tagManager: TagManager
 ) : ViewModel() {
 
-    val isStickersMenuVisible: Boolean = FeatureFlippingConfig.isFullInvestiEnabled() &&
-        userProfile.hasLoyaltyCard()
-
+    val isStickersMenuVisible: Boolean by lazy {
+        FeatureFlippingConfig.isFullInvestiEnabled() && userProfile.hasLoyaltyCard()
+    }
     val nextActivity = LiveEvent<NextActivityType>()
 
     fun onClickStickers(view: View) {
@@ -35,6 +35,7 @@ class AccountConnectedViewModel(
     }
 }
 
+@Suppress("UNCHECKED_CAST")
 class AccountConnectedViewModelFactory(
     private val userProfile: UserProfile,
     private val tagManager: TagManager

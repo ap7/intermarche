@@ -57,15 +57,6 @@ class AccountConnectedFragment : BaseFragment() {
     }
 
     /* *********************************************
-     * Interactions with activity
-     * *********************************************/
-    interface Callbacks {
-        fun onAccountStatusChanged()
-    }
-
-    var callbacks: Callbacks? = null
-
-    /* *********************************************
      * Fields
      * *********************************************/
 
@@ -137,12 +128,6 @@ class AccountConnectedFragment : BaseFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-        callbacks = context as Callbacks
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        callbacks = null
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -188,7 +173,7 @@ class AccountConnectedFragment : BaseFragment() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater?.inflate(R.menu.account_connected_menu, menu)
+        inflater.inflate(R.menu.account_connected_menu, menu)
         return super.onCreateOptionsMenu(menu, inflater)
     }
 

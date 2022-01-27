@@ -19,6 +19,7 @@ class AccountInfoViewModel(private val accountWalletUseCase: AccountWalletUseCas
             .doFinally { _isLoading.postValue(false) }
 }
 
+@Suppress("UNCHECKED_CAST")
 class AccountInfoViewModelFactory(private val accountWalletUseCase: AccountWalletUseCase) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {

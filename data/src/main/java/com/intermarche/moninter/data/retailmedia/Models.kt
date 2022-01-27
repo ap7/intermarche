@@ -2,21 +2,32 @@ package com.intermarche.moninter.data.retailmedia
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.BuildConfig
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_1_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_3_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.FAMILY_PLACEMENT_ID_DEBUG
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.FAMILY_PLACEMENT_ID_RELEASE
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_PLACEMENT_ID_DEBUG
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_PLACEMENT_ID_RELEASE
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
 
-const val CAT_1_KEY = "ID_CAT_LEVEL1"
-const val CAT_2_KEY = "ID_CAT_LEVEL2"
-const val CAT_3_KEY = "ID_CAT_LEVEL3"
-const val CAT_4_KEY = "ID_CAT_LEVEL4"
-const val SEARCH_KEY = "SEARCH"
-const val SEARCH_PLACEMENT_ID_RELEASE = 23369224
-const val FAMILY_PLACEMENT_ID_RELEASE = 23369163
-const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
-const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
+object RetailMediaConst {
+    const val CAT_1_KEY = "ID_CAT_LEVEL1"
+    const val CAT_2_KEY = "ID_CAT_LEVEL2"
+    const val CAT_3_KEY = "ID_CAT_LEVEL3"
+    const val CAT_4_KEY = "ID_CAT_LEVEL4"
+    const val SEARCH_KEY = "SEARCH"
+    const val SEARCH_PLACEMENT_ID_RELEASE = 24041609
+    const val FAMILY_PLACEMENT_ID_RELEASE = 24041608
+    const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
+    const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
+}
 
 data class XanderAdsRequestJson(@SerializedName("tags") val tags: List<XanderAdsTagJson>)
 

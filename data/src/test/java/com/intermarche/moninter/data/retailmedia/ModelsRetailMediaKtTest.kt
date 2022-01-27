@@ -1,6 +1,13 @@
 package com.intermarche.moninter.data.retailmedia
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_1_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_3_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.FAMILY_PLACEMENT_ID_DEBUG
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
+import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_PLACEMENT_ID_DEBUG
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement

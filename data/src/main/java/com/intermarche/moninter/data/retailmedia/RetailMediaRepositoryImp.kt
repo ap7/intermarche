@@ -45,7 +45,10 @@ class RetailMediaRepositoryImp(
                                     bannerImageUrl = ads.mainImage?.url,
                                     retailMediaPlacement = retailMediaPlacement,
                                     impressionTrackers = ads.impressionTrackers,
-                                    clickTrackers = if (clickTrackerLinks.isEmpty()) null else clickTrackerLinks.toList()
+                                    clickTrackers =
+                                    if (clickTrackerLinks.isEmpty())
+                                        null else
+                                        clickTrackerLinks.toList()
                                 )
                             }
                     }

@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesCompose
 import com.intermarche.moninter.ui.account.management.discount.LoyaltyInfosUIData
+import com.intermarche.moninter.ui.account.management.discount.VisitDiscountInfosUIData
+import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 import com.intermarche.moninter.ui.account.management.discount.VoucherInfosUIData
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 
@@ -27,12 +29,40 @@ val loyaltyInfosNone = LoyaltyInfosUIData("-", "", null, null)
 val loyaltyVouchersFull = VoucherInfosUIData("12,45€", "Hyper Senlis")
 val loyaltyVouchersNone = VoucherInfosUIData("0€", "Hyper Senlis")
 
+val noVisitsAdvantages = VisitDiscountUIData(
+    month = 3,
+    listVisits = arrayListOf(
+        VisitDiscountInfosUIData(),
+        VisitDiscountInfosUIData(),
+        VisitDiscountInfosUIData(discountAmount = 10)
+    )
+)
+
+val someVisitsAdvantages = VisitDiscountUIData(
+    month = 4,
+    listVisits = arrayListOf(
+        VisitDiscountInfosUIData(activated = true),
+        VisitDiscountInfosUIData(),
+        VisitDiscountInfosUIData(discountAmount = 10)
+    )
+)
+
+val fullVisitsAdvantages = VisitDiscountUIData(
+    month = 8,
+    listVisits = arrayListOf(
+        VisitDiscountInfosUIData(activated = true),
+        VisitDiscountInfosUIData(activated = true),
+        VisitDiscountInfosUIData(activated = true, discountAmount = 10)
+    )
+)
+
 @Preview
 @Composable
 fun PreviewAdvantagesFull() {
     AccountAdvantagesCompose(
         loyaltyStatusCard,
         loyaltyInfosFull,
+        someVisitsAdvantages,
         loyaltyVouchersFull,
     ) {
     }
@@ -44,6 +74,7 @@ fun PreviewAdvantagesNoReset() {
     AccountAdvantagesCompose(
         loyaltyStatusCard,
         loyaltyInfosNoRemaining,
+        fullVisitsAdvantages,
         loyaltyVouchersFull,
     ) {
     }
@@ -55,6 +86,7 @@ fun PreviewAdvantagesNoAmount() {
     AccountAdvantagesCompose(
         loyaltyStatusCard,
         loyaltyInfosEmpty,
+        someVisitsAdvantages,
         loyaltyVouchersNone,
     ) {
     }
@@ -63,13 +95,18 @@ fun PreviewAdvantagesNoAmount() {
 @Preview
 @Composable
 fun PreviewAdvantagesNone() {
-    AccountAdvantagesCompose(LoyaltyStatus.Pro, loyaltyInfosNone, loyaltyVouchersNone) { }
+    AccountAdvantagesCompose(
+        LoyaltyStatus.Pro,
+        loyaltyInfosNone,
+        noVisitsAdvantages,
+        loyaltyVouchersNone
+    ) { }
 }
 
 @Preview
 @Composable
 fun PreviewAdvantagesNull() {
-    AccountAdvantagesCompose(loyaltyStatusCard, null, null) { }
+    AccountAdvantagesCompose(loyaltyStatusCard, null, someVisitsAdvantages, null) { }
 }
 
 @Preview
@@ -78,6 +115,7 @@ fun PreviewAdvantagesDefault() {
     AccountAdvantagesCompose(
         loyaltyStatusCard,
         LoyaltyInfosUIData(),
+        noVisitsAdvantages,
         VoucherInfosUIData(amount = "0.0 €")
     ) { }
 }
@@ -89,6 +127,7 @@ fun PreviewAdvantagesNoCard() {
         AccountAdvantagesCompose(
             LoyaltyStatus.None,
             LoyaltyInfosUIData(),
+            noVisitsAdvantages,
             VoucherInfosUIData(amount = "0.0 €")
         ) { }
     }

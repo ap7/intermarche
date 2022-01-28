@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Maybe
 import io.reactivex.Single
@@ -16,7 +17,8 @@ class AccountAdvantagesUseCase(
     private val loyaltyRepository: LoyaltyRepository,
     private val couponsInteractor: GetUserCouponsInteractor,
     private val userProfile: UserProfile,
-    private val accountService: AccountService
+    private val accountService: AccountService,
+    private val now: Now
 ) {
 
     fun getLoyaltyStatus(): Single<LoyaltyStatus> {
@@ -60,6 +62,12 @@ class AccountAdvantagesUseCase(
                 }
             }
         }
+    }
+
+    fun getCurrentMonth(): Single<Int> {
+        return Single.just(
+            now.localDate().month.ordinal
+        )
     }
 }
 

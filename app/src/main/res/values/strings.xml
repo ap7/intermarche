@@ -1702,6 +1702,8 @@
         <item>Mes avantages de novembre</item>
         <item>Mes avantages de décembre</item>
     </string-array>
+    <string name="loyalty_text_advantages_month_highlight">Avec %1$s visites en magasin, vous bénéficiez de %2$s %% </string>
+    <string name="loyalty_text_advantages_month_regular">sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
 
     <string name="account_item_discount_title">Mes avantages</string>
     <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>

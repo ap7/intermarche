@@ -9,26 +9,35 @@ import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
+import java.util.Calendar
+
+const val MaxVisitNumber = 3
+const val MaxVisitBonus = 10
+const val RegularBonus = 5
 
 class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
+    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase,
+            useCase, remoteParamsUseCase
         ) as T
     }
 }
 
 class AccountAdvantagesViewModel(
-    private val useCase: AccountAdvantagesUseCase
+    private val useCase: AccountAdvantagesUseCase,
+    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModel(),
     LifecycleObserver {
 
@@ -37,6 +46,7 @@ class AccountAdvantagesViewModel(
     val loyaltyStatus = MutableLiveData<LoyaltyStatus>()
 
     val loyaltyInfosData = MutableLiveData(LoyaltyInfosUIData())
+    val visitsInfosData = MutableLiveData(VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
     fun getInfos() {
@@ -60,18 +70,25 @@ class AccountAdvantagesViewModel(
     }
 
     private fun getLoyaltyInfos(account: Account) {
-        compositeDisposable += useCase
-            .getLoyaltyInfos(account)
-            .map {
-                formatLoyaltyInfos(it.infos)
-            }
+        compositeDisposable += Single.zip(
+            useCase.getLoyaltyInfos(account),
+            remoteParamsUseCase.getRemoteNumberVisitToBonus(),
+            useCase.getCurrentMonth(),
+            { loyaltyInfos, visitsMax, currentMonth ->
+                val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
+                val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
+                Pair(loyalty, visits)
+            })
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                loyaltyInfosData.value = it
-            }, {
-                Timber.e("Error while fetching loyalty infos")
-            })
+            .subscribe(
+                {
+                    loyaltyInfosData.value = it.first
+                    visitsInfosData.value = it.second
+                },
+                {
+                    Timber.e("Error while fetching loyalty infos")
+                })
     }
 
     private fun formatLoyaltyInfos(info: LoyaltyState.Infos?): LoyaltyInfosUIData {
@@ -94,6 +111,32 @@ class AccountAdvantagesViewModel(
             }
         }
         return LoyaltyInfosUIData(balance, balanceDate, balanceReset, dateReset)
+    }
+
+    private fun formatVisitsInfos(
+        info: LoyaltyState.Infos?,
+        maxVisits: Int,
+        currentMonth: Int
+    ): VisitDiscountUIData {
+        if (info == null) return VisitDiscountUIData()
+        val currentVisits = info.visitsInProgress
+
+        val listVisits = arrayListOf<VisitDiscountInfosUIData>()
+
+        for (i in 1.rangeTo(maxVisits)) {
+            listVisits.add(
+                VisitDiscountInfosUIData(
+                    i <= currentVisits,
+                    if (i == maxVisits) MaxVisitBonus else RegularBonus
+                )
+            )
+        }
+        return VisitDiscountUIData(
+            currentMonth,
+            maxVisits,
+            MaxVisitBonus,
+            listVisits
+        )
     }
 
     private fun getVouchers() {
@@ -134,4 +177,16 @@ data class LoyaltyInfosUIData(
 data class VoucherInfosUIData(
     val amount: String? = 0.0.formatPrice(),
     val store: String? = null
+)
+
+data class VisitDiscountUIData(
+    val month: Int = 1,
+    val maxVisit: Int = MaxVisitNumber,
+    val maxVisitBonus: Int = MaxVisitBonus,
+    val listVisits: ArrayList<VisitDiscountInfosUIData> = arrayListOf()
+)
+
+data class VisitDiscountInfosUIData(
+    val activated: Boolean = false,
+    val discountAmount: Int = RegularBonus
 )

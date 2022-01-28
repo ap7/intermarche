@@ -835,12 +835,14 @@ class DomainModule {
         loyaltyRepository: LoyaltyRepository,
         couponsInteractor: GetUserCouponsInteractor,
         userProfile: UserProfile,
-        accountService: AccountService
+        accountService: AccountService,
+        now: Now
     ) = AccountAdvantagesUseCase(
         loyaltyRepository,
         couponsInteractor,
         userProfile,
-        accountService
+        accountService,
+        now
     )
 
     @Provides

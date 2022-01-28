@@ -18,7 +18,6 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
-import java.util.Calendar
 
 const val MaxVisitNumber = 3
 const val MaxVisitBonus = 10
@@ -78,7 +77,8 @@ class AccountAdvantagesViewModel(
                 val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
                 val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
                 Pair(loyalty, visits)
-            })
+            }
+        )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
@@ -88,7 +88,8 @@ class AccountAdvantagesViewModel(
                 },
                 {
                     Timber.e("Error while fetching loyalty infos")
-                })
+                }
+            )
     }
 
     private fun formatLoyaltyInfos(info: LoyaltyState.Infos?): LoyaltyInfosUIData {

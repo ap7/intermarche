@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 
+@Suppress("LongMethod")
 @Composable
 fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
     Column(
@@ -56,7 +57,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                         color = ItmColors.conifer500,
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold
-                        )
+                    )
                 ) {
                     append(
                         stringResource(
@@ -67,11 +68,13 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                     )
                 }
                 append(" ")
-                withStyle(style = SpanStyle(
-                    fontSize = 12.sp,
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal
-                )) {
+                withStyle(
+                    style = SpanStyle(
+                        fontSize = 12.sp,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal
+                    )
+                ) {
                     append(stringResource(id = R.string.loyalty_text_advantages_month_regular))
                 }
             },
@@ -81,8 +84,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
             Card(
                 shape = RoundedCornerShape(24.dp),
                 modifier = Modifier.padding(vertical = 16.dp, horizontal = 24.dp)
-            )
-            {
+            ) {
                 LazyRow(modifier = Modifier.height(48.dp)) {
                     itemsIndexed(visitData.listVisits) { index, item ->
                         CreateMonthDiscountTile(item)

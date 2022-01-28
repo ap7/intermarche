@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -38,7 +39,7 @@ import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.semiboldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun FABFiltersComponent(state: LiveData<RefineFABState>, onClick: () -> Unit) {
@@ -109,7 +110,8 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
                                 id = R.string.productsfilters_fab_button_text,
                                 filtersCount
                             ),
-                            fontFamily = semiboldOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
                             modifier = Modifier.padding(start = 8.dp)
                         )

@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -29,7 +30,7 @@ import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -96,7 +97,7 @@ fun ScanHistoryList(
                             stringResource(id = R.string.scan_history_empty_message_bold)
                         append(wording)
                         addStyle(
-                            SpanStyle(fontFamily = boldOpen),
+                            SpanStyle(fontFamily = opensansFont, fontWeight = FontWeight.Bold),
                             start = wording.indexOf(boldWording),
                             end = wording.indexOf(boldWording) + boldWording.length
                         )
@@ -131,7 +132,8 @@ fun CreateScanHistoryHeader(
         Text(
             text = stringResource(id = R.string.scan_history_empty),
             color = ItmColors.red500,
-            fontFamily = boldOpen,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             modifier = Modifier
                 .align(Alignment.CenterEnd)

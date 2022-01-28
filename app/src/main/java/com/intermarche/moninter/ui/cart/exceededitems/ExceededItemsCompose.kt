@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,9 +37,8 @@ import com.intermarche.moninter.ui.shared.composable.InfoHeader
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.ItmDialogCustomContent
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 
@@ -133,7 +133,8 @@ fun CartFooter(
                     R.string.op_cart_footer_total_price,
                     PriceFormatter.itmPriceFormat(price = price)
                 ),
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = Color.White
             )
@@ -147,7 +148,8 @@ fun CartFooter(
                         productCount,
                         productCount
                     ),
-                    fontFamily = RegularOpen,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal,
                     fontSize = 13.sp,
                     color = Color.White,
                     modifier = Modifier.weight(1f)
@@ -158,7 +160,8 @@ fun CartFooter(
                             R.string.op_cart_footer_total_economies,
                             PriceFormatter.itmPriceFormat(price = savings)
                         ),
-                        fontFamily = RegularOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 13.sp,
                         color = Color.White
                     )
@@ -181,7 +184,8 @@ fun CartFooter(
             )
             Text(
                 text = stringResource(R.string.common_continue),
-                fontFamily = boldOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = Color.White,
                 modifier = Modifier.padding(start = 12.dp, end = 8.dp)

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,9 +41,8 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun VisitLoyaltyItem(selected: Boolean, index: Int) {
@@ -61,7 +61,8 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
                 Text(
                     text = "$index.",
                     color = ItmColors.white,
-                    fontFamily = boldIntermarche
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_cadis),
@@ -84,7 +85,8 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
             Text(
                 text = "$index.",
                 color = ItmColors.grey900,
-                fontFamily = boldIntermarche
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold
             )
             Image(
                 painter = painterResource(id = R.drawable.ic_cadis),
@@ -144,7 +146,8 @@ fun LoyaltyInfo(
                     R.string.home_loyltiy_title_optim_fid,
                     MonInterApplication.getCurrentMonthLabel().lowercase()
                 ),
-                fontFamily = boldIntermarche
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold
             )
             VisitLoyaltyCounter(
                 visitInProgress = visitInProgressValue,
@@ -163,7 +166,8 @@ fun LoyaltyInfo(
         Divider(color = ItmColors.grey100)
         Text(
             text = MonInterApplication.getStringI18N(R.string.loylty_low_budget_title_optim_fid),
-            fontFamily = boldIntermarche
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold
         )
         Image(
             painter = painterResource(id = R.drawable.bg_low_budget_loyalty),
@@ -211,14 +215,16 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                 Row(modifier = Modifier.align(Alignment.CenterVertically)) {
                     Text(
                         text = "$discount%",
-                        fontFamily = boldIntermarche,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 55.sp,
                         color = ItmColors.grey900
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_description),
-                        fontFamily = boldIntermarche,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = ItmColors.grey900,
                         modifier = Modifier.align(Alignment.CenterVertically)
@@ -233,14 +239,16 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                     )
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid_desc),
-                        fontFamily = RegularOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
                         color = ItmColors.grey900,
                         fontSize = 10.sp,
                         fontStyle = FontStyle.Italic
                     )
                     Text(
                         text = stringResource(id = R.string.loyalty_visits_show_more),
-                        fontFamily = boldOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
                         color = ItmColors.grey900,
                         fontSize = 12.sp,
                         modifier = Modifier
@@ -261,7 +269,13 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
             buildAnnotatedString {
                 append(text)
                 addStyle(
-                    SpanStyle(color = color, fontFamily = boldOpen), start = 8, end = 54
+                    SpanStyle(
+                        color = color,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    start = 8,
+                    end = 54
                 )
             }
         }
@@ -270,7 +284,15 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
                 MonInterApplication.getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid_compose)
             buildAnnotatedString {
                 append(text)
-                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 14, end = 78)
+                addStyle(
+                    SpanStyle(
+                        color = color,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    start = 14,
+                    end = 78
+                )
             }
         }
         else -> {
@@ -280,7 +302,15 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
             )
             buildAnnotatedString {
                 append(text)
-                addStyle(SpanStyle(color = color, fontFamily = boldOpen), start = 0, end = 27)
+                addStyle(
+                    SpanStyle(
+                        color = color,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    start = 0,
+                    end = 27
+                )
             }
         }
     }

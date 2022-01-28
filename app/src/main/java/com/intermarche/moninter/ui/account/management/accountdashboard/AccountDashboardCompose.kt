@@ -28,6 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,9 +41,8 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewMod
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Suppress("LongMethod")
 @Composable
@@ -162,7 +162,8 @@ fun DashboardEntryCompose(
             ) {
                 Text(
                     text = stringResource(id = entryState.accountDashboardEntry.titleRes),
-                    fontFamily = boldIntermarche,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = ItmColors.grey900
                 )
@@ -172,7 +173,8 @@ fun DashboardEntryCompose(
                         text = stringResource(
                             id = entryState.accountDashboardEntry.defaultDescRes
                         ),
-                        fontFamily = boldOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
                         color = ItmColors.grey700
                     )
                     is DashBoardEntryState.SUCCESS -> {
@@ -188,12 +190,13 @@ fun DashboardEntryCompose(
                                 )
                                 append(desc)
                                 addStyle(
-                                    SpanStyle(fontFamily = RegularOpen),
+                                    SpanStyle(fontFamily = opensansFont, fontWeight = FontWeight.Normal),
                                     start = desc.indexOf(styledDesc),
                                     end = desc.indexOf(styledDesc) + styledDesc.length
                                 )
                             },
-                            fontFamily = boldOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
                             color = ItmColors.grey700
                         )
                     }
@@ -214,14 +217,16 @@ fun DashboardEntryCompose(
                         text = stringResource(
                             id = entryState.accountDashboardEntry.defaultValueRes
                         ),
-                        fontFamily = boldIntermarche,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 24.sp,
                         color = entryState.accountDashboardEntry.color,
                         modifier = Modifier.align(Alignment.Center)
                     )
                     is DashBoardEntryState.SUCCESS -> Text(
                         text = entryState.value,
-                        fontFamily = boldIntermarche,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 24.sp,
                         color = entryState.accountDashboardEntry.color,
                         modifier = Modifier.align(Alignment.Center)
@@ -245,7 +250,8 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(id = textRes),
-            fontFamily = boldIntermarche,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
             color = ItmColors.grey900
         )

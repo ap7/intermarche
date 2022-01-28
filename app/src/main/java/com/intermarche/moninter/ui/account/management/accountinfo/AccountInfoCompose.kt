@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -40,7 +41,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -128,7 +129,8 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
                 text = stringResource(id = textRes),
                 textAlign = TextAlign.Center,
                 color = ItmColors.grey900,
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis

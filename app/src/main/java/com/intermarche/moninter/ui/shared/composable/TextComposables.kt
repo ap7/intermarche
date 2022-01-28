@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 
 @Composable
@@ -22,7 +23,8 @@ fun AutoSizeText(
     modifier: Modifier = Modifier,
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
-    fontFamily: FontFamily? = null
+    fontFamily: FontFamily? = null,
+    fontWeight: FontWeight? = null
 ) {
     var scaledTextStyle by remember { mutableStateOf(textStyle) }
     var readyToDraw by remember { mutableStateOf(false) }
@@ -33,6 +35,7 @@ fun AutoSizeText(
             modifier,
             color = color,
             fontFamily = fontFamily,
+            fontWeight = fontWeight,
             style = textStyle
         )
         return
@@ -50,6 +53,7 @@ fun AutoSizeText(
         textAlign = TextAlign.Center,
         color = color,
         fontFamily = fontFamily,
+        fontWeight = fontWeight,
         onTextLayout = { textLayoutResult ->
             if (textLayoutResult.didOverflowWidth) {
                 scaledTextStyle =
@@ -67,13 +71,15 @@ fun AutoSizeText(
     modifier: Modifier = Modifier,
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
-    fontFamily: FontFamily? = null
+    fontFamily: FontFamily? = null,
+    fontWeight: FontWeight? = null
 ) {
     AutoSizeText(
         text = AnnotatedString(text),
         modifier = modifier,
         textStyle = textStyle,
         color = color,
-        fontFamily = fontFamily
+        fontFamily = fontFamily,
+        fontWeight = fontWeight
     )
 }

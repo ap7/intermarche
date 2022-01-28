@@ -12,13 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun VoucherAmount(vouchers: VoucherInfosUIData?) {
@@ -40,14 +41,16 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         stringResource(id = R.string.loyalty_voucher_title),
-                        fontFamily = boldIntermarche,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 18.sp
                     )
                 }
                 vouchers?.store?.let {
                     Text(
                         it,
-                        fontFamily = RegularOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 4.dp)
                     )
@@ -56,7 +59,8 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
             Text(
                 text = vouchers?.amount ?: "",
                 textAlign = TextAlign.End,
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
                 modifier = Modifier.align(Alignment.CenterEnd)
             )

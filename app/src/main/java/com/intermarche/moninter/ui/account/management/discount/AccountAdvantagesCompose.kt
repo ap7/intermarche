@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -27,7 +28,7 @@ import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.shared.composable.ItmColors.blueGrey
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun AccountAdvantagesActivityCompose(
@@ -116,7 +117,8 @@ private fun CreateCardIncentive(
                     }
                     Text(
                         stringResource(id = R.string.loyalty_setup_linking_cta),
-                        fontFamily = boldOpen,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         modifier = Modifier
                             .padding(top = 8.dp)

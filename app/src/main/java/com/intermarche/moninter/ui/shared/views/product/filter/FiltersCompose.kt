@@ -24,6 +24,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -40,7 +41,7 @@ import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 import com.intermarche.moninter.ui.shared.composable.toColor
 
@@ -154,7 +155,8 @@ fun SwitchFilter(
         Text(
             text = filterBaseModel.label,
             color = filterBaseModel.filter.state.toColor(true),
-            fontFamily = boldIntermarche,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
             fontSize = 13.sp,
             modifier = Modifier
                 .wrapContentWidth()

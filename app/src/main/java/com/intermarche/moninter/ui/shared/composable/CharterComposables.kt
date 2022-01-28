@@ -25,6 +25,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.tooling.preview.Preview
@@ -32,6 +35,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
+
+val intermarcheFont = FontFamily(
+    Font(R.font.intermarche_regular, FontWeight.Normal),
+    Font(R.font.intermarche_bold, FontWeight.Bold)
+)
+
+val opensansFont = FontFamily(
+    Font(R.font.opensans_regular, FontWeight.Normal),
+    Font(R.font.opensans_semibold, FontWeight.SemiBold),
+    Font(R.font.opensans_bold, FontWeight.Bold)
+)
 
 @Composable
 fun MonInterTheme(content: @Composable () -> Unit) {
@@ -42,35 +56,42 @@ fun MonInterTheme(content: @Composable () -> Unit) {
         ),
         typography = Typography(
             body1 = TextStyle(
-                fontFamily = RegularOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal,
                 fontSize = 13.sp,
             ),
 
             h2 = TextStyle(
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 color = ItmColors.grey900
             ),
             h3 = TextStyle(
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 16.sp
             ),
 
             h4 = TextStyle(
-                fontFamily = boldOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 13.sp
             ),
             h5 = TextStyle(
-                fontFamily = boldOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 11.sp
             ),
             // Also used in app bar.
             h6 = TextStyle(
-                fontFamily = boldIntermarche,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
             ),
             button = TextStyle(
-                fontFamily = boldOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
                 fontSize = 13.sp
             )
         ),
@@ -238,7 +259,8 @@ fun Chips(
     ) {
         Text(
             label,
-            fontFamily = boldOpen,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
             color = color,
             modifier = Modifier

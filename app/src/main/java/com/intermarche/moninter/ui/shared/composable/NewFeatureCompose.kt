@@ -8,6 +8,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,7 +27,8 @@ fun NewFeatureCompose(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(id = string.new_feature_section_title),
             fontSize = 13.sp,
-            fontFamily = boldOpen,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold,
             color = ItmColors.white
         )
     }

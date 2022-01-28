@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -36,7 +37,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.NewFeatureCompose
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun StoreMessageCompose(message: String) {
@@ -128,13 +129,15 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
                     ) {
                         Text(
                             text = stringResource(id = string.home_redo_order_title),
-                            fontFamily = boldOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
                         Text(
                             text = stringResource(id = string.home_redo_order_action),
                             color = ItmColors.red500,
-                            fontFamily = boldOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             modifier = Modifier.padding(top = 4.dp)
                         )

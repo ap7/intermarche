@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -34,7 +35,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.utils.now
 import java.util.Currency
 
@@ -76,13 +77,15 @@ fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit
                         Row {
                             Text(
                                 text = stringResource(id = string.my_order_home_title),
-                                fontFamily = boldIntermarche
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = orderInfo.status,
                                 color = Color(orderInfo.statusColorRes),
-                                fontFamily = boldIntermarche,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                             )
                         }
                         Text(text = orderInfo.pickUpDateTime)

@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -42,8 +43,7 @@ import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -291,7 +291,8 @@ fun CreateShoppingListView(
                     Column(modifier = Modifier.weight(9f)) {
                         Text(
                             shoppingItem.libelle,
-                            fontFamily = boldOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
                         val productsText = resources.getQuantityString(
@@ -301,7 +302,8 @@ fun CreateShoppingListView(
                         )
                         Text(
                             text = productsText,
-                            fontFamily = RegularOpen,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Normal,
                             fontSize = 14.sp
                         )
                     }

@@ -25,35 +25,38 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.ItmColors.blueGrey
-import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer500
-import com.intermarche.moninter.ui.shared.composable.ItmColors.grey200
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
 fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(blueGrey)
+            .background(ItmColors.blueGrey)
     ) {
         Text(
             stringArrayResource(R.array.loyalty_advantages_title)[visitData.month],
             fontSize = 18.sp,
-            fontFamily = boldIntermarche,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
         )
         Text(
             buildAnnotatedString {
                 withStyle(
-                    style = SpanStyle(fontSize = 12.sp, color = conifer500, fontFamily = boldOpen)
+                    style = SpanStyle(
+                        fontSize = 12.sp,
+                        color = ItmColors.conifer500,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold
+                        )
                 ) {
                     append(
                         stringResource(
@@ -64,7 +67,11 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                     )
                 }
                 append(" ")
-                withStyle(style = SpanStyle(fontSize = 12.sp, fontFamily = RegularOpen)) {
+                withStyle(style = SpanStyle(
+                    fontSize = 12.sp,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal
+                )) {
                     append(stringResource(id = R.string.loyalty_text_advantages_month_regular))
                 }
             },
@@ -81,7 +88,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                         CreateMonthDiscountTile(item)
                         if (index < visitData.listVisits.lastIndex) {
                             Divider(
-                                color = blueGrey,
+                                color = ItmColors.blueGrey,
                                 modifier = Modifier
                                     .fillMaxHeight()
                                     .width(1.dp)
@@ -96,7 +103,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
 
 @Composable
 fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
-    val colorInside = if (discountTile.activated) ItmColors.white else grey200
+    val colorInside = if (discountTile.activated) ItmColors.white else ItmColors.grey200
     val colorOutside = if (discountTile.activated) ItmColors.conifer500 else ItmColors.white
 
     Box(
@@ -123,7 +130,8 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                         style = SpanStyle(
                             fontSize = 24.sp,
                             color = colorInside,
-                            fontFamily = boldIntermarche
+                            fontFamily = intermarcheFont,
+                            fontWeight = FontWeight.Bold
                         )
                     ) {
                         append(discountTile.discountAmount.toString())
@@ -132,7 +140,8 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                         style = SpanStyle(
                             fontSize = 16.sp,
                             color = colorInside,
-                            fontFamily = boldIntermarche
+                            fontFamily = intermarcheFont,
+                            fontWeight = FontWeight.Bold
                         )
                     ) {
                         append("%")

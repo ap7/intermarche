@@ -18,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,10 +27,8 @@ import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.RegularIntermarche
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Preview
 @Composable
@@ -66,14 +65,16 @@ fun CreateEcoScoreExplanation(
                     text = stringResource(id = R.string.eco_score_dialog_title),
                     fontSize = 18.sp,
                     color = ItmColors.grey900,
-                    fontFamily = boldIntermarche,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 6.dp)
                 )
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_text_1),
                     fontSize = 13.sp,
                     color = ItmColors.grey900,
-                    fontFamily = RegularOpen
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal
                 )
                 Text(
                     text = buildAnnotatedString {
@@ -88,7 +89,8 @@ fun CreateEcoScoreExplanation(
                     },
                     fontSize = 20.sp,
                     color = ItmColors.grey900,
-                    fontFamily = boldIntermarche,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text(
@@ -104,7 +106,8 @@ fun CreateEcoScoreExplanation(
                     },
                     fontSize = 16.sp,
                     color = ItmColors.grey900,
-                    fontFamily = RegularIntermarche
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Normal
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_eco_recycling),
@@ -123,7 +126,8 @@ fun CreateEcoScoreExplanation(
                     },
                     fontSize = 16.sp,
                     color = ItmColors.grey900,
-                    fontFamily = RegularIntermarche
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Normal
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_eco_crits),
@@ -133,7 +137,8 @@ fun CreateEcoScoreExplanation(
                     text = stringResource(id = R.string.eco_score_dialog_text_5),
                     fontSize = 13.sp,
                     color = ItmColors.grey900,
-                    fontFamily = RegularOpen
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal
                 )
             }
             Column(
@@ -149,7 +154,8 @@ fun CreateEcoScoreExplanation(
                     text = stringResource(id = R.string.eco_score_dialog_know_more),
                     fontSize = 15.sp,
                     color = ItmColors.red500,
-                    fontFamily = boldOpen,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable {
                             listener.invoke(EcoScoreExplanationClickedAction.KNOW_MORE)
@@ -159,7 +165,8 @@ fun CreateEcoScoreExplanation(
                     text = stringResource(id = R.string.close_dialog),
                     fontSize = 15.sp,
                     color = ItmColors.red500,
-                    fontFamily = boldOpen,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable {
                             listener.invoke(EcoScoreExplanationClickedAction.DISMISS)

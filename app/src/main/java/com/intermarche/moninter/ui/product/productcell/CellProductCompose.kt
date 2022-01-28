@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -82,16 +83,13 @@ import com.intermarche.moninter.ui.shared.composable.DP_8
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.LoadImage
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.RegularIntermarche
-import com.intermarche.moninter.ui.shared.composable.RegularOpen
 import com.intermarche.moninter.ui.shared.composable.SmartConsoColors
-import com.intermarche.moninter.ui.shared.composable.boldIntermarche
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import kotlin.collections.ArrayList
 
 @Preview
 @Composable
@@ -357,7 +355,8 @@ fun CreateVolumeContent(
         Text(
             text = volume,
             textAlign = TextAlign.Center,
-            fontFamily = RegularIntermarche,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Normal,
             fontSize = 10.sp,
             modifier = Modifier
                 .constrainAs(volumeRef) {
@@ -392,7 +391,8 @@ fun ProductImage(
         if (!isAvailable) {
             Text(
                 text = stringResource(id = R.string.delivery_slot_picker_list_header_unavailable),
-                fontFamily = RegularOpen,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 modifier = Modifier
                     .background(
@@ -485,7 +485,8 @@ fun CreateInnitContent(
             ) {
                 Text(
                     text = scoreInnit.formattedScore(),
-                    fontFamily = boldOpen,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     color = ItmColors.white,
                     modifier = Modifier.align(Alignment.Center)
@@ -513,7 +514,8 @@ fun CreateBasicProductInfos(
         Text(
             text = cellModel.productOrigin,
             color = colorText,
-            fontFamily = RegularOpen,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Normal,
             fontSize = 18.sp
         )
         Spacer(modifier = Modifier.height(DP_4))
@@ -554,7 +556,8 @@ fun Description(
             Text(
                 text = it,
                 color = ItmColors.grey400,
-                fontFamily = RegularOpen
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal
             )
         }
     }
@@ -574,7 +577,11 @@ private fun BrandAndLabel(
         brand?.let {
             append(it)
             addStyle(
-                SpanStyle(color = colorText, fontFamily = boldOpen),
+                SpanStyle(
+                    color = colorText,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold
+                ),
                 start = 0,
                 end = it.length
             )
@@ -583,7 +590,7 @@ private fun BrandAndLabel(
         }
         append(label)
         addStyle(
-            SpanStyle(color = colorText, fontFamily = RegularOpen),
+            SpanStyle(color = colorText, fontFamily = opensansFont, fontWeight = FontWeight.Normal),
             start = regularFontInitialPos,
             end = this.length
         )
@@ -635,24 +642,32 @@ fun CreateBenefits(benefit: Benefit) {
                 is ImmediateReduction -> {
                     AutoSizeText(
                         text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = ItmColors.white, fontFamily = boldIntermarche,
+                        color = ItmColors.white,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(3f)
                     )
                     AutoSizeText(
                         text = stringResource(id = R.string.benefit_immediate_reduction_text),
-                        color = ItmColors.white, fontFamily = boldIntermarche,
+                        color = ItmColors.white,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(3f)
                     )
                 }
                 is LoyaltyCardBenefit -> {
                     AutoSizeText(
                         text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = ItmColors.white, fontFamily = boldIntermarche,
+                        color = ItmColors.white,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(3f)
                     )
                     AutoSizeText(
                         text = "en avantage\ncarte".uppercase(),
-                        color = ItmColors.white, fontFamily = boldIntermarche,
+                        color = ItmColors.white,
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(4f)
                     )
                 }
@@ -676,24 +691,30 @@ fun CreateBenefits(benefit: Benefit) {
                                     benefit.value ?: benefit.amount,
                                     round = true
                                 ),
-                                color = ItmColors.white, fontFamily = boldIntermarche,
+                                color = ItmColors.white,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
                                 text = textamount,
-                                fontFamily = boldIntermarche,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                         }
                         BundleDiscount.Type.PERCENTAGE -> {
                             AutoSizeText(
                                 text = "-${benefit.value ?: benefit.amount}%",
-                                color = ItmColors.white, fontFamily = boldIntermarche,
+                                color = ItmColors.white,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
                                 text = textamount,
-                                fontFamily = boldIntermarche,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -708,7 +729,8 @@ fun CreateBenefits(benefit: Benefit) {
                             }
                             AutoSizeText(
                                 text = leftText,
-                                fontFamily = boldIntermarche,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
@@ -719,7 +741,9 @@ fun CreateBenefits(benefit: Benefit) {
                                     LocalContext.current.resources.getString(
                                         R.string.benefit_bundle_discount_unit_plurals_text
                                     ),
-                                color = ItmColors.white, fontFamily = boldIntermarche,
+                                color = ItmColors.white,
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -794,7 +818,7 @@ fun CreateCartContent(
                                     color = redItmCart,
                                     fontSize = 14.sp,
                                     textAlign = TextAlign.End,
-                                    fontFamily = RegularOpen
+                                    fontFamily = opensansFont, fontWeight = FontWeight.Normal
                                 )
                                 Image(
                                     painter = painterResource(id = R.drawable.ic_up_down),
@@ -879,7 +903,7 @@ fun QuantityOrdered(
         Text(
             text = quantityLabel,
             textAlign = TextAlign.Center,
-            fontFamily = boldOpen,
+            fontFamily = opensansFont, fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             modifier = Modifier.fillMaxWidth()
         )
@@ -911,7 +935,7 @@ fun CreatePriceContent(
                         text = priceModel.strikeThroughPrice,
                         fontSize = 12.sp,
                         textAlign = TextAlign.End,
-                        fontFamily = RegularIntermarche,
+                        fontFamily = intermarcheFont, fontWeight = FontWeight.Normal,
                         modifier = Modifier.constrainAs(oldPrice) { }
                     )
                     Divider(
@@ -932,7 +956,7 @@ fun CreatePriceContent(
                 text = priceModel.price,
                 fontSize = 18.sp,
                 color = colorPrice,
-                fontFamily = boldIntermarche
+                fontFamily = intermarcheFont, fontWeight = FontWeight.Bold
             )
 
             val alpha = if (priceModel.pricePerUnit != null) {
@@ -943,7 +967,7 @@ fun CreatePriceContent(
             Text(
                 text = priceModel.pricePerUnit ?: "",
                 fontSize = 10.sp,
-                fontFamily = RegularIntermarche,
+                fontFamily = intermarcheFont, fontWeight = FontWeight.Normal,
                 modifier = Modifier.alpha(alpha)
             )
         }

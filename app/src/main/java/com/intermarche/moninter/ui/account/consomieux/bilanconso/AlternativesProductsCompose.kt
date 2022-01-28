@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,7 +30,7 @@ import com.intermarche.moninter.ui.shared.composable.ErrorState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.boldOpen
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -118,7 +119,8 @@ private fun HeaderAlternatives() {
         Text(
             text = stringResource(id = R.string.alternatives_product_subtitle),
             fontSize = 11.sp,
-            fontFamily = boldOpen,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(6.dp)
         )
     }

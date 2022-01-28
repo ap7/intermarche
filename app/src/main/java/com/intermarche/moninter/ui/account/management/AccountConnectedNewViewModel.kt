@@ -79,6 +79,11 @@ class AccountConnectedNewViewModel(
             })
     }
 
+    override fun onCleared() {
+        disposable.clear()
+        super.onCleared()
+    }
+
     sealed class DashBoardEntryState(open val accountDashboardEntry: AccountDashboardEntry) {
         data class INIT(override val accountDashboardEntry: AccountDashboardEntry) :
             DashBoardEntryState(accountDashboardEntry = accountDashboardEntry)

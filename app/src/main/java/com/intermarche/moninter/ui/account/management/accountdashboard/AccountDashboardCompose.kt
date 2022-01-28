@@ -242,6 +242,7 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
             .fillMaxWidth()
             .clickable { action() }
     ) {
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(id = textRes),
             fontFamily = boldIntermarche,

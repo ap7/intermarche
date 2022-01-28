@@ -88,7 +88,11 @@ class AccountConnectedFragment : BaseFragment() {
     @Inject
     lateinit var highlightUsecase: IsHighlightShownUseCase
 
-    val activityViewModel by activityViewModels<AccountViewModel>()
+    @Inject
+    lateinit var activityViewModelFactory: AccountViewModelFactory
+    private val activityViewModel: AccountViewModel by activityViewModels {
+        activityViewModelFactory
+    }
 
     @Inject
     lateinit var viewModelFactory: AccountConnectedViewModelFactory

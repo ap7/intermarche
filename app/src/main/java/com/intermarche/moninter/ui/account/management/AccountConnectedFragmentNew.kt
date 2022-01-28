@@ -53,7 +53,11 @@ class AccountConnectedFragmentNew : BaseFragment() {
 
     private val disposable = CompositeDisposable()
 
-    private val activityViewModel: AccountViewModel by activityViewModels()
+    @Inject
+    lateinit var activityViewModelFactory: AccountViewModelFactory
+    private val activityViewModel: AccountViewModel by activityViewModels {
+        activityViewModelFactory
+    }
 
     @Inject
     lateinit var viewModelFactory: AccountConnectedNewViewModelFactory

@@ -132,16 +132,29 @@ fun Product.decoratePriceBeforeDiscount(
     quantity: Int,
     inCart: Boolean = false
 ): Spannable? {
-    return strikethroughPrice?.let {
-        PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
-    } ?: kotlin.run {
-        return discount?.let {
-            val initialPrice = computeInitialPrice(quantity, inCart)
-            if (initialPrice == 0.0) {
-                null
-            } else PriceFormatter.format(locale, currency, initialPrice).toSpannable()
-                .withStrikethrough()
+    return if (inCart) {
+        decorateDiscountPrice(locale, currency = currency, quantity = quantity, true)
+    } else {
+        strikethroughPrice?.let {
+            PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
+        } ?: kotlin.run {
+            decorateDiscountPrice(locale, currency = currency, quantity = quantity, false)
         }
+    }
+}
+
+private fun Product.decorateDiscountPrice(
+    locale: Locale,
+    currency: Currency,
+    quantity: Int,
+    inCart: Boolean = false
+): Spannable? {
+    return discount?.let {
+        val initialPrice = computeInitialPrice(quantity, inCart)
+        if (initialPrice == 0.0) {
+            null
+        } else PriceFormatter.format(locale, currency, initialPrice).toSpannable()
+            .withStrikethrough()
     }
 }
 

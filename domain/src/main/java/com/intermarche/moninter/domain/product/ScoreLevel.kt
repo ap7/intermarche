@@ -46,7 +46,9 @@ data class QualityLabel(
     val display: String,
     val picto: String,
     val order: Int,
-    val description: String?
+    val description: String?,
+    val seeAllLocalProduct: String?,
+    val listenerSeeAllLocalProduct: (() -> Unit)? = null,
 ) : Parcelable
 
 @Parcelize

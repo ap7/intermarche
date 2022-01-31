@@ -106,4 +106,17 @@ class ProductTest {
         // Then
         assertThat(price).isEqualTo(18.26)
     }
+
+    @Test
+    fun `should get true for a local product`() {
+        val localProduct = data.localProduct.isLocalProducerProduct()
+        assertThat(localProduct).isTrue()
+
+    }
+
+    @Test
+    fun `should get  false for normal product`() {
+        val localProduct = data.localProduct.copy(pictograms = emptyList()).isLocalProducerProduct()
+        assertThat(localProduct).isFalse()
+    }
 }

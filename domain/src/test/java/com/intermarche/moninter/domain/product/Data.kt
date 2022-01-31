@@ -31,6 +31,16 @@ class Data {
         1,
         "100% Lait Français"
     )
+
+    val localProducerPicto = Product.Pictogram(
+        21165,
+        34,
+        "Producteurs d'ici",
+        "https://driveimg1.intermarche.com/fr/Ressources/images/publication/29017.png",
+        2,
+        "Producteurs d'ici"
+
+    )
     val notQualityPictogram = Product.Pictogram(
         11377,
         26,
@@ -63,6 +73,35 @@ class Data {
         shelveId = 15,
         familyId = 18,
         pictograms = listOf(qualityPictogram, notQualityPictogram),
+        isAvailableInStore = true,
+        collector = null,
+        imageUrls = emptyList(),
+        idProduitNtf = ""
+    )
+
+    val localProduct = Product(
+        idProduit = "3760080260035",
+        brand = "Crêperie de Guerlédan",
+        label = "Galettes Bio",
+        conditioning = "le paquet de 4 - 280 g",
+        volume = 130,
+        initialPrice = 2.78,
+        pricePerUnit = 13.90,
+        firstQuantityIncrement = 1,
+        quantityIncrement = 1,
+        maxQuantityIncrementCount = 99,
+        stock = 10,
+        isSubstitutable = true,
+        type = Product.ProductType.PU,
+        priceUnitLabel = "€/Kilo",
+        imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/F14702B9E447811EF39722F4495A0A2D.jpg",
+        privateData = "private data",
+        isCumbersome = false,
+        benefits = listOf(amountImmediateReduction),
+        universeId = 9426,
+        shelveId = 9532,
+        familyId = 9538,
+        pictograms = listOf(localProducerPicto, notQualityPictogram),
         isAvailableInStore = true,
         collector = null,
         imageUrls = emptyList(),

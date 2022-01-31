@@ -2451,7 +2451,8 @@
     <string name="repair_index_title">Índice de reparabilidade</string>
     <string name="repair_index_description">Permite saber se um produto pode ser facilmente reparado ou não. O índice de reparabilidade reveste a forma de uma escala que vai de 1 até 10. Quanto mais elevada for a classificação de um produto, mais fácil é repará-lo. Pelo contrário, quanto mais baixa for a classificação de um produto, mais difícil é repará-lo.</string>
     <string name="local_producer_title">Produtores locais</string>
-    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br/><br/> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string> <!--TODO-->
+    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br /><br /> Grâce à l\'engagement d\'Intermarché et de ces producteurs en faveur d\'une alimentation locale, vous pouvez manger un peu mieux tous les jours tout en contribuant à la valorisation de votre territoire</string>
+    <string name="local_producer_see_all">Voir tout les produits</string>
     <string name="no_alimentary_section_title">Escolher melhor</string>
 
     <!--reset password-->

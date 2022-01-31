@@ -2520,7 +2520,8 @@
     <string name="repair_index_title">L’indice de réparabilité</string>
     <string name="repair_index_description">Il permet de savoir si un produit peut facilement être réparé ou non. L’indice de réparabilité prend la forme d’un barème qui va de 1 à 10. Plus la note du produit est élevée et plus il est facile de le réparer. À l’inverse, plus la note du produit est basse et plus il est difficile de le réparer.</string>
     <string name="local_producer_title">Producteurs d\'Ici</string>
-    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br /><br /> Grâce à l\'engagement d\'Intermarché et de ces producteurs pour une alimentation locale, vous pouvez manger un peu mieux tous les jours et vous contribuez à la valorisation de votre territoire</string>
+    <string name="local_producer_description">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. <br /><br /> Grâce à l\'engagement d\'Intermarché et de ces producteurs en faveur d\'une alimentation locale, vous pouvez manger un peu mieux tous les jours tout en contribuant à la valorisation de votre territoire</string>
+    <string name="local_producer_see_all">Voir tout les produits</string>
     <string name="no_alimentary_section_title">Mieux choisir</string>
 
     <!--reset password-->
@@ -2601,6 +2602,8 @@
     <string name="account_legal_notice_cgv_title">Conditions Générales de Vente</string>
     <string name="account_legal_notice_market_place_title">Conditions Générales MarketPlace</string>
     <string name="account_legal_notice_cgu_fid_title">Conditions Générales d’utilisation Fidélité</string>
+
+    <string name="description_label">Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
 
 </resources>
 

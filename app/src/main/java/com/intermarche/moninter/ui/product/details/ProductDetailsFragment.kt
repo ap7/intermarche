@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.getTopCoordinateOfChild
 import com.intermarche.moninter.utils.go
@@ -52,6 +53,7 @@ import timber.log.Timber
 open class ProductDetailsFragment : BaseFragment() {
     companion object {
         private const val DELAY_TIME_SCROLL: Long = 300
+        private const val LOCAL_PRODUCTS_SHOP_ID = "10066"
     }
 
     open val viewModel: ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
@@ -198,14 +200,22 @@ open class ProductDetailsFragment : BaseFragment() {
             Observer { expanded ->
                 if (expanded) {
                     Handler(Looper.getMainLooper()).postDelayed({
-                        scrollToView(
-                            binding.root.findViewById(R.id.product_qualification_details),
-                            false
-                        )
-                    }, DELAY_TIME_SCROLL)
+                                                                    scrollToView(
+                                                                        binding.root.findViewById(R.id.product_qualification_details),
+                                                                        false
+                                                                    )
+                                                                }, DELAY_TIME_SCROLL)
                 }
             }
         )
+
+        viewModel.onSeeAllProductClicked.observe(
+            viewLifecycleOwner
+        ) {
+            activity?.let {
+                goTo(ShopActivity.createIntent(it, shopId = LOCAL_PRODUCTS_SHOP_ID))
+            }
+        }
 
         binding.nutritionTabs.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(p0: Tab?) {

@@ -30,7 +30,8 @@ import kotlin.properties.Delegates
 
 abstract class ProductQualificationDetailsViewModel(
     internal val onExpendView: (Boolean) -> Unit,
-    internal val onLabelClicked: (Int, Int) -> Unit
+    internal val onLabelClicked: (Int, Int) -> Unit,
+    val onLocalProducerButtonIsClicked: (() -> Unit)?,
 ) {
     abstract val sectionTextRes: Int
     abstract val sectionIconRes: Int
@@ -39,6 +40,7 @@ abstract class ProductQualificationDetailsViewModel(
     val visibile: ObservableBoolean = ObservableBoolean(false)
     val labelTitle: ObservableField<String> = ObservableField()
     val descriptionLabel: ObservableField<String> = ObservableField()
+    val buttonLocalProductVisibility: ObservableBoolean = ObservableBoolean(false)
     val isExpended: ObservableBoolean = ObservableBoolean(true).apply {
         this.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
@@ -86,7 +88,18 @@ abstract class ProductQualificationDetailsViewModel(
             with(data[newValue]) {
                 labelTitle.set(display)
                 descriptionLabel.set(description)
+                seeAllLocalProduct?.let {
+                    buttonLocalProductVisibility.set(true)
+                } ?: kotlin.run {
+                    buttonLocalProductVisibility.set(false)
+                }
             }
+        }
+    }
+
+    fun seeAllLocalProductButton() {
+        indexSelected?.let {
+            data[it].listenerSeeAllLocalProduct?.invoke()
         }
     }
 
@@ -117,8 +130,8 @@ abstract class ProductQualificationDetailsViewModel(
 class ProductNoAlimentaryLabelViewModel(
     val items: Array<QualityLabel>,
     onExpendView: (Boolean) -> Unit,
-    onLabelClicked: (Int, Int) -> Unit
-) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+    onLabelClicked: (Int, Int) -> Unit,
+) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked, null) {
     override val sectionTextRes: Int = R.string.no_alimentary_section_title
     override val sectionIconRes: Int = R.drawable.ic_no_alimentary_label_section
     override val data: List<QualityLabel> = items.toList()
@@ -131,8 +144,13 @@ class ProductNoAlimentaryLabelViewModel(
 class ProductLocalProducerLabelViewModel(
     imageUrl: String,
     onExpendView: (Boolean) -> Unit,
-    onLabelClicked: (Int, Int) -> Unit
-) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+    onLabelClicked: (Int, Int) -> Unit,
+    onLocalProducerButtonIsClicked: () -> Unit,
+) : ProductQualificationDetailsViewModel(
+    onExpendView,
+    onLabelClicked,
+    onLocalProducerButtonIsClicked
+) {
     override val sectionTextRes: Int = R.string.product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
     override val data: List<QualityLabel> = listOf(
@@ -141,7 +159,9 @@ class ProductLocalProducerLabelViewModel(
             display = MonInterApplication.getStringI18N(R.string.local_producer_title),
             picto = imageUrl,
             order = 0,
-            description = MonInterApplication.getStringI18N(R.string.local_producer_description)
+            description = MonInterApplication.getStringI18N(R.string.local_producer_description),
+            seeAllLocalProduct = MonInterApplication.getStringI18N(R.string.local_producer_see_all),
+            listenerSeeAllLocalProduct = onLocalProducerButtonIsClicked
         )
     )
 
@@ -155,8 +175,13 @@ class ProductInnitQualificationDetailsViewModel(
     scoreLevelsRepository: ScoreLevelsRepository,
     onExpendView: (Boolean) -> Unit,
     onLabelClicked: (Int, Int) -> Unit,
-    localProductImageUrl: String?
-) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked) {
+    localProductImageUrl: String?,
+    onLocalProducerButtonIsClicked: (() -> Unit)?,
+) : ProductQualificationDetailsViewModel(
+    onExpendView,
+    onLabelClicked,
+    onLocalProducerButtonIsClicked
+) {
     override val sectionTextRes: Int = R.string.product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
 
@@ -181,7 +206,9 @@ class ProductInnitQualificationDetailsViewModel(
                             display = MonInterApplication.getStringI18N(R.string.local_producer_title),
                             picto = localProductImageUrl,
                             order = data.size - 1,
-                            description = MonInterApplication.getStringI18N(R.string.local_producer_description)
+                            description = MonInterApplication.getStringI18N(R.string.local_producer_description),
+                            seeAllLocalProduct = MonInterApplication.getStringI18N(R.string.local_producer_see_all),
+                            listenerSeeAllLocalProduct = onLocalProducerButtonIsClicked
                         )
                     )
                 }

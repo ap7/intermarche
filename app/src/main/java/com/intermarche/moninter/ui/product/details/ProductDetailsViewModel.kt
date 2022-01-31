@@ -57,11 +57,13 @@ import com.intermarche.moninter.domain.product.details.hasNoAlimentaryLegalMenti
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
+import com.intermarche.moninter.domain.product.isLocalProducerProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -102,11 +104,11 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
-import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
@@ -186,6 +188,7 @@ open class ProductDetailsViewModel(
             ?: product
         ).productInfoUnavailableType
     val onLabelClicked: MutableLiveData<Pair<Int, Int>> = MutableLiveData()
+    val onSeeAllProductClicked: LiveEvent<Unit> = LiveEvent()
     val onSimilarOfferUpdated: MutableLiveData<String> = MutableLiveData()
     val onExpendLabels: MutableLiveData<Boolean> = MutableLiveData()
     val onGotoShoppingCart: MutableLiveData<Unit> = MutableLiveData()
@@ -733,6 +736,9 @@ open class ProductDetailsViewModel(
                     },
                     onLabelClicked = { oldValue: Int, newValue: Int ->
                         onLabelClicked.value = Pair(newValue, oldValue)
+                    },
+                    onLocalProducerButtonIsClicked = {
+                        onSeeAllProductClicked.pushEvent(Unit)
                     }
                 )
             )
@@ -797,7 +803,12 @@ open class ProductDetailsViewModel(
                         },
                         localProductImageUrl = product.pictograms.firstOrNull {
                             it.idCategory == QUALITY_LOCAL_PRODUCER.id
-                        }?.imageUrl
+                        }?.imageUrl,
+                        onLocalProducerButtonIsClicked = {
+                            if (product.isLocalProducerProduct()) {
+                                onSeeAllProductClicked.pushEvent(Unit)
+                            } else null
+                        }
                     )
                 )
             } else {
@@ -856,7 +867,9 @@ open class ProductDetailsViewModel(
                             picto = formatCDNImageUrl(ENERGY_CDN_REPO, it)
                                 ?: "",
                             description = resources.getString(R.string.energy_class_description),
-                            order = 1
+                            order = 1,
+                            seeAllLocalProduct = null,
+                            listenerSeeAllLocalProduct = null
                         )
                     )
                 }
@@ -868,7 +881,9 @@ open class ProductDetailsViewModel(
                             picto = formatCDNImageUrl(REPAIRABILITY_CDN_REPO, it)
                                 ?: "",
                             description = resources.getString(R.string.repair_index_description),
-                            order = 2
+                            order = 2,
+                            seeAllLocalProduct = null,
+                            listenerSeeAllLocalProduct = null
                         )
                     )
                 }
@@ -878,11 +893,10 @@ open class ProductDetailsViewModel(
                             noAlimentaryQualityLabel.toTypedArray(),
                             onExpendView = {
                                 onExpendLabels.value = it
-                            },
-                            onLabelClicked = { oldValue: Int, newValue: Int ->
-                                onLabelClicked.value = Pair(newValue, oldValue)
                             }
-                        )
+                        ) { oldValue: Int, newValue: Int ->
+                            onLabelClicked.value = Pair(newValue, oldValue)
+                        }
                     )
                 }
             }
@@ -1039,15 +1053,15 @@ open class ProductDetailsViewModel(
                 tab.shouldBeDisplayed =
                     productQualificationViewModel.get() != null &&
                     scoreInnitViewModel.get()?.isPresent ?: false ||
-                    isLocalProducerProduct()
+                            product.isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.INDEXES ->
                 tab.shouldBeDisplayed =
                     productQualificationViewModel.get()
-                    ?.qualityLabelViewModels?.isNullOrEmpty() == false &&
-                    !(
-                        scoreInnitViewModel.get()?.isPresent
-                            ?: true
-                        ) && !isLocalProducerProduct()
+                        ?.qualityLabelViewModels?.isNullOrEmpty() == false &&
+                            !(
+                                    scoreInnitViewModel.get()?.isPresent
+                                        ?: true
+                                    ) && !product.isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.SELLER ->
                 tab.shouldBeDisplayed =
                     hasMarketPlaceSeller
@@ -1057,12 +1071,6 @@ open class ProductDetailsViewModel(
             }
         }
         return tab
-    }
-
-    private fun isLocalProducerProduct(): Boolean {
-        return product.pictograms.firstOrNull {
-            it.idCategory == QUALITY_LOCAL_PRODUCER.id
-        }?.imageUrl == CATEGORY_QUALITY_LOCAL_PRODUCER
     }
 
     fun getTabFromIndex(index: Int) = liveDataNavigationTabs.value?.get(index)

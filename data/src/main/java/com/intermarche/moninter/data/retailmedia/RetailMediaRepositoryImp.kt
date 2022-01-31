@@ -73,12 +73,12 @@ class RetailMediaRepositoryImp(
             };u3=${items.joinToString(SEPARATOR_TAG) { it.product.price.toString() }};u4=${
             items.map { it.product.brand }.joinToString(SEPARATOR_TAG)
             };u5=${
-            items.map { it.product.label }.joinToString(SEPARATOR_TAG)
+            items.joinToString(SEPARATOR_TAG) { it.product.label }
             };u6=${
             items.map { it.price }.joinToString(SEPARATOR_TAG)
             };u7=${
             items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)
-            };dc_lat=1;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=\${GDPR};gdpr_consent=\${GDPR_CONSENT_755};ord=$orderId"
+            };dc_lat=0;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=;gdpr_consent=;ord=$orderId"
         ).build()
         return Completable.fromCallable {
             okHttpClient.newCall(request).execute()
@@ -89,7 +89,7 @@ class RetailMediaRepositoryImp(
         return Completable.fromCallable {
             val request = Request.Builder().url(
                 url.replace("dc_rdid=", "dc_rdid=$userAdId")
-                    .replace("dc_lat=", "dc_lat=1")
+                    .replace("dc_lat=", "dc_lat=0")
                     .replace(
                         "tag_for_child_directed_treatment=",
                         "tag_for_child_directed_treatment=0"

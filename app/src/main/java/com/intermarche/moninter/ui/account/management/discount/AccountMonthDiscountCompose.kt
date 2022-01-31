@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -30,9 +29,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.loyalty.getLoyaltyMessageByVisitRemaining
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer500
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Suppress("LongMethod")
 @Composable
@@ -49,35 +49,9 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
         )
+        val remainingVisits = visitData.maxVisit - visitData.listVisits.count { it.activated }
         Text(
-            buildAnnotatedString {
-                withStyle(
-                    style = SpanStyle(
-                        fontSize = 12.sp,
-                        color = ItmColors.conifer500,
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold
-                    )
-                ) {
-                    append(
-                        stringResource(
-                            id = R.string.loyalty_text_advantages_month_highlight,
-                            visitData.maxVisit.toString(),
-                            visitData.maxVisitBonus.toString()
-                        )
-                    )
-                }
-                append(" ")
-                withStyle(
-                    style = SpanStyle(
-                        fontSize = 12.sp,
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal
-                    )
-                ) {
-                    append(stringResource(id = R.string.loyalty_text_advantages_month_regular))
-                }
-            },
+            getLoyaltyMessageByVisitRemaining(remainingVisits, conifer500),
             modifier = Modifier.padding(horizontal = 24.dp)
         )
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {

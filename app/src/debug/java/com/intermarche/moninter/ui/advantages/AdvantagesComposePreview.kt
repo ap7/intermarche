@@ -42,7 +42,7 @@ val someVisitsAdvantages = VisitDiscountUIData(
     month = 4,
     listVisits = arrayListOf(
         VisitDiscountInfosUIData(activated = true),
-        VisitDiscountInfosUIData(),
+        VisitDiscountInfosUIData(activated = true),
         VisitDiscountInfosUIData(discountAmount = 10)
     )
 )

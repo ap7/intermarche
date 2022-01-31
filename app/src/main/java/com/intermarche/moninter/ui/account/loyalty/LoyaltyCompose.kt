@@ -261,11 +261,11 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
     }
 }
 
+@Composable
 fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): AnnotatedString {
     return when (remainingVisit) {
         0 -> {
-            val text =
-                MonInterApplication.getStringI18N(R.string.home_loyalty_desc_bravo_optim_fid_compose)
+            val text = stringResource(id = R.string.home_loyalty_desc_bravo_optim_fid_compose)
             buildAnnotatedString {
                 append(text)
                 addStyle(
@@ -281,7 +281,7 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
         }
         1 -> {
             val text =
-                MonInterApplication.getStringI18N(R.string.home_loyalty_desc_remaining_one_visit_optim_fid_compose)
+                stringResource(R.string.home_loyalty_desc_remaining_one_visit_optim_fid_compose)
             buildAnnotatedString {
                 append(text)
                 addStyle(
@@ -296,7 +296,7 @@ fun getLoyaltyMessageByVisitRemaining(remainingVisit: Int, color: Color): Annota
             }
         }
         else -> {
-            val text = MonInterApplication.getStringI18N(
+            val text = stringResource(
                 R.string.home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose,
                 remainingVisit
             )

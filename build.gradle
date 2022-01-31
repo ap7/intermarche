@@ -167,6 +167,7 @@ ext {
     sqlite_jdbc = "3.25.2"
     threetenbp_version = "1.3.6"
     truth_version = "0.33"
+    turbine_version = "0.7.0"
 
 
     // androidTest

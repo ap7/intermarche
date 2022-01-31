@@ -146,6 +146,7 @@ class AccountConnectedNewViewModel(
         object GoToConso : AccountDashboardActions()
         object GoToAccountInformation : AccountDashboardActions()
         object GoToSAV : AccountDashboardActions()
+        object GoToLegalNotice : AccountDashboardActions()
     }
 }
 

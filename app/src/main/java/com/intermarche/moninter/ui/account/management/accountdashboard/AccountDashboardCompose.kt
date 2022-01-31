@@ -33,7 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
@@ -47,9 +47,9 @@ import com.intermarche.moninter.ui.shared.composable.opensansFont
 @Suppress("LongMethod")
 @Composable
 fun AccountDashboardCompose(
-    ordersState: MutableLiveData<DashBoardEntryState>,
-    loyaltyState: MutableLiveData<DashBoardEntryState>,
-    consoMieuxState: MutableLiveData<DashBoardEntryState>,
+    ordersState: LiveData<DashBoardEntryState>,
+    loyaltyState: LiveData<DashBoardEntryState>,
+    consoMieuxState: LiveData<DashBoardEntryState>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
     MonInterTheme {
@@ -104,6 +104,13 @@ fun AccountDashboardCompose(
                     textRes = R.string.account_dashboard_entry_sav_title,
                     action = {
                         actionListener(AccountDashboardActions.GoToSAV)
+                    }
+                )
+                Spacer(modifier = Modifier.height(24.dp))
+                AccountClickableEntryText(
+                    textRes = R.string.account_dashboard_entry_legal_notice,
+                    action = {
+                        actionListener(AccountDashboardActions.GoToLegalNotice)
                     }
                 )
             }

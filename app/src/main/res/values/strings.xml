@@ -1262,6 +1262,7 @@
     <string name="account_info_item_credentials">Mes identifiants</string>
     <string name="account_info_item_preferences">Mes préférences</string>
     <string name="account_info_screen_title">Mes informations</string>
+    <string name="account_legal_notice_screen_title">Mentions légales</string>
 
     <string name="account_info_addresses_title">Mes adresses</string>
 
@@ -1297,6 +1298,7 @@
     <string name="account_dashboard_default_value_euros">- €</string>
     <string name="account_dashboard_entry_infos_title">Mes informations</string>
     <string name="account_dashboard_entry_sav_title">Aide et contact</string>
+    <string name="account_dashboard_entry_legal_notice">Mentions légales</string>
 
     <string name="account_addresses_no_delivery_address_title">Vous n\'avez pas encore d\'adresse de livraison</string>
     <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>
@@ -2581,6 +2583,9 @@
     <string name="quick_shopping_list_empty_title">Simplifiez-vous la vie</string>
     <string name="quick_shopping_list_empty_message">Simplifiez l’organisation de vos courses avec les listes de courses ! Modifiez, créez ou supprimez une liste en un clic et ajoutez de nouveaux produits à une liste depuis nos rayons</string>
     <string name="quick_shopping_list_empty_create">Créer une liste</string>
+    <string name="account_legal_notice_cgv_title">Conditions Générales de Vente</string>
+    <string name="account_legal_notice_market_place_title">Conditions Générales MarketPlace</string>
+    <string name="account_legal_notice_cgu_fid_title">Conditions Générales d’utilisation Fidélité</string>
 
 </resources>
 

@@ -28,6 +28,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
@@ -93,6 +94,11 @@ class AccountConnectedFragmentNew : BaseFragment() {
             )
             AccountDashboardActions.GoToSAV -> goTo(
                 AccountHelpActivity.createIntent(
+                    requireActivity()
+                )
+            )
+            AccountDashboardActions.GoToLegalNotice -> goTo(
+                AccountLegalNoticeActivity.createIntent(
                     requireActivity()
                 )
             )

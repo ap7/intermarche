@@ -1,5 +1,6 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
@@ -19,7 +20,7 @@ import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
 import dagger.Subcomponent
 
 @SignUpScope
-@Subcomponent(modules = [SignUpModule::class])
+@Subcomponent(modules = [SignUpModule::class, AccountLegalNoticeModule::class])
 interface SignUpComponent {
 
     fun inject(activity: SignUpCredentialsBaseActivity)
@@ -40,8 +41,8 @@ interface SignUpComponent {
     fun inject(activity: AccountCredentialsActivity)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountCompletionFragment)
-
     fun inject(activity: CheckoutSignUpTypeActivity)
+    fun inject(activity: AccountLegalNoticeActivity)
 
     @Subcomponent.Builder
     interface Builder {

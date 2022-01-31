@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest package="com.intermarche.moninter"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.intermarche.moninter">
 
     <application
         android:name=".app.MonInterApplication"
@@ -52,6 +52,12 @@
         <activity
             android:name=".ui.account.management.accountinfo.AccountInfoActivity"
             android:label="@string/account_info_screen_title"
+            android:parentActivityName=".ui.account.management.AccountActivity"
+            android:theme="@style/AppTheme.NavigableActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.account.legal.notice.AccountLegalNoticeActivity"
+            android:label="@string/account_legal_notice_screen_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />

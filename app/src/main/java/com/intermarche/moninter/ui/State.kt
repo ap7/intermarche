@@ -9,16 +9,16 @@ sealed class State<T>(
     val error: Boolean = false
 ) {
 
-    class Loading<T>() : State<T>(loading = true)
-    class Error<T>(val throwable: Throwable) : State<T>(error = true)
-    class Success<T>(val data: T) : State<T>(success = true)
+    data class Loading<T>(val data: T? = null) : State<T>(loading = true)
+    data class Error<T>(val throwable: Throwable, val data: T? = null) : State<T>(error = true)
+    data class Success<T>(val data: T) : State<T>(success = true)
 }
 
 // Factory helper methods
 fun <T> T.toState(): State<T> = State.Success(this)
 
-fun <T> Throwable.toState(): State<T> = State.Error<T>(this)
-fun <T> loading(): State<T> = State.Loading<T>()
+fun <T> Throwable.toState(): State<T> = State.Error(this)
+fun <T> loading(): State<T> = State.Loading()
 
 fun <T> Observable<T>.mapState(): Observable<State<T>> = map { item -> item.toState() }
     .startWith(loading())

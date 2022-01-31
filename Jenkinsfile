@@ -41,13 +41,7 @@ pipeline {
             steps {
                 script {
                     setupGit()
-
                     JOB_TYPE = getJobType()
-
-                    if (JOB_TYPE != JobTypes.DEBUG_SETUP) {
-                        flutterTask()
-                    }
-
                 }
             }
         }
@@ -265,33 +259,6 @@ def getJobType() {
     println("jobType = ${jobType}")
 
     return jobType
-}
-
-def flutterTask() {
-    sh"""git submodule update --remote"""
-    dir("flutter") {
-        try {
-            git(
-                    url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
-                    credentialsId: 'gitlab-red-auth',
-                    branch: scm.branches[0].name
-            )
-        } catch (Exception ignored) {
-            if (env.BRANCH_NAME =~ /^release\/(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/) {
-                // we're trying to build a real release (for example, release/1.0.0) and we forgot to create the flutter branch
-                currentBuild.result = 'FAILURE'
-                error("Please create ${env.BRANCH_NAME} in the Flutter repository!")
-            }
-            git(
-                    url:'git@gitlab-ecommerce.intermarche.com:red/mobile/app-flutter-moninter.git',
-                    credentialsId: 'gitlab-red-auth',
-                    branch: 'develop'
-            )
-        }
-
-        sh """flutter doctor"""
-        sh """flutter pub get"""
-    }
 }
 
 def getLatestReleaseBranch() {

@@ -42,12 +42,6 @@ def releaseCommits = { ->
     return result.toString().trim()
 }
 
-def customizeFlutterBuildForRCCT = { ->
-    exec {
-        commandLine 'bash', '-c', 'cp ../flutter/custom_build.gradle ../flutter/.android/Flutter/build.gradle'
-    }
-}
-
 buildscript {
     ext.firebase_appdistribution_version = "1.0.0"
 
@@ -152,7 +146,6 @@ android {
 
         rc {
             initWith(buildTypes.debug)
-            customizeFlutterBuildForRCCT()
             versionNameSuffix = checkVersionNumber("RC", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
@@ -165,7 +158,6 @@ android {
 
         ct {
             initWith(buildTypes.debug)
-            customizeFlutterBuildForRCCT()
             versionNameSuffix = checkVersionNumber("CT", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
@@ -265,7 +257,6 @@ dependencies {
     implementation(project(':commons'))
     implementation project(':feature-flipping')
     implementation project(':i-annotation')
-    implementation(project(':flutter'))
     implementation(project(':tools:debugger'))
 
     // Partners
@@ -339,6 +330,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutine_version"
+    implementation "com.intermarche.fluttermodule:flutter_release:$flutter_module_version"
 
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"

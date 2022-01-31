@@ -1,12 +1,5 @@
 include ':i-annotation'
-setBinding(new Binding([gradle: this]))
-evaluate(new File(
-  settingsDir,
-  './flutter/.android/include_flutter.groovy'
-))
 include ':i-processor'
 include ':feature-flipping'
 include ':app', ':domain', ':data', ':commons', ':commons-test'
-
-include ':flutter'
 include ':tools:debugger'

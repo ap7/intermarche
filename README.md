@@ -15,18 +15,6 @@
     ```
     itm.dynatrace.enabled=false
     ```
-3. Get the flutter submodule sources
-    ```
-   git submodule update --init --recursive
-   ```
-4. Download flutter version 2.2.3
-    ```
-5. With flutter sdk installed, init the flutter submodule
-    ```
-   # go to flutter submodule
-   cd YOUR_PROJECT_DIR/flutter
-   flutter pub get
-   ```
 
 ### Code Style
 

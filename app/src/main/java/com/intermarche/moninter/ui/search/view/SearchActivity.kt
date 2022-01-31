@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
@@ -300,7 +301,11 @@ class SearchActivity :
         )
         viewModel.luckyCartAd.observe(this, { luckyCartAd ->
             luckyCartAd?.let {
-                searchViewManager.productListViewManager.setLuckyCartBanner(it, 5, 30)
+                searchViewManager.productListViewManager.setLuckyCartBanner(
+                    it,
+                    BannerConfig.LUCKY_CART_BANNER_POSITION,
+                    30
+                )
             }
         })
     }

@@ -85,7 +85,7 @@ class ProductListAdapter(
     private var currentPostionButterFlyModel = -1
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
-        bannerPosition = position
+        bannerPosition = position - 1
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
         updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
@@ -265,7 +265,7 @@ class ProductListAdapter(
 
         dyptiqueViewModel?.let {
             if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
-                this.models.add(DYPTIQUE_BANNER_POSITION, it)
+                this.models.add(DYPTIQUE_BANNER_POSITION - 1, it)
             }
         }
 

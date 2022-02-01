@@ -63,7 +63,8 @@ fun decoratePrice(
     locale: Locale,
     currency: Currency = defaultCurrency,
     resources: AndroidResources,
-    product: Product?
+    product: Product?,
+    isInCart: Boolean = false
 ): Spannable {
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
@@ -74,7 +75,13 @@ fun decoratePrice(
                 if (floatIndex != -1) floatIndex else 0,
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
-            if (product?.benefits?.isNotEmpty() == true || product?.strikethroughPrice != null) {
+            val witColorCondition: Boolean =
+                if (isInCart) {
+                    product?.benefits?.isNotEmpty() == true
+                } else {
+                    product?.benefits?.isNotEmpty() == true || product?.strikethroughPrice != null
+                }
+            if (witColorCondition) {
                 withColor(resources.getColor(R.color.red500))
             }
         }

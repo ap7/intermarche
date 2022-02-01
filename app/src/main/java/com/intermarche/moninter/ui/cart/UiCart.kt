@@ -307,7 +307,7 @@ fun ShoppingCart.Item.decoratePrice(
     currency: Currency
 ): Spannable {
     product.marketPlace?.offerId = offerId
-    return decoratePrice(price, locale, currency, resources, product)
+    return decoratePrice(price, locale, currency, resources, product, isInCart = true)
 }
 
 fun ShoppingCart.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {

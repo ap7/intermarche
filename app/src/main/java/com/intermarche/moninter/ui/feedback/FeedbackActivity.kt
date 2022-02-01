@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.os.CountDownTimer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -12,6 +13,7 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
 
     private var countDownTimerUsabilaLoader: CountDownTimer? = null
     private var isUsabilaFeedBackFragmentLoaded: Boolean = false
+    private var isUsabilaForceLoadStarted: Boolean = false
 
     companion object {
         private const val ARG_FORM_ID = "FORM_ID"
@@ -30,6 +32,17 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
         injector.appComponent().inject(this)
         countDownTimerUsabilaLoader = object : CountDownTimer(TIME_OUT_USABILA, 200) {
             override fun onTick(p0: Long) {
+                if (!isUsabilaForceLoadStarted
+                    && (application as MonInterApplication).isUsabillaInitialized) {
+                    isUsabilaForceLoadStarted = true
+                    forceLoadUsabilla(
+                        intent.getStringExtra(ARG_FORM_ID) ?: "",
+                        onLoadFail = { finish() },
+                        onLoaded = { isUsabilaFeedBackFragmentLoaded = true },
+                        onFragmentDismissed = { finish() }
+                    )
+                }
+
                 if (isUsabilaFeedBackFragmentLoaded) {
                     this.cancel()
                     countDownTimerUsabilaLoader = null
@@ -43,14 +56,6 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
             }
         }
         countDownTimerUsabilaLoader?.start()
-        forceLoadUsabilla(
-            intent.getStringExtra(ARG_FORM_ID) ?: "",
-            onLoadFail = { finish() },
-            onLoaded = {
-                isUsabilaFeedBackFragmentLoaded = true
-            },
-            onFragmentDismissed = { finish() }
-        )
     }
 
     override fun onSupportNavigateUp(): Boolean {

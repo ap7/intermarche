@@ -4,8 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesCompose
+import com.intermarche.moninter.ui.account.management.discount.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.account.management.discount.LoyaltyInfosUIData
+import com.intermarche.moninter.ui.account.management.discount.StickersInfosUIData
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountInfosUIData
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 import com.intermarche.moninter.ui.account.management.discount.VoucherInfosUIData
@@ -64,6 +67,11 @@ fun PreviewAdvantagesFull() {
         loyaltyInfosFull,
         someVisitsAdvantages,
         loyaltyVouchersFull,
+        arrayListOf(
+            AdvantageTileTypeUI.Stickers(
+                StickersInfosUIData(12, "04/03/2022", StickersOperation.Status.BURN_ONLY)
+            )
+        )
     ) {
     }
 }
@@ -76,6 +84,11 @@ fun PreviewAdvantagesNoReset() {
         loyaltyInfosNoRemaining,
         fullVisitsAdvantages,
         loyaltyVouchersFull,
+        arrayListOf(
+            AdvantageTileTypeUI.Stickers(
+                StickersInfosUIData(3, "12/04/2022", StickersOperation.Status.EARN)
+            )
+        )
     ) {
     }
 }
@@ -88,6 +101,7 @@ fun PreviewAdvantagesNoAmount() {
         loyaltyInfosEmpty,
         someVisitsAdvantages,
         loyaltyVouchersNone,
+        arrayListOf(),
     ) {
     }
 }
@@ -99,14 +113,15 @@ fun PreviewAdvantagesNone() {
         LoyaltyStatus.Pro,
         loyaltyInfosNone,
         noVisitsAdvantages,
-        loyaltyVouchersNone
+        loyaltyVouchersNone,
+        arrayListOf()
     ) { }
 }
 
 @Preview
 @Composable
 fun PreviewAdvantagesNull() {
-    AccountAdvantagesCompose(loyaltyStatusCard, null, someVisitsAdvantages, null) { }
+    AccountAdvantagesCompose(loyaltyStatusCard, null, someVisitsAdvantages, null, arrayListOf()) { }
 }
 
 @Preview
@@ -116,7 +131,8 @@ fun PreviewAdvantagesDefault() {
         loyaltyStatusCard,
         LoyaltyInfosUIData(),
         noVisitsAdvantages,
-        VoucherInfosUIData(amount = "0.0 €")
+        VoucherInfosUIData(amount = "0.0 €"),
+        arrayListOf()
     ) { }
 }
 
@@ -128,7 +144,8 @@ fun PreviewAdvantagesNoCard() {
             LoyaltyStatus.None,
             LoyaltyInfosUIData(),
             noVisitsAdvantages,
-            VoucherInfosUIData(amount = "0.0 €")
+            VoucherInfosUIData(amount = "0.0 €"),
+            arrayListOf()
         ) { }
     }
 }

@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
+import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -56,6 +57,9 @@ class AccountAdvantagesActivity :
                     SplashFidHelperActivity.LOYALTY_CLOSED
                 )
             }
+            FidelityActions.StickersLink -> {
+                goTo(StickersActivity.createIntent(this))
+            }
         }
     }
 
@@ -74,4 +78,5 @@ sealed class FidelityActions {
     object CardRedirect : FidelityActions()
     object CardCreate : FidelityActions()
     object CardLink : FidelityActions()
+    object StickersLink : FidelityActions()
 }

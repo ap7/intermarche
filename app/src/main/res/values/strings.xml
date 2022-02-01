@@ -537,6 +537,17 @@
     <string name="loyalty_date_temp_amount">A utiliser avant le %s</string>
     <string name="loyalty_voucher_title">Mes bons d\'achat</string>
     <string name="loyalty_create_card">Créer ma carte de fidélité</string>
+    <string name="advantages_tile_vouchers_title_empty">0pérations vignettes</string>
+    <plurals name="advantages_tile_sticker_operation">
+        <item quantity="one">%d opération vignettes</item>
+        <item quantity="other">%d opérations vignettes</item>
+    </plurals>
+    <plurals name="advantages_tile_sticker_number">
+        <item quantity="one">%d vignette</item>
+        <item quantity="other">%d vignettes</item>
+    </plurals>
+    <string name="advantages_generic_earn_before_subtitle">À cumuler avant le %s</string>
+    <string name="advantages_generic_use_before_subtitle">À utiliser avant le %s</string>
 
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>

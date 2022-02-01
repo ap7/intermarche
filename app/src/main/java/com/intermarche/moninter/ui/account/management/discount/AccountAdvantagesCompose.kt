@@ -1,17 +1,22 @@
 package com.intermarche.moninter.ui.account.management.discount
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.GridCells
+import androidx.compose.foundation.lazy.GridItemSpan
+import androidx.compose.foundation.lazy.LazyVerticalGrid
 import androidx.compose.material.Card
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -39,40 +44,59 @@ fun AccountAdvantagesActivityCompose(
     val loyaltyInfos = viewModel.loyaltyInfosData.observeAsState()
     val visitInfos = viewModel.visitsInfosData.observeAsState()
     val vouchers = viewModel.voucherInfosData.observeAsState()
+    val listTiles = viewModel.listAdvantagesTiles.observeAsState()
 
     AccountAdvantagesCompose(
         loyaltyState.value,
         loyaltyInfos.value,
         visitInfos.value,
         vouchers.value,
+        listTiles.value,
         listenerFidelity
     )
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AccountAdvantagesCompose(
     status: LoyaltyStatus?,
     loyaltyInfo: LoyaltyInfosUIData?,
     visitsInfos: VisitDiscountUIData?,
     voucherInfos: VoucherInfosUIData?,
+    listTiles: List<AdvantageTileTypeUI>?,
     listenerFidelity: (FidelityActions) -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Column(
+        LazyVerticalGrid(
+            GridCells.Fixed(VerticalGridMaxRow),
+            contentPadding = PaddingValues(6.dp),
             modifier = Modifier
-                .background(blueGrey)
                 .fillMaxSize()
+                .background(blueGrey)
         ) {
-            LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
-            VoucherAmount(voucherInfos)
-            Spacer(
-                modifier = Modifier
-                    .height(8.dp)
-                    .fillMaxWidth()
-                    .background(white)
-            )
-            visitsInfos?.let {
-                CreateMonthDiscount(it)
+            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
+            }
+            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                VoucherAmount(voucherInfos)
+            }
+            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                Spacer(
+                    modifier = Modifier
+                        .height(8.dp)
+                        .fillMaxWidth()
+                        .background(white)
+                )
+            }
+            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                visitsInfos?.let {
+                    CreateMonthDiscount(it)
+                }
+            }
+            listTiles?.let {
+                items(listTiles.size) {
+                    AdvantagesGridTiles(listTiles[it], listenerFidelity)
+                }
             }
         }
         CreateCardIncentive(this, status, listenerFidelity)

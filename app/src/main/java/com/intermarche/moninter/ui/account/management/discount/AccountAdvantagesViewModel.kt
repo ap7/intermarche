@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
+import com.intermarche.moninter.domain.stickers.StickersOperation
+import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
@@ -17,6 +19,7 @@ import com.intermarche.moninter.utils.formatPriceFromDecimals
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 
 const val MaxVisitNumber = 3
@@ -25,18 +28,20 @@ const val RegularBonus = 5
 
 class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val stickersUseCase: StickersUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase, remoteParamsUseCase
+            useCase, remoteParamsUseCase, stickersUseCase
         ) as T
     }
 }
 
 class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val stickersUseCase: StickersUseCase
 ) : ViewModel(),
     LifecycleObserver {
 
@@ -48,9 +53,17 @@ class AccountAdvantagesViewModel(
     val visitsInfosData = MutableLiveData(VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
+    val listAdvantagesTiles =
+        MutableLiveData(
+            listOf<AdvantageTileTypeUI>(
+                AdvantageTileTypeUI.Stickers(StickersInfosUIData())
+            )
+        )
+
     fun getInfos() {
         getLoyaltyStatus()
         getVouchers()
+        getStickers()
     }
 
     private fun getLoyaltyStatus() {
@@ -162,6 +175,62 @@ class AccountAdvantagesViewModel(
         )
     }
 
+    private fun getStickers() {
+        compositeDisposable += stickersUseCase
+            .getOperations()
+            .map {
+                formatStickersData(it)
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                listAdvantagesTiles.value = listOf(AdvantageTileTypeUI.Stickers(it))
+            }, {
+                Timber.e("Error while fetching loyalty infos")
+            })
+    }
+
+    private fun formatStickersData(listStickers: List<StickersOperation>): StickersInfosUIData {
+        var matchingBalance = 0
+        var closestDate: LocalDate? = null
+        var type: StickersOperation.Status = StickersOperation.Status.EARN
+
+        val burnStickers = listStickers.filter {
+            it.status == StickersOperation.Status.BURN_ONLY && it.balance > 0
+        }
+        if (burnStickers.isNotEmpty()) {
+            burnStickers.forEach {
+                val newDate = DateFormatter.parse(it.burnEndDate)
+                if (closestDate?.isBefore(newDate) != false) {
+                    closestDate = newDate
+                    matchingBalance = it.balance
+                }
+            }
+            type = StickersOperation.Status.BURN_ONLY
+        }
+        val earnStickers = listStickers.filter {
+            it.status != StickersOperation.Status.BURN_ONLY
+        }
+        if (earnStickers.isNotEmpty() && burnStickers.isEmpty()) {
+            earnStickers.forEach {
+                val newDate = DateFormatter.parse(it.earnEndDate)
+                if (closestDate?.isBefore(newDate) != false) {
+                    closestDate = newDate
+                }
+            }
+            matchingBalance = earnStickers.size
+        }
+        closestDate?.let {
+            return StickersInfosUIData(
+                nbStickers = matchingBalance,
+                endDateClosestSticker = DateFormatter.format(it),
+                stickerStatus = type
+            )
+        } ?: run {
+            return StickersInfosUIData()
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
@@ -191,3 +260,13 @@ data class VisitDiscountInfosUIData(
     val activated: Boolean = false,
     val discountAmount: Int = RegularBonus
 )
+
+data class StickersInfosUIData(
+    val nbStickers: Int = 0,
+    val endDateClosestSticker: String = "",
+    val stickerStatus: StickersOperation.Status = StickersOperation.Status.EARN
+)
+
+sealed class AdvantageTileTypeUI {
+    class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
+}

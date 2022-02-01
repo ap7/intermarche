@@ -32,8 +32,9 @@ class FeedbackActivity : BaseActivity(R.layout.frame_activity) {
         injector.appComponent().inject(this)
         countDownTimerUsabilaLoader = object : CountDownTimer(TIME_OUT_USABILA, 200) {
             override fun onTick(p0: Long) {
-                if (!isUsabilaForceLoadStarted
-                    && (application as MonInterApplication).isUsabillaInitialized) {
+                if (!isUsabilaForceLoadStarted &&
+                    (application as MonInterApplication).isUsabillaInitialized
+                ) {
                     isUsabilaForceLoadStarted = true
                     forceLoadUsabilla(
                         intent.getStringExtra(ARG_FORM_ID) ?: "",

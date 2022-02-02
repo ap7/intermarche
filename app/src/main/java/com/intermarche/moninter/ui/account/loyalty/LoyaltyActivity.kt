@@ -11,7 +11,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
-import androidx.compose.material.ExperimentalMaterialApi
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
@@ -107,7 +106,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
-    @ExperimentalMaterialApi
+    @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)

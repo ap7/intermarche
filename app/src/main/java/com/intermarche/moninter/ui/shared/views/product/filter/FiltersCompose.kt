@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,6 +55,8 @@ fun FiltersScreen(viewModel: FiltersViewModel) {
     )
 }
 
+@Suppress("LongMethod")
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FiltersView(
     state: FiltersViewModel.State,

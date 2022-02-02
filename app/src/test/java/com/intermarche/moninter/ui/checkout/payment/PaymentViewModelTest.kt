@@ -8,6 +8,8 @@ import com.apptentive.android.sdk.debug.Assert.assertFalse
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
+import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
@@ -235,7 +237,9 @@ class PaymentViewModelTest {
         given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(false)
         given(paymentUseCase.placeOrderOnline(any())).willReturn(
             Single.error(
-                OnlinePaymentNotRecommendedException(Exception())
+                OnlinePaymentNotRecommendedException(
+                    OnlinePaymentNotSupportedException(Exception())
+                )
             )
         )
 
@@ -276,7 +280,9 @@ class PaymentViewModelTest {
         given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(false)
 
         // When
-        viewModel.handlePaymentError(OnlinePaymentNotRecommendedException(Exception()))
+        viewModel.handlePaymentError(
+            OnlinePaymentNotRecommendedException(RefusedPaymentCardException(Exception()))
+        )
 
         // Then
         assertTrue(viewModel.onlineErrorWarning.value == false)

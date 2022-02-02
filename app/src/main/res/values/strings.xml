@@ -769,6 +769,10 @@
     <string name="payment_validation_error_session_expired_desc"> Votre session de paiement a expiré. Nous vous invitions à réessayer.</string>
     <string name="payment_validation_error_invalid_card_title">Une erreur s\'est produite.</string>
     <string name="payment_validation_error_invalid_card_desc">Un problème est survenu, merci de vérifier les informations de votre carte ou de tenter le paiement avec une autre carte.</string>
+    <string name="payment_validation_error_duplicated_payment_title">Une erreur s\'est produite.</string>
+    <string name="payment_validation_error_duplicated_payment_desc">Nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
+    <string name="payment_validation_error_23_check_card_title">Une problème est survenu.</string>
+    <string name="payment_validation_error_23_check_card_desc">Merci de vérifier les informations de votre carte ou de tenter le paiement avec une autre carte.</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

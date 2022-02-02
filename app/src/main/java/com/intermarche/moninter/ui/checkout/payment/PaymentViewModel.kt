@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.data.network.checkout.DuplicatedPaymentException
 import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
 import com.intermarche.moninter.data.network.checkout.InvalidPaymentCardException
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException
@@ -338,7 +339,22 @@ class PaymentViewModel(
 
     private fun handleOrderError(throwable: Throwable) {
         paymentAttemptDone = true
-        singleEvent.pushEvent(
+
+        if (throwable is OnlinePaymentNotRecommendedException) {
+            if (paymentMethodUseCase.isPaymentFallbackAvailable) {
+                onlineErrorWarning.value = true
+                singleEvent.pushEvent(SingleEvent.ShowRetryPaymentDialog)
+            } else throwable.cause?.let {
+                handleOrderError(it)
+            } ?: run {
+                singleEvent.pushEvent(
+                    SingleEvent.ShowErrorDialog(
+                        R.string.payment_validation_error_invalid_card_title,
+                        R.string.payment_validation_error_invalid_card_desc
+                    )
+                )
+            }
+        } else singleEvent.pushEvent(
             when (throwable) {
                 is UnavailableProductException -> SingleEvent.ShowUnsynchronizedCartDialog
                 is StockChangedProductsCheckout -> SingleEvent.ShowShoppingCartStockChangedDialog(
@@ -398,15 +414,6 @@ class PaymentViewModel(
                     SingleEvent.ShowBackToCartError(throwable)
                 }
 
-                is OnlinePaymentNotRecommendedException ->
-                    if (paymentMethodUseCase.isPaymentFallbackAvailable) {
-                        onlineErrorWarning.value = true
-                        SingleEvent.ShowRetryPaymentDialog
-                    } else SingleEvent.ShowErrorDialog(
-                        R.string.payment_validation_error_invalid_card_title,
-                        R.string.payment_validation_error_invalid_card_desc
-                    )
-
                 else -> SingleEvent.ShowError(throwable.cause ?: throwable)
             }
         )
@@ -414,20 +421,39 @@ class PaymentViewModel(
 
     fun handlePaymentError(throwable: Throwable?) {
         paymentAttemptDone = true
-        singleEvent.pushEvent(
+
+        if (throwable is OnlinePaymentNotRecommendedException) {
+            if (paymentMethodUseCase.isPaymentFallbackAvailable) {
+                onlineErrorWarning.value = true
+                singleEvent.pushEvent(SingleEvent.ShowRetryPaymentDialog)
+            } else throwable.cause?.let {
+                handlePaymentError(it)
+            } ?: run {
+                singleEvent.pushEvent(
+                    SingleEvent.ShowErrorDialog(
+                        R.string.payment_validation_error_invalid_card_title,
+                        R.string.payment_validation_error_invalid_card_desc
+                    )
+                )
+            }
+        } else singleEvent.pushEvent(
             when (throwable) {
                 is InvalidOrderSnapshotException,
-                is RefusedPaymentException,
                 is MissingTokenException ->
                     SingleEvent.ShowErrorDialog(
                         R.string.payment_validation_error_invalid_snapshot_title,
                         R.string.payment_validation_error_invalid_snapshot_desc
                     )
 
-                is OnlinePaymentNotSupportedException,
-                is RefusedPaymentCardException -> SingleEvent.ShowErrorDialog(
+                is OnlinePaymentNotSupportedException -> SingleEvent.ShowErrorDialog(
                     R.string.payment_validation_error_mean_of_payment_title,
                     R.string.payment_validation_error_mean_of_payment_desc
+                )
+
+                is RefusedPaymentException,
+                is RefusedPaymentCardException -> SingleEvent.ShowErrorDialog(
+                    R.string.payment_validation_error_23_check_card_title,
+                    R.string.payment_validation_error_23_check_card_desc
                 )
 
                 is SessionExpiredException -> SingleEvent.ShowErrorDialog(
@@ -439,14 +465,13 @@ class PaymentViewModel(
                     R.string.payment_validation_error_invalid_card_title,
                     R.string.payment_validation_error_invalid_card_desc
                 )
-                is OnlinePaymentNotRecommendedException ->
-                    if (paymentMethodUseCase.isPaymentFallbackAvailable) {
-                        onlineErrorWarning.value = true
-                        SingleEvent.ShowRetryPaymentDialog
-                    } else SingleEvent.ShowErrorDialog(
-                        R.string.payment_validation_error_invalid_card_title,
-                        R.string.payment_validation_error_invalid_card_desc
+
+                is DuplicatedPaymentException -> SingleEvent.ShowBackToCartErrorDialog(
+                    titleRes = R.string.payment_validation_error_duplicated_payment_title,
+                    message = getStringI18N(
+                        R.string.payment_validation_error_duplicated_payment_desc
                     )
+                )
 
                 else -> SingleEvent.ShowErrorMessage(R.string.payment_validation_error_drop)
             }

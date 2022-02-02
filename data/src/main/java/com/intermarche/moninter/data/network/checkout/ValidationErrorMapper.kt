@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException.Companion.ROOT_CAUSE_KEY
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 
@@ -9,22 +10,20 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
 
     override fun getErrorFromException(throwable: Throwable): Throwable {
         return if (throwable is BadRequestException) {
-            getError(throwable)
+            val errorObject =
+                gson.fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
+            getBadRequestException(errorObject?.code, errorObject?.message, throwable)
         } else {
             throwable
         }
     }
 
-    private fun getError(throwable: BadRequestException): Throwable {
-        val errorObject =
-            gson.fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
-        return when (errorObject?.code) {
-            // legacy 400 case
-            "PAYLINE_TRANSACTION_REFUSED" -> {
-                PaylineTransactionRefusedException(throwable)
-            }
-
-            // V2 400 cases
+    private fun getBadRequestException(
+        errorCode: String?,
+        errorMessage: String?,
+        throwable: BadRequestException
+    ): Throwable {
+        return when (errorCode) {
             "INVALID_ORDER_SNAPSHOT" -> {
                 InvalidOrderSnapshotException(throwable)
             }
@@ -37,7 +36,8 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
                 OnlinePaymentNotSupportedException(throwable)
             }
 
-            "SESSION_EXPIRED" -> {
+            "SESSION_EXPIRED",
+            "PAYMENT_SESSION_EXPIRED" -> {
                 SessionExpiredException(throwable)
             }
 
@@ -47,7 +47,14 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
 
             "INVALID_PAYMENT_CARD" -> InvalidPaymentCardException(throwable)
 
-            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OnlinePaymentNotRecommendedException(throwable)
+            "DUPLICATED_PAYMENT" -> DuplicatedPaymentException(throwable)
+
+            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> {
+                val cause = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY)
+                OnlinePaymentNotRecommendedException(
+                    if (cause != null) getBadRequestException(cause, null, throwable) else throwable
+                )
+            }
 
             else -> throwable
         }
@@ -61,4 +68,9 @@ class OnlinePaymentNotSupportedException(throwable: Throwable) : Exception(throw
 class SessionExpiredException(throwable: Throwable) : Exception(throwable)
 class RefusedPaymentCardException(throwable: Throwable) : Exception(throwable)
 class InvalidPaymentCardException(throwable: Throwable) : Exception(throwable)
-class OnlinePaymentNotRecommendedException(throwable: Throwable) : Exception(throwable)
+class OnlinePaymentNotRecommendedException(throwable: Throwable) : Exception(throwable) {
+    companion object {
+        const val ROOT_CAUSE_KEY = "cause"
+    }
+}
+class DuplicatedPaymentException(throwable: Throwable) : Exception(throwable)

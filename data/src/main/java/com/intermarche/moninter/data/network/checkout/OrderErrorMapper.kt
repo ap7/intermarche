@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException.Companion.ROOT_CAUSE_KEY
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
@@ -30,7 +31,6 @@ import com.intermarche.moninter.domain.order.UnsupportedCartsTypeException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentProviderException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentTypeException
 import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
-import java.util.regex.Pattern
 
 class OrderErrorMapper : ErrorMapper {
 
@@ -115,32 +115,16 @@ class OrderErrorMapper : ErrorMapper {
             "REFUSED_PAYMENT" -> RefusedPaymentException(throwable)
             "ONLINE_PAYMENT_UNAVAILABLE" -> OnlinePaymentUnavailableException(throwable)
 
-            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OnlinePaymentNotRecommendedException(throwable)
+            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> {
+                val cause = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY)
+                OnlinePaymentNotRecommendedException(
+                    if (cause != null) getBadRequestException(cause, null, throwable) else throwable
+                )
+            }
 
             else -> {
                 OrderErrorNeedReturnToCart(throwable)
             }
-        }
-    }
-
-    /**
-     * returns map of error values. Map<error key, error value>
-     */
-    fun getErrorTextValues(message: String): Map<String, String> {
-        return try {
-            val regex = "\\{{2}(.*?)\\}{2}"
-            val pattern = Pattern.compile(regex)
-            val matcher = pattern.matcher(message)
-            val foundItems = mutableMapOf<String, String>()
-            while (matcher.find()) {
-                matcher.group(1)?.let {
-                    val value = it.split("=")
-                    foundItems[value[0]] = value[1]
-                }
-            }
-            foundItems
-        } catch (e: Exception) {
-            emptyMap()
         }
     }
 }

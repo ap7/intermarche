@@ -195,7 +195,7 @@ class FlutterProspectusActivity :
                         }
                     }
                     CLICK_ZOOM_METHOD -> {
-                        call.argument<Int>(ARGUMENT_ZOOMID)?.let {
+                        call.argument<Long>(ARGUMENT_ZOOMID)?.let {
                             showQuickView(it)
                         }
                     }
@@ -308,7 +308,7 @@ class FlutterProspectusActivity :
     }
 
     @SuppressLint("CheckResult")
-    private fun showQuickView(zoomId: Int) {
+    private fun showQuickView(zoomId: Long) {
         val productDetails = viewModel.getProductByZoomId(zoomId)
         if (productDetails != null) {
             showQuickViewFragment(ProductQuickViewFragment.newInstance(productDetails, false))

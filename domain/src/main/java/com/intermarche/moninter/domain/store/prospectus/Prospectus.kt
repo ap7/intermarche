@@ -29,7 +29,7 @@ data class Prospectus(
             val width: Int,
             val mainImageUrl: String,
             val srcMiddleUrl: String,
-            val id: Int,
+            val id: Long,
             val info: String,
             val mecaResult: String?,
             val productEAN: String?,

@@ -196,7 +196,7 @@ class ProspectusViewModel(
         return prospectusProducts.firstOrNull { it.ean13 == ean }?.toProduct()
     }
 
-    fun getProductByZoomId(zoomId: Int): ProductDetails? {
+    fun getProductByZoomId(zoomId: Long): ProductDetails? {
         val zoom = onProspectus.value?.pages?.flatMap { it.zooms }?.firstOrNull { it.id == zoomId }
         val ean = zoom?.productEAN
         var productDetails: ProductDetails? = null

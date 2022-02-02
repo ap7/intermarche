@@ -41,7 +41,7 @@ data class ProspectusResponseJson(
                         "src_middle",
                         alternate = ["srcMiddle"]
                     ) val srcMiddleUrl: String?,
-                    @SerializedName("id", alternate = ["zoomId"]) val id: Int,
+                    @SerializedName("id", alternate = ["zoomId"]) val id: Long,
                     @SerializedName("info") val info: String,
                     @SerializedName("itemId") val itemId: Int?,
                     @SerializedName("productEAN") val productEan: String?,

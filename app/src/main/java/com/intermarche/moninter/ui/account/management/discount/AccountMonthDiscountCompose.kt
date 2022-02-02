@@ -84,6 +84,7 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
 
     Box(
         modifier = Modifier
+            .width(80.dp)
             .background(colorOutside)
             .fillMaxHeight()
     ) {
@@ -96,7 +97,7 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                 .fillMaxHeight()
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_cadis),
+                painter = painterResource(id = R.drawable.ic_cart_advantages),
                 contentDescription = "",
                 tint = colorInside
             )

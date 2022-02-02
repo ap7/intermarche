@@ -18,7 +18,15 @@ import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Dyptique
+import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
+import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,9 +38,11 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.product.Data as ProductData
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
 import com.intermarche.moninter.ui.shared.views.product.filter.QueryFixtures
 import com.intermarche.moninter.ui.store.Data as StoreData
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -58,9 +68,26 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
+@Suppress("LargeClass")
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class SearchViewModelTest {
+    companion object {
+        val expectedDisplay = RetailMediaPlacement(
+            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            borderColor = "#f1f1f1",
+            CallToActionRetailMedia(
+                backgroundColor = "#f1f2f1",
+                backgroundHoverColor = "#f2f3f5",
+                text = "CTA",
+                textColor = "#f4f3f5",
+                redirectionUrl = "redirectionUrl",
+                shopId = "3010",
+                textHoverColor = "#f6f3f5"
+            ),
+            productsRetailMedia = emptyList()
+        )
+    }
 
     @Rule
     @JvmField
@@ -651,6 +678,97 @@ class SearchViewModelTest {
             eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES),
             eq("123")
         )
+    }
+
+    @Suppress("LongMethod")
+    @Test
+    fun should_update_retail_media_when_new_key_word() {
+        val expectedDyptique = RetailMediaPlacement(
+            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            borderColor = "#f1f1f1",
+            CallToActionRetailMedia(
+                backgroundColor = "#f1f2f1",
+                backgroundHoverColor = "#f2f3f5",
+                text = "CTA",
+                textColor = "#f4f3f5",
+                redirectionUrl = "redirectionUrl",
+                shopId = "3010",
+                textHoverColor = "#f6f3f5"
+            ),
+            productsRetailMedia = listOf(
+                ProductRetailMedia(
+                    productIds = listOf(1, 2, 3), callToAction = null
+                ),
+                ProductRetailMedia(
+                    productIds = listOf(5, 6, 7), callToAction = null
+                ),
+            )
+        )
+        val product = mockedRandomProductFixedEan(1)
+        given(
+            retailMediaUseCase.fetchAds(
+                listOf(
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        filterId = null,
+                        userAgent = "userAgent",
+                        placementID = BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
+                    ),
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        filterId = null,
+                        userAgent = "userAgent",
+                        placementID = BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
+                    )
+                ),
+
+            )
+        ).willReturn(
+            Observable.just(
+                Optional(
+                    Dyptique(
+                        retailMediaAd = RetailMediaAd(
+                            brandImageUrl = null,
+                            bannerImageUrl = "imageUrl",
+                            clickTrackers = emptyList(),
+                            impressionTrackers = emptyList(),
+                            retailMediaPlacement = expectedDyptique
+                        ),
+                        shouldShowShopRedirection = true,
+                        product = product
+                    )
+                ),
+                Optional(
+                    DisplayFormat(
+                        retailMediaAd = RetailMediaAd(
+                            bannerImageUrl = "imageUrl2",
+                            retailMediaPlacement = expectedDisplay,
+                            impressionTrackers = emptyList(),
+                            clickTrackers = emptyList(),
+                            brandImageUrl = null
+                        )
+                    )
+                )
+            )
+        )
+        searchViewModel.currentSearchKeyWord = "soda"
+        searchViewModel.fetchRetailMediaFormat(emptyList(), "userAgent")
+            .test()
+            .assertValueCount(2)
+            .assertValueAt(0) {
+                it.get() is Dyptique
+            }
+            .assertValueAt(1) {
+                it.get() is DisplayFormat
+            }
+
+        searchViewModel.currentSearchKeyWord = "soda"
+
+        searchViewModel.fetchRetailMediaFormat(emptyList(), "userAgent")
+            .test()
+            .assertError {
+                it is DyptiqueNoNeedForUpdate
+            }
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
@@ -87,6 +88,10 @@ class ProductListViewManager(
 
     fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
         productsAdapter.setDyptique(dyptiqueViewModel = dyptiqueViewModel)
+    }
+
+    fun setDisplay(displayFormat: DisplayFormat?) {
+        productsAdapter.setDisplay(displayFormat = displayFormat)
     }
 
     init {

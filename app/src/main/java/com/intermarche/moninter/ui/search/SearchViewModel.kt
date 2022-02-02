@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.addPage
+import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.UserSession
@@ -14,7 +15,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.retailmedia.Dyptique
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -29,8 +30,11 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.utils.Optional
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -136,8 +140,8 @@ class SearchViewModel(
     }
 
     var currentSearchKeyWord = ""
-    var lastDyptiqueSearchKeyWordSent = ""
-    var lastFilterDyptiqueSent: String? = null
+    var lastRetailMediaSearchKeyWordSent = ""
+    var lastRetailMediaFilterSent: String? = null
 
     val galleries by lazy {
         HomeGalleryViewModel(getHomeGalleriesInteractor)
@@ -169,24 +173,38 @@ class SearchViewModel(
         currentSearchKeyWord = query
     }
 
-    fun fetchDyptique(selectedFilters: List<Query.Filter>, userAgent: String?): Single<Dyptique> {
-        val shouldCheckForUpdate = if (lastDyptiqueSearchKeyWordSent.isEmpty()) {
+    fun fetchRetailMediaFormat(
+        selectedFilters: List<Query.Filter>,
+        userAgent: String?
+    ): Observable<Optional<RetailMediaAdFormat>> {
+        val shouldCheckForUpdate = if (lastRetailMediaSearchKeyWordSent.isEmpty()) {
             true
         } else {
-            !(lastDyptiqueSearchKeyWordSent == currentSearchKeyWord && lastFilterDyptiqueSent == selectedFilters.firstOrNull()?.id)
+            !(
+                lastRetailMediaSearchKeyWordSent == currentSearchKeyWord &&
+                    lastRetailMediaFilterSent == selectedFilters.firstOrNull()?.id
+                )
         }
-        lastDyptiqueSearchKeyWordSent = currentSearchKeyWord
-        lastFilterDyptiqueSent = selectedFilters.firstOrNull()?.id
-
-        return if (shouldCheckForUpdate) retailMediaUseCase.fetchDyptique(
-            RetailMediaRequest(
-                searchKeyword = lastDyptiqueSearchKeyWordSent,
-                filterId = lastFilterDyptiqueSent,
-                userAgent = userAgent
+        lastRetailMediaSearchKeyWordSent = currentSearchKeyWord
+        lastRetailMediaFilterSent = selectedFilters.firstOrNull()?.id
+        val dyptiqueRequest = RetailMediaRequest(
+            searchKeyword = lastRetailMediaSearchKeyWordSent,
+            filterId = lastRetailMediaFilterSent,
+            userAgent = userAgent,
+            placementID = if (BuildConfig.DEBUG) BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
+            else BannerConfig.SEARCH_PLACEMENT_ID_RELEASE
+        )
+        val displayRequest =
+            dyptiqueRequest.copy(
+                placementID = if (BuildConfig.DEBUG)
+                    BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG else
+                    BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
             )
+        return if (shouldCheckForUpdate) retailMediaUseCase.fetchAds(
+            listOf(dyptiqueRequest, displayRequest)
         )
             .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()) else Single.error(DyptiqueNoNeedForUpdate())
+            .observeOn(ItmSchedulers.mainThread()) else Observable.error(DyptiqueNoNeedForUpdate())
     }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {

@@ -1,16 +1,11 @@
 package com.intermarche.moninter.data.retailmedia
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_1_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_3_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
-import com.intermarche.moninter.data.retailmedia.RetailMediaConst.FAMILY_PLACEMENT_ID_DEBUG
-import com.intermarche.moninter.data.retailmedia.RetailMediaConst.FAMILY_PLACEMENT_ID_RELEASE
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
-import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_PLACEMENT_ID_DEBUG
-import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_PLACEMENT_ID_RELEASE
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
@@ -23,10 +18,6 @@ object RetailMediaConst {
     const val CAT_3_KEY = "ID_CAT_LEVEL3"
     const val CAT_4_KEY = "ID_CAT_LEVEL4"
     const val SEARCH_KEY = "SEARCH"
-    const val SEARCH_PLACEMENT_ID_RELEASE = 24041609
-    const val FAMILY_PLACEMENT_ID_RELEASE = 24041608
-    const val SEARCH_PLACEMENT_ID_DEBUG = 23807583
-    const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
 }
 
 data class XanderAdsRequestJson(@SerializedName("tags") val tags: List<XanderAdsTagJson>)
@@ -61,19 +52,11 @@ fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
     return XanderAdsRequestJson(
         tags = listOf(
             XanderAdsTagJson(
-                id = getPlacementID(searchKeyword != null),
+                id = this.placementID,
                 keywords = requests
             )
         )
     )
-}
-
-fun getPlacementID(isSearch: Boolean): Int {
-    return if (isSearch) {
-        if (BuildConfig.DEBUG) SEARCH_PLACEMENT_ID_DEBUG else SEARCH_PLACEMENT_ID_RELEASE
-    } else {
-        if (BuildConfig.DEBUG) FAMILY_PLACEMENT_ID_DEBUG else FAMILY_PLACEMENT_ID_RELEASE
-    }
 }
 
 data class XanderAdsResponse(@SerializedName("tags") val tags: List<XanderTagResponseJson>?)
@@ -154,12 +137,12 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
 }
 
 fun RetailMediaPlacementJson.toDomain(): RetailMediaPlacement? {
-    if (template == null) return null
+    if (template == null || content == null) return null
     val productRetailMediaList = this.content?.productsRetailMedia?.mapNotNull { it.toDomain() }
-    if (productRetailMediaList.isNullOrEmpty()) return null
+    if (productRetailMediaList.isNullOrEmpty() && template == TEMPLATE_RETAIL_MEDIA.DIPTIQUE) return null
     return RetailMediaPlacement(
         template = template,
-        productsRetailMedia = productRetailMediaList,
+        productsRetailMedia = productRetailMediaList ?: emptyList(),
         borderColor = content?.borderColor,
         callToAction = this.content?.callToAction?.toDomain()
     )

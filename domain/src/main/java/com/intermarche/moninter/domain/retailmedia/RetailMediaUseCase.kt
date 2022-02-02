@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -23,28 +25,52 @@ class RetailMediaUseCase(
         const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
     }
 
-    fun fetchDyptique(retailMediaRequest: RetailMediaRequest): Single<Dyptique> {
-        return repository.fetchAds(retailMediaRequest)
-            .flatMap { retailMedia ->
-                storesManager.getStoreOrError()
-                    .flatMap { store ->
-                        productSearchRepository.getProductsDetails(
-                            store.id,
-                            retailMedia.retailMediaPlacement.productsRetailMedia.map { it.productIds }
-                                .flatten().map { it.toString() }
-                        )
-                            .map { list ->
-                                list.first { it.product.isAvailable }.product
-                            }.zipWith(
-                                shouldShowShopRedirection(
-                                    store.id,
-                                    shopId = retailMedia.retailMediaPlacement.callToAction?.shopId
-                                ),
-                                { product: Product, shouldShowShopRedirection ->
-                                    Dyptique(retailMedia, product, shouldShowShopRedirection)
-                                }
+    fun fetchAds(retailMediaRequest: List<RetailMediaRequest>): Observable<Optional<RetailMediaAdFormat>> {
+        return Observable.fromIterable(retailMediaRequest)
+            .concatMap { request ->
+                repository.fetchAds(request).filter {
+                    it.isPresent
+                }.map {
+                    it.get()
+                }.toObservable()
+            }
+            .flatMap { retailMediaAd ->
+                when (retailMediaAd.retailMediaPlacement.template) {
+                    TEMPLATE_RETAIL_MEDIA.DIPTIQUE -> storesManager.getStoreOrError()
+                        .flatMap { store ->
+                            productSearchRepository.getProductsDetails(
+                                store.id,
+                                retailMediaAd.retailMediaPlacement.productsRetailMedia.map { it.productIds }
+                                    .flatten().map { it.toString() }
                             )
+                                .map { list ->
+                                    list.first { it.product.isAvailable }.product
+                                }.zipWith(
+                                    shouldShowShopRedirection(
+                                        store.id,
+                                        shopId = retailMediaAd.retailMediaPlacement.callToAction?.shopId
+                                    ),
+                                    { product: Product, shouldShowShopRedirection ->
+                                        Optional(
+                                            Dyptique(
+                                                retailMediaAd,
+                                                product,
+                                                shouldShowShopRedirection
+                                            )
+                                        )
+                                    }
+                                )
+                        }.toObservable()
+                    TEMPLATE_RETAIL_MEDIA.DISPLAY -> {
+                        return@flatMap Observable.just(
+                            if (retailMediaAd.bannerImageUrl == null) empty() else Optional(
+                                DisplayFormat(
+                                    retailMediaAd = retailMediaAd
+                                )
+                            )
+                        )
                     }
+                }
             }
     }
 
@@ -99,5 +125,6 @@ data class RetailMediaRequest(
     val thirdCategoryId: String? = null,
     val filterId: String? = null,
     val searchKeyword: String? = null,
-    val userAgent: String? = null
+    val userAgent: String? = null,
+    val placementID: Int
 )

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store.shop.view
 
-import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
@@ -70,7 +70,7 @@ class ShopActivity :
         private const val ARG_CONTEXT_TYPE = "x-context-type"
 
         fun createIntent(
-            source: Activity,
+            source: Context,
             shopId: String,
             imageUrl: String? = null,
             contextType: Type = Type.SHELVES

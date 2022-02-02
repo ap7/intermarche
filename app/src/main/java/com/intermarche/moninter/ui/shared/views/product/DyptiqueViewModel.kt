@@ -28,6 +28,27 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
+@BindingAdapter("borderColor")
+fun setBorderColorDyptique(view: View, borderColor: Color?) {
+    borderColor?.let {
+        val foreground = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setStroke(
+                view.context?.convertDpToPixel(2)
+                    ?: 2,
+                borderColor
+            )
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            view.foreground = foreground
+        }
+    }
+}
+
+interface DyptiqueListener : FavouriteProductsViewModel.ProductRegularListener {
+    fun onRedirectionClicked(shopId: String)
+}
+
 class DyptiqueViewModel(
     private val dyptique: Dyptique,
     shoppingCart: ShoppingCart,
@@ -37,7 +58,7 @@ class DyptiqueViewModel(
     var dyptiqueListener: DyptiqueListener?,
     override val layout: Int = R.layout.dyptique_layout,
     override val variable: Int = BR.model
-) : ItemListModels(), AutobindedViewModel {
+) : ItemListModels(ProductListAdapter.ViewType.DYPTIQUE), AutobindedViewModel {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -126,25 +147,4 @@ class DyptiqueViewModel(
         dyptiqueListener = null
         compositeDisposable.clear()
     }
-}
-
-@BindingAdapter("borderColor")
-fun setBorderColorDyptique(view: View, borderColor: Color?) {
-    borderColor?.let {
-        val foreground = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            setStroke(
-                view.context?.convertDpToPixel(2)
-                    ?: 2,
-                borderColor
-            )
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            view.foreground = foreground
-        }
-    }
-}
-
-interface DyptiqueListener : FavouriteProductsViewModel.ProductRegularListener {
-    fun onRedirectionClicked(shopId: String)
 }

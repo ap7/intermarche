@@ -47,6 +47,56 @@ class RetailMediaRepositoryTest {
             MockResponse().setResponseCode(200)
                 .setBody(
                     readStringContentFile(
+                        "retail_media_display.json"
+                    )
+                )
+        }
+        RetailMediaRepositoryImp(xanderApi, gson = Gson(), mock())
+            .fetchAds(
+                request = RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                )
+            ).test()
+            .assertOf {
+                it.assertValue { retailMediaAdOp ->
+                    retailMediaAdOp.get() == RetailMediaAd(
+                        retailMediaPlacement = RetailMediaPlacement(
+                            borderColor = "#f5a623",
+                            productsRetailMedia = emptyList(),
+                            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+                            callToAction = CallToActionRetailMedia(
+                                text = "Voir les produits",
+                                shopId = "3919",
+                                redirectionUrl = "monintermarche://intermarche.com/boutique/3919",
+                                textHoverColor = null,
+                                backgroundColor = null,
+                                textColor = null,
+                                backgroundHoverColor = null
+                            )
+                        ),
+                        impressionTrackers = listOf(
+                            "https://ad.doubleclick.net/ddm/jump/N1369241.2283103INTERMARCHE_DRIV/B27144881.326969326;sz=1x1;ord=[timestamp];gdpr=0;gdpr_consent=?https://ad.doubleclick.net/ddm/ad/N1369241.2283103INTERMARCHE_DRIV/B27144881.326969326;sz=1x1;ord=[timestamp];dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=0;gdpr_consent=?",
+                            "https://fra1-ib.adnxs.com/it?an_audit=0&e=wqT_3QL1CcD1BAAAAwDWAAUBCJT5v48GEIu6z-6-nujYJhiVoOD845HaiGMqNgmamZmZmZm5PxGaAQgQmbk_GQAFAQjgPyERGwApEQkAMQUauADgPzDnmbYLOJBCQJBCSAJQsK6VoQFY6e-XAWAAaJjWbHjE1wWAAQGKAQNVU0SSBQbwT5gBAaABAagBAbABALgBAcABBMgBAtABANgBAOABAPABAIoCWXVmKCdhJywgNTY2OTAyMSwgMTY0MzExNzcxNik7dWYoJ2knLCA2NTE3ODkyRh0AMHInLCAzMzc5OTE0NzI2HwDwi5ICgQQhMG1ILS1BaXk2OVlZRUxDdWxhRUJHQUFnNmUtWEFUQUFPQUJBQkVpUVFsRG5tYllMV0FCZzdRVm9BSEF1ZUFpQUFZd0RpQUVBa0FFQm1BRUJvQUVCcUFFQnNBRUF1UUYxcXcxc21wbTVQOEVCZGFzTmJKcVp1VF9KQVFBQUFBQUFBUEFfMlFFAQqAQUFBRHdQLUFCaE9tTkFfVUJ6Y3pNUFpnQ0FLQUNBYlVDASIIQUwwCQjwVU1BQ0FNZ0NBTkFDakFQWUFnRGdBZ0RvQWdENEFnQ0FBd0dZQXdHNkF3bEdVa0V4T2pVek1URGdBN3N0Z0FTMTE1Z0hpQVN6X3RZSGtBUUFtQVFCd1FRBWMFAQhNa0UFCAUBGERZQkFEeEIFDAkBHGlBVy1LYWtGCQ4YQUE4RC14QhHUIEFBQXdRV2FtWgUCCDVQOC4oAARfUi4oAAgyUVUBLxH8sEZrRTd3QmJTSGlRajRCWjJCMmdLQ0JnTlZVMFNJQmdDUUJnR1lCZ0NoQnBxWgVeLGJrX3FBWUVzZ1lrQx2AAEUdDABHHQwASR0MOHVBWUuaApkBITB4Vm5hdzoFAjBPbnZsd0VnQkNnQU1aGW0ET2cuUQEUQkF1eTFKAb8BAQw4RDlSAQgJAQRCWgkIAQEEQmgBBgkBBEJwCQgBAQRCeAEGCQEQQjRBSWs1ZPDtOEQ4LtgCAOACo4dCgAMAiAMBkAMAmAMXoAMBqgMAwAPgqAHIAwDYAwDgAwDoAwD4AwCABACSBAYvdXQvdjOYBACiBA0xNzYuMTg2LjEyMC44qATBOLIEDggAEAEYACAAKAAwADgCuAQAwAQAyAQA0gQOODQ2NCNGUkExOjUzMTDaBAIIAeAEAfAEsK6VoQGIBQGYBQCgBf___________wHABQDJBQAAAAAAAPA_0gUJCQAAAAAAAAAA2AUB4AUB8AUB-gUECAAQAJAGAZgGALgGAMEGAAAAAAAA8D_QBsYr2gYWChAAAAAAAAAAABEIYBAAGADgBgzyBgIIAIAHAYgHAKAHQboHDwgFGkAgADAAOLgIQADIB8TXBdIHDRV0ATgI2gcGCSdE4AcA6gcCCADwB8K_A4oIAhAA&s=a1d81bc411dabc0471f7fe16f76352cd3b23adae"
+                        ),
+                        bannerImageUrl = "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/25/31190049/cf095eb4-019f-483a-b9fc-915fab463e15.jpg",
+                        brandImageUrl = null,
+                        clickTrackers = listOf(
+                            "https://ad.doubleclick.net/ddm/clk/519154606;326969326;s?monintermarche://intermarche.com/boutique/3919",
+                            "https://fra1-ib.adnxs.com/click?mpmZmZmZuT-amZmZmZm5PwAAAAAAAOA_mpmZmZmZuT-amZmZmZm5Pwvd0-3zoLEmFRCYP45oEWOU_O9hAAAAAOeMbQEQIQAAECEAAAIAAAAwVyUU6fclAAAAAABVU0QAVVNEAAEAAQAYKwAAAAABAQQCAAAAALYAmSUhtwAAAAA./bcr=AAAAAAAA8D8=/cnd=%210xVnawiy69YYELCulaEBGOnvlwEgBCgAMZqZmZmZmbk_OglGUkExOjUzMTBAuy1JAAAAAAAA8D9RAAAAAAAAAABZAAAAAAAAAABhAAAAAAAAAABpAAAAAAAAAABxAAAAAAAAAAB4AIkBAAAAAAAA8D8./cca=ODQ2NCNGUkExOjUzMTA=/bn=93124/"
+                        )
+                    )
+                }
+            }
+    }
+
+    @Suppress("MaxLineLength")
+    @Test
+    fun should_parse_dyptique() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200)
+                .setBody(
+                    readStringContentFile(
                         "retail_media_dyptique.json"
                     )
                 )
@@ -55,11 +105,12 @@ class RetailMediaRepositoryTest {
             .fetchAds(
                 request = RetailMediaRequest(
                     searchKeyword = "soda",
+                    placementID = 1
                 )
             ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp == RetailMediaAd(
+                    retailMediaAdOp.get() == RetailMediaAd(
                         retailMediaPlacement = RetailMediaPlacement(
                             borderColor = "#000000",
                             productsRetailMedia = listOf(
@@ -74,7 +125,7 @@ class RetailMediaRepositoryTest {
                                     callToAction = null
                                 )
                             ),
-                            template = TEMPLATE_RETAIL_MEDIA.NATIVE_ITM_DIPTYQUE,
+                            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
                             callToAction = CallToActionRetailMedia(
                                 text = "CTA NAME REDIRECT",
                                 shopId = "3919",
@@ -115,11 +166,12 @@ class RetailMediaRepositoryTest {
             .fetchAds(
                 request = RetailMediaRequest(
                     searchKeyword = "soda",
+                    placementID = 1
                 )
             ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp == RetailMediaAd(
+                    retailMediaAdOp.get() == RetailMediaAd(
                         retailMediaPlacement = RetailMediaPlacement(
                             borderColor = "#000000",
                             productsRetailMedia = listOf(
@@ -134,7 +186,7 @@ class RetailMediaRepositoryTest {
                                     callToAction = null
                                 )
                             ),
-                            template = TEMPLATE_RETAIL_MEDIA.NATIVE_ITM_DIPTYQUE,
+                            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
                             callToAction = CallToActionRetailMedia(
                                 text = "CTA NAME REDIRECT",
                                 shopId = "3919",

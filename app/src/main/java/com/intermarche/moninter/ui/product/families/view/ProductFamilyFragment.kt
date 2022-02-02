@@ -5,10 +5,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
@@ -17,6 +20,7 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -26,6 +30,7 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
@@ -91,77 +96,99 @@ class ProductFamilyFragment :
         })
     }
 
-    override fun manageButterFly(selectedFilters: List<Query.Filter>) {
-        super.manageButterFly(selectedFilters)
+    override fun manageRetailMedia(selectedFilters: List<Query.Filter>) {
+        super.manageRetailMedia(selectedFilters)
         if (dyptiqueViewModel != null) return
         activityViewModel?.let { viewModel ->
             val userAgent = activity?.getXanderUserAgent()
+            val dyptiqueRequest = RetailMediaRequest(
+                firstCategoryId = universeId.toString(),
+                secondCategoryId = shelf.id.toString(),
+                thirdCategoryId = family.id.toString(),
+                filterId = selectedFilters.firstOrNull()?.id,
+                userAgent = userAgent,
+                placementID = if (BuildConfig.DEBUG)
+                    BannerConfig.FAMILY_PLACEMENT_ID_DEBUG
+                else BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
+            )
+            val displayRequest =
+                dyptiqueRequest.copy(
+                    placementID = if (BuildConfig.DEBUG)
+                        BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
+                    else BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
+                )
             compositeDisposable += viewModel.fetchRetailMedia(
-                RetailMediaRequest(
-                    firstCategoryId = universeId.toString(),
-                    secondCategoryId = shelf.id.toString(),
-                    thirdCategoryId = family.id.toString(),
-                    filterId = selectedFilters.firstOrNull()?.id,
-                    userAgent = userAgent
+                listOf(
+                    dyptiqueRequest,
+                    displayRequest
                 )
             )
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ dyptique ->
-                    dyptiqueViewModel = DyptiqueViewModel(
-                        dyptique = dyptique,
-                        shoppingCart = viewModel.shoppingCart,
-                        androidResources = AndroidResources(requireContext()),
-                        isUserConnected = viewModel.userSession.isSignedIn(),
-                        dyptiqueListener = object : DyptiqueListener {
+                .subscribe({ retailAdFormatOp ->
+                    when (val retailAdFormat = retailAdFormatOp.safeGet()) {
+                        is Dyptique -> {
+                            dyptiqueViewModel = DyptiqueViewModel(
+                                dyptique = retailAdFormat,
+                                shoppingCart = viewModel.shoppingCart,
+                                androidResources = AndroidResources(requireContext()),
+                                isUserConnected = viewModel.userSession.isSignedIn(),
+                                dyptiqueListener = object : DyptiqueListener {
 
-                            override fun onRedirectionClicked(shopId: String) {
-                                activity?.handleShopRedirection(shopId)
-                            }
+                                    override fun onRedirectionClicked(shopId: String) {
+                                        activity?.handleShopRedirection(shopId)
+                                    }
 
-                            override fun onShoppingCartClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
-                            ) {
-                                (this@ProductFamilyFragment).onShoppingCartClick(model)
-                            }
+                                    override fun onShoppingCartClick(
+                                        model: CellProductModel,
+                                        stoFormat: StoFormat?
+                                    ) {
+                                        (this@ProductFamilyFragment).onShoppingCartClick(model)
+                                    }
 
-                            override fun onShoppingCartQuantityClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
-                            ) {
-                                this@ProductFamilyFragment.onShoppingCartQuantityClick(
-                                    model,
-                                    stoFormat
-                                )
-                            }
+                                    override fun onShoppingCartQuantityClick(
+                                        model: CellProductModel,
+                                        stoFormat: StoFormat?
+                                    ) {
+                                        this@ProductFamilyFragment.onShoppingCartQuantityClick(
+                                            model,
+                                            stoFormat
+                                        )
+                                    }
 
-                            override fun onAddToFavouriteListClick(
-                                product: Product,
-                                stoFormat: StoFormat?
-                            ) {
-                                this@ProductFamilyFragment.onAddToFavouriteListClick(product)
-                            }
+                                    override fun onAddToFavouriteListClick(
+                                        product: Product,
+                                        stoFormat: StoFormat?
+                                    ) {
+                                        this@ProductFamilyFragment.onAddToFavouriteListClick(product)
+                                    }
 
-                            override fun onRecommendationClick(product: Product) {
-                            }
+                                    override fun onRecommendationClick(product: Product) {
+                                        // NOTHING TO DO
+                                    }
 
-                            override fun onShowDetails(
-                                productItemViewModel: ProductItemViewModel,
-                                productCellLayout: ViewGroup,
-                                stoFormat: StoFormat?
-                            ) {
-                                this@ProductFamilyFragment.onShowDetails(
-                                    productItemViewModel,
-                                    productCellLayout,
-                                    null
-                                )
+                                    override fun onShowDetails(
+                                        productItemViewModel: ProductItemViewModel,
+                                        productCellLayout: ViewGroup,
+                                        stoFormat: StoFormat?
+                                    ) {
+                                        this@ProductFamilyFragment.onShowDetails(
+                                            productItemViewModel,
+                                            productCellLayout,
+                                            null
+                                        )
+                                    }
+                                },
+                                tagManager = tagManager
+                            ).also {
+                                productListViewManager.setDyptique(it)
+                                tagManager.sendRetailMediaUrlTags(retailAdFormat.retailMediaAd.impressionTrackers)
                             }
-                        },
-                        tagManager = tagManager
-                    ).also {
-                        productListViewManager.setDyptique(it)
-                        tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.impressionTrackers)
+                        }
+                        is DisplayFormat -> {
+                            productListViewManager.setDisplay(retailAdFormat)
+                            tagManager.sendRetailMediaUrlTags(retailAdFormat.retailMediaAd.impressionTrackers)
+                        }
                     }
                 }, {
                 })

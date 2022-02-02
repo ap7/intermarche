@@ -25,6 +25,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -86,6 +88,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openRedirectCriteo
+import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -144,6 +147,7 @@ class SearchActivity :
     }
 
     var dyptiqueViewModel: DyptiqueViewModel? = null
+    var displayRetailFormat: DisplayFormat? = null
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -484,7 +488,7 @@ class SearchActivity :
                             )
                             tagManager.sendFinishDisplayProductsBySearch()
                             tagManager.tagScreenView(this, screenName)
-                            manageButterFly(selectedFilters)
+                            manageRetailMedia(selectedFilters)
                         }
                         state.error -> {
                             tagContext.updateSearchResult(0, 0)
@@ -529,61 +533,72 @@ class SearchActivity :
         }
     }
 
-    private fun manageButterFly(selectedFilters: List<Filter>) {
+    private fun manageRetailMedia(selectedFilters: List<Filter>) {
         val userAgent = this.getXanderUserAgent()
-        disposables += viewModel.fetchDyptique(selectedFilters, userAgent)
-            .subscribe({ dyptique ->
-                dyptiqueViewModel?.dispose()
-                dyptiqueViewModel = DyptiqueViewModel(
-                    dyptique = dyptique,
-                    shoppingCart = viewModel.shoppingCart,
-                    androidResources = AndroidResources(this),
-                    isUserConnected = viewModel.userSession.isSignedIn(),
-                    dyptiqueListener = object : DyptiqueListener {
-                        override fun onRedirectionClicked(shopId: String) {
-                            handleShopRedirection(shopId)
-                        }
+        disposables += viewModel.fetchRetailMediaFormat(selectedFilters, userAgent)
+            .subscribe({ retailFormatOpt ->
+                when (val retailFormat = retailFormatOpt.safeGet()) {
+                    is Dyptique -> {
+                        dyptiqueViewModel?.dispose()
+                        dyptiqueViewModel = DyptiqueViewModel(
+                            dyptique = retailFormat,
+                            shoppingCart = viewModel.shoppingCart,
+                            androidResources = AndroidResources(this),
+                            isUserConnected = viewModel.userSession.isSignedIn(),
+                            dyptiqueListener = object : DyptiqueListener {
+                                override fun onRedirectionClicked(shopId: String) {
+                                    handleShopRedirection(shopId)
+                                }
 
-                        override fun onShoppingCartClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            (this@SearchActivity).onShoppingCartClick(model)
-                        }
+                                override fun onShoppingCartClick(
+                                    model: CellProductModel,
+                                    stoFormat: StoFormat?
+                                ) {
+                                    (this@SearchActivity).onShoppingCartClick(model)
+                                }
 
-                        override fun onShoppingCartQuantityClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onShoppingCartQuantityClick(model)
-                        }
+                                override fun onShoppingCartQuantityClick(
+                                    model: CellProductModel,
+                                    stoFormat: StoFormat?
+                                ) {
+                                    this@SearchActivity.onShoppingCartQuantityClick(model)
+                                }
 
-                        override fun onAddToFavouriteListClick(
-                            product: Product,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onAddToFavouriteListClick(product)
-                        }
+                                override fun onAddToFavouriteListClick(
+                                    product: Product,
+                                    stoFormat: StoFormat?
+                                ) {
+                                    this@SearchActivity.onAddToFavouriteListClick(product)
+                                }
 
-                        override fun onRecommendationClick(product: Product) {
-                        }
+                                override fun onRecommendationClick(product: Product) {
+                                }
 
-                        override fun onShowDetails(
-                            productItemViewModel: ProductItemViewModel,
-                            productCellLayout: ViewGroup,
-                            stoFormat: StoFormat?
-                        ) {
-                            this@SearchActivity.onShowDetails(
-                                productItemViewModel,
-                                productCellLayout,
-                                null
-                            )
+                                override fun onShowDetails(
+                                    productItemViewModel: ProductItemViewModel,
+                                    productCellLayout: ViewGroup,
+                                    stoFormat: StoFormat?
+                                ) {
+                                    this@SearchActivity.onShowDetails(
+                                        productItemViewModel,
+                                        productCellLayout,
+                                        null
+                                    )
+                                }
+                            },
+                            tagManager = tagManager
+                        ).also {
+                            searchViewManager.productListViewManager.setDyptique(it)
+                            tagManager.sendRetailMediaUrlTags(retailFormat.retailMediaAd.impressionTrackers)
                         }
-                    },
-                    tagManager = tagManager
-                ).also {
-                    searchViewManager.productListViewManager.setDyptique(it)
-                    tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.impressionTrackers)
+                    }
+                    is DisplayFormat -> {
+                        if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
+                            searchViewManager.productListViewManager.setDisplay(retailFormat)
+                            tagManager.sendRetailMediaUrlTags(retailFormat.retailMediaAd.impressionTrackers)
+                        }
+                        displayRetailFormat = retailFormat
+                    }
                 }
             }, {
                 if (it !is DyptiqueNoNeedForUpdate) {
@@ -655,6 +670,7 @@ class SearchActivity :
 
     override fun onDestroy() {
         dyptiqueViewModel?.dispose()
+        displayRetailFormat = null
         super.onDestroy()
     }
 

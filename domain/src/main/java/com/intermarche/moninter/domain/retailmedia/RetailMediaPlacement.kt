@@ -3,11 +3,19 @@ package com.intermarche.moninter.domain.retailmedia
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.Product
 
+sealed class RetailMediaAdFormat(
+    open val retailMediaAd: RetailMediaAd,
+)
+
+data class DisplayFormat(
+    override val retailMediaAd: RetailMediaAd,
+) : RetailMediaAdFormat(retailMediaAd)
+
 data class Dyptique(
-    val retailMediaAd: RetailMediaAd,
+    override val retailMediaAd: RetailMediaAd,
     val product: Product,
     val shouldShowShopRedirection: Boolean
-)
+) : RetailMediaAdFormat(retailMediaAd)
 
 data class RetailMediaAd(
     val brandImageUrl: String?,
@@ -42,5 +50,8 @@ data class CallToActionRetailMedia(
 
 enum class TEMPLATE_RETAIL_MEDIA {
     @SerializedName("NATIVE_ITM_DIPTYQUE")
-    NATIVE_ITM_DIPTYQUE
+    DIPTIQUE,
+
+    @SerializedName("NATIVE_ITM_TUILE_DISPLAY")
+    DISPLAY
 }

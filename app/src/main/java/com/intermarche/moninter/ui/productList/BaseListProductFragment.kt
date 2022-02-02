@@ -195,10 +195,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             items = productListResult.products,
             containsAlcoholBanner = productListResult.containsAlcohol
         )
-        manageButterFly(selectedFilters)
+        manageRetailMedia(selectedFilters)
     }
 
-    open fun manageButterFly(selectedFilters: List<Query.Filter>) {
+    open fun manageRetailMedia(selectedFilters: List<Query.Filter>) {
     }
 
     private fun onLoading() {

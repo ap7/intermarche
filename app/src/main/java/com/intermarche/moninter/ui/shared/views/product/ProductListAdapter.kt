@@ -27,16 +27,15 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_POSITION
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.ALCOHOL_BANNER
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.BUTTERFLY
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.LUCKY_CART
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.PRODUCT
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -63,8 +62,8 @@ class ProductListAdapter(
     private val luckyCartClickListener: LuckyCartClickListener
 ) : RecyclerView.Adapter<ViewHolder>() {
 
-    private enum class ViewType {
-        PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER, DYPTIQUE
+    enum class ViewType {
+        PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER, DYPTIQUE, DISPLAY
     }
 
     private var models: ArrayList<ItemListModels> = ArrayList()
@@ -82,6 +81,7 @@ class ProductListAdapter(
 
     private var butterFlyModel: ButterFlyModel? = null
     private var dyptiqueViewModel: DyptiqueViewModel? = null
+    private var displayFormat: DisplayFormat? = null
     private var currentPostionButterFlyModel = -1
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
@@ -142,6 +142,11 @@ class ProductListAdapter(
         updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
     }
 
+    fun setDisplay(displayFormat: DisplayFormat?) {
+        this.displayFormat = displayFormat
+        updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
+    }
+
     private fun attachButterFly() {
         butterFlyModel?.let {
             if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
@@ -180,6 +185,9 @@ class ProductListAdapter(
                         holder.data = it
                     }
                 }
+            }
+            is DisplayViewHolder -> {
+                holder.bind(displayFormat)
             }
             else -> {
             }
@@ -230,19 +238,28 @@ class ProductListAdapter(
                     )
                 )
             }
+            ViewType.DISPLAY.ordinal -> {
+                displayFormat?.let {
+                    DisplayViewHolder(
+                        inflater.inflate(
+                            R.layout.compose_view_container,
+                            parent,
+                            false
+                        ),
+                        tagManager
+                    )
+                } ?: ErrorViewHolder(
+                    inflater.inflate(
+                        R.layout.empty_item_layout, parent, false
+                    )
+                )
+            }
             else -> ErrorViewHolder(inflater.inflate(R.layout.empty_item_layout, parent, false))
         }
     }
 
     override fun getItemViewType(position: Int): Int {
-
-        return when (getItem(position)) {
-            is CellProductModel -> PRODUCT.ordinal
-            is ButterFlyModel -> BUTTERFLY.ordinal
-            is LuckyCartBannerModel -> LUCKY_CART.ordinal
-            is AlcoholBannerModel -> ALCOHOL_BANNER.ordinal
-            is DyptiqueViewModel -> ViewType.DYPTIQUE.ordinal
-        }
+        return getItem(position = position).viewType.ordinal
     }
 
     private fun getItem(position: Int): ItemListModels {
@@ -266,6 +283,11 @@ class ProductListAdapter(
         dyptiqueViewModel?.let {
             if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
                 this.models.add(DYPTIQUE_BANNER_POSITION - 1, it)
+            }
+        }
+        displayFormat?.let {
+            if (models.size >= (DISPLAY_BANNER_POSITION + 1)) {
+                this.models.add(DISPLAY_BANNER_POSITION, DisplayViewModel(it))
             }
         }
 
@@ -491,6 +513,19 @@ class ProductListAdapter(
     }
 
     inner class ErrorViewHolder(val view: View) : ViewHolder(view)
+    class DisplayViewHolder(
+        val view: View,
+        val tagManager: TagManager
+    ) : ViewHolder(view) {
+        fun bind(displayFormat: DisplayFormat?) {
+            (view as? ComposeView)?.setContent {
+                DisplayRetailMediaCompose(
+                    displayFormat = displayFormat,
+                    tagManager = tagManager
+                )
+            }
+        }
+    }
 
     class LuckyCartViewHolder(
         val view: View,

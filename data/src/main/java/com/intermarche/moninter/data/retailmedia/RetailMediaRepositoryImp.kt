@@ -6,10 +6,13 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.Single
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import timber.log.Timber
 
 class RetailMediaRepositoryImp(
     private val xanderApi: XanderApi,
@@ -22,7 +25,7 @@ class RetailMediaRepositoryImp(
         const val SEPARATOR_TAG = "|"
     }
 
-    override fun fetchAds(request: RetailMediaRequest): Single<RetailMediaAd> {
+    override fun fetchAds(request: RetailMediaRequest): Single<Optional<RetailMediaAd>> {
         return xanderApi.fetchAdds(request.prepareRequest(), request.userAgent ?: "")
             .map { xanderAdsResponse ->
                 val ads = xanderAdsResponse.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
@@ -54,8 +57,16 @@ class RetailMediaRepositoryImp(
                     }
                 }
             }
+            .map {
+                Optional(it)
+            }
+            .onErrorReturn {
+                Timber.e(it)
+                empty()
+            }
     }
 
+    @Suppress("MaxLineLength")
     override fun sendOrderTag(
         isDebug: Boolean,
         orderId: String,

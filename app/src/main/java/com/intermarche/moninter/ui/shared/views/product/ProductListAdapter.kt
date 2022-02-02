@@ -287,7 +287,7 @@ class ProductListAdapter(
         }
         displayFormat?.let {
             if (models.size >= (DISPLAY_BANNER_POSITION + 1)) {
-                this.models.add(DISPLAY_BANNER_POSITION, DisplayViewModel(it))
+                this.models.add(DISPLAY_BANNER_POSITION - 1, DisplayViewModel(it))
             }
         }
 

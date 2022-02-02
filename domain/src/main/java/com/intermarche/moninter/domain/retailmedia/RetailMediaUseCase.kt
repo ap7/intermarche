@@ -63,7 +63,7 @@ class RetailMediaUseCase(
                         }.toObservable()
                     TEMPLATE_RETAIL_MEDIA.DISPLAY -> {
                         return@flatMap Observable.just(
-                            if (retailMediaAd.bannerImageUrl == null) empty() else Optional(
+                            if (retailMediaAd.bannerImageUrl == null || retailMediaAd.retailMediaPlacement.callToAction == null) empty() else Optional(
                                 DisplayFormat(
                                     retailMediaAd = retailMediaAd
                                 )

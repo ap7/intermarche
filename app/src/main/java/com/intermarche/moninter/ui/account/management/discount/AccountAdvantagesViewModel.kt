@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
@@ -53,17 +54,21 @@ class AccountAdvantagesViewModel(
     val visitsInfosData = MutableLiveData(VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
-    val listAdvantagesTiles =
-        MutableLiveData(
-            listOf<AdvantageTileTypeUI>(
-                AdvantageTileTypeUI.Stickers(StickersInfosUIData())
-            )
-        )
+    val listAdvantagesTiles = MutableLiveData(listOf<AdvantageTileTypeUI>())
 
     fun getInfos() {
         getLoyaltyStatus()
         getVouchers()
-        getStickers()
+        prepareTiles()
+    }
+
+    private fun prepareTiles() {
+        val listTiles = arrayListOf<AdvantageTileTypeUI>()
+        if (FeatureFlippingConfig.isCardVignettesEnabled()) {
+            listTiles.add(AdvantageTileTypeUI.Stickers(StickersInfosUIData()))
+            getStickers()
+        }
+        listAdvantagesTiles.value = listTiles.toList()
     }
 
     private fun getLoyaltyStatus() {

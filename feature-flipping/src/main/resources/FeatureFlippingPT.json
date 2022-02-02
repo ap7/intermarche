@@ -313,6 +313,11 @@
       "id": "entree_consomieux",
       "name": "Entrée Consomieux",
       "isEnabled": false
+    },
+    {
+      "id": "card_vignettes",
+      "name": "Card Vignettes",
+      "isEnabled": true
     }
   ]
 }

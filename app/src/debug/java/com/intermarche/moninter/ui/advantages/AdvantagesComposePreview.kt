@@ -101,7 +101,11 @@ fun PreviewAdvantagesNoAmount() {
         loyaltyInfosEmpty,
         someVisitsAdvantages,
         loyaltyVouchersNone,
-        arrayListOf(),
+        arrayListOf(
+            AdvantageTileTypeUI.Stickers(
+                StickersInfosUIData(0, "", StickersOperation.Status.EARN)
+            )
+        )
     ) {
     }
 }

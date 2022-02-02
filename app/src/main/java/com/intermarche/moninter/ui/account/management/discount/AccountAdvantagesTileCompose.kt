@@ -53,10 +53,18 @@ private fun stickerTile(
         } else {
             R.plurals.advantages_tile_sticker_operation
         }
-        val subTitleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
-            R.string.advantages_generic_use_before_subtitle
+        val subTitle = if (it.endDateClosestSticker.isNotEmpty()) {
+            val subTitleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
+                R.string.advantages_generic_use_before_subtitle
+            } else {
+                R.string.advantages_generic_earn_before_subtitle
+            }
+            stringResource(
+                id = subTitleId,
+                it.endDateClosestSticker
+            )
         } else {
-            R.string.advantages_generic_earn_before_subtitle
+            ""
         }
         AccountTileData(
             quantityStringResource(
@@ -64,10 +72,7 @@ private fun stickerTile(
                 it.nbStickers,
                 it.nbStickers
             ),
-            stringResource(
-                id = subTitleId,
-                it.endDateClosestSticker
-            ),
+            subTitle,
             R.drawable.ic_tile_stickers
         )
     } ?: run {
@@ -106,14 +111,16 @@ fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 8.dp)
                 )
-                Text(
-                    text = tile.subtitle,
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 10.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+                if (tile.subtitle.isNotEmpty()) {
+                    Text(
+                        text = tile.subtitle,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 10.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
         }
     }

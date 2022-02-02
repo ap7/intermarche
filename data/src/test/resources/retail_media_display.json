@@ -28,7 +28,7 @@
           },
           "rtb": {
             "native": {
-              "sponsored": "{ \"content\": { \"borderColor\": \"#f5a623\", \"callToAction\": { \"redirectionUrlApp\": \"monintermarche://intermarche.com/boutique/3919\", \"text\":\"Voir les produits\", \"shopId\": \"3919\" } }, \"template\": \"NATIVE_ITM_DISPLAY\" }",
+              "sponsored": "{ \"content\": { \"borderColor\": \"#f5a623\", \"callToAction\": { \"redirectionUrlApp\": \"monintermarche://intermarche.com/boutique/3919\", \"text\":\"Voir les produits\", \"shopId\": \"3919\" } }, \"template\": \"NATIVE_ITM_TUILE_DISPLAY\" }",
               "main_img": {
                 "url": "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/25/31190049/cf095eb4-019f-483a-b9fc-915fab463e15.jpg",
                 "width": 1077,

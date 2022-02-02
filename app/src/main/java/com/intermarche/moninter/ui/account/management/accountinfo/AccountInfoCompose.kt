@@ -102,7 +102,7 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
     Card(
         elevation = 2.dp,
         backgroundColor = ItmColors.white,
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(128.dp)

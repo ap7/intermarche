@@ -11,9 +11,11 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.order.Data
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.any
@@ -54,10 +56,13 @@ class AccountOrdersViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
+        val wordingRepository = mock<WordingRepository>()
+        WordingServiceImp.wordingRepository = wordingRepository
         resources = AndroidResources(RuntimeEnvironment.application)
         context = RuntimeEnvironment.application
 
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
+        given(userProfile.getAuthProfile())
+            .willReturn(AuthProfile("access_token", "account_id"))
     }
 
     @Test
@@ -87,7 +92,8 @@ class AccountOrdersViewModelTest {
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
+            .isEqualTo(R.string.account_orders_history)
     }
 
     @Test
@@ -116,7 +122,8 @@ class AccountOrdersViewModelTest {
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
+            .isEqualTo(R.string.account_orders_ongoing)
     }
 
     @Test
@@ -150,13 +157,18 @@ class AccountOrdersViewModelTest {
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
-        assertThat((viewModel.ordersViewModel[1] as AccountOrderViewModel).orderStatus).isEqualTo("Préparée")
-        assertThat((viewModel.ordersViewModel[2] as AccountOrderViewModel).orderStatus).isEqualTo("Préparée")
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
+            .isEqualTo(R.string.account_orders_ongoing)
+        assertThat((viewModel.ordersViewModel[1] as AccountOrderViewModel).orderStatus)
+            .isEqualTo("Préparée")
+        assertThat((viewModel.ordersViewModel[2] as AccountOrderViewModel).orderStatus)
+            .isEqualTo("Préparée")
 
         assertThat(viewModel.ordersViewModel[3]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
-        assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus).isEqualTo("Livrée")
+        assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title)
+            .isEqualTo(R.string.account_orders_history)
+        assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus)
+            .isEqualTo("Livrée")
 
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }

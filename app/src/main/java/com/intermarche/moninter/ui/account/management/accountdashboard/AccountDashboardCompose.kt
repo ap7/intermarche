@@ -94,7 +94,7 @@ fun AccountDashboardCompose(
                 DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
                     actionListener(it)
                 }
-                Spacer(modifier = Modifier.height(40.dp))
+                Spacer(modifier = Modifier.height(32.dp))
                 AccountClickableEntryText(
                     textRes = R.string.account_dashboard_entry_infos_title,
                     action = {
@@ -137,7 +137,7 @@ fun DashboardEntryCompose(
     Card(
         elevation = 2.dp,
         backgroundColor = ItmColors.white,
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(88.dp)

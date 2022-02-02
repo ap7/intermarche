@@ -99,7 +99,7 @@ fun LegalNoticeItemContent(
     Card(
         elevation = 2.dp,
         backgroundColor = ItmColors.white,
-        shape = RoundedCornerShape(4.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .wrapContentHeight()

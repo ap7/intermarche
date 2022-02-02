@@ -200,11 +200,11 @@ open class ProductDetailsFragment : BaseFragment() {
             Observer { expanded ->
                 if (expanded) {
                     Handler(Looper.getMainLooper()).postDelayed({
-                                                                    scrollToView(
-                                                                        binding.root.findViewById(R.id.product_qualification_details),
-                                                                        false
-                                                                    )
-                                                                }, DELAY_TIME_SCROLL)
+                        scrollToView(
+                            binding.root.findViewById(R.id.product_qualification_details),
+                            false
+                        )
+                    }, DELAY_TIME_SCROLL)
                 }
             }
         )

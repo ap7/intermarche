@@ -35,7 +35,7 @@ interface StoreApi {
     ): Single<StoreDeliveryJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
-    fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>
+    suspend fun storeNextTimeSlots(@Path("storeId") id: String): List<NextTimeSlotJson>
 
     @GET("pdvs/v3/pdvs/search-by-commune")
     fun getStoresShippingInCity(

@@ -53,6 +53,7 @@ import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PresentDialogs
 import com.intermarche.moninter.ui.shared.composable.PresentEmptyStates
+import com.intermarche.moninter.ui.shared.composable.PresentMoreMenu
 import com.intermarche.moninter.ui.shared.composable.PreviewNewFeatureCompose
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
@@ -355,6 +356,9 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                     title = "New feature",
                     view = view
                 ) { PreviewNewFeatureCompose() }
+                SecondaryDesignSystemView(title = "More menu", view = view) {
+                    PresentMoreMenu()
+                }
                 SecondaryDesignSystemView(title = "Tuiles Produit “Panier“", view = view) {
                     PresentCartCellProduct()
                 }

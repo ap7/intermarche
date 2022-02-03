@@ -5,12 +5,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.replayWhen
 import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
-import timber.log.Timber
+import kotlinx.coroutines.rx2.awaitFirst
 
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
@@ -70,24 +67,21 @@ class SaveUserLoyaltyStoreInteractor(
 /**
  * Get store's next time slot
  */
+@Suppress("TooGenericExceptionCaught", "SwallowedException")
 class StoreNextTimeSlotInteractor(
     private val storeRepository: StoreRepository,
     private val storesManager: UserStoresManager
 ) {
-
-    fun execute(retryEvent: Observable<Unit> = Observable.empty()): Observable<List<NextTimeSlot>> {
-        return storesManager.observeStoreStatus()
+    suspend fun getNextTimeSlots(): List<NextTimeSlot> {
+        val status = storesManager.observeStoreStatus()
             .distinctUntilChanged()
-            .replayWhen(retryEvent)
-            .flatMapSingle { (status, force) ->
-                when (status) {
-                    is StorePresent -> storeRepository.getNextTimeSlot(status.store.id, force)
-                        .subscribeOn(ItmSchedulers.io())
-                        .doOnError(Timber::e)
-                        .onErrorReturn { emptyList() }
-                    else -> Single.just(emptyList())
-                }
-            }
+            .awaitFirst()
+
+        return when (status) {
+            is StorePresent ->
+                storeRepository.getNextTimeSlot(status.store.id).getOrDefault(emptyList())
+            else -> emptyList()
+        }
     }
 }
 

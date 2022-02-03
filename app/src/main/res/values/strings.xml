@@ -397,9 +397,16 @@
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
+    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats]]></string>
+    <string name="home_store_free_delivery"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats]]></string>
+    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors surcoûts éventuels]]></string>
+    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
+
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="home_shops_error_retry">@string/retry</string>
     <string name="home_next_timeslot">Prochain créneau</string>
+    <string name="home_next_timeslot_date_format">EEEE dd\/MM \'à\' HH:mm</string>
     <string name="home_next_lad_timeslot">Livraison à domicile</string>
     <string name="home_next_timeslot_error_title">Retrait courses en ligne</string>
     <string name="home_next_timeslot_error_message">Temporairement indisponible</string>
@@ -998,7 +1005,7 @@
     <string name="store_detail_service_not_available_time_slot">Temporairement indisponible</string>
     <string name="store_detail_service_available_time_slot">%1$s • %2$s - %3$s</string>
     <string name="store_detail_exceptional_date_text">*Horaires susceptibles de changer</string>
-    <string name="store_detail_exceptional_opening"><![CDATA[<font color="#56A559">Ouvert <b>%s</b> %s</font>]]></string>
+    <string name="store_detail_exceptional_opening"><![CDATA[<font color="#26845F">Ouvert <b>%s</b> %s</font>]]></string>
     <string name="store_detail_exceptional_closing"><![CDATA[<font color="#f48a3a">Fermé <b>%s</b> %s</font>]]></string>
     <string name="store_detail_exceptional_opening_title">Ouvert exceptionnellement</string>
     <string name="store_detail_exceptional_closing_title">Fermé exceptionnellement</string>
@@ -1007,7 +1014,7 @@
     <string name="store_detail_gas_update_date">Mis à jour le %s</string>
     <string name="store_detail_gas_source">Source www.prix-carburants.gouv.fr</string>
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>
-    <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
+    <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#26845F"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
     <string name="store_detail_feedback">Je donne mon avis</string>
 
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
@@ -1019,7 +1026,8 @@
     <string name="store_locator_cell_closed_will_open_next_days_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font> • Ouvre <b>%s</b> à %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
-    <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Ouvert</font> jusqu\'à %s</b>]]></string>
+    <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<b><font color="#26845F">Ouvert</font> jusqu\'à %s</b>]]></string>
+    <string name="store_cell_open_till_part1">Ouvert</string>
     <string name="store_locator_deeplink_title">Magasins</string>
     <string name="store_locator_drive">@string/store_access_mode_drive</string>
     <string name="store_locator_drive_24">@string/store_access_mode_drive24</string>

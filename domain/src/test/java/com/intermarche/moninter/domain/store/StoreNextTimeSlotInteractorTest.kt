@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Pe
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -14,9 +13,9 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
-import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
-import io.reactivex.subjects.PublishSubject
+import junit.framework.Assert.assertEquals
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +23,7 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class StoreNextTimeSlotInteractorTest {
 
@@ -42,70 +42,36 @@ class StoreNextTimeSlotInteractorTest {
     }
 
     @Test
-    fun should_get_next_time_slot() {
+    fun should_get_next_time_slot() = runBlockingTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Single.just(listOf(timeSlot)))
+        given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Result.success(listOf(timeSlot)))
 
-        val observer = interactor.execute().test()
+        val res = interactor.getNextTimeSlots()
 
-        observer.assertComplete()
-            .assertValue(listOf(timeSlot))
+        assertEquals(listOf(timeSlot), res)
     }
 
     @Test
-    fun should_return_optional_empty_when_no_drive_store() {
+    fun should_return_empty_when_no_drive_store() = runBlockingTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
 
-        val observer = interactor.execute().test()
+        val res = interactor.getNextTimeSlots()
 
-        observer.assertNoErrors()
-            .assertValue(emptyList())
+        assertEquals(emptyList<NextTimeSlot>(), res)
     }
 
     @Test
-    fun should_update_after_error_when_store_changes() {
+    fun should_return_empty_when_error() = runBlockingTest {
         // Given
-        val storeStatus = BehaviorSubject.create<StoreStatus>()
-        given(storesManager.observeStoreStatus()).willReturn(storeStatus)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
         given(storeRepository.getNextTimeSlot(any(), any()))
-            .willReturn(Single.error(RuntimeException("Test error")))
-            .willReturn(Single.just(listOf(timeSlot)))
+            .willReturn(Result.failure(RuntimeException("Test error")))
 
         // When
-        val test = interactor.execute().test()
-        storeStatus.onNext(StorePresent(Data.store))
-        storeStatus.onNext(StorePresent(Data.store.copy(id = "AnotherId")))
+        val res = interactor.getNextTimeSlots()
 
         // Then
-        test.assertValueCount(2)
-            .assertValueAt(0) { it.isEmpty() }
-            .assertValueAt(1) { it == listOf(timeSlot) }
-    }
-
-    @Test
-    fun should_update_when_retry() {
-        // Given
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.create { emitter ->
-                emitter.onNext(
-                    StorePresent(Data.store)
-                )
-            }
-        )
-        given(storeRepository.getNextTimeSlot(any(), any()))
-            .willReturn(Single.error(RuntimeException("Test error")))
-            .willReturn(Single.just(listOf(timeSlot)))
-
-        val retry = PublishSubject.create<Unit>()
-
-        // When
-        val test = interactor.execute(retry).test()
-        retry.onNext(Unit)
-
-        // Then
-        test.assertValueCount(2)
-            .assertValueAt(0) { it.isEmpty() }
-            .assertValueAt(1) { it == listOf(timeSlot) }
+        assertEquals(emptyList<NextTimeSlot>(), res)
     }
 
     private val timeSlot = NextTimeSlot(

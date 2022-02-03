@@ -17,6 +17,7 @@ import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,10 +35,59 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ui.home.HomeUiState
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.NewFeatureCompose
 import com.intermarche.moninter.ui.shared.composable.opensansFont
+import kotlinx.coroutines.flow.StateFlow
+
+@Composable
+fun StoreAndLastOrderCompose(
+    state: StateFlow<HomeUiState>,
+    onRedoOrderClick: () -> Unit,
+    onOrderClick: (OrderPlaced) -> Unit,
+    onClickStoreDetails: () -> Unit,
+    onClickChangeStore: () -> Unit,
+    onClickTimeSlots: () -> Unit,
+) {
+    val currentState = state.collectAsState()
+
+    currentState.value.apply {
+        MonInterTheme {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                NextTimeSlotView(
+                    store = store,
+                    driveTimeSlot = driveTimeSlot,
+                    ladTimeSlot = ladTimeSlot,
+                    onClick = onClickStoreDetails,
+                    onClickChangeStore = onClickChangeStore,
+                    onClickTimeSlots = onClickTimeSlots
+                )
+
+                storeMessage?.let {
+                    StoreMessageCompose(message = it)
+                }
+
+                when (isRedoOrder) {
+                    true -> RedoOrderCompose(
+                        isNewFeatureSectionVisible = isRedoOrderNewFeatureVisible,
+                        onRedoOrderClick = onRedoOrderClick
+                    )
+                    false -> orderInfo?.let {
+                        LastOrderSection(
+                            orderInfo = it,
+                            onOrderClick = onOrderClick
+                        )
+                    }
+                    else -> {
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 fun StoreMessageCompose(message: String) {
@@ -55,12 +105,14 @@ fun StoreMessageCompose(message: String) {
                 }
         ) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier
+                    .padding(vertical = 16.dp)
+                    .padding(end = 16.dp)
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_store_message),
-                    contentDescription = null
+                    contentDescription = null,
+                    modifier = Modifier.padding(horizontal = 13.dp)
                 )
                 Column(
                     modifier = Modifier.fillMaxWidth(),

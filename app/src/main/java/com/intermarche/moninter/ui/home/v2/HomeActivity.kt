@@ -9,8 +9,8 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
@@ -27,20 +27,17 @@ import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
-import com.intermarche.moninter.domain.store.user.getStoreMessageHome
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -50,12 +47,8 @@ import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
-import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
-import com.intermarche.moninter.ui.home.view.HomeStoreLayout
-import com.intermarche.moninter.ui.home.view.LastOrderSection
-import com.intermarche.moninter.ui.home.view.RedoOrderCompose
-import com.intermarche.moninter.ui.home.view.StoreMessageCompose
+import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -78,18 +71,16 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.coroutines.flow.collect
 import timber.log.Timber
 
 class HomeActivity :
@@ -147,12 +138,7 @@ class HomeActivity :
 
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 
-    private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
-
-    private var storeMessageContainer: View? = null
-
     private var pdvId: String? = null
-    var hasPdvMessage = false
 
     val disposables = CompositeDisposable()
     private val storeDisposable = CompositeDisposable()
@@ -351,6 +337,44 @@ class HomeActivity :
                 },
                 { error -> Timber.w(error) }
             )
+
+        lifecycleScope.launchWhenStarted {
+            viewModel.singleEvent.collect {
+                when (it) {
+                    is HomeViewModel.SingleEvent.TagStickersBalance ->
+                        tagManager.sendStickersBalances(it.sitckersBalance)
+                }
+            }
+        }
+
+        bindings.homeStoreAndLastOrderCompose.setContent {
+            StoreAndLastOrderCompose(
+                viewModel.state,
+                onRedoOrderClick = { goTo(QuickShoppingActivity.createIntent(this)) },
+                onOrderClick = { orderPlaced ->
+                    goTo(OrderDetailActivity.createIntent(this, orderPlaced))
+                },
+
+                onClickStoreDetails = {
+                    val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                    val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                    tagManager.tagEvent(
+                        context = this,
+                        eventLabel = "$storeItm::$storeCity",
+                        appellant = getString(R.string.interaction_home_show_shop_details)
+                    )
+                    viewModel.state.value.store?.let {
+                        goTo(StoreDetailActivity.createIntent(this, it, DRIVE))
+                    }
+                },
+
+                onClickChangeStore = {
+                    goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR)
+                },
+                onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) }
+            )
+        }
+
         bindings.luckyCartBanner.setContent {
             val luckyCartAdState = viewModel.luckyCartAd.observeAsState()
             LuckyCartBannerCompose(luckyCartAdState.value, false, onLuckyCartAdCLick = {
@@ -435,6 +459,7 @@ class HomeActivity :
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
                 bindStore(it)
+                viewModel.refreshData(it)
             }, {
                 if (it is StoreStatusException) {
                     handleStoreStatus(it.storeStatus)
@@ -457,31 +482,6 @@ class HomeActivity :
                 { Timber.e(it, "Account sync failed") }
             )
 
-        disposables += viewModel.loyaltyLastOrderZip.subscribe({
-            it.second?.infos?.stickersBalances?.let { stickersBalances ->
-                tagManager.sendStickersBalances(stickersBalances)
-            }
-            val uiLastOrder = it.first
-            if (uiLastOrder.isPresent) {
-                disposables += viewModel.remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ daysNumber ->
-                        showLastOrderCompose(uiLastOrder.get(), daysNumber)
-                    }, {
-                        showLastOrderCompose(uiLastOrder.get(), 7)
-                    })
-            } else {
-                bindings.homeLastOrderCompose.go()
-            }
-        }, {
-            Timber.e(it.toString())
-            CrashlyticsExceptionReporter.reportNotFatalException(
-                it,
-                "${HomeActivity::class.java.simpleName}OnResume"
-            )
-        })
-
         val welcomeMsg = viewModel.getWelcomeMsg(
             viewModel.userFirstName,
             this.applicationContext,
@@ -489,28 +489,6 @@ class HomeActivity :
         )
 
         bindings.txtUserName.wording = welcomeMsg
-    }
-
-    private fun showLastOrderCompose(uiLastOrder: UiLastOrder, numberOfDays: Long) {
-        bindings.homeLastOrderCompose.setContent {
-            if (FeatureFlippingConfig.isCoursesMinuteEnabled() && viewModel.doShowRedoOrderSection(
-                    uiLastOrder.order,
-                    numberOfDays
-                )
-            ) {
-                RedoOrderCompose(
-                    isNewFeatureSectionVisible =
-                    viewModel.isRedoOrderNewFeatureVisible()
-                ) {
-                    goTo(QuickShoppingActivity.createIntent(this))
-                }
-            } else {
-                LastOrderSection(orderInfo = uiLastOrder, onOrderClick = { orderPlaced ->
-                    goTo(OrderDetailActivity.createIntent(this, orderPlaced))
-                })
-            }
-        }
-        bindings.homeLastOrderCompose.show()
     }
 
     override fun syncWithRemoteConfig(error: Throwable?) {
@@ -584,48 +562,17 @@ class HomeActivity :
 
     private fun bindStore(storeStatus: StoreStatus) {
         handleStoreStatus(storeStatus)
-        bindStoreMessage(storeStatus.getStoreMessageHome())
         when (storeStatus) {
             is StorePresent -> {
                 pdvId = storeStatus.store.id
-                homeStoreLayout.bindStore(
-                    storeStatus.store,
-                    onChangeStoreClickListener = {
-                        goTo(
-                            StoreLocatorActivity.createIntent(
-                                this
-                            ),
-                            REQUEST_CODE_LOCATOR
-                        )
-                    },
-                    onStoreDetailsClickListener = {
-                        val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
-                        val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
-                        tagManager.tagEvent(
-                            context = this,
-                            eventLabel = "$storeItm::$storeCity",
-                            appellant = getString(R.string.interaction_home_show_shop_details)
-                        )
-                        goTo(
-                            StoreDetailActivity.createIntent(
-                                this,
-                                storeStatus.store,
-                                DRIVE
-                            )
-                        )
-                    },
-                    onTimeSlotsClickListener = {
-                        goTo(TimeSlotsActivity.createIntent(this))
-                    }
-                )
 
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_ECOM
-                    manageNextTimeSlot()
+                    //   manageNextTimeSlot()
                 } else {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_NOT_ECOM
-                    homeStoreLayout.hideNextTimeSlot()
+                    // homeStoreLayout.hideNextTimeSlot()
                 }
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(this, screenName, contentSquareScreenName)
@@ -634,47 +581,6 @@ class HomeActivity :
             else -> {
             }
         }
-    }
-
-    private fun bindStoreMessage(message: String?) {
-        if (storeMessageContainer != null) root_scroll.removeView(storeMessageContainer)
-        message?.let {
-            storeMessageContainer = inflate(R.layout.home_store_container)
-            (storeMessageContainer as ComposeView).setContent {
-                StoreMessageCompose(it)
-            }
-            hasPdvMessage = true
-            root_scroll.addView(storeMessageContainer, 1)
-        } ?: kotlin.run {
-            hasPdvMessage = false
-        }
-    }
-
-    private fun manageNextTimeSlot() {
-        disposables += viewModel.observeStoreNextTimeSlot()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                { nextTimeSlot ->
-                    if (nextTimeSlot.isNotEmpty()) {
-                        tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
-                        homeStoreLayout.updateNextDriveTimeSlot(
-                            nextTimeSlot.firstOrNull { it.accessMode != SHIPPING }
-                        )
-                        homeStoreLayout.updateNextLadTimeSlot(
-                            nextTimeSlot.firstOrNull { it.accessMode == SHIPPING }
-                        )
-                    } else {
-                        homeStoreLayout.displayTimeSlotErrorValues()
-                        tagContext.updateNextSlot(null)
-                    }
-                },
-                {
-                    tagContext.updateNextSlot(null)
-                    Timber.e(it)
-                    homeStoreLayout.displayTimeSlotErrorValues()
-                }
-            )
     }
 
     override fun onPause() {
@@ -749,7 +655,6 @@ class HomeActivity :
     private fun onRefreshAll() {
         viewModel.apply {
             retryProspectusesLoad()
-            retryNextSlots()
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()

@@ -20,8 +20,13 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +35,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
+@ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class NetworkStoreRepositoryTest {
     private val data = Data()
@@ -62,7 +68,8 @@ class NetworkStoreRepositoryTest {
             storeDetailsCache = detailsCache,
             nextSlotsCache = nextSlotsCache,
             onlinePreferences = onlinePreferences,
-            itmInterceptor = mock()
+            itmInterceptor = mock(),
+            backgroundDispatcher = TestCoroutineDispatcher()
         )
     }
 
@@ -195,47 +202,47 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() {
+    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runBlocking {
+        // ruinBlockingTest was causing "This job has not completed yet"
         // Given
         given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
 
         // When
-        val test = networkStoreRepository.getNextTimeSlot("storeId").test()
+        val res = networkStoreRepository.getNextTimeSlot("storeId")
 
         // Then
-        test.assertValueCount(1)
-            .assertValueAt(0) { it[0] == data.domain.nextSlot }
+        assertEquals(res.getOrNull(), listOf(data.domain.nextSlot))
     }
 
     @Test
-    fun should_put_into_cache_when_storeApi_had_a_result() {
+    fun should_put_into_cache_when_storeApi_had_a_result() = runBlockingTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
-            Single.just(listOf(data.json.nextSlotJson))
+            listOf(data.json.nextSlotJson)
         )
         given(nextSlotsCache.get(any())).willReturn(null)
 
         // When
-        val test = repository.getNextTimeSlot("storeId").test()
+        val res = repository.getNextTimeSlot("storeId")
 
-        // Then
-        test.assertValueCount(1)
+        // The
+        assertEquals(1, res.getOrNull()?.size)
 
         verify(nextSlotsCache).put(eq("storeId"), any(), any())
     }
 
     @Test
-    fun should_not_read_from_cache_when_forceLoad_is_specified() {
+    fun should_not_read_from_cache_when_forceLoad_is_specified() = runBlockingTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
-            Single.just(listOf(data.json.nextSlotJson))
+            listOf(data.json.nextSlotJson)
         )
 
         // When
-        val test = repository.getNextTimeSlot("storeId", forceLoad = true).test()
+        val res = repository.getNextTimeSlot("storeId", forceLoad = true)
 
         // Then
-        test.assertValueCount(1)
+        assertEquals(1, res.getOrNull()?.size)
 
         verify(nextSlotsCache, never()).get(any())
         verify(nextSlotsCache).put(eq("storeId"), any(), any())

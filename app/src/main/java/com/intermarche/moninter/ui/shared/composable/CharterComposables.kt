@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -102,13 +103,17 @@ fun MonInterTheme(content: @Composable () -> Unit) {
 @Composable
 fun BodyText(
     label: Any,
+    modifier: Modifier = Modifier,
     textAlign: TextAlign? = null,
-    modifier: Modifier = Modifier
+    overflow: TextOverflow = TextOverflow.Clip,
+    maxLines: Int = Int.MAX_VALUE,
 ) {
     Text(
         toAnnotatedString(label),
         style = MaterialTheme.typography.body1,
         textAlign = textAlign,
+        overflow = overflow,
+        maxLines = maxLines,
         modifier = modifier
     )
 }
@@ -144,13 +149,17 @@ fun H3(
 @Composable
 fun H4(
     label: Any,
+    modifier: Modifier = Modifier,
     textAlign: TextAlign? = null,
-    modifier: Modifier = Modifier
+    overflow: TextOverflow = TextOverflow.Clip,
+    maxLines: Int = Int.MAX_VALUE,
 ) {
     Text(
         toAnnotatedString(label),
         style = MaterialTheme.typography.h4,
         textAlign = textAlign,
+        overflow = overflow,
+        maxLines = maxLines,
         modifier = modifier
     )
 }

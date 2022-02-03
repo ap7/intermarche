@@ -195,7 +195,11 @@ internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return NextTimeSlot(
         timeSlot = timeSlots.toTimeSlot(date),
-        accessMode = deliveryType.toAccessMode()
+        accessMode = deliveryType.toAccessMode(),
+        firstOrderFreeDelivery = firstOrderFreeDelivery ?: false,
+        freeDeliveryThresholdAmount = freeDeliveryThresholdAmount,
+        existExtraCost = existExtraCost ?: true,
+        existIncreasedPricing = existIncreasedPricing ?: true
     )
 }
 

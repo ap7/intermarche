@@ -9,6 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.viewModelScope
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
@@ -62,7 +63,6 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
-import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
@@ -72,17 +72,20 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.getStoreMessageHome
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.criteo.FlagshipViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteCardViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteContainer
@@ -115,8 +118,16 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import java.util.Calendar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+
+private const val DaysInWeek = 7L
 
 class HomeViewModel(
     shoppingCart: ShoppingCart,
@@ -167,7 +178,6 @@ class HomeViewModel(
     private val luckyCartCompositeDisposable = CompositeDisposable()
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
-    private val nextSlotsRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
@@ -334,8 +344,69 @@ class HomeViewModel(
         }
     }
 
-    fun observeStoreNextTimeSlot(): Observable<List<NextTimeSlot>> {
-        return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
+    sealed class SingleEvent {
+        data class TagStickersBalance(val sitckersBalance: List<LoyaltyState.StickersBalance>) : SingleEvent()
+    }
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
+
+    private val _state = MutableStateFlow(HomeUiState())
+    val state: StateFlow<HomeUiState> = _state
+
+    fun refreshData(storeStatus: StoreStatus) {
+        disposables += loyaltyLastOrderZip.subscribe({ (uiLastOrder, loyaltyState, _) ->
+            loyaltyState?.infos?.stickersBalances?.let { stickersBalances ->
+                _singleEvent.tryEmit(SingleEvent.TagStickersBalance(stickersBalances))
+            }
+
+            if (uiLastOrder.isPresent) {
+                disposables += remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe { daysNumber, throwable ->
+                        _state.value = _state.value.copy(
+                            isRedoOrder = doShowRedoOrderSection(
+                                uiLastOrder.get().order,
+                                if (throwable == null) daysNumber else DaysInWeek
+                            ),
+                            isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
+                            orderInfo = uiLastOrder.get()
+                        )
+                    }
+            } else {
+                _state.value = _state.value.copy(
+                    isRedoOrder = null,
+                    orderInfo = null,
+                )
+            }
+        }, {
+            Timber.e(it.toString())
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                it,
+                "${HomeActivity::class.java.simpleName}OnResume"
+            )
+        })
+
+        _state.value = _state.value.copy(
+            store = (storeStatus as? StorePresent)?.store,
+            storeMessage = storeStatus.getStoreMessageHome()
+        )
+        fetchNextTimeSlot()
+    }
+
+    private fun fetchNextTimeSlot() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots()
+            _state.value = _state.value.copy(
+                driveTimeSlot = nextTimeSlots.firstOrNull {
+                    it.accessMode != Store.AccessMode.SHIPPING
+                },
+                ladTimeSlot = nextTimeSlots.firstOrNull {
+                    it.accessMode == Store.AccessMode.SHIPPING
+                }
+            )
+        }
     }
 
     fun observeLoyalty(): Observable<LoyaltyState?> {
@@ -379,8 +450,6 @@ class HomeViewModel(
             empty()
         }
 
-    fun isRedoOrderNewFeatureVisible() = userProfile.isRedoOrderNewFeatureVisible()
-
     val loyaltyMaybe = observeLoyalty()
         .subscribeOn(ItmSchedulers.io())
         .observeOn(ItmSchedulers.mainThread())
@@ -412,6 +481,8 @@ class HomeViewModel(
     }
 
     fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
+        if (!FeatureFlippingConfig.isCoursesMinuteEnabled()) return false
+
         val nowDate = ZonedDateTime.now()
         return when (orderPlaced.status) {
             DELIVERED -> nowDate.isAfter(orderPlaced.deliveryDateTime?.plusDays(numberOfDays))
@@ -466,7 +537,6 @@ class HomeViewModel(
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
     fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
-    fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)

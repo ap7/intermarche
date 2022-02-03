@@ -39,8 +39,8 @@ data class Store(
 
     @Parcelize
     data class Address(
-        val address: String? = "",
         val additionalAddress: String? = null,
+        val address: String? = "",
         val latLon: LatLon,
         val postCode: String?,
         val townLabel: String? = "",

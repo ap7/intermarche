@@ -1,5 +1,10 @@
 package com.intermarche.moninter.ui.shared.composable
 
+import android.graphics.Typeface
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
+import android.text.style.UnderlineSpan
+import androidx.annotation.StringRes
 import androidx.compose.material.LocalTextStyle
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -11,11 +16,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.core.text.HtmlCompat
 
 @Composable
 fun AutoSizeText(
@@ -82,4 +93,49 @@ fun AutoSizeText(
         fontFamily = fontFamily,
         fontWeight = fontWeight
     )
+}
+
+/**
+ * Load a styled string resource with formatting.
+ *
+ * @param id the resource identifier
+ * @param formatArgs the format arguments
+ * @return the string data associated with the resource
+ */
+@Composable
+fun annotatedStringResource(@StringRes id: Int, vararg formatArgs: Any): AnnotatedString {
+    val text = stringResource(id, *formatArgs)
+    val spanned = remember(text) {
+        HtmlCompat.fromHtml(text, HtmlCompat.FROM_HTML_MODE_LEGACY)
+    }
+    return remember(spanned) {
+        buildAnnotatedString {
+            append(spanned.toString())
+            spanned.getSpans(0, spanned.length, Any::class.java).forEach { span ->
+                val start = spanned.getSpanStart(span)
+                val end = spanned.getSpanEnd(span)
+                when (span) {
+                    is StyleSpan -> when (span.style) {
+                        Typeface.BOLD ->
+                            addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
+                        Typeface.ITALIC ->
+                            addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
+                        Typeface.BOLD_ITALIC ->
+                            addStyle(
+                                SpanStyle(
+                                    fontWeight = FontWeight.Bold,
+                                    fontStyle = FontStyle.Italic,
+                                ),
+                                start,
+                                end,
+                            )
+                    }
+                    is UnderlineSpan ->
+                        addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, end)
+                    is ForegroundColorSpan ->
+                        addStyle(SpanStyle(color = Color(span.foregroundColor)), start, end)
+                }
+            }
+        }
+    }
 }

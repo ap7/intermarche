@@ -147,7 +147,11 @@ data class DeliveryMethod(
 @Parcelize
 data class NextTimeSlot(
     val timeSlot: DeliveryMethod.TimeSlot,
-    val accessMode: AccessMode
+    val accessMode: AccessMode,
+    val firstOrderFreeDelivery: Boolean = false,
+    val freeDeliveryThresholdAmount: Double? = null,
+    val existExtraCost: Boolean = true,
+    val existIncreasedPricing: Boolean = true,
 ) : Parcelable
 
 data class Fee(val type: Type, val amount: Amount) {

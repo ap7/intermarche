@@ -15,8 +15,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -51,6 +53,10 @@ import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
 
@@ -90,6 +96,7 @@ class StoreDetailViewModelFactory(
 /**
  * ViewModel that describes a [Store] in details
  */
+@Suppress("LongParameterList")
 class StoreDetailViewModel(
     private val locationSource: LocationSource,
     private val storesManager: UserStoresManager,
@@ -103,7 +110,9 @@ class StoreDetailViewModel(
     private val storeType: StoreType,
     private val tagContext: TagContext,
     private val shoppingCart: ShoppingCart,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     LifecycleObserver,
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -263,31 +272,19 @@ class StoreDetailViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initNextTimeSlot() {
-        compositeDisposables += storeNextTimeSlotInteractor.execute()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                { nextTimeSlots ->
-                    tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
-                    eCommerceViewModel.set(
-                        StoreECommerceServicesViewModel(
-                            store.eCommerceServices,
-                            nextTimeSlots,
-                            ::onTimeSlotsRequested
-                        )
+        viewModelScope.launch(backgroundDispatcher) {
+            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots()
+            withContext(Dispatchers.Main) {
+                tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
+                eCommerceViewModel.set(
+                    StoreECommerceServicesViewModel(
+                        store.eCommerceServices,
+                        nextTimeSlots,
+                        ::onTimeSlotsRequested
                     )
-                },
-                {
-                    Timber.e(it)
-                    tagContext.updateNextSlot(null)
-                    eCommerceViewModel.set(
-                        StoreECommerceServicesViewModel(
-                            store.eCommerceServices,
-                            onTimesSlotsRequested = ::onTimeSlotsRequested
-                        )
-                    )
-                }
-            )
+                )
+            }
+        }
     }
 
     init {

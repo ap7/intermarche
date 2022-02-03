@@ -88,8 +88,8 @@ fun InfoHeader(text: Any, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 fun PresentInfoCard() {
-    val message =
-        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+    val message = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy " +
+        "eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
 
     MonInterTheme {
         Column {

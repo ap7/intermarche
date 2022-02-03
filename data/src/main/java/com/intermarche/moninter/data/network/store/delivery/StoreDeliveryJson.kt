@@ -308,5 +308,9 @@ data class OrderResponseJson(
 data class NextTimeSlotJson(
     @SerializedName("date") val date: String,
     @SerializedName("creneau") val timeSlots: TimeSlotJson,
-    @SerializedName("typeLivraison") val deliveryType: String?
+    @SerializedName("typeLivraison") val deliveryType: String?,
+    @SerializedName("firstOrderDelivery") val firstOrderFreeDelivery: Boolean?,
+    @SerializedName("freeDeliveryThresholdAmount") val freeDeliveryThresholdAmount: Double?,
+    @SerializedName("existExtraCost") val existExtraCost: Boolean?,
+    @SerializedName("existIncreasedPricing") val existIncreasedPricing: Boolean?
 )

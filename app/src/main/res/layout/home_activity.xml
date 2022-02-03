@@ -313,15 +313,8 @@
                         android:orientation="vertical">
 
                         <!-- Store -->
-                        <androidx.cardview.widget.CardView
-                            style="@style/AppTheme.CardView.storeCardHome"
-                            app:cardElevation="@dimen/value_2dp">
-
-                            <include layout="@layout/home_store" />
-                        </androidx.cardview.widget.CardView>
-
                         <androidx.compose.ui.platform.ComposeView
-                            android:id="@+id/home_last_order_compose"
+                            android:id="@+id/home_store_and_last_order_compose"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
 

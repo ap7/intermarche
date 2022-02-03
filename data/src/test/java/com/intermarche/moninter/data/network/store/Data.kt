@@ -454,7 +454,7 @@ class Data {
         }
 
         val nextSlotJson by lazy {
-            NextTimeSlotJson("2018-01-01", slot11, "DRIVE")
+            NextTimeSlotJson("2018-01-01", slot11, "DRIVE", null, null, null, null)
         }
     }
 

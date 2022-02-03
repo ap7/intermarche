@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.store
 
+import android.util.Log
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -12,6 +14,9 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class NetworkStoreRepository(
     private val storeApi: StoreApi,
@@ -19,7 +24,8 @@ class NetworkStoreRepository(
     private val storeDetailsCache: Cache<Store>,
     private val nextSlotsCache: Cache<List<NextTimeSlot>>,
     private val onlinePreferences: OnlinePreferences,
-    private val itmInterceptor: ItmInterceptor
+    private val itmInterceptor: ItmInterceptor,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : StoreRepository {
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
@@ -64,18 +70,19 @@ class NetworkStoreRepository(
             }
     }
 
-    override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<List<NextTimeSlot>> {
-        if (!forceLoad) {
-            nextSlotsCache.get(storeId)?.let {
-                return Single.just(it)
-            }
-        }
+    override suspend fun getNextTimeSlot(
+        storeId: String,
+        forceLoad: Boolean
+    ): Result<List<NextTimeSlot>> = withContext(backgroundDispatcher) {
+        val cached: List<NextTimeSlot>? = if (!forceLoad) nextSlotsCache.get(storeId) else null
 
-        return storeApi.storeNextTimeSlots(storeId)
+        cached?.let {
+            Result.success(it)
+        } ?: executeSafeApiCall { storeApi.storeNextTimeSlots(storeId) }
             .map { list ->
+                Log.e("DebugNextTS", "res from request")
                 list.map { it.toNextTimeSlot() }
-            }
-            .doOnSuccess { nextSlotsCache.put(storeId, it) }
+            }.onSuccess { nextSlotsCache.put(storeId, it) }
     }
 
     override fun storeTimeSlots(storeId: String): Single<DeliveryMethods> {

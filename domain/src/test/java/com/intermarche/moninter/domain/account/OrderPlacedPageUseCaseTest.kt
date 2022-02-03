@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -176,7 +176,7 @@ class OrderPlacedPageUseCaseTest {
     }
 
     @Test
-    fun testCancelMkpOrderSuccess() = runBlockingTest {
+    fun testCancelMkpOrderSuccess() = runTest {
         given(
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),
@@ -194,7 +194,7 @@ class OrderPlacedPageUseCaseTest {
     }
 
     @Test
-    fun testCancelMkpOrderFail() = runBlockingTest {
+    fun testCancelMkpOrderFail() = runTest {
         given(
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),

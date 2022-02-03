@@ -104,11 +104,11 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import timber.log.Timber
 
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
@@ -1053,15 +1053,15 @@ open class ProductDetailsViewModel(
                 tab.shouldBeDisplayed =
                     productQualificationViewModel.get() != null &&
                     scoreInnitViewModel.get()?.isPresent ?: false ||
-                            product.isLocalProducerProduct()
+                    product.isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.INDEXES ->
                 tab.shouldBeDisplayed =
                     productQualificationViewModel.get()
-                        ?.qualityLabelViewModels?.isNullOrEmpty() == false &&
-                            !(
-                                    scoreInnitViewModel.get()?.isPresent
-                                        ?: true
-                                    ) && !product.isLocalProducerProduct()
+                    ?.qualityLabelViewModels?.isNullOrEmpty() == false &&
+                    !(
+                        scoreInnitViewModel.get()?.isPresent
+                            ?: true
+                        ) && !product.isLocalProducerProduct()
             ProductDetailsActivity.NavigationTabs.SELLER ->
                 tab.shouldBeDisplayed =
                     hasMarketPlaceSeller

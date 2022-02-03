@@ -683,10 +683,11 @@ class SearchViewModelTest {
     @Suppress("LongMethod")
     @Test
     fun should_update_retail_media_when_new_key_word() {
+        FeatureFlippingLocal.isTesting = true
         given(
             mockPreferences.getBoolean(
                 FeatureFlippingConfig.getDisplayHelenaId(),
-                true
+                false
             )
         ).willReturn(true)
         val expectedDyptique = RetailMediaPlacement(
@@ -780,10 +781,11 @@ class SearchViewModelTest {
     @Suppress("LongMethod")
     @Test
     fun should_get_only_dyptique_when_ff_display_is_off() {
+        FeatureFlippingLocal.isTesting = true
         given(
             mockPreferences.getBoolean(
                 FeatureFlippingConfig.getDisplayHelenaId(),
-                true
+                false
             )
         ).willReturn(false)
         val expectedDyptique = RetailMediaPlacement(

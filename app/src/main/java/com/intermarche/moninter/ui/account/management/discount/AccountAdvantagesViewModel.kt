@@ -56,13 +56,10 @@ class AccountAdvantagesViewModel(
 
     val listAdvantagesTiles = MutableLiveData(listOf<AdvantageTileTypeUI>())
 
-    fun getInfos() {
+    fun prepareAccountAdvantagesInfos() {
         getLoyaltyStatus()
         getVouchers()
-        prepareTiles()
-    }
 
-    private fun prepareTiles() {
         val listTiles = arrayListOf<AdvantageTileTypeUI>()
         if (FeatureFlippingConfig.isCardVignettesEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Stickers(StickersInfosUIData()))
@@ -90,13 +87,12 @@ class AccountAdvantagesViewModel(
         compositeDisposable += Single.zip(
             useCase.getLoyaltyInfos(account),
             remoteParamsUseCase.getRemoteNumberVisitToBonus(),
-            useCase.getCurrentMonth(),
-            { loyaltyInfos, visitsMax, currentMonth ->
-                val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
-                val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
-                Pair(loyalty, visits)
-            }
-        )
+            useCase.getCurrentMonth()
+        ) { loyaltyInfos, visitsMax, currentMonth ->
+            val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
+            val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
+            Pair(loyalty, visits)
+        }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(

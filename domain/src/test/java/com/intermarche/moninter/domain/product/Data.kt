@@ -65,7 +65,8 @@ class Data {
         isSubstitutable = true,
         type = Product.ProductType.PU,
         priceUnitLabel = "€/Kilo",
-        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/" +
+            "produits/images?image=3571492480009.jpg",
         privateData = "private data",
         isCumbersome = false,
         benefits = listOf(amountImmediateReduction),
@@ -94,7 +95,8 @@ class Data {
         isSubstitutable = true,
         type = Product.ProductType.PU,
         priceUnitLabel = "€/Kilo",
-        imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/F14702B9E447811EF39722F4495A0A2D.jpg",
+        imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/" +
+            "produit/zoom/F14702B9E447811EF39722F4495A0A2D.jpg",
         privateData = "private data",
         isCumbersome = false,
         benefits = listOf(amountImmediateReduction),

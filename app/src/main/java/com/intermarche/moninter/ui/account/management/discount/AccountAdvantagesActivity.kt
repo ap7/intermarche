@@ -44,7 +44,7 @@ class AccountAdvantagesActivity :
                 AccountAdvantagesActivityCompose(listenerFidelity, viewModel)
             }
         }
-        viewModel.getInfos()
+        viewModel.prepareAccountAdvantagesInfos()
     }
 
     private val listenerFidelity: (FidelityActions) -> Unit = {

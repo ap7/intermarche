@@ -201,7 +201,10 @@ class SearchViewModel(
                     BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
             )
         return if (shouldCheckForUpdate) retailMediaUseCase.fetchAds(
-            listOf(dyptiqueRequest, displayRequest)
+            if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
+                dyptiqueRequest,
+                displayRequest
+            ) else listOf(dyptiqueRequest)
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread()) else Observable.error(DyptiqueNoNeedForUpdate())

@@ -27,22 +27,23 @@ fun DisplayRetailMediaCompose(
         MonInterTheme {
             val context = LocalContext.current
             val shopId = displayFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId
-            val boxModifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(ratio = DISPLAY_RATIO)
             if (shopId != null) {
-                boxModifier.clickable {
-                    displayFormat.handleDisplayRetailMediaClick(context, tagManager, shopId)
-                }
-            }
-            Box(
-                modifier = boxModifier
-            ) {
-                LoadImage(
-                    modifier = Modifier.fillMaxWidth(),
-                    url = displayFormat.retailMediaAd.bannerImageUrl
-                )
-                if (shopId != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(ratio = DISPLAY_RATIO)
+                        .clickable {
+                            displayFormat.handleDisplayRetailMediaClick(
+                                context,
+                                tagManager,
+                                shopId
+                            )
+                        }
+                ) {
+                    LoadImage(
+                        modifier = Modifier.fillMaxWidth(),
+                        url = displayFormat.retailMediaAd.bannerImageUrl
+                    )
                     displayFormat.retailMediaAd.retailMediaPlacement.callToAction?.let {
                         PrimaryButton(
                             label = it.text,

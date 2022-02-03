@@ -318,6 +318,11 @@
       "id": "card_vignettes",
       "name": "Card Vignettes",
       "isEnabled": true
+    },
+    {
+      "id": "tech_display_helena",
+      "name": "Display Helena",
+      "isEnabled": true
     }
   ]
 }

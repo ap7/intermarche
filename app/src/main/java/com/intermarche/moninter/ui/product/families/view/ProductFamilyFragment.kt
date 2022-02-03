@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -118,10 +119,10 @@ class ProductFamilyFragment :
                     else BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
                 )
             compositeDisposable += viewModel.fetchRetailMedia(
-                listOf(
+                if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
                     dyptiqueRequest,
                     displayRequest
-                )
+                ) else listOf(dyptiqueRequest)
             )
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

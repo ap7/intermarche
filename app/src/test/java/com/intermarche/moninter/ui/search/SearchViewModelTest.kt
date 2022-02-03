@@ -683,6 +683,12 @@ class SearchViewModelTest {
     @Suppress("LongMethod")
     @Test
     fun should_update_retail_media_when_new_key_word() {
+        given(
+            mockPreferences.getBoolean(
+                FeatureFlippingConfig.getDisplayHelenaId(),
+                true
+            )
+        ).willReturn(true)
         val expectedDyptique = RetailMediaPlacement(
             template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
             borderColor = "#f1f1f1",
@@ -768,6 +774,74 @@ class SearchViewModelTest {
             .test()
             .assertError {
                 it is DyptiqueNoNeedForUpdate
+            }
+    }
+
+    @Suppress("LongMethod")
+    @Test
+    fun should_get_only_dyptique_when_ff_display_is_off() {
+        given(
+            mockPreferences.getBoolean(
+                FeatureFlippingConfig.getDisplayHelenaId(),
+                true
+            )
+        ).willReturn(false)
+        val expectedDyptique = RetailMediaPlacement(
+            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            borderColor = "#f1f1f1",
+            CallToActionRetailMedia(
+                backgroundColor = "#f1f2f1",
+                backgroundHoverColor = "#f2f3f5",
+                text = "CTA",
+                textColor = "#f4f3f5",
+                redirectionUrl = "redirectionUrl",
+                shopId = "3010",
+                textHoverColor = "#f6f3f5"
+            ),
+            productsRetailMedia = listOf(
+                ProductRetailMedia(
+                    productIds = listOf(1, 2, 3), callToAction = null
+                ),
+                ProductRetailMedia(
+                    productIds = listOf(5, 6, 7), callToAction = null
+                ),
+            )
+        )
+        val product = mockedRandomProductFixedEan(1)
+        given(
+            retailMediaUseCase.fetchAds(
+                listOf(
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        filterId = null,
+                        userAgent = "userAgent",
+                        placementID = BannerConfig.SEARCH_PLACEMENT_ID_DEBUG
+                    )
+                )
+            )
+        ).willReturn(
+            Observable.just(
+                Optional(
+                    Dyptique(
+                        retailMediaAd = RetailMediaAd(
+                            brandImageUrl = null,
+                            bannerImageUrl = "imageUrl",
+                            clickTrackers = emptyList(),
+                            impressionTrackers = emptyList(),
+                            retailMediaPlacement = expectedDyptique
+                        ),
+                        shouldShowShopRedirection = true,
+                        product = product
+                    )
+                )
+            )
+        )
+        searchViewModel.currentSearchKeyWord = "soda"
+        searchViewModel.fetchRetailMediaFormat(emptyList(), "userAgent")
+            .test()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                it.get() is Dyptique
             }
     }
 

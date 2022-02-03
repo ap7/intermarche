@@ -111,7 +111,6 @@ class ProductTest {
     fun `should get true for a local product`() {
         val localProduct = data.localProduct.isLocalProducerProduct()
         assertThat(localProduct).isTrue()
-
     }
 
     @Test

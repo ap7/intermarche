@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository.Query
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -21,13 +22,13 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.never
@@ -38,6 +39,10 @@ import org.mockito.junit.MockitoJUnitRunner
 @ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class NetworkStoreRepositoryTest {
+
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     private val data = Data()
     private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
@@ -69,7 +74,7 @@ class NetworkStoreRepositoryTest {
             nextSlotsCache = nextSlotsCache,
             onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
-            backgroundDispatcher = TestCoroutineDispatcher()
+            backgroundDispatcher = StandardTestDispatcher()
         )
     }
 
@@ -202,7 +207,7 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runBlocking {
+    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runTest {
         // ruinBlockingTest was causing "This job has not completed yet"
         // Given
         given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
@@ -215,7 +220,7 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_put_into_cache_when_storeApi_had_a_result() = runBlockingTest {
+    fun should_put_into_cache_when_storeApi_had_a_result() = runTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)
@@ -232,7 +237,7 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_not_read_from_cache_when_forceLoad_is_specified() = runBlockingTest {
+    fun should_not_read_from_cache_when_forceLoad_is_specified() = runTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)

@@ -280,14 +280,16 @@ class ProductListAdapter(
             attachButterFly()
         }
 
-        dyptiqueViewModel?.let {
-            if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
-                this.models.add(DYPTIQUE_BANNER_POSITION - 1, it)
-            }
-        }
+        // order is important
         displayFormat?.let {
             if (models.size >= (DISPLAY_BANNER_POSITION + 1)) {
                 this.models.add(DISPLAY_BANNER_POSITION - 1, DisplayViewModel(it))
+            }
+        }
+
+        dyptiqueViewModel?.let {
+            if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
+                this.models.add(DYPTIQUE_BANNER_POSITION - 1, it)
             }
         }
 

@@ -40,6 +40,10 @@ class LinkDispatcherActivity :
             intent.data?.let { uri ->
                 // Only in case of feedback form openings
                 if ((uri.pathSegments.firstOrNull()?.contains(FEEDBACK_SEGMENT_KEY) == true) &&
+                    // We need to start app from the beginning when the Intent come from a
+                    // batch push notification
+                    !intent.hasExtra("batchPushPayload") &&
+                    // Notice that is AppRunning is not reliable on every devices.
                     (application as MonInterApplication).isAppRunning(this)
                 ) {
                     // If here, we shouldn't display Splashscreen but a simple loading view

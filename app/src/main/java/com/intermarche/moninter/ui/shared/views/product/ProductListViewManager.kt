@@ -96,6 +96,7 @@ class ProductListViewManager(
 
     init {
         recyclerView.apply {
+            this.itemAnimator = null
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
             addItemDecoration(
                 UntilLastItemDividerItemDecoration(

@@ -271,6 +271,7 @@ class ProductListAdapter(
         attachButterFly: Boolean = true,
         containsAlcohol: Boolean = false
     ) {
+        val oldModels = this.models.toList()
         this.models = models.toJavaArrayList()
 
         this.attachButterFly = attachButterFly
@@ -303,8 +304,13 @@ class ProductListAdapter(
                 this.models
             ) { AlcoholBannerModel }
         }
-
-        notifyDataSetChanged()
+        DiffUtil.calculateDiff(
+            DiffUtilCallBack(
+                newItems = this.models.toList(),
+                oldItems = oldModels
+            )
+        )
+            .dispatchUpdatesTo(this)
     }
 
     fun getAlcoholBannerPositions(size: Int): List<Int> {
@@ -549,25 +555,35 @@ class ProductListAdapter(
     /* ***************** */
     /*      DiffUtil      */
     /* ***************** */
-
-    class DiffUtilCallback(
-        private val oldItems: List<CellProductModel>,
-        private val newItems: List<CellProductModel>,
+    class DiffUtilCallBack(
+        private val oldItems: List<ItemListModels>,
+        private val newItems: List<ItemListModels>
     ) : DiffUtil.Callback() {
+        override fun getOldListSize(): Int {
+            return oldItems.size
+        }
+
+        override fun getNewListSize(): Int {
+            return newItems.size
+        }
 
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
-            return oldItems[oldItemPosition].product.idProduit == newItems[newItemPosition].product.idProduit
+            val oldItem = oldItems[oldItemPosition]
+            val newItem = newItems[newItemPosition]
+            return if (newItem is CellProductModel && oldItem is CellProductModel)
+                newItem.product.itemId == oldItem.product.itemId
+            else oldItem == newItem
         }
-
-        override fun getOldListSize() = oldItems.size
-
-        override fun getNewListSize() = newItems.size
 
         override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
-            return oldItems[oldItemPosition].quantity == newItems[newItemPosition].quantity
+            val oldItem = oldItems[oldItemPosition]
+            val newItem = newItems[newItemPosition]
+            return if (newItem is CellProductModel && oldItem is CellProductModel)
+                newItem.quantity == oldItem.quantity
+            else oldItem == newItem
         }
 
-        override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int): Any? {
+        override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int): Any {
             return newItems[newItemPosition]
         }
     }
@@ -632,7 +648,8 @@ class ProductListAdapter(
             val now = Calendar.getInstance()
             if (flashSale.isValid(exprationDate)) {
                 val endDateInMillis =
-                    if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis else endFlashSale?.timeInMillis
+                    if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis
+                    else endFlashSale?.timeInMillis
                 if (endDateInMillis == null) {
                     hide.invoke()
                     return null

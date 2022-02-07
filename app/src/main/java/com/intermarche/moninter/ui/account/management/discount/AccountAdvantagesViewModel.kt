@@ -39,6 +39,7 @@ class AccountAdvantagesViewModelFactory(
     }
 }
 
+@Suppress("TooManyFunctions")
 class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,

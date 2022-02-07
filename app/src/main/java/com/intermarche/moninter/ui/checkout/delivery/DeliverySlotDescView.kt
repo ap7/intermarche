@@ -23,7 +23,10 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
         view.delivery_slot_desc_icon.setImageResource(item.imgRes)
         view.delivery_slot_desc_title.wording = item.title
 
-        if (item.accessMode == Store.AccessMode.SHIPPING && FeatureFlippingConfig.isLadEnabled()) {
+        if (item.accessMode == Store.AccessMode.SHIPPING &&
+            FeatureFlippingConfig.isLadEnabled() &&
+            item.shippingExtraCostViewModel?.isServiceProviderAvailable() == true
+        ) {
             item.price?.let {
                 view.delivery_slot_desc_content.wording = view.context.getString(
                     item.getShippingNewDescRes(true),

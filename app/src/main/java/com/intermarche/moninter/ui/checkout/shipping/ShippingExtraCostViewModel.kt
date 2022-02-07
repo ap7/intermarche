@@ -9,6 +9,10 @@ import com.intermarche.moninter.utils.countryLocale
 
 class ShippingExtraCostViewModel(private val deliveryMethod: DeliveryMethod) {
 
+    fun isServiceProviderAvailable(): Boolean {
+        return !deliveryMethod.serviceProvidersMetaData.isNullOrEmpty()
+    }
+
     fun getLabel(resources: Resources): String {
         var res = resources.getString(R.string.delivery_services_provider_fees_description_base)
 

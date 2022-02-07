@@ -22,7 +22,7 @@ class UiDeliverySlotDesc(
     isInSingleMode: Boolean = false,
     val resources: AndroidResources,
     val price: Double?,
-    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+    val shippingExtraCostViewModel: ShippingExtraCostViewModel?
 ) : MixedDelegate.Item {
     override val viewType: Int
         get() = R.id.type_delivery_slot_desc

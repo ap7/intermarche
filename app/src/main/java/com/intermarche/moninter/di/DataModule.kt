@@ -238,6 +238,7 @@ import okhttp3.OkHttpClient
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
 
+const val PROSPECTUS_TTL: Long = 6
 @Module
 class DataModule {
 
@@ -480,7 +481,7 @@ class DataModule {
             gson,
             Array<HomeProspectus>::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
         )
     }
 
@@ -516,7 +517,7 @@ class DataModule {
             gson,
             Prospectus::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
         )
     }
 
@@ -530,7 +531,7 @@ class DataModule {
             gson,
             ProspectusProductListResponseJson::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
         )
     }
 

@@ -5,7 +5,8 @@ import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
-import kotlinx.coroutines.test.runTest
+import java.lang.RuntimeException
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -56,7 +57,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -79,7 +80,7 @@ class QuantityUpdateUseCaseTest {
             .thenThrow(RuntimeException("Error in repository"))
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity)
         }
     }
@@ -113,7 +114,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -140,7 +141,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -193,7 +194,7 @@ class QuantityUpdateUseCaseTest {
         given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -226,7 +227,7 @@ class QuantityUpdateUseCaseTest {
         given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
 
         // When // Then
-        runTest {
+        runBlockingTest {
             useCase.addToCart(product, quantity1)
             assertEquals(quantity1, lotListProducts[0].quantity)
 
@@ -263,7 +264,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // When
-        runTest {
+        runBlockingTest {
             useCase.addAllToCart(allProducts)
         }
 

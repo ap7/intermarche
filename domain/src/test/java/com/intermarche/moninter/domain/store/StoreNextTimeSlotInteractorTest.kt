@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
@@ -17,6 +18,7 @@ import junit.framework.Assert.assertEquals
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -32,6 +34,10 @@ class StoreNextTimeSlotInteractorTest {
 
     @Mock
     lateinit var storeRepository: StoreRepository
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     lateinit var interactor: StoreNextTimeSlotInteractor
 

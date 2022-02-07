@@ -22,8 +22,8 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -41,7 +41,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class NetworkStoreRepositoryTest {
 
     @get:Rule
-    var coroutinesTestRule = CoroutinesTestRule()
+    val coroutinesTestRule = CoroutinesTestRule()
 
     private val data = Data()
     private lateinit var mockServer: MockServer
@@ -54,18 +54,20 @@ class NetworkStoreRepositoryTest {
     private val accountApi = mock<AccountApi>()
     private val onlinePreferences = mock<OnlinePreferences>()
     private lateinit var repository: NetworkStoreRepository
+    private val testDispatcher = TestCoroutineDispatcher()
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         networkStoreRepository = NetworkStoreRepository(
-            httpApiFactory.createHttpAPi(),
-            accountApi,
-            detailsCache,
-            nextSlotsCache,
-            onlinePreferences,
-            mock()
+            storeApi = httpApiFactory.createHttpAPi(),
+            accountApi = accountApi,
+            storeDetailsCache = detailsCache,
+            nextSlotsCache = nextSlotsCache,
+            onlinePreferences = onlinePreferences,
+            itmInterceptor = mock(),
+            backgroundDispatcher = testDispatcher
         )
         repository = NetworkStoreRepository(
             storeApi = storeApi,
@@ -74,7 +76,7 @@ class NetworkStoreRepositoryTest {
             nextSlotsCache = nextSlotsCache,
             onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
-            backgroundDispatcher = StandardTestDispatcher()
+            backgroundDispatcher = testDispatcher
         )
     }
 
@@ -207,20 +209,17 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runTest {
-        // ruinBlockingTest was causing "This job has not completed yet"
+    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runBlockingTest {
         // Given
         given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
-
         // When
         val res = networkStoreRepository.getNextTimeSlot("storeId")
-
         // Then
         assertEquals(res.getOrNull(), listOf(data.domain.nextSlot))
     }
 
     @Test
-    fun should_put_into_cache_when_storeApi_had_a_result() = runTest {
+    fun should_put_into_cache_when_storeApi_had_a_result() = runBlockingTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)
@@ -237,7 +236,7 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_not_read_from_cache_when_forceLoad_is_specified() = runTest {
+    fun should_not_read_from_cache_when_forceLoad_is_specified() = runBlockingTest {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)

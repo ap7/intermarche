@@ -12,11 +12,8 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestDispatcher
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -50,10 +47,11 @@ class AccountLegalNoticeViewModelTest {
         distance = null,
         exceptionalDates = null
     )
+    private val testDispatcher = TestCoroutineDispatcher()
 
+    @ExperimentalCoroutinesApi
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule()
-    private lateinit var backgroundDispatcher: TestDispatcher
     private lateinit var closeable: AutoCloseable
 
     @Before
@@ -61,51 +59,45 @@ class AccountLegalNoticeViewModelTest {
         closeable = MockitoAnnotations.openMocks(this)
         given(userStoreManager.getStoreOrError(any())).willReturn(Single.just(store))
         given(mapper.map(any(), any())).willReturn(emptyList())
-        backgroundDispatcher = StandardTestDispatcher()
+        testDispatcher.pauseDispatcher()
     }
 
     @Test
-    fun getUiStateShouldReturnLegalItem() = runTest {
-
+    fun getUiStateShouldReturnLegalItem() = runBlockingTest {
         viewModel = AccountLegalNoticeViewModel(
             userStoresManager = userStoreManager,
             mapper = mapper,
-            backgroundDispatcher = backgroundDispatcher
+            backgroundDispatcher = testDispatcher
         )
-        launch(UnconfinedTestDispatcher(testScheduler)) {
-            viewModel.uiState.test {
-                Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
-                val nextItem = awaitItem()
-                Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
-                Truth.assertThat((nextItem as State.Success).data).isEmpty()
-                cancelAndIgnoreRemainingEvents()
-            }
+        viewModel.uiState.test {
+            testDispatcher.resumeDispatcher()
+            Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
+            val nextItem = awaitItem()
+            Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
+            Truth.assertThat((nextItem as State.Success).data).isEmpty()
         }
-        backgroundDispatcher.scheduler.advanceUntilIdle()
+
         verify(mapper).map(any(), any())
         verify(userStoreManager).getStoreOrError()
     }
 
     @Test
-    fun getUiStateWhenGetStoreFinishWithErrorShouldHandleError() = runTest {
+    fun getUiStateWhenGetStoreFinishWithErrorShouldHandleError() = runBlockingTest {
         given(userStoreManager.getStoreOrError(any())).willReturn(
             Single.error(NullPointerException())
         )
         viewModel = AccountLegalNoticeViewModel(
             userStoresManager = userStoreManager,
             mapper = mapper,
-            backgroundDispatcher = backgroundDispatcher
+            backgroundDispatcher = testDispatcher
         )
-        launch(UnconfinedTestDispatcher(testScheduler)) {
-            viewModel.uiState.test {
-                Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
-                val nextItem = awaitItem()
-                Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
-                Truth.assertThat((nextItem as State.Success).data).isEmpty()
-                cancelAndIgnoreRemainingEvents()
-            }
+        viewModel.uiState.test {
+            Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
+            testDispatcher.resumeDispatcher()
+            val nextItem = awaitItem()
+            Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
+            Truth.assertThat((nextItem as State.Success).data).isEmpty()
         }
-        backgroundDispatcher.scheduler.advanceUntilIdle()
         verify(mapper).map(any(), any())
         verify(userStoreManager).getStoreOrError()
     }

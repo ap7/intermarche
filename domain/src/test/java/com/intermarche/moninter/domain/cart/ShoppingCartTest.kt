@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -26,8 +27,7 @@ import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineDispatcher
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,7 +36,6 @@ import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
-@ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class ShoppingCartTest {
 
@@ -60,7 +59,7 @@ class ShoppingCartTest {
             syncer = syncer,
             userSession = userSession,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            backgroundDispatcher = StandardTestDispatcher()
+            backgroundDispatcher = TestCoroutineDispatcher()
         )
     }
     val syncCartAction = {

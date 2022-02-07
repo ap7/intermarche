@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import com.intermarche.moninter.utils.any
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -56,7 +56,7 @@ class PagedOrderPlacedRepositoryImplTest {
     }
 
     @Test
-    fun testCancelMkpOrderShouldSuccess() = runTest {
+    fun testCancelMkpOrderShouldSuccess() = runBlockingTest {
         given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willReturn(
             Response.success(Unit)
         )
@@ -76,7 +76,7 @@ class PagedOrderPlacedRepositoryImplTest {
     }
 
     @Test
-    fun testCancelMkpOrderWhenApiErrorShouldReturnError() = runTest {
+    fun testCancelMkpOrderWhenApiErrorShouldReturnError() = runBlockingTest {
         given(ordersPlacedApi.cancelMkpOrder(any(), any(), any())).willThrow(
             NullPointerException()
         )

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -119,7 +118,7 @@ fun VisitLoyaltyCounter(visitInProgress: Int, totalVisitToBonus: Int) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@ExperimentalMaterialApi
 @Composable
 fun LoyaltyInfo(
     viewModel: LoyaltyInfoViewModel,
@@ -184,8 +183,7 @@ fun LoyaltyInfo(
     }
 }
 
-@Suppress("LongMethod")
-@OptIn(ExperimentalMaterialApi::class)
+@ExperimentalMaterialApi
 @Composable
 fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
     Card(

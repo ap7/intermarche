@@ -238,9 +238,13 @@ import okhttp3.OkHttpClient
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
 
-const val PROSPECTUS_TTL: Long = 6
+@Suppress("ToManyFunctions")
 @Module
 class DataModule {
+
+    companion object {
+        const val PROSPECTUS_TTL: Long = 6
+    }
 
     @Provides
     @Singleton

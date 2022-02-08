@@ -70,13 +70,18 @@ fun ScanHistoryList(
                     item {
                         CreateScanHistoryHeader(listProducts, listenerDelete)
                     }
-                    items(listProducts) { product ->
+                    items(
+                        items = listProducts,
+                        key = { item ->
+                            item.product.idProduit
+                        }
+                    ) { product ->
                         // Actions available in overflow
                         val listItemsMenu = arrayListOf<Pair<String, () -> Unit>>()
                         listItemsMenu.add(
-                            Pair(stringResource(id = R.string.scan_history_delete), {
+                            Pair(stringResource(id = R.string.scan_history_delete)) {
                                 listener.invoke(CellProductActions.DELETE, product)
-                            })
+                            }
                         )
 
                         CellProduct(

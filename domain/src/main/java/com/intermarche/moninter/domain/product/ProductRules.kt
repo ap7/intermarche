@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 
 val Product.isAvailable: Boolean
-    get() = isAvailableInStore ?: false && stock > 0 && price > 0F
+    get() = isAvailableInStore ?: false && stock > 0 && price > 0F && maxQuantityIncrementCount > 0
 
 val Product.isFree: Boolean
     get() = price == 0.0

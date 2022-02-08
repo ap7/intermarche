@@ -20,6 +20,10 @@ class ProductRulesTest {
         data = Data()
     }
 
+    companion object {
+        const val STOCK = 7
+    }
+
     @Test
     fun should_not_be_available_when_stock_is_zero_and_managed() {
         // Given
@@ -30,6 +34,32 @@ class ProductRulesTest {
         val isAvailable = product.isAvailable
         // Then
         Truth.assertThat(isAvailable).isFalse()
+    }
+
+    @Test
+    @SuppressWarnings("MaxLineLength")
+    fun `should not be available when stock product is superior to zero & max quantity is equal to zero`() {
+        // Given
+        val product = mock<Product>()
+        given(product.isAvailableInStore).willAnswer { true }
+        given(product.stock).willAnswer { STOCK }
+        given(product.maxQuantityIncrementCount).willAnswer { 0 }
+
+        // Then
+        assertThat(product.isAvailable).isFalse()
+    }
+
+    @Test
+    @SuppressWarnings("MaxLineLength")
+    fun `should be available when stock product is superior to zero & max quantity is superior to zero`() {
+        // Given
+        val product = mock<Product>()
+        given(product.isAvailableInStore).willAnswer { true }
+        given(product.stock).willAnswer { STOCK }
+        given(product.maxQuantityIncrementCount).willAnswer { 2 }
+
+        // Then
+        assertThat(product.isAvailable).isTrue()
     }
 
     @Test
@@ -66,7 +96,7 @@ class ProductRulesTest {
         // When
         val isAvailable = product.isAvailable
         // Then
-        Truth.assertThat(isAvailable).isFalse()
+        assertThat(isAvailable).isFalse()
     }
 
     @Test

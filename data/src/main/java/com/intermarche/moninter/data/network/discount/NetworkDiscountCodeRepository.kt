@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import io.reactivex.Single
 import io.reactivex.SingleSource
 import timber.log.Timber
@@ -14,7 +15,7 @@ class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi
     override fun validateDiscountCode(
         accountId: String,
         discountCode: String,
-        deliveryType: String?
+        deliveryType: DeliveryType?
     ): Single<BenefitCode> {
         return discountCodeApi.validateDiscountCode(accountId, discountCode, deliveryType)
             .map { it.toDiscountCode() }

@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -71,5 +72,9 @@ data class CheckoutData(
 
     fun getPickedPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {
         return pickedPackages.asSequence().firstOrNull { it.key.id == sellerId }?.value
+    }
+
+    fun getDeliveryType(accessMode: Store.AccessMode? = chosenAccessMode): DeliveryType? {
+        return getMethod(accessMode)?.deliveryType
     }
 }

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
@@ -37,7 +37,11 @@ class PaymentMethodUseCase(
 
     val isPaymentFallbackAvailable
         get() =
-            checkoutInfosRepository.checkoutData.chosenAccessMode == Store.AccessMode.DRIVE &&
+            checkoutInfosRepository.checkoutData.getDeliveryType() in setOf(
+                DeliveryType.DRIVE,
+                DeliveryType.DRIVELIGHT,
+                DeliveryType.DRIVEPIETON
+            ) &&
                 paymentTypes.contains(Type.ONLINE) &&
                 (paymentTypes.contains(Type.PICKUP) || paymentTypes.contains(Type.TERMINAL))
 

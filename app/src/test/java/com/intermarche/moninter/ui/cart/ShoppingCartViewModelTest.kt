@@ -32,6 +32,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
@@ -153,7 +154,7 @@ class ShoppingCartViewModelTest {
 
     private fun deliveryMethod(minAmount: Double) = DeliveryMethod(
         accessMode = SHIPPING,
-        deliveryType = SHIPPING.value,
+        deliveryType = DeliveryType.DOMICILE,
         serviceStatus = null,
         volumeFees = 0.0,
         locationFees = 0.0,

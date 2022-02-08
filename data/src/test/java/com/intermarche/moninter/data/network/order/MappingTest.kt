@@ -4,6 +4,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.ZonedDateTime
@@ -50,47 +51,32 @@ class MappingTest {
 
     @Test
     fun should_map_drive_access_mode_to_delivery_method() {
-        Truth.assertThat("DRIVE".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
+        Truth.assertThat(DeliveryType.DRIVE.toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
     }
 
     @Test
     fun should_map_drive_solo_access_mode_to_drive_method() {
-        Truth.assertThat("DRIVESOLO".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
+        Truth.assertThat(DeliveryType.DRIVESOLO.toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
     }
 
     @Test
     fun should_map_drive_light_access_mode_to_drive_method() {
-        Truth.assertThat("DRIVELIGHT".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
+        Truth.assertThat(DeliveryType.DRIVELIGHT.toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
     }
 
     @Test
     fun should_map_drive24_access_mode_to_delivery_method() {
-        Truth.assertThat("DRIVE24".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE24)
+        Truth.assertThat(DeliveryType.DRIVE24.toAccessMode()).isEqualTo(Store.AccessMode.DRIVE24)
     }
 
     @Test
     fun should_map_pickup_access_mode_to_delivery_method() {
-        Truth.assertThat("DRIVEPIETON".toAccessMode()).isEqualTo(Store.AccessMode.PICKUP)
+        Truth.assertThat(DeliveryType.DRIVEPIETON.toAccessMode()).isEqualTo(Store.AccessMode.PICKUP)
     }
 
     @Test
     fun should_map_delivery_access_mode_to_delivery_method() {
-        Truth.assertThat("DOMICILE".toAccessMode()).isEqualTo(Store.AccessMode.SHIPPING)
-    }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_exotic_access_mode() {
-        "KEL".toAccessMode()
-    }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_empty_access_mode() {
-        "".toAccessMode()
-    }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_null_access_mode() {
-        null.toAccessMode()
+        Truth.assertThat(DeliveryType.DOMICILE.toAccessMode()).isEqualTo(Store.AccessMode.SHIPPING)
     }
 
     @Test

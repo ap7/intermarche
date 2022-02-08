@@ -20,7 +20,7 @@ data class DeliveryMethods(
 @Parcelize
 data class DeliveryMethod(
     val accessMode: AccessMode,
-    val deliveryType: String,
+    val deliveryType: DeliveryType,
     val serviceStatus: ServiceStatus?,
     val volumeFees: Double,
     val locationFees: Double,
@@ -162,4 +162,15 @@ data class Amount(val value: Double, val isFree: Boolean = false)
 
 enum class PartnerType {
     INTERNE, COLLABORATIF, PROFESSIONNEL
+}
+
+enum class DeliveryType {
+    DOMICILE, DRIVEPIETON, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24;
+
+    fun toAccessMode(): AccessMode = when (this) {
+        DRIVE, DRIVESOLO, DRIVELIGHT -> AccessMode.DRIVE
+        DRIVE24 -> AccessMode.DRIVE24
+        DRIVEPIETON -> AccessMode.PICKUP
+        DOMICILE -> AccessMode.SHIPPING
+    }
 }

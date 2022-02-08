@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.TimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson.ShoppingCartJson
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.PartnerType
 import org.threeten.bp.ZonedDateTime
 
@@ -116,7 +117,7 @@ data class StoreDeliveryStatusDataJson(
 )
 
 data class DeliveryMethodJson(
-    @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: String?,
+    @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: DeliveryType?,
     @SerializedName("etatService", alternate = ["serviceStatus"]) val serviceStatus: String?,
     @SerializedName("fraisVolume", alternate = ["volumeCosts"]) val volumeFees: Double?,
     @SerializedName("fraisHabitation", alternate = ["housingCosts"]) val locationFees: Double?,
@@ -308,7 +309,7 @@ data class OrderResponseJson(
 data class NextTimeSlotJson(
     @SerializedName("date") val date: String,
     @SerializedName("creneau") val timeSlots: TimeSlotJson,
-    @SerializedName("typeLivraison") val deliveryType: String?,
+    @SerializedName("typeLivraison") val deliveryType: DeliveryType?,
     @SerializedName("firstOrderDelivery") val firstOrderFreeDelivery: Boolean?,
     @SerializedName("freeDeliveryThresholdAmount") val freeDeliveryThresholdAmount: Double?,
     @SerializedName("existExtraCost") val existExtraCost: Boolean?,

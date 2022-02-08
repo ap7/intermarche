@@ -241,13 +241,8 @@ class DeliveryMethodsMainViewModel(
         }
 
         return chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
-            if (deliveryMethod.daysList.isEmpty()) {
-                return EmptyStateModel(
-                    title = R.string.delivery_error_empty_title,
-                    imageRef = imageRef
-                )
-            } else if (deliveryMethod.minAmount > getCartPrice()) {
-                return EmptyStateModel(
+            if (deliveryMethod.minAmount > getCartPrice()) {
+                EmptyStateModel(
                     title = getStringI18N(
                         R.string.delivery_error_min_command_title,
                         PriceFormatter.format(price = deliveryMethod.minAmount)
@@ -271,7 +266,12 @@ class DeliveryMethodsMainViewModel(
                     primaryActionLabel = R.string.payment_max_volume_cta,
                     primaryAction = { actionNavigate.pushEvent(DeliveryMethodsRedirections.BackToCart) }
                 )
-            }
+            } ?: if (deliveryMethod.daysList.isEmpty()) {
+                EmptyStateModel(
+                    title = R.string.delivery_error_empty_title,
+                    imageRef = imageRef
+                )
+            } else null
         }
     }
 

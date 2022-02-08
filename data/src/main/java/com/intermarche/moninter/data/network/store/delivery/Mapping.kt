@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
-import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.DeliveryCostJson
@@ -21,6 +20,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCos
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.RayonTimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
@@ -59,7 +59,7 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
     return DeliveryMethod(
         accessMode = accessMode,
         // deliveryType should be null only when serviceStatus is unavailable.
-        deliveryType = deliveryType ?: accessMode.value,
+        deliveryType = deliveryType ?: DeliveryType.DRIVELIGHT,
         serviceStatus = serviceStatus.toServiceStatus(),
         volumeFees = volumeFees ?: 0.0,
         locationFees = locationFees ?: 0.0,
@@ -104,7 +104,7 @@ internal fun SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?.toDelive
 ): Set<DeliveryMethod.Error> {
     val errors = mutableSetOf<DeliveryMethod.Error>()
     this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
-        ?.find { it.deliveryType.toAccessMode() == accessMode }
+        ?.find { it.deliveryType?.toAccessMode() == accessMode }
         ?.authorizedVolume?.let {
             errors.add(DeliveryMethod.Error.VolumeConflict(it))
         }
@@ -195,7 +195,7 @@ internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return NextTimeSlot(
         timeSlot = timeSlots.toTimeSlot(date),
-        accessMode = deliveryType.toAccessMode(),
+        accessMode = deliveryType?.toAccessMode() ?: DRIVE,
         firstOrderFreeDelivery = firstOrderFreeDelivery ?: false,
         freeDeliveryThresholdAmount = freeDeliveryThresholdAmount,
         existExtraCost = existExtraCost ?: true,

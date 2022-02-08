@@ -20,7 +20,6 @@ import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderSta
 import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.SENT_BO_FAILED
 import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.SENT_BO_TIMEOUT
 import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.VALIDATED
-import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package

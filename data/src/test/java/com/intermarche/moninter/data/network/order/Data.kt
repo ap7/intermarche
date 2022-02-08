@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import java.util.Currency
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -146,7 +147,7 @@ class Data {
             orderNumber = "orderNumber",
             storeName = "storeName",
             store = store,
-            deliveryMethod = "DRIVE",
+            deliveryType = DeliveryType.DRIVE,
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-04T10:30:00+01:00",
@@ -178,7 +179,7 @@ class Data {
             orderNumber = "orderNumber",
             storeName = "storeName",
             store = store,
-            deliveryMethod = "DRIVE",
+            deliveryType = DeliveryType.DRIVE,
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-05T10:30:00+01:00",
@@ -210,7 +211,7 @@ class Data {
             orderNumber = "orderNumber",
             storeName = "storeName",
             store = store,
-            deliveryMethod = "DRIVE",
+            deliveryType = DeliveryType.DRIVE,
             orderStatus = "VALIDEE",
             creationDateTime = ZonedDateTime.parse(
                 "2017-03-06T10:30:00+01:00",

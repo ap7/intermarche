@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson
 import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 
 data class OrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
@@ -25,7 +26,7 @@ data class OrderResponseJson(
         @SerializedName("amount") val amount: Double?,
         @SerializedName("backOfficeOrderId") val backOfficeOrderId: String?,
         @SerializedName("catalog") val catalog: CatalogType?,
-        @SerializedName("deliveryType") val deliveryType: String?,
+        @SerializedName("deliveryType") val deliveryType: DeliveryType?,
         @SerializedName("discountCodeAmount") val discountCodeAmount: Double?,
         @SerializedName("id") val id: String?,
         @SerializedName("itemsNumber") val itemsNumber: Int?,

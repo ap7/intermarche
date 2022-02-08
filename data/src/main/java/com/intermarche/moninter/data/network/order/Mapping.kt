@@ -22,7 +22,6 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.order.ShippingDetails
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -43,7 +42,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     orderNumber = orderNumber,
     storeName = storeName,
     store = store?.toStoreInfo(),
-    deliveryMethod = deliveryMethod.toAccessMode(),
+    deliveryMethod = deliveryType.toAccessMode(),
     status = orderStatus.toStatus(),
     creationDateTime = creationDateTime,
     itemCount = itemCount,
@@ -94,16 +93,6 @@ internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
         ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS)
             .withFixedOffsetZone()
     )
-}
-
-fun String?.toAccessMode(): AccessMode = when (this) {
-    "DRIVE" -> AccessMode.DRIVE
-    "DRIVESOLO" -> AccessMode.DRIVE
-    "DRIVELIGHT" -> AccessMode.DRIVE
-    "DRIVE24" -> AccessMode.DRIVE24
-    "DRIVEPIETON" -> AccessMode.PICKUP
-    "DOMICILE" -> AccessMode.SHIPPING
-    else -> throw IllegalArgumentException("Access mode not known $this")
 }
 
 internal fun String?.toPaymentMethod(): PaymentOption.Method = when (this) {

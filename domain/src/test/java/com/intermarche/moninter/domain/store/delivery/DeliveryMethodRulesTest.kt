@@ -159,7 +159,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_only_have_delivery_fee() {
         // Given
-        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
         val expected = listOf(Fee(DELIVERY, Amount(0.0, isFree = true)))
         // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
@@ -168,7 +168,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_only_have_preparation_fee() {
         // Given
-        val deliveryMethod = createDeliveryMethod(DRIVE)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DRIVELIGHT)
         val expected = listOf(Fee(PREPARATION, Amount(0.0, isFree = true)))
         // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
@@ -177,7 +177,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_free_delivery() {
         // Given
-        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
         val expected = listOf(Fee(DELIVERY, Amount(3.0, isFree = true)))
         // Then
         Truth.assertThat(deliveryMethod.getFees(data.availableSlot1)).isEqualTo(expected)
@@ -186,7 +186,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_not_free_delivery() {
         // Given
-        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
         val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)))
         // Then
         Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
@@ -195,7 +195,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_volume_fee() {
         // Given
-        val deliveryMethod = createDeliveryMethod(SHIPPING, volumeFees = 2.0)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE, volumeFees = 2.0)
         val expected = listOf(
             Fee(DELIVERY, Amount(5.0, isFree = false)),
             Fee(VOLUME, Amount(2.0))
@@ -207,7 +207,7 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_location_fee() {
         // Given
-        val deliveryMethod = createDeliveryMethod(SHIPPING, locationFees = 2.0)
+        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE, locationFees = 2.0)
         val expected = listOf(
             Fee(DELIVERY, Amount(5.0, isFree = false)),
             Fee(LOCATION, Amount(2.0))
@@ -303,14 +303,14 @@ class DeliveryMethodRulesTest {
 }
 
 private fun createDeliveryMethod(
-    accessMode: Store.AccessMode,
+    deliveryType: DeliveryType = DeliveryType.DOMICILE,
     volumeFees: Double = 0.0,
     locationFees: Double = 0.0
 ): DeliveryMethod {
 
     return DeliveryMethod(
-        accessMode = accessMode,
-        deliveryType = accessMode.value,
+        accessMode = deliveryType.toAccessMode(),
+        deliveryType = deliveryType,
         serviceStatus = null,
         volumeFees = volumeFees,
         locationFees = locationFees,

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,7 +51,7 @@ class DeliveryMethodsViewModelTest {
     private fun buildDeliveryMethod(accessMode: Store.AccessMode = Store.AccessMode.DRIVE) =
         DeliveryMethod(
             accessMode = accessMode,
-            deliveryType = accessMode.value,
+            deliveryType = DeliveryType.DRIVELIGHT,
             serviceStatus = null,
             volumeFees = 0.0,
             locationFees = 0.0,

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -248,7 +249,7 @@ class Data {
 
         val drive24Option = DeliveryMethod(
             accessMode = DRIVE24,
-            deliveryType = "DRIVE24",
+            deliveryType = DeliveryType.DRIVE24,
             serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
             volumeFees = 0.0,
             locationFees = 0.0,
@@ -278,7 +279,7 @@ class Data {
         )
         val shippingOption = DeliveryMethod(
             accessMode = SHIPPING,
-            deliveryType = "DOMICILE",
+            deliveryType = DeliveryType.DOMICILE,
             serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
             volumeFees = 0.0,
             locationFees = 0.0,

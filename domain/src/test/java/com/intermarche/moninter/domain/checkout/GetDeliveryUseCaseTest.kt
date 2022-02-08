@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -92,11 +93,11 @@ class GetDeliveryUseCaseTest {
 
     private fun deliveryMethod(
         minAmount: Double = 0.0,
-        accessMode: Store.AccessMode = Store.AccessMode.SHIPPING,
+        deliveryType: DeliveryType = DeliveryType.DOMICILE,
         maxOrderAmount: Double? = null
     ) = DeliveryMethod(
-        accessMode = accessMode,
-        deliveryType = accessMode.value,
+        accessMode = deliveryType.toAccessMode(),
+        deliveryType = deliveryType,
         serviceStatus = null,
         volumeFees = 0.0,
         locationFees = 0.0,
@@ -225,13 +226,13 @@ class GetDeliveryUseCaseTest {
     @Test
     fun should_throw_min_delivery_mode_amount() {
         // Given
-        val itmAccessMode = Store.AccessMode.SHIPPING
+        val itmDeliveryType = DeliveryType.DOMICILE
         val itmAccessModeMinAmount = 40.0
         val productPrice = 29.0
 
         val deliveryMethods = listOf(
-            deliveryMethod(minAmount = itmAccessModeMinAmount, accessMode = itmAccessMode),
-            deliveryMethod(accessMode = Store.AccessMode.DRIVE)
+            deliveryMethod(minAmount = itmAccessModeMinAmount, deliveryType = itmDeliveryType),
+            deliveryMethod(deliveryType = DeliveryType.DRIVELIGHT)
         )
 
         given(shoppingCart.retryStepOne()).willReturn(
@@ -247,7 +248,7 @@ class GetDeliveryUseCaseTest {
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
         // When
-        val observer = useCase.retryStepOne(accessMode = itmAccessMode).test()
+        val observer = useCase.retryStepOne(accessMode = itmDeliveryType.toAccessMode()).test()
 
         // Then
         observer.assertError(GetDeliveriesUseCase.MinModeOrderAmountException::class.java)

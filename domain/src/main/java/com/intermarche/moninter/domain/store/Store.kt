@@ -30,11 +30,6 @@ data class Store(
         DRIVE24("drive24"),
         PICKUP("pickup"),
         SHIPPING("shipping");
-
-        companion object {
-            private val map = AccessMode.values().associateBy(AccessMode::value)
-            fun fromValue(type: String) = map[type]
-        }
     }
 
     @Parcelize

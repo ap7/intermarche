@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationImageJs
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.product.Product.LotType
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.BuildConfig
 import org.threeten.bp.ZonedDateTime
 
@@ -127,7 +128,7 @@ class SynchronizeCartResponseJson {
         )
 
         data class DeliveryTypeAuthorizedVolume(
-            @SerializedName("deliveryType") val deliveryType: String?,
+            @SerializedName("deliveryType") val deliveryType: DeliveryType?,
             @SerializedName("authorizedVolume") val authorizedVolume: Int?
         )
 

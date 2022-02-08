@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,7 +38,7 @@ class ShippingExtraCostViewModelTest {
             accessMode = Store.AccessMode.SHIPPING,
 
             // Dummy values.
-            deliveryType = "",
+            deliveryType = DeliveryType.DRIVELIGHT,
             serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
             volumeFees = 0.0,
             locationFees = 0.0,

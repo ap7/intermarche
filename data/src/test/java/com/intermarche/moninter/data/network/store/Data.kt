@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.PeriodType.NORMAL
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.AVAILABLE
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DayOfWeek.MONDAY
@@ -191,7 +192,7 @@ class Data {
         val responseDrive24 by lazy {
             DeliveryMethodJson(
                 serviceStatus = "ACTIF",
-                deliveryType = "DRIVE24",
+                deliveryType = DeliveryType.DRIVE24,
                 volumeFees = 0.0,
                 locationFees = 0.0,
                 minAmount = 40.0,
@@ -223,7 +224,7 @@ class Data {
         val responseShipping by lazy {
             DeliveryMethodJson(
                 serviceStatus = "ACTIF",
-                deliveryType = "DOMICILE",
+                deliveryType = DeliveryType.DOMICILE,
                 volumeFees = 0.0,
                 locationFees = 0.0,
                 minAmount = 60.0,
@@ -454,7 +455,7 @@ class Data {
         }
 
         val nextSlotJson by lazy {
-            NextTimeSlotJson("2018-01-01", slot11, "DRIVE", null, null, null, null)
+            NextTimeSlotJson("2018-01-01", slot11, DeliveryType.DRIVE, null, null, null, null)
         }
     }
 

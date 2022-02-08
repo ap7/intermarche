@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.utils.buildGson
 import org.threeten.bp.ZonedDateTime
 
@@ -88,7 +89,7 @@ data class CheckoutRequestJson(
             @SerializedName("deliveryTimeSlotEndDateTime") val deliveryTimeSlotEndDateTime: ZonedDateTime? = null,
             @SerializedName("deliveryTimeSlotStartDateTime") val deliveryTimeSlotStartDateTime: ZonedDateTime? = null,
             // type
-            @SerializedName("deliveryType") val deliveryType: String?,
+            @SerializedName("deliveryType") val deliveryType: DeliveryType?,
             // delivery instructions
             @SerializedName("depositDelivery") val depositDelivery: String? = null,
             // Code de réduction

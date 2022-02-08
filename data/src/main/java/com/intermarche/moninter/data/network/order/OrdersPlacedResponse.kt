@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.order
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import org.threeten.bp.ZonedDateTime
 
 data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<OrderPlacedJson>) {
@@ -10,7 +11,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("numeroCommande") val orderNumber: String,
         @SerializedName("nomMagasin") val storeName: String,
         @SerializedName("pdv") val store: StoreInfoJson?,
-        @SerializedName("typeLivraison") val deliveryMethod: String,
+        @SerializedName("typeLivraison") val deliveryType: DeliveryType,
         @SerializedName("statutCommande") val orderStatus: String,
         @SerializedName("dateCreation") val creationDateTime: ZonedDateTime,
         @SerializedName("nbProduits") val itemCount: Int,

@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -103,7 +104,7 @@ class MappingTest {
         // Given
         val json = DeliveryMethodJson(
             serviceStatus = null,
-            deliveryType = DRIVE24.value,
+            deliveryType = DeliveryType.DRIVE24,
             volumeFees = null,
             locationFees = null,
             minAmount = 40.0,
@@ -132,7 +133,7 @@ class MappingTest {
         )
         val expected = DeliveryMethod(
             accessMode = DRIVE24,
-            deliveryType = DRIVE24.value,
+            deliveryType = DeliveryType.DRIVE24,
             serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE,
             volumeFees = 0.0,
             locationFees = 0.0,
@@ -472,7 +473,7 @@ class MappingTest {
                     SynchronizeCartResponseJson.ShoppingCartJson.VolumeConflict(
                         listOf(
                             SynchronizeCartResponseJson.ShoppingCartJson.DeliveryTypeAuthorizedVolume(
-                                deliveryType = "DRIVE",
+                                deliveryType = DeliveryType.DRIVE,
                                 authorizedVolume = 60
                             )
                         )

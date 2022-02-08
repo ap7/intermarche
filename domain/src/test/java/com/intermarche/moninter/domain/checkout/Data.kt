@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
@@ -18,7 +19,7 @@ import org.threeten.bp.ZonedDateTime
 object Data {
     val deliveryMethod = DeliveryMethod(
         accessMode = Store.AccessMode.SHIPPING,
-        deliveryType = Store.AccessMode.SHIPPING.value,
+        deliveryType = DeliveryType.DOMICILE,
         serviceStatus = null,
         volumeFees = 0.0,
         locationFees = 0.0,

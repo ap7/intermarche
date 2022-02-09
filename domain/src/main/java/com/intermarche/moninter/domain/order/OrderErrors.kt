@@ -81,3 +81,6 @@ class UnknownCustomerException(throwable: Throwable) : OrderErrorNeedReturnToCar
 class UnavailableDeliverySlotException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)
 class EmptyCartException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)
 class MissingRequestParameterException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)
+class InvalidOrderAmountException(throwable: Throwable) : Exception(throwable)
+class MaxItemsNumberException(throwable: Throwable) : Exception(throwable)
+class BasketNotSyncException(throwable: Throwable) : Exception(throwable)

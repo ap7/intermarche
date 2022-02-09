@@ -8,11 +8,14 @@ import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.ErrorMapper
+import com.intermarche.moninter.domain.order.BasketNotSyncException
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
+import com.intermarche.moninter.domain.order.InvalidOrderAmountException
 import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.order.MaxAmountExceededException
 import com.intermarche.moninter.domain.order.MaxAmountExceededException.Companion.MAX_AMOUNT_TEXT_KEY
+import com.intermarche.moninter.domain.order.MaxItemsNumberException
 import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException.Companion.MIN_AMOUNT_NOT_REACHED_KEY
@@ -22,6 +25,7 @@ import com.intermarche.moninter.domain.order.OnlinePaymentUnavailableException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.domain.order.OrderException
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
+import com.intermarche.moninter.domain.order.UnavailableDeliverySlotException
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.order.UnknownCustomerException
@@ -78,9 +82,9 @@ class OrderErrorMapper : ErrorMapper {
         throwable: Throwable
     ): Throwable {
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> {
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND" ->
                 UnavailableTimeSlotException(errorCode, throwable)
-            }
+            "UNAVAILABLE_DELIVERY_SLOT" -> UnavailableDeliverySlotException(throwable)
             "LOYALTY_BALANCE_EXCEEDED" -> LoyaltyBalanceExceededException(throwable)
             "MAX_VOLUME_EXCEEDED" -> {
                 val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
@@ -114,7 +118,9 @@ class OrderErrorMapper : ErrorMapper {
             "ONLINE_PAYMENT_NOT_SUPPORTED" -> OnlinePaymentNotSupportedException(throwable)
             "REFUSED_PAYMENT" -> RefusedPaymentException(throwable)
             "ONLINE_PAYMENT_UNAVAILABLE" -> OnlinePaymentUnavailableException(throwable)
-
+            "INVALID_ORDER_AMOUNT" -> InvalidOrderAmountException(throwable)
+            "MAX_ITEMS_NUMBER_EXCEEDED" -> MaxItemsNumberException(throwable)
+            "BASKET_NOT_SYNC" -> BasketNotSyncException(throwable)
             "ONLINE_PAYMENT_NOT_RECOMMENDED" -> {
                 val cause = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY)
                 OnlinePaymentNotRecommendedException(

@@ -41,8 +41,6 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.composable.InfoCard
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -168,19 +166,13 @@ class PaymentActivity :
                             it.url, it.isCashbackUsed
                         )
                     )
-                is SingleEvent.GotoHome -> {
-                    val intent = HomeActivity.createIntent(this)
-                    it.action?.let { action -> intent.action = action }
-                    goTo(intent)
-                }
 
-                is SingleEvent.ShowPelIncident ->
-                    showBusinessExceptionDialog(
-                        getStringI18N(it.title),
-                        getStringI18N(it.message),
-                        cta = getStringI18N(R.string.close_dialog),
-                        iconId = null
-                    )
+                is SingleEvent.ShowPelIncident -> showBusinessExceptionDialog(
+                    getStringI18N(it.title),
+                    getStringI18N(it.message),
+                    cta = getStringI18N(R.string.close_dialog),
+                    iconId = null
+                )
 
                 is SingleEvent.ShowRetryPaymentDialog -> {
                     dialogState.value = true
@@ -189,43 +181,24 @@ class PaymentActivity :
                     displayUnsynchronizedCartDialog { leaveFlow(LEAVE_FLOW_RESULT_CODE) }
 
                 is SingleEvent.ShowShoppingCartStockChangedDialog ->
-                    ShoppingCartStockChangedDialogFragment.newInstance(it.sotkcChangedItems)
+                    ShoppingCartStockChangedDialogFragment.newInstance(it.stockChangedItems)
                         .show(supportFragmentManager, this::class.java.simpleName)
 
                 is SingleEvent.ShowUnavailableTimeSlotDialog -> handleUnavailableTimeSlot()
-                is SingleEvent.ShowLoyaltyExceededDialog -> handelLoyaltyExceedError()
+                is SingleEvent.ShowLoyaltyExceededDialog -> handleLoyaltyExceedError()
+                is SingleEvent.ShowBackToHomeErrorDialog -> showBackToHomeErrorDialog(
+                    it.titleRes,
+                    it.messageRes
+                )
                 is SingleEvent.ShowBackToCartErrorDialog -> showBackToCartErrorDialog(
                     it.titleRes,
                     it.message
                 )
-                is SingleEvent.ShowBackToCartError -> displaySnackbar(
-                    actionResId = R.string.error_checkout_common_cta,
-                    snackbarType = SnackbarType.ERROR,
-                    action = {
-                        leaveFlow(LEAVE_FLOW_RESULT_CODE)
-                    },
-                    message = it.throwable.toCommonErrorString(
-                        resources = resources,
-                        isWriteOperation = true
-                    ),
-                    duration = Snackbar.LENGTH_INDEFINITE
+
+                is SingleEvent.ShowErrorDialog -> showBusinessExceptionDialog(
+                    it.titleRes?.let { titleRes -> getStringI18N(titleRes) } ?: "",
+                    getStringI18N(it.messageRes)
                 )
-
-                is SingleEvent.ShowErrorDialog ->
-                    showBusinessExceptionDialog(
-                        getStringI18N(it.titleRes),
-                        getStringI18N(it.messageRes)
-                    )
-
-                is SingleEvent.ShowError -> displaySnackbar(
-                    message = it.throwable.toCommonErrorString(
-                        resources = resources,
-                        isWriteOperation = true
-                    ),
-                    duration = Snackbar.LENGTH_SHORT
-                )
-
-                is SingleEvent.ShowErrorMessage -> displaySnackbar(it.messageRes)
 
                 is SingleEvent.TagPlaceOrder -> {
                     tagGaPayementEvent()
@@ -332,10 +305,10 @@ class PaymentActivity :
         }
     }
 
-    private fun handelLoyaltyExceedError() {
+    private fun handleLoyaltyExceedError() {
         dialog = showAlertDialog {
-            setTitle(R.string.information)
-            setMessage(getStringI18N(R.string.loyalty_exceed_error_dialog_message))
+            setTitle("")
+            setMessage(getStringI18N(R.string.payment_error_loyalty_balance_exceeded_message))
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 paymentViewModel.resetCashback()
@@ -344,9 +317,22 @@ class PaymentActivity :
         }
     }
 
-    private fun showBackToCartErrorDialog(@StringRes title: Int, message: String) {
+    private fun showBackToHomeErrorDialog(@StringRes title: Int, @StringRes messageRes: Int) {
         dialog = showAlertDialog {
             setTitle(title)
+            setMessage(messageRes)
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                val intent = HomeActivity.createIntent(this@PaymentActivity)
+                goTo(intent)
+            }
+        }
+    }
+
+    private fun showBackToCartErrorDialog(@StringRes title: Int?, message: String) {
+        dialog = showAlertDialog {
+            title?.let { setTitle(it) } ?: run { setTitle("") }
             setMessage(message)
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()

@@ -741,7 +741,26 @@
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
     <string name="payment_reduction">Mes réductions</string>
     <string name="payment_reduction_discount_code">Code de réduction</string>
-    <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
+
+    <!-- Order and Validate errors -->
+    <string name="payment_error_generic_technical_title">Une erreur s’est produite</string>
+    <string name="payment_error_generic_technical_message">Veuillez réessayer. Si le problème persiste, merci de revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_empty_cart_title">Votre panier est vide.</string>
+    <string name="payment_error_empty_cart_message">Merci de vérifier si votre commande a déjà été enregistrée. Si c’est le cas, vous avez reçu un e-mail de confirmation. Dans le cas contraire, cela signifie que nous rencontrons un problème technique : vous devrez refaire vos courses (veuillez nous excuser).</string>
+    <string name="payment_error_loyalty_balance_exceeded_message">Le montant que vous avez saisi est supérieur à votre solde fidélité disponible.</string>
+    <string name="payment_error_invalid_order_amount_message">Le montant minimum d’un parnier Intermarché est de 1 € après application des avantages.</string>
+    <string name="payment_error_max_items_number_exceeded_message">Votre panier dépasse le nombre maximum de produits autorisé : %s.\nVeuillez retirer des produits pour passer votre commande.</string>
+    <string name="payment_error_basket_not_sync_message">Les articles présents dans votre panier sont succeptibles d’avoir changé.\nVérifiez votre panier avant de passer votre commande.</string>
+    <string name="payment_error_order_already_created_title">@string/payment_error_generic_technical_title</string>
+    <string name="payment_error_order_already_created_message">Si votre commande a bien été enregistrée, vous allez recevoir l’e-mail de confirmation. Dans le cas contraire, merci de revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_refused_payment_title">@string/payment_error_generic_technical_title</string>
+    <string name="payment_error_refused_payment_message">Vérifiez les informations de votre carte. Si le problème persiste, nous vous invitons à utiliser une autre carte.</string>
+    <string name="payment_error_refused_payment_card_title">@string/payment_error_refused_payment_title</string>
+    <string name="payment_error_refused_payment_card_message">@string/payment_error_refused_payment_message</string>
+    <string name="payment_error_invalid_payment_card_title">@string/payment_error_refused_payment_title</string>
+    <string name="payment_error_invalid_payment_card_message">@string/payment_error_refused_payment_message</string>
+    <string name="payment_error_payment_session_expired">La session de paiement a expiré. Veuillez réessayer.</string>
+    <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1 €</string>
     <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
     <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
     <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
@@ -766,20 +785,6 @@
     <string name="payment_online_error_fallback_cta">Choisir le paiement à la réception</string>
     <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string>
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>
-
-    <!-- payment validation error dialogs -->
-    <string name="payment_validation_error_invalid_snapshot_title">Une erreur s\'est produite</string>
-    <string name="payment_validation_error_invalid_snapshot_desc">Nous ne pouvons finaliser votre commande pour l\'instant.\nVeuillez réessayer.</string>
-    <string name="payment_validation_error_mean_of_payment_title">Paiement refusé</string>
-    <string name="payment_validation_error_mean_of_payment_desc">Votre demande de paiement a été refusée, votre commande n\'a pas pu aboutir. Nous vous invitons à changer de moyen de paiement.</string>
-    <string name="payment_validation_error_session_expired_title">Une erreur s\'est produite.</string>
-    <string name="payment_validation_error_session_expired_desc"> Votre session de paiement a expiré. Nous vous invitions à réessayer.</string>
-    <string name="payment_validation_error_invalid_card_title">Une erreur s\'est produite.</string>
-    <string name="payment_validation_error_invalid_card_desc">Un problème est survenu, merci de vérifier les informations de votre carte ou de tenter le paiement avec une autre carte.</string>
-    <string name="payment_validation_error_duplicated_payment_title">Une erreur s\'est produite.</string>
-    <string name="payment_validation_error_duplicated_payment_desc">Nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
-    <string name="payment_validation_error_23_check_card_title">Une problème est survenu.</string>
-    <string name="payment_validation_error_23_check_card_desc">Merci de vérifier les informations de votre carte ou de tenter le paiement avec une autre carte.</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

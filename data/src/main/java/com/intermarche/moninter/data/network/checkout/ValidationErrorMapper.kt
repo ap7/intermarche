@@ -24,30 +24,22 @@ class ValidationErrorMapper(val gson: Gson) : ErrorMapper {
         throwable: BadRequestException
     ): Throwable {
         return when (errorCode) {
-            "INVALID_ORDER_SNAPSHOT" -> {
-                InvalidOrderSnapshotException(throwable)
-            }
+            "INVALID_ORDER_SNAPSHOT" -> InvalidOrderSnapshotException(throwable)
 
-            "REFUSED_PAYMENT" -> {
-                RefusedPaymentException(throwable)
-            }
+            "REFUSED_PAYMENT" -> RefusedPaymentException(throwable)
 
-            "ONLINE_PAYMENT_NOT_SUPPORTED" -> {
-                OnlinePaymentNotSupportedException(throwable)
-            }
+            "ONLINE_PAYMENT_NOT_SUPPORTED" -> OnlinePaymentNotSupportedException(throwable)
 
             "SESSION_EXPIRED",
-            "PAYMENT_SESSION_EXPIRED" -> {
-                SessionExpiredException(throwable)
-            }
+            "PAYMENT_SESSION_EXPIRED" -> PaymentSessionExpiredException(throwable)
 
-            "REFUSED_PAYMENT_CARD" -> {
-                RefusedPaymentCardException(throwable)
-            }
+            "REFUSED_PAYMENT_CARD" -> RefusedPaymentCardException(throwable)
 
             "INVALID_PAYMENT_CARD" -> InvalidPaymentCardException(throwable)
 
             "DUPLICATED_PAYMENT" -> DuplicatedPaymentException(throwable)
+
+            "ORDER_ALREADY_CREATED" -> OrderAlreadyCreatedException(throwable)
 
             "ONLINE_PAYMENT_NOT_RECOMMENDED" -> {
                 val cause = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY)
@@ -74,3 +66,5 @@ class OnlinePaymentNotRecommendedException(throwable: Throwable) : Exception(thr
     }
 }
 class DuplicatedPaymentException(throwable: Throwable) : Exception(throwable)
+class PaymentSessionExpiredException(throwable: Throwable) : Exception(throwable)
+class OrderAlreadyCreatedException(throwable: Throwable) : Exception(throwable)

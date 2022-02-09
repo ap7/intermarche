@@ -68,6 +68,9 @@ abstract class NavigableActivity(
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
             .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
+        if (BottomNavBarHelper.isRubricageCompteEnabled) {
+            bottomNavigationTab.removeTabAt(LOYALTY_POSITION)
+        }
         initBottomBar()
     }
 
@@ -137,9 +140,6 @@ abstract class NavigableActivity(
     }
 
     fun initBottomBar() {
-        if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            bottomNavigationTab.removeTabAt(LOYALTY_POSITION)
-        }
         handleCustomContext(intent)
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)

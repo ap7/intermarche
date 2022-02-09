@@ -11,6 +11,7 @@ import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
+import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT_CART
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -80,12 +81,13 @@ class RecommendationActivity :
             .replace(
                 R.id.list_recommendation_fragment,
                 if (isReplaceScope) {
-                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) ProductReplacementLegacyFragment.newInstance(
-                        productUnavailable
-                    ) else RecommendationProductListFragment.newInstance(
+                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled())
+                        ProductReplacementLegacyFragment.newInstance(
+                            productUnavailable
+                        ) else RecommendationProductListFragment.newInstance(
                         viewModel.productId
                             ?: "",
-                        PRODUCT, isReplaceScope
+                        PRODUCT_CART, isReplaceScope
                     )
                 } else {
                     RecommendationProductListFragment.newInstance(
@@ -98,13 +100,13 @@ class RecommendationActivity :
             .commit()
         toolbar?.setNavigationOnClickListener { finish() }
 
-        viewModel.addToShoppingListLiveData.observe(this, {
+        viewModel.addToShoppingListLiveData.observe(this) {
             tagManager.sendAddToSHoppingListInteractionEvent(this, productUnavailable.idProduit)
             ChooseBetweenShoppingListsDialogFragment.newInstance(
                 product = productUnavailable,
                 fragmentManager = supportFragmentManager
             )
-        })
+        }
     }
 
     override fun onQuantityItemPicked(
@@ -177,7 +179,8 @@ class RecommendationActivity :
                 this,
                 product,
                 null,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
+                    productItemViewModel.quantityLabel.get() else "",
                 stoFormat = stoFormat
             ),
             activityOptions.toBundle()

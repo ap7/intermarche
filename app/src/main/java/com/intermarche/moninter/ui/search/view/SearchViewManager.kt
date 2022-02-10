@@ -62,7 +62,8 @@ class SearchViewManager(
             tagContext = tagContext,
             tagManager = tagManager,
             isUserConnected = isUserConnected,
-            luckyCartClickListener = luckyCartClickListener
+            luckyCartClickListener = luckyCartClickListener,
+            isInSearch = true
         )
     }
 

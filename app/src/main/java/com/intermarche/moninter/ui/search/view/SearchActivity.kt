@@ -303,15 +303,15 @@ class SearchActivity :
                 }
             }
         )
-        viewModel.luckyCartAd.observe(this, { luckyCartAd ->
+        viewModel.luckyCartAd.observe(this) { luckyCartAd ->
             luckyCartAd?.let {
                 searchViewManager.productListViewManager.setLuckyCartBanner(
                     it,
-                    BannerConfig.LUCKY_CART_BANNER_POSITION,
+                    BannerConfig.LUCKY_CART_BANNER_SEARCH_POSITION,
                     30
                 )
             }
-        })
+        }
     }
 
     private fun getProductCellListener(): ProductRegularListener {

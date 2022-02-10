@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
@@ -59,7 +60,8 @@ class ProductListAdapter(
     private val isProductReplace: Boolean,
     private val isUserConnected: Boolean,
     private val tagManager: TagManager,
-    private val luckyCartClickListener: LuckyCartClickListener
+    private val luckyCartClickListener: LuckyCartClickListener,
+    private val isSearch: Boolean = false
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
@@ -91,15 +93,17 @@ class ProductListAdapter(
         updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
     }
 
-    private fun setupLuckyCartBanners() {
+    private fun setupLuckyCartBanners(map: MutableMap<Int, ItemListModels>) {
         if (models.none { it is LuckyCartBannerModel }) {
             val luckyCartPositions =
                 getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
-            addBannersToModules(luckyCartPositions, models) { LuckyCartBannerModel }
+            luckyCartPositions.forEachIndexed { indexInPositions, valueOfPostion ->
+                map[valueOfPostion + indexInPositions] = LuckyCartBannerModel
+            }
         }
     }
 
-    inline fun <T> addBannersToModules(
+    fun <T> addBannersToModules(
         positions: List<Int>,
         originalItems: ArrayList<T>,
         itemCreator: () -> T
@@ -281,28 +285,30 @@ class ProductListAdapter(
             attachButterFly()
         }
 
-        // order is important
+// order is important
+        val dynamicPositionItems: MutableMap<Int, ItemListModels> = mutableMapOf()
         displayFormat?.let {
-            if (models.size >= (DISPLAY_BANNER_POSITION + 1)) {
-                this.models.add(DISPLAY_BANNER_POSITION - 1, DisplayViewModel(it))
-            }
+            dynamicPositionItems[if (isSearch) DISPLAY_BANNER_SEARCH_POSITION - 1 else DISPLAY_BANNER_POSITION - 1] =
+                DisplayViewModel(it)
         }
-
         dyptiqueViewModel?.let {
-            if (models.size >= (DYPTIQUE_BANNER_POSITION + 1)) {
-                this.models.add(DYPTIQUE_BANNER_POSITION - 1, it)
-            }
+            dynamicPositionItems[DYPTIQUE_BANNER_POSITION - 1] = it
         }
 
         luckyCartBanner?.let {
-            setupLuckyCartBanners()
+            setupLuckyCartBanners(dynamicPositionItems)
         }
 
         if (containsAlcohol) {
-            addBannersToModules(
-                getAlcoholBannerPositions(this.models.size),
-                this.models
-            ) { AlcoholBannerModel }
+            dynamicPositionItems[getAlcoholBannerPositions(this.models.size) - 1] =
+                AlcoholBannerModel
+        }
+
+        dynamicPositionItems.keys.sorted().forEach {
+            val itemListModel = dynamicPositionItems[it]
+            if (models.size > it + 1 && itemListModel != null) {
+                this.models.add(it, itemListModel)
+            }
         }
         DiffUtil.calculateDiff(
             DiffUtilCallBack(
@@ -313,10 +319,8 @@ class ProductListAdapter(
             .dispatchUpdatesTo(this)
     }
 
-    fun getAlcoholBannerPositions(size: Int): List<Int> {
-        return if (size > 0) {
-            return listOf(if (size > 6) 6 else size)
-        } else listOf()
+    fun getAlcoholBannerPositions(size: Int): Int {
+        return if (size > 6) 6 else size
     }
 
     fun clear() {

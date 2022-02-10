@@ -18,7 +18,7 @@ class ProductListAdapterTest : TestCase() {
 
     @Before
     fun setup() {
-        productListAdapter = ProductListAdapter(mock(), mock(), false, false, mock(), mock())
+        productListAdapter = ProductListAdapter(mock(), mock(), false, false, mock(), mock(), false)
     }
 
     @Test
@@ -78,7 +78,7 @@ class ProductListAdapterTest : TestCase() {
     @Test
     fun testAlcoholBannerPositionMoreThanSix() {
         val modelsSize = 10
-        val expectedList = listOf(6)
+        val expectedList = 6
 
         assertEquals(expectedList, productListAdapter.getAlcoholBannerPositions(modelsSize))
     }
@@ -86,15 +86,7 @@ class ProductListAdapterTest : TestCase() {
     @Test
     fun testAlcoholBannerPositionLessThanSix() {
         val modelsSize = 3
-        val expectedList = listOf(3)
-
-        assertEquals(expectedList, productListAdapter.getAlcoholBannerPositions(modelsSize))
-    }
-
-    @Test
-    fun testAlcoholBannerPositionNone() {
-        val modelsSize = 0
-        val expectedList = listOf<Int>()
+        val expectedList = 3
 
         assertEquals(expectedList, productListAdapter.getAlcoholBannerPositions(modelsSize))
     }

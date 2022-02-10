@@ -31,6 +31,7 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
+@Suppress("TooManyFunctions", "LongParameterList")
 class ProductListViewManager(
     private val recyclerView: RecyclerView,
     private val emptyView: View,
@@ -43,7 +44,8 @@ class ProductListViewManager(
     private val tagManager: TagManager,
     private val isProductReplace: Boolean = false,
     private val isUserConnected: Boolean,
-    private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?
+    private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
+    private val isInSearch: Boolean = false
 ) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
 
     companion object {
@@ -78,7 +80,8 @@ class ProductListViewManager(
                 override fun onAdClicked(luckyCartAd: LuckyCartAd) {
                     luckyCartClickListener?.onAdClicked(luckyCartAd)
                 }
-            }
+            },
+            isInSearch
         )
     }
 

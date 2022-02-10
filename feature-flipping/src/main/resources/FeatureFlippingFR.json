@@ -1,6 +1,12 @@
 {
   "features": [
     {
+      "id": "advantages_v2",
+      "name": "Avantages V2",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "app_rating_popup",
       "name": "notation de l'app",
       "description": "",
@@ -9,12 +15,6 @@
     {
       "id": "app_version_status_check",
       "name": "Statut par version",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "nps_faq",
-      "name": "NPS FAQ",
       "description": "",
       "isEnabled": true
     },
@@ -34,6 +34,18 @@
       "id": "bilan_conso_details_sections",
       "name": "Bilan Conso - Détails conso Sections",
       "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "card_vignettes",
+      "name": "Card Vignettes",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "carte_de_fidelite",
+      "name": "Carte de fidélité",
+      "description": "",
       "isEnabled": false
     },
     {
@@ -43,10 +55,16 @@
       "isEnabled": true
     },
     {
+      "id": "consomieux_account",
+      "name": "Conso Mieux v2",
+      "description": "",
+      "isEnabled": true
+    },
+    {
       "id": "consomieux_products_details",
       "name": "Consommation détaillée",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "consomieux_saved_money",
@@ -59,6 +77,24 @@
       "name": "Euros à dépenser",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "consomieux_temporality",
+      "name": "Mes économies historique",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "courses_minute",
+      "name": "Courses minute",
+      "description": "Nouvelle page Courses Minute depuis la home",
+      "isEnabled": true
+    },
+    {
+      "id": "criteo",
+      "name": "Criteo",
+      "description": "Arrêt CRITEO au 31/03/22",
+      "isEnabled": false
     },
     {
       "id": "criteo_flagship",
@@ -91,16 +127,22 @@
       "isEnabled": true
     },
     {
+      "id": "display_helena",
+      "name": "Display Helena",
+      "description": "",
+      "isEnabled": true
+    },
+    {
       "id": "display_wording_id",
       "name": "Afficher les IDs des wordings",
       "description": "",
       "isEnabled": false
     },
     {
-      "id": "tech_long_request_timeout",
-      "name": "30s request timeout",
-      "description": "Pour le debug uniquement, allongement du timeout des requêtes à 30 secondes.",
-      "isEnabled": false
+      "id": "entree_consomieux",
+      "name": "Entrée Consomieux",
+      "description": "",
+      "isEnabled": true
     },
     {
       "id": "fiche_carburant",
@@ -139,8 +181,32 @@
       "isEnabled": true
     },
     {
+      "id": "liste_des_alternatifs_consomieux",
+      "name": "Liste des alternatifs ConsoMieux",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "lucky_cart_search",
+      "name": "lucky Cart dans la recherche",
+      "description": "",
+      "isEnabled": true
+    },
+    {
       "id": "Luckycart_banner",
       "name": "lucky cart banner",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "mkp_cancel",
+      "name": "Cancel MkpOrder",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "nps_faq",
+      "name": "NPS FAQ",
       "description": "",
       "isEnabled": true
     },
@@ -165,6 +231,12 @@
     {
       "id": "poc_emerch",
       "name": "POC E-merch",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "produits_categories_consomieux",
+      "name": "Produits Categories ConsoMieux",
       "description": "",
       "isEnabled": true
     },
@@ -196,7 +268,25 @@
       "id": "savings_last_year",
       "name": "Economies Année - 1",
       "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "scan_extended",
+      "name": "scan étendu",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "scan_extended_unavailable_cta",
+      "name": "scan étendu CTA",
+      "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "scan_extended_v_2",
+      "name": "scan étendu v2",
+      "description": "",
+      "isEnabled": true
     },
     {
       "id": "show_recap_packages",
@@ -214,12 +304,30 @@
       "id": "T2S_flux_indispo",
       "name": "T2S_flux_indispo",
       "description": "si false on a le leagcy si true on a le T2S",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_cacom_is_enabled",
       "name": "Cacom (Prospectus)",
       "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_long_request_timeout",
+      "name": "30s request timeout",
+      "description": "Pour le debug uniquement, allongement du timeout des requêtes à 30 secondes.",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_origin_france",
+      "name": "filtre origine France",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_rubricage_compte",
+      "name": "rubricage compte",
+      "description": "refonte rubricage compte",
       "isEnabled": false
     },
     {
@@ -256,72 +364,6 @@
       "id": "Weborama",
       "name": "dmp",
       "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "criteo",
-      "name": "Criteo",
-      "description": "Arrêt CRITEO au 31/03/22 23:59:59",
-      "isEnabled": true
-    },
-    {
-      "id": "mkp_cancel",
-      "name": "Cancel MkpOrder",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "courses_minute",
-      "name": "Courses minute",
-      "description": "Nouvelle page Courses Minute depuis la home",
-      "isEnabled": false
-    },
-    {
-      "id": "produits_categories_consomieux",
-      "name": "Produits Categories ConsoMieux",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "liste_des_alternatifs_consomieux",
-      "name": "Liste des alternatifs ConsoMieux",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "lucky_cart_search",
-      "name": "lucky Cart dans la recherche",
-      "isEnabled": true
-    },
-    {
-      "id": "tech_rubricage_compte",
-      "name": "rubricage compte",
-      "description": "refonte rubricage compte",
-      "isEnabled": false
-    },
-    {
-      "id": "tech_origin_france",
-      "name": "filtre origine France",
-      "isEnabled": false
-    },
-    {
-      "id": "advantages_v2",
-      "name": "Avantages V2",
-      "isEnabled": true
-    },
-    {
-      "id": "entree_consomieux",
-      "name": "Entrée Consomieux",
-      "isEnabled": true
-    },
-    {
-      "id": "card_vignettes",
-      "name": "Card Vignettes",
-      "isEnabled": true
-    },
-    {
-      "id": "display_helena",
-      "name": "Display Helena",
       "isEnabled": true
     }
   ]

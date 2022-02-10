@@ -53,10 +53,13 @@ class ProductRulesTest {
     @SuppressWarnings("MaxLineLength")
     fun `should be available when stock product is superior to zero & max quantity is superior to zero`() {
         // Given
-        val product = mock<Product>()
-        given(product.isAvailableInStore).willAnswer { true }
-        given(product.stock).willAnswer { STOCK }
-        given(product.maxQuantityIncrementCount).willAnswer { 2 }
+        val product = data.puProduct.copy(
+            stock = STOCK,
+            isAvailableInStore = true,
+            initialPrice = 7.77,
+            maxQuantityIncrementCount = 2,
+            benefits = emptyList()
+        )
 
         // Then
         assertThat(product.isAvailable).isTrue()

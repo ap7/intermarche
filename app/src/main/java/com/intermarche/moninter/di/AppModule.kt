@@ -1831,6 +1831,7 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountConnectedNewViewModelFactory(
         itmOrdersUseCase: ItmOrdersUseCase,
+        advantagesUseCase: AccountAdvantagesUseCase,
         appAuthConfiguration: AppAuthConfiguration,
         luckyCartUseCase: LuckyCartUseCase,
         signOutUseCase: SignOutUseCase,
@@ -1838,6 +1839,7 @@ class AppModule(private val application: Application) {
         tagContext: TagContext
     ) = AccountConnectedNewViewModelFactory(
         itmOrdersUseCase = itmOrdersUseCase,
+        advantagesUseCase = advantagesUseCase,
         signOutUseCase = signOutUseCase,
         appAuthConfiguration = appAuthConfiguration,
         luckyCartUseCase = luckyCartUseCase,

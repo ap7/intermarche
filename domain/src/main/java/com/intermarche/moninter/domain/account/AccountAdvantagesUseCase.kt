@@ -69,6 +69,12 @@ class AccountAdvantagesUseCase(
             now.localDate().month.ordinal
         )
     }
+
+    fun getUserDisplayName(): Single<String> {
+        return Single.fromCallable {
+            userProfile.getAccount()?.fullName ?: ""
+        }
+    }
 }
 
 sealed class LoyaltyStatus {

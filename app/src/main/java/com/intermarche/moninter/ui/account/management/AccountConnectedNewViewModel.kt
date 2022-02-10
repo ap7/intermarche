@@ -7,20 +7,28 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
+import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.home.toLabel
 import com.intermarche.moninter.ui.shared.composable.InnitColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.now
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
+import timber.log.Timber
 
+@Suppress("LongParameterList")
 class AccountConnectedNewViewModel(
     private val itmOrdersUseCase: ItmOrdersUseCase,
+    private val advantagesUseCase: AccountAdvantagesUseCase,
     appAuthConfiguration: AppAuthConfiguration,
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
@@ -33,6 +41,8 @@ class AccountConnectedNewViewModel(
     tagManager = tagManager,
     tagContext = tagContext
 ) {
+    private val _accountHeaderState = MutableLiveData<DashBoardHeaderAccountDisplay>()
+    val accountHeaderState = _accountHeaderState
     private val _ordersState = MutableLiveData<DashBoardEntryState>()
     val ordersState = _ordersState
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
@@ -43,6 +53,9 @@ class AccountConnectedNewViewModel(
 
     init {
         observerLastOrders()
+        if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
+            observeAdvantages()
+        }
     }
 
     private fun observerLastOrders() {
@@ -79,10 +92,33 @@ class AccountConnectedNewViewModel(
             })
     }
 
+    private fun observeAdvantages() {
+        compositeDisposable += Single.zip(
+            advantagesUseCase.getUserDisplayName(),
+            advantagesUseCase.getLoyaltyStatus()
+        ) { userName, cardStatus ->
+            Pair(userName, cardStatus)
+        }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ (name, card) ->
+                _accountHeaderState.postValue(
+                    DashBoardHeaderAccountDisplay(name, card)
+                )
+            }, {
+                Timber.e("Error while fetching loyalty status")
+            })
+    }
+
     override fun onCleared() {
         disposable.clear()
         super.onCleared()
     }
+
+    data class DashBoardHeaderAccountDisplay(
+        val displayName: String = "",
+        val loyaltyStatus: LoyaltyStatus = LoyaltyStatus.None
+    )
 
     sealed class DashBoardEntryState(open val accountDashboardEntry: AccountDashboardEntry) {
         data class INIT(override val accountDashboardEntry: AccountDashboardEntry) :
@@ -143,6 +179,7 @@ class AccountConnectedNewViewModel(
     sealed class AccountDashboardActions {
         object GoToOrders : AccountDashboardActions()
         object GoToLoyalty : AccountDashboardActions()
+        object GoToCard : AccountDashboardActions()
         object GoToConso : AccountDashboardActions()
         object GoToAccountInformation : AccountDashboardActions()
         object GoToSAV : AccountDashboardActions()
@@ -150,8 +187,10 @@ class AccountConnectedNewViewModel(
     }
 }
 
+@Suppress("LongParameterList")
 class AccountConnectedNewViewModelFactory(
     val itmOrdersUseCase: ItmOrdersUseCase,
+    val advantagesUseCase: AccountAdvantagesUseCase,
     val appAuthConfiguration: AppAuthConfiguration,
     val luckyCartUseCase: LuckyCartUseCase,
     val signOutUseCase: SignOutUseCase,
@@ -161,6 +200,7 @@ class AccountConnectedNewViewModelFactory(
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return AccountConnectedNewViewModel(
             itmOrdersUseCase = itmOrdersUseCase,
+            advantagesUseCase = advantagesUseCase,
             signOutUseCase = signOutUseCase,
             appAuthConfiguration = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,

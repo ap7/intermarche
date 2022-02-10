@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
+import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
@@ -102,6 +103,11 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     requireActivity()
                 )
             )
+            AccountDashboardActions.GoToCard -> goTo(
+                FullScreenLoyaltyCardActivity.createIntent(
+                    requireActivity()
+                )
+            )
         }
     }
 
@@ -113,6 +119,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         return ComposeView(requireContext()).apply {
             setContent {
                 AccountDashboardCompose(
+                    accountHeaderState = viewModel.accountHeaderState,
                     ordersState = viewModel.ordersState,
                     loyaltyState = viewModel.loyaltyState,
                     consoMieuxState = viewModel.consoMieuxState,

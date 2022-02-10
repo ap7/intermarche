@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
@@ -21,6 +22,7 @@ import androidx.compose.material.Card
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,10 +38,14 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
+import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
@@ -48,12 +54,16 @@ import com.intermarche.moninter.ui.shared.composable.opensansFont
 @Suppress("LongMethod")
 @Composable
 fun AccountDashboardCompose(
+    accountHeaderState: LiveData<DashBoardHeaderAccountDisplay>,
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
     consoMieuxState: LiveData<DashBoardEntryState>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
     MonInterTheme {
+        val headerStateObserver = accountHeaderState.observeAsState(
+            DashBoardHeaderAccountDisplay()
+        )
         val ordersStateObserver =
             ordersState.observeAsState(
                 DashBoardEntryState.INIT(
@@ -77,6 +87,9 @@ fun AccountDashboardCompose(
                 .fillMaxSize()
                 .background(ItmColors.blueGrey)
         ) {
+            if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
+                AccountDashboardHeader(headerStateObserver, actionListener)
+            }
             Column(
                 modifier = Modifier
                     .weight(1f, true)
@@ -124,6 +137,59 @@ fun AccountDashboardCompose(
                     .wrapContentHeight(),
                 contentDescription = null
             )
+        }
+    }
+}
+
+@Composable
+fun AccountDashboardHeader(
+    headerStateObserver: State<DashBoardHeaderAccountDisplay>,
+    actionListener: (AccountDashboardActions) -> Unit
+) {
+    Card(
+        elevation = 8.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(white)
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .padding(6.dp)
+                .fillMaxWidth()
+        ) {
+            Text(
+                text = stringResource(
+                    R.string.home_hello_title,
+                    headerStateObserver.value.displayName
+                ),
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                modifier = Modifier.padding(top = 16.dp)
+            )
+            if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+                Box(
+                    modifier = Modifier.clickable {
+                        actionListener.invoke(
+                            AccountDashboardActions.GoToCard
+                        )
+                    }
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_kiwi_itm),
+                        contentDescription = "",
+                        modifier = Modifier
+                            .size(width = 80.dp, height = 70.dp)
+                            .padding(bottom = 8.dp, top = 12.dp)
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_eye_black),
+                        contentDescription = "",
+                        modifier = Modifier.align(Alignment.BottomEnd)
+                    )
+                }
+            }
         }
     }
 }
@@ -199,7 +265,10 @@ fun DashboardEntryCompose(
                                 )
                                 append(desc)
                                 addStyle(
-                                    SpanStyle(fontFamily = opensansFont, fontWeight = FontWeight.Normal),
+                                    SpanStyle(
+                                        fontFamily = opensansFont,
+                                        fontWeight = FontWeight.Normal
+                                    ),
                                     start = desc.indexOf(styledDesc),
                                     end = desc.indexOf(styledDesc) + styledDesc.length
                                 )

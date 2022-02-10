@@ -92,7 +92,7 @@ ext {
     appauth_version = "0.8.0"
     apptentive_version = '5.3.2'
     batch_version = "1.15.2"
-    contentsquare_version = '4.0.0'
+    contentsquare_version = '4.7.0'
     coroutine_version="1.5.2"
     crashlytics_version = "2.9.4"
     dagger_version = "2.37"
